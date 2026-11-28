@@ -1009,7 +1009,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             if (Cards.Sum(CardAbility.None, CardStat.SurvivorsLegacy) > 0f)
             {
                 var t = RunSettings.Current;
-                f *= 1f + Mathf.Min(CardRunState.BossesKilled * t.survivorPerBoss, t.survivorCap);
+                f *= 1f + Mathf.Min((CardRunState.BossesKilled + CardRunState.MiniBossesKilled) * t.survivorPerBoss, t.survivorCap);
             }
             return f;
         }

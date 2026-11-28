@@ -126,7 +126,9 @@ public class RunSettings : ScriptableObject
     public float elementalSupremacyBonus = 0.25f; // 🔢
     public float finalJudgmentBonus = 0.30f; // 🔢
     public float trophyPerBoss = 0.05f; // 🔢
-    public float trophyCap = 0.50f; // 🔢
+    public float trophyCap = 1.0f; // 🔢 bosses + mini-bosses
+    public float trophyMarkDuration = 10f; // 🔢 todo boss que aparece fica marcado
+    public float trophyMarkDamageTaken = 0.25f; // 🔢 boss marcado toma +25% de TODO dano (inclusive DoT)
     public float focusPerHit = 0.05f; // 🔢 Predator's Focus
     public float focusCap = 0.50f; // 🔢
     public int endlessKillsPerStep = 30; // 🔢 Endless Hunger
@@ -184,6 +186,9 @@ public class RunSettings : ScriptableObject
     public float titanCap = 0.50f; // 🔢
     public float survivorPerBoss = 0.05f; // 🔢 Survivor's Legacy
     public float survivorCap = 0.50f; // 🔢
+    public float survivorBossKillEnergyPercent = 25f; // 🔢 % da Ultimate na hora ao matar boss
+    public float survivorFlashSeconds = 0.8f; // 🔢 flash Heal azul no herói (não é cura)
+    public Color survivorTint = new Color(0.45f, 0.7f, 1f, 1f);
     public float goldenMomentumBonus = 0.20f; // 🔢
     public float goldenMomentumDuration = 2f; // 🔢
     public int goldenPulseEvery = 50; // 🔢 coletas (1 por coleta, nunca o valor em gold)
@@ -209,7 +214,12 @@ public class RunSettings : ScriptableObject
     public float warriorsDuration = 10f; // 🔢
     public float movingFortressSeconds = 1.5f; // 🔢
     public float movingFortressReduction = 0.15f; // 🔢
-    public float spiritLinkEnergyPercent = 5f; // 🔢 % da energia máxima
+    public float spiritLinkEnergyPercent = 10f; // 🔢 % da energia máxima
+    public int spiritLinkBolts = 8; // 🔢 raios em volta do herói
+    public float spiritLinkMinRadius = 2f; // 🔢
+    public float spiritLinkMaxRadius = 7f; // 🔢
+    public float spiritLinkBoltRadius = 1f; // 🔢 monstro a esta distância do ponto atingido toma Stun
+    public float spiritLinkStunDuration = 0.3f; // 🔢 sem dano (boss: metade)
 
     [Header("Catálogo de cartas — projéteis (Ranger)")]
     public float homingBaseRadius = 3f; // 🔢 Predator's Eye (+1 por nível)

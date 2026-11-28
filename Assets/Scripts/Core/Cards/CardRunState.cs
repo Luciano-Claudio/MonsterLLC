@@ -6,6 +6,7 @@ public static class CardRunState
     public static int Kills;              // Endless Hunger, Titan's Tribute
     public static int KillsSinceDamage;   // Unbroken
     public static int BossesKilled;       // Trophy Hunter, Survivor's Legacy
+    public static int MiniBossesKilled;   // idem (contam junto com os bosses desde 2026-11-27)
     public static int FeverStacks;        // Critical Fever
     public static float FeverRemaining;
     public static float NextPrimaryBonus; // Relentless Momentum + Crowd Breaker pendentes
@@ -42,7 +43,7 @@ public static class CardRunState
 
     public static void Reset()
     {
-        Kills = 0; KillsSinceDamage = 0; BossesKilled = 0;
+        Kills = 0; KillsSinceDamage = 0; BossesKilled = 0; MiniBossesKilled = 0;
         FeverStacks = 0; FeverRemaining = 0f;
         NextPrimaryBonus = 0f; NextPrimaryArea = 0f; PendingPrimaryBonus = 0f; PendingPrimaryArea = 0f; AttackTargets = 0;
         FocusTarget = null; FocusStacks = 0;

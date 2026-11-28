@@ -30,6 +30,7 @@ public class HeroStateCardEffects : MonoBehaviour
         GameEvents.OnGoldCoinCollected += HandleGoldCoinCollected;
         GameEvents.OnStatItemCollected += HandleLootCollected;
         GameEvents.OnRerollDiceCollected += HandleLootCollected;
+        GameEvents.OnBossGroupSpawned += HandleBossGroupSpawned;
     }
 
     private void OnDisable()
@@ -40,6 +41,7 @@ public class HeroStateCardEffects : MonoBehaviour
         GameEvents.OnGoldCoinCollected -= HandleGoldCoinCollected;
         GameEvents.OnStatItemCollected -= HandleLootCollected;
         GameEvents.OnRerollDiceCollected -= HandleLootCollected;
+        GameEvents.OnBossGroupSpawned -= HandleBossGroupSpawned;
     }
 
     private void Update()
@@ -219,7 +221,36 @@ public class HeroStateCardEffects : MonoBehaviour
             hero.HealFromCard(hero.EffectiveMaxHealth * heal);
             CardRunState.WellspringCooldown = t.wellspringCooldown;
         }
-        if (S(CardStat.SpiritLink) > 0f) hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
+        // Spirit Link: energia e raios caindo em volta do herói (clipe Shock dos status) — Stun curto, sem dano.
+        if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive)
+        {
+            hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
+            EffectRain.Strike(hero.transform.position, t.spiritLinkBolts, t.spiritLinkMinRadius, t.spiritLinkMaxRadius, SpiritLinkLand);
+        }
+    }
+
+    private static readonly System.Action<Vector3> SpiritLinkLand = point =>
+    {
+        var t = RunSettings.Current;
+        CardEffectsUtil.Nearby(point, t.spiritLinkBoltRadius, null, nearby);
+        for (int i = 0; i < nearby.Count; i++)
+        {
+            var status = nearby[i].GetComponent<StatusEffectController>();
+            if (status != null) status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, t.spiritLinkStunDuration * (nearby[i].IsBoss ? 0.5f : 1f));
+        }
+    };
+
+    // Trophy Hunter: todo boss que aparece fica marcado (área de marcas) e toma mais dano por um tempo.
+    private static void HandleBossGroupSpawned(IReadOnlyList<Transform> bosses)
+    {
+        if (S(CardStat.TrophyHunter) <= 0f || bosses == null) return;
+        float seconds = RunSettings.Current.trophyMarkDuration;
+        for (int i = 0; i < bosses.Count; i++)
+        {
+            if (bosses[i] == null) continue;
+            var enemy = bosses[i].GetComponent<EnemyController>();
+            if (enemy != null && enemy.IsBoss) EnemyMarkDisplay.Set(enemy, EnemyMark.Trophy, seconds);
+        }
     }
 
     private static void HandleGoldCoinCollected(int gold) => HandleXpCollected(1);

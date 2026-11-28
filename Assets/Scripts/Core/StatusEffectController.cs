@@ -149,6 +149,35 @@ public class StatusEffectController : MonoBehaviour
     // pro que estava tocando antes (ex.: Fire).
     private bool isFlashing;
     private float flashRemaining;
+    // Flash tingido (Survivor's Legacy: Heal azul) — a cor original volta no fim do flash.
+    private SpriteRenderer tintedRenderer;
+    private Color tintOriginal;
+
+    public void FlashStatus(StatusEffectType type, float duration, Color tint)
+    {
+        if (IsEffectActive(StatusEffectType.WordOfPain)) return;
+        FlashStatus(type, duration);
+        var sr = statusAnimator != null ? statusAnimator.GetComponent<SpriteRenderer>() : null;
+        if (sr == null) return;
+        tintedRenderer = sr;
+        tintOriginal = sr.color;
+        sr.color = tint;
+    }
+
+    private void RestoreTint()
+    {
+        if (tintedRenderer == null) return;
+        tintedRenderer.color = tintOriginal;
+        tintedRenderer = null;
+    }
+
+    // Aplica um efeito sem dano (Stun curto do Spirit Link) só se não encurtar um que já dura mais.
+    public void ApplyStatusEffectAtLeast(StatusEffectType type, float duration)
+    {
+        for (int i = 0; i < activeEffects.Count; i++)
+            if (activeEffects[i].type == type && activeEffects[i].remaining >= duration) return;
+        ApplyStatusEffect(type, duration, 0f);
+    }
 
     private void Awake()
     {
@@ -164,6 +193,7 @@ public class StatusEffectController : MonoBehaviour
     public void FlashStatus(StatusEffectType type, float duration)
     {
         if (IsEffectActive(StatusEffectType.WordOfPain)) return;
+        RestoreTint();
 
         isFlashing = true;
         flashRemaining = duration;
@@ -221,7 +251,7 @@ public class StatusEffectController : MonoBehaviour
         if (isFlashing)
         {
             flashRemaining -= deltaTime;
-            if (flashRemaining <= 0f) isFlashing = false; // próximo UpdateVisual() abaixo já volta pro estado real
+            if (flashRemaining <= 0f) { isFlashing = false; RestoreTint(); } // próximo UpdateVisual() abaixo já volta pro estado real
         }
 
         for (int i = activeEffects.Count - 1; i >= 0; i--)

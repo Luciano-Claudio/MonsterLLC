@@ -102,7 +102,9 @@ MonoBehaviour:
   elementalSupremacyBonus: 0.25
   finalJudgmentBonus: 0.3
   trophyPerBoss: 0.05
-  trophyCap: 0.5
+  trophyCap: 1
+  trophyMarkDuration: 10
+  trophyMarkDamageTaken: 0.25
   focusPerHit: 0.05
   focusCap: 0.5
   endlessKillsPerStep: 30
@@ -155,6 +157,9 @@ MonoBehaviour:
   titanCap: 0.5
   survivorPerBoss: 0.05
   survivorCap: 0.5
+  survivorBossKillEnergyPercent: 25
+  survivorFlashSeconds: 0.8
+  survivorTint: {r: 0.45, g: 0.7, b: 1, a: 1}
   goldenMomentumBonus: 0.2
   goldenMomentumDuration: 2
   goldenPulseEvery: 50
@@ -180,7 +185,12 @@ MonoBehaviour:
   warriorsDuration: 10
   movingFortressSeconds: 1.5
   movingFortressReduction: 0.15
-  spiritLinkEnergyPercent: 5
+  spiritLinkEnergyPercent: 10
+  spiritLinkBolts: 8
+  spiritLinkMinRadius: 2
+  spiritLinkMaxRadius: 7
+  spiritLinkBoltRadius: 1
+  spiritLinkStunDuration: 0.3
   homingBaseRadius: 3
   shardDamagePercent: 0.4
   ricochetRange: 4

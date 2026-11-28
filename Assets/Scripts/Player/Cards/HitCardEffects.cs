@@ -22,6 +22,7 @@ public class HitCardEffects : MonoBehaviour
         HeroDamage.OnFlameCycle += HandleFlameCycle;
         GameEvents.OnEnemyKilledDetailed += HandleKill;
         GameEvents.OnDamageTaken += HandleDamageTaken;
+        GameEvents.OnMiniBossKilled += HandleMiniBossKilled;
     }
 
     private void OnDisable()
@@ -32,6 +33,7 @@ public class HitCardEffects : MonoBehaviour
         executeVfxReady.Clear();
         GameEvents.OnEnemyKilledDetailed -= HandleKill;
         GameEvents.OnDamageTaken -= HandleDamageTaken;
+        GameEvents.OnMiniBossKilled -= HandleMiniBossKilled;
     }
 
     private void Update()
@@ -197,6 +199,15 @@ public class HitCardEffects : MonoBehaviour
             if (amount > 0f) { hero.HealFromCard(amount); CardRunState.KillHealInWindow += amount; }
         }
 
+        // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
+        // (não é cura: o brilho de cura de verdade é outro).
+        if (isBoss && S(CardStat.SurvivorsLegacy) > 0f)
+        {
+            hero.AddUltimateEnergyPercent(t.survivorBossKillEnergyPercent);
+            var heroStatus = hero.GetComponent<StatusEffectController>();
+            if (heroStatus != null) heroStatus.FlashStatus(StatusEffectType.Heal, t.survivorFlashSeconds, t.survivorTint);
+        }
+
         // Blood Frenzy
         if (S(CardStat.BloodFrenzy) > 0f && max > 0f && hero.stats.health / max < t.bloodFrenzyThreshold)
             CardRunState.BloodFrenzyRemaining = t.bloodFrenzyDuration;
@@ -215,6 +226,8 @@ public class HitCardEffects : MonoBehaviour
             CardRunState.KillsSinceDamage = 0;
         }
     }
+
+    private static void HandleMiniBossKilled() => CardRunState.MiniBossesKilled++;
 
     // Dano recebido pelo herói zera a sequência do Unbroken.
     private static void HandleDamageTaken(Vector3 position, float amount, bool isPlayer, bool isDirectPlayerHit)

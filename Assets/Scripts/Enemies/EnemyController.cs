@@ -1292,6 +1292,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // gatilho também, igual já valia pra proximidade.
         HeroController.GlobalAggroActive = true;
 
+        // Trophy Hunter: boss marcado toma mais de TODO dano (direto, área, DoT).
+        if (isBoss && EnemyMarkDisplay.Has(this, EnemyMark.Trophy)) amount *= 1f + RunSettings.Current.trophyMarkDamageTaken;
+
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
         GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: false, isDirectPlayerHit);
@@ -1570,6 +1573,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         }
         AnimatorTrigger("DieTrigger");
         GameEvents.EnemyKilled(energyReward, isBoss);
+        if (IsMiniBoss && !isBoss) GameEvents.MiniBossKilled();
         if (GrantsXp) DropXpGems(); // etapas 1+2 — gemas de XP no chão (no lugar do XP direto do D9.6b)
         GameEvents.EnemyKilledDetailed(gameObject.name, isBoss, directHitsThisLife, dotTicksThisLife, stats.maxHealth, energyReward, transform.position);
         EnemyMarkDisplay.ClearAll(this); // marcas das cartas somem na morte (depois do drop, que lê a marca Gold)

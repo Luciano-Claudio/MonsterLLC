@@ -127,7 +127,7 @@ public static class HeroDamage
             elementalSupremacy = cards.Sum(CardAbility.None, CardStat.ElementalSupremacy) > 0f,
             finalJudgment = cards.Sum(CardAbility.None, CardStat.FinalJudgment) > 0f,
             trophyBonus = cards.Sum(CardAbility.None, CardStat.TrophyHunter) > 0f
-                ? Mathf.Min(CardRunState.BossesKilled * t.trophyPerBoss, t.trophyCap) : 0f,
+                ? Mathf.Min((CardRunState.BossesKilled + CardRunState.MiniBossesKilled) * t.trophyPerBoss, t.trophyCap) : 0f,
         };
     }
 }
