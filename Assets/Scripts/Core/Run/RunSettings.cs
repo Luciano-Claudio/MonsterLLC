@@ -215,9 +215,8 @@ public class RunSettings : ScriptableObject
     public float movingFortressSeconds = 1.5f; // 🔢
     public float movingFortressReduction = 0.15f; // 🔢
     public float spiritLinkEnergyPercent = 10f; // 🔢 % da energia máxima
-    public int spiritLinkBolts = 8; // 🔢 raios em volta do herói
-    public float spiritLinkMinRadius = 2f; // 🔢
-    public float spiritLinkMaxRadius = 7f; // 🔢
+    public int spiritLinkBolts = 8; // 🔢 no máximo, 1 por monstro (bosses primeiro)
+    public float spiritLinkMaxRadius = 7f; // 🔢 só monstros a até esta distância do herói recebem raio
     public float spiritLinkBoltRadius = 1f; // 🔢 monstro a esta distância do ponto atingido toma Stun
     public float spiritLinkStunDuration = 0.3f; // 🔢 sem dano (boss: metade)
 

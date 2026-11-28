@@ -13,20 +13,24 @@ public static class EffectRain
 
     public static void Strike(Vector3 center, int count, float minRadius, float maxRadius, System.Action<Vector3> onLand)
     {
-        var prefab = RunSettings.Current.vfxStatusClip;
         for (int i = 0; i < count; i++)
         {
             float a = Random.Range(0f, Mathf.PI * 2f);
             float r = Random.Range(minRadius, maxRadius);
             var point = new Vector3(center.x + Mathf.Cos(a) * r, center.y + Mathf.Sin(a) * r, center.z);
-            if (prefab != null)
-            {
-                var go = CardVfx.Play(prefab, point, null, ShockLength(prefab));
-                var animator = go.GetComponent<Animator>();
-                if (animator != null) animator.Play(ShockState, 0, 0f);
-            }
+            StrikeAt(point);
             onLand?.Invoke(point);
         }
+    }
+
+    // Um raio (só o visual) num ponto — Spirit Link solta em cima de cada monstro escolhido.
+    public static void StrikeAt(Vector3 point)
+    {
+        var prefab = RunSettings.Current.vfxStatusClip;
+        if (prefab == null) return;
+        var go = CardVfx.Play(prefab, point, null, ShockLength(prefab));
+        var animator = go.GetComponent<Animator>();
+        if (animator != null) animator.Play(ShockState, 0, 0f);
     }
 
     private static float ShockLength(GameObject prefab)

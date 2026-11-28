@@ -221,13 +221,29 @@ public class HeroStateCardEffects : MonoBehaviour
             hero.HealFromCard(hero.EffectiveMaxHealth * heal);
             CardRunState.WellspringCooldown = t.wellspringCooldown;
         }
-        // Spirit Link: energia e raios caindo em volta do herói (clipe Shock dos status) — Stun curto, sem dano.
+        // Spirit Link: energia e raios (clipe Shock dos status) EM CIMA dos monstros perto — como as vinhas do
+        // Druid: cada monstro recebe no máximo 1 raio; bosses e mini-bosses primeiro, depois os mais próximos
+        // (pedido do usuário, 2026-11-28). Stun curto, sem dano. Sem monstro perto, nenhum raio.
         if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive)
         {
             hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
-            EffectRain.Strike(hero.transform.position, t.spiritLinkBolts, t.spiritLinkMinRadius, t.spiritLinkMaxRadius, SpiritLinkLand);
+            CardEffectsUtil.Nearby(hero.transform.position, t.spiritLinkMaxRadius, null, spiritTargets); // já vem do mais perto ao mais longe
+            int bolts = 0;
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 0; i < spiritTargets.Count && bolts < t.spiritLinkBolts; i++)
+                {
+                    var enemy = spiritTargets[i];
+                    bool priority = enemy.IsBoss || enemy.IsMiniBoss;
+                    if (priority != (pass == 0)) continue;
+                    Vector3 point = enemy.transform.position;
+                    EffectRain.StrikeAt(point);
+                    SpiritLinkLand(point);
+                    bolts++;
+                }
         }
     }
+
+    private static readonly List<EnemyController> spiritTargets = new();
 
     private static readonly System.Action<Vector3> SpiritLinkLand = point =>
     {
