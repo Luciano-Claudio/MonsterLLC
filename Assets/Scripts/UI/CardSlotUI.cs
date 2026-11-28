@@ -59,6 +59,7 @@ public class CardSlotUI : MonoBehaviour
     private static string ValueText(CardDefinition d, int currentLevel)
     {
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
+        if (d.stat == CardStat.CinderHalo) return $"{RunSettings.Current.cinderBurnDamagePerSecondFactor * 100f:0.#}%"; // queimadura das chamas
         if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}"; // etapa 4
         float percent = d.Multiplicative ? (d.valuePerLevel - 1f) * 100f
             : (d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f)) * 100f;

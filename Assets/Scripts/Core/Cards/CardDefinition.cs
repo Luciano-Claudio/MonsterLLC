@@ -18,7 +18,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     AdrenalineRush, ShieldBattery, WarriorsFeast, MovingFortress, RicochetFate, AfflictionHarvest, ElementalSupremacy,
     RelentlessCasting, SpiritLink, FinalJudgment, CollectorsInstinct, MerchantsWhisper, GreedboundSoul, TreasureSense,
     // Upgrade do Mage:
-    FlameDuration }
+    FlameDuration,
+    // Efeitos das cartas (docs/superpowers/specs/2026-11-27-efeitos-cartas-design.md):
+    CinderHalo }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

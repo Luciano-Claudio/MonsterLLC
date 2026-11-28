@@ -222,6 +222,12 @@ public class RunSettings : ScriptableObject
     public GameObject vfxShockwave; // Adrenaline Rush
     public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
 
+    [Header("Cinder Halo (chamas orbitando que incendeiam)")]
+    public float cinderBurnDamagePerSecondFactor = 0.5f; // 🔢 dps do Fire = EffectsBaseDamage x isto
+    public float cinderBurnDuration = 3f; // 🔢
+    public float cinderTouchRadius = 0.5f; // 🔢 distância chama-monstro que conta como toque
+    public float cinderReapplyInterval = 0.5f; // 🔢 mesma chama não reaplica no mesmo monstro antes disto
+
     [Header("Sistemas fora da run (etapa 3 religa baú/vendedor dando cartas)")]
     [Tooltip("Gold por kill/sobrevivência dentro da run. Não existe mais gold na run (etapas 1+2).")]
     public bool runGoldEnabled = false;

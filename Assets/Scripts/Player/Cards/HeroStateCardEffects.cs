@@ -13,6 +13,13 @@ public class HeroStateCardEffects : MonoBehaviour
     private int crowdCount;
     private float lastScale = -1f;
 
+    // Cinder Halo: chamas orbitando (OrbitingEffects no herói); acerto por distância, sem collider.
+    private struct CinderTouch { public int flame; public EnemyController enemy; public float until; }
+    private static readonly List<CinderTouch> cinderTouches = new();
+    private static readonly Collider2D[] cinderBuffer = new Collider2D[32];
+    private static readonly List<EnemyController> cinderHits = new();
+    private OrbitingEffects orbit;
+
     public static float ExtraReduction => CardRunState.ExtraReduction;
 
     private void OnEnable()
@@ -89,6 +96,8 @@ public class HeroStateCardEffects : MonoBehaviour
         if (S(CardStat.MovingFortress) > 0f && CardRunState.MovingSeconds >= t.movingFortressSeconds) reduction += t.movingFortressReduction;
         CardRunState.ExtraReduction = reduction;
 
+        UpdateCinderHalo(hero, t);
+
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
         if (!Mathf.Approximately(scale, lastScale))
@@ -96,6 +105,55 @@ public class HeroStateCardEffects : MonoBehaviour
             lastScale = scale;
             hero.transform.localScale = Vector3.one * scale;
         }
+    }
+
+    // Cinder Halo: sincroniza as chamas com o nível e incendeia quem toca uma chama. A mesma chama não
+    // reaplica no mesmo monstro antes de cinderReapplyInterval (relógio da run: para na pausa).
+    private void UpdateCinderHalo(HeroController hero, RunSettings t)
+    {
+        int count = CinderHaloRules.FlameCount(Mathf.RoundToInt(S(CardStat.CinderHalo)));
+        if (orbit == null || orbit.gameObject != hero.gameObject)
+        {
+            if (count == 0 && hero.GetComponent<OrbitingEffects>() == null) return;
+            orbit = hero.GetComponent<OrbitingEffects>();
+            if (orbit == null) orbit = hero.gameObject.AddComponent<OrbitingEffects>();
+        }
+        if (orbit.Flames.Count != count) orbit.SetCount(count);
+        if (count == 0) { cinderTouches.Clear(); return; }
+
+        float now = CardRunState.RunSeconds;
+        for (int i = cinderTouches.Count - 1; i >= 0; i--)
+        {
+            if (cinderTouches[i].until > now && cinderTouches[i].enemy != null) continue;
+            cinderTouches[i] = cinderTouches[cinderTouches.Count - 1];
+            cinderTouches.RemoveAt(cinderTouches.Count - 1);
+        }
+
+        float dps = hero.EffectsBaseDamage * t.cinderBurnDamagePerSecondFactor;
+        var flames = orbit.Flames;
+        for (int f = 0; f < flames.Count; f++)
+        {
+            if (flames[f] == null) continue;
+            int n = Physics2D.OverlapCircle(flames[f].position, t.cinderTouchRadius, ContactFilter2D.noFilter, cinderBuffer);
+            if (n == 0) continue;
+            EnemyController.CollectDistinct(cinderBuffer, n, cinderHits);
+            for (int k = 0; k < cinderHits.Count; k++)
+            {
+                var enemy = cinderHits[k];
+                if (enemy == null || enemy.IsDead || CinderTouched(f, enemy)) continue;
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status == null) continue;
+                status.ApplyStatusEffect(StatusEffectType.Fire, t.cinderBurnDuration, dps);
+                cinderTouches.Add(new CinderTouch { flame = f, enemy = enemy, until = now + t.cinderReapplyInterval });
+            }
+        }
+    }
+
+    private static bool CinderTouched(int flame, EnemyController enemy)
+    {
+        for (int i = 0; i < cinderTouches.Count; i++)
+            if (cinderTouches[i].flame == flame && cinderTouches[i].enemy == enemy) return true;
+        return false;
     }
 
     private static void Decay(ref float timer, float dt) { if (timer > 0f) timer = Mathf.Max(0f, timer - dt); }

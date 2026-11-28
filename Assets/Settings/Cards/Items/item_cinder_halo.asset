@@ -10,16 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
-  m_Name: item_ironroot_core
+  m_Name: item_cinder_halo
   m_EditorClassIdentifier: Core::CardDefinition
-  id: item_ironroot_core
+  id: item_cinder_halo
   kind: 0
-  title: Ironroot Core
-  description: +{1} max HP. No other effect
+  title: Cinder Halo
+  description: 'Flames orbit around you. Enemies they touch catch Fire, burning for
+    {0} of your damage per second
+
+    +{1} max HP'
   icon: {fileID: -784287617, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
-  stat: 6
-  valuePerLevel: 0
+  stat: 74
+  valuePerLevel: 1
   maxLevel: 5
   baseValue: 0
   healthPerLevel: 0.2
