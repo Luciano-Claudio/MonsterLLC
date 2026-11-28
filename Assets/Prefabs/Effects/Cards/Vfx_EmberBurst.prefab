@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7548649449426891349}
   - component: {fileID: 5015420119446869355}
   - component: {fileID: 7152914513427549437}
+  - component: {fileID: 5205445383584723349}
   m_Layer: 0
   m_Name: Vfx_EmberBurst
   m_TagString: Untagged
@@ -114,3 +115,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5205445383584723349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3016674576042854502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf5f9b175c8ca6499e2e7c0596af1e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VfxAnimationEventSink

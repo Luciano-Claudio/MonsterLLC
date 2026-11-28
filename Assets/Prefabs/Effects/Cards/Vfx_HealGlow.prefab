@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8503652712717730147}
   - component: {fileID: 8153933993131083673}
   - component: {fileID: 16460673101757272}
+  - component: {fileID: 1678925483967237799}
   m_Layer: 0
   m_Name: Vfx_HealGlow
   m_TagString: Untagged
@@ -114,3 +115,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1678925483967237799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4105433706692280009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cf5f9b175c8ca6499e2e7c0596af1e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VfxAnimationEventSink
