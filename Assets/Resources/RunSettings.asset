@@ -157,6 +157,9 @@ MonoBehaviour:
   survivorCap: 0.5
   goldenMomentumBonus: 0.2
   goldenMomentumDuration: 2
+  goldenPulseEvery: 50
+  goldenPulseRadius: 6
+  goldenPulseMaxTargets: 10
   dangerousXpBonus: 0.3
   dangerousDamageTaken: 0.15
   scarPerStack: 0.03
@@ -166,9 +169,12 @@ MonoBehaviour:
   unbrokenShield: 0.2
   unbrokenDuration: 8
   adrenalineThreshold: 0.25
-  adrenalineBonus: 0.3
-  adrenalineDuration: 3
-  adrenalineCooldown: 10
+  adrenalineBonus: 0.4
+  adrenalineDuration: 4
+  adrenalineCooldown: 20
+  adrenalineShockRadius: 3
+  adrenalineStunDuration: 1.5
+  adrenalineKnockbackForce: 4
   warriorsHeal: 0.25
   warriorsShield: 0.15
   warriorsDuration: 10

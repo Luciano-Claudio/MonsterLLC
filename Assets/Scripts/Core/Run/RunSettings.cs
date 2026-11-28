@@ -186,6 +186,9 @@ public class RunSettings : ScriptableObject
     public float survivorCap = 0.50f; // 🔢
     public float goldenMomentumBonus = 0.20f; // 🔢
     public float goldenMomentumDuration = 2f; // 🔢
+    public int goldenPulseEvery = 50; // 🔢 coletas (1 por coleta, nunca o valor em gold)
+    public float goldenPulseRadius = 6f; // 🔢
+    public int goldenPulseMaxTargets = 10; // 🔢 monstro marcado solta 1 moeda garantida ao morrer
     public float dangerousXpBonus = 0.30f; // 🔢 Dangerous Bargain
     public float dangerousDamageTaken = 0.15f; // 🔢
     public float scarPerStack = 0.03f; // 🔢 Scars of Battle
@@ -195,9 +198,12 @@ public class RunSettings : ScriptableObject
     public float unbrokenShield = 0.20f; // 🔢 fração da vida máxima
     public float unbrokenDuration = 8f; // 🔢
     public float adrenalineThreshold = 0.25f; // 🔢
-    public float adrenalineBonus = 0.30f; // 🔢
-    public float adrenalineDuration = 3f; // 🔢
-    public float adrenalineCooldown = 10f; // 🔢
+    public float adrenalineBonus = 0.40f; // 🔢
+    public float adrenalineDuration = 4f; // 🔢
+    public float adrenalineCooldown = 20f; // 🔢
+    public float adrenalineShockRadius = 3f; // 🔢 onda de choque: monstros neste raio
+    public float adrenalineStunDuration = 1.5f; // 🔢 (boss: metade)
+    public float adrenalineKnockbackForce = 4f; // 🔢 igual ao knockback padrão do golpe do Barbarian
     public float warriorsHeal = 0.25f; // 🔢 Warrior's Feast
     public float warriorsShield = 0.15f; // 🔢
     public float warriorsDuration = 10f; // 🔢

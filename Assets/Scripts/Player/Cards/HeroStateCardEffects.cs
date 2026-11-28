@@ -172,6 +172,18 @@ public class HeroStateCardEffects : MonoBehaviour
         {
             CardRunState.AdrenalineRemaining = t.adrenalineDuration;
             CardRunState.AdrenalineCooldown = t.adrenalineCooldown;
+            // Onda de choque (efeitos das cartas, 2026-11-27): empurra e dá Stun nos monstros perto (boss: metade).
+            Vector2 center = hero.transform.position;
+            CardVfx.Play(t.vfxShockwave, center);
+            CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
+            for (int i = 0; i < nearby.Count; i++)
+            {
+                var enemy = nearby[i];
+                Vector2 away = (Vector2)enemy.transform.position - center;
+                enemy.ApplyKnockback(away.sqrMagnitude > 0.0001f ? away : Vector2.right, t.adrenalineKnockbackForce);
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, t.adrenalineStunDuration * (enemy.IsBoss ? 0.5f : 1f), 0f);
+            }
         }
 
         float thorns = S(CardStat.ThornSpikes);
@@ -210,12 +222,27 @@ public class HeroStateCardEffects : MonoBehaviour
         if (S(CardStat.SpiritLink) > 0f) hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
     }
 
-    private static void HandleGoldCoinCollected(int gold) => HandleXpCollected(gold);
+    private static void HandleGoldCoinCollected(int gold) => HandleXpCollected(1);
     private static void HandleLootCollected() => HandleXpCollected(1);
 
-    // Golden Momentum: qualquer loot coletado (gema de XP ou moeda de gold).
+    // Golden Momentum: qualquer loot coletado (gema de XP, moeda, saco, item, dado) — velocidade, e a cada
+    // goldenPulseEvery coletas (1 por coleta) um pulso dourado marca os monstros perto: marcado solta 1 moeda.
     private static void HandleXpCollected(int xp)
     {
-        if (S(CardStat.GoldenMomentum) > 0f) CardRunState.SpeedBuffRemaining = RunSettings.Current.goldenMomentumDuration;
+        if (S(CardStat.GoldenMomentum) <= 0f) return;
+        var t = RunSettings.Current;
+        CardRunState.SpeedBuffRemaining = t.goldenMomentumDuration;
+        CardRunState.GoldenPickups++;
+        if (CardRunState.GoldenPickups % Mathf.Max(1, t.goldenPulseEvery) != 0) return;
+        var hero = HeroController.Instance;
+        if (hero == null) return;
+        CardEffectsUtil.Nearby(hero.transform.position, t.goldenPulseRadius, null, nearby);
+        int marked = 0;
+        for (int i = 0; i < nearby.Count && marked < t.goldenPulseMaxTargets; i++)
+        {
+            if (EnemyMarkDisplay.Has(nearby[i], EnemyMark.Gold)) continue;
+            EnemyMarkDisplay.Set(nearby[i], EnemyMark.Gold, 0f);
+            marked++;
+        }
     }
 }

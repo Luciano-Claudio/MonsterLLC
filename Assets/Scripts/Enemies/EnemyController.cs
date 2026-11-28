@@ -1676,6 +1676,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // Gold permanente: cada monstro (bosses também) tem goldDropChance de soltar 1 moeda.
         if (PermanentGold.RollsDrop(settings.goldDropChance, Random.value))
             pool.SpawnGold(origin + Random.insideUnitCircle * 0.3f, settings.goldPerCoin);
+        // Golden Momentum: marcado pelo pulso dourado solta 1 moeda garantida, além do sorteio normal.
+        if (EnemyMarkDisplay.Has(this, EnemyMark.Gold))
+            pool.SpawnGold(origin + Random.insideUnitCircle * 0.3f, settings.goldPerCoin);
         // Loja permanente: Gold Bag (boss e mini boss, sempre), Stat Item (só boss) e Reroll_Dice (todos).
         bool bossOrMini = isBoss || IsMiniBoss;
         int luck = PermanentBonuses.LuckLevel;
