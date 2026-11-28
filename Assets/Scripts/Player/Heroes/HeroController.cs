@@ -1199,6 +1199,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             stats.health = EffectiveMaxHealth * Mathf.Min(1f, ember);
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
             CardVfx.Play(RunSettings.Current.vfxEmberBurst, transform.position); // explosão de fogo em volta do herói
+            if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco
         }
 
         // Loja permanente — Ressurreição: 1x por run, depois do Last Ember (só se ele não salvou): volta
@@ -1208,6 +1209,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             CardRunState.RevivalUsed = true;
             stats.health = EffectiveMaxHealth * RevivalHealthPercent;
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
+            if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco
         }
 
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);

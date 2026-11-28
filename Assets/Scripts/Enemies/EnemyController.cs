@@ -423,6 +423,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         SetMoveDirection(Vector2.down); // direção padrão — sem isso, MoveX/MoveY ficam em (0,0) até o primeiro Move(), deixando o Blend Tree de Idle indefinido por alguns frames
         statusEffectController = GetComponent<StatusEffectController>(); // pode não existir em prefabs placeholder
         if (statusEffectController != null) statusEffectController.UseHeroDotModifiers = true; // catálogo de cartas: DOT do herói neste inimigo recebe as cartas
+        BindCrowdControlLimit();
         isFrontCutter = Random.value < frontCutterChance; // sorteado 1x por instância — fixo pela vida do monstro, não reavaliado a cada frame
 
         ai = GetComponent<IAstarAI>();
@@ -1523,6 +1524,14 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     // Paralisia total do monstro: Oração/Stun (StatusEffectController.IsIncapacitated) e, desde o Frostbite
     // Charm (2026-11-27), Ice congela o monstro. No herói o Ice continua sendo só lentidão (HeroController).
+    // Boss e mini-boss ganham imunidade a controle depois de 3 seguidos (StatusEffectController). Lido na hora
+    // (isBoss/IsMiniBoss podem ser definidos depois do Awake, no spawn).
+    public void BindCrowdControlLimit()
+    {
+        var s = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
+        if (s != null) s.CrowdControlLimited = () => isBoss || IsMiniBoss;
+    }
+
     public bool IsIncapacitated
     {
         get

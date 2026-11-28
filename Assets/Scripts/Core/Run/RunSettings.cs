@@ -254,6 +254,11 @@ public class RunSettings : ScriptableObject
     public RuntimeAnimatorController markGoldController; // Status_Gold.controller (loop)
     public Sprite markTrophySprite; // 1º quadro do Word of Pain (parado)
 
+    [Header("Imunidade a controle do boss (boss e mini-boss)")]
+    public int bossCcMaxCount = 3; // 🔢 controles (congelar, Stun...) seguidos...
+    public float bossCcWindow = 5f; // 🔢 ...dentro destes segundos...
+    public float bossCcImmunity = 5f; // 🔢 ...deixam o boss imune a controle por estes segundos
+
     [Header("Frostbite Charm (acertos congelam)")]
     public float frostDuration = 1f; // 🔢 segundos de Ice no monstro
     public float frostBossFactor = 0.5f; // 🔢 bosses congelam esta fração do tempo

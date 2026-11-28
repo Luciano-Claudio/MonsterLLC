@@ -215,6 +215,9 @@ MonoBehaviour:
   markOffsetY: 0.6
   markGoldController: {fileID: 9100000, guid: 39bee84f5119847418b4c94becd9c8bf, type: 2}
   markTrophySprite: {fileID: 8772351460826959495, guid: e42cbca1dbc750a40beb51d62565d4db, type: 3}
+  bossCcMaxCount: 3
+  bossCcWindow: 5
+  bossCcImmunity: 5
   frostDuration: 1
   frostBossFactor: 0.5
   runGoldEnabled: 0

@@ -213,8 +213,30 @@ public class StatusEffectController : MonoBehaviour
     {
         activeEffects.Clear();
         isFlashing = false;
+        ResetTint();
         UpdateVisual();
     }
+
+    // Herói reviveu (Last Ember / Ressurreição): o Status volta ao branco — garante que um flash tingido
+    // (Heal azul do Survivor's Legacy) nunca fica preso (pedido do usuário, 2026-11-28).
+    public void ResetTint()
+    {
+        RestoreTint();
+        var sr = statusAnimator != null ? statusAnimator.GetComponent<SpriteRenderer>() : null;
+        if (sr != null) sr.color = Color.white;
+    }
+
+    // Imunidade a controle do boss (pedido do usuário, 2026-11-28): o dono diz se vale (EnemyController:
+    // boss e mini-boss). 3 controles em pouco tempo -> imune a controle por alguns segundos (RunSettings).
+    public System.Func<bool> CrowdControlLimited { get; set; }
+    private readonly CrowdControlTracker crowdControl = new CrowdControlTracker();
+    private float clock; // tempo do dono rodando (Tick só corre com o jogo ativo)
+
+    public bool IsCrowdControlImmune => CrowdControlLimited != null && CrowdControlLimited() && crowdControl.IsImmune(clock);
+
+    public static bool IsCrowdControl(StatusEffectType type) =>
+        type == StatusEffectType.Stun || type == StatusEffectType.Ice || type == StatusEffectType.WordOfPain
+        || type == StatusEffectType.Sleep || type == StatusEffectType.Petrification || type == StatusEffectType.Fear;
 
     // Chamado por quem aplica o efeito (ex.: MageFireball, no tick da área de fogo no chão).
     // Reaplicar o mesmo tipo só reseta a duração/dano da instância existente — não empilha
@@ -231,6 +253,11 @@ public class StatusEffectController : MonoBehaviour
     public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond)
     {
         if (IsImmuneTo(type)) return;
+        if (IsCrowdControl(type) && CrowdControlLimited != null && CrowdControlLimited())
+        {
+            var s = RunSettings.Current;
+            if (!crowdControl.TryApply(clock, s.bossCcMaxCount, s.bossCcWindow, s.bossCcImmunity)) return;
+        }
 
         bool heroDot = UseHeroDotModifiers && DealsDamage(damagePerSecond);
         int maxStacks = heroDot ? DotModifiers.MaxStacks : 1;
@@ -248,6 +275,7 @@ public class StatusEffectController : MonoBehaviour
     // dano em cima de quem já está morto.
     public void Tick(float deltaTime)
     {
+        clock += deltaTime;
         if (isFlashing)
         {
             flashRemaining -= deltaTime;
