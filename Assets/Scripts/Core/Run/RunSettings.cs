@@ -228,6 +228,11 @@ public class RunSettings : ScriptableObject
     public float cinderTouchRadius = 0.5f; // 🔢 distância chama-monstro que conta como toque
     public float cinderReapplyInterval = 0.5f; // 🔢 mesma chama não reaplica no mesmo monstro antes disto
 
+    [Header("Marcas acima do monstro (Golden Momentum / Trophy Hunter)")]
+    public float markOffsetY = 0.6f; // 🔢 acima do filho Status
+    public RuntimeAnimatorController markGoldController; // Status_Gold.controller (loop)
+    public Sprite markTrophySprite; // 1º quadro do Word of Pain (parado)
+
     [Header("Frostbite Charm (acertos congelam)")]
     public float frostDuration = 1f; // 🔢 segundos de Ice no monstro
     public float frostBossFactor = 0.5f; // 🔢 bosses congelam esta fração do tempo

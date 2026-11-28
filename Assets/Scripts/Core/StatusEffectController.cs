@@ -70,6 +70,9 @@ public class StatusEffectController : MonoBehaviour
     // MageFireball consulta IsImmuneTo antes de aplicar o tick do rastro no chão).
     [SerializeField] private StatusEffectType[] immunities = new StatusEffectType[0]; // nunca nulo (AddComponent em runtime/teste não passa pela serialização)
 
+    // Filho "Status" (onde o efeito aparece) — a área de marcas das cartas fica logo acima dele.
+    public Transform StatusAnchor => statusAnimator != null ? statusAnimator.transform : null;
+
     public bool IsImmuneTo(StatusEffectType type) => immunities != null && System.Array.IndexOf(immunities, type) >= 0;
 
     // Consultado por quem precisa saber "esse efeito está rolando agora" sem ser dono dele

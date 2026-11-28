@@ -1572,6 +1572,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         GameEvents.EnemyKilled(energyReward, isBoss);
         if (GrantsXp) DropXpGems(); // etapas 1+2 — gemas de XP no chão (no lugar do XP direto do D9.6b)
         GameEvents.EnemyKilledDetailed(gameObject.name, isBoss, directHitsThisLife, dotTicksThisLife, stats.maxHealth, energyReward, transform.position);
+        EnemyMarkDisplay.ClearAll(this); // marcas das cartas somem na morte (depois do drop, que lê a marca Gold)
     }
 
     // Chamado por um Animation Event no último frame do clipe "die" — a animação é a
