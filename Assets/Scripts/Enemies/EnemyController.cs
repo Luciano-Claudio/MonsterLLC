@@ -1298,6 +1298,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
+        // Dano que não é acerto direto (DoT, área, terremoto, explosão): cartas que reagem a qualquer dano.
+        if (!HeroDamage.InDirectHit && amount > 0f && !HealthSystem.IsDead(stats.health)) OnDamagedByEffect?.Invoke(this);
         GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: false, isDirectPlayerHit);
 
         if (HealthSystem.IsDead(stats.health))
@@ -1526,6 +1528,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // Charm (2026-11-27), Ice congela o monstro. No herói o Ice continua sendo só lentidão (HeroController).
     // Boss e mini-boss ganham imunidade a controle depois de 3 seguidos (StatusEffectController). Lido na hora
     // (isBoss/IsMiniBoss podem ser definidos depois do Awake, no spawn).
+    public static event System.Action<EnemyController> OnDamagedByEffect;
+
     public void BindCrowdControlLimit()
     {
         var s = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();

@@ -23,6 +23,7 @@ public class HitCardEffects : MonoBehaviour
         GameEvents.OnEnemyKilledDetailed += HandleKill;
         GameEvents.OnDamageTaken += HandleDamageTaken;
         GameEvents.OnMiniBossKilled += HandleMiniBossKilled;
+        EnemyController.OnDamagedByEffect += HandleDamagedByEffect;
     }
 
     private void OnDisable()
@@ -34,6 +35,7 @@ public class HitCardEffects : MonoBehaviour
         GameEvents.OnEnemyKilledDetailed -= HandleKill;
         GameEvents.OnDamageTaken -= HandleDamageTaken;
         GameEvents.OnMiniBossKilled -= HandleMiniBossKilled;
+        EnemyController.OnDamagedByEffect -= HandleDamagedByEffect;
     }
 
     private void Update()
@@ -94,13 +96,9 @@ public class HitCardEffects : MonoBehaviour
 
         if (CardRunState.InEcho) return;
 
-        // Frostbite Charm — só acerto direto. Tick da chama do Mage: chance proporcional ao pedaço do ciclo.
-        float frost = S(CardStat.Frostbite);
-        if (frost > 0f && hit.target != null && !hit.target.IsDead && Random.value < frost * (hit.flameTick ? hit.hitWeight : 1f))
-        {
-            var status = hit.target.GetComponent<StatusEffectController>();
-            if (status != null) status.ApplyStatusEffect(StatusEffectType.Ice, t.frostDuration * (hit.target.IsBoss ? t.frostBossFactor : 1f), 0f);
-        }
+        // Frostbite Charm — acerto direto (o dano de efeito chega por HandleDamagedByEffect). Tick da chama do
+        // Mage: chance proporcional ao pedaço do ciclo.
+        TryFreeze(hit.target, hit.flameTick ? hit.hitWeight : 1f);
 
         // Echo Fang — a cada N acertos inteiros do primário (no Mage, conta por ciclo em HandleFlameCycle).
         float echo = S(CardStat.EchoFang);
@@ -228,6 +226,19 @@ public class HitCardEffects : MonoBehaviour
     }
 
     private static void HandleMiniBossKilled() => CardRunState.MiniBossesKilled++;
+
+    // Frostbite Charm (pedido do usuário, 2026-11-28): DoT, terremoto, áreas e explosões também congelam.
+    private static void HandleDamagedByEffect(EnemyController target) => TryFreeze(target, 1f);
+
+    private static void TryFreeze(EnemyController target, float weight)
+    {
+        var t = RunSettings.Current;
+        float frost = FrostbiteRules.Chance(Mathf.RoundToInt(S(CardStat.Frostbite)), t.frostChanceByLevel);
+        if (frost <= 0f || target == null || target.IsDead || Random.value >= frost * weight) return;
+        var status = target.GetComponent<StatusEffectController>();
+        if (status == null) return;
+        status.ApplyStatusEffect(StatusEffectType.Ice, t.frostDuration * (target.IsBoss ? t.frostBossFactor : 1f), 0f);
+    }
 
     // Dano recebido pelo herói zera a sequência do Unbroken.
     private static void HandleDamageTaken(Vector3 position, float amount, bool isPlayer, bool isDirectPlayerHit)

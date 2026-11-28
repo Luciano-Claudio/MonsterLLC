@@ -260,6 +260,7 @@ public class RunSettings : ScriptableObject
     public float bossCcImmunity = 5f; // 🔢 ...deixam o boss imune a controle por estes segundos
 
     [Header("Frostbite Charm (acertos congelam)")]
+    public float[] frostChanceByLevel = { 0.05f, 0.08f, 0.12f, 0.16f, 0.20f }; // 🔢 chance de congelar nos níveis 1..5
     public float frostDuration = 1f; // 🔢 segundos de Ice no monstro
     public float frostBossFactor = 0.5f; // 🔢 bosses congelam esta fração do tempo
 

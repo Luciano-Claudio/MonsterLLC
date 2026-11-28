@@ -59,7 +59,7 @@ public class CardSlotUI : MonoBehaviour
     private static string ValueText(CardDefinition d, int currentLevel)
     {
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
-        if (d.stat == CardStat.Frostbite) return $"{(d.baseValue + d.valuePerLevel * (currentLevel + 1)) * 100f:0.#}%"; // chance total no próximo nível
+        if (d.stat == CardStat.Frostbite) return $"{FrostbiteRules.Chance(currentLevel + 1, RunSettings.Current.frostChanceByLevel) * 100f:0}%"; // chance do próximo nível (tabela)
         if (d.stat == CardStat.CinderHalo) return $"{RunSettings.Current.cinderBurnDamagePerSecondFactor * 100f:0.#}%"; // queimadura das chamas
         if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}"; // etapa 4
         float percent = d.Multiplicative ? (d.valuePerLevel - 1f) * 100f

@@ -15,16 +15,16 @@ MonoBehaviour:
   id: item_frostbite_charm
   kind: 0
   title: Frostbite Charm
-  description: 'Direct hits have {0} chance to freeze the enemy for 1s (bosses: 0.5s)
+  description: 'Hits and damage over time (DoTs, areas, explosions) have {0} chance
+    to freeze the enemy for 1s (bosses: 0.5s)
 
-    +{1}
-    max HP'
-  icon: {fileID: 0}
+    +{1} max HP'
+  icon: {fileID: -1892187497, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 0
   stat: 75
-  valuePerLevel: 0.02
+  valuePerLevel: 1
   maxLevel: 5
-  baseValue: 0.02
+  baseValue: 0
   healthPerLevel: 0.1
   heroId: 
   requiredTags: 0

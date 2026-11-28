@@ -21,6 +21,10 @@ public static class HeroDamage
 {
     public static event System.Action<HeroHit> OnDirectHit;
 
+    // Verdadeiro durante o TakeDamage de um acerto direto: o EnemyController sabe que esse dano já passa pelas
+    // cartas de acerto (OnDirectHit) e não avisa de novo como "dano de efeito" (Frostbite Charm, 2026-11-28).
+    public static bool InDirectHit { get; private set; }
+
     // Começo de um ataque primário (golpe do Barbarian, disparo do Ranger, ciclo da chama do Mage): os
     // bônus guardados de "próximo primário" (Relentless Momentum, Crowd Breaker) passam a valer para os
     // acertos DESTE ataque, e a contagem de alvos recomeça.
@@ -76,7 +80,9 @@ public static class HeroDamage
         }
 
         float before = target.stats.health;
-        target.TakeDamage(damage, isDirectPlayerHit: juice);
+        InDirectHit = true;
+        try { target.TakeDamage(damage, isDirectPlayerHit: juice); }
+        finally { InDirectHit = false; }
         hit.damage = damage;
         hit.killed = target.IsDead || HealthSystem.IsDead(target.stats.health);
         hit.overkill = hit.killed && !pierce ? Mathf.Max(0f, damage - before) : 0f;
