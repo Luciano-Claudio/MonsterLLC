@@ -14,6 +14,7 @@ public struct HeroHit
     public float overkill;  // dano além da vida que o alvo tinha (0 em projéteis com reserva de perfuração)
     public float hitWeight; // 1 = acerto inteiro; tick da chama do Mage = intervalo / ciclo
     public bool flameTick;  // tick da chama do Mage: conta por CICLO (OnFlameCycle), nunca como acerto inteiro
+    public bool executed;   // Executioner's Mark aplicou o bônus (alvo abaixo do limite antes do golpe)
 }
 
 public static class HeroDamage
@@ -60,6 +61,8 @@ public static class HeroDamage
         float damage = baseDamage;
         if (!raw)
         {
+            hit.executed = cards.Sum(CardAbility.None, CardStat.ExecuteBonus) > 0f && target.stats.maxHealth > 0f
+                && target.stats.health / target.stats.maxHealth < t.executeThreshold;
             damage *= HeroDamageRules.SelfMultiplier(BuildSelf(ability, t), t)
                 * HeroDamageRules.TargetMultiplier(BuildTarget(target, ability, t), BuildCards(t), t);
             if (ability == CardAbility.Primary)

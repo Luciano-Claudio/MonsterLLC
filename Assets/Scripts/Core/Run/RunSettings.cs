@@ -222,6 +222,11 @@ public class RunSettings : ScriptableObject
     public GameObject vfxShockwave; // Adrenaline Rush
     public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
 
+    public float healGlowMinInterval = 2f; // 🔢 brilho de cura: no máximo 1 a cada isto (e nunca 2 ao mesmo tempo)
+    public float executeVfxInterval = 1f; // 🔢 raio do Executioner's Mark: no máximo 1 por monstro a cada isto
+    public float soulDropFlightSeconds = 0.4f; // 🔢 gotinha do Soul Furnace até o herói
+    public float plagueVfxSeconds = 0.5f; // 🔢 status do DoT espalhado (Plague Herald) no vizinho
+
     [Header("Cinder Halo (chamas orbitando que incendeiam)")]
     public float cinderBurnDamagePerSecondFactor = 0.5f; // 🔢 dps do Fire = EffectsBaseDamage x isto
     public float cinderBurnDuration = 3f; // 🔢

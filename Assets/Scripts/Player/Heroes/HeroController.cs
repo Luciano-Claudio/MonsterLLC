@@ -117,7 +117,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     }
 
     // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...).
-    public void HealFromCard(float amount) { if (amount > 0f) Heal(amount); }
+    // Cura de carta de verdade (> 0) mostra o brilho de cura (efeitos das cartas, 2026-11-27).
+    public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealGlow(this, Heal(amount)); }
 
     // Catálogo de cartas — tira tempo da recarga do Shift (Relentless Casting).
     public void ReduceShiftCooldown(float seconds) => secondaryAbilityCooldown?.ReduceTimeRemaining(seconds);
@@ -1197,6 +1198,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             CardRunState.LastEmberTime = CardRunState.RunSeconds;
             stats.health = EffectiveMaxHealth * Mathf.Min(1f, ember);
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
+            CardVfx.Play(RunSettings.Current.vfxEmberBurst, transform.position); // explosão de fogo em volta do herói
         }
 
         // Loja permanente — Ressurreição: 1x por run, depois do Last Ember (só se ele não salvou): volta
@@ -1344,6 +1346,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         hpRegenTextElapsed = 0f;
 
         if (healed > 0f) GameEvents.HealReceived(GetFloatingTextSpawnPosition(), healed);
+        if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealGlow(this, healed); // Everliving Heart
     }
 
     // Etapa 3 — dano base dos efeitos de item (Blast Charm): o do ataque primário com os bônus de

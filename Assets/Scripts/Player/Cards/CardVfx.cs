@@ -9,7 +9,7 @@ public static class CardVfx
     private static readonly Dictionary<GameObject, float> clipLength = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ClearCache() => clipLength.Clear();
+    private static void ClearCache() { clipLength.Clear(); statusHash.Clear(); healGlow = null; }
 
     // lifetime <= 0: dura o 1º clipe do Animator. float.PositiveInfinity: fica até Stop (efeitos em loop).
     // follow != null: vira filho dele, na posição local zero (acompanha o herói/monstro).
@@ -25,6 +25,41 @@ public static class CardVfx
     }
 
     public static void Stop(GameObject effect) => HeroProjectilePool.Release(effect);
+
+    // Um estado do Status.controller (Fire, Poison, Shock...) solto num ponto, pelo prefab vfxStatusClip.
+    private static readonly Dictionary<StatusEffectType, int> statusHash = new();
+    public static GameObject PlayStatus(StatusEffectType type, Vector3 position, Transform follow, float lifetime)
+    {
+        var go = Play(RunSettings.Current.vfxStatusClip, position, follow, lifetime);
+        if (go == null) return null;
+        if (!statusHash.TryGetValue(type, out int hash)) statusHash[type] = hash = Animator.StringToHash(type.ToString());
+        var animator = go.GetComponent<Animator>();
+        if (animator != null) animator.Play(hash, 0, 0f);
+        return go;
+    }
+
+    // Brilho de cura (oração do Cleric) no herói — só quando a cura foi de verdade (> 0); no máximo 1 a cada
+    // healGlowMinInterval e nunca 2 ao mesmo tempo (o clipe é mais longo que o intervalo).
+    private static GameObject healGlow;
+    public static void HealGlow(HeroController hero, float healed)
+    {
+        if (hero == null || healed <= 0f) return;
+        var t = RunSettings.Current;
+        if (CardRunState.RunSeconds < CardRunState.HealGlowReadyAt) return;
+        if (healGlow != null && healGlow.activeSelf && healGlow.transform.parent == hero.transform) return;
+        CardRunState.HealGlowReadyAt = CardRunState.RunSeconds + t.healGlowMinInterval;
+        healGlow = Play(t.vfxHealGlow, hero.transform.position, hero.transform);
+    }
+
+    // Gotinha (Soul Furnace) que voa do ponto até o herói e some ao chegar.
+    public static void SoulDrop(Vector3 from, Transform hero)
+    {
+        var t = RunSettings.Current;
+        var go = Play(t.vfxSoulDrop, from, null, t.soulDropFlightSeconds + 0.05f);
+        if (go == null || hero == null) return;
+        if (!go.TryGetComponent(out FlyToTarget fly)) fly = go.AddComponent<FlyToTarget>();
+        fly.Fly(from, hero, t.soulDropFlightSeconds);
+    }
 
     private static float ClipLength(GameObject prefab)
     {

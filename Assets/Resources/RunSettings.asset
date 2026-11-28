@@ -188,6 +188,10 @@ MonoBehaviour:
   vfxSoulDrop: {fileID: 4488093919096185356, guid: d957152d1735721408842762d5a2ed0b, type: 3}
   vfxShockwave: {fileID: 5231948518846249557, guid: 867ff0b1f753ef14d955abe27a102078, type: 3}
   vfxStatusClip: {fileID: 2052667697006998985, guid: 82578002f74355f4e813a4b3d590968b, type: 3}
+  healGlowMinInterval: 2
+  executeVfxInterval: 1
+  soulDropFlightSeconds: 0.4
+  plagueVfxSeconds: 0.5
   cinderBurnDamagePerSecondFactor: 0.5
   cinderBurnDuration: 3
   cinderTouchRadius: 0.5

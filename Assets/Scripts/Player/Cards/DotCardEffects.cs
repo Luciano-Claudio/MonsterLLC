@@ -49,7 +49,10 @@ public class DotCardEffects : MonoBehaviour
         CardRunState.DotTicks++;
         float explosion = cards.Sum(CardAbility.None, CardStat.DotExplosion);
         if (explosion > 0f && status != null && CardRunState.DotTicks % Mathf.Max(1, t.dotExplosionEveryTicks) == 0)
+        {
+            CardVfx.Play(t.vfxDotExplosion, status.transform.position);
             CardEffectsUtil.Explode(status.transform.position, t.dotExplosionRadius, PrimaryDamage() * explosion, status.GetComponent<EnemyController>());
+        }
         if (cards.Sum(CardAbility.None, CardStat.AfflictionHarvest) > 0f && CardRunState.DotTicks % Mathf.Max(1, t.afflictionHarvestEvery) == 0
             && HeroController.Instance != null)
             HeroController.Instance.AddUltimateEnergyPercent(t.afflictionHarvestEnergyPercent);
@@ -74,6 +77,8 @@ public class DotCardEffects : MonoBehaviour
                 // dps já tem os bônus da 1ª aplicação; repassa sem aplicar o bônus de dano de novo.
                 foreach (var s in strongest)
                     other.ApplyStatusEffect(s.type, s.baseDuration, s.damagePerSecond / Mathf.Max(0.0001f, DotModifiers.DamageMultiplier));
+                // O DoT "pula" para o vizinho: o status espalhado aparece nele por um instante.
+                if (strongest.Count > 0) CardVfx.PlayStatus(strongest[0].type, other.transform.position, other.transform, t.plagueVfxSeconds);
                 targets++;
             }
         }
