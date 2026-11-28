@@ -228,6 +228,10 @@ public class RunSettings : ScriptableObject
     public float cinderTouchRadius = 0.5f; // 🔢 distância chama-monstro que conta como toque
     public float cinderReapplyInterval = 0.5f; // 🔢 mesma chama não reaplica no mesmo monstro antes disto
 
+    [Header("Frostbite Charm (acertos congelam)")]
+    public float frostDuration = 1f; // 🔢 segundos de Ice no monstro
+    public float frostBossFactor = 0.5f; // 🔢 bosses congelam esta fração do tempo
+
     [Header("Sistemas fora da run (etapa 3 religa baú/vendedor dando cartas)")]
     [Tooltip("Gold por kill/sobrevivência dentro da run. Não existe mais gold na run (etapas 1+2).")]
     public bool runGoldEnabled = false;

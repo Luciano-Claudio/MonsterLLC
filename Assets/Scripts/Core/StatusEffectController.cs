@@ -268,6 +268,8 @@ public class StatusEffectController : MonoBehaviour
         // Stun logo abaixo da Oração (D9.1): incapacitação é o feedback mais importante — um
         // monstro envenenado e stunado mostra o Stun, não o Poison.
         else if (IsEffectActive(StatusEffectType.Stun)) stateName = StatusEffectType.Stun.ToString();
+        // Ice logo abaixo do Stun (Frostbite Charm, 2026-11-27): monstro congelado mostra o gelo.
+        else if (IsEffectActive(StatusEffectType.Ice)) stateName = StatusEffectType.Ice.ToString();
         else stateName = activeEffects.Count > 0 ? activeEffects[0].type.ToString() : "Empty";
 
         if (stateName == currentVisualState) return;

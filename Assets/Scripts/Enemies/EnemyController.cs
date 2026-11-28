@@ -672,7 +672,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // enquanto o Efeito durar, sem risco de desincronizar com o fim dele. Dano/outros
         // Efeitos Nocivos continuam normais (Tick() acima já rodou antes desse return).
         // D9.1: Stun (Ultimate do Druid Feral) usa a mesma paralisia (IsIncapacitated).
-        if (statusEffectController != null && statusEffectController.IsIncapacitated)
+        if (IsIncapacitated)
         {
             SetMoving(false); // trava o AIPath enquanto durar, mesmo critério de "parado de propósito"
             return;
@@ -1517,6 +1517,17 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // (Seção 33 também) continua à parte, é incapacitação via HeroController.SetTrapped(),
     // não dano ao longo do tempo.
     private StatusEffectController statusEffectController;
+
+    // Paralisia total do monstro: Oração/Stun (StatusEffectController.IsIncapacitated) e, desde o Frostbite
+    // Charm (2026-11-27), Ice congela o monstro. No herói o Ice continua sendo só lentidão (HeroController).
+    public bool IsIncapacitated
+    {
+        get
+        {
+            var s = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
+            return s != null && (s.IsIncapacitated || s.IsEffectActive(StatusEffectType.Ice));
+        }
+    }
 
     protected virtual void Die()
     {

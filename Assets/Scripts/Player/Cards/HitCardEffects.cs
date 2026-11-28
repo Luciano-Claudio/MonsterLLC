@@ -86,6 +86,14 @@ public class HitCardEffects : MonoBehaviour
 
         if (CardRunState.InEcho) return;
 
+        // Frostbite Charm — só acerto direto. Tick da chama do Mage: chance proporcional ao pedaço do ciclo.
+        float frost = S(CardStat.Frostbite);
+        if (frost > 0f && hit.target != null && !hit.target.IsDead && Random.value < frost * (hit.flameTick ? hit.hitWeight : 1f))
+        {
+            var status = hit.target.GetComponent<StatusEffectController>();
+            if (status != null) status.ApplyStatusEffect(StatusEffectType.Ice, t.frostDuration * (hit.target.IsBoss ? t.frostBossFactor : 1f), 0f);
+        }
+
         // Echo Fang — a cada N acertos inteiros do primário (no Mage, conta por ciclo em HandleFlameCycle).
         float echo = S(CardStat.EchoFang);
         if (echo > 0f && hit.ability == CardAbility.Primary && !hit.flameTick)
