@@ -16,6 +16,7 @@ public interface IPooledProjectile
 public static class HeroProjectilePool
 {
     private static readonly Dictionary<GameObject, Stack<GameObject>> free = new();
+    private static readonly List<IPooledProjectile> resetBuffer = new(); // GetComponents<T>() aloca array por chamada
 
     // Domain reload desligado: os estáticos sobrevivem entre Plays (a cena antiga já destruiu os objetos).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -49,7 +50,9 @@ public static class HeroProjectilePool
         if (t.parent != parent) t.SetParent(parent, false);
         t.SetPositionAndRotation(position, Quaternion.identity);
         t.localScale = prefab.transform.localScale;
-        foreach (var p in obj.GetComponents<IPooledProjectile>()) p.ResetForReuse();
+        obj.GetComponents(resetBuffer);
+        for (int i = 0; i < resetBuffer.Count; i++) resetBuffer[i].ResetForReuse();
+        resetBuffer.Clear();
         obj.SetActive(true);
         // Religar o objeto já volta o Animator ao estado inicial (com os parâmetros zerados) quando
         // keepAnimatorStateOnDisable está desligado (padrão). Rebind só se alguém ligar isso — custa ~30 us cada.

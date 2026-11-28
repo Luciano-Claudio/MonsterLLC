@@ -77,8 +77,9 @@ public class DotCardEffects : MonoBehaviour
                 // dps já tem os bônus da 1ª aplicação; repassa sem aplicar o bônus de dano de novo.
                 foreach (var s in strongest)
                     other.ApplyStatusEffect(s.type, s.baseDuration, s.damagePerSecond / Mathf.Max(0.0001f, DotModifiers.DamageMultiplier));
-                // O DoT "pula" para o vizinho: o status espalhado aparece nele por um instante.
-                if (strongest.Count > 0) CardVfx.PlayStatus(strongest[0].type, other.transform.position, other.transform, t.plagueVfxSeconds);
+                // O DoT "pula" para o vizinho: o status espalhado aparece nele por um instante. Só na posição (não
+                // filho): o vizinho costuma morrer logo e levaria o efeito junto, tirando-o da fila.
+                if (strongest.Count > 0) CardVfx.PlayStatus(strongest[0].type, other.transform.position, null, t.plagueVfxSeconds);
                 targets++;
             }
         }

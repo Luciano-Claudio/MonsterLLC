@@ -24,7 +24,14 @@ public static class CardVfx
         return obj;
     }
 
-    public static void Stop(GameObject effect) => HeroProjectilePool.Release(effect);
+    // Devolve para a fila e solta do pai: um efeito guardado como filho de um monstro seria destruído junto
+    // com ele (revisão final) e a fila voltaria a criar objetos.
+    public static void Stop(GameObject effect)
+    {
+        if (effect == null) return;
+        if (effect.transform.parent != null) effect.transform.SetParent(null, false);
+        HeroProjectilePool.Release(effect);
+    }
 
     // Um estado do Status.controller (Fire, Poison, Shock...) solto num ponto, pelo prefab vfxStatusClip.
     private static readonly Dictionary<StatusEffectType, int> statusHash = new();

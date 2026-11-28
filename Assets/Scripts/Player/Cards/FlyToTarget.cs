@@ -31,6 +31,6 @@ public class FlyToTarget : MonoBehaviour, IPooledProjectile
         if (target == null || !GameplayGate.IsActive) return;
         elapsed += deltaTime;
         transform.position = Vector3.Lerp(from, target.position, Mathf.Clamp01(elapsed / duration));
-        if (elapsed >= duration) HeroProjectilePool.Release(gameObject);
+        if (elapsed >= duration) CardVfx.Stop(gameObject);
     }
 }

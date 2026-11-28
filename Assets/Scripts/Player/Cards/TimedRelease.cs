@@ -29,6 +29,6 @@ public class TimedRelease : MonoBehaviour, IPooledProjectile
         remaining -= deltaTime;
         if (remaining > 0f) return;
         armed = false;
-        HeroProjectilePool.Release(gameObject);
+        CardVfx.Stop(gameObject);
     }
 }
