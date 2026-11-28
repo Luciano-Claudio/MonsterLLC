@@ -211,6 +211,17 @@ public class RunSettings : ScriptableObject
     public float ricochetRange = 4f; // 🔢 Ricochet Fate
     public float ricochetDamagePercent = 0.60f; // 🔢
 
+    [Header("Efeitos das cartas (prefabs sem collider, tocados por CardVfx)")]
+    public GameObject vfxDotExplosion; // Affliction Heart
+    public GameObject vfxEchoSlash; // Echo Fang
+    public GameObject vfxCritImpact; // Shattered Fortune
+    public GameObject vfxExecuteRay; // Executioner's Mark
+    public GameObject vfxHealGlow; // cura de verdade
+    public GameObject vfxEmberBurst; // Last Ember
+    public GameObject vfxSoulDrop; // Soul Furnace
+    public GameObject vfxShockwave; // Adrenaline Rush
+    public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
+
     [Header("Sistemas fora da run (etapa 3 religa baú/vendedor dando cartas)")]
     [Tooltip("Gold por kill/sobrevivência dentro da run. Não existe mais gold na run (etapas 1+2).")]
     public bool runGoldEnabled = false;
