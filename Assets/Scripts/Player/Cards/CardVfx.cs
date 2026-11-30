@@ -9,7 +9,7 @@ public static class CardVfx
     private static readonly Dictionary<GameObject, float> clipLength = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ClearCache() { clipLength.Clear(); statusHash.Clear(); healGlow = null; }
+    private static void ClearCache() { clipLength.Clear(); statusHash.Clear(); statusLength.Clear(); healGlow = null; healSpark = null; }
 
     // lifetime <= 0: dura o 1º clipe do Animator. float.PositiveInfinity: fica até Stop (efeitos em loop).
     // follow != null: vira filho dele, na posição local zero (acompanha o herói/monstro).
@@ -56,6 +56,32 @@ public static class CardVfx
         if (healGlow != null && healGlow.activeSelf && healGlow.transform.parent == hero.transform) return;
         CardRunState.HealGlowReadyAt = CardRunState.RunSeconds + t.healGlowMinInterval;
         healGlow = Play(t.vfxHealGlow, hero.transform.position, hero.transform);
+    }
+
+    // Heal dos status tocado 1 vez (0,67 s) no herói — cura pequena e frequente (Crimson Pact). Nunca 2 ao mesmo tempo:
+    // golpe novo durante o brilho não reinicia o clipe.
+    private static GameObject healSpark;
+    public static void HealSpark(HeroController hero, float healed)
+    {
+        if (hero == null || healed <= 0f) return;
+        if (healSpark != null && healSpark.activeSelf && healSpark.transform.parent == hero.transform) return;
+        healSpark = PlayStatus(StatusEffectType.Heal, hero.transform.position, hero.transform, StatusClipLength(StatusEffectType.Heal));
+    }
+
+    // Duração do clipe do estado (nome do clipe = nome do status) no Status.controller, para tocar 1 vez só.
+    private static readonly Dictionary<StatusEffectType, float> statusLength = new();
+    private static float StatusClipLength(StatusEffectType type)
+    {
+        if (statusLength.TryGetValue(type, out float len)) return len;
+        len = 0.5f;
+        var prefab = RunSettings.Current.vfxStatusClip;
+        var animator = prefab != null ? prefab.GetComponent<Animator>() : null;
+        var controller = animator != null ? animator.runtimeAnimatorController : null;
+        if (controller != null)
+            foreach (var clip in controller.animationClips)
+                if (clip != null && clip.name == type.ToString() && clip.length > 0f) { len = clip.length; break; }
+        statusLength[type] = len;
+        return len;
     }
 
     // Gotinha (Soul Furnace) que voa do ponto até o herói e some ao chegar.

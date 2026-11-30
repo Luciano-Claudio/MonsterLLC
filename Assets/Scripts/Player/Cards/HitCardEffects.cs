@@ -62,7 +62,7 @@ public class HitCardEffects : MonoBehaviour
         {
             CardRunState.LifestealCarry += lifesteal * hit.hitWeight;
             int whole = Mathf.FloorToInt(CardRunState.LifestealCarry + 0.001f);
-            if (whole > 0) { CardRunState.LifestealCarry -= whole; hero.HealFromCard(whole); }
+            if (whole > 0) { CardRunState.LifestealCarry -= whole; hero.HealFromCardSmall(whole); }
         }
 
         // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
