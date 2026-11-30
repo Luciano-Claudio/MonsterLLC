@@ -1344,19 +1344,20 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     [SerializeField] private float hpRegenTextInterval = 2f;
     private float hpRegenTextElapsed;
 
-    // Etapa 3: Troll Heart (carta Regen, fração da vida por segundo) soma na % de regeneração.
-    private float RegenPercentPerSecond => HpRegenPercentPerSecond + (Cards.Sum(CardAbility.None, CardStat.Regen) + PermanentBonuses.RegenPercentPerSecond) * 100f; // + loja (Regeneration)
+    // Cura fixa por tick (decisão do usuário 2026-11-30): Everliving Heart = nível, Regeneração da loja = 1/3/5
+    // (HealRules). O texto da carta/loja mostra uma % "fake". Os World Perks antigos continuam em %.
+    private int RegenFlatPerTick => HealRules.RegenPerTick(Cards.Level(CardAbility.None, CardStat.Regen), PermanentBonuses.RegenLevel);
 
     private void UpdateHpRegen()
     {
-        float regenPercent = RegenPercentPerSecond;
-        if (regenPercent <= 0f) return;
+        int flat = RegenFlatPerTick;
+        if (HpRegenPercentPerSecond <= 0f && flat <= 0) return;
 
         hpRegenTextElapsed += Time.deltaTime;
         if (hpRegenTextElapsed < hpRegenTextInterval) return;
 
         // Tick a cada hpRegenTextInterval: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
-        float healed = Heal(EffectiveMaxHealth * regenPercent / 100f * hpRegenTextElapsed);
+        float healed = Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed + flat);
         hpRegenTextElapsed = 0f;
         if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealGlow(this, healed); // Everliving Heart
     }

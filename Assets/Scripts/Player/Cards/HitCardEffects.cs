@@ -54,9 +54,16 @@ public class HitCardEffects : MonoBehaviour
         var hero = HeroController.Instance;
         if (hero == null) return;
 
-        // Crimson Pact — o dano já vem proporcional ao tick (chama do Mage).
-        float lifesteal = S(CardStat.Lifesteal);
-        if (lifesteal > 0f) hero.HealFromCard(hit.damage * lifesteal);
+        // Crimson Pact — cura fixa = nível da carta por acerto INTEIRO (decisão do usuário 2026-11-30; a % do texto
+        // é "fake"). Tick da chama do Mage vale hitWeight (1/3): junta e cura quando completa 1 de vida, então
+        // cada monstro na chama dá o nível inteiro por animação, igual a 1 golpe do Barbarian/Ranger.
+        int lifesteal = HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal);
+        if (lifesteal > 0)
+        {
+            CardRunState.LifestealCarry += lifesteal * hit.hitWeight;
+            int whole = Mathf.FloorToInt(CardRunState.LifestealCarry + 0.001f);
+            if (whole > 0) { CardRunState.LifestealCarry -= whole; hero.HealFromCard(whole); }
+        }
 
         // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
         if (hit.executed && hit.target != null) ExecuteRay(hit.target, t);
@@ -187,15 +194,10 @@ public class HitCardEffects : MonoBehaviour
 
         float max = hero.EffectiveMaxHealth;
 
-        // Reaper's Feast — com limite por segundo.
-        float killHeal = S(CardStat.KillHeal);
-        if (killHeal > 0f)
-        {
-            float now = Time.time;
-            if (now - CardRunState.KillHealWindowStart >= 1f) { CardRunState.KillHealWindowStart = now; CardRunState.KillHealInWindow = 0f; }
-            float amount = Mathf.Min(max * killHeal, max * t.killHealCapPerSecond - CardRunState.KillHealInWindow);
-            if (amount > 0f) { hero.HealFromCard(amount); CardRunState.KillHealInWindow += amount; }
-        }
+        // Reaper's Feast — cura fixa = nível da carta por kill, sem teto (decisão do usuário 2026-11-30; a % do
+        // texto da carta é "fake").
+        int killHeal = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
+        if (killHeal > 0) hero.HealFromCard(killHeal);
 
         // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
         // (não é cura: o brilho de cura de verdade é outro).

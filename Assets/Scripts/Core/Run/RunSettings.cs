@@ -180,7 +180,6 @@ public class RunSettings : ScriptableObject
     public float lastEmberInvulnerable = 2f; // 🔢
     public float graveboundRadius = 2.5f; // 🔢
     public int graveboundMaxEnemies = 10; // 🔢
-    public float killHealCapPerSecond = 0.05f; // 🔢 Reaper's Feast (fração da vida máxima)
     public int titanKillsPerStep = 25; // 🔢 Titan's Tribute
     public float titanPerStep = 0.01f; // 🔢
     public float titanCap = 0.50f; // 🔢

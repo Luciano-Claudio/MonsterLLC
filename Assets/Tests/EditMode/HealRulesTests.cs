@@ -23,3 +23,26 @@ public class HealRulesTests
         Assert.AreEqual(0f, HealRules.Whole(-5f));
     }
 }
+
+// Curas fixas (decisão do usuário 2026-11-30): o texto da carta mostra uma % "fake", a cura é um inteiro por nível.
+public class FlatHealRulesTests
+{
+    [Test]
+    public void Shop_regeneration_heals_1_3_5_per_tick()
+    {
+        Assert.AreEqual(0, HealRules.ShopRegenPerTick(0));
+        Assert.AreEqual(1, HealRules.ShopRegenPerTick(1));
+        Assert.AreEqual(3, HealRules.ShopRegenPerTick(2));
+        Assert.AreEqual(5, HealRules.ShopRegenPerTick(3));
+        Assert.AreEqual(5, HealRules.ShopRegenPerTick(4));
+    }
+
+    [Test]
+    public void Everliving_heart_level_plus_shop_per_tick()
+    {
+        Assert.AreEqual(0, HealRules.RegenPerTick(0, 0));
+        Assert.AreEqual(1, HealRules.RegenPerTick(1, 0));
+        Assert.AreEqual(5, HealRules.RegenPerTick(5, 0));
+        Assert.AreEqual(8, HealRules.RegenPerTick(3, 3));
+    }
+}

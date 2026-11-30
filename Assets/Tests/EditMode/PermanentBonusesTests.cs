@@ -67,7 +67,7 @@ public class PermanentBonusesTests
         Assert.AreEqual(6, PermanentBonuses.StartRerolls);
         Assert.AreEqual(2, PermanentBonuses.ExtraArrows);
         Assert.IsTrue(PermanentBonuses.HasRevival);
-        Assert.AreEqual(0.003f, PermanentBonuses.RegenPercentPerSecond, 1e-6f);
+        Assert.AreEqual(3, PermanentBonuses.RegenLevel);
         Assert.AreEqual(4, PermanentBonuses.LuckLevel);
     }
 
