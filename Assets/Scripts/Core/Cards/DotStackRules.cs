@@ -15,11 +15,12 @@ public class StatusStack
 
 public static class DotStackRules
 {
-    // Blight Crucible: nível 0 = 1 pilha; nível 1 = 2; nível 2+ = 3.
-    public static int MaxStacks(int blightLevel) => blightLevel <= 0 ? 1 : blightLevel == 1 ? 2 : 3;
+    // Blight Crucible (nerf 2026-11-30, pedido do usuário): +1 pilha por nível — nível 1 = 2 pilhas ... nível 5 = 6.
+    public static int MaxStacks(int blightLevel) => blightLevel <= 0 ? 1 : blightLevel + 1;
 
-    // Blight Crucible a partir do nível 3: +10% de dano de DOT por nível.
-    public static float DotDamageMultiplier(int blightLevel) => blightLevel >= 3 ? 1f + 0.10f * (blightLevel - 2) : 1f;
+    // ... mas com a carta cada pilha dá só 50% do dano: 2 pilhas = 100% (igual a sem a carta), 6 pilhas = 300%.
+    public const float BlightStackDamage = 0.5f; // 🔢
+    public static float DotDamageMultiplier(int blightLevel) => blightLevel >= 1 ? BlightStackDamage : 1f;
 
     public static StatusStack Apply(List<StatusStack> stacks, StatusEffectType type, float duration, float baseDuration,
         float damagePerSecond, int maxStacks, ref long order, float tickInterval)

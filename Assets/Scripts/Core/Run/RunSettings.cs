@@ -56,7 +56,7 @@ public class RunSettings : ScriptableObject
     [Range(0f, 1f)] public float statItemBaseChance = 0.10f; // 🔢
     [Tooltip("Reroll_Dice: +1 reroll. Chance em monstro comum e em mini boss/boss; Luck soma 25% da base por nível.")]
     public GameObject rerollDicePrefab;
-    [Range(0f, 1f)] public float diceChanceCommon = 0.01f; // 🔢
+    [Range(0f, 1f)] public float diceChanceCommon = 0.002f; // 🔢 0,2% (pedido do usuário 2026-11-30: caía demais com a horda)
     [Range(0f, 1f)] public float diceChanceBoss = 0.05f; // 🔢
     public float gemScale = 0.5f; // 🔢
     [Tooltip("Limite de gemas no chão (desempenho). Passou disso, uma gema existente absorve o XP da nova.")]
@@ -91,6 +91,8 @@ public class RunSettings : ScriptableObject
     public List<CardDefinition> testAlwaysOfferCards = new();
     [Tooltip("Peso dos itens que o herói JÁ TEM no sorteio de item (level up e vendedor). 1 = mesmo peso dos novos.")]
     public float ownedItemWeight = 3f; // 🔢
+    [Tooltip("Com 1 carta de cura na mão, chance (por oferta) de uma cura NOVA poder aparecer (pedido do usuário 2026-11-30).")]
+    public float newHealCardChancePercent = 5f; // 🔢
     [Tooltip("Peso dos upgrades prioritários (primário, dano geral, vida geral) no sorteio de Upgrade do level up, até priorityFadeStartLevel.")]
     public float priorityUpgradeWeightEarly = 2.5f; // 🔢
     [Tooltip("Peso dos upgrades prioritários a partir de priorityFadeEndLevel (entre os dois níveis, cai em linha reta).")]

@@ -29,9 +29,12 @@ public struct OfferRules
     public float priorityUpgradeWeightLate;
     public int priorityFadeStartLevel;
     public int priorityFadeEndLevel;
+    // Pedido do usuário (2026-11-30): com 1 carta de cura na mão, cura NOVA só entra nesta chance (por oferta).
+    public float newHealCardChance01;
 
     public static OfferRules From(RunSettings s) => new OfferRules
     {
+        newHealCardChance01 = s != null ? s.newHealCardChancePercent / 100f : 0.05f,
         maxItemSlots = s != null ? s.maxItemSlots : 6,
         statEveryLevels = s != null ? s.statEveryLevels : 5,
         chestStatChance01 = s != null ? s.chestStatChancePercent / 100f : 0.15f,
@@ -117,6 +120,8 @@ public static class CardRules
         var caps = Caps.None;
         if (CountOwned(pool, owned, CardKind.Item) >= rules.maxItemSlots) caps |= Caps.ItemsFull;
         if (rules.maxStatSlots > 0 && CountOwned(pool, owned, CardKind.Stat) >= rules.maxStatSlots) caps |= Caps.StatsFull;
+        // Cura rara: o sorteio só acontece com uma cura na mão (sem cura, a sequência do rng não muda).
+        if (OwnsHeal(pool, owned) && rng.NextDouble() >= rules.newHealCardChance01) caps |= Caps.NoNewHeal;
         switch (source)
         {
             case OfferSource.LevelUp:
@@ -292,7 +297,18 @@ public static class CardRules
     }
 
     [System.Flags]
-    private enum Caps { None = 0, ItemsFull = 1, StatsFull = 2 }
+    private enum Caps { None = 0, ItemsFull = 1, StatsFull = 2, NoNewHeal = 4 }
+
+    private static bool OwnsHeal(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned)
+    {
+        if (pool == null || owned == null) return false;
+        for (int i = 0; i < pool.Count; i++)
+            if (pool[i] != null && pool[i].heal && LevelOf(owned, pool[i]) > 0) return true;
+        return false;
+    }
+
+    private static int LevelOfId(IReadOnlyDictionary<string, int> owned, string id)
+        => owned != null && id != null && owned.TryGetValue(id, out int l) ? l : 0;
 
     public static int LevelOf(IReadOnlyDictionary<string, int> owned, CardDefinition card)
         => card != null && owned != null && card.id != null && owned.TryGetValue(card.id, out int l) ? l : 0;
@@ -333,6 +349,8 @@ public static class CardRules
             if (level >= card.maxLevel) continue;
             if ((caps & Caps.ItemsFull) != 0 && card.kind == CardKind.Item && level == 0) continue; // 7º item não cabe
             if ((caps & Caps.StatsFull) != 0 && card.kind == CardKind.Stat && level == 0) continue; // 7º Stat não cabe
+            if ((caps & Caps.NoNewHeal) != 0 && card.heal && level == 0) continue; // cura nova: rara depois da 1ª
+            if (!string.IsNullOrEmpty(card.requiresCardId) && LevelOfId(owned, card.requiresCardId) < card.requiresCardLevel) continue; // pré-requisito
             into.Add(i);
         }
     }
