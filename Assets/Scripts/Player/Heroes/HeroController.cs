@@ -1351,17 +1351,29 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // (HealRules). O texto da carta/loja mostra uma % "fake". Os World Perks antigos continuam em %.
     private int RegenFlatPerTick => HealRules.RegenPerTick(Cards.Level(CardAbility.None, CardStat.Regen), PermanentBonuses.RegenLevel);
 
+    // Everliving Heart + Regeneração da loja: relógio próprio de HealRules.FlatRegenInterval (10 s, pedido do
+    // usuário 2026-11-30); os World Perks antigos (%) continuam no tick de hpRegenTextInterval.
+    private float flatRegenElapsed;
+
     private void UpdateHpRegen()
     {
+        if (HpRegenPercentPerSecond > 0f)
+        {
+            hpRegenTextElapsed += Time.deltaTime;
+            if (hpRegenTextElapsed >= hpRegenTextInterval)
+            {
+                // Tick: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
+                Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed);
+                hpRegenTextElapsed = 0f;
+            }
+        }
+
         int flat = RegenFlatPerTick;
-        if (HpRegenPercentPerSecond <= 0f && flat <= 0) return;
-
-        hpRegenTextElapsed += Time.deltaTime;
-        if (hpRegenTextElapsed < hpRegenTextInterval) return;
-
-        // Tick a cada hpRegenTextInterval: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
-        float healed = Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed + flat);
-        hpRegenTextElapsed = 0f;
+        if (flat <= 0) { flatRegenElapsed = 0f; return; }
+        flatRegenElapsed += Time.deltaTime;
+        if (flatRegenElapsed < HealRules.FlatRegenInterval) return;
+        flatRegenElapsed = 0f;
+        float healed = Heal(flat);
         if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealGlow(this, healed); // Everliving Heart
     }
 

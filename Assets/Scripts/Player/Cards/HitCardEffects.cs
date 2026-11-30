@@ -60,9 +60,9 @@ public class HitCardEffects : MonoBehaviour
         int lifesteal = HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal);
         if (lifesteal > 0)
         {
-            CardRunState.LifestealCarry += lifesteal * hit.hitWeight;
-            int whole = Mathf.FloorToInt(CardRunState.LifestealCarry + 0.001f);
-            if (whole > 0) { CardRunState.LifestealCarry -= whole; hero.HealFromCardSmall(whole); }
+            // A cada 10 golpes (pedido do usuário 2026-11-30).
+            int batches = HealRules.Batches(ref CardRunState.LifestealCarry, hit.hitWeight, HealRules.LifestealHitsEvery);
+            if (batches > 0) hero.HealFromCardSmall(batches * lifesteal);
         }
 
         // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
@@ -197,7 +197,8 @@ public class HitCardEffects : MonoBehaviour
         // Reaper's Feast — cura fixa = nível da carta por kill, sem teto (decisão do usuário 2026-11-30; a % do
         // texto da carta é "fake").
         int killHeal = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
-        if (killHeal > 0) hero.HealFromCard(killHeal);
+        // A cada 10 kills (pedido do usuário 2026-11-30).
+        if (killHeal > 0 && HealRules.Batches(ref CardRunState.KillHealCount, 1f, HealRules.KillHealEvery) > 0) hero.HealFromCard(killHeal);
 
         // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
         // (não é cura: o brilho de cura de verdade é outro).
