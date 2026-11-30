@@ -218,7 +218,7 @@ public class HeroStateCardEffects : MonoBehaviour
         float heal = S(CardStat.ShiftHeal);
         if (heal > 0f && CardRunState.WellspringCooldown <= 0f)
         {
-            hero.HealFromCardSmall(hero.EffectiveMaxHealth * heal); // Heal dos status 1 vez (pedido do usuário 2026-11-30)
+            hero.HealFromCard(hero.EffectiveMaxHealth * heal); // Heal dos status 1 vez (pedido do usuário 2026-11-30)
             CardRunState.WellspringCooldown = t.wellspringCooldown;
         }
         // Spirit Link: energia e raios (clipe Shock dos status) EM CIMA dos monstros perto — como as vinhas do

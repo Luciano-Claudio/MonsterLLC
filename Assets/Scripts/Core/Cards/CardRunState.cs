@@ -39,7 +39,6 @@ public static class CardRunState
     public static float ExtraReduction;   // Gravebound + Final Stand + Scars + Moving Fortress (recalculado a cada frame)
     public static bool RelentlessArmed;   // Relentless Momentum já guardou o bônus nesta caminhada
     public static int GoldenPickups;      // Golden Momentum: coletas (1 por coleta) desde o começo da run
-    public static float HealGlowReadyAt;  // efeitos das cartas: próximo brilho de cura permitido (RunSeconds)
 
     public static void Reset()
     {
@@ -59,6 +58,6 @@ public static class CardRunState
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
         RunSeconds = 0f; EmberInvulnerableRemaining = 0f; ExtraReduction = 0f; RelentlessArmed = false;
-        HealGlowReadyAt = 0f; GoldenPickups = 0;
+        GoldenPickups = 0;
     }
 }

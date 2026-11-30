@@ -116,12 +116,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         shieldRemaining = duration;
     }
 
-    // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...).
-    // Cura de carta de verdade (> 0) mostra o brilho de cura (efeitos das cartas, 2026-11-27).
-    public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealGlow(this, Heal(amount)); }
-    // Crimson Pact, Wellspring Chalice e Reaper's Feast (pedido do usuário 2026-11-30): cura a cada golpe/Shift — o brilho do Cleric (oração com 4 ondas) parecia
-    // curar várias vezes; aqui toca o Heal dos status 1 vez só.
-    public void HealFromCardSmall(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
+    // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...). Cura de verdade (> 0)
+    // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
+    public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
 
     // Catálogo de cartas — tira tempo da recarga do Shift (Relentless Casting).
     public void ReduceShiftCooldown(float seconds) => secondaryAbilityCooldown?.ReduceTimeRemaining(seconds);
@@ -1374,7 +1371,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         if (flatRegenElapsed < HealRules.FlatRegenInterval) return;
         flatRegenElapsed = 0f;
         float healed = Heal(flat);
-        if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealGlow(this, healed); // Everliving Heart
+        if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealSpark(this, healed); // Everliving Heart: Heal dos status 1 vez
     }
 
     // Etapa 3 — dano base dos efeitos de item (Blast Charm): o do ataque primário com os bônus de

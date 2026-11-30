@@ -9,7 +9,7 @@ public static class CardVfx
     private static readonly Dictionary<GameObject, float> clipLength = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ClearCache() { clipLength.Clear(); statusHash.Clear(); statusLength.Clear(); healGlow = null; healSpark = null; }
+    private static void ClearCache() { clipLength.Clear(); statusHash.Clear(); statusLength.Clear(); healSpark = null; }
 
     // lifetime <= 0: dura o 1º clipe do Animator. float.PositiveInfinity: fica até Stop (efeitos em loop).
     // follow != null: vira filho dele, na posição local zero (acompanha o herói/monstro).
@@ -45,20 +45,7 @@ public static class CardVfx
         return go;
     }
 
-    // Brilho de cura (oração do Cleric) no herói — só quando a cura foi de verdade (> 0); no máximo 1 a cada
-    // healGlowMinInterval e nunca 2 ao mesmo tempo (o clipe é mais longo que o intervalo).
-    private static GameObject healGlow;
-    public static void HealGlow(HeroController hero, float healed)
-    {
-        if (hero == null || healed <= 0f) return;
-        var t = RunSettings.Current;
-        if (CardRunState.RunSeconds < CardRunState.HealGlowReadyAt) return;
-        if (healGlow != null && healGlow.activeSelf && healGlow.transform.parent == hero.transform) return;
-        CardRunState.HealGlowReadyAt = CardRunState.RunSeconds + t.healGlowMinInterval;
-        healGlow = Play(t.vfxHealGlow, hero.transform.position, hero.transform);
-    }
-
-    // Heal dos status tocado 1 vez (0,67 s) no herói — cura pequena e frequente (Crimson Pact). Nunca 2 ao mesmo tempo:
+    // Heal dos status tocado 1 vez (0,67 s) no herói — toda cura de carta. Nunca 2 ao mesmo tempo:
     // golpe novo durante o brilho não reinicia o clipe.
     private static GameObject healSpark;
     public static void HealSpark(HeroController hero, float healed)
