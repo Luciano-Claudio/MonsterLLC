@@ -1246,6 +1246,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // mostrar 1 texto só de tempos em tempos, em vez de a cada frame.
     protected float Heal(float amount, bool showFloatingText = true)
     {
+        // Cura de verdade (com texto) é inteira, pra cima, mínimo 1 (HealRules). O drip por frame
+        // (showFloatingText=false) fica fracionado — senão 0,016/frame viraria 1/frame (60 HP/s).
+        if (showFloatingText) amount = HealRules.Whole(amount);
         float healthBefore = stats.health;
         stats.health = Mathf.Min(EffectiveMaxHealth, stats.health + amount);
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
@@ -1352,10 +1355,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         hpRegenTextElapsed += Time.deltaTime;
         if (hpRegenTextElapsed < hpRegenTextInterval) return;
 
-        float healed = Heal(EffectiveMaxHealth * regenPercent / 100f * hpRegenTextElapsed, showFloatingText: false);
+        // Tick a cada hpRegenTextInterval: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
+        float healed = Heal(EffectiveMaxHealth * regenPercent / 100f * hpRegenTextElapsed);
         hpRegenTextElapsed = 0f;
-
-        if (healed > 0f) GameEvents.HealReceived(GetFloatingTextSpawnPosition(), healed);
         if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealGlow(this, healed); // Everliving Heart
     }
 

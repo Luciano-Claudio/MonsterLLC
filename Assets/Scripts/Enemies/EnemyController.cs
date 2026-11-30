@@ -1336,6 +1336,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
+        amount = HealRules.Whole(amount); // toda cura é inteira, pra cima, mínimo 1 (regra do usuário)
         stats.health = HealthSystem.ApplyHeal(stats.health, amount, stats.maxHealth);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
         GameEvents.HealReceived(GetFloatingTextSpawnPosition(), amount);
