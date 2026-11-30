@@ -1294,6 +1294,14 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // Unity sobrecarrega "==" / "!=" pra detectar objetos destruídos/inexistentes, mas o
     // operador "?." do C# ignora essa sobrecarga — todo acesso ao animator passa por
     // "!= null" explícito, nunca "?." (mesma regra do EnemyController).
+    // Blend tree de direção (FreeformDirectional2D): a Unity dispara o Animation Event de TODO clipe com
+    // peso > 0, e as direções vizinhas da mira ficam com peso residual (1e-7 a 2e-4) — o mesmo evento chega
+    // 2-3x. Bug real (Mage, 2026-11-30): teleporte soltava 3 projéteis e deixava o TeleportArriveTrigger
+    // armado (próximo Shift pulava direto pro teleport_end, sem sair do lugar), e o fogo contava 3 checagens
+    // por animação (Lasting Flames terminava no 1º ciclo). Handler com parâmetro AnimationEvent: só aceita
+    // o evento do clipe principal. Chamada direta por código (sem evento) passa sempre.
+    protected static bool FromMainClip(AnimationEvent e) => e == null || e.animatorClipInfo.weight >= 0.5f;
+
     protected void AnimatorTrigger(string trigger)
     {
         // Herói morto só aceita o DieTrigger: qualquer outro (Update dos heróis depois da morte — fim

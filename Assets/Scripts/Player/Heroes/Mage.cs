@@ -267,8 +267,9 @@ public class Mage : HeroController
     // Animation Event, quadro 1 do attack_continuous (parado ou walk). 1ª vez no ataque: acende o fogo
     // (fire_start) e abre o 1º ciclo. Nas voltas seguintes (depois de uma checagem que não encerrou):
     // fecha o ciclo anterior e abre o próximo. Repetições na troca parado <-> walk são ignoradas.
-    public void AnimationFireStartEvent()
+    public void AnimationFireStartEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (!isAttacking || attackHitbox == null) return;
         if (attackHitbox.IsFireActive)
         {
@@ -305,8 +306,9 @@ public class Mage : HeroController
     // Animation Event, início do quadro 10 do attack_continuous — se a duração acabou, o fogo vai pro
     // fire_end (quadros 10-12, sem dano) e o corpo termina esta animação e vai pro Attack_End. Senão,
     // mais uma animação inteira (o ciclo novo abre no quadro 1 da próxima volta).
-    public void AnimationFireDurationCheckEvent()
+    public void AnimationFireDurationCheckEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (fireElapsed < 0f || attackHitbox == null || !attackHitbox.IsFireActive) return;
         flameChecks++;
         bool ends = PrimaryDuration.ShouldEnd(flameChecks, FlameExtraCycles, IsAttackHeld);
@@ -427,8 +429,9 @@ public class Mage : HeroController
 
     // Animation Event, no fim do clipe de cast — só aqui o cooldown real começa a contar
     // (Seção 53 do GDD).
-    public void AnimationAttackEndEvent()
+    public void AnimationAttackEndEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isAttacking = false;
         isAttackResolving = false;
     }
@@ -452,8 +455,9 @@ public class Mage : HeroController
     // Mage — sem pontos fixos de lançamento, já que a mira é livre (mouse), não travada nas
     // 8 direções; trajetória = ângulo livre exato (RawAimDirection) — única exceção do MVP
     // entre os projéteis retos (GDD Seção 17.3).
-    public void AnimationUltimateLaunchEvent()
+    public void AnimationUltimateLaunchEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (ultimateFired) return;
         ultimateFired = true;
 
@@ -541,8 +545,9 @@ public class Mage : HeroController
     }
 
     // Animation Event, no fim do clipe de ultimate.
-    public void AnimationUltimateEndEvent()
+    public void AnimationUltimateEndEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isAttacking = false;
     }
 
@@ -567,6 +572,9 @@ public class Mage : HeroController
         {
             animator.SetFloat("TeleportAimX", AimDirection.x);
             animator.SetFloat("TeleportAimY", AimDirection.y);
+            // Chegada que sobrou de um teleporte anterior faria o teleport_start pular direto pro
+            // teleport_end, antes do evento que solta o projétil — o Mage não sairia do lugar.
+            animator.ResetTrigger("TeleportArriveTrigger");
         }
         AnimatorTrigger("SecondaryAbilityTrigger");
     }
@@ -576,8 +584,9 @@ public class Mage : HeroController
     // O Mage some (sprite desligada) e o projétil nasce na posição atual, na direção e
     // distância já travadas (RawAimDirection/RawAimDistance congelados desde o início do
     // Shift) — o Mage só reaparece quando OnTeleportProjectileArrived() for chamado.
-    public void AnimationTeleportDisappearEvent()
+    public void AnimationTeleportDisappearEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isTeleporting = true;
         if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = false;
 
@@ -640,8 +649,9 @@ public class Mage : HeroController
     }
 
     // Animation Event, no fim do clipe "teleport_end".
-    public void AnimationTeleportEndEvent()
+    public void AnimationTeleportEndEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isAttacking = false;
         isUsingSecondaryAbility = false;
     }
@@ -671,8 +681,9 @@ public class Mage : HeroController
     // não a "summon" do próprio pet (essa é dele, tocada sozinha quando ele nasce). 1 pet por
     // invocação. Direita #29 "Segunda Fênix" (perk, sai no D9.6) = ExtraPets: o pet além da
     // quantidade base nasce com metade do dano (GDD: "metade dos stats" = metade do DANO).
-    public void AnimationSummonPetEvent()
+    public void AnimationSummonPetEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (petSummoner == null) return;
         bool isExtra = petSummoner.Pets.Count >= petSummoner.BasePetCount;
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed,
@@ -697,8 +708,9 @@ public class Mage : HeroController
     }
 
     // Animation Event, no fim do clipe de invocação.
-    public void AnimationSummonPetEndEvent()
+    public void AnimationSummonPetEndEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isAttacking = false;
     }
 
