@@ -119,7 +119,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...).
     // Cura de carta de verdade (> 0) mostra o brilho de cura (efeitos das cartas, 2026-11-27).
     public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealGlow(this, Heal(amount)); }
-    // Crimson Pact e Wellspring Chalice (pedido do usuário 2026-11-30): cura a cada golpe/Shift — o brilho do Cleric (oração com 4 ondas) parecia
+    // Crimson Pact, Wellspring Chalice e Reaper's Feast (pedido do usuário 2026-11-30): cura a cada golpe/Shift — o brilho do Cleric (oração com 4 ondas) parecia
     // curar várias vezes; aqui toca o Heal dos status 1 vez só.
     public void HealFromCardSmall(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
 
