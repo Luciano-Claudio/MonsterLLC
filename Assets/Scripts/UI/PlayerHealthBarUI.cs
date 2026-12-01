@@ -40,7 +40,7 @@ public class PlayerHealthBarUI : MonoBehaviour
         var heroObj = GameObject.FindGameObjectWithTag("Player");
         if (heroObj == null) return;
         var hero = heroObj.GetComponent<HeroController>();
-        if (hero != null) UpdateHealth(hero.stats.health, hero.stats.maxHealth);
+        if (hero != null) UpdateHealth(hero.stats.health, hero.EffectiveMaxHealth); // máximo REAL (loja/cartas), não o campo base — bug "54/42" (2026-12-01)
     }
 
     private void UpdateHealth(float current, float max)
