@@ -35,10 +35,11 @@ public class XpGemPool : MonoBehaviour
     public int ActiveCount => active.Count;
 
     // Raio do ímã: base do RunSettings × perks de coleta × carta de ímã.
-    public float MagnetRadius => HeroController.Cards.Sum(CardAbility.None, CardStat.CollectorsInstinct) > 0f
-        ? CollectorsInstinctRadius // catálogo de cartas — Collector's Instinct: todo loot vem
-        : Settings.gemMagnetRadius * HeroController.PickupRadiusMultiplier * HeroController.Cards.Get(CardAbility.None, CardStat.Magnet);
-    private const float CollectorsInstinctRadius = 100000f;
+    // Collector's Instinct: raio ×2; com Magnetic Pull 10, todo loot vem.
+    public float MagnetRadius => CollectorsInstinctRules.Radius(
+        Settings.gemMagnetRadius * HeroController.PickupRadiusMultiplier * HeroController.Cards.Get(CardAbility.None, CardStat.Magnet),
+        HeroController.Cards.Sum(CardAbility.None, CardStat.CollectorsInstinct) > 0f,
+        HeroController.Cards.Level(CardAbility.None, CardStat.Magnet));
 
     public long ActiveXpSum
     {

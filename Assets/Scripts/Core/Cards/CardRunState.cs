@@ -6,6 +6,7 @@ public static class CardRunState
     public static int Kills;              // Endless Hunger, Titan's Tribute
     public static int KillsSinceDamage;   // Unbroken
     public static int BossesKilled;       // Trophy Hunter, Survivor's Legacy
+    public static int MiniBossesKilled;   // idem (contam junto com os bosses desde 2026-11-27)
     public static int FeverStacks;        // Critical Fever
     public static float FeverRemaining;
     public static float NextPrimaryBonus; // Relentless Momentum + Crowd Breaker pendentes
@@ -28,8 +29,8 @@ public static class CardRunState
     public static float AdrenalineCooldown;
     public static float WellspringCooldown;
     public static float ThornCooldown;
-    public static float KillHealWindowStart;  // Reaper's Feast (limite por segundo)
-    public static float KillHealInWindow;
+    public static float LifestealCarry;  // Crimson Pact: golpes contados (tick da chama do Mage = 1/3) até 10
+    public static float KillHealCount;   // Reaper's Feast: kills contados até 10
     public static float RelentlessCastingWindowStart;
     public static float RelentlessCastingInWindow;
     public static bool InEcho;            // guarda de reentrada (Echo Fang, Shattered Fortune, Overkill)
@@ -37,10 +38,11 @@ public static class CardRunState
     public static float EmberInvulnerableRemaining;
     public static float ExtraReduction;   // Gravebound + Final Stand + Scars + Moving Fortress (recalculado a cada frame)
     public static bool RelentlessArmed;   // Relentless Momentum já guardou o bônus nesta caminhada
+    public static int GoldenPickups;      // Golden Momentum: coletas (1 por coleta) desde o começo da run
 
     public static void Reset()
     {
-        Kills = 0; KillsSinceDamage = 0; BossesKilled = 0;
+        Kills = 0; KillsSinceDamage = 0; BossesKilled = 0; MiniBossesKilled = 0;
         FeverStacks = 0; FeverRemaining = 0f;
         NextPrimaryBonus = 0f; NextPrimaryArea = 0f; PendingPrimaryBonus = 0f; PendingPrimaryArea = 0f; AttackTargets = 0;
         FocusTarget = null; FocusStacks = 0;
@@ -52,9 +54,10 @@ public static class CardRunState
         BloodFrenzyRemaining = 0f; SpeedBuffRemaining = 0f;
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f;
-        KillHealWindowStart = 0f; KillHealInWindow = 0f;
+        LifestealCarry = 0f; KillHealCount = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
         RunSeconds = 0f; EmberInvulnerableRemaining = 0f; ExtraReduction = 0f; RelentlessArmed = false;
+        GoldenPickups = 0;
     }
 }

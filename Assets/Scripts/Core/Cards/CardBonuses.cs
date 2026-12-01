@@ -14,6 +14,7 @@ public class CardBonuses
     private readonly float[] damageMultiplier = new float[AbilityCount];
     private float healthMultiplier = 1f; // etapa 4 — upgrade geral de vida (multiplica a soma dos itens/Stats)
     private readonly float[] additive = new float[AbilityCount * StatCount];
+    private readonly int[] levels = new int[AbilityCount * StatCount]; // níveis somados — curas fixas por nível (HealRules)
 
     public CardBonuses() => Reset();
 
@@ -22,6 +23,7 @@ public class CardBonuses
         for (int i = 0; i < damageMultiplier.Length; i++) damageMultiplier[i] = 1f;
         healthMultiplier = 1f;
         System.Array.Clear(additive, 0, additive.Length);
+        System.Array.Clear(levels, 0, levels.Length);
     }
 
     public void Recompute(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned)
@@ -34,6 +36,7 @@ public class CardBonuses
             int level = CardRules.LevelOf(owned, card);
             if (level <= 0) continue;
             int a = (int)card.ability;
+            levels[a * StatCount + (int)card.stat] += level;
             if (card.Multiplicative && card.stat == CardStat.MaxHealth) healthMultiplier *= Mathf.Pow(card.valuePerLevel, level);
             else if (card.Multiplicative) damageMultiplier[a] *= Mathf.Pow(card.valuePerLevel, level);
             else additive[a * StatCount + (int)card.stat] += card.baseValue + card.valuePerLevel * level;
@@ -81,4 +84,8 @@ public class CardBonuses
 
     // Soma crua dos aditivos (sem o 1+): redução de dano, regeneração, espinhos, chance de explosão.
     public float Sum(CardAbility ability, CardStat stat) => additive[(int)ability * StatCount + (int)stat];
+
+    // Nível somado das cartas deste (habilidade, atributo) — curas fixas: o valor real é o nível, a % do
+    // texto da carta é só "fake" (Everliving Heart, Reaper's Feast, Crimson Pact — ver HealRules).
+    public int Level(CardAbility ability, CardStat stat) => levels[(int)ability * StatCount + (int)stat];
 }

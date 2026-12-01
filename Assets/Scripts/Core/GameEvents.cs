@@ -173,6 +173,10 @@ public static class GameEvents
     public static void BossGroupSpawned(IReadOnlyList<Transform> bosses) => OnBossGroupSpawned?.Invoke(bosses);
 
     // Etapas 1+2 — o Divine God (último boss da run) morreu: vitória (DayResolver.EndRun).
+    // Efeitos das cartas (2026-11-27): mini-boss morto (Trophy Hunter e Survivor's Legacy contam também).
+    public static event Action OnMiniBossKilled;
+    public static void MiniBossKilled() => OnMiniBossKilled?.Invoke();
+
     public static event Action OnFinalBossKilled;
     public static void FinalBossKilled() => OnFinalBossKilled?.Invoke();
 

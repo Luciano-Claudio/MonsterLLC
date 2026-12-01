@@ -21,7 +21,8 @@ public class DotStackRulesTests
         Assert.AreEqual(1, DotStackRules.MaxStacks(0));
         Assert.AreEqual(2, DotStackRules.MaxStacks(1));
         Assert.AreEqual(3, DotStackRules.MaxStacks(2));
-        Assert.AreEqual(3, DotStackRules.MaxStacks(5));
+        Assert.AreEqual(4, DotStackRules.MaxStacks(3));
+        Assert.AreEqual(6, DotStackRules.MaxStacks(5)); // nerf 2026-11-30: +1 pilha por nível
     }
 
     [Test]
@@ -68,10 +69,11 @@ public class DotStackRulesTests
     }
 
     [Test]
-    public void Dot_damage_bonus_from_level_3()
+    public void Blight_stacks_deal_half_damage_each()
     {
-        Assert.AreEqual(1f, DotStackRules.DotDamageMultiplier(2), 1e-4f);
-        Assert.AreEqual(1.1f, DotStackRules.DotDamageMultiplier(3), 1e-4f);
-        Assert.AreEqual(1.3f, DotStackRules.DotDamageMultiplier(5), 1e-4f);
+        // nerf 2026-11-30 (pedido do usuário): com a carta, cada pilha dá 50% — 2 pilhas = 100%, 6 = 300%.
+        Assert.AreEqual(1f, DotStackRules.DotDamageMultiplier(0), 1e-4f);
+        Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(1), 1e-4f);
+        Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(5), 1e-4f);
     }
 }

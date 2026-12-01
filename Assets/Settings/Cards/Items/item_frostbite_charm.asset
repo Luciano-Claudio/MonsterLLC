@@ -10,18 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
-  m_Name: item_ironroot_core
+  m_Name: item_frostbite_charm
   m_EditorClassIdentifier: Core::CardDefinition
-  id: item_ironroot_core
+  id: item_frostbite_charm
   kind: 0
-  title: Ironroot Core
-  description: +{1} max HP. No other effect
-  icon: {fileID: -784287617, guid: af68189c4ba8721488d56e071db5c551, type: 3}
+  title: Frostbite Charm
+  description: 'Hits and damage over time (DoTs, areas, explosions) have {0} chance
+    to freeze the enemy for 1s (bosses: 0.5s)
+
+    +{1} max HP'
+  icon: {fileID: -1892187497, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 0
-  stat: 6
-  valuePerLevel: 0
+  stat: 75
+  valuePerLevel: 1
   maxLevel: 5
   baseValue: 0
-  healthPerLevel: 0.2
+  healthPerLevel: 0.1
   heroId: 
   requiredTags: 0

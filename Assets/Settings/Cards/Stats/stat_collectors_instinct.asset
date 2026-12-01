@@ -15,8 +15,8 @@ MonoBehaviour:
   id: stat_collectors_instinct
   kind: 2
   title: Collector's Instinct
-  description: All loot on the map (XP gems and gold coins) flies to you, from any
-    distance
+  description: Doubles your XP Magnet Range. With Magnetic Pull at level 10, all
+    loot on the map (XP gems and gold coins) flies to you, from any distance
   icon: {fileID: -1641394169, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 69
@@ -26,3 +26,6 @@ MonoBehaviour:
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0

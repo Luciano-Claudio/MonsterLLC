@@ -90,6 +90,7 @@ public class FloatingCombatTextSpawner : MonoBehaviour
     private void HandleHealReceived(Vector3 position, float amount)
     {
         var text = Take();
-        if (text != null) text.Setup(position, amount, healTextColor, isHeal: true);
+        // Cura nunca aparece "+0" (regra do usuário — HealRules): faltava 0,3 de vida e curou até o teto = "+1".
+        if (text != null) text.Setup(position, HealRules.Whole(amount), healTextColor, isHeal: true);
     }
 }

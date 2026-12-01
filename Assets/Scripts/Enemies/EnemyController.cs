@@ -423,6 +423,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         SetMoveDirection(Vector2.down); // direção padrão — sem isso, MoveX/MoveY ficam em (0,0) até o primeiro Move(), deixando o Blend Tree de Idle indefinido por alguns frames
         statusEffectController = GetComponent<StatusEffectController>(); // pode não existir em prefabs placeholder
         if (statusEffectController != null) statusEffectController.UseHeroDotModifiers = true; // catálogo de cartas: DOT do herói neste inimigo recebe as cartas
+        BindCrowdControlLimit();
         isFrontCutter = Random.value < frontCutterChance; // sorteado 1x por instância — fixo pela vida do monstro, não reavaliado a cada frame
 
         ai = GetComponent<IAstarAI>();
@@ -672,7 +673,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // enquanto o Efeito durar, sem risco de desincronizar com o fim dele. Dano/outros
         // Efeitos Nocivos continuam normais (Tick() acima já rodou antes desse return).
         // D9.1: Stun (Ultimate do Druid Feral) usa a mesma paralisia (IsIncapacitated).
-        if (statusEffectController != null && statusEffectController.IsIncapacitated)
+        if (IsIncapacitated)
         {
             SetMoving(false); // trava o AIPath enquanto durar, mesmo critério de "parado de propósito"
             return;
@@ -801,6 +802,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private void UpdateStuckEscape(float deltaTime)
     {
+        UpdateChaseProgress(deltaTime);
         if (ai == null || rvo == null) return;
 
         if (priorityBoostUntil > 0f)
@@ -936,7 +938,18 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             ai.isStopped = !canWalk;
             if (canWalk)
             {
-                ai.destination = transform.position + (Vector3)(direction * AiDestinationLookahead);
+                // Rota completa (pedido do usuário 2026-11-30): indo pro herói com a linha reta bloqueada por
+                // terreno (bolsão com fresta de lado/atrás) ou preso há ChaseProgress.ForceRouteAfter s, o
+                // destino passa a ser o PRÓPRIO herói — o A* acha a saída e o caminho em volta. Sem isso, o
+                // ponto 4 unidades à frente caía na parede e o monstro ia e voltava pra sempre.
+                bool route = WantsFullRoute(direction);
+                if (route != wasRouting) { wasRouting = route; nextRepathTime = 0f; }
+                ai.destination = route ? player.position : transform.position + (Vector3)(direction * AiDestinationLookahead);
+                if (route)
+                {
+                    Vector2 v = ai.velocity; // vira pra onde anda de verdade (a rota pode ir de lado/pra trás)
+                    if (v.sqrMagnitude > 0.01f) SetMoveDirection(v.normalized);
+                }
 
                 // Chamada direta, não depende do sistema automático de repath (autoRepath) —
                 // esse objeto é uma classe aninhada do AIPath que não sobrevive corretamente
@@ -946,7 +959,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
                 if (Time.time >= nextRepathTime)
                 {
                     ai.SearchPath();
-                    nextRepathTime = Time.time + RepathInterval;
+                    nextRepathTime = Time.time + (route ? RoutedRepathInterval : RepathInterval);
                 }
 
                 // updatePosition=true (Awake) — o próprio AIPath move o transform/Rigidbody2D
@@ -966,6 +979,57 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private float nextRepathTime;
     private const float RepathInterval = 0.3f; // 🔢 com que frequência recalcula o path — ajustável
+
+    // Rota completa e monstro preso (pedido do usuário 2026-11-30, ideias 1 + 2): ver MoveInDirection e
+    // UpdateChaseProgress. A linha reta até o herói é checada no GridGraph (barato) a cada ~0,5 s.
+    private const float RoutedRepathInterval = 0.6f; // 🔢 rota até o herói é mais longa — recalcula com menos frequência
+    private const float LineCheckInterval = 0.5f;    // 🔢
+    private const float ChaseDotThreshold = 0.3f;    // direção "rumo ao herói" (fugir/vagar/orbitar não usa a rota)
+    private readonly ChaseProgress chaseProgress = new ChaseProgress();
+    private bool lineToHeroBlocked;
+    private bool wasRouting;
+    private float nextLineCheckTime;
+    private float progressTimer;
+    private Vector2 progressCheckPosition;
+
+    // Quem conta como "chegou": dentro disto não é preso (atacando, mantendo distância). Melee usa o anel de flanco.
+    protected virtual float EngageDistance => stats.attackRadius + 1f;
+
+    // WorldPopulationManager reposiciona fora da tela quem está preso há ChaseProgress.RepositionAfter s.
+    public bool WantsStuckReposition => isInCombat && !isDead && !isBoss && chaseProgress.WantsReposition;
+    public bool IsOnScreen => spriteRenderer != null && spriteRenderer.isVisible;
+
+    private bool WantsFullRoute(Vector2 direction)
+    {
+        if (!isInCombat || player == null) return false;
+        Vector2 toHero = (Vector2)player.position - (Vector2)transform.position;
+        if (toHero.sqrMagnitude < 0.0001f || Vector2.Dot(direction, toHero.normalized) < ChaseDotThreshold) return false;
+        if (Time.time >= nextLineCheckTime)
+        {
+            nextLineCheckTime = Time.time + LineCheckInterval * Random.Range(0.8f, 1.2f); // fase espalhada entre monstros
+            var graph = ChunkTerrainGenerator.OpenWorldGraph;
+            lineToHeroBlocked = graph != null && graph.Linecast(transform.position, player.position);
+        }
+        return lineToHeroBlocked || chaseProgress.ForceRoute;
+    }
+
+    // A cada StuckCheckInterval: longe do herói, sem chegar mais perto e sem andar de verdade = preso (ChaseProgress).
+    private void UpdateChaseProgress(float deltaTime)
+    {
+        if (!isInCombat || player == null || (ai != null && ai.isStopped))
+        {
+            chaseProgress.Reset();
+            progressTimer = 0f;
+            progressCheckPosition = transform.position;
+            return;
+        }
+        progressTimer += deltaTime;
+        if (progressTimer < StuckCheckInterval) return;
+        float moved = Vector2.Distance(transform.position, progressCheckPosition);
+        chaseProgress.Check(progressTimer, Vector2.Distance(transform.position, player.position), moved, stats.moveSpeed, EngageDistance);
+        progressTimer = 0f;
+        progressCheckPosition = transform.position;
+    }
 
     private void SetAiSimulating(bool simulating)
     {
@@ -1126,6 +1190,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stuckCheckTimer = 0f;
         stuckStreak = 0;
         nextRepathTime = 0f;
+        chaseProgress.Reset();
+        progressTimer = 0f;
+        progressCheckPosition = position;
     }
 
     // Cada hit recebido durante o próprio golpe acelera a animação em vez de só piscar —
@@ -1292,8 +1359,13 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // gatilho também, igual já valia pra proximidade.
         HeroController.GlobalAggroActive = true;
 
+        // Trophy Hunter: boss marcado toma mais de TODO dano (direto, área, DoT).
+        if (isBoss && EnemyMarkDisplay.Has(this, EnemyMark.Trophy)) amount *= 1f + RunSettings.Current.trophyMarkDamageTaken;
+
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
+        // Dano que não é acerto direto (DoT, área, terremoto, explosão): cartas que reagem a qualquer dano.
+        if (!HeroDamage.InDirectHit && amount > 0f && !HealthSystem.IsDead(stats.health)) OnDamagedByEffect?.Invoke(this);
         GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: false, isDirectPlayerHit);
 
         if (HealthSystem.IsDead(stats.health))
@@ -1330,6 +1402,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     {
         if (isDead) return;
 
+        amount = HealRules.Whole(amount); // toda cura é inteira, pra cima, mínimo 1 (regra do usuário)
         stats.health = HealthSystem.ApplyHeal(stats.health, amount, stats.maxHealth);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
         GameEvents.HealReceived(GetFloatingTextSpawnPosition(), amount);
@@ -1518,6 +1591,27 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // não dano ao longo do tempo.
     private StatusEffectController statusEffectController;
 
+    // Paralisia total do monstro: Oração/Stun (StatusEffectController.IsIncapacitated) e, desde o Frostbite
+    // Charm (2026-11-27), Ice congela o monstro. No herói o Ice continua sendo só lentidão (HeroController).
+    // Boss e mini-boss ganham imunidade a controle depois de 3 seguidos (StatusEffectController). Lido na hora
+    // (isBoss/IsMiniBoss podem ser definidos depois do Awake, no spawn).
+    public static event System.Action<EnemyController> OnDamagedByEffect;
+
+    public void BindCrowdControlLimit()
+    {
+        var s = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
+        if (s != null) s.CrowdControlLimited = () => isBoss || IsMiniBoss;
+    }
+
+    public bool IsIncapacitated
+    {
+        get
+        {
+            var s = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
+            return s != null && (s.IsIncapacitated || s.IsEffectActive(StatusEffectType.Ice));
+        }
+    }
+
     protected virtual void Die()
     {
         isDead = true;
@@ -1559,8 +1653,10 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         }
         AnimatorTrigger("DieTrigger");
         GameEvents.EnemyKilled(energyReward, isBoss);
+        if (IsMiniBoss && !isBoss) GameEvents.MiniBossKilled();
         if (GrantsXp) DropXpGems(); // etapas 1+2 — gemas de XP no chão (no lugar do XP direto do D9.6b)
         GameEvents.EnemyKilledDetailed(gameObject.name, isBoss, directHitsThisLife, dotTicksThisLife, stats.maxHealth, energyReward, transform.position);
+        EnemyMarkDisplay.ClearAll(this); // marcas das cartas somem na morte (depois do drop, que lê a marca Gold)
     }
 
     // Chamado por um Animation Event no último frame do clipe "die" — a animação é a
@@ -1663,6 +1759,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             pool.Spawn(count == 1 ? origin : origin + Random.insideUnitCircle * 0.5f, 1);
         // Gold permanente: cada monstro (bosses também) tem goldDropChance de soltar 1 moeda.
         if (PermanentGold.RollsDrop(settings.goldDropChance, Random.value))
+            pool.SpawnGold(origin + Random.insideUnitCircle * 0.3f, settings.goldPerCoin);
+        // Golden Momentum: marcado pelo pulso dourado solta 1 moeda garantida, além do sorteio normal.
+        if (EnemyMarkDisplay.Has(this, EnemyMark.Gold))
             pool.SpawnGold(origin + Random.insideUnitCircle * 0.3f, settings.goldPerCoin);
         // Loja permanente: Gold Bag (boss e mini boss, sempre), Stat Item (só boss) e Reroll_Dice (todos).
         bool bossOrMini = isBoss || IsMiniBoss;

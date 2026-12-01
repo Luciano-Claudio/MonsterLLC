@@ -15,8 +15,8 @@ MonoBehaviour:
   id: stat_adrenaline_rush
   kind: 2
   title: Adrenaline Rush
-  description: When your HP drops below 25%, gain +30% movement speed for 3s (10s
-    cooldown)
+  description: When your HP drops below 25%, release a shockwave that pushes and
+    stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)
   icon: {fileID: -6482283380202234271, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 59

@@ -116,8 +116,50 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         shieldRemaining = duration;
     }
 
-    // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...).
-    public void HealFromCard(float amount) { if (amount > 0f) Heal(amount); }
+    // Escudo das cartas visível (pedido do usuário 2026-12-01): o escudo do Paladin (ShieldBase atrás + ShieldDome na
+    // frente, RunSettings.vfxCardShield) vira filho do herói enquanto shieldAmount > 0 — DomeStart ao ganhar, DomeEnd
+    // ao acabar/quebrar (os controllers seguem pra DomeCycle/None sozinhos). Filho do herói: cartas de tamanho
+    // (escala do transform) já aumentam junto; formas maiores (Alce do Druid) somam CardShieldVisualScale.
+    private GameObject cardShieldVisual;
+    private Animator[] cardShieldAnimators;
+    private bool cardShieldShown;
+    protected virtual float CardShieldVisualScale => 1f;
+    public bool CardShieldVisible => cardShieldShown;
+
+    private void UpdateCardShieldVisual()
+    {
+        bool want = shieldAmount > 0f;
+        if (want && cardShieldVisual == null && !CreateCardShieldVisual()) return;
+        if (cardShieldVisual == null) return;
+        float scale = CardShieldVisualScale;
+        if (cardShieldVisual.transform.localScale.x != scale) cardShieldVisual.transform.localScale = Vector3.one * scale;
+        if (want == cardShieldShown) return;
+        cardShieldShown = want;
+        string state = want ? "DomeStart" : "DomeEnd"; // mesmos nomes nos 2 controllers
+        for (int i = 0; i < cardShieldAnimators.Length; i++)
+            if (cardShieldAnimators[i] != null) cardShieldAnimators[i].Play(state, 0, 0f);
+    }
+
+    private bool CreateCardShieldVisual()
+    {
+        var prefab = RunSettings.Current != null ? RunSettings.Current.vfxCardShield : null;
+        if (prefab == null) return false;
+        cardShieldVisual = Instantiate(prefab, transform, false);
+        cardShieldVisual.transform.localPosition = Vector3.zero;
+        cardShieldAnimators = cardShieldVisual.GetComponentsInChildren<Animator>(true);
+        // Na frente/atrás do sprite do herói, seja qual for a ordem dele.
+        int heroOrder = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+        foreach (var sr in cardShieldVisual.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (spriteRenderer != null) sr.sortingLayerID = spriteRenderer.sortingLayerID;
+            sr.sortingOrder = sr.gameObject.name == "ShieldBase" ? heroOrder - 1 : heroOrder + 1;
+        }
+        return true;
+    }
+
+    // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...). Cura de verdade (> 0)
+    // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
+    public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
 
     // Catálogo de cartas — tira tempo da recarga do Shift (Relentless Casting).
     public void ReduceShiftCooldown(float seconds) => secondaryAbilityCooldown?.ReduceTimeRemaining(seconds);
@@ -739,6 +781,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             shieldRemaining -= Time.deltaTime;
             if (shieldRemaining <= 0f) { shieldAmount = 0f; shieldRemaining = float.PositiveInfinity; }
         }
+        UpdateCardShieldVisual();
 
         // Reflete qualquer upgrade de Pickup Radius no collider de verdade, todo frame — mais
         // simples que um setter dedicado, já que PickupRadius é static (qualquer sistema pode
@@ -1008,7 +1051,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             if (Cards.Sum(CardAbility.None, CardStat.SurvivorsLegacy) > 0f)
             {
                 var t = RunSettings.Current;
-                f *= 1f + Mathf.Min(CardRunState.BossesKilled * t.survivorPerBoss, t.survivorCap);
+                f *= 1f + Mathf.Min((CardRunState.BossesKilled + CardRunState.MiniBossesKilled) * t.survivorPerBoss, t.survivorCap);
             }
             return f;
         }
@@ -1197,6 +1240,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             CardRunState.LastEmberTime = CardRunState.RunSeconds;
             stats.health = EffectiveMaxHealth * Mathf.Min(1f, ember);
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
+            CardVfx.Play(RunSettings.Current.vfxEmberBurst, transform.position); // explosão de fogo em volta do herói
+            if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco
         }
 
         // Loja permanente — Ressurreição: 1x por run, depois do Last Ember (só se ele não salvou): volta
@@ -1206,6 +1251,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             CardRunState.RevivalUsed = true;
             stats.health = EffectiveMaxHealth * RevivalHealthPercent;
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
+            if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco
         }
 
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
@@ -1242,6 +1288,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // mostrar 1 texto só de tempos em tempos, em vez de a cada frame.
     protected float Heal(float amount, bool showFloatingText = true)
     {
+        // Cura de verdade (com texto) é inteira, pra cima, mínimo 1 (HealRules). O drip por frame
+        // (showFloatingText=false) fica fracionado — senão 0,016/frame viraria 1/frame (60 HP/s).
+        if (showFloatingText) amount = HealRules.Whole(amount);
         float healthBefore = stats.health;
         stats.health = Mathf.Min(EffectiveMaxHealth, stats.health + amount);
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
@@ -1290,6 +1339,14 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // Unity sobrecarrega "==" / "!=" pra detectar objetos destruídos/inexistentes, mas o
     // operador "?." do C# ignora essa sobrecarga — todo acesso ao animator passa por
     // "!= null" explícito, nunca "?." (mesma regra do EnemyController).
+    // Blend tree de direção (FreeformDirectional2D): a Unity dispara o Animation Event de TODO clipe com
+    // peso > 0, e as direções vizinhas da mira ficam com peso residual (1e-7 a 2e-4) — o mesmo evento chega
+    // 2-3x. Bug real (Mage, 2026-11-30): teleporte soltava 3 projéteis e deixava o TeleportArriveTrigger
+    // armado (próximo Shift pulava direto pro teleport_end, sem sair do lugar), e o fogo contava 3 checagens
+    // por animação (Lasting Flames terminava no 1º ciclo). Handler com parâmetro AnimationEvent: só aceita
+    // o evento do clipe principal. Chamada direta por código (sem evento) passa sempre.
+    protected static bool FromMainClip(AnimationEvent e) => e == null || e.animatorClipInfo.weight >= 0.5f;
+
     protected void AnimatorTrigger(string trigger)
     {
         // Herói morto só aceita o DieTrigger: qualquer outro (Update dos heróis depois da morte — fim
@@ -1329,21 +1386,34 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     [SerializeField] private float hpRegenTextInterval = 2f;
     private float hpRegenTextElapsed;
 
-    // Etapa 3: Troll Heart (carta Regen, fração da vida por segundo) soma na % de regeneração.
-    private float RegenPercentPerSecond => HpRegenPercentPerSecond + (Cards.Sum(CardAbility.None, CardStat.Regen) + PermanentBonuses.RegenPercentPerSecond) * 100f; // + loja (Regeneration)
+    // Cura fixa por tick (decisão do usuário 2026-11-30): Everliving Heart = nível, Regeneração da loja = 1/3/5
+    // (HealRules). O texto da carta/loja mostra uma % "fake". Os World Perks antigos continuam em %.
+    private int RegenFlatPerTick => HealRules.RegenPerTick(Cards.Level(CardAbility.None, CardStat.Regen), PermanentBonuses.RegenLevel);
+
+    // Everliving Heart + Regeneração da loja: relógio próprio de HealRules.FlatRegenInterval (10 s, pedido do
+    // usuário 2026-11-30); os World Perks antigos (%) continuam no tick de hpRegenTextInterval.
+    private float flatRegenElapsed;
 
     private void UpdateHpRegen()
     {
-        float regenPercent = RegenPercentPerSecond;
-        if (regenPercent <= 0f) return;
+        if (HpRegenPercentPerSecond > 0f)
+        {
+            hpRegenTextElapsed += Time.deltaTime;
+            if (hpRegenTextElapsed >= hpRegenTextInterval)
+            {
+                // Tick: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
+                Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed);
+                hpRegenTextElapsed = 0f;
+            }
+        }
 
-        hpRegenTextElapsed += Time.deltaTime;
-        if (hpRegenTextElapsed < hpRegenTextInterval) return;
-
-        float healed = Heal(EffectiveMaxHealth * regenPercent / 100f * hpRegenTextElapsed, showFloatingText: false);
-        hpRegenTextElapsed = 0f;
-
-        if (healed > 0f) GameEvents.HealReceived(GetFloatingTextSpawnPosition(), healed);
+        int flat = RegenFlatPerTick;
+        if (flat <= 0) { flatRegenElapsed = 0f; return; }
+        flatRegenElapsed += Time.deltaTime;
+        if (flatRegenElapsed < HealRules.FlatRegenInterval) return;
+        flatRegenElapsed = 0f;
+        float healed = Heal(flat);
+        if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealSpark(this, healed); // Everliving Heart: Heal dos status 1 vez
     }
 
     // Etapa 3 — dano base dos efeitos de item (Blast Charm): o do ataque primário com os bônus de

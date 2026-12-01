@@ -15,7 +15,9 @@ MonoBehaviour:
   id: stat_trophy_hunter
   kind: 2
   title: Trophy Hunter
-  description: Each boss you kill gives +5% damage against bosses (up to +50%)
+  description: Each boss or mini-boss you kill gives +5% damage against bosses (up
+    to +100%). Every boss that appears is marked for 10s and takes +25% damage from
+    everything
   icon: {fileID: -94538303, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 44

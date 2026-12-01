@@ -13,6 +13,8 @@ public class HitCardEffects : MonoBehaviour
     private static readonly List<EnemyController> nearby = new();
     // Chama do Mage: dano de cada alvo no ciclo atual (ticks marcados com flameTick).
     private static readonly Dictionary<EnemyController, float> cycleDamage = new();
+    // Executioner's Mark: próximo raio permitido por monstro (relógio da run).
+    private static readonly Dictionary<EnemyController, float> executeVfxReady = new();
 
     private void OnEnable()
     {
@@ -20,6 +22,8 @@ public class HitCardEffects : MonoBehaviour
         HeroDamage.OnFlameCycle += HandleFlameCycle;
         GameEvents.OnEnemyKilledDetailed += HandleKill;
         GameEvents.OnDamageTaken += HandleDamageTaken;
+        GameEvents.OnMiniBossKilled += HandleMiniBossKilled;
+        EnemyController.OnDamagedByEffect += HandleDamagedByEffect;
     }
 
     private void OnDisable()
@@ -27,8 +31,11 @@ public class HitCardEffects : MonoBehaviour
         HeroDamage.OnDirectHit -= HandleHit;
         HeroDamage.OnFlameCycle -= HandleFlameCycle;
         cycleDamage.Clear();
+        executeVfxReady.Clear();
         GameEvents.OnEnemyKilledDetailed -= HandleKill;
         GameEvents.OnDamageTaken -= HandleDamageTaken;
+        GameEvents.OnMiniBossKilled -= HandleMiniBossKilled;
+        EnemyController.OnDamagedByEffect -= HandleDamagedByEffect;
     }
 
     private void Update()
@@ -47,9 +54,19 @@ public class HitCardEffects : MonoBehaviour
         var hero = HeroController.Instance;
         if (hero == null) return;
 
-        // Crimson Pact — o dano já vem proporcional ao tick (chama do Mage).
-        float lifesteal = S(CardStat.Lifesteal);
-        if (lifesteal > 0f) hero.HealFromCard(hit.damage * lifesteal);
+        // Crimson Pact — cura fixa = nível da carta por acerto INTEIRO (decisão do usuário 2026-11-30; a % do texto
+        // é "fake"). Tick da chama do Mage vale hitWeight (1/3): junta e cura quando completa 1 de vida, então
+        // cada monstro na chama dá o nível inteiro por animação, igual a 1 golpe do Barbarian/Ranger.
+        int lifesteal = HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal);
+        if (lifesteal > 0)
+        {
+            // A cada 10 golpes (pedido do usuário 2026-11-30).
+            int batches = HealRules.Batches(ref CardRunState.LifestealCarry, hit.hitWeight, HealRules.LifestealHitsEvery);
+            if (batches > 0) hero.HealFromCard(batches * lifesteal);
+        }
+
+        // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
+        if (hit.executed && hit.target != null) ExecuteRay(hit.target, t);
 
         // Critical Fever
         if (hit.crit && S(CardStat.CriticalFever) > 0f)
@@ -86,19 +103,23 @@ public class HitCardEffects : MonoBehaviour
 
         if (CardRunState.InEcho) return;
 
+        // Frostbite Charm — acerto direto (o dano de efeito chega por HandleDamagedByEffect). Tick da chama do
+        // Mage: chance proporcional ao pedaço do ciclo.
+        TryFreeze(hit.target, hit.flameTick ? hit.hitWeight : 1f);
+
         // Echo Fang — a cada N acertos inteiros do primário (no Mage, conta por ciclo em HandleFlameCycle).
         float echo = S(CardStat.EchoFang);
         if (echo > 0f && hit.ability == CardAbility.Primary && !hit.flameTick)
         {
             CardRunState.PrimaryHits++;
             if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && hit.target != null && !hit.target.IsDead)
-                Echo(hit.target, hit.damage * echo, hit.ability, hit.hitWeight);
+                Echo(hit.target, hit.damage * echo, hit.ability, hit.hitWeight, t.vfxEchoSlash);
         }
 
         // Shattered Fortune
         float second = S(CardStat.CritSecondImpact);
         if (hit.crit && second > 0f && Random.value < second && hit.target != null && !hit.target.IsDead)
-            Echo(hit.target, hit.damage * t.critSecondImpactPercent, hit.ability, hit.hitWeight);
+            Echo(hit.target, hit.damage * t.critSecondImpactPercent, hit.ability, hit.hitWeight, t.vfxCritImpact);
 
         // Overkill
         if (hit.killed && hit.overkill > 0f && S(CardStat.Overkill) > 0f && hit.target != null)
@@ -131,12 +152,23 @@ public class HitCardEffects : MonoBehaviour
         if (echo > 0f)
         {
             CardRunState.PrimaryHits++;
-            if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && !top.IsDead) Echo(top, topDamage * echo, CardAbility.Primary, 1f);
+            if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && !top.IsDead) Echo(top, topDamage * echo, CardAbility.Primary, 1f, t.vfxEchoSlash);
         }
     }
 
-    private static void Echo(EnemyController target, float damage, CardAbility ability, float weight)
+    private static void ExecuteRay(EnemyController target, RunSettings t)
     {
+        float now = CardRunState.RunSeconds;
+        if (executeVfxReady.TryGetValue(target, out float ready) && now < ready) return;
+        if (executeVfxReady.Count > 256) executeVfxReady.Clear(); // monstros mortos não ficam acumulando
+        executeVfxReady[target] = now + t.executeVfxInterval;
+        CardVfx.Play(t.vfxExecuteRay, target.transform.position);
+    }
+
+    // vfx: o efeito que mostra este golpe extra no alvo (Echo Fang = corte, Shattered Fortune = impacto).
+    private static void Echo(EnemyController target, float damage, CardAbility ability, float weight, GameObject vfx = null)
+    {
+        if (vfx != null && target != null) CardVfx.Play(vfx, target.transform.position);
         CardRunState.InEcho = true;
         // raw: o valor já vem de um acerto com todos os bônus — nunca reaplica multiplicadores.
         try { HeroDamage.Direct(target, damage, ability, weight, canCrit: false, raw: true); }
@@ -154,19 +186,27 @@ public class HitCardEffects : MonoBehaviour
         if (isBoss) CardRunState.BossesKilled++;
         if (hero == null) return;
 
+        // Soul Furnace (energia por abate, lida no HeroController): gotinha voa do monstro até o herói.
+        if (S(CardStat.KillEnergy) > 0f) CardVfx.SoulDrop(position, hero.transform);
+
         // Titan's Tribute: a vida máxima mudou no degrau — mantém a proporção de vida atual.
         if (S(CardStat.TitansTribute) > 0f && !Mathf.Approximately(oldMax, hero.EffectiveMaxHealth)) hero.OnCardBonusesChanged(oldMax);
 
         float max = hero.EffectiveMaxHealth;
 
-        // Reaper's Feast — com limite por segundo.
-        float killHeal = S(CardStat.KillHeal);
-        if (killHeal > 0f)
+        // Reaper's Feast — cura fixa = nível da carta por kill, sem teto (decisão do usuário 2026-11-30; a % do
+        // texto da carta é "fake").
+        int killHeal = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
+        // A cada 10 kills (pedido do usuário 2026-11-30).
+        if (killHeal > 0 && HealRules.Batches(ref CardRunState.KillHealCount, 1f, HealRules.KillHealEvery) > 0) hero.HealFromCard(killHeal); // Heal dos status 1 vez
+
+        // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
+        // (não é cura: o brilho de cura de verdade é outro).
+        if (isBoss && S(CardStat.SurvivorsLegacy) > 0f)
         {
-            float now = Time.time;
-            if (now - CardRunState.KillHealWindowStart >= 1f) { CardRunState.KillHealWindowStart = now; CardRunState.KillHealInWindow = 0f; }
-            float amount = Mathf.Min(max * killHeal, max * t.killHealCapPerSecond - CardRunState.KillHealInWindow);
-            if (amount > 0f) { hero.HealFromCard(amount); CardRunState.KillHealInWindow += amount; }
+            hero.AddUltimateEnergyPercent(t.survivorBossKillEnergyPercent);
+            var heroStatus = hero.GetComponent<StatusEffectController>();
+            if (heroStatus != null) heroStatus.FlashStatus(StatusEffectType.Heal, t.survivorFlashSeconds, t.survivorTint);
         }
 
         // Blood Frenzy
@@ -176,7 +216,7 @@ public class HitCardEffects : MonoBehaviour
         // Warrior's Feast
         if (isBoss && S(CardStat.WarriorsFeast) > 0f)
         {
-            hero.HealFromCard(max * t.warriorsHeal);
+            hero.HealFromCard(max * t.warriorsHeal); // Heal dos status 1 vez
             hero.AddShield(max * t.warriorsShield, t.warriorsDuration);
         }
 
@@ -186,6 +226,21 @@ public class HitCardEffects : MonoBehaviour
             hero.AddShield(max * t.unbrokenShield, t.unbrokenDuration);
             CardRunState.KillsSinceDamage = 0;
         }
+    }
+
+    private static void HandleMiniBossKilled() => CardRunState.MiniBossesKilled++;
+
+    // Frostbite Charm (pedido do usuário, 2026-11-28): DoT, terremoto, áreas e explosões também congelam.
+    private static void HandleDamagedByEffect(EnemyController target) => TryFreeze(target, 1f);
+
+    private static void TryFreeze(EnemyController target, float weight)
+    {
+        var t = RunSettings.Current;
+        float frost = FrostbiteRules.Chance(Mathf.RoundToInt(S(CardStat.Frostbite)), t.frostChanceByLevel);
+        if (frost <= 0f || target == null || target.IsDead || Random.value >= frost * weight) return;
+        var status = target.GetComponent<StatusEffectController>();
+        if (status == null) return;
+        status.ApplyStatusEffect(StatusEffectType.Ice, t.frostDuration * (target.IsBoss ? t.frostBossFactor : 1f), 0f);
     }
 
     // Dano recebido pelo herói zera a sequência do Unbroken.

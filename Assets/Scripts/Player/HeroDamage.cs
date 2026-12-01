@@ -14,11 +14,16 @@ public struct HeroHit
     public float overkill;  // dano além da vida que o alvo tinha (0 em projéteis com reserva de perfuração)
     public float hitWeight; // 1 = acerto inteiro; tick da chama do Mage = intervalo / ciclo
     public bool flameTick;  // tick da chama do Mage: conta por CICLO (OnFlameCycle), nunca como acerto inteiro
+    public bool executed;   // Executioner's Mark aplicou o bônus (alvo abaixo do limite antes do golpe)
 }
 
 public static class HeroDamage
 {
     public static event System.Action<HeroHit> OnDirectHit;
+
+    // Verdadeiro durante o TakeDamage de um acerto direto: o EnemyController sabe que esse dano já passa pelas
+    // cartas de acerto (OnDirectHit) e não avisa de novo como "dano de efeito" (Frostbite Charm, 2026-11-28).
+    public static bool InDirectHit { get; private set; }
 
     // Começo de um ataque primário (golpe do Barbarian, disparo do Ranger, ciclo da chama do Mage): os
     // bônus guardados de "próximo primário" (Relentless Momentum, Crowd Breaker) passam a valer para os
@@ -60,6 +65,8 @@ public static class HeroDamage
         float damage = baseDamage;
         if (!raw)
         {
+            hit.executed = cards.Sum(CardAbility.None, CardStat.ExecuteBonus) > 0f && target.stats.maxHealth > 0f
+                && target.stats.health / target.stats.maxHealth < t.executeThreshold;
             damage *= HeroDamageRules.SelfMultiplier(BuildSelf(ability, t), t)
                 * HeroDamageRules.TargetMultiplier(BuildTarget(target, ability, t), BuildCards(t), t);
             if (ability == CardAbility.Primary)
@@ -73,7 +80,9 @@ public static class HeroDamage
         }
 
         float before = target.stats.health;
-        target.TakeDamage(damage, isDirectPlayerHit: juice);
+        InDirectHit = true;
+        try { target.TakeDamage(damage, isDirectPlayerHit: juice); }
+        finally { InDirectHit = false; }
         hit.damage = damage;
         hit.killed = target.IsDead || HealthSystem.IsDead(target.stats.health);
         hit.overkill = hit.killed && !pierce ? Mathf.Max(0f, damage - before) : 0f;
@@ -124,7 +133,7 @@ public static class HeroDamage
             elementalSupremacy = cards.Sum(CardAbility.None, CardStat.ElementalSupremacy) > 0f,
             finalJudgment = cards.Sum(CardAbility.None, CardStat.FinalJudgment) > 0f,
             trophyBonus = cards.Sum(CardAbility.None, CardStat.TrophyHunter) > 0f
-                ? Mathf.Min(CardRunState.BossesKilled * t.trophyPerBoss, t.trophyCap) : 0f,
+                ? Mathf.Min((CardRunState.BossesKilled + CardRunState.MiniBossesKilled) * t.trophyPerBoss, t.trophyCap) : 0f,
         };
     }
 }

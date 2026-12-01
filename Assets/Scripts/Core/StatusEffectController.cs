@@ -70,6 +70,9 @@ public class StatusEffectController : MonoBehaviour
     // MageFireball consulta IsImmuneTo antes de aplicar o tick do rastro no chão).
     [SerializeField] private StatusEffectType[] immunities = new StatusEffectType[0]; // nunca nulo (AddComponent em runtime/teste não passa pela serialização)
 
+    // Filho "Status" (onde o efeito aparece) — a área de marcas das cartas fica logo acima dele.
+    public Transform StatusAnchor => statusAnimator != null ? statusAnimator.transform : null;
+
     public bool IsImmuneTo(StatusEffectType type) => immunities != null && System.Array.IndexOf(immunities, type) >= 0;
 
     // Consultado por quem precisa saber "esse efeito está rolando agora" sem ser dono dele
@@ -146,6 +149,35 @@ public class StatusEffectController : MonoBehaviour
     // pro que estava tocando antes (ex.: Fire).
     private bool isFlashing;
     private float flashRemaining;
+    // Flash tingido (Survivor's Legacy: Heal azul) — a cor original volta no fim do flash.
+    private SpriteRenderer tintedRenderer;
+    private Color tintOriginal;
+
+    public void FlashStatus(StatusEffectType type, float duration, Color tint)
+    {
+        if (IsEffectActive(StatusEffectType.WordOfPain)) return;
+        FlashStatus(type, duration);
+        var sr = statusAnimator != null ? statusAnimator.GetComponent<SpriteRenderer>() : null;
+        if (sr == null) return;
+        tintedRenderer = sr;
+        tintOriginal = sr.color;
+        sr.color = tint;
+    }
+
+    private void RestoreTint()
+    {
+        if (tintedRenderer == null) return;
+        tintedRenderer.color = tintOriginal;
+        tintedRenderer = null;
+    }
+
+    // Aplica um efeito sem dano (Stun curto do Spirit Link) só se não encurtar um que já dura mais.
+    public void ApplyStatusEffectAtLeast(StatusEffectType type, float duration)
+    {
+        for (int i = 0; i < activeEffects.Count; i++)
+            if (activeEffects[i].type == type && activeEffects[i].remaining >= duration) return;
+        ApplyStatusEffect(type, duration, 0f);
+    }
 
     private void Awake()
     {
@@ -161,6 +193,7 @@ public class StatusEffectController : MonoBehaviour
     public void FlashStatus(StatusEffectType type, float duration)
     {
         if (IsEffectActive(StatusEffectType.WordOfPain)) return;
+        RestoreTint();
 
         isFlashing = true;
         flashRemaining = duration;
@@ -180,8 +213,30 @@ public class StatusEffectController : MonoBehaviour
     {
         activeEffects.Clear();
         isFlashing = false;
+        ResetTint();
         UpdateVisual();
     }
+
+    // Herói reviveu (Last Ember / Ressurreição): o Status volta ao branco — garante que um flash tingido
+    // (Heal azul do Survivor's Legacy) nunca fica preso (pedido do usuário, 2026-11-28).
+    public void ResetTint()
+    {
+        RestoreTint();
+        var sr = statusAnimator != null ? statusAnimator.GetComponent<SpriteRenderer>() : null;
+        if (sr != null) sr.color = Color.white;
+    }
+
+    // Imunidade a controle do boss (pedido do usuário, 2026-11-28): o dono diz se vale (EnemyController:
+    // boss e mini-boss). 3 controles em pouco tempo -> imune a controle por alguns segundos (RunSettings).
+    public System.Func<bool> CrowdControlLimited { get; set; }
+    private readonly CrowdControlTracker crowdControl = new CrowdControlTracker();
+    private float clock; // tempo do dono rodando (Tick só corre com o jogo ativo)
+
+    public bool IsCrowdControlImmune => CrowdControlLimited != null && CrowdControlLimited() && crowdControl.IsImmune(clock);
+
+    public static bool IsCrowdControl(StatusEffectType type) =>
+        type == StatusEffectType.Stun || type == StatusEffectType.Ice || type == StatusEffectType.WordOfPain
+        || type == StatusEffectType.Sleep || type == StatusEffectType.Petrification || type == StatusEffectType.Fear;
 
     // Chamado por quem aplica o efeito (ex.: MageFireball, no tick da área de fogo no chão).
     // Reaplicar o mesmo tipo só reseta a duração/dano da instância existente — não empilha
@@ -198,6 +253,11 @@ public class StatusEffectController : MonoBehaviour
     public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond)
     {
         if (IsImmuneTo(type)) return;
+        if (IsCrowdControl(type) && CrowdControlLimited != null && CrowdControlLimited())
+        {
+            var s = RunSettings.Current;
+            if (!crowdControl.TryApply(clock, s.bossCcMaxCount, s.bossCcWindow, s.bossCcImmunity)) return;
+        }
 
         bool heroDot = UseHeroDotModifiers && DealsDamage(damagePerSecond);
         int maxStacks = heroDot ? DotModifiers.MaxStacks : 1;
@@ -215,10 +275,11 @@ public class StatusEffectController : MonoBehaviour
     // dano em cima de quem já está morto.
     public void Tick(float deltaTime)
     {
+        clock += deltaTime;
         if (isFlashing)
         {
             flashRemaining -= deltaTime;
-            if (flashRemaining <= 0f) isFlashing = false; // próximo UpdateVisual() abaixo já volta pro estado real
+            if (flashRemaining <= 0f) { isFlashing = false; RestoreTint(); } // próximo UpdateVisual() abaixo já volta pro estado real
         }
 
         for (int i = activeEffects.Count - 1; i >= 0; i--)
@@ -268,6 +329,8 @@ public class StatusEffectController : MonoBehaviour
         // Stun logo abaixo da Oração (D9.1): incapacitação é o feedback mais importante — um
         // monstro envenenado e stunado mostra o Stun, não o Poison.
         else if (IsEffectActive(StatusEffectType.Stun)) stateName = StatusEffectType.Stun.ToString();
+        // Ice logo abaixo do Stun (Frostbite Charm, 2026-11-27): monstro congelado mostra o gelo.
+        else if (IsEffectActive(StatusEffectType.Ice)) stateName = StatusEffectType.Ice.ToString();
         else stateName = activeEffects.Count > 0 ? activeEffects[0].type.ToString() : "Empty";
 
         if (stateName == currentVisualState) return;

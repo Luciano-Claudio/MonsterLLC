@@ -695,4 +695,44 @@ public class CardRulesTests
             Assert.IsFalse(result.Exists(c => c.id == "it6" || c.id == "it7" || c.id == "it8"), "7º item não entra");
         }
     }
+
+    // Pedido do usuário (2026-11-30): Collector's Instinct só aparece com Magnetic Pull no nível 10.
+    [Test]
+    public void Card_with_prerequisite_needs_the_other_card_at_the_level()
+    {
+        var magnet = Card("magnet", CardAbility.None, CardStat.Magnet, 0.1f, maxLevel: 10);
+        var collector = Card("collector", CardAbility.None, CardStat.MoveSpeed, 1f, maxLevel: 1);
+        collector.requiresCardId = "magnet"; collector.requiresCardLevel = 10;
+        var pool = new List<CardDefinition> { magnet, collector };
+        var result = new List<CardDefinition>();
+        var rng = new System.Random(1);
+        CardRules.Roll(pool, new Dictionary<string, int> { { "magnet", 9 } }, "", SpecTag.None, 3, rng, result);
+        Assert.IsFalse(result.Contains(collector), "Magnetic Pull 9: não aparece");
+        CardRules.Roll(pool, new Dictionary<string, int> { { "magnet", 10 } }, "", SpecTag.None, 3, rng, result);
+        Assert.IsTrue(result.Contains(collector), "Magnetic Pull 10: aparece");
+    }
+
+    // Pedido do usuário (2026-11-30): com 1 cura na mão, cura NOVA só entra com a chance (5%); a que ele tem sobe normal.
+    [Test]
+    public void New_heal_card_is_rare_after_the_first()
+    {
+        var owned = Card("heal1", CardAbility.None, CardStat.Regen, 0.05f); owned.heal = true; owned.kind = CardKind.Item;
+        var other = Card("heal2", CardAbility.None, CardStat.KillHeal, 0.05f); other.heal = true; other.kind = CardKind.Item;
+        var pool = new List<CardDefinition> { owned, other };
+        var have = new Dictionary<string, int> { { "heal1", 1 } };
+        var result = new List<CardDefinition>();
+        var never = new OfferRules { maxItemSlots = 6, maxItemsPerOffer = 3, newHealCardChance01 = 0f };
+        var always = new OfferRules { maxItemSlots = 6, maxItemsPerOffer = 3, newHealCardChance01 = 1f };
+        var rng = new System.Random(4);
+        for (int i = 0; i < 20; i++)
+        {
+            CardRules.RollOffer(OfferSource.Vendor, 3, pool, have, "", SpecTag.None, 3, rng, never, result);
+            Assert.IsTrue(result.Contains(owned), "a cura que ele tem sobe normal");
+            Assert.IsFalse(result.Contains(other), "cura nova bloqueada (chance 0)");
+        }
+        CardRules.RollOffer(OfferSource.Vendor, 3, pool, have, "", SpecTag.None, 3, rng, always, result);
+        Assert.IsTrue(result.Contains(other), "chance 100%: cura nova aparece");
+        CardRules.RollOffer(OfferSource.Vendor, 3, pool, new Dictionary<string, int>(), "", SpecTag.None, 3, rng, never, result);
+        Assert.IsTrue(result.Contains(owned) && result.Contains(other), "sem nenhuma cura: as duas aparecem");
+    }
 }

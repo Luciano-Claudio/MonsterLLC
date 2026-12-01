@@ -12,7 +12,7 @@ public static class PermanentBonuses
     public static float DamageFactor { get; private set; } = 1f;
     public static float MaxHealthFactor { get; private set; } = 1f;
     public static float ArmorAdd { get; private set; }
-    public static float RegenPercentPerSecond { get; private set; } // fração da vida máxima por segundo
+    public static int RegenLevel { get; private set; } // Regeneração: cura fixa por tick (HealRules.ShopRegenPerTick)
     public static float MoveSpeedFactor { get; private set; } = 1f;
     public static float CooldownFactor { get; private set; } = 1f;
     public static float UltimateChargeFactor { get; private set; } = 1f;
@@ -65,7 +65,7 @@ public static class PermanentBonuses
         DamageFactor = Up(PermanentStat.Damage);
         MaxHealthFactor = Up(PermanentStat.MaxHealth) + curseAdd;
         ArmorAdd = V(PermanentStat.Armor) * L(PermanentStat.Armor);
-        RegenPercentPerSecond = V(PermanentStat.Regen) * L(PermanentStat.Regen);
+        RegenLevel = L(PermanentStat.Regen);
         MoveSpeedFactor = Up(PermanentStat.MoveSpeed) + curseAdd;
         CooldownFactor = Down(PermanentStat.Cooldown);
         UltimateChargeFactor = Up(PermanentStat.UltimateCharge);

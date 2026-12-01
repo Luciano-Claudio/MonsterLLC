@@ -13,6 +13,13 @@ public class HeroStateCardEffects : MonoBehaviour
     private int crowdCount;
     private float lastScale = -1f;
 
+    // Cinder Halo: chamas orbitando (OrbitingEffects no herói); acerto por distância, sem collider.
+    private struct CinderTouch { public int flame; public EnemyController enemy; public float until; }
+    private static readonly List<CinderTouch> cinderTouches = new();
+    private static readonly Collider2D[] cinderBuffer = new Collider2D[32];
+    private static readonly List<EnemyController> cinderHits = new();
+    private OrbitingEffects orbit;
+
     public static float ExtraReduction => CardRunState.ExtraReduction;
 
     private void OnEnable()
@@ -23,6 +30,7 @@ public class HeroStateCardEffects : MonoBehaviour
         GameEvents.OnGoldCoinCollected += HandleGoldCoinCollected;
         GameEvents.OnStatItemCollected += HandleLootCollected;
         GameEvents.OnRerollDiceCollected += HandleLootCollected;
+        GameEvents.OnBossGroupSpawned += HandleBossGroupSpawned;
     }
 
     private void OnDisable()
@@ -33,6 +41,7 @@ public class HeroStateCardEffects : MonoBehaviour
         GameEvents.OnGoldCoinCollected -= HandleGoldCoinCollected;
         GameEvents.OnStatItemCollected -= HandleLootCollected;
         GameEvents.OnRerollDiceCollected -= HandleLootCollected;
+        GameEvents.OnBossGroupSpawned -= HandleBossGroupSpawned;
     }
 
     private void Update()
@@ -89,6 +98,8 @@ public class HeroStateCardEffects : MonoBehaviour
         if (S(CardStat.MovingFortress) > 0f && CardRunState.MovingSeconds >= t.movingFortressSeconds) reduction += t.movingFortressReduction;
         CardRunState.ExtraReduction = reduction;
 
+        UpdateCinderHalo(hero, t);
+
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
         if (!Mathf.Approximately(scale, lastScale))
@@ -96,6 +107,55 @@ public class HeroStateCardEffects : MonoBehaviour
             lastScale = scale;
             hero.transform.localScale = Vector3.one * scale;
         }
+    }
+
+    // Cinder Halo: sincroniza as chamas com o nível e incendeia quem toca uma chama. A mesma chama não
+    // reaplica no mesmo monstro antes de cinderReapplyInterval (relógio da run: para na pausa).
+    private void UpdateCinderHalo(HeroController hero, RunSettings t)
+    {
+        int count = CinderHaloRules.FlameCount(Mathf.RoundToInt(S(CardStat.CinderHalo)));
+        if (orbit == null || orbit.gameObject != hero.gameObject)
+        {
+            if (count == 0 && hero.GetComponent<OrbitingEffects>() == null) return;
+            orbit = hero.GetComponent<OrbitingEffects>();
+            if (orbit == null) orbit = hero.gameObject.AddComponent<OrbitingEffects>();
+        }
+        if (orbit.Flames.Count != count) orbit.SetCount(count);
+        if (count == 0) { cinderTouches.Clear(); return; }
+
+        float now = CardRunState.RunSeconds;
+        for (int i = cinderTouches.Count - 1; i >= 0; i--)
+        {
+            if (cinderTouches[i].until > now && cinderTouches[i].enemy != null) continue;
+            cinderTouches[i] = cinderTouches[cinderTouches.Count - 1];
+            cinderTouches.RemoveAt(cinderTouches.Count - 1);
+        }
+
+        float dps = hero.EffectsBaseDamage * t.cinderBurnDamagePerSecondFactor;
+        var flames = orbit.Flames;
+        for (int f = 0; f < flames.Count; f++)
+        {
+            if (flames[f] == null) continue;
+            int n = Physics2D.OverlapCircle(flames[f].position, t.cinderTouchRadius, ContactFilter2D.noFilter, cinderBuffer);
+            if (n == 0) continue;
+            EnemyController.CollectDistinct(cinderBuffer, n, cinderHits);
+            for (int k = 0; k < cinderHits.Count; k++)
+            {
+                var enemy = cinderHits[k];
+                if (enemy == null || enemy.IsDead || CinderTouched(f, enemy)) continue;
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status == null) continue;
+                status.ApplyStatusEffect(StatusEffectType.Fire, t.cinderBurnDuration, dps);
+                cinderTouches.Add(new CinderTouch { flame = f, enemy = enemy, until = now + t.cinderReapplyInterval });
+            }
+        }
+    }
+
+    private static bool CinderTouched(int flame, EnemyController enemy)
+    {
+        for (int i = 0; i < cinderTouches.Count; i++)
+            if (cinderTouches[i].flame == flame && cinderTouches[i].enemy == enemy) return true;
+        return false;
     }
 
     private static void Decay(ref float timer, float dt) { if (timer > 0f) timer = Mathf.Max(0f, timer - dt); }
@@ -114,6 +174,18 @@ public class HeroStateCardEffects : MonoBehaviour
         {
             CardRunState.AdrenalineRemaining = t.adrenalineDuration;
             CardRunState.AdrenalineCooldown = t.adrenalineCooldown;
+            // Onda de choque (efeitos das cartas, 2026-11-27): empurra e dá Stun nos monstros perto (boss: metade).
+            Vector2 center = hero.transform.position;
+            CardVfx.Play(t.vfxShockwave, center);
+            CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
+            for (int i = 0; i < nearby.Count; i++)
+            {
+                var enemy = nearby[i];
+                Vector2 away = (Vector2)enemy.transform.position - center;
+                enemy.ApplyKnockback(away.sqrMagnitude > 0.0001f ? away : Vector2.right, t.adrenalineKnockbackForce);
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, t.adrenalineStunDuration * (enemy.IsBoss ? 0.5f : 1f), 0f);
+            }
         }
 
         float thorns = S(CardStat.ThornSpikes);
@@ -146,18 +218,78 @@ public class HeroStateCardEffects : MonoBehaviour
         float heal = S(CardStat.ShiftHeal);
         if (heal > 0f && CardRunState.WellspringCooldown <= 0f)
         {
-            hero.HealFromCard(hero.EffectiveMaxHealth * heal);
+            hero.HealFromCard(hero.EffectiveMaxHealth * heal); // Heal dos status 1 vez (pedido do usuário 2026-11-30)
             CardRunState.WellspringCooldown = t.wellspringCooldown;
         }
-        if (S(CardStat.SpiritLink) > 0f) hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
+        // Spirit Link: energia e raios (clipe Shock dos status) EM CIMA dos monstros perto — como as vinhas do
+        // Druid: cada monstro recebe no máximo 1 raio; bosses e mini-bosses primeiro, depois os mais próximos
+        // (pedido do usuário, 2026-11-28). Stun curto, sem dano. Sem monstro perto, nenhum raio.
+        if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive)
+        {
+            hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
+            CardEffectsUtil.Nearby(hero.transform.position, t.spiritLinkMaxRadius, null, spiritTargets); // já vem do mais perto ao mais longe
+            int bolts = 0;
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 0; i < spiritTargets.Count && bolts < t.spiritLinkBolts; i++)
+                {
+                    var enemy = spiritTargets[i];
+                    bool priority = enemy.IsBoss || enemy.IsMiniBoss;
+                    if (priority != (pass == 0)) continue;
+                    Vector3 point = enemy.transform.position;
+                    EffectRain.StrikeAt(point);
+                    SpiritLinkLand(point);
+                    bolts++;
+                }
+        }
     }
 
-    private static void HandleGoldCoinCollected(int gold) => HandleXpCollected(gold);
+    private static readonly List<EnemyController> spiritTargets = new();
+
+    private static readonly System.Action<Vector3> SpiritLinkLand = point =>
+    {
+        var t = RunSettings.Current;
+        CardEffectsUtil.Nearby(point, t.spiritLinkBoltRadius, null, nearby);
+        for (int i = 0; i < nearby.Count; i++)
+        {
+            var status = nearby[i].GetComponent<StatusEffectController>();
+            if (status != null) status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, t.spiritLinkStunDuration * (nearby[i].IsBoss ? 0.5f : 1f));
+        }
+    };
+
+    // Trophy Hunter: todo boss que aparece fica marcado (área de marcas) e toma mais dano por um tempo.
+    private static void HandleBossGroupSpawned(IReadOnlyList<Transform> bosses)
+    {
+        if (S(CardStat.TrophyHunter) <= 0f || bosses == null) return;
+        float seconds = RunSettings.Current.trophyMarkDuration;
+        for (int i = 0; i < bosses.Count; i++)
+        {
+            if (bosses[i] == null) continue;
+            var enemy = bosses[i].GetComponent<EnemyController>();
+            if (enemy != null && enemy.IsBoss) EnemyMarkDisplay.Set(enemy, EnemyMark.Trophy, seconds);
+        }
+    }
+
+    private static void HandleGoldCoinCollected(int gold) => HandleXpCollected(1);
     private static void HandleLootCollected() => HandleXpCollected(1);
 
-    // Golden Momentum: qualquer loot coletado (gema de XP ou moeda de gold).
+    // Golden Momentum: qualquer loot coletado (gema de XP, moeda, saco, item, dado) — velocidade, e a cada
+    // goldenPulseEvery coletas (1 por coleta) um pulso dourado marca os monstros perto: marcado solta 1 moeda.
     private static void HandleXpCollected(int xp)
     {
-        if (S(CardStat.GoldenMomentum) > 0f) CardRunState.SpeedBuffRemaining = RunSettings.Current.goldenMomentumDuration;
+        if (S(CardStat.GoldenMomentum) <= 0f) return;
+        var t = RunSettings.Current;
+        CardRunState.SpeedBuffRemaining = t.goldenMomentumDuration;
+        CardRunState.GoldenPickups++;
+        if (CardRunState.GoldenPickups % Mathf.Max(1, t.goldenPulseEvery) != 0) return;
+        var hero = HeroController.Instance;
+        if (hero == null) return;
+        CardEffectsUtil.Nearby(hero.transform.position, t.goldenPulseRadius, null, nearby);
+        int marked = 0;
+        for (int i = 0; i < nearby.Count && marked < t.goldenPulseMaxTargets; i++)
+        {
+            if (EnemyMarkDisplay.Has(nearby[i], EnemyMark.Gold)) continue;
+            EnemyMarkDisplay.Set(nearby[i], EnemyMark.Gold, 0f);
+            marked++;
+        }
     }
 }

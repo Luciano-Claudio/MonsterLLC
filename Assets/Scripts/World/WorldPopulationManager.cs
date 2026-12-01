@@ -253,7 +253,10 @@ public class WorldPopulationManager : MonoBehaviour
         {
             var enemy = list[i];
             if (enemy.IsDead || enemy.IsBoss) continue;
-            if (((Vector2)enemy.transform.position - heroPos).sqrMagnitude <= despawnSqr) continue;
+            // Longe demais, OU preso num bolsão há ChaseProgress.RepositionAfter s e fora da tela (pedido do usuário
+            // 2026-11-30 — ninguém vê o salto).
+            bool far = ((Vector2)enemy.transform.position - heroPos).sqrMagnitude > despawnSqr;
+            if (!far && !(enemy.WantsStuckReposition && !enemy.IsOnScreen)) continue;
             if (!repositionBudget.TryConsume()) return; // orçamento do frame acabou (ou o anel está bloqueado) — o resto fica pro próximo frame
             if (TryPickRingPosition(out var newPosition, out bool inFront))
             {

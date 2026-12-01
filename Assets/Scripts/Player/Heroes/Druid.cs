@@ -47,6 +47,9 @@ public class Druid : HeroController
     // as 4 hitboxes de garra, que são filhas e também seguem a escala do pai). Só vale durante
     // o Alce: volta pra 1 (humano) em AnimationElkTransformOutEndEvent/AnimationDieEndEvent.
     [SerializeField] private float elkSizeMultiplier = 1f; // 🔢 upgradable — até 3x (ver OnValidate)
+    [Tooltip("Escudo das cartas (cópia do escudo do Paladin) na forma Alce: o sprite do Alce é maior que o humano na mesma célula 32x32.")]
+    [SerializeField] private float elkCardShieldScale = 1.5f; // 🔢 ajustável no teste
+    protected override float CardShieldVisualScale => isElkForm ? elkCardShieldScale : 1f;
     [SerializeField] private Collider2D elkClawHitboxNE;
     [SerializeField] private Collider2D elkClawHitboxNW;
     [SerializeField] private Collider2D elkClawHitboxSE;

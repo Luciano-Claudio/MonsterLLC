@@ -56,7 +56,7 @@ public class RunSettings : ScriptableObject
     [Range(0f, 1f)] public float statItemBaseChance = 0.10f; // 🔢
     [Tooltip("Reroll_Dice: +1 reroll. Chance em monstro comum e em mini boss/boss; Luck soma 25% da base por nível.")]
     public GameObject rerollDicePrefab;
-    [Range(0f, 1f)] public float diceChanceCommon = 0.01f; // 🔢
+    [Range(0f, 1f)] public float diceChanceCommon = 0.002f; // 🔢 0,2% (pedido do usuário 2026-11-30: caía demais com a horda)
     [Range(0f, 1f)] public float diceChanceBoss = 0.05f; // 🔢
     public float gemScale = 0.5f; // 🔢
     [Tooltip("Limite de gemas no chão (desempenho). Passou disso, uma gema existente absorve o XP da nova.")]
@@ -91,6 +91,8 @@ public class RunSettings : ScriptableObject
     public List<CardDefinition> testAlwaysOfferCards = new();
     [Tooltip("Peso dos itens que o herói JÁ TEM no sorteio de item (level up e vendedor). 1 = mesmo peso dos novos.")]
     public float ownedItemWeight = 3f; // 🔢
+    [Tooltip("Com 1 carta de cura na mão, chance (por oferta) de uma cura NOVA poder aparecer (pedido do usuário 2026-11-30).")]
+    public float newHealCardChancePercent = 5f; // 🔢
     [Tooltip("Peso dos upgrades prioritários (primário, dano geral, vida geral) no sorteio de Upgrade do level up, até priorityFadeStartLevel.")]
     public float priorityUpgradeWeightEarly = 2.5f; // 🔢
     [Tooltip("Peso dos upgrades prioritários a partir de priorityFadeEndLevel (entre os dois níveis, cai em linha reta).")]
@@ -126,7 +128,9 @@ public class RunSettings : ScriptableObject
     public float elementalSupremacyBonus = 0.25f; // 🔢
     public float finalJudgmentBonus = 0.30f; // 🔢
     public float trophyPerBoss = 0.05f; // 🔢
-    public float trophyCap = 0.50f; // 🔢
+    public float trophyCap = 1.0f; // 🔢 bosses + mini-bosses
+    public float trophyMarkDuration = 10f; // 🔢 todo boss que aparece fica marcado
+    public float trophyMarkDamageTaken = 0.25f; // 🔢 boss marcado toma +25% de TODO dano (inclusive DoT)
     public float focusPerHit = 0.05f; // 🔢 Predator's Focus
     public float focusCap = 0.50f; // 🔢
     public int endlessKillsPerStep = 30; // 🔢 Endless Hunger
@@ -178,14 +182,19 @@ public class RunSettings : ScriptableObject
     public float lastEmberInvulnerable = 2f; // 🔢
     public float graveboundRadius = 2.5f; // 🔢
     public int graveboundMaxEnemies = 10; // 🔢
-    public float killHealCapPerSecond = 0.05f; // 🔢 Reaper's Feast (fração da vida máxima)
     public int titanKillsPerStep = 25; // 🔢 Titan's Tribute
     public float titanPerStep = 0.01f; // 🔢
     public float titanCap = 0.50f; // 🔢
     public float survivorPerBoss = 0.05f; // 🔢 Survivor's Legacy
     public float survivorCap = 0.50f; // 🔢
+    public float survivorBossKillEnergyPercent = 25f; // 🔢 % da Ultimate na hora ao matar boss
+    public float survivorFlashSeconds = 0.8f; // 🔢 flash Heal azul no herói (não é cura)
+    public Color survivorTint = new Color(0.45f, 0.7f, 1f, 1f);
     public float goldenMomentumBonus = 0.20f; // 🔢
     public float goldenMomentumDuration = 2f; // 🔢
+    public int goldenPulseEvery = 50; // 🔢 coletas (1 por coleta, nunca o valor em gold)
+    public float goldenPulseRadius = 6f; // 🔢
+    public int goldenPulseMaxTargets = 10; // 🔢 monstro marcado solta 1 moeda garantida ao morrer
     public float dangerousXpBonus = 0.30f; // 🔢 Dangerous Bargain
     public float dangerousDamageTaken = 0.15f; // 🔢
     public float scarPerStack = 0.03f; // 🔢 Scars of Battle
@@ -195,21 +204,64 @@ public class RunSettings : ScriptableObject
     public float unbrokenShield = 0.20f; // 🔢 fração da vida máxima
     public float unbrokenDuration = 8f; // 🔢
     public float adrenalineThreshold = 0.25f; // 🔢
-    public float adrenalineBonus = 0.30f; // 🔢
-    public float adrenalineDuration = 3f; // 🔢
-    public float adrenalineCooldown = 10f; // 🔢
+    public float adrenalineBonus = 0.40f; // 🔢
+    public float adrenalineDuration = 4f; // 🔢
+    public float adrenalineCooldown = 20f; // 🔢
+    public float adrenalineShockRadius = 3f; // 🔢 onda de choque: monstros neste raio
+    public float adrenalineStunDuration = 1.5f; // 🔢 (boss: metade)
+    public float adrenalineKnockbackForce = 4f; // 🔢 igual ao knockback padrão do golpe do Barbarian
     public float warriorsHeal = 0.25f; // 🔢 Warrior's Feast
     public float warriorsShield = 0.15f; // 🔢
     public float warriorsDuration = 10f; // 🔢
     public float movingFortressSeconds = 1.5f; // 🔢
     public float movingFortressReduction = 0.15f; // 🔢
-    public float spiritLinkEnergyPercent = 5f; // 🔢 % da energia máxima
+    public float spiritLinkEnergyPercent = 10f; // 🔢 % da energia máxima
+    public int spiritLinkBolts = 8; // 🔢 no máximo, 1 por monstro (bosses primeiro)
+    public float spiritLinkMaxRadius = 7f; // 🔢 só monstros a até esta distância do herói recebem raio
+    public float spiritLinkBoltRadius = 1f; // 🔢 monstro a esta distância do ponto atingido toma Stun
+    public float spiritLinkStunDuration = 0.3f; // 🔢 sem dano (boss: metade)
 
     [Header("Catálogo de cartas — projéteis (Ranger)")]
     public float homingBaseRadius = 3f; // 🔢 Predator's Eye (+1 por nível)
     public float shardDamagePercent = 0.40f; // 🔢 Shattered Prism
     public float ricochetRange = 4f; // 🔢 Ricochet Fate
     public float ricochetDamagePercent = 0.60f; // 🔢
+
+    [Header("Efeitos das cartas (prefabs sem collider, tocados por CardVfx)")]
+    public GameObject vfxDotExplosion; // Affliction Heart
+    public GameObject vfxEchoSlash; // Echo Fang
+    public GameObject vfxCritImpact; // Shattered Fortune
+    public GameObject vfxExecuteRay; // Executioner's Mark
+    public GameObject vfxEmberBurst; // Last Ember
+    public GameObject vfxSoulDrop; // Soul Furnace
+    public GameObject vfxCardShield; // escudo das cartas (Unbroken, Warrior's Feast...) — cópia do escudo do Paladin
+    public GameObject vfxShockwave; // Adrenaline Rush
+    public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
+
+    public float executeVfxInterval = 1f; // 🔢 raio do Executioner's Mark: no máximo 1 por monstro a cada isto
+    public float soulDropFlightSeconds = 0.4f; // 🔢 gotinha do Soul Furnace até o herói
+    public float plagueVfxSeconds = 0.5f; // 🔢 status do DoT espalhado (Plague Herald) no vizinho
+
+    [Header("Cinder Halo (chamas orbitando que incendeiam)")]
+    public float cinderBurnDamagePerSecondFactor = 0.5f; // 🔢 dps do Fire = EffectsBaseDamage x isto
+    public float cinderBurnDuration = 3f; // 🔢
+    public float cinderTouchRadius = 0.5f; // 🔢 distância chama-monstro que conta como toque
+    public float cinderReapplyInterval = 0.5f; // 🔢 mesma chama não reaplica no mesmo monstro antes disto
+
+    [Header("Marcas acima do monstro (Golden Momentum / Trophy Hunter)")]
+    public float markOffsetY = 0.6f; // 🔢 acima do filho Status
+    public RuntimeAnimatorController markGoldController; // Status_Gold.controller (loop)
+    public Sprite markTrophySprite; // 1º quadro do Word of Pain (parado)
+
+    [Header("Imunidade a controle do boss (boss e mini-boss)")]
+    public int bossCcMaxCount = 3; // 🔢 controles (congelar, Stun...) seguidos...
+    public float bossCcWindow = 5f; // 🔢 ...dentro destes segundos...
+    public float bossCcImmunity = 5f; // 🔢 ...deixam o boss imune a controle por estes segundos
+
+    [Header("Frostbite Charm (acertos congelam)")]
+    public float[] frostChanceByLevel = { 0.05f, 0.08f, 0.12f, 0.16f, 0.20f }; // 🔢 chance de congelar nos níveis 1..5
+    public float frostDuration = 1f; // 🔢 segundos de Ice no monstro
+    public float frostBossFactor = 0.5f; // 🔢 bosses congelam esta fração do tempo
 
     [Header("Sistemas fora da run (etapa 3 religa baú/vendedor dando cartas)")]
     [Tooltip("Gold por kill/sobrevivência dentro da run. Não existe mais gold na run (etapas 1+2).")]
