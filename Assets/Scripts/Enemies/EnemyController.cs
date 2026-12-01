@@ -802,6 +802,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private void UpdateStuckEscape(float deltaTime)
     {
+        UpdateChaseProgress(deltaTime);
         if (ai == null || rvo == null) return;
 
         if (priorityBoostUntil > 0f)
@@ -937,7 +938,18 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             ai.isStopped = !canWalk;
             if (canWalk)
             {
-                ai.destination = transform.position + (Vector3)(direction * AiDestinationLookahead);
+                // Rota completa (pedido do usuário 2026-11-30): indo pro herói com a linha reta bloqueada por
+                // terreno (bolsão com fresta de lado/atrás) ou preso há ChaseProgress.ForceRouteAfter s, o
+                // destino passa a ser o PRÓPRIO herói — o A* acha a saída e o caminho em volta. Sem isso, o
+                // ponto 4 unidades à frente caía na parede e o monstro ia e voltava pra sempre.
+                bool route = WantsFullRoute(direction);
+                if (route != wasRouting) { wasRouting = route; nextRepathTime = 0f; }
+                ai.destination = route ? player.position : transform.position + (Vector3)(direction * AiDestinationLookahead);
+                if (route)
+                {
+                    Vector2 v = ai.velocity; // vira pra onde anda de verdade (a rota pode ir de lado/pra trás)
+                    if (v.sqrMagnitude > 0.01f) SetMoveDirection(v.normalized);
+                }
 
                 // Chamada direta, não depende do sistema automático de repath (autoRepath) —
                 // esse objeto é uma classe aninhada do AIPath que não sobrevive corretamente
@@ -947,7 +959,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
                 if (Time.time >= nextRepathTime)
                 {
                     ai.SearchPath();
-                    nextRepathTime = Time.time + RepathInterval;
+                    nextRepathTime = Time.time + (route ? RoutedRepathInterval : RepathInterval);
                 }
 
                 // updatePosition=true (Awake) — o próprio AIPath move o transform/Rigidbody2D
@@ -967,6 +979,57 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private float nextRepathTime;
     private const float RepathInterval = 0.3f; // 🔢 com que frequência recalcula o path — ajustável
+
+    // Rota completa e monstro preso (pedido do usuário 2026-11-30, ideias 1 + 2): ver MoveInDirection e
+    // UpdateChaseProgress. A linha reta até o herói é checada no GridGraph (barato) a cada ~0,5 s.
+    private const float RoutedRepathInterval = 0.6f; // 🔢 rota até o herói é mais longa — recalcula com menos frequência
+    private const float LineCheckInterval = 0.5f;    // 🔢
+    private const float ChaseDotThreshold = 0.3f;    // direção "rumo ao herói" (fugir/vagar/orbitar não usa a rota)
+    private readonly ChaseProgress chaseProgress = new ChaseProgress();
+    private bool lineToHeroBlocked;
+    private bool wasRouting;
+    private float nextLineCheckTime;
+    private float progressTimer;
+    private Vector2 progressCheckPosition;
+
+    // Quem conta como "chegou": dentro disto não é preso (atacando, mantendo distância). Melee usa o anel de flanco.
+    protected virtual float EngageDistance => stats.attackRadius + 1f;
+
+    // WorldPopulationManager reposiciona fora da tela quem está preso há ChaseProgress.RepositionAfter s.
+    public bool WantsStuckReposition => isInCombat && !isDead && !isBoss && chaseProgress.WantsReposition;
+    public bool IsOnScreen => spriteRenderer != null && spriteRenderer.isVisible;
+
+    private bool WantsFullRoute(Vector2 direction)
+    {
+        if (!isInCombat || player == null) return false;
+        Vector2 toHero = (Vector2)player.position - (Vector2)transform.position;
+        if (toHero.sqrMagnitude < 0.0001f || Vector2.Dot(direction, toHero.normalized) < ChaseDotThreshold) return false;
+        if (Time.time >= nextLineCheckTime)
+        {
+            nextLineCheckTime = Time.time + LineCheckInterval * Random.Range(0.8f, 1.2f); // fase espalhada entre monstros
+            var graph = ChunkTerrainGenerator.OpenWorldGraph;
+            lineToHeroBlocked = graph != null && graph.Linecast(transform.position, player.position);
+        }
+        return lineToHeroBlocked || chaseProgress.ForceRoute;
+    }
+
+    // A cada StuckCheckInterval: longe do herói, sem chegar mais perto e sem andar de verdade = preso (ChaseProgress).
+    private void UpdateChaseProgress(float deltaTime)
+    {
+        if (!isInCombat || player == null || (ai != null && ai.isStopped))
+        {
+            chaseProgress.Reset();
+            progressTimer = 0f;
+            progressCheckPosition = transform.position;
+            return;
+        }
+        progressTimer += deltaTime;
+        if (progressTimer < StuckCheckInterval) return;
+        float moved = Vector2.Distance(transform.position, progressCheckPosition);
+        chaseProgress.Check(progressTimer, Vector2.Distance(transform.position, player.position), moved, stats.moveSpeed, EngageDistance);
+        progressTimer = 0f;
+        progressCheckPosition = transform.position;
+    }
 
     private void SetAiSimulating(bool simulating)
     {
@@ -1127,6 +1190,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stuckCheckTimer = 0f;
         stuckStreak = 0;
         nextRepathTime = 0f;
+        chaseProgress.Reset();
+        progressTimer = 0f;
+        progressCheckPosition = position;
     }
 
     // Cada hit recebido durante o próprio golpe acelera a animação em vez de só piscar —

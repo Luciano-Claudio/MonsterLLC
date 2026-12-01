@@ -69,6 +69,9 @@ public class MeleeEnemyController : EnemyController
     // manager não existir na cena ainda (mesmo padrão null-safe do resto da classe).
     private float FlankRadius => MeleeAttackSlotManager.Instance != null ? MeleeAttackSlotManager.Instance.FlankRadius : 3f;
 
+    // Dentro do anel de flanco o Melee já "chegou" (com ou sem vaga) — nunca conta como preso (ChaseProgress).
+    protected override float EngageDistance => FlankRadius + 1f;
+
     protected override void Awake()
     {
         base.Awake();
