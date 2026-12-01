@@ -116,6 +116,47 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         shieldRemaining = duration;
     }
 
+    // Escudo das cartas visível (pedido do usuário 2026-12-01): o escudo do Paladin (ShieldBase atrás + ShieldDome na
+    // frente, RunSettings.vfxCardShield) vira filho do herói enquanto shieldAmount > 0 — DomeStart ao ganhar, DomeEnd
+    // ao acabar/quebrar (os controllers seguem pra DomeCycle/None sozinhos). Filho do herói: cartas de tamanho
+    // (escala do transform) já aumentam junto; formas maiores (Alce do Druid) somam CardShieldVisualScale.
+    private GameObject cardShieldVisual;
+    private Animator[] cardShieldAnimators;
+    private bool cardShieldShown;
+    protected virtual float CardShieldVisualScale => 1f;
+    public bool CardShieldVisible => cardShieldShown;
+
+    private void UpdateCardShieldVisual()
+    {
+        bool want = shieldAmount > 0f;
+        if (want && cardShieldVisual == null && !CreateCardShieldVisual()) return;
+        if (cardShieldVisual == null) return;
+        float scale = CardShieldVisualScale;
+        if (cardShieldVisual.transform.localScale.x != scale) cardShieldVisual.transform.localScale = Vector3.one * scale;
+        if (want == cardShieldShown) return;
+        cardShieldShown = want;
+        string state = want ? "DomeStart" : "DomeEnd"; // mesmos nomes nos 2 controllers
+        for (int i = 0; i < cardShieldAnimators.Length; i++)
+            if (cardShieldAnimators[i] != null) cardShieldAnimators[i].Play(state, 0, 0f);
+    }
+
+    private bool CreateCardShieldVisual()
+    {
+        var prefab = RunSettings.Current != null ? RunSettings.Current.vfxCardShield : null;
+        if (prefab == null) return false;
+        cardShieldVisual = Instantiate(prefab, transform, false);
+        cardShieldVisual.transform.localPosition = Vector3.zero;
+        cardShieldAnimators = cardShieldVisual.GetComponentsInChildren<Animator>(true);
+        // Na frente/atrás do sprite do herói, seja qual for a ordem dele.
+        int heroOrder = spriteRenderer != null ? spriteRenderer.sortingOrder : 0;
+        foreach (var sr in cardShieldVisual.GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            if (spriteRenderer != null) sr.sortingLayerID = spriteRenderer.sortingLayerID;
+            sr.sortingOrder = sr.gameObject.name == "ShieldBase" ? heroOrder - 1 : heroOrder + 1;
+        }
+        return true;
+    }
+
     // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...). Cura de verdade (> 0)
     // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
     public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
@@ -740,6 +781,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             shieldRemaining -= Time.deltaTime;
             if (shieldRemaining <= 0f) { shieldAmount = 0f; shieldRemaining = float.PositiveInfinity; }
         }
+        UpdateCardShieldVisual();
 
         // Reflete qualquer upgrade de Pickup Radius no collider de verdade, todo frame — mais
         // simples que um setter dedicado, já que PickupRadius é static (qualquer sistema pode

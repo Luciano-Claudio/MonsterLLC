@@ -234,6 +234,7 @@ public class RunSettings : ScriptableObject
     public GameObject vfxExecuteRay; // Executioner's Mark
     public GameObject vfxEmberBurst; // Last Ember
     public GameObject vfxSoulDrop; // Soul Furnace
+    public GameObject vfxCardShield; // escudo das cartas (Unbroken, Warrior's Feast...) — cópia do escudo do Paladin
     public GameObject vfxShockwave; // Adrenaline Rush
     public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
 
