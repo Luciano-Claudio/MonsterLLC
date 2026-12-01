@@ -157,6 +157,37 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         return true;
     }
 
+    // Pausa (pedido do usuário 2026-12-01): a pausa do jogo é só uma flag (GameplayGate; Time.timeScale fica 1), então
+    // os Animators continuavam tocando — o ataque do Mage terminava DURANTE a pausa sem dar dano (o dano é lógica
+    // pausada) e o herói voltava com a habilidade em recarga. Agora todo Animator do herói e dos filhos dele (corpo,
+    // chama do Mage, escudo...) congela com speed 0 enquanto pausado e volta à velocidade de antes ao despausar —
+    // a animação retoma do mesmo quadro e os eventos de dano chegam depois. LateUpdate: nenhum herói sobrescreve
+    // (o Update do Mage sai antes do base.Update na pausa).
+    private Animator[] pausedAnimators;
+    private float[] pausedAnimatorSpeeds;
+
+    private void LateUpdate() => SyncPauseFreeze(!GameplayGate.IsActive);
+
+    private void SyncPauseFreeze(bool paused)
+    {
+        if (paused == (pausedAnimators != null)) return;
+        if (paused)
+        {
+            pausedAnimators = GetComponentsInChildren<Animator>(true);
+            pausedAnimatorSpeeds = new float[pausedAnimators.Length];
+            for (int i = 0; i < pausedAnimators.Length; i++)
+            {
+                pausedAnimatorSpeeds[i] = pausedAnimators[i].speed;
+                pausedAnimators[i].speed = 0f;
+            }
+            return;
+        }
+        for (int i = 0; i < pausedAnimators.Length; i++)
+            if (pausedAnimators[i] != null) pausedAnimators[i].speed = pausedAnimatorSpeeds[i];
+        pausedAnimators = null;
+        pausedAnimatorSpeeds = null;
+    }
+
     // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...). Cura de verdade (> 0)
     // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
     public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
