@@ -63,7 +63,7 @@ MonoBehaviour:
   statItemPrefab: {fileID: 3076435347775683233, guid: f05962469b5ddd1419322e8fafc84ffb, type: 3}
   statItemBaseChance: 0.1
   rerollDicePrefab: {fileID: 6529580717294033604, guid: 489da9f1c9635a5409d715ea719e9842, type: 3}
-  diceChanceCommon: 0.01
+  diceChanceCommon: 0.002
   diceChanceBoss: 0.05
   gemScale: 0.5
   maxGems: 400
@@ -84,6 +84,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9421e792a44adeb41a01695d17329378, type: 2}
   testAlwaysOfferCards: []
   ownedItemWeight: 3
+  newHealCardChancePercent: 5
   priorityUpgradeWeightEarly: 2.5
   priorityUpgradeWeightLate: 1.5
   priorityFadeStartLevel: 5
@@ -151,7 +152,6 @@ MonoBehaviour:
   lastEmberInvulnerable: 2
   graveboundRadius: 2.5
   graveboundMaxEnemies: 10
-  killHealCapPerSecond: 0.05
   titanKillsPerStep: 25
   titanPerStep: 0.01
   titanCap: 0.5
@@ -187,7 +187,6 @@ MonoBehaviour:
   movingFortressReduction: 0.15
   spiritLinkEnergyPercent: 10
   spiritLinkBolts: 8
-  spiritLinkMinRadius: 2
   spiritLinkMaxRadius: 7
   spiritLinkBoltRadius: 1
   spiritLinkStunDuration: 0.3
@@ -199,12 +198,11 @@ MonoBehaviour:
   vfxEchoSlash: {fileID: 6900919436233028871, guid: e26b617579c768b4c9baf9ae2198e79b, type: 3}
   vfxCritImpact: {fileID: 4479036734260397258, guid: f033abc472875ab4c968ee6e9b10d041, type: 3}
   vfxExecuteRay: {fileID: 4437396421747538286, guid: c28cfe2884d213d498a099bdb2b2cf8e, type: 3}
-  vfxHealGlow: {fileID: 4105433706692280009, guid: 3688c3d5cc0dbac469af339048df93f6, type: 3}
   vfxEmberBurst: {fileID: 3016674576042854502, guid: 45eda110445fe6247a3a659e04ffe51f, type: 3}
   vfxSoulDrop: {fileID: 4488093919096185356, guid: d957152d1735721408842762d5a2ed0b, type: 3}
+  vfxCardShield: {fileID: 8043738028269992333, guid: 15cdc7720384cd543a6f94ee8de7e8c7, type: 3}
   vfxShockwave: {fileID: 5231948518846249557, guid: 867ff0b1f753ef14d955abe27a102078, type: 3}
   vfxStatusClip: {fileID: 2052667697006998985, guid: 82578002f74355f4e813a4b3d590968b, type: 3}
-  healGlowMinInterval: 2
   executeVfxInterval: 1
   soulDropFlightSeconds: 0.4
   plagueVfxSeconds: 0.5
@@ -214,10 +212,16 @@ MonoBehaviour:
   cinderReapplyInterval: 0.5
   markOffsetY: 0.6
   markGoldController: {fileID: 9100000, guid: 39bee84f5119847418b4c94becd9c8bf, type: 2}
-  markTrophySprite: {fileID: 8772351460826959495, guid: e42cbca1dbc750a40beb51d62565d4db, type: 3}
+  markTrophySprite: {fileID: 4368028915802056010, guid: e42cbca1dbc750a40beb51d62565d4db, type: 3}
   bossCcMaxCount: 3
   bossCcWindow: 5
   bossCcImmunity: 5
+  frostChanceByLevel:
+  - 0.05
+  - 0.08
+  - 0.12
+  - 0.16
+  - 0.2
   frostDuration: 1
   frostBossFactor: 0.5
   runGoldEnabled: 0
