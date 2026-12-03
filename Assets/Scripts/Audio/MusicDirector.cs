@@ -115,6 +115,7 @@ public class MusicDirector : MonoBehaviour
             bossAlive = bosses != null && bosses.AnyBossAlive(false),
             divineGodAlive = bosses != null && bosses.AnyBossAlive(true),
             runResult = inRun ? runResult : null,
+            heroDying = inRun && HeroController.IsDying,
         };
     }
 
@@ -174,7 +175,7 @@ public class MusicDirector : MonoBehaviour
 
     private void UpdateAmbience(MusicContext ctx)
     {
-        var want = ctx.inRun && !ctx.runResult.HasValue && !ctx.loading ? (ctx.isNight ? library.ambienceNight : library.ambienceDay) : null;
+        var want = ctx.inRun && !ctx.runResult.HasValue && !ctx.loading && !ctx.heroDying ? (ctx.isNight ? library.ambienceNight : library.ambienceDay) : null;
         var current = ambience[activeAmbience];
         if (current.target > 0f && current.source.clip == want) return;
         if (want == null) { FadeOut(current, AmbienceFadeSeconds); return; }

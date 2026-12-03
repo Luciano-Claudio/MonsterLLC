@@ -60,6 +60,25 @@ public class AudioRulesTests
         Assert.AreEqual(0.7f, BossCountdownRules.MusicVolume(0.5f), 1e-4f);
     }
 
+    // 2026-12-04: morreu = só a música da derrota e o som da morte (o relógio do boss ficava até no game over).
+    [Test]
+    public void Hero_death_switches_to_defeat_music_at_once()
+    {
+        Assert.AreEqual(MusicTrack.Defeat, MusicRules.Pick(new MusicContext { inRun = true, bossAlive = true, heroDying = true }));
+        Assert.AreEqual(MusicTrack.Defeat, MusicRules.Pick(new MusicContext { inRun = true, divineGodAlive = true, heroDying = true }));
+        Assert.AreEqual(MusicTrack.Run, MusicRules.Pick(new MusicContext { inRun = true }));
+    }
+
+    [Test]
+    public void Hero_death_silences_gameplay_sfx_but_not_ui_or_the_death_sound()
+    {
+        Assert.IsFalse(DeathAudioRules.Allows(SoundId.EnemyHit, SoundCategory.Sfx, heroDying: true));
+        Assert.IsFalse(DeathAudioRules.Allows(SoundId.BossSpawn, SoundCategory.Sfx, true));
+        Assert.IsTrue(DeathAudioRules.Allows(SoundId.HeroDeath, SoundCategory.Sfx, true), "o som da morte toca");
+        Assert.IsTrue(DeathAudioRules.Allows(SoundId.UiClick, SoundCategory.Ui, true), "botões do game over");
+        Assert.IsTrue(DeathAudioRules.Allows(SoundId.EnemyHit, SoundCategory.Sfx, false), "vivo: tudo toca");
+    }
+
     [Test]
     public void Fade_seconds()
     {

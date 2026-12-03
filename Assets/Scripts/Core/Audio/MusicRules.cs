@@ -7,6 +7,7 @@ public struct MusicContext
     public bool inMenu, inRun, isNight, bossAlive, divineGodAlive;
     public bool loading; // tela de loading ou o clarear logo depois dela (pedido do usuário 2026-12-03: sem música)
     public bool? runResult; // true = vitória, false = derrota, null = run em andamento
+    public bool heroDying;  // herói morreu (animação "die" antes do game over): já é derrota pro som
 }
 
 public static class MusicRules
@@ -17,6 +18,7 @@ public static class MusicRules
         if (c.runResult.HasValue) return c.runResult.Value ? MusicTrack.Victory : MusicTrack.Defeat;
         if (c.inRun)
         {
+            if (c.heroDying) return MusicTrack.Defeat; // 2026-12-04: a derrota entra no instante da morte
             if (c.divineGodAlive) return MusicTrack.DivineGod;
             if (c.bossAlive) return MusicTrack.Boss;
             return c.isNight ? MusicTrack.Night : MusicTrack.Run;

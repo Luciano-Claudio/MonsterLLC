@@ -95,6 +95,27 @@ public class AudioManager : MonoBehaviour
 
     public int VoiceCount => voices != null ? voices.Length : 0;
 
+    // Evals: sobrepõe HeroController.IsDying (sem Play não dá pra matar o herói).
+    public bool? HeroDyingOverride;
+    private bool HeroDying => HeroDyingOverride ?? HeroController.IsDying;
+
+    // Morte do herói (2026-12-04): corta na hora todo efeito do jogo que ainda está soando (e o loop do relógio),
+    // menos o próprio som da morte e a interface.
+    public void SilenceForDeath()
+    {
+        if (voices == null) return;
+        float now = Now;
+        for (int i = 0; i < voices.Length; i++)
+        {
+            if (busyUntil[i] <= now) continue;
+            var e = library != null ? library.Get(voiceIds[i]) : null;
+            if (DeathAudioRules.Allows(voiceIds[i], e != null ? e.category : SoundCategory.Sfx, true)) continue;
+            voices[i].Stop();
+            busyUntil[i] = float.NegativeInfinity;
+        }
+        if (loopVoice != null) { loopVoice.Stop(); LoopPaused = false; }
+    }
+
     public bool LoopPlaying => loopVoice != null && loopVoice.isPlaying;
     public bool LoopPaused { get; private set; }
 
@@ -126,6 +147,7 @@ public class AudioManager : MonoBehaviour
         if (library == null || voices == null) return;
         var e = library.Get(id);
         if (e == null || e.clips == null || e.clips.Length == 0) return;
+        if (!DeathAudioRules.Allows(id, e.category, HeroDying)) return; // morreu: só o som da morte e a interface
         float now = Now;
         if (!limiters[(int)id].TryStart(now, PlayingCount(id))) return;
 

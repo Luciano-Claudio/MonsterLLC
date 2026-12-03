@@ -12,7 +12,7 @@ public class SoundHooks : MonoBehaviour
 
     private readonly PitchChain gemPitch = new(1f, 12f, 0.3f);
     private float lowHealthNext;
-    private bool lowHealth, ultimateFull, heroAlive = true;
+    private bool lowHealth, ultimateFull, heroAlive = true, wasDying;
     private int lastHordeTier = -1;
     private float hordeTierNext;
     private GameState lastState = GameState.MainMenu;
@@ -117,9 +117,14 @@ public class SoundHooks : MonoBehaviour
     private void Update()
     {
         float now = Time.unscaledTime;
-        // Relógio do boss: toca em loop nos 5 s antes de nascer; pausa junto com o jogo.
+        // Morte (2026-12-04): no instante em que o herói morre, corta todos os efeitos do jogo (relógio incluso).
+        bool dying = HeroController.IsDying;
+        if (dying && !wasDying && AudioManager.Instance != null) AudioManager.Instance.SilenceForDeath();
+        wasDying = dying;
+
+        // Relógio do boss: toca em loop nos 5 s antes de nascer; pausa junto com o jogo; nunca depois da morte.
         if (AudioManager.Instance != null)
-            AudioManager.Instance.SetLoop(SoundId.BossCountdown, BossCountdown.Any, !GameplayGate.IsActive);
+            AudioManager.Instance.SetLoop(SoundId.BossCountdown, BossCountdown.Any && !dying, !GameplayGate.IsActive);
 
         if (lowHealth && GameplayGate.IsActive && now >= lowHealthNext)
         {
