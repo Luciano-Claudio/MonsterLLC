@@ -19,6 +19,18 @@ public class WorldBossSpawnManager : MonoBehaviour
     private readonly List<EnemyController> aliveBosses = new();
     public int AliveCount => aliveBosses.Count;
 
+    // Sistema de som (2026-12-02): a música de boss/Divine God segue os bosses VIVOS (o morto sai da lista só no Tick).
+    public bool AnyBossAlive(bool divineGodOnly)
+    {
+        for (int i = 0; i < aliveBosses.Count; i++)
+        {
+            var b = aliveBosses[i];
+            if (b == null || b.IsDead) continue;
+            if (!divineGodOnly || b is DivineGodController) return true;
+        }
+        return false;
+    }
+
     private int spawnedSlots;
     private EnemyController finalBoss;
     private bool finalBossKilledFired;
