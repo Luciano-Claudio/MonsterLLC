@@ -776,6 +776,16 @@ MonoBehaviour:
     minInterval: 0.5
     important: 1
     startOffset: 0
+  - id: 66
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 11264eeb298ebd646a4ec664588f5aa7, type: 3}
+    volume: 1
+    pitchJitter: 0.05
+    maxVoices: 8
+    minInterval: 0.02
+    important: 0
+    startOffset: 0.17
   menu: {fileID: 8300000, guid: 5a1385081815cc04eaf5fa13e64ccf40, type: 3}
   run1: {fileID: 8300000, guid: b40bada8b620b474da3b23eb4b596717, type: 3}
   run2: {fileID: 8300000, guid: 13cd42796ea5bb149828abe6ac50afa2, type: 3}

@@ -14,6 +14,7 @@ public enum SoundId
     UiClick, UiHover, UiConfirm, UiCancel, UiPurchase, UiPurchaseCoins, UiError, UiTab, Pause, RunStart, HordeTier,
     BossCountdown, // loop (AudioManager.SetLoop), não Sfx.Play
     RangerSummon, // assobio chamando o urso (Beastmaster)
+    RangerKnife, // cada faca lançada na Ultimate (8 por giro)
 }
 
 public enum SoundCategory { Sfx, Ui }

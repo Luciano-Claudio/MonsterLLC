@@ -508,6 +508,7 @@ public class Ranger : HeroController
     {
         if (knifeThrown[directionIndex]) return;
         knifeThrown[directionIndex] = true;
+        Sfx.Play(SoundId.RangerKnife); // sistema de som — 1 por faca (o Sharp-Slice do início continua)
 
         Vector2 dir = DirectionUtility.DirectionFromIndex(directionIndex);
         float shiftMultiplier = GetShiftDamageDealtMultiplier();
