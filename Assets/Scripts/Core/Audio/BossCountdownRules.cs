@@ -5,6 +5,11 @@ public static class BossCountdownRules
     public const float LeadSeconds = 5f; // 🔢 mesmo instante do alerta do Boss Sign
 
     public static bool Ticking(float secondsToSpawn) => secondsToSpawn > 0f && secondsToSpawn <= LeadSeconds;
+
+    // 2026-12-04: o relógio sumia embaixo da música — enquanto ele toca, a música cai pra 40%.
+    public const float MusicDuck = 0.4f;   // 🔢
+    public const float DuckSeconds = 0.3f; // 🔢 tempo pra abaixar/voltar
+    public static float MusicVolume(float duckBlend) => UnityEngine.Mathf.Lerp(1f, MusicDuck, duckBlend);
 }
 
 // Quantos Boss Signs estão nos últimos 5 s (dois bosses perto um do outro = um relógio só).

@@ -51,6 +51,15 @@ public class AudioRulesTests
         Assert.IsFalse(BossCountdownRules.Ticking(-3f));
     }
 
+    // 2026-12-04: o relógio sumia embaixo da música — a música abaixa enquanto ele toca.
+    [Test]
+    public void Music_ducks_while_the_boss_clock_ticks()
+    {
+        Assert.AreEqual(1f, BossCountdownRules.MusicVolume(0f), 1e-4f);
+        Assert.AreEqual(0.4f, BossCountdownRules.MusicVolume(1f), 1e-4f);
+        Assert.AreEqual(0.7f, BossCountdownRules.MusicVolume(0.5f), 1e-4f);
+    }
+
     [Test]
     public void Fade_seconds()
     {

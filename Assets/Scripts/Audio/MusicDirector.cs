@@ -33,6 +33,7 @@ public class MusicDirector : MonoBehaviour
     private bool runStarted; // a 1ª faixa da run é a Run1; depois disso, voltar à run sempre troca
     private bool? runResult;
     private float pauseBlend; // 0 = normal, 1 = pausado
+    private float duckBlend;  // 0 = normal, 1 = abaixada pro relógio do boss
     private MusicTrack pendingTrack = MusicTrack.None;
     private float pendingSeconds;
 
@@ -90,7 +91,9 @@ public class MusicDirector : MonoBehaviour
         else if (want == currentTrack && want == MusicTrack.Run) CheckRunTrackEnd();
 
         pauseBlend = Mathf.MoveTowards(pauseBlend, paused ? 1f : 0f, dt / PauseBlendSeconds);
-        AdvanceVoices(music, dt, library.musicVolume * AudioVolumeSettings.Get(VolumeChannel.Music)); // slider Music
+        duckBlend = Mathf.MoveTowards(duckBlend, BossCountdown.Any ? 1f : 0f, dt / BossCountdownRules.DuckSeconds);
+        AdvanceVoices(music, dt, library.musicVolume * AudioVolumeSettings.Get(VolumeChannel.Music) // slider Music
+            * BossCountdownRules.MusicVolume(duckBlend)); // relógio do boss tocando: música abaixa
 
         UpdateAmbience(ctx);
         AdvanceVoices(ambience, dt, library.ambienceVolume * AudioVolumeSettings.Get(VolumeChannel.Sfx)); // ambiente segue o SFX
