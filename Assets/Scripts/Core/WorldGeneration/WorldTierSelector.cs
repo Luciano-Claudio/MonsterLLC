@@ -1,7 +1,9 @@
 using UnityEngine;
 
-// Decide, de forma pura e determinística, qual dos 6 GRUPOS de terreno (Tier1, Tier2-3,
-// Tier4-5, Tier6-8, Tier9, Tier10 — índice 0..5) está ativo numa célula global. Baseado
+// Decide, de forma pura e determinística, qual dos 5 GRUPOS de terreno (Tier1, Tier2-3,
+// Tier4-5, Tier6-8, Tier9-10 — índice 0..4) está ativo numa célula global. Pedido do usuário
+// (2026-12-02): o bioma Tier 10 deixou de existir (mapas diferentes por fase, sem "dias") — o T10
+// de monstro continua (Divine God, boss final) e cai no grupo de terreno do Tier 9. Baseado
 // inteiramente no mecanismo já documentado (docs/new/Mudanca_Estrutural_Mapa_Unico_Spawn_
 // Bosses_ATUALIZADO_V2.md, Seções 5 e 8): a mesma tabela de % de spawn por Tier/Dia, e o
 // mesmo EffectiveSpawnDay (distância da safe zone = "dias futuros" simulados espacialmente).
@@ -9,7 +11,7 @@ using UnityEngine;
 // a cada ciclo dia/noite, só avançar com o tempo/distância de verdade).
 public static class WorldTierSelector
 {
-    public const int TierGroupCount = 6;
+    public const int TierGroupCount = 5;
 
     // Abaixo de 20% de presença, o grupo simplesmente não aparece no mapa (decisão do
     // usuário) — o que sobra é redistribuído proporcionalmente entre os grupos que ficaram
@@ -27,8 +29,7 @@ public static class WorldTierSelector
         (1, 2), // Tier2-3     = T2, T3
         (3, 2), // Tier4-5     = T4, T5
         (5, 3), // Tier6-8     = T6, T7, T8
-        (8, 1), // Tier9       = T9
-        (9, 1), // Tier10      = T10
+        (8, 2), // Tier9-10    = T9, T10 (sem bioma próprio do Tier 10 desde 2026-12-02)
     };
 
     // EffectiveSpawnDay (Seção 8.2): DistanceDayOffset = floor(DistanceBeyondSafeZone /

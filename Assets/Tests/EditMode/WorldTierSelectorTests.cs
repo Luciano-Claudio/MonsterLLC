@@ -51,7 +51,7 @@ public class WorldTierSelectorTests
         Assert.AreEqual(7, day);
     }
 
-    // ---- ComputeTierGroupPercents (agrupa T1..T10 em 6 grupos + piso de 20%) ----
+    // ---- ComputeTierGroupPercents (agrupa T1..T10 em 5 grupos + piso de 20%; Tier 10 de terreno saiu em 2026-12-02, T10 entra no grupo Tier9-10) ----
 
     [Test]
     public void ComputeTierGroupPercents_Day1_OnlyTier1Active()
@@ -61,7 +61,7 @@ public class WorldTierSelectorTests
         var percents = WorldTierSelector.ComputeTierGroupPercents(day1);
 
         Assert.AreEqual(1f, percents[0], 0.0001f);
-        for (int g = 1; g < 6; g++) Assert.AreEqual(0f, percents[g], 0.0001f);
+        for (int g = 1; g < WorldTierSelector.TierGroupCount; g++) Assert.AreEqual(0f, percents[g], 0.0001f);
     }
 
     [Test]
@@ -76,12 +76,20 @@ public class WorldTierSelectorTests
 
         var percents = WorldTierSelector.ComputeTierGroupPercents(dayDef);
 
-        // Tier6-8 (bruto 15%) < Tier9 (25%) < Tier10 (20%)... na verdade Tier9=25 é o maior
-        // isolado; depois do piso e renormalização: Tier6-8=0 (15%<20%, abaixo do piso),
-        // Tier9=25/(25+20)=0.5556, Tier10=20/(25+20)=0.4444.
+        // Tier6-8 usa o maior isolado (15%) -> abaixo do piso. Tier9-10 = max(T9=25, T10=20) = 25 (não 45
+        // somado) -> único grupo acima do piso -> 100%.
         Assert.AreEqual(0f, percents[3], 0.0001f); // Tier6-8 abaixo do piso (15% isolado, não 30% somado)
-        Assert.AreEqual(25f / 45f, percents[4], 0.0001f); // Tier9
-        Assert.AreEqual(20f / 45f, percents[5], 0.0001f); // Tier10
+        Assert.AreEqual(1f, percents[4], 0.0001f); // Tier9-10
+    }
+
+    // Pedido do usuário (2026-12-02): não existe mais bioma Tier 10 — o T10 cai no grupo Tier9-10 (sem buraco no mapa).
+    [Test]
+    public void ComputeTierGroupPercents_Tier10Only_UsesTier9Group()
+    {
+        Assert.AreEqual(5, WorldTierSelector.TierGroupCount);
+        var day = new DaySpawnDefinition(10, new float[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 100 }, new float[10]);
+        var percents = WorldTierSelector.ComputeTierGroupPercents(day);
+        Assert.AreEqual(1f, percents[4], 0.0001f);
     }
 
     [Test]
@@ -162,7 +170,7 @@ public class WorldTierSelectorTests
     [Test]
     public void ChooseActiveTierGroup_OnlyFirstGroupActive_AlwaysReturnsZero()
     {
-        var percents = new float[] { 1f, 0f, 0f, 0f, 0f, 0f };
+        var percents = new float[] { 1f, 0f, 0f, 0f, 0f };
 
         for (int x = 0; x < 10; x++)
         {
@@ -176,13 +184,13 @@ public class WorldTierSelectorTests
     [Test]
     public void ChooseActiveTierGroup_OnlyLastGroupActive_AlwaysReturnsLastIndex()
     {
-        var percents = new float[] { 0f, 0f, 0f, 0f, 0f, 1f };
+        var percents = new float[] { 0f, 0f, 0f, 0f, 1f };
 
         for (int x = 0; x < 10; x++)
         {
             for (int y = 0; y < 10; y++)
             {
-                Assert.AreEqual(5, WorldTierSelector.ChooseActiveTierGroup(x, y, 0f, 0f, 0.05f, percents));
+                Assert.AreEqual(4, WorldTierSelector.ChooseActiveTierGroup(x, y, 0f, 0f, 0.05f, percents));
             }
         }
     }
@@ -190,7 +198,7 @@ public class WorldTierSelectorTests
     [Test]
     public void ChooseActiveTierGroup_AlwaysReturnsValidIndex()
     {
-        var percents = new float[] { 0.1f, 0.1f, 0.2f, 0.2f, 0.2f, 0.2f };
+        var percents = new float[] { 0.2f, 0.2f, 0.2f, 0.2f, 0.2f };
 
         for (int x = 0; x < 25; x++)
         {

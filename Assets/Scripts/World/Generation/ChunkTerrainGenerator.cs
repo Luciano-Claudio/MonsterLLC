@@ -10,10 +10,10 @@ using Pathfinding;
 // ATUALIZADO_V2.md).
 //
 // Modelo final: 2 eixos de camadas independentes.
-// 1) TIER (qual bioma está "ativo" numa célula — Tier1, Tier2-3, Tier4-5, Tier6-8, Tier9,
-//    Tier10) — decidido por WorldTierSelector (EffectiveSpawnDay + % de spawn da tabela real
-//    + ruído). Cada tier tem seu PRÓPRIO Tilemap de base (`tierBaseTilemaps[0..5]` =
-//    Layer0..Layer5 da cena), com Sorting Order crescente. O tier ATIVO pinta seu próprio
+// 1) TIER (qual bioma está "ativo" numa célula — Tier1, Tier2-3, Tier4-5, Tier6-8, Tier9-10;
+//    sem bioma Tier 10 desde 2026-12-02) — decidido por WorldTierSelector (EffectiveSpawnDay + % de spawn da tabela real
+//    + ruído). Cada tier tem seu PRÓPRIO Tilemap de base (`tierBaseTilemaps[0..4]` =
+//    Layer0..Layer4 da cena), com Sorting Order crescente. O tier ATIVO pinta seu próprio
 //    terreno-base; TODO tier anterior (índice menor) também pinta seu terreno-base puro na
 //    MESMA célula, por baixo (achado do usuário, Sprint P3: os tiles principais de bioma têm
 //    bordas com fundo transparente — refletem o que está embaixo — então sem esse "underlay"
@@ -35,10 +35,10 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
     public WorldGenerationSettings settings;
 
-    [Tooltip("1 BiomeProfileSO por grupo de tier, na ordem: [0]=Tier1, [1]=Tier2-3, [2]=Tier4-5, [3]=Tier6-8, [4]=Tier9, [5]=Tier10. Enquanto um slot estiver vazio, aquele grupo cai de volta pro Tier1 (tierBiomes[0]) pra não deixar buraco no mapa.")]
+    [Tooltip("1 BiomeProfileSO por grupo de tier, na ordem: [0]=Tier1, [1]=Tier2-3, [2]=Tier4-5, [3]=Tier6-8, [4]=Tier9-10 (sem bioma Tier 10 desde 2026-12-02). Enquanto um slot estiver vazio, aquele grupo cai de volta pro Tier1 (tierBiomes[0]) pra não deixar buraco no mapa.")]
     public BiomeProfileSO[] tierBiomes = new BiomeProfileSO[WorldTierSelector.TierGroupCount];
 
-    [Tooltip("1 Tilemap por grupo de tier (Layer0..Layer5 da cena, Sorting Order -5..0), mesma ordem de tierBiomes.")]
+    [Tooltip("1 Tilemap por grupo de tier (Layer0..Layer4 da cena), mesma ordem de tierBiomes.")]
     public Tilemap[] tierBaseTilemaps = new Tilemap[WorldTierSelector.TierGroupCount];
 
     [Tooltip("Layer_Patches da cena (Sorting Order 2) — compartilhado entre todos os tiers, pinta o patch de profundidade 1 (Dirt/Pedra/Água) do tier ATIVO naquela célula.")]
@@ -67,7 +67,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
     [Tooltip("Se marcado, ignora a seed real da run (RunState.worldSeed, sorteada em RunCreation.CreateNewRun) e usa settings.worldSeed no lugar — só pra testar a mesma seed sempre, sem depender de qual run começou.")]
     public bool useTestWorldSeedOverride;
 
-    [Tooltip("Se >= 0, força TODA célula pintada a usar esse grupo de tier (0=Tier1, 1=Tier2-3, 2=Tier4-5, 3=Tier6-8, 4=Tier9, 5=Tier10), ignorando completamente a seleção normal por distância/dia/ruído — sem isso, qualquer área pintada pode cair numa fronteira de tier (mesmo longe da origem, o ruído de blend ainda varia). Usado pela ferramenta de exportação de PNG de fundo de menu (Editor/MenuBackgroundExporter), pra garantir um bioma 100% puro, sem fronteira nenhuma. -1 = comportamento normal do jogo.")]
+    [Tooltip("Se >= 0, força TODA célula pintada a usar esse grupo de tier (0=Tier1, 1=Tier2-3, 2=Tier4-5, 3=Tier6-8, 4=Tier9-10), ignorando completamente a seleção normal por distância/dia/ruído — sem isso, qualquer área pintada pode cair numa fronteira de tier (mesmo longe da origem, o ruído de blend ainda varia). Usado pela ferramenta de exportação de PNG de fundo de menu (Editor/MenuBackgroundExporter), pra garantir um bioma 100% puro, sem fronteira nenhuma. -1 = comportamento normal do jogo.")]
     public int forcedTierGroupOverride = -1;
 
     [Header("Performance / Streaming (Sprint P4)")]
@@ -850,7 +850,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
     private int ActiveTierGroupAt(int cellX, int cellY, int actualDay)
     {
-        if (forcedTierGroupOverride >= 0) return forcedTierGroupOverride;
+        if (forcedTierGroupOverride >= 0) return Mathf.Min(forcedTierGroupOverride, WorldTierSelector.TierGroupCount - 1); // 5 (antigo Tier10) vira o último grupo
         if (SingleBiomeRun) return 0; // etapas 1+2: fase 1 = bioma do T1 no mundo inteiro
 
         float distanceFromCenter = Mathf.Sqrt((float)cellX * cellX + (float)cellY * cellY);
@@ -879,7 +879,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // entre chamadas, só é seguro em sequência single-threaded dentro de 1 chunk).
     private int ActiveTierGroupAtCached(int cellX, int cellY, int actualDay)
     {
-        if (forcedTierGroupOverride >= 0) return forcedTierGroupOverride;
+        if (forcedTierGroupOverride >= 0) return Mathf.Min(forcedTierGroupOverride, WorldTierSelector.TierGroupCount - 1); // 5 (antigo Tier10) vira o último grupo
         if (SingleBiomeRun) return 0; // etapas 1+2: fase 1 = bioma do T1 no mundo inteiro
 
         float distanceFromCenter = Mathf.Sqrt((float)cellX * cellX + (float)cellY * cellY);
