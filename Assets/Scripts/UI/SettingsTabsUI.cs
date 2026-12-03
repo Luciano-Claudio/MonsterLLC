@@ -18,6 +18,8 @@ public class SettingsTabsUI : MonoBehaviour
         soundContent = transform.Find("Sound").gameObject;
         displayContent = transform.Find("Display").gameObject;
         controlsContent = transform.Find("Controls").gameObject;
+        // Aba Sound (2026-12-03): sliders Master/Music/SFX + Reset Default, nas 2 cenas, sem editar cena.
+        if (soundContent.GetComponent<SoundSettingsUI>() == null) soundContent.AddComponent<SoundSettingsUI>();
 
         WireTab("Header/Sound", ShowSound);
         WireTab("Header/Display", ShowDisplay);

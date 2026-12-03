@@ -36,6 +36,7 @@ public class AudioManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
+        AudioVolumeSettings.Apply(); // volumes salvos da aba Sound (Master no AudioListener)
         Init(SoundLibrary.Load());
     }
 
@@ -113,7 +114,7 @@ public class AudioManager : MonoBehaviour
         startedAt[slot] = now;
         float category = e.category == SoundCategory.Ui ? library.uiVolume : library.sfxVolume;
         src.clip = clip;
-        src.volume = e.volume * category;
+        src.volume = e.volume * category * AudioVolumeSettings.Get(VolumeChannel.Sfx); // slider SFX da aba Sound
         src.pitch = pitch * (1f + Random.Range(-e.pitchJitter, e.pitchJitter));
         busyUntil[slot] = now + clip.length / Mathf.Max(0.1f, src.pitch);
         src.Stop();

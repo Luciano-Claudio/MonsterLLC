@@ -90,10 +90,10 @@ public class MusicDirector : MonoBehaviour
         else if (want == currentTrack && want == MusicTrack.Run) CheckRunTrackEnd();
 
         pauseBlend = Mathf.MoveTowards(pauseBlend, paused ? 1f : 0f, dt / PauseBlendSeconds);
-        AdvanceVoices(music, dt, library.musicVolume);
+        AdvanceVoices(music, dt, library.musicVolume * AudioVolumeSettings.Get(VolumeChannel.Music)); // slider Music
 
         UpdateAmbience(ctx);
-        AdvanceVoices(ambience, dt, library.ambienceVolume);
+        AdvanceVoices(ambience, dt, library.ambienceVolume * AudioVolumeSettings.Get(VolumeChannel.Sfx)); // ambiente segue o SFX
     }
 
     private MusicContext ReadContext()
