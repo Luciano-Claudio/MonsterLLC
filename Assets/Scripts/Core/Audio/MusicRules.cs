@@ -31,6 +31,11 @@ public static class MusicRules
     };
 
     public const float RunCrossfadeBeforeEnd = 3f; // 🔢 Run1↔Run2 começa antes do fim, sem silêncio
+    public const float SwitchDebounce = 0.15f;     // 🔢 a escolha precisa ficar estável isso antes de trocar (ex.: o quadro
+                                                   //    entre o Divine God morrer e a vitória ser registrada)
+
+    // Pausa/cartas/baú abafam a música; a tela de resultado (vitória/derrota) também fecha o GameplayGate, mas não é pausa.
+    public static bool ShouldMuffle(bool inRun, bool gameplayActive, bool? runResult) => inRun && !gameplayActive && !runResult.HasValue;
 }
 
 // Run1 (0) / Run2 (1): alternam ao acabar; depois de uma interrupção (noite, boss), volta a outra.

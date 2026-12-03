@@ -30,7 +30,7 @@ public class SettingsTabsUI : MonoBehaviour
     private void OnEnable() => ShowSound();
 
     private void WireTab(string path, UnityEngine.Events.UnityAction action) =>
-        transform.Find(path).GetComponent<Button>().onClick.AddListener(action);
+        transform.Find(path).GetComponent<Button>().onClick.AddListener(() => { Sfx.Play(SoundId.UiTab); action(); }); // + som da aba
 
     private void ShowSound()
     {

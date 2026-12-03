@@ -10,6 +10,13 @@ public class AudioManager : MonoBehaviour
     private const int SfxVoices = 24; // 🔢
     private AudioSource[] voices;
     private SoundId[] voiceIds;
+    private float[] busyUntil;    // relógio em que a fonte fica livre (duração do clipe / tom)
+    private float[] startedAt;
+    private bool[] voiceImportant;
+
+    // Evals: relógio controlável (sem Play, Time.unscaledTime não anda). null = tempo real.
+    public System.Func<float> Clock;
+    private float Now => Clock != null ? Clock() : Time.unscaledTime;
     private VoiceLimiter[] limiters;
     private SoundLibrary library;
 
@@ -43,6 +50,10 @@ public class AudioManager : MonoBehaviour
         library = lib;
         voices = new AudioSource[SfxVoices];
         voiceIds = new SoundId[SfxVoices];
+        busyUntil = new float[SfxVoices];
+        startedAt = new float[SfxVoices];
+        voiceImportant = new bool[SfxVoices];
+        for (int i = 0; i < SfxVoices; i++) busyUntil[i] = float.NegativeInfinity;
         for (int i = 0; i < SfxVoices; i++)
         {
             var src = gameObject.AddComponent<AudioSource>();
@@ -63,8 +74,15 @@ public class AudioManager : MonoBehaviour
 
     public int PlayingCount(SoundId id)
     {
-        int n = 0;
-        for (int i = 0; i < voices.Length; i++) if (voiceIds[i] == id && voices[i].isPlaying) n++;
+        int n = 0; float now = Now;
+        for (int i = 0; i < voices.Length; i++) if (voiceIds[i] == id && busyUntil[i] > now) n++;
+        return n;
+    }
+
+    public int BusyCount()
+    {
+        int n = 0; float now = Now;
+        for (int i = 0; i < voices.Length; i++) if (busyUntil[i] > now) n++;
         return n;
     }
 
@@ -75,19 +93,30 @@ public class AudioManager : MonoBehaviour
         if (library == null || voices == null) return;
         var e = library.Get(id);
         if (e == null || e.clips == null || e.clips.Length == 0) return;
-        if (!limiters[(int)id].TryStart(Time.unscaledTime, PlayingCount(id))) return;
+        float now = Now;
+        if (!limiters[(int)id].TryStart(now, PlayingCount(id))) return;
 
-        AudioSource src = null;
-        for (int i = 0; i < voices.Length; i++)
-            if (!voices[i].isPlaying) { src = voices[i]; voiceIds[i] = id; break; }
-        if (src == null) return; // todas ocupadas: some esse (nunca cria fonte nova)
+        // Fonte livre; sem nenhuma, um som importante toma a fonte do som comum mais antigo (revisão final:
+        // na horda as 24 fontes enchem e boss/level up sumiam). Nunca cria fonte nova.
+        int slot = -1;
+        for (int i = 0; i < voices.Length; i++) if (busyUntil[i] <= now) { slot = i; break; }
+        if (slot < 0 && e.important)
+            for (int i = 0; i < voices.Length; i++)
+                if (!voiceImportant[i] && (slot < 0 || startedAt[i] < startedAt[slot])) slot = i;
+        if (slot < 0) return;
 
         var clip = e.clips[Random.Range(0, e.clips.Length)];
         if (clip == null) return;
+        var src = voices[slot];
+        voiceIds[slot] = id;
+        voiceImportant[slot] = e.important;
+        startedAt[slot] = now;
         float category = e.category == SoundCategory.Ui ? library.uiVolume : library.sfxVolume;
         src.clip = clip;
         src.volume = e.volume * category;
         src.pitch = pitch * (1f + Random.Range(-e.pitchJitter, e.pitchJitter));
+        busyUntil[slot] = now + clip.length / Mathf.Max(0.1f, src.pitch);
+        src.Stop();
         src.Play();
     }
 }

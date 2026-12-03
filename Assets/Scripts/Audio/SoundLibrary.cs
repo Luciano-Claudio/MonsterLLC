@@ -16,6 +16,8 @@ public class SoundEntry
     public int maxVoices = 3;
     [Tooltip("Tempo mínimo (s) entre dois inícios deste som.")]
     public float minInterval = 0.03f;
+    [Tooltip("Som importante (boss, level up, morte do herói, interface): com todas as fontes ocupadas pela horda, toma a fonte de um som comum em vez de sumir.")]
+    public bool important;
 }
 
 [CreateAssetMenu(fileName = "SoundLibrary", menuName = "MonsterLLC/Sound Library")]

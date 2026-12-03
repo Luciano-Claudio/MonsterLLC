@@ -33,6 +33,8 @@ public class MusicDirector : MonoBehaviour
     private bool runStarted; // a 1ª faixa da run é a Run1; depois disso, voltar à run sempre troca
     private bool? runResult;
     private float pauseBlend; // 0 = normal, 1 = pausado
+    private MusicTrack pendingTrack = MusicTrack.None;
+    private float pendingSeconds;
 
     public MusicTrack CurrentTrack => currentTrack;
 
@@ -43,7 +45,9 @@ public class MusicDirector : MonoBehaviour
     public void Init(SoundLibrary lib)
     {
         library = lib;
-        music = new[] { MakeVoice("Music A"), MakeVoice("Music B") };
+        // 3 fontes: numa troca rápida (Run -> Night -> Boss em 2 s) a faixa nova entra na fonte MAIS SILENCIOSA, sem
+        // cortar seca uma que ainda está saindo (revisão final).
+        music = new[] { MakeVoice("Music A"), MakeVoice("Music B"), MakeVoice("Music C") };
         ambience = new[] { MakeVoice("Ambience A"), MakeVoice("Ambience B") };
     }
 
@@ -77,11 +81,13 @@ public class MusicDirector : MonoBehaviour
     {
         if (library == null || music == null) return;
         var ctx = ContextOverride ?? ReadContext();
-        bool paused = PausedOverride ?? (ctx.inRun && !GameplayGate.IsActive);
+        bool paused = PausedOverride ?? MusicRules.ShouldMuffle(ctx.inRun, GameplayGate.IsActive, ctx.runResult);
 
         var want = MusicRules.Pick(ctx);
-        if (want != currentTrack) SwitchTo(want);
-        else if (want == MusicTrack.Run) CheckRunTrackEnd();
+        if (want != pendingTrack) { pendingTrack = want; pendingSeconds = 0f; }
+        else pendingSeconds += dt;
+        if (want != currentTrack && (pendingSeconds >= MusicRules.SwitchDebounce || currentTrack == MusicTrack.None)) SwitchTo(want);
+        else if (want == currentTrack && want == MusicTrack.Run) CheckRunTrackEnd();
 
         pauseBlend = Mathf.MoveTowards(pauseBlend, paused ? 1f : 0f, dt / PauseBlendSeconds);
         AdvanceVoices(music, dt, library.musicVolume);
@@ -120,7 +126,7 @@ public class MusicDirector : MonoBehaviour
 
         var clip = ClipFor(want, out int runIndex);
         if (clip == null) return; // None: só sai
-        activeMusic = 1 - activeMusic;
+        activeMusic = QuietestOther(music, activeMusic);
         StartVoice(music[activeMusic], clip, loop: want != MusicTrack.Run && want != MusicTrack.Victory && want != MusicTrack.Defeat, seconds);
         music[activeMusic].track = want;
         music[activeMusic].runIndex = runIndex;
@@ -156,7 +162,7 @@ public class MusicDirector : MonoBehaviour
         float seconds = MusicRules.FadeSeconds(MusicTrack.Run);
         FadeOut(v, seconds);
         int next = playlist.Next();
-        activeMusic = 1 - activeMusic;
+        activeMusic = QuietestOther(music, activeMusic);
         StartVoice(music[activeMusic], next == 0 ? library.run1 : library.run2, loop: false, seconds);
         music[activeMusic].track = MusicTrack.Run;
         music[activeMusic].runIndex = next;
@@ -171,6 +177,14 @@ public class MusicDirector : MonoBehaviour
         FadeOut(current, AmbienceFadeSeconds);
         activeAmbience = 1 - activeAmbience;
         StartVoice(ambience[activeAmbience], want, loop: true, AmbienceFadeSeconds);
+    }
+
+    private static int QuietestOther(Voice[] voices, int active)
+    {
+        int best = -1;
+        for (int i = 0; i < voices.Length; i++)
+            if (i != active && (best < 0 || voices[i].fade < voices[best].fade)) best = i;
+        return best;
     }
 
     private static void FadeOut(Voice v, float seconds)

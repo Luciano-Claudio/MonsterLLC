@@ -130,10 +130,11 @@ public class CardScreenUI : MonoBehaviour
     {
         var card = pendingCard;
         CloseConfirm();
+        Sfx.Play(SoundId.UiConfirm); // sistema de som
         if (card != null && owner != null) { PlayPick(card); owner.Choose(card); }
     }
 
-    public void CancelChoice() => CloseConfirm();
+    public void CancelChoice() { Sfx.Play(SoundId.UiCancel); CloseConfirm(); } // + som
 
     // Sistema de som: atributo (Stat) é o raro.
     private static void PlayPick(CardDefinition card) => Sfx.Play(card.kind == CardKind.Stat ? SoundId.CardPickRare : SoundId.CardPick);

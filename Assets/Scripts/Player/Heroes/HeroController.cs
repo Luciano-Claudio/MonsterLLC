@@ -1283,6 +1283,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         if (PermanentBonuses.HasRevival && !CardRunState.RevivalUsed && HealthSystem.IsDead(stats.health))
         {
             CardRunState.RevivalUsed = true;
+            Sfx.Play(SoundId.ExtraLife); // sistema de som — Ressurreição
             stats.health = EffectiveMaxHealth * RevivalHealthPercent;
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
             if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco

@@ -20,6 +20,17 @@ public class AudioRulesTests
         Assert.AreEqual(MusicTrack.None, MusicRules.Pick(new MusicContext()));
     }
 
+    // Revisão final: a tela de resultado (vitória) desliga o GameplayGate, mas não é pausa — a Victory toca limpa.
+    [Test]
+    public void Muffle_only_while_paused_in_a_running_run()
+    {
+        Assert.IsTrue(MusicRules.ShouldMuffle(inRun: true, gameplayActive: false, runResult: null), "pausa/cartas/baú");
+        Assert.IsFalse(MusicRules.ShouldMuffle(true, true, null), "jogando");
+        Assert.IsFalse(MusicRules.ShouldMuffle(true, false, true), "vitória: tela de resultado não abafa");
+        Assert.IsFalse(MusicRules.ShouldMuffle(true, false, false), "derrota");
+        Assert.IsFalse(MusicRules.ShouldMuffle(false, false, null), "menu");
+    }
+
     [Test]
     public void Fade_seconds()
     {
