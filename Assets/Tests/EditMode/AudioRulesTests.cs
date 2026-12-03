@@ -1,0 +1,70 @@
+using NUnit.Framework;
+using UnityEngine;
+
+// Sistema de som (docs/superpowers/specs/2026-12-02-sistema-de-som-design.md): regras puras.
+public class AudioRulesTests
+{
+    private static MusicContext Run(bool night = false, bool boss = false, bool god = false, bool? result = null)
+        => new MusicContext { inRun = true, isNight = night, bossAlive = boss, divineGodAlive = god, runResult = result };
+
+    [Test]
+    public void Music_priority()
+    {
+        Assert.AreEqual(MusicTrack.Victory, MusicRules.Pick(Run(boss: true, result: true)), "vitória vence tudo");
+        Assert.AreEqual(MusicTrack.Defeat, MusicRules.Pick(Run(god: true, result: false)));
+        Assert.AreEqual(MusicTrack.DivineGod, MusicRules.Pick(Run(boss: true, god: true)));
+        Assert.AreEqual(MusicTrack.Boss, MusicRules.Pick(Run(night: true, boss: true)), "boss de noite = Boss");
+        Assert.AreEqual(MusicTrack.Night, MusicRules.Pick(Run(night: true)));
+        Assert.AreEqual(MusicTrack.Run, MusicRules.Pick(Run()));
+        Assert.AreEqual(MusicTrack.Menu, MusicRules.Pick(new MusicContext { inMenu = true }));
+        Assert.AreEqual(MusicTrack.None, MusicRules.Pick(new MusicContext()));
+    }
+
+    [Test]
+    public void Fade_seconds()
+    {
+        Assert.AreEqual(1.5f, MusicRules.FadeSeconds(MusicTrack.Boss));
+        Assert.AreEqual(1.5f, MusicRules.FadeSeconds(MusicTrack.DivineGod));
+        Assert.AreEqual(1f, MusicRules.FadeSeconds(MusicTrack.Victory));
+        Assert.AreEqual(2.5f, MusicRules.FadeSeconds(MusicTrack.Night));
+    }
+
+    [Test]
+    public void Run_playlist_alternates_and_switches_after_interruption()
+    {
+        var p = new RunPlaylist();
+        Assert.AreEqual(0, p.Current);
+        Assert.AreEqual(1, p.Next());
+        Assert.AreEqual(0, p.Next());
+        p.Interrupted(); // tocando 0
+        Assert.AreEqual(1, p.Next(), "ao voltar, a outra");
+    }
+
+    [Test]
+    public void Voice_limiter()
+    {
+        var v = new VoiceLimiter(4, 0.04f);
+        Assert.IsTrue(v.TryStart(0f, 0));
+        Assert.IsFalse(v.TryStart(0.01f, 1), "intervalo mínimo");
+        Assert.IsFalse(v.TryStart(1f, 4), "4 vozes já tocando");
+        Assert.IsTrue(v.TryStart(1.05f, 3));
+    }
+
+    [Test]
+    public void Gem_pitch_rises_and_resets()
+    {
+        var c = new PitchChain(1f, 12f, 0.3f);
+        Assert.AreEqual(1f, c.Next(0f), 1e-4f);
+        Assert.AreEqual(Mathf.Pow(2f, 1f / 12f), c.Next(0.1f), 1e-4f);
+        float p = 0f; for (int i = 0; i < 20; i++) p = c.Next(0.2f + i * 0.01f);
+        Assert.AreEqual(2f, p, 1e-4f, "para em 1 oitava");
+        Assert.AreEqual(1f, c.Next(1f), 1e-4f, "parado 0,5 s volta ao tom normal");
+    }
+
+    [Test]
+    public void Volume_from_rms()
+    {
+        Assert.AreEqual(0.5623f, LoudnessRules.VolumeFor(-15f, -20f), 1e-3f);
+        Assert.AreEqual(1f, LoudnessRules.VolumeFor(-30f, -20f), 1e-4f, "nunca passa de 1");
+    }
+}
