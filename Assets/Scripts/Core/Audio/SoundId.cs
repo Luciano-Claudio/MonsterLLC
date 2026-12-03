@@ -12,6 +12,7 @@ public enum SoundId
     LevelUp, CardsOpen, CardHover, CardPick, CardPickRare, CardReroll, ChestOpen, ChestReward, Vendor,
     Heal, ShieldGain, ShieldBreak, ExtraLife, Frost, SpiritLink, ExecuteRay, DotExplosion, Thorns, SoulDrop,
     UiClick, UiHover, UiConfirm, UiCancel, UiPurchase, UiPurchaseCoins, UiError, UiTab, Pause, RunStart, HordeTier,
+    BossCountdown, // loop (AudioManager.SetLoop), não Sfx.Play
 }
 
 public enum SoundCategory { Sfx, Ui }

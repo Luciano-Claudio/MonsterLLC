@@ -40,6 +40,17 @@ public class AudioRulesTests
         Assert.IsFalse(MusicRules.ShouldMuffle(false, false, null), "menu");
     }
 
+    // Pedido do usuário (2026-12-03): faltando 5 s pro boss nascer, o relógio fica tocando em loop.
+    [Test]
+    public void Boss_countdown_ticks_in_the_last_5_seconds()
+    {
+        Assert.IsFalse(BossCountdownRules.Ticking(5.01f), "antes dos 5 s");
+        Assert.IsTrue(BossCountdownRules.Ticking(5f));
+        Assert.IsTrue(BossCountdownRules.Ticking(0.1f));
+        Assert.IsFalse(BossCountdownRules.Ticking(0f), "boss nasceu: para");
+        Assert.IsFalse(BossCountdownRules.Ticking(-3f));
+    }
+
     [Test]
     public void Fade_seconds()
     {

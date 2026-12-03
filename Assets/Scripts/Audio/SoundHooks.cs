@@ -117,6 +117,10 @@ public class SoundHooks : MonoBehaviour
     private void Update()
     {
         float now = Time.unscaledTime;
+        // Relógio do boss: toca em loop nos 5 s antes de nascer; pausa junto com o jogo.
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetLoop(SoundId.BossCountdown, BossCountdown.Any, !GameplayGate.IsActive);
+
         if (lowHealth && GameplayGate.IsActive && now >= lowHealthNext)
         {
             lowHealthNext = now + LowHealthInterval;

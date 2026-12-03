@@ -21,10 +21,15 @@ public class BossSignUI : MonoBehaviour
     }
 
     private void OnEnable() => GameEvents.OnTimeChanged += CheckAlert;
-    private void OnDisable() => GameEvents.OnTimeChanged -= CheckAlert;
+    private void OnDisable()
+    {
+        GameEvents.OnTimeChanged -= CheckAlert;
+        BossCountdown.Set(this, false);
+    }
 
     private void CheckAlert(float timeRemaining)
     {
+        BossCountdown.Set(this, BossCountdownRules.Ticking(timeRemaining - spawnRemaining)); // relógio em loop
         if (alertFired) return;
         if (timeRemaining - spawnRemaining > 5f) return;
 
