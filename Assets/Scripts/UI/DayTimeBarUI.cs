@@ -16,10 +16,11 @@ public class DayTimeBarUI : MonoBehaviour
     [Tooltip("Fração (0-1) de onde termina o conteúdo opaco do Time_Bar. Sprite real: 99/112.")]
     [SerializeField] private float contentRightFraction = 99f / 112f;
 
+    // Pedido do usuário (2026-12-02): jogadores confundiam o relógio com a vida — a barra agora começa VAZIA e enche
+    // (tempo decorrido) e o contador voltou, mostrando o tempo decorrido em mm:ss (RunClockRules).
     private void OnEnable()
     {
-        // Etapas 1+2 (pedido do usuário): o relógio não mostra mais os segundos em texto — só a barra.
-        if (valueLabel != null) valueLabel.gameObject.SetActive(false);
+        if (valueLabel != null) valueLabel.gameObject.SetActive(true);
         GameEvents.OnTimeChanged += UpdateTime;
     }
     private void OnDisable() => GameEvents.OnTimeChanged -= UpdateTime;
@@ -32,8 +33,8 @@ public class DayTimeBarUI : MonoBehaviour
     private void UpdateTime(float timeRemaining)
     {
         float dayDuration = DayTimer.Instance != null ? DayTimer.Instance.CurrentDayDuration : 0f;
-        float fillAmount = dayDuration > 0f ? Mathf.Clamp01(timeRemaining / dayDuration) : 0f;
-        HealthBarVisuals.Apply(timeBar, headBar, fillAmount, contentLeftFraction, contentRightFraction);
+        HealthBarVisuals.Apply(timeBar, headBar, RunClockRules.Fill(timeRemaining, dayDuration), contentLeftFraction, contentRightFraction);
+        if (valueLabel != null) valueLabel.text = RunClockRules.ElapsedLabel(timeRemaining, dayDuration);
     }
 
     // Boss Signs (BossSignTimelineUI) precisam da mesma posição X que o Head_Bar usaria pra um
@@ -41,7 +42,7 @@ public class DayTimeBarUI : MonoBehaviour
     // dessincronizar dos dois (ex.: se alguém ajustar contentLeftFraction só aqui).
     public float ComputeXForRemaining(float remaining, float dayDuration)
     {
-        float fillAmount = dayDuration > 0f ? Mathf.Clamp01(remaining / dayDuration) : 0f;
+        float fillAmount = RunClockRules.Fill(remaining, dayDuration); // barra crescente: o sinal fica onde a ponta estará quando o boss nascer
         float nativeFillAmount = HealthBarVisuals.NativeFillAmount(fillAmount, contentLeftFraction, contentRightFraction);
         return HealthBarVisuals.FillEdgeX(timeBar, nativeFillAmount);
     }
