@@ -1,0 +1,17 @@
+// Sistema de som — 1 id por momento com som (tabelas do spec 2026-12-02-sistema-de-som-design.md).
+// Só ACRESCENTAR no fim: o SoundLibrary.asset guarda o valor como número.
+public enum SoundId
+{
+    BarbarianSwing, BarbarianSlam, BarbarianShift, BarbarianUltimate,
+    RangerShot, RangerShift, RangerUltimate,
+    MageFlame, MageTeleport, MageFireballCast, MageFireballExplode,
+    ProjectileHit, HeroHurt, ShieldAbsorb, LowHealth, HeroDeath, UltimateReady,
+    EnemyHit, CriticalHit, EnemyDeath, MiniBossSpawn, MiniBossDeath, MimicReveal,
+    BossWarning, BossSpawn, BossDeath, BossDeathBoom, ExplosionSmall, ExplosionBig,
+    XpGem, Coin, GoldBag, RerollDice, StatItem,
+    LevelUp, CardsOpen, CardHover, CardPick, CardPickRare, CardReroll, ChestOpen, ChestReward, Vendor,
+    Heal, ShieldGain, ShieldBreak, ExtraLife, Frost, SpiritLink, ExecuteRay, DotExplosion, Thorns, SoulDrop,
+    UiClick, UiHover, UiConfirm, UiCancel, UiPurchase, UiPurchaseCoins, UiError, UiTab, Pause, RunStart, HordeTier,
+}
+
+public enum SoundCategory { Sfx, Ui }
