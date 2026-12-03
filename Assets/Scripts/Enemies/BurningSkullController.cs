@@ -53,6 +53,7 @@ public class BurningSkullController : EnemyController
     // dano real nunca ficam dessincronizados).
     public void AnimationExplosionHitEvent()
     {
+        Sfx.Play(SoundId.ExplosionBig); // sistema de som
         if (player == null) return;
 
         float radius = explosionArea != null ? explosionArea.FinalRadius : 0f;

@@ -67,6 +67,7 @@ public class PauseMenuUI : MonoBehaviour
     private void OpenMenu()
     {
         bool wasClosed = state == MenuState.Closed;
+        if (wasClosed) Sfx.Play(SoundId.Pause); // sistema de som
         state = MenuState.Menu;
         IsOpen = true;
         menuEscPanel.SetActive(true);

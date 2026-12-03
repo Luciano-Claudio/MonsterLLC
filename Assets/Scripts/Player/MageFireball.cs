@@ -156,6 +156,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     {
         phase = Phase.Exploding;
         explosionHitFired = false;
+        Sfx.Play(SoundId.MageFireballExplode); // sistema de som
         // A rotação em ângulo livre só faz sentido durante o voo — a partir daqui (Explosion,
         // e depois GroundedFire/Disappearing) o sprite fica na orientação normal, sem torcer
         // conforme a direção em que a bola veio voando.

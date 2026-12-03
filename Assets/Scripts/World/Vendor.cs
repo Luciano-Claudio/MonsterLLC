@@ -42,6 +42,7 @@ public class Vendor : Interactable
         var cards = HeroCards.Instance;
         if (cards == null || !cards.CanOffer(OfferSource.Vendor)) return; // nada possível: o vendedor fica
         used = true;
+        Sfx.Play(SoundId.Vendor); // sistema de som
         if (InteractionManager.Instance != null) InteractionManager.Instance.ClearAvailable(this);
         cards.EnqueueOffer(OfferSource.Vendor);
         if (Instance == this) Instance = null;

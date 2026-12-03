@@ -371,6 +371,7 @@ public class Barbarian : HeroController
         attackHitFired = false;
         ApplyAbilityAnimSpeed(CardAbility.Primary); // volta pro valor base (o Shift/Ultimate podem ter acelerado)
         AnimatorTrigger("AttackTrigger");
+        Sfx.Play(SoundId.BarbarianSwing); // sistema de som
     }
 
     // Animation Event, no frame exato em que a espada toca o chão.
@@ -456,6 +457,7 @@ public class Barbarian : HeroController
             // nunca no centro da hitbox diagonal (que fica deslocada pra longe dele). Só a
             // ANIMAÇÃO muda conforme a direção do golpe, não a posição de nascimento.
             SpawnGroundCrackAtWithDamage(transform.position, facingDirection, crackDamage, groundCrackPermanent);
+            Sfx.Play(SoundId.BarbarianSlam); // sistema de som
         }
     }
 
@@ -536,6 +538,7 @@ public class Barbarian : HeroController
     {
         if (ultimateLandFired) return;
         ultimateLandFired = true;
+        Sfx.Play(SoundId.BarbarianUltimate); // sistema de som
 
         if (ultimateProjectilePrefab == null) return;
 
@@ -627,6 +630,7 @@ public class Barbarian : HeroController
         stats.moveSpeed = baseMoveSpeed * secondaryAbilitySpeedMultiplier;
         ApplyAbilityAnimSpeed(CardAbility.Shift); // etapas 1+2 — carta de velocidade da animação do Shift
         AnimatorTrigger("SecondaryAbilityTrigger");
+        Sfx.Play(SoundId.BarbarianShift); // sistema de som
 
         // #24 "Último Fôlego" — escudo ao ativar o Shift, % do HP máximo efetivo.
         if (shiftShieldPercentOfMaxHealth > 0f) AddShield(EffectiveMaxHealth * shiftShieldPercentOfMaxHealth / 100f);

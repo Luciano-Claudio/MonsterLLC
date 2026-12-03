@@ -68,6 +68,7 @@ public class CardScreenUI : MonoBehaviour
 
     public void Show(HeroCards cards)
     {
+        Sfx.Play(SoundId.CardsOpen); // sistema de som
         owner = cards;
         CloseConfirm();
         var offer = cards.CurrentOffer;
@@ -114,7 +115,7 @@ public class CardScreenUI : MonoBehaviour
     private void OnSlotClicked(CardDefinition card)
     {
         if (card == null || owner == null) return;
-        if (confirmPanel == null) { owner.Choose(card); return; }
+        if (confirmPanel == null) { PlayPick(card); owner.Choose(card); return; }
         pendingCard = card;
         if (confirmInfo != null)
         {
@@ -129,10 +130,13 @@ public class CardScreenUI : MonoBehaviour
     {
         var card = pendingCard;
         CloseConfirm();
-        if (card != null && owner != null) owner.Choose(card);
+        if (card != null && owner != null) { PlayPick(card); owner.Choose(card); }
     }
 
     public void CancelChoice() => CloseConfirm();
+
+    // Sistema de som: atributo (Stat) é o raro.
+    private static void PlayPick(CardDefinition card) => Sfx.Play(card.kind == CardKind.Stat ? SoundId.CardPickRare : SoundId.CardPick);
 
     private void CloseConfirm()
     {
@@ -162,6 +166,7 @@ public class CardScreenUI : MonoBehaviour
     private void OnRerollClicked()
     {
         CloseConfirm();
+        Sfx.Play(SoundId.CardReroll); // sistema de som
         if (owner != null) owner.Reroll();
     }
 }

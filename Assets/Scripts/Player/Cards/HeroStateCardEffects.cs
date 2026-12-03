@@ -177,6 +177,7 @@ public class HeroStateCardEffects : MonoBehaviour
             // Onda de choque (efeitos das cartas, 2026-11-27): empurra e dá Stun nos monstros perto (boss: metade).
             Vector2 center = hero.transform.position;
             CardVfx.Play(t.vfxShockwave, center);
+            Sfx.Play(SoundId.ExplosionSmall); // sistema de som — onda de choque
             CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
             for (int i = 0; i < nearby.Count; i++)
             {
@@ -192,6 +193,7 @@ public class HeroStateCardEffects : MonoBehaviour
         if (thorns > 0f && CardRunState.ThornCooldown <= 0f && t.thornProjectilePrefab != null)
         {
             CardRunState.ThornCooldown = t.thornCooldown;
+            Sfx.Play(SoundId.Thorns); // sistema de som
             int level = Mathf.Max(1, Mathf.RoundToInt(thorns / Mathf.Max(0.0001f, t.thornDamagePerLevel)));
             // Pedido do usuário (2026-11-27): 4/6/8/10/12 espinhos (níveis 1-5), espaçados por igual a partir do
             // Norte — 4 = N/W/S/E, 8 = as 8 direções; 6/10/12 dividem o círculo por igual. Dano = 2%/4%/.../10%
@@ -237,6 +239,7 @@ public class HeroStateCardEffects : MonoBehaviour
                     if (priority != (pass == 0)) continue;
                     Vector3 point = enemy.transform.position;
                     EffectRain.StrikeAt(point);
+                    Sfx.Play(SoundId.SpiritLink); // sistema de som (limite de vozes segura a chuva)
                     SpiritLinkLand(point);
                     bolts++;
                 }

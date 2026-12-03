@@ -1083,6 +1083,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             else
             {
                 hasActivated = true;
+                if (this is ChestMimicController) Sfx.Play(SoundId.MimicReveal); // sistema de som
                 SetAimDirection(toPlayer.normalized);
             }
         }

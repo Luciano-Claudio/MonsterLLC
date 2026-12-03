@@ -116,7 +116,8 @@ public class PermanentShopUI : MonoBehaviour
     public void Buy()
     {
         if (Selected == null || string.IsNullOrEmpty(hero)) return;
-        if (PermanentShop.Buy(hero, Selected)) RefreshPips(Selected);
+        if (PermanentShop.Buy(hero, Selected)) { RefreshPips(Selected); Sfx.Play(SoundId.UiPurchase); Sfx.Play(SoundId.UiPurchaseCoins); }
+        else Sfx.Play(SoundId.UiError); // sistema de som: sem ouro / no máximo
         RefreshDescription();
         KeepSelectedVisual();
     }

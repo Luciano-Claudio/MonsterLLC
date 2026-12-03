@@ -416,6 +416,7 @@ public class Ranger : HeroController
     {
         if (shotFired) return;
         shotFired = true;
+        Sfx.Play(SoundId.RangerShot); // sistema de som
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário (disparo) — só no 1º evento
 
         // Direção crua do mouse (não travada nas 8 direções) — só a pose do personagem e a
@@ -477,6 +478,7 @@ public class Ranger : HeroController
     protected override void UseUltimate()
     {
         ApplyAbilityAnimSpeed(CardAbility.Ultimate); // etapa 4 — carta "Quick Draw"
+        Sfx.Play(SoundId.RangerUltimate); // sistema de som
         isAttacking = true;
         actionElapsed = 0f;
         for (int i = 0; i < knifeThrown.Length; i++) knifeThrown[i] = false;
@@ -557,6 +559,7 @@ public class Ranger : HeroController
 
     protected override void UseSecondaryAbility()
     {
+        Sfx.Play(SoundId.RangerShift); // sistema de som
         // #25 "Veterano de Guerra" — modo visível: sem animação, sem bloquear isAttacking
         // (Primary Attack/Ultimate/movimento continuam livres), sem IsPlayerUntargetable —
         // só os efeitos de cura/etc. já comprados na árvore rodando, no mesmo timing de

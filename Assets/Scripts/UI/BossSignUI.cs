@@ -29,6 +29,7 @@ public class BossSignUI : MonoBehaviour
         if (timeRemaining - spawnRemaining > 5f) return;
 
         alertFired = true;
+        Sfx.Play(SoundId.BossWarning); // sistema de som — faltam 5 s
         animator.SetTrigger(AlertTrigger);
     }
 }

@@ -112,6 +112,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     public void AddShield(float amount, float duration)
     {
         if (amount <= 0f) return;
+        if (shieldAmount <= 0f) Sfx.Play(SoundId.ShieldGain); // sistema de som
         shieldAmount = Mathf.Max(shieldAmount, amount);
         shieldRemaining = duration;
     }
@@ -1237,6 +1238,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         {
             float absorbed = Mathf.Min(shieldAmount, amount);
             shieldAmount -= absorbed;
+            Sfx.Play(shieldAmount <= 0f ? SoundId.ShieldBreak : SoundId.ShieldAbsorb); // sistema de som
             amount -= absorbed;
         }
 
@@ -1271,6 +1273,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             CardRunState.LastEmberTime = CardRunState.RunSeconds;
             stats.health = EffectiveMaxHealth * Mathf.Min(1f, ember);
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
+            Sfx.Play(SoundId.ExtraLife); // sistema de som
             CardVfx.Play(RunSettings.Current.vfxEmberBurst, transform.position); // explosão de fogo em volta do herói
             if (statusEffectController != null) statusEffectController.ResetTint(); // reviveu: Status volta ao branco
         }

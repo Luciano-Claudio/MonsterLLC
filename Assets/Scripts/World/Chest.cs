@@ -23,6 +23,8 @@ public class Chest : Interactable
     {
         if (opened) return;
         opened = true;
+        Sfx.Play(SoundId.ChestOpen); // sistema de som
+        Sfx.Play(SoundId.ChestReward);
 
         if (spriteRenderer != null && openedSprite != null) spriteRenderer.sprite = openedSprite;
 

@@ -51,6 +51,7 @@ public class DotCardEffects : MonoBehaviour
         if (explosion > 0f && status != null && CardRunState.DotTicks % Mathf.Max(1, t.dotExplosionEveryTicks) == 0)
         {
             CardVfx.Play(t.vfxDotExplosion, status.transform.position);
+            Sfx.Play(SoundId.DotExplosion); // sistema de som
             CardEffectsUtil.Explode(status.transform.position, t.dotExplosionRadius, PrimaryDamage() * explosion, status.GetComponent<EnemyController>());
         }
         if (cards.Sum(CardAbility.None, CardStat.AfflictionHarvest) > 0f && CardRunState.DotTicks % Mathf.Max(1, t.afflictionHarvestEvery) == 0

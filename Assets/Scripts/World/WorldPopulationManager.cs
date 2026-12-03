@@ -316,6 +316,7 @@ public class WorldPopulationManager : MonoBehaviour
         PrepareMiniBoss(controller, roster[pick].tier);
         controller.SetRunMultipliers(NightSpeed, 1f);
         aliveMiniBosses.Add(controller);
+        Sfx.Play(SoundId.MiniBossSpawn); // sistema de som
         lastMiniBossIndex = pick;
         AdvanceMiniBossSlot();
     }

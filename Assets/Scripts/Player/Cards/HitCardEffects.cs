@@ -163,6 +163,7 @@ public class HitCardEffects : MonoBehaviour
         if (executeVfxReady.Count > 256) executeVfxReady.Clear(); // monstros mortos não ficam acumulando
         executeVfxReady[target] = now + t.executeVfxInterval;
         CardVfx.Play(t.vfxExecuteRay, target.transform.position);
+        Sfx.Play(SoundId.ExecuteRay); // sistema de som
     }
 
     // vfx: o efeito que mostra este golpe extra no alvo (Echo Fang = corte, Shattered Fortune = impacto).
@@ -187,7 +188,7 @@ public class HitCardEffects : MonoBehaviour
         if (hero == null) return;
 
         // Soul Furnace (energia por abate, lida no HeroController): gotinha voa do monstro até o herói.
-        if (S(CardStat.KillEnergy) > 0f) CardVfx.SoulDrop(position, hero.transform);
+        if (S(CardStat.KillEnergy) > 0f) { CardVfx.SoulDrop(position, hero.transform); Sfx.Play(SoundId.SoulDrop); } // + som
 
         // Titan's Tribute: a vida máxima mudou no degrau — mantém a proporção de vida atual.
         if (S(CardStat.TitansTribute) > 0f && !Mathf.Approximately(oldMax, hero.EffectiveMaxHealth)) hero.OnCardBonusesChanged(oldMax);
@@ -241,6 +242,7 @@ public class HitCardEffects : MonoBehaviour
         var status = target.GetComponent<StatusEffectController>();
         if (status == null) return;
         status.ApplyStatusEffect(StatusEffectType.Ice, t.frostDuration * (target.IsBoss ? t.frostBossFactor : 1f), 0f);
+        Sfx.Play(SoundId.Frost); // sistema de som
     }
 
     // Dano recebido pelo herói zera a sequência do Unbroken.

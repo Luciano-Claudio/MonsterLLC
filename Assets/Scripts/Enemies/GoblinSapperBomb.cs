@@ -79,6 +79,7 @@ public class GoblinSapperBomb : MonoBehaviour
     // jogo, não precisa de consulta de física nenhuma pra saber se ele está no raio.
     public void AnimationExplodeEvent()
     {
+        Sfx.Play(SoundId.ExplosionSmall); // sistema de som
         if (warning != null) warning.Hide(); // D9.4 — explodiu: o aviso some
         var playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj == null) return;

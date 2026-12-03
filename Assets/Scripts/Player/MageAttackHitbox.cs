@@ -67,6 +67,7 @@ public class MageAttackHitbox : MonoBehaviour
         animator.SetFloat("ActionSpeedMultiplier", actionSpeedMultiplier);
         animator.ResetTrigger("FireEndTrigger");
         animator.SetTrigger("FireStartTrigger");
+        Sfx.Play(SoundId.MageFlame); // sistema de som — 1 por ataque
     }
 
     // Novo ciclo (1 animação do Mage): a parte de dano começa daqui a startDelay (fire_start na 1ª

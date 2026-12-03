@@ -460,6 +460,7 @@ public class Mage : HeroController
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (ultimateFired) return;
         ultimateFired = true;
+        Sfx.Play(SoundId.MageFireballCast); // sistema de som
 
         if (fireballPrefab == null) return;
 
@@ -588,6 +589,7 @@ public class Mage : HeroController
     {
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isTeleporting = true;
+        Sfx.Play(SoundId.MageTeleport); // sistema de som
         if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = false;
 
         // Direita #25 "Chama Residual" — deixa 1 trilha de fogo no ponto de ORIGEM do
