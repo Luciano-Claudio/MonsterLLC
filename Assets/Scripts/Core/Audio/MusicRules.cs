@@ -5,6 +5,7 @@ public enum MusicTrack { None, Menu, Run, Night, Boss, DivineGod, Victory, Defea
 public struct MusicContext
 {
     public bool inMenu, inRun, isNight, bossAlive, divineGodAlive;
+    public bool loading; // tela de loading ou o clarear logo depois dela (pedido do usuário 2026-12-03: sem música)
     public bool? runResult; // true = vitória, false = derrota, null = run em andamento
 }
 
@@ -12,6 +13,7 @@ public static class MusicRules
 {
     public static MusicTrack Pick(MusicContext c)
     {
+        if (c.loading) return MusicTrack.None;
         if (c.runResult.HasValue) return c.runResult.Value ? MusicTrack.Victory : MusicTrack.Defeat;
         if (c.inRun)
         {
@@ -27,6 +29,7 @@ public static class MusicRules
     {
         MusicTrack.Boss or MusicTrack.DivineGod => 1.5f, // 🔢
         MusicTrack.Victory or MusicTrack.Defeat => 1f,   // 🔢
+        MusicTrack.None => 1f,                           // 🔢 loading: a música sai rápido
         _ => 2.5f,                                       // 🔢
     };
 

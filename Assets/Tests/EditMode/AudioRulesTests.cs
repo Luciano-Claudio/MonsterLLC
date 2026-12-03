@@ -20,6 +20,15 @@ public class AudioRulesTests
         Assert.AreEqual(MusicTrack.None, MusicRules.Pick(new MusicContext()));
     }
 
+    // Pedido do usuário (2026-12-03): sem música durante a tela de loading (e o clarear logo depois dela).
+    [Test]
+    public void No_music_while_loading()
+    {
+        Assert.AreEqual(MusicTrack.None, MusicRules.Pick(new MusicContext { inMenu = true, loading = true }));
+        Assert.AreEqual(MusicTrack.None, MusicRules.Pick(new MusicContext { inRun = true, isNight = true, loading = true }));
+        Assert.AreEqual(1f, MusicRules.FadeSeconds(MusicTrack.None), "a música sai rápido quando o loading aparece");
+    }
+
     // Revisão final: a tela de resultado (vitória) desliga o GameplayGate, mas não é pausa — a Victory toca limpa.
     [Test]
     public void Muffle_only_while_paused_in_a_running_run()

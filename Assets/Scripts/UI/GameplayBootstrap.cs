@@ -74,8 +74,15 @@ public class GameplayBootstrap : MonoBehaviour
         var fade = TransitionsConfig.Load() != null ? TransitionsConfig.Load().fade : null;
         ScreenFader.SnapToBlack(fade);
         LoadingScreenUI.Instance?.Hide();
-        ScreenFader.FadeFromBlack(fade, onRevealed);
+        IsRevealing = true;
+        ScreenFader.FadeFromBlack(fade, () => { IsRevealing = false; onRevealed?.Invoke(); });
     }
+
+    // Sistema de som (pedido do usuário 2026-12-03): o clarear depois do loading ainda conta como loading (sem música).
+    public static bool IsRevealing { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRevealing() => IsRevealing = false;
 
     // Achado real do usuário (New Game -> Herói -> Mundo): a câmera do Cinemachine começava
     // num zoom bem alto (mostrando chunk preto/não gerado) e só assentava no normal depois de

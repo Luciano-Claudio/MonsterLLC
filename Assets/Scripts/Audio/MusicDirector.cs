@@ -106,6 +106,7 @@ public class MusicDirector : MonoBehaviour
         return new MusicContext
         {
             inMenu = !inRun,
+            loading = (LoadingScreenUI.Instance != null && LoadingScreenUI.Instance.IsShowing) || GameplayBootstrap.IsRevealing,
             inRun = inRun,
             isNight = DayTimer.Instance != null && DayTimer.Instance.IsNight,
             bossAlive = bosses != null && bosses.AnyBossAlive(false),
@@ -170,7 +171,7 @@ public class MusicDirector : MonoBehaviour
 
     private void UpdateAmbience(MusicContext ctx)
     {
-        var want = ctx.inRun && !ctx.runResult.HasValue ? (ctx.isNight ? library.ambienceNight : library.ambienceDay) : null;
+        var want = ctx.inRun && !ctx.runResult.HasValue && !ctx.loading ? (ctx.isNight ? library.ambienceNight : library.ambienceDay) : null;
         var current = ambience[activeAmbience];
         if (current.target > 0f && current.source.clip == want) return;
         if (want == null) { FadeOut(current, AmbienceFadeSeconds); return; }

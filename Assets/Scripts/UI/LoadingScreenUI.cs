@@ -22,6 +22,9 @@ public class LoadingScreenUI : MonoBehaviour
 {
     public static LoadingScreenUI Instance { get; private set; }
 
+    // Sistema de som: sem música enquanto a tela de loading está na tela.
+    public bool IsShowing => root != null && root.activeSelf;
+
     [SerializeField] private GameObject root; // painel cheio de tela, começa desativado
     [SerializeField] private Image progressFill; // Image.Type = Filled / Horizontal — fillAmount 0..1
     [SerializeField] private RectTransform headBar; // ProgressBar_Head_Fill — acompanha a ponta do preenchimento
