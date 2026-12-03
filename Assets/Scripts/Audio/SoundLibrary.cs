@@ -18,6 +18,8 @@ public class SoundEntry
     public float minInterval = 0.03f;
     [Tooltip("Som importante (boss, level up, morte do herói, interface): com todas as fontes ocupadas pela horda, toma a fonte de um som comum em vez de sumir.")]
     public bool important;
+    [Tooltip("Começa o clipe a partir deste segundo (pula silêncio do início do arquivo; ex.: swish do arco).")]
+    public float startOffset;
 }
 
 [CreateAssetMenu(fileName = "SoundLibrary", menuName = "MonsterLLC/Sound Library")]

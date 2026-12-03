@@ -23,6 +23,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 1
     category: 0
     clips:
@@ -34,6 +35,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 2
     category: 0
     clips:
@@ -45,6 +47,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 3
     category: 0
     clips:
@@ -56,6 +59,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 4
     category: 0
     clips:
@@ -65,6 +69,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0.14
   - id: 5
     category: 0
     clips:
@@ -76,6 +81,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 6
     category: 0
     clips:
@@ -87,6 +93,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 7
     category: 0
     clips:
@@ -98,6 +105,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 8
     category: 0
     clips:
@@ -108,6 +116,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 9
     category: 0
     clips:
@@ -119,6 +128,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 10
     category: 0
     clips:
@@ -129,16 +139,17 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 11
     category: 0
     clips:
-    - {fileID: 8300000, guid: 1febe1488fb49de4891dcc7f9efc2863, type: 3}
-    - {fileID: 8300000, guid: 4e69384283711ca4491ceba8754464ff, type: 3}
-    volume: 1
+    - {fileID: 8300000, guid: 731c2fdee90c80045b6371c170071911, type: 3}
+    volume: 0.44554755
     pitchJitter: 0.05
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 12
     category: 0
     clips:
@@ -150,6 +161,7 @@ MonoBehaviour:
     maxVoices: 1
     minInterval: 0.25
     important: 0
+    startOffset: 0
   - id: 13
     category: 0
     clips:
@@ -161,6 +173,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 14
     category: 0
     clips:
@@ -172,6 +185,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 15
     category: 0
     clips:
@@ -182,6 +196,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 16
     category: 0
     clips:
@@ -191,6 +206,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 17
     category: 0
     clips:
@@ -202,6 +218,7 @@ MonoBehaviour:
     maxVoices: 4
     minInterval: 0.04
     important: 0
+    startOffset: 0
   - id: 18
     category: 0
     clips:
@@ -213,6 +230,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 19
     category: 0
     clips:
@@ -224,6 +242,7 @@ MonoBehaviour:
     maxVoices: 4
     minInterval: 0.04
     important: 0
+    startOffset: 0
   - id: 20
     category: 0
     clips:
@@ -234,6 +253,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 21
     category: 0
     clips:
@@ -244,6 +264,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 22
     category: 0
     clips:
@@ -255,6 +276,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 23
     category: 0
     clips:
@@ -266,6 +288,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 24
     category: 0
     clips:
@@ -277,6 +300,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 25
     category: 0
     clips:
@@ -288,6 +312,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 26
     category: 0
     clips:
@@ -299,6 +324,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 27
     category: 0
     clips:
@@ -310,6 +336,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 28
     category: 0
     clips:
@@ -321,6 +348,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 29
     category: 0
     clips:
@@ -332,6 +360,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 30
     category: 0
     clips:
@@ -344,6 +373,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.05
     important: 0
+    startOffset: 0
   - id: 31
     category: 0
     clips:
@@ -354,6 +384,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 32
     category: 0
     clips:
@@ -365,6 +396,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 33
     category: 0
     clips:
@@ -376,6 +408,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 34
     category: 0
     clips:
@@ -387,6 +420,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 35
     category: 1
     clips:
@@ -397,6 +431,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 36
     category: 1
     clips:
@@ -408,6 +443,7 @@ MonoBehaviour:
     maxVoices: 1
     minInterval: 0.05
     important: 1
+    startOffset: 0
   - id: 37
     category: 0
     clips:
@@ -419,6 +455,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 38
     category: 0
     clips:
@@ -430,6 +467,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 39
     category: 0
     clips:
@@ -441,6 +479,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 40
     category: 0
     clips:
@@ -451,6 +490,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 41
     category: 0
     clips:
@@ -462,6 +502,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 42
     category: 0
     clips:
@@ -473,6 +514,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 43
     category: 0
     clips:
@@ -484,6 +526,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 44
     category: 0
     clips:
@@ -494,6 +537,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 45
     category: 0
     clips:
@@ -505,6 +549,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 46
     category: 0
     clips:
@@ -516,6 +561,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 47
     category: 0
     clips:
@@ -526,6 +572,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 48
     category: 0
     clips:
@@ -536,6 +583,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 49
     category: 0
     clips:
@@ -547,6 +595,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 50
     category: 0
     clips:
@@ -558,6 +607,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 51
     category: 0
     clips:
@@ -569,6 +619,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 52
     category: 0
     clips:
@@ -580,6 +631,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 0
+    startOffset: 0
   - id: 53
     category: 1
     clips:
@@ -591,6 +643,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 54
     category: 1
     clips:
@@ -602,6 +655,7 @@ MonoBehaviour:
     maxVoices: 1
     minInterval: 0.05
     important: 1
+    startOffset: 0
   - id: 55
     category: 1
     clips:
@@ -612,6 +666,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 56
     category: 1
     clips:
@@ -622,6 +677,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 57
     category: 1
     clips:
@@ -631,6 +687,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 58
     category: 1
     clips:
@@ -640,6 +697,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 59
     category: 1
     clips:
@@ -650,6 +708,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 60
     category: 1
     clips:
@@ -660,6 +719,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 61
     category: 1
     clips:
@@ -671,6 +731,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 62
     category: 0
     clips:
@@ -682,6 +743,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 63
     category: 0
     clips:
@@ -693,6 +755,7 @@ MonoBehaviour:
     maxVoices: 3
     minInterval: 0.03
     important: 1
+    startOffset: 0
   - id: 64
     category: 0
     clips:
@@ -702,6 +765,17 @@ MonoBehaviour:
     maxVoices: 1
     minInterval: 0.03
     important: 1
+    startOffset: 0
+  - id: 65
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 320005f68ff1ad14b9a9ef4f03432c1e, type: 3}
+    volume: 0.8299916
+    pitchJitter: 0.03
+    maxVoices: 1
+    minInterval: 0.5
+    important: 1
+    startOffset: 0
   menu: {fileID: 8300000, guid: 5a1385081815cc04eaf5fa13e64ccf40, type: 3}
   run1: {fileID: 8300000, guid: b40bada8b620b474da3b23eb4b596717, type: 3}
   run2: {fileID: 8300000, guid: 13cd42796ea5bb149828abe6ac50afa2, type: 3}

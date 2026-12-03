@@ -760,6 +760,7 @@ public class Ranger : HeroController
         if (!petSummoner.ShouldStartSummon(busy)) return;
         isAttacking = true;
         actionElapsed = 0f;
+        Sfx.Play(SoundId.RangerSummon); // sistema de som — assobio chamando o urso
         AnimatorTrigger("SummonPetTrigger");
     }
 

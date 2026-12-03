@@ -148,8 +148,10 @@ public class AudioManager : MonoBehaviour
         src.clip = clip;
         src.volume = e.volume * category * AudioVolumeSettings.Get(VolumeChannel.Sfx); // slider SFX da aba Sound
         src.pitch = pitch * (1f + Random.Range(-e.pitchJitter, e.pitchJitter));
-        busyUntil[slot] = now + clip.length / Mathf.Max(0.1f, src.pitch);
+        float offset = Mathf.Clamp(e.startOffset, 0f, Mathf.Max(0f, clip.length - 0.05f)); // pula silêncio inicial
+        busyUntil[slot] = now + (clip.length - offset) / Mathf.Max(0.1f, src.pitch);
         src.Stop();
+        src.time = offset;
         src.Play();
     }
 }
