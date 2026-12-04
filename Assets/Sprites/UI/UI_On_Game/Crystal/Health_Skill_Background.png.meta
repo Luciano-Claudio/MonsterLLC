@@ -1,13 +1,13 @@
 fileFormatVersion: 2
-guid: 4c18d0675d2b0a74084c0a6a458684c2
+guid: 7e40e90f3a1f2674883c789294d142b9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9020452952286918745
-    second: StatsUI_0
+      213: 3608332842113231542
+    second: Health_Skill_Background_0
   - first:
-      213: 1948954160382493505
-    second: StatsUI_1
+      213: -3805368944206832531
+    second: Health_Skill_Background_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -129,13 +129,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: StatsUI_0
+      name: Health_Skill_Background_0
       rect:
         serializedVersion: 2
-        x: 32
-        y: 160
-        width: 320
-        height: 192
+        x: 0
+        y: 34
+        width: 58
+        height: 30
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -144,20 +144,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9587f2eea261f2d70800000000000000
-      internalID: 9020452952286918745
+      spriteID: 6bae8852a9f531230800000000000000
+      internalID: 3608332842113231542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: StatsUI_1
+      name: Health_Skill_Background_1
       rect:
         serializedVersion: 2
-        x: 96
-        y: 96
-        width: 64
-        height: 32
+        x: 67
+        y: 24
+        width: 58
+        height: 40
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -166,8 +166,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1434e1d9b731c0b10800000000000000
-      internalID: 1948954160382493505
+      spriteID: d6c9f316b1d903bc0800000000000000
+      internalID: -3805368944206832531
       vertices: []
       indices: 
       edges: []
@@ -176,7 +176,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8a2ff3cdc48ae7448919e4cb85f16ecc
+    spriteID: 0d18a1c4aaf90ca498b4a5678e18a3a4
     internalID: 0
     vertices: []
     indices: 
@@ -186,8 +186,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      StatsUI_0: 9020452952286918745
-      StatsUI_1: 1948954160382493505
+      Health_Skill_Background_0: 3608332842113231542
+      Health_Skill_Background_1: -3805368944206832531
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

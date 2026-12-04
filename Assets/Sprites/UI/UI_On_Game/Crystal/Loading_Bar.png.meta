@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: 518a13b4179ee9b45bd966a5901e070b
+guid: a4ea103be79ca564f9f15f75514ac31b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3811297134994700879
-    second: UI_Inventory_Positions_0
-  - first:
-      213: -4481325764064744824
-    second: UI_Inventory_Positions_1
-  - first:
-      213: 6245396276938067339
-    second: UI_Inventory_Positions_2
-  - first:
-      213: 2061162611436725292
-    second: UI_Inventory_Positions_3
-  - first:
-      213: 867321788189706120
-    second: UI_Inventory_Positions_4
+      213: 3543853910853110077
+    second: Time_Bar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -138,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Inventory_Positions_0
+      name: Time_Bar_0
       rect:
         serializedVersion: 2
-        x: 101
-        y: 5
-        width: 22
-        height: 22
+        x: 0
+        y: 0
+        width: 96
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,30 +141,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b54d27e27d8b1bc0800000000000000
-      internalID: -3811297134994700879
+      spriteID: d3947441b5c4e2130800000000000000
+      internalID: 3543853910853110077
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: UI_Inventory_Positions_1
+      name: Time_Bar_1
       rect:
         serializedVersion: 2
-        x: 133
-        y: 5
-        width: 22
-        height: 22
+        x: 96
+        y: 0
+        width: 112
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 88a6d1ee5f12fc1c0800000000000000
-      internalID: -4481325764064744824
+      spriteID: c59fb68dece3d134193e1ceb35516777
+      internalID: 1022196156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Time_Bar_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdd5d18bbcd6cc4488a591dec35aaf11
+      internalID: 1322733516
       vertices: []
       indices: 
       edges: []
@@ -185,7 +195,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: af6368b50bda2154bb6f931b1e46dae2
+    spriteID: a88cb76900e79bc4181e49ed2f3d1123
     internalID: 0
     vertices: []
     indices: 
@@ -195,10 +205,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      UI_Inventory_Positions_0: -3811297134994700879
-      UI_Inventory_Positions_1: -4481325764064744824
+      Time_Bar_0: 3543853910853110077
+      Time_Bar_1: 1022196156
+      Time_Bar_2: 1322733516
+      Time_Bar_3: -1013992603
+      Time_Bar_4: 1032762206
+      Time_Bar_5: 1215559033
+      Time_Bar_6: 1204339237
+      Time_Bar_7: -60371789
+      Time_Bar_8: 994738800
+      Time_Bar_9: 495590740
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
