@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5fd9e8fbb7e4c374d8dd199c5d1f86c0
+guid: f2573c871863ddc4ea554c8d68cab847
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -40,7 +40,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,10 +51,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 8
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,9 +75,9 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 16384
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 4
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
@@ -132,12 +132,12 @@ TextureImporter:
       name: InventoryUI_0
       rect:
         serializedVersion: 2
-        x: 31
-        y: 100
-        width: 321
-        height: 252
+        x: 32
+        y: 160
+        width: 320
+        height: 192
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -154,12 +154,12 @@ TextureImporter:
       name: InventoryUI_1
       rect:
         serializedVersion: 2
-        x: 95
-        y: 95
-        width: 66
-        height: 34
+        x: 96
+        y: 96
+        width: 64
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -172,11 +172,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: InventoryUI_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5238822d4b56524bbd6c4216628f918
+      internalID: -1513301714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4e451ef59f631be40aa3f046afe21636
     internalID: 0
     vertices: []
     indices: 
@@ -188,6 +210,11 @@ TextureImporter:
     nameFileIdTable:
       InventoryUI_0: 7452060249203165287
       InventoryUI_1: -3117615785175638144
+      InventoryUI_2: -1513301714
+      InventoryUI_3: -796994152
+      InventoryUI_4: 10987024
+      InventoryUI_5: 1907079655
+      InventoryUI_6: -233053507
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
