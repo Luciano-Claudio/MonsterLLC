@@ -6,9 +6,13 @@ using UnityEngine.UI;
 // Health_Head_Bar), sem texto. Escuta EnemyController.OnHealthChanged (por instância — ao
 // contrário do GameEvents.OnHealthChanged global do herói, cada monstro só reage à própria
 // vida, nunca à de um vizinho).
+// 2026-12-04: a mesma barra também vai nos pés do herói (filha do prefab do herói, posição editada lá).
+// Sem EnemyController no pai, ela acha o HeroController e escuta o GameEvents.OnHealthChanged dele.
 public class MonsterHealthBarUI : MonoBehaviour
 {
     [SerializeField] private EnemyController enemy;
+    private HeroController hero;
+    private Vector3 baseScale, heroBaseScale = Vector3.one;
     [SerializeField] private Image healthBar;
     [SerializeField] private RectTransform headBar;
 
@@ -34,26 +38,41 @@ public class MonsterHealthBarUI : MonoBehaviour
         // Esperado como filho (direto ou aninhado) do GameObject raiz do monstro — acha o
         // EnemyController sozinho, sem precisar arrastar manualmente em cada um dos prefabs.
         if (enemy == null) enemy = GetComponentInParent<EnemyController>();
-        follow = enemy != null ? enemy.transform : transform.parent;
+        if (enemy == null) hero = GetComponentInParent<HeroController>();
+        follow = enemy != null ? enemy.transform : hero != null ? hero.transform : transform.parent;
         if (usePlacedPosition && follow != null) worldOffset = transform.position - follow.position;
+        baseScale = transform.localScale;
+        if (hero != null) heroBaseScale = hero.transform.localScale;
     }
 
     private void OnEnable()
     {
+        if (hero != null) { GameEvents.OnHealthChanged += UpdateHealth; return; }
         if (enemy == null) return;
         enemy.OnHealthChanged += UpdateHealth;
         UpdateHealth(enemy.stats.health, enemy.stats.maxHealth);
     }
 
+    // Herói: o máximo REAL (loja/cartas) só existe depois do Start dele — mesmo cuidado do PlayerHealthBarUI.
+    private void Start()
+    {
+        if (hero != null) UpdateHealth(hero.stats.health, hero.EffectiveMaxHealth);
+    }
+
     private void OnDisable()
     {
+        if (hero != null) GameEvents.OnHealthChanged -= UpdateHealth;
         if (enemy != null) enemy.OnHealthChanged -= UpdateHealth;
     }
 
     private void LateUpdate()
     {
         if (follow == null) return;
-        transform.position = follow.position + worldOffset;
+        if (hero == null) { transform.position = follow.position + worldOffset; return; }
+        // Herói cresce com cartas (Colossus/Titan): os pés descem junto, mas a barra mantém o tamanho.
+        float grow = heroBaseScale.y != 0f ? follow.localScale.y / heroBaseScale.y : 1f;
+        transform.position = follow.position + worldOffset * grow;
+        transform.localScale = grow != 0f ? baseScale / grow : baseScale;
     }
 
     private void UpdateHealth(float current, float max)
