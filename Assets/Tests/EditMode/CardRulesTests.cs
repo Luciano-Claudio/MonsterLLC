@@ -16,6 +16,11 @@ public class CardRulesTests
         return c;
     }
 
+    // 2026-12-04: com domain reload OFF, sair do Play com a run viva deixa os bônus da loja permanente
+    // carregados (só zeram no fim da run) e o Get() multiplicava por eles (7 falhas ×1,4 / ×1,3 / ×1,05).
+    [SetUp]
+    public void ResetPermanentShop() => PermanentBonuses.Reset();
+
     [TearDown]
     public void Cleanup()
     {
