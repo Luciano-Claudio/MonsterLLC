@@ -102,6 +102,36 @@ public class CardRulesTests
         Assert.AreEqual(0.2f, bonuses.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f);
     }
 
+    // 2026-12-04: carta nova de recarga do ataque primário, 1 por herói da alpha (mesmo molde da do Shift).
+    [Test]
+    public void Primary_cooldown_card_reduces_only_the_primary()
+    {
+        var pool = new List<CardDefinition> { Card("pcd", CardAbility.Primary, CardStat.Cooldown, 0.10f, maxLevel: 10) };
+        var bonuses = new CardBonuses();
+        bonuses.Recompute(pool, new Dictionary<string, int> { { "pcd", 3 } });
+        Assert.AreEqual(0.7f, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f);
+        Assert.AreEqual(1f, bonuses.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f, "não mexe no Shift");
+        bonuses.Recompute(pool, new Dictionary<string, int> { { "pcd", 10 } });
+        Assert.AreEqual(CardBonuses.CooldownFloor, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f, "piso de 20%");
+    }
+
+    [Test]
+    public void Every_alpha_hero_has_a_primary_cooldown_card()
+    {
+        var catalog = CardCatalog.Load();
+        Assert.IsNotNull(catalog);
+        foreach (var hero in new[] { "Barbarian", "Ranger", "Mage" })
+        {
+            var card = catalog.cards.Find(c => c != null && c.heroId == hero && c.kind == CardKind.Upgrade
+                && c.ability == CardAbility.Primary && c.stat == CardStat.Cooldown);
+            Assert.IsNotNull(card, hero);
+            Assert.AreEqual(hero.ToLowerInvariant() + "_primary_cooldown", card.id);
+            Assert.AreEqual(0.1f, card.valuePerLevel, 1e-4f, hero);
+            Assert.AreEqual(10, card.maxLevel, hero);
+            Assert.IsNotNull(card.icon, hero);
+        }
+    }
+
     // ---- Etapa 3, Task 1: bônus gerais, vida por nível, valor base ----
 
     private CardBonuses Bonuses(List<CardDefinition> pool, Dictionary<string, int> owned)

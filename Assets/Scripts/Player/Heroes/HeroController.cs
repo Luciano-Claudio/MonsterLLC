@@ -213,6 +213,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
             stats.health = Mathf.Min(newMax, stats.health * newMax / oldEffectiveMaxHealth);
         GameEvents.HealthChanged(stats.health, newMax);
         SetSecondaryCooldownMultiplier(1f); // heróis que não reaplicam o próprio multiplicador pegam o da carta
+        SetPrimaryCooldownMultiplier(primaryCooldownPerkMultiplier); // carta de recarga do primário
         OnCardsChanged();
     }
 
@@ -394,7 +395,15 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // #21-22/Direita #13-16/#23/#26/#29 do Barbarian) — nenhum herói precisa saber que existe um
     // AttackCooldown por baixo, só que pode ajustar/reduzir/zerar o próprio cooldown.
     // Loja permanente — Cooldown (Primário e Shift) por cima dos perks; vale desde o nascimento (InitCooldowns).
-    protected void SetPrimaryCooldownMultiplier(float multiplier) => attackCooldown.DurationMultiplier = multiplier * PermanentBonuses.CooldownFactor;
+    // 2026-12-04: carta de recarga do primário (<herói>_primary_cooldown) por cima de tudo, igual à do Shift.
+    // Guarda o multiplicador dos perks pra reaplicar quando uma carta muda (OnCardBonusesChanged).
+    private float primaryCooldownPerkMultiplier = 1f;
+    protected void SetPrimaryCooldownMultiplier(float multiplier)
+    {
+        primaryCooldownPerkMultiplier = multiplier;
+        if (attackCooldown == null) return;
+        attackCooldown.DurationMultiplier = multiplier * PermanentBonuses.CooldownFactor * Cards.Get(CardAbility.Primary, CardStat.Cooldown);
+    }
 
     private void InitCooldowns()
     {

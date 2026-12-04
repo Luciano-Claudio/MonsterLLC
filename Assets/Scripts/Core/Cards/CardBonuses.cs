@@ -55,8 +55,8 @@ public class CardBonuses
         float general = withGeneral ? Sum(CardAbility.None, stat) : 0f;
         if (stat == CardStat.Cooldown)
         {
-            // Shift: Cooldown; Ultimate (energia necessária): Ultimate Cost. O Cooldown do Primário entra
-            // direto no HeroController.SetPrimaryCooldownMultiplier (ninguém lê Get(Primary, Cooldown)).
+            // Shift: Cooldown; Ultimate (energia necessária): Ultimate Cost. Primário: a carta entra aqui e o
+            // HeroController.SetPrimaryCooldownMultiplier aplica (a loja permanente do primário entra lá).
             float permanent = ability == CardAbility.Ultimate ? PermanentBonuses.UltimateCostFactor
                 : ability == CardAbility.Shift ? PermanentBonuses.CooldownFactor : 1f;
             return Mathf.Max(CooldownFloor, (1f - sum) * (1f - general) * permanent);
