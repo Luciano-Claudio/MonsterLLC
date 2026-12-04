@@ -14,4 +14,7 @@ public static class RunSummaryRules
     }
 
     public static string ResultText(bool victory) => victory ? "Vitória" : "Derrota";
+
+    // 2026-12-04: "Total: XG" — gold coletado na run, no mesmo formato do indicador de gold.
+    public static string GoldText(long gold) => LargeNumberFormatter.Format(gold) + "G";
 }

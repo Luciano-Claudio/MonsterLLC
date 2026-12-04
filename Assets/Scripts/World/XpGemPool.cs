@@ -191,7 +191,9 @@ public class XpGemPool : MonoBehaviour
             case LootKind.Gold:
             case LootKind.GoldBag:
                 Sfx.Play(kind == LootKind.GoldBag ? SoundId.GoldBag : SoundId.Coin); // sistema de som
-                PermanentGold.Add(PermanentBonuses.ScaleGold(value)); // + Greed/Maldição
+                long gold = PermanentBonuses.ScaleGold(value); // + Greed/Maldição
+                PermanentGold.Add(gold);
+                RunGold.Add(gold); // "Total" do resumo da run
                 GameEvents.GoldCoinCollected(value);
                 break;
             case LootKind.StatItem: GameEvents.StatItemCollected(); break;

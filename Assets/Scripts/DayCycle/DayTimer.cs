@@ -70,6 +70,7 @@ public class DayTimer : MonoBehaviour
     public void StartRun(RunSettings settings)
     {
         DayResolver.ResetForNewRun();
+        RunGold.Reset(); // "Total" do resumo conta só esta run
         Settings = settings;
         if (Settings == null) Settings = ScriptableObject.CreateInstance<RunSettings>(); // sem asset: padrões (sem bosses)
         Schedule = new RunSchedule(Settings.BossTiers(), Settings);
