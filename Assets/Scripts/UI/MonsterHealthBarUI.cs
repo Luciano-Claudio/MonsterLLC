@@ -34,6 +34,7 @@ public class MonsterHealthBarUI : MonoBehaviour
     private void Awake()
     {
         visibility = gameObject.AddComponent<CanvasGroup>();
+        UITheme.Apply(gameObject); // nasce durante o jogo: já entra no tema escolhido
 
         // Esperado como filho (direto ou aninhado) do GameObject raiz do monstro — acha o
         // EnemyController sozinho, sem precisar arrastar manualmente em cada um dos prefabs.
