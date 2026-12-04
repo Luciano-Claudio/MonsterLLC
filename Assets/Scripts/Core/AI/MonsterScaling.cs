@@ -35,9 +35,10 @@ public static class MonsterScaling
     }
 
     // Etapas 1+2 (spec 5.4) — boss = múltiplo do melee típico do tier dele; o Divine God tem mais vida.
-    public const float BossHealthFactor = 20f;
+    // 2026-12-04 (pedido do usuário): vida de bosses e mini bosses ×5 (20→100, 30→150, 4→20).
+    public const float BossHealthFactor = 100f;
     public const float BossDamageFactor = 2f;
-    public const float FinalBossHealthFactor = 30f;
+    public const float FinalBossHealthFactor = 150f;
 
     public static float TargetBossHealth(int tier, bool finalBoss, float ratioToTierBossAverage)
         => TierHealth[ClampTier(tier)] * (finalBoss ? FinalBossHealthFactor : BossHealthFactor) * ratioToTierBossAverage;
@@ -47,7 +48,7 @@ public static class MonsterScaling
 
     public const float RangedHealthFactor = 0.7f;
     public const float RangedDamageFactor = 1.4f;
-    public const float MiniBossHealthFactor = 4f;
+    public const float MiniBossHealthFactor = 20f;
     public const float MiniBossDamageFactor = 1.5f;
     public const int MiniBossXpFactor = 3;
     public const int BossXpFactor = 10;
