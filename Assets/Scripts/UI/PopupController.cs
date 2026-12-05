@@ -185,17 +185,22 @@ public class PopupController : MonoBehaviour
         Activate(headerInstance, headerCanvasGroup, source);
     }
 
-    // Item/atributo que o herói já tem (barras do HUD, 2026-12-04): nome, "Lv 3/5" e o que faz agora.
-    // Visual Popup_Box_With_Header; sem "próximo nível" nem valor.
+    // Item/atributo que o herói já tem (barras do HUD, 2026-12-04): nome, o que faz agora e "Lv 3/5".
+    // Visual Popup_Box_With_Header. O nível vai no espaço do Value, ABAIXO da linha (pedido do usuário: o
+    // Level_Text fica entre o título e a descrição e era coberto por descrições longas); sem "próximo nível".
     public void ShowCard(GameObject source, string title, string levelText, string description)
     {
         if (headerInstance == null) return;
 
         headerTitleLabel.text = title;
-        if (headerLevelLabel != null) { headerLevelLabel.gameObject.SetActive(true); headerLevelLabel.text = levelText; }
         headerDescriptionLabel.text = description;
+        headerLevelLabel?.gameObject.SetActive(false);
         headerNextLevelLabel?.gameObject.SetActive(false);
-        headerValueLabel?.gameObject.SetActive(false);
+        if (headerValueLabel != null)
+        {
+            headerValueLabel.gameObject.SetActive(true);
+            headerValueLabel.text = levelText;
+        }
 
         Activate(headerInstance, headerCanvasGroup, source);
     }
