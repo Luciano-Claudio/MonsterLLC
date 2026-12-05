@@ -22,6 +22,8 @@ public class SettingsTabsUI : MonoBehaviour
         if (soundContent.GetComponent<SoundSettingsUI>() == null) soundContent.AddComponent<SoundSettingsUI>();
         // Aba Display (2026-12-04): sliders de cor e zoom, dropdowns de tela/V-Sync/FPS + Reset Default.
         if (displayContent.GetComponent<DisplaySettingsUI>() == null) displayContent.AddComponent<DisplaySettingsUI>();
+        // Aba Controls (2026-12-04): troca de tecla por linha (teclado e controle) + Reset Default.
+        if (controlsContent.GetComponent<ControlsSettingsUI>() == null) controlsContent.AddComponent<ControlsSettingsUI>();
 
         WireTab("Header/Sound", ShowSound);
         WireTab("Header/Display", ShowDisplay);

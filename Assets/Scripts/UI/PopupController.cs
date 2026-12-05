@@ -48,6 +48,7 @@ public class PopupController : MonoBehaviour
     private CanvasGroup activeCanvasGroup;
     private GameObject currentSource;
     private Coroutine animRoutine;
+    private bool modal; // caixa fixa no centro da tela (aba Controls: "aperte uma tecla") — não segue o mouse
 
     private void Awake()
     {
@@ -95,6 +96,7 @@ public class PopupController : MonoBehaviour
     private void Update()
     {
         if (activeInstance == null || !activeInstance.gameObject.activeSelf) return;
+        if (modal) { activeInstance.position = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f); return; }
 
         // Rede de segurança (achado real do usuário): clicar num botão que desativa o próprio
         // painel na hora (ex.: trocar de tela) nunca dispara OnPointerExit nele — o Unity só
@@ -126,9 +128,19 @@ public class PopupController : MonoBehaviour
         activeInstance.position = targetPos;
     }
 
+    // Caixa no centro da tela, sem seguir o mouse (no controle não existe cursor). Some com Hide().
+    public void ShowModal(string title, string description)
+    {
+        if (simpleInstance == null) return;
+        ShowSimple(gameObject, title, description);
+        modal = true;
+        simpleInstance.position = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
+    }
+
     public void ShowSimple(GameObject source, string title, string description, string valueText = null)
     {
         if (simpleInstance == null) return;
+        modal = false;
 
         simpleTitleLabel.text = title;
         simpleDescriptionLabel.text = description;
@@ -147,6 +159,7 @@ public class PopupController : MonoBehaviour
     public void ShowPerk(GameObject source, string title, string levelText, string description, string nextLevelText, string valueText)
     {
         if (headerInstance == null) return;
+        modal = false;
 
         headerTitleLabel.text = title;
         if (headerLevelLabel != null) { headerLevelLabel.gameObject.SetActive(true); headerLevelLabel.text = levelText; } // ShowItem/ShowCard podem ter escondido
@@ -169,6 +182,7 @@ public class PopupController : MonoBehaviour
     public void ShowItem(GameObject source, string title, string description, string valueText)
     {
         if (headerInstance == null) return;
+        modal = false;
 
         headerTitleLabel.text = title;
         headerDescriptionLabel.text = description;
@@ -191,6 +205,7 @@ public class PopupController : MonoBehaviour
     public void ShowCard(GameObject source, string title, string levelText, string description)
     {
         if (headerInstance == null) return;
+        modal = false;
 
         headerTitleLabel.text = title;
         headerDescriptionLabel.text = description;
@@ -232,6 +247,7 @@ public class PopupController : MonoBehaviour
 
     public void Hide()
     {
+        modal = false;
         currentSource = null;
         if (activeInstance == null || !activeInstance.gameObject.activeSelf) return;
         if (animRoutine != null) StopCoroutine(animRoutine);

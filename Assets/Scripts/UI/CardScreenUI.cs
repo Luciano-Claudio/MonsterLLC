@@ -98,6 +98,7 @@ public class CardScreenUI : MonoBehaviour
     private void Update()
     {
         if (!IsVisible || PauseMenuUI.IsOpen) return;
+        if (IsConfirming && GamepadMenuSupport.BackPressedThisFrame) { CancelChoice(); return; } // B do controle
         var kb = Keyboard.current;
         if (kb == null) return;
         if (IsConfirming && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) { ConfirmChoice(); return; }
@@ -124,6 +125,14 @@ public class CardScreenUI : MonoBehaviour
             confirmInfo.text = string.Format(confirmFormat, name, owner.LevelOf(card) + 1);
         }
         confirmPanel.SetActive(true);
+        SelectConfirmButton(); // controle: A confirma direto
+    }
+
+    // Controle: o botão Sim já vem selecionado (A confirma; B cancela pelo Update).
+    private void SelectConfirmButton()
+    {
+        if (confirmYes != null && UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(confirmYes.gameObject);
     }
 
     public void ConfirmChoice()

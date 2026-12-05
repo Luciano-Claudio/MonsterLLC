@@ -45,11 +45,18 @@ public class PauseMenuUI : MonoBehaviour
     private void OnEnable() => controls?.Enable();
     private void OnDisable() { controls?.Disable(); IsOpen = false; }
 
+    private void Update()
+    {
+        // B do controle = voltar, só com a pausa aberta (no jogo, B é a habilidade de sobrevivência).
+        if (state != MenuState.Closed && GamepadMenuSupport.BackPressedThisFrame) GoBack();
+    }
+
     private static void WireButton(Transform root, string path, UnityEngine.Events.UnityAction action) =>
         root.Find(path).GetComponent<Button>().onClick.AddListener(action);
 
     private void GoBack()
     {
+        if (RebindCapture.IsBlocking) return; // Esc/Start durante "aperte uma tecla" só cancela a captura
         switch (state)
         {
             case MenuState.Closed:

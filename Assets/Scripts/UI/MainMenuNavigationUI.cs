@@ -79,6 +79,11 @@ public class MainMenuNavigationUI : MonoBehaviour
     private void OnEnable() => controls?.Enable();
     private void OnDisable() => controls?.Disable();
 
+    private void Update()
+    {
+        if (GamepadMenuSupport.BackPressedThisFrame) GoBack(); // B do controle = voltar
+    }
+
     private static void WireButton(Transform root, string path, UnityEngine.Events.UnityAction action) =>
         root.Find(path).GetComponent<Button>().onClick.AddListener(action);
 
@@ -205,6 +210,7 @@ public class MainMenuNavigationUI : MonoBehaviour
 
     private void GoBack()
     {
+        if (RebindCapture.IsBlocking) return; // Esc/Start durante "aperte uma tecla" só cancela a captura
         switch (state)
         {
             case MenuState.Credits:
