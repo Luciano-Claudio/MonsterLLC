@@ -24,6 +24,11 @@ public class DayNightLightController : MonoBehaviour
     public Color aridDayColor = new Color(1f, 0.87f, 0.68f);
     public Color aridNightColor = new Color(0.55f, 0.38f, 0.52f);
 
+    // 2026-12-05 — Dreadwood (chuva): dia nublado, mais frio e um pouco mais escuro; noite igual à normal.
+    [Header("Mapa chuvoso (Dreadwood)")]
+    public Color rainDayColor = new Color(0.78f, 0.84f, 0.9f);
+    public Color rainNightColor = new Color(0.32f, 0.37f, 0.6f);
+
     [Tooltip("Duração do crossfade, em segundos, no INSTANTE da troca de fase — não é a duração da fase inteira (Dia/Noite continuam 50/50 da duração do dia, ver DayTimer), só a transição visual.")]
     public float transitionDuration = 5f;
 
@@ -53,9 +58,9 @@ public class DayNightLightController : MonoBehaviour
         ApplyImmediate(DayTimer.Instance != null && DayTimer.Instance.IsNight);
     }
 
-    private bool Arid => MapCatalog.WeatherOf(MainMenuUI.CurrentRun?.map) == WeatherKind.Arid;
-    private Color DayColor => Arid ? aridDayColor : dayColor;
-    private Color NightColor => Arid ? aridNightColor : nightColor;
+    private WeatherKind Weather => MapCatalog.WeatherOf(MainMenuUI.CurrentRun?.map);
+    private Color DayColor => Weather switch { WeatherKind.Arid => aridDayColor, WeatherKind.Rain => rainDayColor, _ => dayColor };
+    private Color NightColor => Weather switch { WeatherKind.Arid => aridNightColor, WeatherKind.Rain => rainNightColor, _ => nightColor };
 
     private void Start()
     {

@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 
 // 2026-12-05 — Weather_Effects por mapa (docs/superpowers/specs/2026-12-05-weather-nuvens-heartlands-design.md).
 // Badlands = árido: poeira esparsa (DriftingDust) + luz quente (DayNightLightController).
+// Dreadwood = chuva: camadas da Rain_Left (TiledWeatherOverlay) + respingos (RainSplashes) + trovão (ThunderFlash) + luz nublada.
 // Heartlands = sombras de nuvem procedurais (RuleTile Clouds) num Tilemap próprio que anda
 // com o vento. O ruído vive no "espaço da nuvem" (células do Tilemap); o Grid inteiro é que se desloca. Só pinta
 // as células que a câmera vê + margem, repintando apenas as faixas que entram/saem. Some aos poucos à noite.
@@ -27,6 +28,11 @@ public class WeatherEffects : MonoBehaviour
     [Header("Árido (Badlands) — poeira esparsa; a luz quente fica no DayNightLightController")]
     [SerializeField] private DriftingDustConfig dust = new DriftingDustConfig();
 
+    [Header("Chuva (Dreadwood) — camadas da Rain_Left, respingos da Rain_Splash e trovão da Thunder")]
+    [SerializeField] private TiledOverlayConfig rain = RainDefaults();
+    [SerializeField] private RainSplashConfig splashes = new RainSplashConfig();
+    [SerializeField] private ThunderConfig thunder = new ThunderConfig();
+
     [Header("Desenho")]
     [SerializeField] private string sortingLayer = "Foreground";
     [SerializeField] private int sortingOrder = 1000;
@@ -40,6 +46,22 @@ public class WeatherEffects : MonoBehaviour
     private bool hasPainted;
     private float alpha = 1f;
     private DriftingDust dustEffect;
+    private TiledWeatherOverlay rainEffect;
+    private RainSplashes splashEffect;
+    private ThunderFlash thunderEffect;
+
+    // Chuva = mesmo esquema de camadas da tempestade, mas sem névoa nem rajadas (overlay cheio embaça a tela).
+    private static TiledOverlayConfig RainDefaults() => new TiledOverlayConfig
+    {
+        fps = 10f,
+        layers = new[]
+        {
+            new TiledOverlayLayer { scrollSpeed = new Vector2(-1f, -2f), alpha = 1f },
+            new TiledOverlayLayer { scrollSpeed = new Vector2(-2f, -4f), alpha = 0.6f, frameOffset = 2, pixelOffset = new Vector2(11f, 19f) },
+        },
+        haze = new Color(0f, 0f, 0f, 0f),
+        gustCount = 0,
+    };
 
     private readonly List<RectInt> toClear = new();
     private readonly List<RectInt> toPaint = new();
@@ -70,15 +92,28 @@ public class WeatherEffects : MonoBehaviour
         active = kind;
         if (kind == WeatherKind.CloudShadows && cloudTile == null) active = WeatherKind.None;
         if (kind == WeatherKind.Arid) dustEffect = DriftingDust.Create(transform, dust, worldSeed);
+        if (kind == WeatherKind.Rain)
+        {
+            if (rain.frames != null && rain.frames.Length > 0) rainEffect = TiledWeatherOverlay.Create(transform, "Rain", rain, worldSeed);
+            splashEffect = RainSplashes.Create(transform, splashes, worldSeed + 1);
+            thunderEffect = ThunderFlash.Create(transform, thunder, worldSeed + 2);
+        }
         alpha = IsNight() ? 0f : 1f;
         ApplyAlpha();
     }
 
     private void DestroyDust()
     {
-        if (dustEffect == null) return;
-        if (Application.isPlaying) Destroy(dustEffect.gameObject); else DestroyImmediate(dustEffect.gameObject);
-        dustEffect = null;
+        Kill(dustEffect); dustEffect = null;
+        Kill(rainEffect); rainEffect = null;
+        Kill(splashEffect); splashEffect = null;
+        Kill(thunderEffect); thunderEffect = null;
+    }
+
+    private static void Kill(Component c)
+    {
+        if (c == null) return;
+        if (Application.isPlaying) Destroy(c.gameObject); else DestroyImmediate(c.gameObject);
     }
 
     private void LateUpdate()
@@ -88,6 +123,14 @@ public class WeatherEffects : MonoBehaviour
         var cam = Camera.main;
         if (cam == null || !cam.orthographic) return;
         if (active == WeatherKind.Arid) { dustEffect.Tick(cam, Time.deltaTime); return; } // continua à noite
+        if (active == WeatherKind.Rain)
+        {
+            float dt = Time.deltaTime;
+            if (rainEffect != null) rainEffect.Tick(cam, dt);
+            splashEffect.Tick(cam, dt);
+            thunderEffect.Tick(cam, dt);
+            return;
+        }
 
         Vector2 dir = windDirection.sqrMagnitude > 0f ? windDirection.normalized : Vector2.right;
         offset += dir * (windSpeed * Time.deltaTime);

@@ -12267,6 +12267,63 @@ MonoBehaviour:
     bigChance: 0.3
     sortingLayer: Foreground
     sortingOrder: 1001
+  rain:
+    frames:
+    - {fileID: 6324236457810676451, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}
+    - {fileID: 270749610, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}
+    - {fileID: 1504184662, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}
+    - {fileID: -105371102, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}
+    fps: 10
+    tileWorldSize: 4
+    layers:
+    - scrollSpeed: {x: -1, y: -2}
+      alpha: 1
+      frameOffset: 0
+      pixelOffset: {x: 0, y: 0}
+    - scrollSpeed: {x: -2, y: -4}
+      alpha: 0.6
+      frameOffset: 2
+      pixelOffset: {x: 11, y: 19}
+    haze: {r: 0, g: 0, b: 0, a: 0}
+    gustCount: 0
+    gustSize: 24
+    gustColor: {r: 0.94, g: 0.62, b: 0.25, a: 0.18}
+    gustVelocity: {x: -5, y: -2.5}
+    sortingLayer: Foreground
+    baseSortingOrder: 1001
+  splashes:
+    animations:
+    - frames:
+      - {fileID: -4745908278086068118, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: -2043961406, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: -508513867, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+    - frames:
+      - {fileID: 1460056802, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: -1906303933, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: 1279405443, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+    - frames:
+      - {fileID: -757416502, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: -1762497149, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: -1701096324, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+      - {fileID: 35028919, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
+    count: 30
+    fps: 12
+    minDelay: 0.05
+    maxDelay: 0.6
+    sortingLayer: Default
+    sortingOrder: 10
+  thunder:
+    frames:
+    - {fileID: -8105560202311982947, guid: be4e54ab8ecf5704084e6d4285fae05d, type: 3}
+    - {fileID: 6004246453574341425, guid: be4e54ab8ecf5704084e6d4285fae05d, type: 3}
+    - {fileID: 1979727842, guid: be4e54ab8ecf5704084e6d4285fae05d, type: 3}
+    - {fileID: 204854003, guid: be4e54ab8ecf5704084e6d4285fae05d, type: 3}
+    - {fileID: 909240160, guid: be4e54ab8ecf5704084e6d4285fae05d, type: 3}
+    fps: 12
+    minInterval: 12
+    maxInterval: 30
+    sortingLayer: Foreground
+    sortingOrder: 1010
   sortingLayer: Foreground
   sortingOrder: 1000
 --- !u!4 &516707124
@@ -27058,6 +27115,8 @@ MonoBehaviour:
   nightIntensity: 0.45
   aridDayColor: {r: 1, g: 0.87, b: 0.68, a: 1}
   aridNightColor: {r: 0.55, g: 0.38, b: 0.52, a: 1}
+  rainDayColor: {r: 0.78, g: 0.84, b: 0.9, a: 1}
+  rainNightColor: {r: 0.32, g: 0.37, b: 0.6, a: 1}
   transitionDuration: 5
 --- !u!1 &1238963677
 GameObject:
