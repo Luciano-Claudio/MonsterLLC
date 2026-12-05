@@ -12265,8 +12265,35 @@ MonoBehaviour:
     wobble: 0.4
     color: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.78431374}
     bigChance: 0.3
+    flicker: 0
+    flickerSpeed: 8
+    unlit: 0
     sortingLayer: Foreground
     sortingOrder: 1001
+  ash:
+    count: 50
+    wind: {x: -1.5, y: -1}
+    speedVariation: 0.4
+    wobble: 0.6
+    color: {r: 0.11764706, g: 0.101960786, b: 0.10980392, a: 0.8235294}
+    bigChance: 0.4
+    flicker: 0
+    flickerSpeed: 8
+    unlit: 0
+    sortingLayer: Foreground
+    sortingOrder: 1001
+  sparks:
+    count: 8
+    wind: {x: 0.5, y: 2.5}
+    speedVariation: 0.5
+    wobble: 0.5
+    color: {r: 1, g: 0.627451, b: 0.23529412, a: 1}
+    bigChance: 0.2
+    flicker: 0.7
+    flickerSpeed: 10
+    unlit: 1
+    sortingLayer: Foreground
+    sortingOrder: 1002
   rain:
     frames:
     - {fileID: 6324236457810676451, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}
@@ -27111,6 +27138,8 @@ MonoBehaviour:
   nightIntensity: 0.45
   aridDayColor: {r: 1, g: 0.87, b: 0.68, a: 1}
   aridNightColor: {r: 0.55, g: 0.38, b: 0.52, a: 1}
+  volcanicDayColor: {r: 1, g: 0.74, b: 0.62, a: 1}
+  volcanicNightColor: {r: 0.55, g: 0.27, b: 0.28, a: 1}
   rainDayColor: {r: 0.78, g: 0.84, b: 0.9, a: 1}
   rainNightColor: {r: 0.32, g: 0.37, b: 0.6, a: 1}
   transitionDuration: 5

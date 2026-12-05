@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 2026-12-05 — poeira esparsa do Badlands (Weather_Effects "Arid"). Poucos grãos de areia de 1–2 px passando com o
+// 2026-12-05 — poeira esparsa do Badlands (Weather_Effects "Arid"); também as cinzas e faíscas do Ashlands ("Volcanic"). Poucos grãos de areia de 1–2 px passando com o
 // vento em volta da câmera — dá movimento e cara de lugar seco sem cobrir a tela (a tempestade em camada cheia foi
 // rejeitada pelo usuário: deixava tudo laranja e sem nitidez). Criada em runtime pelo WeatherEffects.
 [System.Serializable]
@@ -17,6 +17,11 @@ public class DriftingDustConfig
     public Color color = new Color32(255, 236, 200, 200);
     [Tooltip("Parte dos grãos com 2 px (o resto tem 1 px).")]
     [Range(0f, 1f)] public float bigChance = 0.3f;
+    [Tooltip("Pisca-pisca (0 = não pisca; 1 = apaga e acende). Usado nas faíscas do Ashlands.")]
+    [Range(0f, 1f)] public float flicker = 0f;
+    public float flickerSpeed = 8f;
+    [Tooltip("Ignora a luz do dia/noite (brilha no escuro) — faíscas.")]
+    public bool unlit = false;
     public string sortingLayer = "Foreground";
     public int sortingOrder = 1001;
 }
@@ -28,7 +33,9 @@ public class DriftingDust : MonoBehaviour
     private DriftingDustConfig config;
     private Transform[] grains;
     private Vector2[] positions;
-    private float[] speed, phase;
+    private float[] speed, phase, baseAlpha;
+    private SpriteRenderer[] renderers;
+    private Material unlitMaterial;
     private bool placed;
     private System.Random rng;
     private Texture2D texture;
@@ -58,6 +65,13 @@ public class DriftingDust : MonoBehaviour
         positions = new Vector2[n];
         speed = new float[n];
         phase = new float[n];
+        baseAlpha = new float[n];
+        renderers = new SpriteRenderer[n];
+        if (cfg.unlit)
+        {
+            var shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (shader != null) unlitMaterial = new Material(shader);
+        }
         for (int i = 0; i < n; i++)
         {
             var go = new GameObject($"Grain_{i}");
@@ -67,6 +81,9 @@ public class DriftingDust : MonoBehaviour
             var c = cfg.color;
             c.a *= 0.6f + 0.4f * (float)rng.NextDouble(); // uns mais fracos que outros
             sr.color = c;
+            if (unlitMaterial != null) sr.sharedMaterial = unlitMaterial;
+            baseAlpha[i] = c.a;
+            renderers[i] = sr;
             sr.sortingLayerName = cfg.sortingLayer;
             sr.sortingOrder = cfg.sortingOrder;
             float px = rng.NextDouble() < cfg.bigChance ? 2f : 1f;
@@ -92,6 +109,13 @@ public class DriftingDust : MonoBehaviour
             float wob = Mathf.Sin(clock * 2f * speed[i] + phase[i]) * config.wobble;
             Vector2 p = CloudShadowRules.SnapToPixel(positions[i] + new Vector2(0f, wob), PixelsPerUnit);
             grains[i].position = new Vector3(p.x, p.y, 0f);
+            if (config.flicker > 0f)
+            {
+                var col = renderers[i].color;
+                float f = 0.5f + 0.5f * Mathf.Sin(clock * config.flickerSpeed * speed[i] + phase[i] * 3f);
+                col.a = baseAlpha[i] * (1f - config.flicker * f);
+                renderers[i].color = col;
+            }
         }
         placed = true;
     }
@@ -101,6 +125,7 @@ public class DriftingDust : MonoBehaviour
     {
         Release(sprite);
         Release(texture);
+        Release(unlitMaterial);
     }
 
     private static void Release(Object o)
