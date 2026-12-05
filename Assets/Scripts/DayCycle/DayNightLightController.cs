@@ -1,112 +1,86 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Visual do Ciclo Dia/Noite real (docs/new/Mudanca_Estrutural_Mapa_Unico_Spawn_Bosses_
-// ATUALIZADO_V2.md, Seção 25) — crossfade suave de cor/intensidade de um Light2D
-// Global na troca de fase (GameEvents.OnDayNightPhaseChanged), nunca instantâneo ("a
-// transição precisa ser visualmente perceptível", doc Seção 3). Só cuida do visual — a troca
-// de verdade na composição de monstro/boss é feita direto em DayTimer.IsNight
-// (WorldPopulationManager/WorldBossSpawnManager), sem depender deste script.
+// Visual do ciclo dia/noite no Light2D Global. Só cuida do visual — a troca de verdade na composição de
+// monstro/boss é feita direto em DayTimer.IsNight (WorldPopulationManager/WorldBossSpawnManager).
+// 2026-12-05 — etapa 2 do polimento visual (docs/superpowers/specs/2026-12-05-etapa2-luz-pos-design.md): em vez
+// de crossfade entre 2 estados no evento de fase, a cor é uma rampa CONTÍNUA pela posição no ciclo
+// (DayCycleRules): amanhecer dourado → dia → entardecer alaranjado → noite azulada, com paleta por mapa.
+// O dia fica em 0,85 (não 1,0) pra as luzes pontuais/manchas aparecerem; o pós (MapPostProcess) compensa.
+// Boss final / The Void: noite travada (DayTimer.IsNight vence a fase calculada).
 public class DayNightLightController : MonoBehaviour
 {
     public Light2D globalLight;
 
-    [Header("Dia")]
-    public Color dayColor = Color.white;
-    public float dayIntensity = 1f;
+    private static readonly Color Golden = new(1f, 0.8f, 0.55f);
+    private static readonly Color Sunset = new(1f, 0.62f, 0.5f);
 
-    [Header("Noite")]
-    public Color nightColor = new Color(0.35f, 0.4f, 0.65f);
-    public float nightIntensity = 0.45f;
+    [Header("Paletas por mapa (amanhecer / dia / entardecer / noite)")]
+    public DayPalette heartlands = Palette(Color.white, new Color(0.35f, 0.4f, 0.65f));
+    public DayPalette arid = Palette(new Color(1f, 0.87f, 0.68f), new Color(0.55f, 0.38f, 0.52f));
+    public DayPalette rain = Palette(new Color(0.78f, 0.84f, 0.9f), new Color(0.32f, 0.37f, 0.6f));
+    public DayPalette volcanic = Palette(new Color(1f, 0.74f, 0.62f), new Color(0.55f, 0.27f, 0.28f));
+    [Tooltip("The Void é sempre noite: só a cor/intensidade de noite importa.")]
+    public DayPalette voidFog = Palette(Color.white, new Color(0.35f, 0.4f, 0.65f));
 
-    // 2026-12-05 — Weather_Effects do Badlands: luz quente de deserto (tinge sem embaçar — multiplica as cores).
-    [Header("Mapa árido (Badlands)")]
-    public Color aridDayColor = new Color(1f, 0.87f, 0.68f);
-    public Color aridNightColor = new Color(0.55f, 0.38f, 0.52f);
-
-    // 2026-12-05 — Ashlands (vulcânico): luz avermelhada de dia; noite vermelho-escura (brasa) em vez de azul.
-    [Header("Mapa vulcânico (Ashlands)")]
-    public Color volcanicDayColor = new Color(1f, 0.74f, 0.62f);
-    public Color volcanicNightColor = new Color(0.55f, 0.27f, 0.28f);
-
-    // 2026-12-05 — Dreadwood (chuva): dia nublado, mais frio e um pouco mais escuro; noite igual à normal.
-    [Header("Mapa chuvoso (Dreadwood)")]
-    public Color rainDayColor = new Color(0.78f, 0.84f, 0.9f);
-    public Color rainNightColor = new Color(0.32f, 0.37f, 0.6f);
-
-    [Tooltip("Duração do crossfade, em segundos, no INSTANTE da troca de fase — não é a duração da fase inteira (Dia/Noite continuam 50/50 da duração do dia, ver DayTimer), só a transição visual.")]
-    public float transitionDuration = 5f;
-
-    private float transitionTimer;
-    private bool transitioning;
-    private Color fromColor;
-    private float fromIntensity;
-    private Color toColor;
-    private float toIntensity;
-
-    private void OnEnable()
+    // Amanhecer/entardecer = o dia do mapa puxado meio caminho pro dourado/alaranjado.
+    private static DayPalette Palette(Color day, Color night) => new()
     {
-        GameEvents.OnDayNightPhaseChanged += HandlePhaseChanged;
-        GameEvents.OnHeroSpawned += HandleHeroSpawned;
-    }
+        dawn = Color.Lerp(day, Golden, 0.5f), dawnIntensity = 0.75f,
+        day = day, dayIntensity = 0.85f,
+        dusk = Color.Lerp(day, Sunset, 0.5f), duskIntensity = 0.75f,
+        night = night, nightIntensity = 0.45f,
+    };
 
-    private void OnDisable()
-    {
-        GameEvents.OnDayNightPhaseChanged -= HandlePhaseChanged;
-        GameEvents.OnHeroSpawned -= HandleHeroSpawned;
-    }
-
-    // A cena do jogo é a mesma do menu: o mapa só é conhecido quando a run começa — reaplica a cor certa na hora.
-    private void HandleHeroSpawned(Transform hero)
-    {
-        MapPostProcess.Ensure(Weather); // etapa 2 do polimento visual: pós por mapa (Resources/PostProcess)
-        transitioning = false;
-        ApplyImmediate(DayTimer.Instance != null && DayTimer.Instance.IsNight);
-    }
+    private void OnEnable() => GameEvents.OnHeroSpawned += HandleHeroSpawned;
+    private void OnDisable() => GameEvents.OnHeroSpawned -= HandleHeroSpawned;
 
     private WeatherKind Weather => MapCatalog.WeatherOf(MainMenuUI.CurrentRun?.map);
-    private Color DayColor => Weather switch { WeatherKind.Arid => aridDayColor, WeatherKind.Rain => rainDayColor, WeatherKind.Volcanic => volcanicDayColor, _ => dayColor };
-    private Color NightColor => Weather switch { WeatherKind.Arid => aridNightColor, WeatherKind.Rain => rainNightColor, WeatherKind.Volcanic => volcanicNightColor, _ => nightColor };
 
-    private void Start()
+    private DayPalette Current => Weather switch
     {
-        // Estado inicial instantâneo (sem animar do zero) — usa a fase que o DayTimer já
-        // estiver quando este script acorda (ex.: cena recarregada no meio do dia).
-        ApplyImmediate(DayTimer.Instance != null && DayTimer.Instance.IsNight);
+        WeatherKind.Arid => arid,
+        WeatherKind.Rain => rain,
+        WeatherKind.Volcanic => volcanic,
+        WeatherKind.VoidFog => voidFog,
+        _ => heartlands,
+    };
+
+    // A cena do jogo é a mesma do menu: o mapa só é conhecido quando a run começa.
+    private void HandleHeroSpawned(Transform hero)
+    {
+        MapPostProcess.Ensure(Weather); // pós por mapa (Resources/PostProcess)
+        Apply();
     }
 
-    private void HandlePhaseChanged(bool isNight)
-    {
-        if (globalLight == null) return;
-
-        fromColor = globalLight.color;
-        fromIntensity = globalLight.intensity;
-        toColor = isNight ? NightColor : DayColor;
-        toIntensity = isNight ? nightIntensity : dayIntensity;
-        transitionTimer = 0f;
-        transitioning = true;
-    }
+    private void Start() => Apply();
 
     private void Update()
     {
-        // Pausa deste jogo é só uma flag (TimeManager.IsPaused), Time.timeScale continua 1 —
-        // sem este gate o crossfade continuaria rodando com o menu de pausa/loja aberto.
-        if (!GameplayGate.IsActive || !transitioning || globalLight == null) return;
-
-        transitionTimer += Time.deltaTime;
-        float t = transitionDuration > 0f ? Mathf.Clamp01(transitionTimer / transitionDuration) : 1f;
-        float smooth = t * t * (3f - 2f * t); // smoothstep — sem "degrau" perceptível no início/fim do crossfade
-
-        globalLight.color = Color.Lerp(fromColor, toColor, smooth);
-        globalLight.intensity = Mathf.Lerp(fromIntensity, toIntensity, smooth);
-
-        if (t >= 1f) transitioning = false;
+        // Pausa é só uma flag (Time.timeScale continua 1): com o jogo parado a luz também para.
+        if (!GameplayGate.IsActive) return;
+        Apply();
     }
 
-    private void ApplyImmediate(bool isNight)
+    private void Apply()
     {
         if (globalLight == null) return;
-        globalLight.color = isNight ? NightColor : DayColor;
-        globalLight.intensity = isNight ? nightIntensity : dayIntensity;
+        var timer = DayTimer.Instance;
+        var settings = timer != null ? timer.Settings : null;
+        if (timer == null || settings == null)
+        {
+            var p = Current;
+            globalLight.color = p.day;
+            globalLight.intensity = p.dayIntensity;
+            return;
+        }
+        float elapsed = timer.RunElapsed;
+        // Fase "pura" do ciclo (sem a trava do boss): se o DayTimer diz noite e o ciclo não, é noite forçada.
+        float cycle = settings.daySeconds + settings.nightSeconds;
+        bool cycleSaysNight = cycle > 0f && Mathf.Repeat(elapsed, cycle) >= settings.daySeconds;
+        bool forceNight = timer.IsNight && !cycleSaysNight; // boss final / The Void
+        var (color, intensity) = DayCycleRules.Evaluate(Current, elapsed, settings.daySeconds, settings.nightSeconds, forceNight);
+        globalLight.color = color;
+        globalLight.intensity = intensity;
     }
 }
