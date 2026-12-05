@@ -59,6 +59,7 @@ public class DayNightLightController : MonoBehaviour
     // A cena do jogo é a mesma do menu: o mapa só é conhecido quando a run começa — reaplica a cor certa na hora.
     private void HandleHeroSpawned(Transform hero)
     {
+        MapPostProcess.Ensure(Weather); // etapa 2 do polimento visual: pós por mapa (Resources/PostProcess)
         transitioning = false;
         ApplyImmediate(DayTimer.Instance != null && DayTimer.Instance.IsNight);
     }
