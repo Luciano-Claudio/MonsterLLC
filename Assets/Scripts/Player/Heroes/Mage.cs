@@ -590,6 +590,7 @@ public class Mage : HeroController
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isTeleporting = true;
         Sfx.Play(SoundId.MageTeleport); // sistema de som
+        HeroActionFx.Cloud(transform.position); // poeira na saída (etapa 4 do polimento)
         if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = false;
 
         // Direita #25 "Chama Residual" — deixa 1 trilha de fogo no ponto de ORIGEM do
@@ -635,6 +636,7 @@ public class Mage : HeroController
     {
         isTeleporting = false;
         transform.position = landingPosition;
+        HeroActionFx.Cloud(landingPosition); // poeira na chegada (etapa 4 do polimento)
         if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = true;
 
         // Direita #26 "Pouso Explosivo" — dano de área no ponto de chegada.

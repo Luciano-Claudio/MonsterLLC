@@ -399,6 +399,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     [SerializeField] private float secondaryAbilityCooldownDuration = 8f; // 🔢 maior que o do primário, ajustável por herói
     private AttackCooldown secondaryAbilityCooldown;
     protected bool isUsingSecondaryAbility;
+    // Etapa 4 do polimento visual: HeroActionFx lê pra arrancada e o fantasma do Shift.
+    public bool IsUsingSecondaryAbility => isUsingSecondaryAbility;
 
     // Exposição controlada dos 2 AttackCooldown privados pra perks bespoke de cooldown (Esquerda
     // #21-22/Direita #13-16/#23/#26/#29 do Barbarian) — nenhum herói precisa saber que existe um
@@ -666,6 +668,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         bodyCollider = GetComponent<CapsuleCollider2D>();
         if (bodyCollider != null) bodyColliderOffsetXFacingEast = bodyCollider.offset.x;
         rb = GetComponent<Rigidbody2D>();
+        if (GetComponent<HeroActionFx>() == null) gameObject.AddComponent<HeroActionFx>(); // poeira nos pés, fantasma do Shift (etapa 4 do polimento)
 
         PickupRadius = basePickupRadius;
         var pickupRadiusObj = new GameObject("PickupRadius");
