@@ -50,6 +50,7 @@ public class DayNightLightController : MonoBehaviour
     private void HandleHeroSpawned(Transform hero)
     {
         MapPostProcess.Ensure(Weather); // pós por mapa (Resources/PostProcess)
+        LightPatches.Ensure(Weather, MainMenuUI.CurrentRun != null ? MainMenuUI.CurrentRun.worldSeed : 0); // manchas de luz
         Apply();
     }
 
