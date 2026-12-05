@@ -74,7 +74,7 @@ public class SpecializationScreenUI : MonoBehaviour
         var catalog = SpecializationCatalog.Load();
         if (hero == null || catalog == null) return;
         catalog.ForHero(hero.GetType().Name, options);
-        if (options.Count < 2) return;
+        if (options.Count < 2) { RunSpecialization.MarkNoneAvailable(); return; }
 
         if (heroName != null) heroName.text = options[0].heroId;
         for (int i = 0; i < buttons.Length && i < options.Count; i++) Bind(i, options[i]);

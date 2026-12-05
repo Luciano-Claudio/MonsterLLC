@@ -71,7 +71,8 @@ public class MainMenuNavigationUI : MonoBehaviour
         WireWorldCards();
 
         controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
-        controls.Gameplay.Pause.performed += ctx => GoBack();
+        // Com a tela de loading por cima, o menu por trás não navega (Esc/B não fazem nada).
+        controls.Gameplay.Pause.performed += ctx => { if (!LoadingVisible) GoBack(); };
 
         ShowMainMenu();
     }
@@ -81,8 +82,10 @@ public class MainMenuNavigationUI : MonoBehaviour
 
     private void Update()
     {
-        if (GamepadMenuSupport.BackPressedThisFrame) GoBack(); // B do controle = voltar
+        if (GamepadMenuSupport.BackPressedThisFrame && !LoadingVisible) GoBack(); // B do controle = voltar
     }
+
+    private static bool LoadingVisible => LoadingScreenUI.Instance != null && LoadingScreenUI.Instance.IsShowing;
 
     private static void WireButton(Transform root, string path, UnityEngine.Events.UnityAction action) =>
         root.Find(path).GetComponent<Button>().onClick.AddListener(action);

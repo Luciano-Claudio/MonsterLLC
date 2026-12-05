@@ -60,6 +60,7 @@ public class PauseMenuUI : MonoBehaviour
         switch (state)
         {
             case MenuState.Closed:
+                if (!CanOpenNow()) return; // loading, tela de especialização etc.: Esc não faz nada
                 OpenMenu();
                 break;
             case MenuState.Menu:
@@ -70,6 +71,12 @@ public class PauseMenuUI : MonoBehaviour
                 break;
         }
     }
+
+    private static bool CanOpenNow() => PauseGateRules.CanOpen(
+        inGameplay: GameStateManager.Instance == null || GameStateManager.Instance.CurrentState == GameState.Gameplay,
+        loadingVisible: LoadingScreenUI.Instance != null && LoadingScreenUI.Instance.IsShowing,
+        heroPresent: HeroController.Instance != null,
+        specializationSettled: RunSpecialization.IsSettled);
 
     private void OpenMenu()
     {
