@@ -30,6 +30,7 @@ public class HeroActionFx : MonoBehaviour
     {
         hero = GetComponent<HeroController>();
         body = GetComponent<SpriteRenderer>();
+        if (GetComponent<LevelUpFx>() == null) gameObject.AddComponent<LevelUpFx>(); // etapa 5: onda + coluna de luz no level-up
     }
 
     // Etapa 5: hit stop nos golpes que importam (JuiceRules.HitStopSeconds).
