@@ -54,18 +54,9 @@ public class CardSlotUI : MonoBehaviour
         }
     }
 
-    // "+25%" do próximo nível: dano multiplica (1,25 -> 25%); o resto soma (0,15 -> 15%). No 1º nível,
-    // o valor base entra junto (Blast Charm: 5% + 5% = 10%).
-    private static string ValueText(CardDefinition d, int currentLevel)
-    {
-        if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
-        if (d.stat == CardStat.Frostbite) return $"{FrostbiteRules.Chance(currentLevel + 1, RunSettings.Current.frostChanceByLevel) * 100f:0}%"; // chance do próximo nível (tabela)
-        if (d.stat == CardStat.CinderHalo) return $"{RunSettings.Current.cinderBurnDamagePerSecondFactor * 100f:0.#}%"; // queimadura das chamas
-        if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}"; // etapa 4
-        float percent = d.Multiplicative ? (d.valuePerLevel - 1f) * 100f
-            : (d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f)) * 100f;
-        return $"{percent:0.#}%";
-    }
+    // Ganho do próximo nível (regra em CardText, compartilhada com o popup de hover do HUD).
+    private static string ValueText(CardDefinition d, int currentLevel) =>
+        CardText.NextLevelValue(d, currentLevel, RunSettings.Current.frostChanceByLevel, RunSettings.Current.cinderBurnDamagePerSecondFactor);
 
     // Clique ou tecla 1/2/3 (CardScreenUI).
     public void Click()

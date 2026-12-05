@@ -1,0 +1,37 @@
+using UnityEngine;
+
+// Textos das cartas. A descrição da carta tem {0} (valor) e {1} (vida do item por nível):
+// - tela de cartas: {0} = ganho do PRÓXIMO nível (NextLevelValue) — regra de sempre do CardSlotUI;
+// - popup de hover do HUD (2026-12-04): {0}/{1} = o TOTAL que a carta dá AGORA, no nível atual (Owned).
+public static class CardText
+{
+    // "+25%" do próximo nível: dano multiplica (1,25 -> 25%); o resto soma (0,15 -> 15%). No 1º nível,
+    // o valor base entra junto (Blast Charm: 5% + 5% = 10%).
+    public static string NextLevelValue(CardDefinition d, int currentLevel, float[] frostByLevel, float cinderFactor)
+    {
+        if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
+        if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(currentLevel + 1, frostByLevel)); // chance do próximo nível (tabela)
+        if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor); // queimadura das chamas
+        if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}";
+        return Percent(d.Multiplicative ? d.valuePerLevel - 1f : d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f));
+    }
+
+    // Total no nível atual — mesma conta do CardBonuses (soma: base + valor×nível; dano: valor^nível).
+    public static string CurrentValue(CardDefinition d, int level, float[] frostByLevel, float cinderFactor)
+    {
+        level = Mathf.Max(1, level);
+        if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel * level:0}";
+        if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(level, frostByLevel));
+        if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor);
+        if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";
+        return Percent(d.Multiplicative ? Mathf.Pow(d.valuePerLevel, level) - 1f : d.baseValue + d.valuePerLevel * level);
+    }
+
+    public static string Owned(CardDefinition d, int level, float[] frostByLevel, float cinderFactor) =>
+        string.Format(d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(d.healthPerLevel * Mathf.Max(1, level)));
+
+    public static string LevelText(int level, int maxLevel) => $"Lv {level}/{maxLevel}";
+
+    private static string Percent(float fraction) =>
+        (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+}

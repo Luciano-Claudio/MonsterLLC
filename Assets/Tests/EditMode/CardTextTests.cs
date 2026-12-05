@@ -1,0 +1,52 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+
+// 2026-12-04 — popup de hover dos itens/atributos no HUD: o texto mostra o que a carta faz AGORA (total no
+// nível atual). A tela de cartas continua mostrando o ganho do PRÓXIMO nível (mesma regra de antes).
+public class CardTextTests
+{
+    private static readonly float[] Frost = { 0.05f, 0.08f, 0.12f, 0.16f, 0.20f };
+    private const float Cinder = 0.25f;
+    private readonly List<Object> created = new();
+
+    private CardDefinition Card(CardStat stat, float perLevel, float baseValue = 0f, CardKind kind = CardKind.Item, string description = "+{0} X", float health = 0f)
+    {
+        var c = ScriptableObject.CreateInstance<CardDefinition>();
+        c.stat = stat; c.valuePerLevel = perLevel; c.baseValue = baseValue; c.kind = kind; c.description = description; c.healthPerLevel = health;
+        created.Add(c);
+        return c;
+    }
+
+    [TearDown]
+    public void Clean()
+    {
+        foreach (var o in created) if (o != null) Object.DestroyImmediate(o);
+        created.Clear();
+    }
+
+    [Test] public void Additive_total_includes_base() => Assert.AreEqual("20%", CardText.CurrentValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 3, Frost, Cinder));
+    [Test] public void Multiplicative_total_compounds() => Assert.AreEqual("56.3%", CardText.CurrentValue(Card(CardStat.Damage, 1.25f), 2, Frost, Cinder));
+    [Test] public void Projectile_count_total() => Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.ProjectileCount, 1f, 1f), 2, Frost, Cinder));
+    [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
+    [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));
+    [Test] public void Cooldown_total_is_sum() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.Cooldown, 0.1f, kind: CardKind.Upgrade), 3, Frost, Cinder));
+
+    [Test]
+    public void Next_level_value_is_unchanged()
+    {
+        Assert.AreEqual("10%", CardText.NextLevelValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 0, Frost, Cinder), "1º nível soma a base");
+        Assert.AreEqual("5%", CardText.NextLevelValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 2, Frost, Cinder));
+        Assert.AreEqual("25%", CardText.NextLevelValue(Card(CardStat.Damage, 1.25f), 3, Frost, Cinder));
+        Assert.AreEqual("16%", CardText.NextLevelValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));
+    }
+
+    [Test]
+    public void Owned_description_fills_total_value_and_total_health()
+    {
+        var c = Card(CardStat.Thorns, 0.1f, description: "+{0} Thorns, +{1} Health", health: 0.05f);
+        Assert.AreEqual("+30% Thorns, +15% Health", CardText.Owned(c, 3, Frost, Cinder));
+    }
+
+    [Test] public void Level_text() => Assert.AreEqual("Lv 3/5", CardText.LevelText(3, 5));
+}

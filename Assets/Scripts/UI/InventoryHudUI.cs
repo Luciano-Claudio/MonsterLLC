@@ -16,7 +16,23 @@ public class InventoryHudUI : MonoBehaviour
     {
         int count = transform.childCount;
         icons = new Image[count];
-        for (int i = 0; i < count; i++) icons[i] = transform.GetChild(i).GetComponent<Image>();
+        for (int i = 0; i < count; i++)
+        {
+            icons[i] = transform.GetChild(i).GetComponent<Image>();
+            if (icons[i] == null) continue;
+            icons[i].raycastTarget = true; // recebe o mouse pro popup
+            var hover = icons[i].GetComponent<HudCardHoverUI>();
+            if (hover == null) hover = icons[i].gameObject.AddComponent<HudCardHoverUI>();
+            hover.Setup(this, i);
+        }
+    }
+
+    // Carta mostrada no espaço i agora (null = espaço vazio) — usado pelo popup de hover.
+    public CardDefinition CardAt(int index)
+    {
+        var cards = HeroCards.Instance;
+        var list = cards == null ? null : kind == CardKind.Stat ? cards.OwnedStats : cards.OwnedItems;
+        return list != null && index >= 0 && index < list.Count ? list[index] : null;
     }
 
     private void OnEnable()

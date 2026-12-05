@@ -149,9 +149,9 @@ public class PopupController : MonoBehaviour
         if (headerInstance == null) return;
 
         headerTitleLabel.text = title;
-        if (headerLevelLabel != null) headerLevelLabel.text = levelText;
+        if (headerLevelLabel != null) { headerLevelLabel.gameObject.SetActive(true); headerLevelLabel.text = levelText; } // ShowItem/ShowCard podem ter escondido
         headerDescriptionLabel.text = description;
-        if (headerNextLevelLabel != null) headerNextLevelLabel.text = nextLevelText;
+        if (headerNextLevelLabel != null) { headerNextLevelLabel.gameObject.SetActive(true); headerNextLevelLabel.text = nextLevelText; }
 
         if (headerValueLabel != null)
         {
@@ -181,6 +181,21 @@ public class PopupController : MonoBehaviour
             headerValueLabel.gameObject.SetActive(hasValue);
             if (hasValue) headerValueLabel.text = valueText;
         }
+
+        Activate(headerInstance, headerCanvasGroup, source);
+    }
+
+    // Item/atributo que o herói já tem (barras do HUD, 2026-12-04): nome, "Lv 3/5" e o que faz agora.
+    // Visual Popup_Box_With_Header; sem "próximo nível" nem valor.
+    public void ShowCard(GameObject source, string title, string levelText, string description)
+    {
+        if (headerInstance == null) return;
+
+        headerTitleLabel.text = title;
+        if (headerLevelLabel != null) { headerLevelLabel.gameObject.SetActive(true); headerLevelLabel.text = levelText; }
+        headerDescriptionLabel.text = description;
+        headerNextLevelLabel?.gameObject.SetActive(false);
+        headerValueLabel?.gameObject.SetActive(false);
 
         Activate(headerInstance, headerCanvasGroup, source);
     }
@@ -225,7 +240,7 @@ public class PopupController : MonoBehaviour
         float t = 0f;
         while (t < animDuration)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime; // anima também com o jogo pausado (tela de cartas, pausa)
             float p = Mathf.Clamp01(t / animDuration);
             canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, p);
             float scale = Mathf.Lerp(startScale, targetScale, p);
