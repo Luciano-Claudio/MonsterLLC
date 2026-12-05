@@ -60,7 +60,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
 
     private void Awake()
     {
-        fireLight = FireLight.Attach(transform, 2.5f, 0.7f, LightFlashPool.Fire); // etapa 2: a bola de fogo ilumina
+        fireLight = FireLight.Attach(transform, 2f, 0.25f, LightFlashPool.Fire); // etapa 2: a bola de fogo ilumina
         animator = GetComponent<Animator>();
         circleCollider = GetComponent<CircleCollider2D>();
         if (circleCollider != null) flightRadius = circleCollider.radius;

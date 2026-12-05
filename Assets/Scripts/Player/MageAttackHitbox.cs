@@ -40,7 +40,7 @@ public class MageAttackHitbox : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
-        fireLight = FireLight.Attach(transform, 2.5f, 0.6f, LightFlashPool.Fire);
+        fireLight = FireLight.Attach(transform, 2f, 0.2f, LightFlashPool.Fire);
     }
 
     // actionSpeedMultiplier vem do Mage (upgrade de velocidade de ação) — Animator próprio,

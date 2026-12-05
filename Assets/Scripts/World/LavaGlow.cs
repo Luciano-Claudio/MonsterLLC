@@ -13,7 +13,7 @@ public class LavaGlow : MonoBehaviour
 
     public int blockSize = 6;
     public float radius = 5f;
-    public float intensity = 0.35f;
+    public float intensity = 0.2f;
     public Color color = new(1f, 0.45f, 0.15f);
     [Tooltip("Segundos entre reconferências (chunks novos chegam por streaming).")]
     public float recheckInterval = 1f;

@@ -75,7 +75,7 @@ public static class PostProcessProfilesSetup
 
         var bloom = Add<Bloom>(profile);
         bloom.threshold.Override(1f);
-        bloom.intensity.Override(0.6f);
+        bloom.intensity.Override(0.3f);
         bloom.scatter.Override(0.6f);
     }
 

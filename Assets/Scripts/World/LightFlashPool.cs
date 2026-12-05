@@ -9,6 +9,10 @@ public class LightFlashPool : MonoBehaviour
 {
     public const int MaxFlashes = 24;
     public const int AdditiveBlendStyle = 1; // Renderer2D: 0 Multiply, 1 Additive
+    // Additive soma cor por cima de tudo: forte demais vira borrão (relatado 2026-12-05 com a tocha do Goblin
+    // Raider). Um botão só pra todos os clarões: força e raio escalados aqui.
+    public const float Strength = 0.4f;
+    public const float RadiusScale = 0.8f;
 
     // Cores prontas (números redondos) pra os pontos de explosão do jogo.
     public static readonly Color Fire = new(1f, 0.55f, 0.2f);
@@ -59,12 +63,12 @@ public class LightFlashPool : MonoBehaviour
         var l = lights[slot];
         l.transform.position = new Vector3(position.x, position.y, 0f);
         l.color = color;
-        l.pointLightOuterRadius = Mathf.Max(0.5f, radius);
+        l.pointLightOuterRadius = Mathf.Max(0.5f, radius * RadiusScale);
         l.intensity = 0f;
         l.enabled = true;
         starts[slot] = now;
         durations[slot] = Mathf.Max(0.05f, duration);
-        peaks[slot] = intensity;
+        peaks[slot] = intensity * Strength;
     }
 
     private void Update()
