@@ -84,4 +84,13 @@ public class MapCatalogTests
         Assert.AreEqual("The Void", MapCatalog.DisplayName("TheVoid"));
         Assert.AreEqual("Ashlands", MapCatalog.DisplayName("Ashlands"));
     }
+
+    [Test]
+    public void Heartlands_has_cloud_shadows_others_none()
+    {
+        Assert.AreEqual(WeatherKind.CloudShadows, MapCatalog.WeatherOf("Heartlands"));
+        Assert.AreEqual(WeatherKind.CloudShadows, MapCatalog.WeatherOf(null));
+        Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("Badlands"));
+        Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("TheVoid"));
+    }
 }

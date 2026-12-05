@@ -30,6 +30,11 @@ public static class MapCatalog
         return m;
     }
 
+    // Weather_Effects de cada mapa (2026-12-05). Só o Heartlands tem por enquanto (sombras de nuvem); os outros
+    // 4 ganham o seu depois. Mapa desconhecido = Heartlands, igual ao TierGroupOf.
+    public static WeatherKind WeatherOf(string map) =>
+        TierGroupOf(map) == 0 ? WeatherKind.CloudShadows : WeatherKind.None;
+
     // Nome pro título do popup: "TheVoid" -> "The Void".
     public static string DisplayName(string map) =>
         string.IsNullOrEmpty(map) ? DefaultMap : System.Text.RegularExpressions.Regex.Replace(map, "(?<=[a-z])(?=[A-Z])", " ");
@@ -75,3 +80,5 @@ public struct MapModifiers
 
     public static MapModifiers None => new MapModifiers { monsterHealth = 1f, monsterDamage = 1f, monsterSpeed = 1f, healMultiplier = 1f };
 }
+
+public enum WeatherKind { None, CloudShadows }
