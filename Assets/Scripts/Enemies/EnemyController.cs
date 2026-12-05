@@ -1657,6 +1657,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     protected virtual void Die()
     {
         isDead = true;
+        // Etapa 5 do polimento: mancha no chão (cor pela família do monstro), só com o monstro na tela.
+        GroundSplats.Spawn(transform.position, name, spriteRenderer != null ? spriteRenderer.bounds.size.x : 1f);
 
         // Catálogo de cartas — morreu com DOT (Plague Herald) / por DOT (Death's Echo): IsTicking só é
         // verdadeiro durante o TakeDamage de um tick, então aqui diz se o golpe final foi o DOT.
