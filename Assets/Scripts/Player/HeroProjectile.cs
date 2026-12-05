@@ -101,6 +101,8 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         fragmentDamageDecayPercent = damageDecayPercent;
     }
 
+    private readonly PixelTrail pixelTrail = PixelTrail.Arrow(); // rastro claro (etapa 4 do polimento)
+
     private GameObject prefabGroundCrackTrailPrefab; // valor do prefab (o campo é serializado e SetGroundCrackTrail troca)
 
     private void Awake()
@@ -169,6 +171,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         float step = speed * Time.deltaTime;
         transform.Translate(direction * step, Space.World); // mundo: o espinho gira (rotateToDirection), a direção não
         distanceTraveled += step;
+        pixelTrail.Tick(transform.position, Time.deltaTime);
 
         TickGroundCrackTrail(Time.deltaTime);
 

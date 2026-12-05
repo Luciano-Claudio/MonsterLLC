@@ -15,6 +15,7 @@ public class MageTeleportProjectile : MonoBehaviour, IPooledProjectile
     private float maxDistance;
     private float distanceTraveled;
     private Action<Vector3> onArrived;
+    private readonly PixelTrail pixelTrail = PixelTrail.Arcane(); // faísca roxa no caminho (etapa 4 do polimento)
 
     // Fila de projéteis (HeroProjectilePool): volta tudo ao que um Instantiate novo teria.
     public void ResetForReuse()
@@ -44,6 +45,7 @@ public class MageTeleportProjectile : MonoBehaviour, IPooledProjectile
         float step = speed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
         distanceTraveled += step;
+        pixelTrail.Tick(transform.position, Time.deltaTime);
 
         if (distanceTraveled >= maxDistance)
         {

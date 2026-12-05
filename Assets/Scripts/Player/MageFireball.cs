@@ -120,6 +120,8 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         else if (phase == Phase.Grounded) UpdateGrounded();
     }
 
+    private readonly PixelTrail pixelTrail = PixelTrail.Ember(); // brasas que caem (etapa 4 do polimento)
+
     private void UpdateFlying()
     {
         // position direto (espaço de mundo), não Translate — o Transform está rotacionado,
@@ -127,6 +129,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         float step = flightSpeed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
         distanceTraveled += step;
+        pixelTrail.Tick(transform.position, Time.deltaTime);
         if (distanceTraveled >= maxTravelDistance) Explode();
     }
 
