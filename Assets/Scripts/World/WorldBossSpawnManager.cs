@@ -220,6 +220,7 @@ public class WorldBossSpawnManager : MonoBehaviour
         if (controller == null) { Destroy(bossObj); return null; }
         controller.SetIsBoss(true);
         controller.SetSpawnInfo(definition.tier, false);
+        BossArrivalFx.Play(spawnPosition); // rachadura + fumaça (etapa 5 do polimento)
         controller.ForceImmediateAggro();
         aliveBosses.Add(controller);
         return controller;
