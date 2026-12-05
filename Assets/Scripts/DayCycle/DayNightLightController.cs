@@ -32,8 +32,15 @@ public class DayNightLightController : MonoBehaviour
         night = night, nightIntensity = 0.45f,
     };
 
+    // Etapa 3: 0 de dia, 1 de noite. Fogos, vagalumes e raios de luz leem daqui. Sem controlador (menu) = 0.
+    public static float Darkness01 { get; private set; }
+
     private void OnEnable() => GameEvents.OnHeroSpawned += HandleHeroSpawned;
-    private void OnDisable() => GameEvents.OnHeroSpawned -= HandleHeroSpawned;
+    private void OnDisable()
+    {
+        GameEvents.OnHeroSpawned -= HandleHeroSpawned;
+        Darkness01 = 0f; // domain reload OFF: não vaza para o próximo Play
+    }
 
     private WeatherKind Weather => MapCatalog.WeatherOf(MainMenuUI.CurrentRun?.map);
 
@@ -74,6 +81,7 @@ public class DayNightLightController : MonoBehaviour
             var p = Current;
             globalLight.color = p.day;
             globalLight.intensity = p.dayIntensity;
+            Darkness01 = 0f;
             return;
         }
         float elapsed = timer.RunElapsed;
@@ -84,5 +92,7 @@ public class DayNightLightController : MonoBehaviour
         var (color, intensity) = DayCycleRules.Evaluate(Current, elapsed, settings.daySeconds, settings.nightSeconds, forceNight);
         globalLight.color = color;
         globalLight.intensity = intensity;
+        var cur = Current;
+        Darkness01 = NightLightRules.Darkness01(intensity, cur.dayIntensity, cur.nightIntensity);
     }
 }
