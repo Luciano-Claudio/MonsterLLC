@@ -145,6 +145,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     private bool dieHandled; // evita destruir/dropar loot duas vezes (evento + timeout de segurança)
     protected Animator animator;
     private SpriteRenderer spriteRenderer;
+    private float lastSparkTime = -1f; // etapa 4 do polimento: faíscas no acerto, no máximo 1 explosão a cada SparkInterval
+    public const float SparkInterval = 0.1f;
+    private static readonly Color SparkColor = new(1f, 0.95f, 0.6f);
     private Color spriteOriginalColor;
     private float damageFlashTimer;
 
@@ -1374,6 +1377,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // Dano que não é acerto direto (DoT, área, terremoto, explosão): cartas que reagem a qualquer dano.
         if (!HeroDamage.InDirectHit && amount > 0f && !HealthSystem.IsDead(stats.health)) OnDamagedByEffect?.Invoke(this);
         GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: false, isDirectPlayerHit);
+        EmitHitSparks(amount); // antes do Die: o golpe que mata também solta faísca
 
         if (HealthSystem.IsDead(stats.health))
         {
@@ -1427,6 +1431,18 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     }
 
     // Verdadeiro só durante o TakeDamage disparado por um tick de DoT do próprio StatusEffectController.
+    // Etapa 4 do polimento visual: 4 faíscas no centro do monstro, saindo no sentido herói → monstro. Tique de DoT não
+    // solta (viraria chuva de faísca com sangramento/fogo), e há no máximo 1 explosão por monstro a cada SparkInterval.
+    private void EmitHitSparks(float amount)
+    {
+        if (amount <= 0f || IsDotTickNow() || !PixelFxRules.CanEmit(Time.time, lastSparkTime, SparkInterval)) return;
+        lastSparkTime = Time.time;
+        Vector2 center = spriteRenderer != null ? (Vector2)spriteRenderer.bounds.center : (Vector2)transform.position;
+        var hero = HeroController.Instance;
+        Vector2 dir = hero != null ? center - (Vector2)hero.transform.position : Vector2.up;
+        PixelBurstPool.Burst(center, 4, dir, 70f, 5f, 0f, 0.15f, SparkColor, front: true);
+    }
+
     private bool IsDotTickNow()
     {
         var status = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
