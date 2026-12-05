@@ -34,7 +34,8 @@ public class WeatherEffects : MonoBehaviour
     [SerializeField] private DriftingDustConfig ash = new DriftingDustConfig
     {
         count = 120, wind = new Vector2(-1.5f, -1f), speedVariation = 0.4f, wobble = 0.6f,
-        color = new Color32(30, 26, 28, 210), bigChance = 0.4f,
+        // Cinza claro (2026-12-05): o chão do Ashlands é quase preto (33,23,25) — cinza escura sumia nele.
+        color = new Color32(165, 152, 150, 220), bigChance = 0.4f,
     };
     [SerializeField] private DriftingDustConfig sparks = new DriftingDustConfig
     {
