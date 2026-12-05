@@ -101,7 +101,6 @@ public class PetController : MonoBehaviour
         hasIsMovingParam = HasParameter("IsMoving");
         hasActionSpeedMultiplierParam = HasParameter("ActionSpeedMultiplier");
         attackCooldown = new AttackCooldown(attackCooldownDuration);
-        SpriteOutline.Apply(GetComponentInChildren<SpriteRenderer>(), OutlineKind.Pet); // etapa 7: contorno do pet
     }
 
     private bool HasParameter(string paramName)

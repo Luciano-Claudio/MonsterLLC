@@ -1,5 +1,8 @@
 # Etapa 7 — Contorno no herói/pet + aura em boss e mini boss
 
+> **Atualização (2026-12-05, depois do teste):** o usuário não gostou do contorno no herói e no pet; foi removido.
+> Ficou só a aura pulsando em boss e mini boss.
+
 Data: 2026-12-05. Faz parte do roteiro `2026-12-05-polimento-visual-design.md` (última etapa).
 
 ## Intenção
