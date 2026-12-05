@@ -11,7 +11,7 @@ public class GroundSplats : MonoBehaviour
     public const int SizePx = 6; // 2026-12-05: era 12 — usuário pediu poças com metade do tamanho (6/12/18 px pela escala 1–3)
     public const float Life = 4f;
     public const float Alpha = 0.8f;
-    public const int SortingOrder = -90; // sombra -100 < mancha < poeira -50 < criaturas 0
+    public const int SortingOrder = -2; // 2026-12-05: era -90 — usuário pediu Foreground ordem -2 (acima da poeira -50, abaixo das criaturas 0)
     private const float PixelsPerUnit = 8f;
 
     private static GroundSplats instance;
