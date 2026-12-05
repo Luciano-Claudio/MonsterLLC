@@ -45,7 +45,7 @@ public class FloatingCombatText : MonoBehaviour
         if (label != null)
         {
             if (!hasDefaultColor) { defaultColor = label.color; hasDefaultColor = true; }
-            label.text = (isHeal ? "+" : "") + LargeNumberFormatter.Format(amount);
+            label.text = isHeal ? "+" + LargeNumberFormatter.FormatHeal(amount) : LargeNumberFormatter.Format(amount); // cura aceita meio ponto
             baseColor = overrideColor ?? defaultColor;
             label.color = baseColor;
         }

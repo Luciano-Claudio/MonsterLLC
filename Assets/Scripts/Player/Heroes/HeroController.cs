@@ -191,7 +191,13 @@ public abstract class HeroController : MonoBehaviour, IDamageable
 
     // Catálogo de cartas — cura vinda de carta (Crimson Pact, Reaper's Feast, Warrior's Feast...). Cura de verdade (> 0)
     // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
-    public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
+    // Dreadwood em diante (2026-12-05): cura das cartas e da Meat pela metade — arredonda pra cima ANTES e só
+    // depois divide, então sai em meio ponto (0,5 / 2,5), que o texto flutuante mostra (pedido do usuário).
+    public void HealFromCard(float amount)
+    {
+        if (amount <= 0f) return;
+        CardVfx.HealSpark(this, Heal(HealRules.Whole(amount) * MapRun.Modifiers.healMultiplier, roundWhole: false));
+    }
 
     // Meat do chão (2026-12-05): mesma cura com o brilho de Heal das cartas.
     public void HealFromPickup(float amount) => HealFromCard(amount);
@@ -1362,11 +1368,12 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // já mostra a cura subindo suave, não precisa do texto por frame).
     // Devolve o quanto curou de verdade (clampado) — UpdateHpRegen() usa isso pra acumular e
     // mostrar 1 texto só de tempos em tempos, em vez de a cada frame.
-    protected float Heal(float amount, bool showFloatingText = true)
+    protected float Heal(float amount, bool showFloatingText = true, bool roundWhole = true)
     {
         // Cura de verdade (com texto) é inteira, pra cima, mínimo 1 (HealRules). O drip por frame
         // (showFloatingText=false) fica fracionado — senão 0,016/frame viraria 1/frame (60 HP/s).
-        if (showFloatingText) amount = HealRules.Whole(amount);
+        // roundWhole=false: quem chama já arredondou (cura de carta com o debuff do mapa = meio ponto).
+        if (showFloatingText && roundWhole) amount = HealRules.Whole(amount);
         float healthBefore = stats.health;
         stats.health = Mathf.Min(EffectiveMaxHealth, stats.health + amount);
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
@@ -1488,7 +1495,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         flatRegenElapsed += Time.deltaTime;
         if (flatRegenElapsed < HealRules.FlatRegenInterval) return;
         flatRegenElapsed = 0f;
-        float healed = Heal(flat);
+        // Everliving Heart (carta) sofre o debuff de cura do mapa; a Regeneração da loja não.
+        int cardRegen = Mathf.Max(0, Cards.Level(CardAbility.None, CardStat.Regen));
+        float healed = Heal(flat - cardRegen + cardRegen * MapRun.Modifiers.healMultiplier, roundWhole: false);
         if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealSpark(this, healed); // Everliving Heart: Heal dos status 1 vez
     }
 

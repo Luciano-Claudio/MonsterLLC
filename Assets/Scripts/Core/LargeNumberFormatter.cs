@@ -12,6 +12,11 @@ public static class LargeNumberFormatter
         return value < 1000 ? System.Math.Ceiling(value).ToString("0", CultureInfo.InvariantCulture) : Format(value);
     }
 
+    // Cura no texto flutuante: aceita meio ponto ("+0.5", "+2.5") — cura das cartas/Meat pela metade nos mapas
+    // Dreadwood em diante (2026-12-05). Sem casa decimal quando é inteiro.
+    public static string FormatHeal(double value) =>
+        value < 1000 ? value.ToString("0.#", CultureInfo.InvariantCulture) : Format(value);
+
     public static string Format(double value)
     {
         if (value < 1000) return value.ToString("0", CultureInfo.InvariantCulture);

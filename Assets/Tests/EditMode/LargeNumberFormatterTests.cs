@@ -32,4 +32,14 @@ public class LargeNumberFormatterTests
         Assert.AreEqual("0", LargeNumberFormatter.FormatHealth(-3));
         Assert.AreEqual("2.3m", LargeNumberFormatter.FormatHealth(2_300_000));
     }
+
+    // Cura pela metade (Dreadwood em diante, 2026-12-05): o texto flutuante mostra "+0.5", "+2.5".
+    [Test]
+    public void Heal_shows_half_points()
+    {
+        Assert.AreEqual("0.5", LargeNumberFormatter.FormatHeal(0.5));
+        Assert.AreEqual("2.5", LargeNumberFormatter.FormatHeal(2.5));
+        Assert.AreEqual("4", LargeNumberFormatter.FormatHeal(4));
+        Assert.AreEqual("1.2k", LargeNumberFormatter.FormatHeal(1200));
+    }
 }

@@ -30,6 +30,7 @@ public class XpGemPool : MonoBehaviour
         public int xp;      // XP da gema, gold da moeda/bolsa (1 nos outros)
         public LootKind kind;
         public bool attracted;
+        public float age; // segundos no chão (Ashlands em diante: some após MapModifiers.lootLifetime)
     }
 
     public int ActiveCount => active.Count;
@@ -83,6 +84,7 @@ public class XpGemPool : MonoBehaviour
             if (target == null) { SpawnItem(position, xp, LootKind.Xp); return; }
             target.xp += xp;
             target.attracted = false;
+            target.age = 0f;
             target.transform.position = position;
             target.transform.localScale = Vector3.one * Settings.gemScale * 1.5f;
             return;
@@ -107,6 +109,8 @@ public class XpGemPool : MonoBehaviour
         var gem = free.TryGetValue(kind, out var stack) && stack.Count > 0 ? stack.Pop() : Create(kind);
         gem.xp = value;
         gem.attracted = false;
+        gem.age = 0f;
+        if (gem.renderer != null) gem.renderer.enabled = true;
         gem.transform.position = position;
         gem.transform.localScale = Vector3.one * Settings.gemScale;
         gem.go.SetActive(true);
@@ -214,6 +218,7 @@ public class XpGemPool : MonoBehaviour
         float magnetSqr = magnet * magnet;
         float step = Settings.gemFlySpeed * Time.deltaTime;
         const float collectSqr = CollectDistance * CollectDistance;
+        float lifetime = MapRun.Modifiers.lootLifetime; // Ashlands em diante: loot some se ninguém pegar
 
         for (int i = active.Count - 1; i >= 0; i--)
         {
@@ -229,8 +234,16 @@ public class XpGemPool : MonoBehaviour
                 Collect(kind, value);
                 continue;
             }
+            if (!gem.attracted && lifetime > 0f)
+            {
+                gem.age += Time.deltaTime;
+                if (gem.age >= lifetime) { Release(i); continue; }
+                // Últimos 3 s: pisca pra avisar que vai sumir.
+                if (gem.renderer != null) gem.renderer.enabled = gem.age < lifetime - 3f || ((int)(gem.age * 8f) & 1) == 0;
+            }
             if (!gem.attracted && sqr > magnetSqr) continue;
-            gem.attracted = true; // entrou no ímã: vai até o herói mesmo se ele se afastar
+            gem.attracted = true; // entrou no ímã: vai até o herói mesmo se ele se afastar (e não some mais)
+            if (gem.renderer != null) gem.renderer.enabled = true;
             gem.transform.position = Vector2.MoveTowards(pos, heroPos, step);
         }
     }

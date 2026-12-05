@@ -1482,14 +1482,15 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     // Loja permanente — Maldição: todo inimigo nasce com +10% de vida, velocidade e dano por nível. Entra
     // no Awake, antes de qualquer SetRunMultipliers guardar a base (dia/noite/enrage multiplicam por cima).
+    // Debuffs do mapa (2026-12-05, MapRun): Badlands em diante = +50% vida e dano, +25% velocidade — mesmo ponto.
     private void ApplyCurse()
     {
         float f = PermanentBonuses.EnemyFactor;
-        if (Mathf.Approximately(f, 1f)) return;
-        stats.maxHealth *= f;
-        stats.health *= f;
-        stats.moveSpeed *= f;
-        stats.attackDamage *= f;
+        var map = MapRun.Modifiers;
+        stats.maxHealth *= f * map.monsterHealth;
+        stats.health *= f * map.monsterHealth;
+        stats.moveSpeed *= f * map.monsterSpeed;
+        stats.attackDamage *= f * map.monsterDamage;
     }
 
     // Quem troca vida/dano DEPOIS do Awake (mímico pela tabela do dia, possessão) chama isto antes do
@@ -1497,10 +1498,10 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     protected void ApplyCurseToHealthAndDamage()
     {
         float f = PermanentBonuses.EnemyFactor;
-        if (Mathf.Approximately(f, 1f)) return;
-        stats.maxHealth *= f;
-        stats.health *= f;
-        stats.attackDamage *= f;
+        var map = MapRun.Modifiers;
+        stats.maxHealth *= f * map.monsterHealth;
+        stats.health *= f * map.monsterHealth;
+        stats.attackDamage *= f * map.monsterDamage;
     }
 
     public void SetRunMultipliers(float speed, float damage)

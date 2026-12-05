@@ -16,6 +16,20 @@ public static class MapCatalog
         return 0;
     }
 
+    // Debuffs de cada mapa (2026-12-05, pedido do usuário). Acumulam do 2º mapa em diante:
+    // Heartlands = normal; Badlands = monstros +50% vida/dano e +25% velocidade; Dreadwood = + cura das cartas e da
+    // Meat pela metade; Ashlands = + loot do chão some após 10 s sem coleta; The Void = + sempre noite.
+    public static MapModifiers ModifiersOf(string map)
+    {
+        int tier = TierGroupOf(map);
+        var m = MapModifiers.None;
+        if (tier >= 1) { m.monsterHealth = 1.5f; m.monsterDamage = 1.5f; m.monsterSpeed = 1.25f; }
+        if (tier >= 2) m.healMultiplier = 0.5f;
+        if (tier >= 3) m.lootLifetime = 10f;
+        if (tier >= 4) m.alwaysNight = true;
+        return m;
+    }
+
     // "The_Void_Card (1)" -> "TheVoid".
     public static string KeyFromCardName(string cardName)
     {
@@ -23,4 +37,16 @@ public static class MapCatalog
         string name = System.Text.RegularExpressions.Regex.Replace(cardName, @"\s*\(\d+\)$", "");
         return name.Replace("_Card", "").Replace("_", "");
     }
+}
+
+public struct MapModifiers
+{
+    public float monsterHealth;  // multiplica vida dos monstros (bosses inclusos)
+    public float monsterDamage;  // multiplica dano dos monstros
+    public float monsterSpeed;   // multiplica velocidade dos monstros
+    public float healMultiplier; // cura das cartas e da Meat
+    public float lootLifetime;   // segundos até o loot do chão sumir (0 = nunca some)
+    public bool alwaysNight;
+
+    public static MapModifiers None => new MapModifiers { monsterHealth = 1f, monsterDamage = 1f, monsterSpeed = 1f, healMultiplier = 1f };
 }

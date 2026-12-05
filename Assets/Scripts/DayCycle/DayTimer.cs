@@ -58,7 +58,7 @@ public class DayTimer : MonoBehaviour
         // 25:00 vivo é a vitória — senão a run nunca terminaria.
         if (!Schedule.HasFinalBoss && RunElapsed >= currentDayDuration) DayResolver.EndRun(true);
 
-        bool nowIsNight = Schedule.IsNight(RunElapsed);
+        bool nowIsNight = MapRun.Modifiers.alwaysNight || Schedule.IsNight(RunElapsed); // The Void: sempre noite
         if (nowIsNight == IsNight) return;
         IsNight = nowIsNight;
         GameEvents.DayNightPhaseChanged(IsNight);
@@ -80,9 +80,9 @@ public class DayTimer : MonoBehaviour
         FinalBossAlive = false;
         runEnded = false;
         clockStarted = true;
-        IsNight = false;
+        IsNight = MapRun.Modifiers.alwaysNight; // The Void (2026-12-05): a run inteira é noite
         // O DayNightLightController só escuta o EVENTO — sem isto a luz ficava na noite da run anterior.
-        GameEvents.DayNightPhaseChanged(false);
+        GameEvents.DayNightPhaseChanged(IsNight);
         HeroController.GlobalAggroActive = true;
         GameEvents.TimeChanged(timeRemaining);
         GameEvents.DayStarted(); // "a run começou" — quem já escutava o início do dia continua funcionando
