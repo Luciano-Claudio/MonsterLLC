@@ -102,6 +102,7 @@ public static class CardEffectsUtil
     public static void Explode(Vector2 center, float radius, float damage, EnemyController exclude = null)
     {
         if (damage <= 0f) return;
+        LightFlashPool.Flash(center, LightFlashPool.Fire, radius * 1.5f, 0.8f); // etapa 2: clarão de luz
         Nearby(center, radius, exclude, targets);
         foreach (var e in targets) e.TakeDamage(damage, isDirectPlayerHit: false);
     }

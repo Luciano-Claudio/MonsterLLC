@@ -35,9 +35,12 @@ public class MageAttackHitbox : MonoBehaviour
 
     public bool IsFireActive => fireActive;
 
+    private FireLight fireLight; // etapa 2 do polimento visual: a chama ilumina em volta enquanto está acesa
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        fireLight = FireLight.Attach(transform, 2.5f, 0.6f, LightFlashPool.Fire);
     }
 
     // actionSpeedMultiplier vem do Mage (upgrade de velocidade de ação) — Animator próprio,
@@ -108,6 +111,7 @@ public class MageAttackHitbox : MonoBehaviour
 
     private void Update()
     {
+        if (fireLight != null) fireLight.On = fireActive;
         if (!GameplayGate.IsActive) return;
         if (forceIdleIn > 0f && (forceIdleIn -= Time.deltaTime) <= 0f)
         {

@@ -178,6 +178,7 @@ public class HeroStateCardEffects : MonoBehaviour
             Vector2 center = hero.transform.position;
             CardVfx.Play(t.vfxShockwave, center);
             Sfx.Play(SoundId.ExplosionSmall); // sistema de som — onda de choque
+            LightFlashPool.Flash(center, LightFlashPool.HotWhite, t.adrenalineShockRadius * 1.5f, 0.8f); // etapa 2: clarão
             CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
             for (int i = 0; i < nearby.Count; i++)
             {

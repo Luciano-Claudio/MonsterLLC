@@ -80,6 +80,7 @@ public class GoblinSapperBomb : MonoBehaviour
     public void AnimationExplodeEvent()
     {
         Sfx.Play(SoundId.ExplosionSmall); // sistema de som
+        LightFlashPool.Flash(transform.position, LightFlashPool.Fire, explosionRadius * 1.5f, 1f); // etapa 2: clarão
         if (warning != null) warning.Hide(); // D9.4 — explodiu: o aviso some
         var playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj == null) return;

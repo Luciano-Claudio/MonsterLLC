@@ -54,9 +54,10 @@ public class BurningSkullController : EnemyController
     public void AnimationExplosionHitEvent()
     {
         Sfx.Play(SoundId.ExplosionBig); // sistema de som
+        float radius = explosionArea != null ? explosionArea.FinalRadius : 0f;
+        LightFlashPool.Flash(transform.position, LightFlashPool.Fire, Mathf.Max(2f, radius * 1.5f), 1.2f, 0.4f); // etapa 2: clarão
         if (player == null) return;
 
-        float radius = explosionArea != null ? explosionArea.FinalRadius : 0f;
         if (Vector2.Distance(transform.position, player.position) > radius) return;
 
         var hero = PlayerHero;

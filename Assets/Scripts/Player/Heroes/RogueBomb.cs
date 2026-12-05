@@ -105,6 +105,7 @@ public class RogueBomb : MonoBehaviour
 
     private void ApplyExplosionDamage()
     {
+        LightFlashPool.Flash(ExplosionCenter, LightFlashPool.Fire, explosionRadius * 1.5f, 1f); // etapa 2: clarão
         var hits = Physics2D.OverlapCircleAll(ExplosionCenter, explosionRadius, enemyLayerMask);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(hits, hits.Length, explosionTargets);

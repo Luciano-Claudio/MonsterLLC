@@ -13,6 +13,7 @@ using UnityEngine;
 public class MageFireball : MonoBehaviour, IPooledProjectile
 {
     private enum Phase { Flying, Exploding, Grounded, Disappearing }
+    private FireLight fireLight;
     private Phase phase = Phase.Flying;
 
     // Mage (Rastro Flamejante/Chama Residual/Rastro Ardente, perks) — true enquanto esta
@@ -59,6 +60,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
 
     private void Awake()
     {
+        fireLight = FireLight.Attach(transform, 2.5f, 0.7f, LightFlashPool.Fire); // etapa 2: a bola de fogo ilumina
         animator = GetComponent<Animator>();
         circleCollider = GetComponent<CircleCollider2D>();
         if (circleCollider != null) flightRadius = circleCollider.radius;
@@ -111,6 +113,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
 
     private void Update()
     {
+        if (fireLight != null) fireLight.On = phase == Phase.Flying || phase == Phase.Grounded; // explosão = clarão do pool
         if (!GameplayGate.IsActive) return;
 
         if (phase == Phase.Flying) UpdateFlying();
@@ -176,6 +179,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     {
         if (explosionHitFired) return;
         explosionHitFired = true;
+        LightFlashPool.Flash(transform.position, LightFlashPool.Fire, explosionRadius * 1.5f, 1.2f, 0.4f); // etapa 2: clarão
 
         if (circleCollider == null) return;
 
