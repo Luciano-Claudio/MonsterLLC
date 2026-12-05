@@ -19,6 +19,11 @@ public class DayNightLightController : MonoBehaviour
     public Color nightColor = new Color(0.35f, 0.4f, 0.65f);
     public float nightIntensity = 0.45f;
 
+    // 2026-12-05 — Weather_Effects do Badlands: luz quente de deserto (tinge sem embaçar — multiplica as cores).
+    [Header("Mapa árido (Badlands)")]
+    public Color aridDayColor = new Color(1f, 0.87f, 0.68f);
+    public Color aridNightColor = new Color(0.55f, 0.38f, 0.52f);
+
     [Tooltip("Duração do crossfade, em segundos, no INSTANTE da troca de fase — não é a duração da fase inteira (Dia/Noite continuam 50/50 da duração do dia, ver DayTimer), só a transição visual.")]
     public float transitionDuration = 5f;
 
@@ -29,8 +34,28 @@ public class DayNightLightController : MonoBehaviour
     private Color toColor;
     private float toIntensity;
 
-    private void OnEnable() => GameEvents.OnDayNightPhaseChanged += HandlePhaseChanged;
-    private void OnDisable() => GameEvents.OnDayNightPhaseChanged -= HandlePhaseChanged;
+    private void OnEnable()
+    {
+        GameEvents.OnDayNightPhaseChanged += HandlePhaseChanged;
+        GameEvents.OnHeroSpawned += HandleHeroSpawned;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnDayNightPhaseChanged -= HandlePhaseChanged;
+        GameEvents.OnHeroSpawned -= HandleHeroSpawned;
+    }
+
+    // A cena do jogo é a mesma do menu: o mapa só é conhecido quando a run começa — reaplica a cor certa na hora.
+    private void HandleHeroSpawned(Transform hero)
+    {
+        transitioning = false;
+        ApplyImmediate(DayTimer.Instance != null && DayTimer.Instance.IsNight);
+    }
+
+    private bool Arid => MapCatalog.WeatherOf(MainMenuUI.CurrentRun?.map) == WeatherKind.Arid;
+    private Color DayColor => Arid ? aridDayColor : dayColor;
+    private Color NightColor => Arid ? aridNightColor : nightColor;
 
     private void Start()
     {
@@ -45,7 +70,7 @@ public class DayNightLightController : MonoBehaviour
 
         fromColor = globalLight.color;
         fromIntensity = globalLight.intensity;
-        toColor = isNight ? nightColor : dayColor;
+        toColor = isNight ? NightColor : DayColor;
         toIntensity = isNight ? nightIntensity : dayIntensity;
         transitionTimer = 0f;
         transitioning = true;
@@ -70,7 +95,7 @@ public class DayNightLightController : MonoBehaviour
     private void ApplyImmediate(bool isNight)
     {
         if (globalLight == null) return;
-        globalLight.color = isNight ? nightColor : dayColor;
+        globalLight.color = isNight ? NightColor : DayColor;
         globalLight.intensity = isNight ? nightIntensity : dayIntensity;
     }
 }

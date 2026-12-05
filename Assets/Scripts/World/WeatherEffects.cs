@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 // 2026-12-05 — Weather_Effects por mapa (docs/superpowers/specs/2026-12-05-weather-nuvens-heartlands-design.md).
-// Badlands = tempestade de areia (TiledWeatherOverlay; docs/superpowers/specs/2026-12-05-weather-sandstorm-badlands-design.md).
+// Badlands = árido: poeira esparsa (DriftingDust) + luz quente (DayNightLightController).
 // Heartlands = sombras de nuvem procedurais (RuleTile Clouds) num Tilemap próprio que anda
 // com o vento. O ruído vive no "espaço da nuvem" (células do Tilemap); o Grid inteiro é que se desloca. Só pinta
 // as células que a câmera vê + margem, repintando apenas as faixas que entram/saem. Some aos poucos à noite.
@@ -24,8 +24,8 @@ public class WeatherEffects : MonoBehaviour
     [Tooltip("Segundos pra sumir ao anoitecer / voltar ao amanhecer.")]
     [SerializeField] private float nightFadeSeconds = 2f;
 
-    [Header("Tempestade de areia (Badlands)")]
-    [SerializeField] private TiledOverlayConfig sandstorm = new TiledOverlayConfig();
+    [Header("Árido (Badlands) — poeira esparsa; a luz quente fica no DayNightLightController")]
+    [SerializeField] private DriftingDustConfig dust = new DriftingDustConfig();
 
     [Header("Desenho")]
     [SerializeField] private string sortingLayer = "Foreground";
@@ -39,7 +39,7 @@ public class WeatherEffects : MonoBehaviour
     private RectInt painted;
     private bool hasPainted;
     private float alpha = 1f;
-    private TiledWeatherOverlay overlay;
+    private DriftingDust dustEffect;
 
     private readonly List<RectInt> toClear = new();
     private readonly List<RectInt> toPaint = new();
@@ -66,24 +66,19 @@ public class WeatherEffects : MonoBehaviour
         gridTransform.position = Vector3.zero;
         seedX = WorldHash.Hash2DFloat(1, 0, channel: 950, seed: worldSeed) * 10000f;
         seedY = WorldHash.Hash2DFloat(0, 1, channel: 950, seed: worldSeed) * 10000f;
-        DestroyOverlay();
+        DestroyDust();
         active = kind;
         if (kind == WeatherKind.CloudShadows && cloudTile == null) active = WeatherKind.None;
-        if (kind == WeatherKind.Sandstorm)
-        {
-            if (sandstorm.frames != null && sandstorm.frames.Length > 0)
-                overlay = TiledWeatherOverlay.Create(transform, "Sandstorm", sandstorm, worldSeed);
-            else active = WeatherKind.None;
-        }
+        if (kind == WeatherKind.Arid) dustEffect = DriftingDust.Create(transform, dust, worldSeed);
         alpha = IsNight() ? 0f : 1f;
         ApplyAlpha();
     }
 
-    private void DestroyOverlay()
+    private void DestroyDust()
     {
-        if (overlay == null) return;
-        if (Application.isPlaying) Destroy(overlay.gameObject); else DestroyImmediate(overlay.gameObject);
-        overlay = null;
+        if (dustEffect == null) return;
+        if (Application.isPlaying) Destroy(dustEffect.gameObject); else DestroyImmediate(dustEffect.gameObject);
+        dustEffect = null;
     }
 
     private void LateUpdate()
@@ -92,7 +87,7 @@ public class WeatherEffects : MonoBehaviour
         if (HeroController.Instance == null) { Stop(); return; } // voltou pro menu
         var cam = Camera.main;
         if (cam == null || !cam.orthographic) return;
-        if (active == WeatherKind.Sandstorm) { overlay.Tick(cam, Time.deltaTime); return; } // continua à noite
+        if (active == WeatherKind.Arid) { dustEffect.Tick(cam, Time.deltaTime); return; } // continua à noite
 
         Vector2 dir = windDirection.sqrMagnitude > 0f ? windDirection.normalized : Vector2.right;
         offset += dir * (windSpeed * Time.deltaTime);
@@ -114,7 +109,7 @@ public class WeatherEffects : MonoBehaviour
         active = WeatherKind.None;
         tilemap.ClearAllTiles();
         hasPainted = false;
-        DestroyOverlay();
+        DestroyDust();
     }
 
     private void RefreshCells(RectInt now)

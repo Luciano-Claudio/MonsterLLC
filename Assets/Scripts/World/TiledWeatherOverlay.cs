@@ -1,7 +1,8 @@
 using UnityEngine;
 
 // 2026-12-05 — camada de clima animada que cobre a câmera (docs/superpowers/specs/2026-12-05-weather-sandstorm-badlands-design.md).
-// Feita pra tempestade de areia do Badlands e reaproveitável pra chuva: o ladrilho animado (ex.: Sandstorm_Left,
+// Feita pra tempestade de areia do Badlands (rejeitada — fundo laranja cheio da sprite embaçava a tela; o
+// Badlands ficou com luz quente + DriftingDust) e guardada pra chuva, cuja sprite tem fundo transparente: o ladrilho animado (ex.: Sandstorm_Left,
 // 16 quadros 32x32 sem costura) é repetido em 2+ camadas Tiled defasadas que andam com o vento (quebra a cara de
 // papel de parede), com uma névoa leve por baixo e rajadas (manchas grandes e suaves) atravessando a tela.
 // Criada em runtime pelo WeatherEffects; tudo abaixo da UI.

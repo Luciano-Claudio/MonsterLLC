@@ -12258,42 +12258,15 @@ MonoBehaviour:
   coverage: 0.35
   margin: 3
   nightFadeSeconds: 2
-  sandstorm:
-    frames:
-    - {fileID: 5645521792573624410, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 1383122805, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: -1343779583, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: -175374283, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: -730883567, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 121061579, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 825625496, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 1263093364, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 932597701, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: -938819858, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: -1988207726, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 600528243, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 620868133, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 1210247462, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 1630391948, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    - {fileID: 2090679245, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
-    fps: 12
-    tileWorldSize: 4
-    layers:
-    - scrollSpeed: {x: -2, y: -1}
-      alpha: 1
-      frameOffset: 0
-      pixelOffset: {x: 0, y: 0}
-    - scrollSpeed: {x: -4, y: -2}
-      alpha: 0.8
-      frameOffset: 8
-      pixelOffset: {x: 13, y: 7}
-    haze: {r: 0.9411765, g: 0.6666667, b: 0.3529412, a: 0.15686275}
-    gustCount: 4
-    gustSize: 24
-    gustColor: {r: 0.94, g: 0.62, b: 0.25, a: 0.18}
-    gustVelocity: {x: -5, y: -2.5}
+  dust:
+    count: 40
+    wind: {x: -6, y: -1.5}
+    speedVariation: 0.3
+    wobble: 0.4
+    color: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.78431374}
+    bigChance: 0.3
     sortingLayer: Foreground
-    baseSortingOrder: 1001
+    sortingOrder: 1001
   sortingLayer: Foreground
   sortingOrder: 1000
 --- !u!4 &516707124
@@ -27083,6 +27056,8 @@ MonoBehaviour:
   dayIntensity: 1
   nightColor: {r: 0.35, g: 0.4, b: 0.65, a: 1}
   nightIntensity: 0.45
+  aridDayColor: {r: 1, g: 0.87, b: 0.68, a: 1}
+  aridNightColor: {r: 0.55, g: 0.38, b: 0.52, a: 1}
   transitionDuration: 5
 --- !u!1 &1238963677
 GameObject:

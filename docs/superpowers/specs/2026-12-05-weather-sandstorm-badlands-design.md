@@ -1,6 +1,15 @@
 # Weather_Effects do Badlands — tempestade de areia
 
-Data: 2026-12-05 · Status: aprovado (usuário escolheu a prévia "B" — `sandstorm_B_melhorado.gif`)
+Data: 2026-12-05 · Status: **SUBSTITUÍDO** — implementado e rejeitado no jogo pelo usuário ("muito alaranjado, deixa
+tudo sem ser nítido"; nem a versão sem fundo resolveu). A sprite tem fundo laranja ~35% cobrindo o ladrilho inteiro.
+
+## O que ficou no lugar (2026-12-05, aprovado)
+- `WeatherKind.Arid` no Badlands: luz global quente (`DayNightLightController.aridDayColor` (1, 0.87, 0.68) /
+  `aridNightColor` (0.55, 0.38, 0.52)) — multiplica as cores, não embaça — + `DriftingDust`: 40 grãos de 1–2 px
+  cor de areia clara andando com o vento (-6, -1.5) u/s em volta da câmera, Foreground 1001.
+- `TiledWeatherOverlay` fica no projeto pra chuva (Rain_Left tem fundo transparente).
+
+## Design original (histórico)
 
 ## Intenção
 Tempestade de areia por cima do mundo e abaixo da UI no Badlands, usando `Sandstorm_Left.png` (16 quadros
