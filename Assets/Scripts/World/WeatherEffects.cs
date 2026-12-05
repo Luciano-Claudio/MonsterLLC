@@ -43,6 +43,18 @@ public class WeatherEffects : MonoBehaviour
     };
     [SerializeField] private WindStreakConfig windStreaks = new WindStreakConfig();
 
+    [Header("Heartlands e Dreadwood — vagalumes (somem de dia; seguem DayNightLightController.Darkness01)")]
+    [SerializeField] private DriftingDustConfig fireflies = new DriftingDustConfig
+    {
+        count = 30, wind = new Vector2(0.3f, 0.2f), speedVariation = 0.5f, wobble = 1.2f, bigChance = 0.1f,
+        palette = new Color[]
+        {
+            new Color(1f, 0.95f, 0.5f, 1f),  // amarelo
+            new Color(0.75f, 1f, 0.45f, 1f), // verde-amarelado
+        },
+        fireflyBlink = true, unlit = true, sortingOrder = 1003,
+    };
+
     [Header("Árido (Badlands) — poeira esparsa; a luz quente fica no DayNightLightController")]
     [SerializeField] private DriftingDustConfig dust = new DriftingDustConfig();
 
@@ -89,7 +101,7 @@ public class WeatherEffects : MonoBehaviour
     private bool hasPainted;
     private float alpha = 1f;
     private DriftingDust dustEffect;
-    private DriftingDust ashEffect, sparksEffect, motesEffect, leavesEffect;
+    private DriftingDust ashEffect, sparksEffect, motesEffect, leavesEffect, firefliesEffect;
     private WindStreaks streaksEffect;
     private VoidFog fogEffect;
     private TiledWeatherOverlay rainEffect;
@@ -139,6 +151,8 @@ public class WeatherEffects : MonoBehaviour
             leavesEffect = DriftingDust.Create(transform, leaves, worldSeed + 4);
             streaksEffect = WindStreaks.Create(transform, windStreaks, worldSeed + 5);
         }
+        if (active == WeatherKind.CloudShadows || kind == WeatherKind.Rain)
+            firefliesEffect = DriftingDust.Create(transform, fireflies, worldSeed + 6);
         if (kind == WeatherKind.Arid) dustEffect = DriftingDust.Create(transform, dust, worldSeed);
         if (kind == WeatherKind.Volcanic)
         {
@@ -167,6 +181,7 @@ public class WeatherEffects : MonoBehaviour
         Kill(sparksEffect); sparksEffect = null;
         Kill(motesEffect); motesEffect = null;
         Kill(leavesEffect); leavesEffect = null;
+        Kill(firefliesEffect); firefliesEffect = null;
         Kill(streaksEffect); streaksEffect = null;
         Kill(fogEffect); fogEffect = null;
         Kill(rainEffect); rainEffect = null;
@@ -187,6 +202,11 @@ public class WeatherEffects : MonoBehaviour
         var cam = Camera.main;
         if (cam == null || !cam.orthographic) return;
         if (active == WeatherKind.Arid) { dustEffect.Tick(cam, Time.deltaTime); return; } // continua à noite
+        if (firefliesEffect != null)
+        {
+            firefliesEffect.globalAlpha = DayNightLightController.Darkness01;
+            firefliesEffect.Tick(cam, Time.deltaTime);
+        }
         if (active == WeatherKind.VoidFog)
         {
             if (fogEffect != null) fogEffect.Tick(cam);

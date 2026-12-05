@@ -22,6 +22,8 @@ public class DriftingDustConfig
     [Tooltip("Pisca-pisca (0 = não pisca; 1 = apaga e acende). Usado nas faíscas do Ashlands.")]
     [Range(0f, 1f)] public float flicker = 0f;
     public float flickerSpeed = 8f;
+    [Tooltip("Piscar de vagalume (acendidas fortes e curtas, NightLightRules.FireflyBlink) no lugar do pisca-pisca senoidal.")]
+    public bool fireflyBlink = false;
     [Tooltip("Ignora a luz do dia/noite (brilha no escuro) — faíscas.")]
     public bool unlit = false;
     public string sortingLayer = "Foreground";
@@ -43,6 +45,10 @@ public class DriftingDust : MonoBehaviour
     private Texture2D texture;
     private Sprite sprite;
     private float clock;
+    private float appliedGlobalAlpha = 1f;
+
+    // Etapa 3 (2026-12-05): opacidade de todos os grãos de uma vez — os vagalumes seguem a escuridão do ciclo.
+    public float globalAlpha = 1f;
 
     public static DriftingDust Create(Transform parent, DriftingDustConfig config, int seed)
     {
@@ -111,14 +117,22 @@ public class DriftingDust : MonoBehaviour
             float wob = Mathf.Sin(clock * 2f * speed[i] + phase[i]) * config.wobble;
             Vector2 p = CloudShadowRules.SnapToPixel(positions[i] + new Vector2(0f, wob), PixelsPerUnit);
             grains[i].position = new Vector3(p.x, p.y, 0f);
-            if (config.flicker > 0f)
+            bool alphaChanged = !Mathf.Approximately(appliedGlobalAlpha, globalAlpha);
+            if (config.flicker > 0f || config.fireflyBlink || alphaChanged)
             {
                 var col = renderers[i].color;
-                float f = 0.5f + 0.5f * Mathf.Sin(clock * config.flickerSpeed * speed[i] + phase[i] * 3f);
-                col.a = baseAlpha[i] * (1f - config.flicker * f);
+                float a = baseAlpha[i];
+                if (config.fireflyBlink) a *= NightLightRules.FireflyBlink(clock * speed[i], phase[i] * 10f);
+                else if (config.flicker > 0f)
+                {
+                    float f = 0.5f + 0.5f * Mathf.Sin(clock * config.flickerSpeed * speed[i] + phase[i] * 3f);
+                    a *= 1f - config.flicker * f;
+                }
+                col.a = a * globalAlpha;
                 renderers[i].color = col;
             }
         }
+        appliedGlobalAlpha = globalAlpha;
         placed = true;
     }
 
