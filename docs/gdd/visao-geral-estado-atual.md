@@ -300,7 +300,7 @@ Buscando por "talent" no código inteiro: existe uma aba "Talents" na Loja (`Tal
 ### 9.1 Menu Principal → início de uma run
 
 1. **New Game**: o jogador escolhe um dos 10 heróis (única escolha real do início da run — não existe escolha de mapa/modo de verdade, mesmo que a UI passe por telas chamadas "Mode Select"/"Map Select"). O mundo é gerado com uma seed aleatória nova por run.
-2. **Continue Game**: só aparece se existir um save; carrega a run salva e vai direto pra Loja (pula Hero/Map Select). *Pendência conhecida, não resolvida: o herói pode não ser reinstanciado corretamente nesse caminho.*
+2. **Não existe "Continue Game"** (removido do jogo, 2026-12-05): toda run começa pelo New Game.
 
 ### 9.2 Dentro de um dia
 
@@ -347,7 +347,6 @@ Buscando por "talent" no código inteiro: existe uma aba "Talents" na Loja (`Tal
 | Weapon Tier (15 tiers, Copper→Divine) | Stub de 3 tiers placeholder; sistema real ainda não existe |
 | Popup de recompensa de baú (`Chest_Popup`) | Existe a tela, mas fecha sem dar nada — placeholder |
 | Tier Suppression (remover um Tier da run) | Função existe no código, mas só como `[ContextMenu]` de debug — sem preço real nem UI na Loja |
-| Continue Game reinstanciando o herói corretamente | Pendência conhecida, sem fix ainda |
 | Limite de retries por dia (evitar softlock) | Não existe — risco conhecido, documentado, sem solução ainda |
 
 ---

@@ -64,6 +64,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         WireButton(menuButtons.transform, "Exit", QuitGame);
 
         WireButton(settingsPanel.transform, "Close", GoBack);
+        creditsPanel.transform.Find("Credits_Window/Close")?.GetComponent<Button>()?.onClick.AddListener(GoBack); // painel montado por Tools/UI/Montar painel de créditos
         WireButton(herosPanel.transform, "Back_To_Menu", GoBack);
         WireButton(mapPanel.transform, "Back_To_Menu", GoBack);
 
