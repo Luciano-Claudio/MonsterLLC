@@ -16,7 +16,7 @@ public class WeatherEffects : MonoBehaviour
     [SerializeField] private TileBase cloudTile; // Assets/Sprites/Terrian/Weather_Effects/Cloud_Shadows/Clouds.asset
     [SerializeField] private Vector2 windDirection = new Vector2(1f, 0.35f);
     [Tooltip("Unidades por segundo.")]
-    [SerializeField] private float windSpeed = 0.6f;
+    [SerializeField] private float windSpeed = 1.2f; // era 0.6; usuário pediu mais rápido (2026-12-05)
     [Tooltip("Pequeno = nuvens grandes; grande = nuvens pequenas e picotadas.")]
     [SerializeField] private float noiseScale = 0.06f;
     [Range(0f, 1f)]
@@ -26,6 +26,22 @@ public class WeatherEffects : MonoBehaviour
     [SerializeField] private int margin = 3;
     [Tooltip("Segundos pra sumir ao anoitecer / voltar ao amanhecer.")]
     [SerializeField] private float nightFadeSeconds = 2f;
+
+    [Header("Heartlands — folhas ao vento e riscos de vento (junto das nuvens)")]
+    [SerializeField] private DriftingDustConfig leaves = new DriftingDustConfig
+    {
+        count = 16, wind = new Vector2(3f, 0.8f), speedVariation = 0.4f, wobble = 0.9f, bigChance = 0.6f,
+        palette = new Color[]
+        {
+            new Color32(26, 91, 55, 255),   // verde-escuro (sombra da grama)
+            new Color32(68, 137, 26, 255),  // verde
+            new Color32(170, 205, 80, 255), // verde-claro
+            new Color32(214, 172, 60, 255), // amarelada
+            new Color32(196, 112, 42, 255), // alaranjada
+        },
+        sortingOrder = 1002,
+    };
+    [SerializeField] private WindStreakConfig windStreaks = new WindStreakConfig();
 
     [Header("Árido (Badlands) — poeira esparsa; a luz quente fica no DayNightLightController")]
     [SerializeField] private DriftingDustConfig dust = new DriftingDustConfig();
@@ -73,7 +89,8 @@ public class WeatherEffects : MonoBehaviour
     private bool hasPainted;
     private float alpha = 1f;
     private DriftingDust dustEffect;
-    private DriftingDust ashEffect, sparksEffect, motesEffect;
+    private DriftingDust ashEffect, sparksEffect, motesEffect, leavesEffect;
+    private WindStreaks streaksEffect;
     private VoidFog fogEffect;
     private TiledWeatherOverlay rainEffect;
     private RainSplashes splashEffect;
@@ -117,6 +134,11 @@ public class WeatherEffects : MonoBehaviour
         DestroyDust();
         active = kind;
         if (kind == WeatherKind.CloudShadows && cloudTile == null) active = WeatherKind.None;
+        if (active == WeatherKind.CloudShadows)
+        {
+            leavesEffect = DriftingDust.Create(transform, leaves, worldSeed + 4);
+            streaksEffect = WindStreaks.Create(transform, windStreaks, worldSeed + 5);
+        }
         if (kind == WeatherKind.Arid) dustEffect = DriftingDust.Create(transform, dust, worldSeed);
         if (kind == WeatherKind.Volcanic)
         {
@@ -144,6 +166,8 @@ public class WeatherEffects : MonoBehaviour
         Kill(ashEffect); ashEffect = null;
         Kill(sparksEffect); sparksEffect = null;
         Kill(motesEffect); motesEffect = null;
+        Kill(leavesEffect); leavesEffect = null;
+        Kill(streaksEffect); streaksEffect = null;
         Kill(fogEffect); fogEffect = null;
         Kill(rainEffect); rainEffect = null;
         Kill(splashEffect); splashEffect = null;
@@ -183,6 +207,10 @@ public class WeatherEffects : MonoBehaviour
             thunderEffect.Tick(cam, dt);
             return;
         }
+
+        // Heartlands: folhas e riscos de vento junto das nuvens (continuam à noite; só as sombras somem).
+        if (leavesEffect != null) leavesEffect.Tick(cam, Time.deltaTime);
+        if (streaksEffect != null) streaksEffect.Tick(cam, Time.deltaTime);
 
         Vector2 dir = windDirection.sqrMagnitude > 0f ? windDirection.normalized : Vector2.right;
         offset += dir * (windSpeed * Time.deltaTime);

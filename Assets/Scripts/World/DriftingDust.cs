@@ -15,6 +15,8 @@ public class DriftingDustConfig
     [Tooltip("Ondulação vertical (unidades) — o grão não anda em linha reta.")]
     public float wobble = 0.4f;
     public Color color = new Color32(255, 236, 200, 200);
+    [Tooltip("Se tiver cores aqui, cada grão sorteia uma delas (ignora `color`). Usado nas folhas do Heartlands.")]
+    public Color[] palette = new Color[0];
     [Tooltip("Parte dos grãos com 2 px (o resto tem 1 px).")]
     [Range(0f, 1f)] public float bigChance = 0.3f;
     [Tooltip("Pisca-pisca (0 = não pisca; 1 = apaga e acende). Usado nas faíscas do Ashlands.")]
@@ -78,7 +80,7 @@ public class DriftingDust : MonoBehaviour
             go.transform.SetParent(transform, false);
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
-            var c = cfg.color;
+            var c = cfg.palette != null && cfg.palette.Length > 0 ? cfg.palette[rng.Next(cfg.palette.Length)] : cfg.color;
             c.a *= 0.6f + 0.4f * (float)rng.NextDouble(); // uns mais fracos que outros
             sr.color = c;
             if (unlitMaterial != null) sr.sharedMaterial = unlitMaterial;

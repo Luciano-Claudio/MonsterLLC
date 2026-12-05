@@ -35,4 +35,15 @@ public class WeatherAnimRulesTests
         Assert.AreEqual(21f, WeatherAnimRules.NextDelay(0.5f, 12f, 30f), 1e-4f);
         Assert.AreEqual(12f, WeatherAnimRules.NextDelay(0.7f, 12f, 5f), 1e-4f); // max < min: usa o min
     }
+
+    [Test]
+    public void Fade_envelope_rises_and_falls()
+    {
+        Assert.AreEqual(0f, WeatherAnimRules.FadeEnvelope(0f), 1e-4f);
+        Assert.AreEqual(1f, WeatherAnimRules.FadeEnvelope(0.5f), 1e-4f);
+        Assert.AreEqual(0f, WeatherAnimRules.FadeEnvelope(1f), 1e-4f);
+        Assert.AreEqual(0f, WeatherAnimRules.FadeEnvelope(-0.2f), 1e-4f); // fora do intervalo = invisível
+        Assert.AreEqual(0f, WeatherAnimRules.FadeEnvelope(1.3f), 1e-4f);
+        Assert.Greater(WeatherAnimRules.FadeEnvelope(0.25f), 0.5f);
+    }
 }

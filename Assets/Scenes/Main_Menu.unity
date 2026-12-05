@@ -25105,17 +25105,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeatherEffects
   cloudTile: {fileID: 11400000, guid: 4f5aff86a36524044beffa345704c625, type: 2}
   windDirection: {x: 1, y: 0.35}
-  windSpeed: 0.6
+  windSpeed: 1.2
   noiseScale: 0.06
   coverage: 0.35
   margin: 3
   nightFadeSeconds: 2
+  leaves:
+    count: 16
+    wind: {x: 3, y: 0.8}
+    speedVariation: 0.4
+    wobble: 0.9
+    color: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.78431374}
+    palette:
+    - {r: 0.101960786, g: 0.35686275, b: 0.21568628, a: 1}
+    - {r: 0.26666668, g: 0.5372549, b: 0.101960786, a: 1}
+    - {r: 0.6666667, g: 0.8039216, b: 0.3137255, a: 1}
+    - {r: 0.8392157, g: 0.6745098, b: 0.23529412, a: 1}
+    - {r: 0.76862746, g: 0.4392157, b: 0.16470589, a: 1}
+    bigChance: 0.6
+    flicker: 0
+    flickerSpeed: 8
+    unlit: 0
+    sortingLayer: Foreground
+    sortingOrder: 1002
+  windStreaks:
+    count: 10
+    wind: {x: 9, y: 1.5}
+    minLength: 6
+    maxLength: 14
+    lifetime: 1.1
+    minDelay: 0.3
+    maxDelay: 2
+    color: {r: 1, g: 1, b: 1, a: 0.35}
+    sortingLayer: Foreground
+    sortingOrder: 1003
   dust:
     count: 40
     wind: {x: -6, y: -1.5}
     speedVariation: 0.3
     wobble: 0.4
     color: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.78431374}
+    palette: []
     bigChance: 0.3
     flicker: 0
     flickerSpeed: 8
@@ -25128,6 +25158,7 @@ MonoBehaviour:
     speedVariation: 0.4
     wobble: 0.6
     color: {r: 0.64705884, g: 0.59607846, b: 0.5882353, a: 0.8627451}
+    palette: []
     bigChance: 0.4
     flicker: 0
     flickerSpeed: 8
@@ -25140,6 +25171,7 @@ MonoBehaviour:
     speedVariation: 0.5
     wobble: 0.5
     color: {r: 1, g: 0.627451, b: 0.23529412, a: 1}
+    palette: []
     bigChance: 0.2
     flicker: 0.7
     flickerSpeed: 10
@@ -25154,6 +25186,7 @@ MonoBehaviour:
     speedVariation: 0.5
     wobble: 0.7
     color: {r: 0.6901961, g: 0.47058824, b: 1, a: 0.8627451}
+    palette: []
     bigChance: 0.35
     flicker: 0.6
     flickerSpeed: 3
