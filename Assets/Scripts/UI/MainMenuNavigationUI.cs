@@ -70,7 +70,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         WireHeroCards();
         WireWorldCards();
 
-        controls = new PlayerControls();
+        controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
         controls.Gameplay.Pause.performed += ctx => GoBack();
 
         ShowMainMenu();

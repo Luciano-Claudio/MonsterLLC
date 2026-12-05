@@ -11,7 +11,7 @@ public class InteractionManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        controls = new PlayerControls();
+        controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
         controls.Gameplay.Interact.performed += ctx => TryInteract();
     }
 

@@ -47,7 +47,7 @@ public class SystemsBootstrap : MonoBehaviour
         gameObject.AddComponent<HeroStateCardEffects>(); // catálogo de cartas — defesa, movimento e estado do herói
         var scaling = MonsterScalingSettings.Load(); // D9.6a — tabela por tier editável (XP por kill em runtime)
         if (scaling != null) scaling.ApplyToRuntime();
-        controls = new PlayerControls();
+        controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
 
         // Inventory (TAB) deixou de ser placeholder de pausa na Sprint 10 —
         // agora tem dono de verdade (BagController), que já pausa/despausa sozinho.

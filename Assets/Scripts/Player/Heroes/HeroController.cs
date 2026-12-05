@@ -673,7 +673,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
 
         InitCooldowns();
         statusEffectController = GetComponent<StatusEffectController>(); // pode não existir em prefabs placeholder
-        controls = new PlayerControls();
+        controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
         controls.Gameplay.Move.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
         controls.Gameplay.Move.canceled += ctx => moveInput = Vector2.zero;
         // Não usa .performed aqui de propósito — esse evento só dispara quando o mouse se
@@ -852,7 +852,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         UpdateDamageFlash();
         UpdateGoldStatus();
         if (!isDead) UpdateHpRegen();
-        UpdateAimDirection(controls.Gameplay.Look.ReadValue<Vector2>());
+        UpdateAimFromInput();
         if (AutoFlipBodyCollider) ApplyBodyColliderFlip();
 
         if (isDead)
@@ -995,6 +995,29 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         return false;
     }
 
+    // 2026-12-04 — controle (gamepad): mira twin-stick pelo analógico direito; solto, segue o movimento; parado,
+    // mantém a última. Usa o último dispositivo mexido: mexeu o mouse (ou clicou), a mira volta pro mouse.
+    // Teleporte/investida no controle vão no alcance máximo (não existe "distância até o cursor").
+    private const float GamepadAimDeadzone = 0.25f;
+    private const float GamepadAimDistance = 999f;
+    private bool aimWithGamepad;
+
+    private void UpdateAimFromInput()
+    {
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        var pad = UnityEngine.InputSystem.Gamepad.current;
+        Vector2 stick = controls.Gameplay.AimStick.ReadValue<Vector2>();
+        if (mouse != null && (mouse.delta.ReadValue().sqrMagnitude > 0.01f || mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame))
+            aimWithGamepad = false;
+        else if (pad != null && (stick.magnitude > GamepadAimDeadzone || pad.leftStick.ReadValue().magnitude > GamepadAimDeadzone
+                 || pad.buttonSouth.wasPressedThisFrame || pad.buttonNorth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame || pad.buttonWest.wasPressedThisFrame))
+            aimWithGamepad = true;
+
+        if (!aimWithGamepad) { UpdateAimDirection(controls.Gameplay.Look.ReadValue<Vector2>()); return; }
+        Vector2 dir = TwinStickAim.Resolve(stick, moveInput, GamepadAimDeadzone, RawAimDirection);
+        ApplyAim(dir * GamepadAimDistance);
+    }
+
     private void UpdateAimDirection(Vector2 screenPosition)
     {
         // Trava a mira durante o golpe/ultimate — mesma regra do Bestiário (Seção 22): a
@@ -1007,7 +1030,13 @@ public abstract class HeroController : MonoBehaviour, IDamageable
 
         Vector3 worldPoint = Camera.main.ScreenToWorldPoint(
             new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
-        Vector2 toMouse = (Vector2)worldPoint - (Vector2)transform.position;
+        ApplyAim((Vector2)worldPoint - (Vector2)transform.position);
+    }
+
+    // Vetor do herói até o alvo da mira (mouse no mundo, ou direção do controle × alcance máximo).
+    private void ApplyAim(Vector2 toMouse)
+    {
+        if (AttackWalkSwap.AimLocked(isAttacking, isAttackResolving, CanAimDuringPrimaryAttack, isTrapped)) return;
         if (toMouse.sqrMagnitude < 0.0001f) return;
 
         AimDirection = DirectionUtility.SnapTo8Directions(toMouse);
@@ -1143,7 +1172,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // do Update() deste frame, então sem isso a mira congelaria com o valor do frame
         // ANTERIOR (podendo estar bem perto do herói se o mouse só chegou na posição final
         // no exato frame do clique), não com a posição real do mouse agora.
-        UpdateAimDirection(controls.Gameplay.Look.ReadValue<Vector2>());
+        UpdateAimFromInput();
         UseUltimate();
         stats.energy = 0f;
         GameEvents.EnergyChanged(stats.energy, stats.maxEnergy);
@@ -1164,7 +1193,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // Só checa (IsReady), não consome mais aqui — o timer é armado depois, no Update(),
         // quando a habilidade termina de verdade (ver comentário lá e em AttackCooldown.Start()).
         if (!secondaryAbilityCooldown.IsReady) return;
-        UpdateAimDirection(controls.Gameplay.Look.ReadValue<Vector2>());
+        UpdateAimFromInput();
         isUsingSecondaryAbility = true;
         OnShiftUsed?.Invoke(this); // catálogo de cartas
         UseSecondaryAbility();

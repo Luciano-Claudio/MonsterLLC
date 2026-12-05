@@ -35,7 +35,7 @@ public class PauseMenuUI : MonoBehaviour
 
         WireButton(settingsPanel.transform, "Close", OpenMenu);
 
-        controls = new PlayerControls();
+        controls = PlayerControlsFactory.Create(); // teclas trocadas na aba Controls valem aqui também
         controls.Gameplay.Pause.performed += ctx => GoBack();
 
         menuEscPanel.SetActive(false);
