@@ -219,6 +219,7 @@ public class XpGemPool : MonoBehaviour
         float step = Settings.gemFlySpeed * Time.deltaTime;
         const float collectSqr = CollectDistance * CollectDistance;
         float lifetime = MapRun.Modifiers.lootLifetime; // Ashlands em diante: loot some se ninguém pegar
+        int trailBudget = MaxTrailPerFrame;
 
         for (int i = active.Count - 1; i >= 0; i--)
         {
@@ -245,6 +246,40 @@ public class XpGemPool : MonoBehaviour
             gem.attracted = true; // entrou no ímã: vai até o herói mesmo se ele se afastar (e não some mais)
             if (gem.renderer != null) gem.renderer.enabled = true;
             gem.transform.position = Vector2.MoveTowards(pos, heroPos, step);
+            // Etapa 5 do polimento: rastro na cor do loot enquanto o ímã puxa (~1 pixel a cada TrailInterval por gema,
+            // com teto por quadro pra não esgotar o pool de partículas com muitas gemas ao mesmo tempo).
+            if (trailBudget > 0 && Random.value < Time.deltaTime / TrailInterval)
+            {
+                trailBudget--;
+                PixelBurstPool.Emit(pos, Vector2.zero, 0f, 0.2f, LootColor(gem.kind), 1, front: true);
+            }
+        }
+        Sparkle();
+    }
+
+    // Etapa 5 do polimento visual: brilho de 1 px piscando em gemas sorteadas (sem luz própria, por FPS).
+    private const int MaxTrailPerFrame = 12;
+    private const float TrailInterval = 0.04f;
+    private const float SparklesPerSecond = 12f;
+
+    private void Sparkle()
+    {
+        if (active.Count == 0) return;
+        float expected = SparklesPerSecond * Time.deltaTime;
+        for (int n = 0; n < 2 && Random.value < expected - n; n++)
+        {
+            var gem = active[Random.Range(0, active.Count)];
+            if (gem.renderer == null || !gem.renderer.enabled) continue;
+            var b = gem.renderer.bounds;
+            var p = new Vector2(Random.Range(b.min.x, b.max.x), Random.Range(b.min.y, b.max.y));
+            PixelBurstPool.Emit(p, Vector2.zero, 0f, 0.25f, Color.white, 1, front: true);
         }
     }
+
+    public static Color LootColor(LootKind kind) => kind switch
+    {
+        LootKind.Xp => new Color(0.5f, 1f, 0.8f),
+        LootKind.Gold or LootKind.GoldBag => new Color(1f, 0.85f, 0.3f),
+        _ => new Color(1f, 1f, 0.9f),
+    };
 }
