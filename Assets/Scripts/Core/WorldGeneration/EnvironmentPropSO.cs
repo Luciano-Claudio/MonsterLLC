@@ -34,4 +34,7 @@ public class EnvironmentPropSO : ScriptableObject
 
     [Tooltip("Se true, os 8 vizinhos de cada célula do footprint TAMBÉM precisam ter superfície permitida (fora de forbiddenTerrains) — ou seja, exclui a BORDA do terreno permitido, só aceita o interior dele. Pedido do usuário: Bubble só pode nascer no meio da lava, nunca na borda onde ela encosta em Ashes/Obsidian/etc.")]
     public bool avoidTerrainEdges = false;
+
+    [Tooltip("Etapa 6 (ambiente vivo): balança com o vento e dobra quando alguém passa (SwayingPlant + shader MonsterLLC/Sprite-Lit-Sway). Ligado nos Vegetation_* por Tools/Ambiente/Configurar ambiente vivo.")]
+    public bool sways = false;
 }

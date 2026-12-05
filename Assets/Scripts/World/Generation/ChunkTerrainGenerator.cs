@@ -1323,6 +1323,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
                     if (TooCloseToPlacedProp(pos, halfExtent)) continue;
 
                     var instance = Instantiate(prop.prefab, new Vector3(pos.x, pos.y, 0f), Quaternion.identity, propContainer);
+                    if (prop.sways) SwayingPlant.Attach(instance); // etapa 6: vegetação balança
                     placedThisChunk.Add(instance);
                     placedPropFootprintsThisChunk.Add((pos, halfExtent));
                 }
