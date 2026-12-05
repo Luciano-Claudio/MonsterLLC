@@ -95,6 +95,7 @@ public class WeatherEffects : MonoBehaviour
     private Transform gridTransform;
     private Tilemap tilemap;
     private WeatherKind active = WeatherKind.None;
+    private AmbientLife ambientEffect;
     private Vector2 offset;
     private float seedX, seedY;
     private RectInt painted;
@@ -170,6 +171,7 @@ public class WeatherEffects : MonoBehaviour
             splashEffect = RainSplashes.Create(transform, splashes, worldSeed + 1);
             thunderEffect = ThunderFlash.Create(transform, thunder, worldSeed + 2);
         }
+        ambientEffect = AmbientLife.Create(transform, kind, worldSeed + 7); // etapa 6: bichos, pegadas, poças, pedrinhas
         alpha = IsNight() ? 0f : 1f;
         ApplyAlpha();
     }
@@ -187,6 +189,7 @@ public class WeatherEffects : MonoBehaviour
         Kill(rainEffect); rainEffect = null;
         Kill(splashEffect); splashEffect = null;
         Kill(thunderEffect); thunderEffect = null;
+        Kill(ambientEffect); ambientEffect = null;
     }
 
     private static void Kill(Component c)
