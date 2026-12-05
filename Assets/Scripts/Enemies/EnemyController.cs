@@ -148,8 +148,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     private Color spriteOriginalColor;
     private float damageFlashTimer;
 
-    // 2026-12-05 — bug crítico: dano em sequência (principalmente DoT) prendia o monstro na animação de dano. DoT só
-    // pisca; hit direto toca a animação no máximo 1x a cada hurtAnimationCooldown segundos (HurtReactionRules).
+    // 2026-12-05 — bug crítico: dano em sequência (principalmente DoT) prendia o monstro na animação de dano. Tick de
+    // DoT só pisca; o resto toca a animação no máximo 1x a cada hurtAnimationCooldown segundos (HurtReactionRules).
     [Tooltip("Segundos mínimos entre 2 animações de dano. Hits nesse intervalo (e todo DoT) só piscam branco.")]
     [SerializeField] private float hurtAnimationCooldown = 1f;
     private float lastHurtAnimationTime = float.NegativeInfinity;
@@ -1400,10 +1400,11 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // visual continua), só não reinicia a pose enquanto já está reagindo a uma anterior.
         //
         // 2026-12-05: isso não bastava — o monstro SAÍA do Damage e o próximo tick (cada acúmulo de DoT tem o seu
-        // relógio) o jogava de volta antes de ele andar. Agora: DoT nunca toca a animação, e hit direto só toca de
-        // novo depois de hurtAnimationCooldown (HurtReactionRules). O resto só pisca.
+        // relógio) o jogava de volta antes de ele andar. Agora: tick de DoT (StatusEffectController.IsTicking) nunca
+        // toca a animação, e o resto só toca de novo depois de hurtAnimationCooldown (HurtReactionRules); senão pisca.
+        // Não usar isDirectPlayerHit aqui: significa "com tremida de câmera" e o primário do Mage passa false.
         else if (AnimatorStateCheck.IsInState(animator, "Damage")
-                 || !HurtReactionRules.ShouldPlayAnimation(isDirectPlayerHit, Time.time, lastHurtAnimationTime, hurtAnimationCooldown))
+                 || !HurtReactionRules.ShouldPlayAnimation(IsDotTickNow(), Time.time, lastHurtAnimationTime, hurtAnimationCooldown))
             TriggerDamageFlash();
         else
         {
@@ -1423,6 +1424,13 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stats.health = HealthSystem.ApplyHeal(stats.health, amount, stats.maxHealth);
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
         GameEvents.HealReceived(GetFloatingTextSpawnPosition(), amount);
+    }
+
+    // Verdadeiro só durante o TakeDamage disparado por um tick de DoT do próprio StatusEffectController.
+    private bool IsDotTickNow()
+    {
+        var status = statusEffectController != null ? statusEffectController : GetComponent<StatusEffectController>();
+        return status != null && status.IsTicking;
     }
 
     private void TriggerDamageFlash()
