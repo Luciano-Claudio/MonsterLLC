@@ -8,7 +8,7 @@ public class GroundSplats : MonoBehaviour
 {
     public const int MaxSplats = 48;
     public const int Shapes = 8;
-    public const int SizePx = 12;
+    public const int SizePx = 6; // 2026-12-05: era 12 — usuário pediu poças com metade do tamanho (6/12/18 px pela escala 1–3)
     public const float Life = 4f;
     public const float Alpha = 0.8f;
     public const int SortingOrder = -90; // sombra -100 < mancha < poeira -50 < criaturas 0
