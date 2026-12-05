@@ -650,6 +650,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
         AliveSeconds += Time.deltaTime;
         UpdateDamageFlash();
+        UpdateIceTint();
         UpdateKnockback();
         UpdateExternalSlow();
 
@@ -1463,7 +1464,30 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     {
         if (damageFlashTimer <= 0f) return;
         damageFlashTimer -= Time.deltaTime;
-        if (damageFlashTimer <= 0f && spriteRenderer != null) spriteRenderer.color = spriteOriginalColor;
+        if (damageFlashTimer <= 0f && spriteRenderer != null) spriteRenderer.color = BaseSpriteColor(); // azulado se ainda congelado
+    }
+
+    // Etapa 5 do polimento visual: congelado (Ice) = sprite azulado + brilho branco de 1 px de vez em quando. O clipe
+    // de gelo do Status continua por cima (os cristais). O flash de dano tem prioridade e volta pra esta cor.
+    private float iceSparkleTimer;
+
+    private bool IsFrozen => statusEffectController != null && statusEffectController.IsEffectActive(StatusEffectType.Ice);
+
+    private Color BaseSpriteColor() => JuiceRules.BaseColor(spriteOriginalColor, IsFrozen);
+
+    private void UpdateIceTint()
+    {
+        if (spriteRenderer == null || damageFlashTimer > 0f) return;
+        bool frozen = IsFrozen;
+        var target = JuiceRules.BaseColor(spriteOriginalColor, frozen);
+        if (spriteRenderer.color != target) spriteRenderer.color = target;
+        if (!frozen) { iceSparkleTimer = 0f; return; }
+        iceSparkleTimer += Time.deltaTime;
+        if (iceSparkleTimer < 0.5f) return;
+        iceSparkleTimer = 0f;
+        var b = spriteRenderer.bounds;
+        var p = new Vector2(Random.Range(b.min.x, b.max.x), Random.Range(b.min.y, b.max.y));
+        PixelBurstPool.Emit(p, Vector2.zero, 0f, 0.25f, Color.white, 1, front: true);
     }
 
     // Knockback (heróis, ex.: Barbarian — GDD Seção 17): monstros aqui não usam física
