@@ -19,6 +19,10 @@ public class KeyBindingIcon : MonoBehaviour
     [SerializeField] private Sprite mouseLeft;  // Mouse_0
     [SerializeField] private Sprite mouseRight; // Mouse_1
 
+    [Header("Escala (pedido do usuário: mouse 0.3, tecla 0.4; no Icon_E do InteractPromptCanvas, ÷10)")]
+    [SerializeField] private float mouseScale = 0.3f;
+    [SerializeField] private float keyScale = 0.4f;
+
     // Uma cópia só (nunca ligada) pra ler as teclas; a fábrica atualiza ela quando o jogador troca uma tecla.
     private static PlayerControls reader;
 
@@ -58,6 +62,9 @@ public class KeyBindingIcon : MonoBehaviour
             _ => bigKey,
         };
         if (image != null && sprite != null) image.sprite = sprite;
+        bool mouse = icon.kind == KeyIconKind.MouseLeft || icon.kind == KeyIconKind.MouseRight;
+        float scale = mouse ? mouseScale : keyScale;
+        transform.localScale = new Vector3(scale, scale, scale);
 
         if (label != null)
         {
