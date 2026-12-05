@@ -1517,10 +1517,12 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         hero.TakeDamage(amount);
     }
 
+    public static readonly Color DamageFlashColor = new(1f, 0.35f, 0.35f);
+
     private void TriggerDamageFlash()
     {
         if (spriteRenderer == null) return;
-        spriteRenderer.color = Color.white;
+        spriteRenderer.color = DamageFlashColor; // etapa 5: vermelho (o branco quase não aparecia)
         damageFlashTimer = DamageFlashDuration;
     }
 

@@ -46,6 +46,9 @@ public class MapPostProcess : MonoBehaviour
             }
         }
         instance.EnsureKeeper();
+        var low = instance.GetComponent<LowHealthVignette>(); // etapa 5: vinheta vermelha de vida baixa
+        if (low == null) low = instance.gameObject.AddComponent<LowHealthVignette>();
+        low.Init(instance.volume);
         return instance;
     }
 
