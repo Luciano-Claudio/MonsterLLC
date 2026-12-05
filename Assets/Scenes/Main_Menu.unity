@@ -25110,6 +25110,42 @@ MonoBehaviour:
   coverage: 0.35
   margin: 3
   nightFadeSeconds: 2
+  sandstorm:
+    frames:
+    - {fileID: 5645521792573624410, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 1383122805, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: -1343779583, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: -175374283, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: -730883567, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 121061579, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 825625496, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 1263093364, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 932597701, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: -938819858, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: -1988207726, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 600528243, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 620868133, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 1210247462, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 1630391948, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    - {fileID: 2090679245, guid: b6985659907f34b4bb4fe527abad7a3d, type: 3}
+    fps: 12
+    tileWorldSize: 4
+    layers:
+    - scrollSpeed: {x: -2, y: -1}
+      alpha: 1
+      frameOffset: 0
+      pixelOffset: {x: 0, y: 0}
+    - scrollSpeed: {x: -4, y: -2}
+      alpha: 0.8
+      frameOffset: 8
+      pixelOffset: {x: 13, y: 7}
+    haze: {r: 0.9411765, g: 0.6666667, b: 0.3529412, a: 0.15686275}
+    gustCount: 4
+    gustSize: 24
+    gustColor: {r: 0.94, g: 0.62, b: 0.25, a: 0.18}
+    gustVelocity: {x: -5, y: -2.5}
+    sortingLayer: Foreground
+    baseSortingOrder: 1001
   sortingLayer: Foreground
   sortingOrder: 1000
 --- !u!4 &514902563

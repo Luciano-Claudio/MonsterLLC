@@ -86,11 +86,12 @@ public class MapCatalogTests
     }
 
     [Test]
-    public void Heartlands_has_cloud_shadows_others_none()
+    public void Each_map_has_its_weather()
     {
         Assert.AreEqual(WeatherKind.CloudShadows, MapCatalog.WeatherOf("Heartlands"));
         Assert.AreEqual(WeatherKind.CloudShadows, MapCatalog.WeatherOf(null));
-        Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("Badlands"));
+        Assert.AreEqual(WeatherKind.Sandstorm, MapCatalog.WeatherOf("Badlands"));
+        Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("Dreadwood"));
         Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("TheVoid"));
     }
 }
