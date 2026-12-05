@@ -30,6 +30,31 @@ public static class MapCatalog
         return m;
     }
 
+    // Nome pro título do popup: "TheVoid" -> "The Void".
+    public static string DisplayName(string map) =>
+        string.IsNullOrEmpty(map) ? DefaultMap : System.Text.RegularExpressions.Regex.Replace(map, "(?<=[a-z])(?=[A-Z])", " ");
+
+    // Texto dos debuffs pro popup do card (inglês, igual ao resto da UI), gerado das regras acima — nunca fica
+    // diferente do que o jogo faz.
+    public static string DebuffText(string map)
+    {
+        var m = ModifiersOf(map);
+        var lines = new System.Collections.Generic.List<string>();
+        if (m.monsterHealth != 1f || m.monsterDamage != 1f)
+            lines.Add(m.monsterHealth == m.monsterDamage
+                ? $"Monsters have +{Pct(m.monsterHealth - 1f)} HP and damage"
+                : $"Monsters have +{Pct(m.monsterHealth - 1f)} HP and +{Pct(m.monsterDamage - 1f)} damage");
+        if (m.monsterSpeed != 1f) lines.Add($"Monsters are {Pct(m.monsterSpeed - 1f)} faster");
+        if (m.healMultiplier != 1f) lines.Add($"Healing from cards and Meat is reduced by {Pct(1f - m.healMultiplier)}");
+        if (m.lootLifetime > 0f) lines.Add($"Dropped loot vanishes after {m.lootLifetime:0}s if not collected");
+        if (m.alwaysNight) lines.Add("It is always night");
+        if (lines.Count == 0) return "No debuffs. A normal run.";
+        return "Debuffs:\n- " + string.Join("\n- ", lines);
+    }
+
+    private static string Pct(float fraction) =>
+        (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+
     // "The_Void_Card (1)" -> "TheVoid".
     public static string KeyFromCardName(string cardName)
     {

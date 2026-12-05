@@ -65,4 +65,23 @@ public class MapCatalogTests
         Assert.AreEqual(1.5f, m.monsterDamage); Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(0.5f, m.healMultiplier);
         Assert.AreEqual(10f, m.lootLifetime); Assert.IsTrue(m.alwaysNight);
     }
+
+    [Test]
+    public void Popup_text_lists_each_map_debuffs()
+    {
+        Assert.AreEqual("No debuffs. A normal run.", MapCatalog.DebuffText("Heartlands"));
+        Assert.AreEqual("Debuffs:\n- Monsters have +50% HP and damage\n- Monsters are 25% faster", MapCatalog.DebuffText("Badlands"));
+        StringAssert.Contains("Healing from cards and Meat is reduced by 50%", MapCatalog.DebuffText("Dreadwood"));
+        StringAssert.DoesNotContain("vanishes", MapCatalog.DebuffText("Dreadwood"));
+        StringAssert.Contains("Dropped loot vanishes after 10s if not collected", MapCatalog.DebuffText("Ashlands"));
+        StringAssert.DoesNotContain("night", MapCatalog.DebuffText("Ashlands"));
+        StringAssert.EndsWith("- It is always night", MapCatalog.DebuffText("TheVoid"));
+    }
+
+    [Test]
+    public void Display_name_splits_words()
+    {
+        Assert.AreEqual("The Void", MapCatalog.DisplayName("TheVoid"));
+        Assert.AreEqual("Ashlands", MapCatalog.DisplayName("Ashlands"));
+    }
 }
