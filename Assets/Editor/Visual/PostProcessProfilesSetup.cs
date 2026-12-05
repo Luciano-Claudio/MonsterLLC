@@ -9,6 +9,8 @@ using UnityEngine.Rendering.Universal;
 public static class PostProcessProfilesSetup
 {
     public const string Folder = "Assets/Resources/PostProcess";
+    // Teto de brilho que entra no bloom: nenhum pixel isolado (inválido ou absurdamente claro) estoura a tela.
+    public const float BloomClamp = 3f;
 
     private struct Tone { public float saturation, temperature, tint; }
 
@@ -22,7 +24,24 @@ public static class PostProcessProfilesSetup
         Create(WeatherKind.Volcanic, new Tone { saturation = 5f, temperature = 12f, tint = 5f });
         Create(WeatherKind.VoidFog, new Tone { saturation = -5f, tint = 15f });
         Create(WeatherKind.None, new Tone());
+        ApplyBloomClamp();
         AssetDatabase.SaveAssets();
+    }
+
+    // Também nos perfis que já existem (podem ter sido calibrados à mão — só mexe no clamp).
+    public static int ApplyBloomClamp()
+    {
+        int n = 0;
+        foreach (var guid in AssetDatabase.FindAssets("t:VolumeProfile", new[] { Folder }))
+        {
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(AssetDatabase.GUIDToAssetPath(guid));
+            if (profile == null || !profile.TryGet<Bloom>(out var bloom)) continue;
+            bloom.clamp.Override(BloomClamp);
+            EditorUtility.SetDirty(bloom);
+            EditorUtility.SetDirty(profile);
+            n++;
+        }
+        return n;
     }
 
     public static void EnableHdr()
