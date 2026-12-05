@@ -81,6 +81,33 @@ public class LavaGlow : MonoBehaviour
         if (cam != null) Refresh(cam.transform.position, new Vector2(cam.orthographicSize * cam.aspect, cam.orthographicSize), Time.time);
         float now = Time.time;
         foreach (var a in active.Values) a.light.intensity = intensity * LavaGlowRules.Pulse(now, a.phase);
+        if (GameplayGate.IsActive) TickHeat(Time.deltaTime);
+    }
+
+    // Etapa 6 (ambiente vivo): ar tremendo de calor — linhas onduladas de 4 pixels claros, quase transparentes,
+    // subindo dos blocos de lava ativos. Usa o PixelBurstPool (teto de 256), sem luz e sem distorção de tela.
+    public const float HeatInterval = 0.25f;
+    public const float HeatChance = 0.35f;
+    public static readonly Color HeatColor = new(1f, 0.75f, 0.45f, 0.3f);
+    private float heatTimer;
+
+    // Público pro eval.
+    public int TickHeat(float dt)
+    {
+        heatTimer += dt;
+        if (heatTimer < HeatInterval) return 0;
+        heatTimer -= HeatInterval;
+        int lines = 0;
+        foreach (var a in active.Values)
+        {
+            if (Random.value >= HeatChance) continue;
+            Vector2 p = (Vector2)a.light.transform.position + new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(-1f, 1f));
+            float ph = Random.value * 6.28f;
+            for (int i = 0; i < 4; i++)
+                PixelBurstPool.Emit(p + new Vector2(Mathf.Round(Mathf.Sin(i * 1.3f + ph)) / 8f, i / 8f), new Vector2(0f, 0.8f), 0f, 0.8f, HeatColor, 1, front: false);
+            lines++;
+        }
+        return lines;
     }
 
     public void Refresh(Vector2 center, Vector2 halfSize, float now)
