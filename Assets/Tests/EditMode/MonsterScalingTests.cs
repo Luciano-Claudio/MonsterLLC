@@ -12,7 +12,7 @@ public class MonsterScalingTests
     {
         Assert.AreEqual(34.93f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1f), 1e-3f);
         Assert.AreEqual(34.93f * 0.7f, MonsterScaling.TargetHealth(5, MonsterKind.Ranged, 1f), 1e-3f);
-        Assert.AreEqual(34.93f * 20f, MonsterScaling.TargetHealth(5, MonsterKind.MiniBoss, 1f), 1e-3f); // 2026-12-04: ×4 → ×20 (vida ×5)
+        Assert.AreEqual(34.93f * 8f, MonsterScaling.TargetHealth(5, MonsterKind.MiniBoss, 1f), 1e-3f); // 2026-12-05: ×4 → ×8 (vida ×2; o ×5 de 12-04 foi desfeito)
         Assert.AreEqual(52.395f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1.5f), 1e-3f);
     }
 
@@ -49,12 +49,12 @@ public class MonsterScalingTests
     }
 
     // Boss = 20x vida / 2x dano do melee do tier; Divine God 30x vida (spec 5.4).
-    // 2026-12-04 (pedido do usuário): vida dos bosses ×5 → 100x; Divine God 150x.
+    // 2026-12-05 (pedido do usuário): o ×5 de 12-04 virou ×2 → bosses 40x; Divine God 60x.
     [Test]
     public void Boss_targets_are_multiples_of_tier_melee()
     {
-        Assert.AreEqual(690f, MonsterScaling.TargetBossHealth(1, false, 1f), 0.05f);
-        Assert.AreEqual(39789f, MonsterScaling.TargetBossHealth(10, true, 1f), 2.5f);
+        Assert.AreEqual(276f, MonsterScaling.TargetBossHealth(1, false, 1f), 0.02f);
+        Assert.AreEqual(15915.6f, MonsterScaling.TargetBossHealth(10, true, 1f), 1f);
         Assert.AreEqual(10.34f, MonsterScaling.TargetBossDamage(3, 1f), 0.01f);
     }
 }
