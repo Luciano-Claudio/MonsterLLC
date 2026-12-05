@@ -122,13 +122,20 @@ public static class DisplaySettingsApplier
         }
     }
 
-    // Tamanho que a câmera vai ter de verdade com esse valor do slider (o texto da aba mostra este).
+    // Tamanho que a câmera vai ter de verdade com esse valor salvo.
     public static float RealZoom(float target)
+    {
+        var steps = ZoomSteps();
+        return steps[DisplayRules.NearestStep(steps, target)];
+    }
+
+    // Degraus pixel perfect que existem no monitor/janela atual (o slider da aba anda por eles).
+    public static float[] ZoomSteps()
     {
         var cam = Camera.main;
         var ppc = cam != null ? cam.GetComponent<PixelPerfectCamera>() : null;
         int height = cam != null ? cam.pixelHeight : Screen.height;
-        return DisplayRules.PixelPerfectZoom(target, height, ppc != null ? ppc.assetsPPU : FallbackPpu);
+        return DisplayRules.ZoomSteps(height, ppc != null ? ppc.assetsPPU : FallbackPpu);
     }
 
     private class Runner : MonoBehaviour

@@ -11,6 +11,7 @@ public class DisplaySettingsUI : MonoBehaviour
     private struct SliderRow { public Slider slider; public TMP_Text label; public DisplayOption option; }
 
     private SliderRow[] sliders;
+    private float[] zoomSteps = { DisplayRules.ZoomDefault };
     private TMP_Dropdown screenMode, vsync, fps;
     private bool refreshing;
 
@@ -47,7 +48,19 @@ public class DisplaySettingsUI : MonoBehaviour
             slider = row != null ? row.Find("Slider")?.GetComponent<Slider>() : null,
             label = row != null ? row.Find("Value")?.GetComponent<TMP_Text>() : null,
         };
-        if (r.slider != null)
+        if (r.slider != null && option == DisplayOption.Zoom)
+        {
+            // Zoom: o slider anda pelos ÍNDICES dos degraus pixel perfect do monitor atual (estala, sem área morta).
+            r.slider.wholeNumbers = true;
+            r.slider.onValueChanged.AddListener(i =>
+            {
+                if (refreshing) return;
+                float size = zoomSteps[Mathf.Clamp(Mathf.RoundToInt(i), 0, zoomSteps.Length - 1)];
+                DisplaySettings.Set(option, size);
+                SetLabel(r, size);
+            });
+        }
+        else if (r.slider != null)
         {
             r.slider.minValue = min;
             r.slider.maxValue = max;
@@ -82,9 +95,23 @@ public class DisplaySettingsUI : MonoBehaviour
     {
         if (sliders == null) return;
         refreshing = true;
+        zoomSteps = DisplaySettingsApplier.ZoomSteps(); // a resolução pode ter mudado desde a última vez
         foreach (var r in sliders)
         {
             float v = DisplaySettings.Get(r.option);
+            if (r.option == DisplayOption.Zoom)
+            {
+                int index = DisplayRules.NearestStep(zoomSteps, v);
+                if (r.slider != null)
+                {
+                    r.slider.minValue = 0;
+                    r.slider.maxValue = Mathf.Max(0, zoomSteps.Length - 1);
+                    r.slider.interactable = zoomSteps.Length > 1;
+                    r.slider.SetValueWithoutNotify(index);
+                }
+                SetLabel(r, zoomSteps[index]);
+                continue;
+            }
             if (r.slider != null) r.slider.SetValueWithoutNotify(v);
             SetLabel(r, v);
         }
@@ -101,10 +128,9 @@ public class DisplaySettingsUI : MonoBehaviour
         if (fps != null) fps.interactable = DisplaySettings.GetInt(DisplayOption.VSync) == 0;
     }
 
-    // Zoom mostra o tamanho REAL (o Pixel Perfect arredonda pra degraus); o resto mostra o próprio valor.
+    // Zoom já chega aqui como o tamanho REAL do degrau; o resto mostra o próprio valor.
     private static void SetLabel(SliderRow r, float v)
     {
-        if (r.label == null) return;
-        r.label.text = DisplayRules.Label(r.option == DisplayOption.Zoom ? DisplaySettingsApplier.RealZoom(v) : v);
+        if (r.label != null) r.label.text = DisplayRules.Label(v);
     }
 }

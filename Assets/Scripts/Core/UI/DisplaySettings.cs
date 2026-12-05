@@ -5,8 +5,10 @@ using UnityEngine;
 // filtro de cor e zoom da CinemachineCamera).
 public static class DisplayRules
 {
-    // Camera Max Zoom Out = OrthographicSize da CinemachineCamera (pedido do usuário: 10 a 15, padrão 12).
-    public const float ZoomMin = 10f, ZoomMax = 15f, ZoomDefault = 12f;
+    // Camera Max Zoom Out = OrthographicSize da CinemachineCamera. Pedido: 10 a 15, padrão 12; opção B
+    // (2026-12-04): o Pixel Perfect só deixa 2 tamanhos nessa faixa em 1080p, então aceitamos os degraus
+    // reais entre 9,5 e 17 (4 em 1080p: 9,64 / 11,25 / 13,50 / 16,88).
+    public const float ZoomMin = 9.5f, ZoomMax = 17f, ZoomDefault = 12f;
 
     public const float ColorDefault = 1f;
     public const float BrightnessMin = 0.5f, BrightnessMax = 1.5f;
@@ -24,21 +26,32 @@ public static class DisplayRules
     public static int TargetFrameRate(int index) =>
         FpsOptions[index >= 0 && index < FpsOptions.Length ? index : FpsDefaultIndex];
 
-    // O Pixel Perfect só aceita tamanhos altura/(2·PPU·k), k inteiro. Escolhe o mais perto do alvo DENTRO
-    // de [min, max]; se nenhum cabe (tela minúscula), o mais perto do alvo.
-    public static float PixelPerfectZoom(float target, int screenHeight, int ppu, float min = ZoomMin, float max = ZoomMax)
+    // O Pixel Perfect só aceita tamanhos altura/(2·PPU·k), k inteiro. Devolve esses tamanhos dentro de
+    // [ZoomMin, ZoomMax], do menor pro maior; se nenhum cabe (tela minúscula), só o mais perto do padrão.
+    public static float[] ZoomSteps(int screenHeight, int ppu)
     {
-        if (screenHeight <= 0 || ppu <= 0 || target <= 0f) return ZoomDefault;
+        if (screenHeight <= 0 || ppu <= 0) return new[] { ZoomDefault };
         float unit = screenHeight / (2f * ppu);
-        int kFirst = Mathf.Max(1, Mathf.CeilToInt(unit / max - 1e-4f));
-        int kLast = Mathf.FloorToInt(unit / min + 1e-4f);
-        float best = -1f;
-        for (int k = kFirst; k <= kLast; k++)
-        {
-            float size = unit / k;
-            if (best < 0f || Mathf.Abs(size - target) < Mathf.Abs(best - target)) best = size;
-        }
-        return best > 0f ? best : unit / Mathf.Max(1, Mathf.RoundToInt(unit / target));
+        int kFirst = Mathf.Max(1, Mathf.CeilToInt(unit / ZoomMax - 1e-4f));
+        int kLast = Mathf.FloorToInt(unit / ZoomMin + 1e-4f);
+        var steps = new System.Collections.Generic.List<float>();
+        for (int k = kLast; k >= kFirst; k--) steps.Add(unit / k); // k maior = tamanho menor
+        if (steps.Count == 0) steps.Add(unit / Mathf.Max(1, Mathf.RoundToInt(unit / ZoomDefault)));
+        return steps.ToArray();
+    }
+
+    public static int NearestStep(float[] steps, float target)
+    {
+        int best = 0;
+        for (int i = 1; i < steps.Length; i++)
+            if (Mathf.Abs(steps[i] - target) < Mathf.Abs(steps[best] - target)) best = i;
+        return best;
+    }
+
+    public static float PixelPerfectZoom(float target, int screenHeight, int ppu)
+    {
+        var steps = ZoomSteps(screenHeight, ppu);
+        return steps[NearestStep(steps, target)];
     }
 
     // Brilho: 0,5 = -1 EV (metade), 1 = neutro. Contraste e saturação na escala -100..100 do ColorAdjustments.
