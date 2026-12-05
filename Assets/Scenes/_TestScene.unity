@@ -12273,6 +12273,7 @@ MonoBehaviour:
     bigChance: 0.6
     flicker: 0
     flickerSpeed: 8
+    fireflyBlink: 0
     unlit: 0
     sortingLayer: Foreground
     sortingOrder: 1002
@@ -12287,6 +12288,22 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 0.35}
     sortingLayer: Foreground
     sortingOrder: 1003
+  fireflies:
+    count: 30
+    wind: {x: 0.3, y: 0.2}
+    speedVariation: 0.5
+    wobble: 1.2
+    color: {r: 1, g: 0.9254902, b: 0.78431374, a: 0.78431374}
+    palette:
+    - {r: 1, g: 0.95, b: 0.5, a: 1}
+    - {r: 0.75, g: 1, b: 0.45, a: 1}
+    bigChance: 0.1
+    flicker: 0
+    flickerSpeed: 8
+    fireflyBlink: 1
+    unlit: 1
+    sortingLayer: Foreground
+    sortingOrder: 1003
   dust:
     count: 40
     wind: {x: -6, y: -1.5}
@@ -12297,6 +12314,7 @@ MonoBehaviour:
     bigChance: 0.3
     flicker: 0
     flickerSpeed: 8
+    fireflyBlink: 0
     unlit: 0
     sortingLayer: Foreground
     sortingOrder: 1001
@@ -12310,6 +12328,7 @@ MonoBehaviour:
     bigChance: 0.4
     flicker: 0
     flickerSpeed: 8
+    fireflyBlink: 0
     unlit: 0
     sortingLayer: Foreground
     sortingOrder: 1001
@@ -12323,6 +12342,7 @@ MonoBehaviour:
     bigChance: 0.2
     flicker: 0.7
     flickerSpeed: 10
+    fireflyBlink: 0
     unlit: 1
     sortingLayer: Foreground
     sortingOrder: 1002
@@ -12338,6 +12358,7 @@ MonoBehaviour:
     bigChance: 0.35
     flicker: 0.6
     flickerSpeed: 3
+    fireflyBlink: 0
     unlit: 1
     sortingLayer: Foreground
     sortingOrder: 1002
@@ -27179,17 +27200,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightLightController
   globalLight: {fileID: 619394801}
-  dayColor: {r: 1, g: 1, b: 1, a: 1}
-  dayIntensity: 1
-  nightColor: {r: 0.35, g: 0.4, b: 0.65, a: 1}
-  nightIntensity: 0.45
-  aridDayColor: {r: 1, g: 0.87, b: 0.68, a: 1}
-  aridNightColor: {r: 0.55, g: 0.38, b: 0.52, a: 1}
-  volcanicDayColor: {r: 1, g: 0.74, b: 0.62, a: 1}
-  volcanicNightColor: {r: 0.55, g: 0.27, b: 0.28, a: 1}
-  rainDayColor: {r: 0.78, g: 0.84, b: 0.9, a: 1}
-  rainNightColor: {r: 0.32, g: 0.37, b: 0.6, a: 1}
-  transitionDuration: 5
+  heartlands:
+    dawn: {r: 1, g: 0.9, b: 0.775, a: 1}
+    dawnIntensity: 0.75
+    day: {r: 1, g: 1, b: 1, a: 1}
+    dayIntensity: 0.85
+    dusk: {r: 1, g: 0.81, b: 0.75, a: 1}
+    duskIntensity: 0.75
+    night: {r: 0.35, g: 0.4, b: 0.65, a: 1}
+    nightIntensity: 0.45
+  arid:
+    dawn: {r: 1, g: 0.83500004, b: 0.615, a: 1}
+    dawnIntensity: 0.75
+    day: {r: 1, g: 0.87, b: 0.68, a: 1}
+    dayIntensity: 0.85
+    dusk: {r: 1, g: 0.745, b: 0.59000003, a: 1}
+    duskIntensity: 0.75
+    night: {r: 0.55, g: 0.38, b: 0.52, a: 1}
+    nightIntensity: 0.45
+  rain:
+    dawn: {r: 0.89, g: 0.82, b: 0.725, a: 1}
+    dawnIntensity: 0.75
+    day: {r: 0.78, g: 0.84, b: 0.9, a: 1}
+    dayIntensity: 0.85
+    dusk: {r: 0.89, g: 0.73, b: 0.7, a: 1}
+    duskIntensity: 0.75
+    night: {r: 0.32, g: 0.37, b: 0.6, a: 1}
+    nightIntensity: 0.45
+  volcanic:
+    dawn: {r: 1, g: 0.77, b: 0.58500004, a: 1}
+    dawnIntensity: 0.75
+    day: {r: 1, g: 0.74, b: 0.62, a: 1}
+    dayIntensity: 0.85
+    dusk: {r: 1, g: 0.68, b: 0.56, a: 1}
+    duskIntensity: 0.75
+    night: {r: 0.55, g: 0.27, b: 0.28, a: 1}
+    nightIntensity: 0.45
+  voidFog:
+    dawn: {r: 1, g: 0.9, b: 0.775, a: 1}
+    dawnIntensity: 0.75
+    day: {r: 1, g: 1, b: 1, a: 1}
+    dayIntensity: 0.85
+    dusk: {r: 1, g: 0.81, b: 0.75, a: 1}
+    duskIntensity: 0.75
+    night: {r: 0.35, g: 0.4, b: 0.65, a: 1}
+    nightIntensity: 0.45
 --- !u!1 &1238963677
 GameObject:
   m_ObjectHideFlags: 0
@@ -31577,9 +31632,9 @@ RectTransform:
   - {fileID: 2131284236}
   m_Father: {fileID: 1322368068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 215, y: -100}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -745, y: 440}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1413493826
