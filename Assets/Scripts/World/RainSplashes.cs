@@ -16,11 +16,11 @@ public class RainSplashConfig
     [Tooltip("Uma entrada por linha da Rain_Splash (cada linha = 1 animação de gota caindo).")]
     public SplashAnimation[] animations = new SplashAnimation[0];
     [Tooltip("Quantos respingos podem estar tocando ao mesmo tempo.")]
-    public int count = 30;
+    public int count = 80; // 30 pareceu pouco pro usuário (2026-12-05)
     public float fps = 12f;
     [Tooltip("Espera (s) entre um respingo acabar e nascer de novo em outro lugar.")]
     public float minDelay = 0.05f;
-    public float maxDelay = 0.6f;
+    public float maxDelay = 0.3f;
     [Tooltip("Sorting layer/ordem do chão: terreno usa Default até 3; props/heróis ficam em Foreground.")]
     public string sortingLayer = "Default";
     public int sortingOrder = 10;

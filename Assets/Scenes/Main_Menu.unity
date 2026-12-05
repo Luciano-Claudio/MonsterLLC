@@ -25132,10 +25132,6 @@ MonoBehaviour:
       alpha: 1
       frameOffset: 0
       pixelOffset: {x: 0, y: 0}
-    - scrollSpeed: {x: -2, y: -4}
-      alpha: 0.6
-      frameOffset: 2
-      pixelOffset: {x: 11, y: 19}
     haze: {r: 0, g: 0, b: 0, a: 0}
     gustCount: 0
     gustSize: 24
@@ -25158,10 +25154,10 @@ MonoBehaviour:
       - {fileID: -1762497149, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
       - {fileID: -1701096324, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
       - {fileID: 35028919, guid: 1ac6b41dfcb784e48a5530efe98dc263, type: 3}
-    count: 30
+    count: 80
     fps: 12
     minDelay: 0.05
-    maxDelay: 0.6
+    maxDelay: 0.3
     sortingLayer: Default
     sortingOrder: 10
   thunder:

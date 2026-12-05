@@ -54,11 +54,8 @@ public class WeatherEffects : MonoBehaviour
     private static TiledOverlayConfig RainDefaults() => new TiledOverlayConfig
     {
         fps = 10f,
-        layers = new[]
-        {
-            new TiledOverlayLayer { scrollSpeed = new Vector2(-1f, -2f), alpha = 1f },
-            new TiledOverlayLayer { scrollSpeed = new Vector2(-2f, -4f), alpha = 0.6f, frameOffset = 2, pixelOffset = new Vector2(11f, 19f) },
-        },
+        // 1 camada só (2026-12-05): com 2 o usuário achou densa demais — a densidade fica igual à da sprite.
+        layers = new[] { new TiledOverlayLayer { scrollSpeed = new Vector2(-1f, -2f), alpha = 1f } },
         haze = new Color(0f, 0f, 0f, 0f),
         gustCount = 0,
     };
