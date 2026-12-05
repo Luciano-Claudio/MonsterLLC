@@ -5,15 +5,19 @@ using UnityEngine;
 
 // Ferramenta de Editor (2026-12-04, pedido do usuário) — pra escolher a arte de cada terreno: gera, pra CADA
 // bioma (Tier1 Nature, Tier2-3 Desert, Tier4-5 Corruption Forest, Tier6-8 Fire, Tier9 Nightmare), 1 PNG de
-// 2800x392 com 10 cortes de 280x392 lado a lado, cada corte num lugar aleatório do mundo. Usa o pipeline REAL
+// 309x46 com 10 cortes de 30x46 pixels lado a lado e 1 pixel vazio (transparente) entre eles, cada corte num
+// lugar aleatório do mundo. Os props entram na foto (árvores/rochas com collider ficam na layer Collision); os
+// cortes ímpares (2º, 4º...) miram num prop com collider, pra sempre ter alguns com árvore/rocha. Usa o pipeline REAL
 // de geração (mesmo esquema do MenuBackgroundExporter): força o bioma inteiro (forcedTierGroupOverride), pinta
 // 3x3 chunks longe da origem, fotografa com câmera ortográfica casada com o PPU (1 pixel de sprite = 1 pixel
 // do PNG) e limpa tudo depois. Rodar de novo = 10 cortes novos.
 public static class TerrainCutsExporter
 {
-    private const int CutWidth = 280;
-    private const int CutHeight = 392;
+    private const int CutWidth = 30;
+    private const int CutHeight = 46;
     private const int CutsPerImage = 10;
+    private const int Gap = 1; // pixel vazio entre os cortes
+    private static int SheetWidth => CutWidth * CutsPerImage + Gap * (CutsPerImage - 1);
     private const float PixelsPerUnit = 8f; // PPU das sprites de terreno
     private const string OutputFolder = "Sprites/UI/Terrain_Cuts"; // dentro de Assets/
 
@@ -22,7 +26,7 @@ public static class TerrainCutsExporter
     private const int MinChunk = 200;
     private const int MaxChunk = 800;
 
-    [MenuItem("MonsterLLC/World Generation/Gerar cortes de terreno 280x392 (todos os biomas)")]
+    [MenuItem("MonsterLLC/World Generation/Gerar cortes de terreno 30x46 (todos os biomas)")]
     public static void ExportAll()
     {
         var generator = Prepare();
@@ -50,7 +54,8 @@ public static class TerrainCutsExporter
     private static string ExportGroup(ChunkTerrainGenerator generator, int group, System.Random rng)
     {
         int chunkSize = generator.settings.chunkSize;
-        var sheet = new Texture2D(CutWidth * CutsPerImage, CutHeight, TextureFormat.RGBA32, false);
+        var sheet = new Texture2D(SheetWidth, CutHeight, TextureFormat.RGBA32, false);
+        sheet.SetPixels32(new Color32[SheetWidth * CutHeight]); // tudo transparente (os separadores ficam assim)
         int previousOverride = generator.forcedTierGroupOverride;
         generator.forcedTierGroupOverride = group;
 
@@ -71,14 +76,16 @@ public static class TerrainCutsExporter
                             painted.Add(coord);
                         }
 
-                    // Canto inferior esquerdo do corte em célula inteira (alinhado à grade de pixels), dentro do chunk do meio.
-                    int cutUnitsW = Mathf.CeilToInt(CutWidth / PixelsPerUnit);
-                    int cutUnitsH = Mathf.CeilToInt(CutHeight / PixelsPerUnit);
+                    float halfW = CutWidth / PixelsPerUnit * 0.5f, halfH = CutHeight / PixelsPerUnit * 0.5f;
                     Vector2Int origin = center.ToWorldOrigin(chunkSize); // canto do chunk (tem deslocamento de meio chunk)
-                    float left = origin.x + rng.Next(0, Mathf.Max(1, chunkSize - cutUnitsW));
-                    float bottom = origin.y + rng.Next(0, Mathf.Max(1, chunkSize - cutUnitsH));
-                    var cut = Capture(left + CutWidth / PixelsPerUnit * 0.5f, bottom + CutHeight / PixelsPerUnit * 0.5f);
-                    sheet.SetPixels(i * CutWidth, 0, CutWidth, CutHeight, cut.GetPixels());
+                    Vector2 focus = new Vector2(origin.x + 4 + (float)rng.NextDouble() * (chunkSize - 8),
+                                                origin.y + 4 + (float)rng.NextDouble() * (chunkSize - 8));
+                    if (i % 2 == 1 && TryPickColliderProp(generator, origin, chunkSize, rng, out var prop)) focus = prop;
+                    // Canto inferior esquerdo alinhado à grade de pixels (1/8 de unidade) — sem pixel borrado.
+                    float left = Mathf.Round((focus.x - halfW) * PixelsPerUnit) / PixelsPerUnit;
+                    float bottom = Mathf.Round((focus.y - halfH) * PixelsPerUnit) / PixelsPerUnit;
+                    var cut = Capture(left + halfW, bottom + halfH);
+                    sheet.SetPixels(i * (CutWidth + Gap), 0, CutWidth, CutHeight, cut.GetPixels());
                     Object.DestroyImmediate(cut);
                 }
                 finally
@@ -102,6 +109,28 @@ public static class TerrainCutsExporter
         }
     }
 
+    // Centro visual (bounds dos sprites) de um prop com collider dentro do chunk do meio.
+    private static bool TryPickColliderProp(ChunkTerrainGenerator generator, Vector2Int origin, int chunkSize, System.Random rng, out Vector2 focus)
+    {
+        focus = default;
+        if (generator.propContainer == null) return false;
+        var candidates = new List<Vector2>();
+        var area = new Rect(origin.x + 3, origin.y + 3, chunkSize - 6, chunkSize - 6);
+        foreach (Transform prop in generator.propContainer)
+        {
+            if (!prop.gameObject.activeInHierarchy || !area.Contains(prop.position)) continue;
+            if (prop.GetComponentInChildren<Collider2D>() == null) continue;
+            var renderers = prop.GetComponentsInChildren<SpriteRenderer>();
+            if (renderers.Length == 0) continue;
+            var bounds = renderers[0].bounds;
+            foreach (var r in renderers) bounds.Encapsulate(r.bounds);
+            candidates.Add(bounds.center);
+        }
+        if (candidates.Count == 0) return false;
+        focus = candidates[rng.Next(candidates.Count)];
+        return true;
+    }
+
     // "Assets/Sprites/Terrian/Tier1_Nature/TerrianDefinitionSO/BiomeProfile_Tier1.asset" -> "Tier1_Nature".
     private static string BiomeFolderName(BiomeProfileSO biome, int group)
     {
@@ -117,7 +146,8 @@ public static class TerrainCutsExporter
         cam.orthographic = true;
         cam.orthographicSize = CutHeight / PixelsPerUnit * 0.5f;
         cam.transform.position = new Vector3(centerX, centerY, -10f);
-        cam.cullingMask = 1 << 0; // Default — Tilemap/props; sem UI/herói/monstros
+        // Tudo menos UI, herói, monstros, ataques, pickups e interagíveis — inclui Collision (árvores/rochas).
+        cam.cullingMask = ~LayerMask.GetMask("UI", "Player", "Enemy", "HeroAttack", "EnemyAttack", "Pickup", "Interactable");
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.black;
         cam.allowMSAA = false;
