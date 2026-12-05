@@ -41,9 +41,11 @@ public class BlobShadow : MonoBehaviour
     private void Refresh()
     {
         var r = Renderer;
-        // Fora do Play: sempre visível com a opacidade base (não segue o dono, que no Editor pode estar desligado).
-        bool visible = !Application.isPlaying || (owner != null && owner.enabled && owner.gameObject.activeInHierarchy);
-        float ownerAlpha = Application.isPlaying && owner != null ? owner.color.a : 1f;
+        // Fora do Play, ou no prefab guardado no disco: estado base (visível, opacidade base). Seguir o dono num
+        // asset gravaria a sombra desligada dentro do prefab (bug 2026-12-05).
+        bool follow = BlobShadowRules.FollowsOwner(Application.isPlaying, gameObject.scene.IsValid() && gameObject.scene.isLoaded);
+        bool visible = !follow || (owner != null && owner.enabled && owner.gameObject.activeInHierarchy);
+        float ownerAlpha = follow && owner != null ? owner.color.a : 1f;
         var color = new Color(0f, 0f, 0f, BlobShadowRules.FinalAlpha(visible, ownerAlpha, alpha));
         // Só grava quando muda: no Editor, gravar o mesmo valor em prefab/cena criaria alteração fantasma.
         if (r.enabled != visible) r.enabled = visible;

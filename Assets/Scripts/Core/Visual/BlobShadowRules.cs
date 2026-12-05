@@ -38,6 +38,10 @@ public static class BlobShadowRules
         return dx * dx + dy * dy <= 1f;
     }
 
+    // Só segue o dono (some/esmaece) em Play E num objeto de cena carregada. Fora disso — Editor, ou o prefab
+    // guardado no disco, cujo OnValidate também roda — fica no estado base, senão gravaria "desligada" no asset.
+    public static bool FollowsOwner(bool isPlaying, bool inLoadedScene) => isPlaying && inLoadedScene;
+
     // A sombra some com o sprite dono e esmaece junto com a transparência dele (ex.: animação de morte).
     public static float FinalAlpha(bool ownerVisible, float ownerAlpha, float baseAlpha) =>
         ownerVisible ? Mathf.Clamp01(ownerAlpha) * baseAlpha : 0f;

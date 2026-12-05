@@ -50,4 +50,15 @@ public class BlobShadowRulesTests
         Assert.AreEqual(1.2f, BlobShadowRules.ChooseWidth(visualWidth: 0f, hurtboxWidth: 1.2f), 1e-4f);
         Assert.AreEqual(1f, BlobShadowRules.ChooseWidth(visualWidth: 0f, hurtboxWidth: 0f), 1e-4f);
     }
+
+    // Bug 2026-12-05: OnValidate roda também no prefab do DISCO; em Play ele "seguia o dono" (que num asset
+    // nunca está ativo na cena) e a sombra ficava desligada/alpha 0 dentro dos 121 prefabs.
+    [Test]
+    public void Only_follows_the_owner_in_play_inside_a_loaded_scene()
+    {
+        Assert.IsTrue(BlobShadowRules.FollowsOwner(isPlaying: true, inLoadedScene: true));
+        Assert.IsFalse(BlobShadowRules.FollowsOwner(isPlaying: true, inLoadedScene: false));
+        Assert.IsFalse(BlobShadowRules.FollowsOwner(isPlaying: false, inLoadedScene: true));
+        Assert.IsFalse(BlobShadowRules.FollowsOwner(isPlaying: false, inLoadedScene: false));
+    }
 }
