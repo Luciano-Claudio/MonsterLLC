@@ -14,9 +14,9 @@ public static class LightFlashRules
         return d * d; // apaga rápido no começo e some suave
     }
 
-    // Cintilação de fogo: fator 0,9–1,1 que varia suave no tempo (ruído Perlin); seed separa uma chama da outra.
+    // Cintilação de fogo: fator 0,9–1,1 que varia suave no tempo (ruído Perlin, frequência não inteira: em coordenada inteira o Perlin repete o valor); seed separa uma chama da outra.
     public static float Flicker(float time, float seed) =>
-        0.9f + 0.2f * Mathf.Clamp01(Mathf.PerlinNoise(time * 6f, seed));
+        0.9f + 0.2f * Mathf.Clamp01(Mathf.PerlinNoise(time * 5.3f, seed + 0.37f));
 
     // Primeiro slot livre (nunca usado ou já apagado); se todos acesos, o que começou há mais tempo.
     public static int PickSlot(float[] startTimes, float now, float duration)
