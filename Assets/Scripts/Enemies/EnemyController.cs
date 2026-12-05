@@ -59,6 +59,17 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     {
         Tier = tier;
         IsMiniBoss = miniBoss;
+        RefreshOutline();
+    }
+
+    // Etapa 7 do polimento visual: aura pulsando em boss (vermelho) e mini boss (dourado); monstro comum (inclusive
+    // um do pool que deixou de ser boss) fica sem contorno.
+    private void RefreshOutline()
+    {
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+        if (isBoss) SpriteOutline.Apply(spriteRenderer, OutlineKind.Boss);
+        else if (IsMiniBoss) SpriteOutline.Apply(spriteRenderer, OutlineKind.MiniBoss);
+        else SpriteOutline.Remove(spriteRenderer);
     }
 
     // Bosses são imunes a knockback (decisão do usuário, Sprint 18→19) — sem isso, ataques
@@ -426,6 +437,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         hasAttackSpeedParam = HasParameter("AttackSpeedMultiplier");
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null) spriteOriginalColor = spriteRenderer.color;
+        if (isBoss) RefreshOutline(); // boss marcado no prefab (etapa 7)
         spawnOrigin = transform.position;
         patrolAI = new PatrolAI(minIdleDuration, maxIdleDuration, minWalkDuration, maxWalkDuration);
         attackAnimationCooldown = new AttackCooldown(stats.attackAnimationCooldown);
@@ -1522,7 +1534,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     // Sprint 24 (Boss Spawn System) — permite ao BossSpawnManager marcar o boss sem
     // depender do Inspector de cada prefab já vir configurado certo.
-    public void SetIsBoss(bool value) => isBoss = value;
+    public void SetIsBoss(bool value) { isBoss = value; RefreshOutline(); }
 
     // Etapas 1+2 (spec 5.3/5.6) — multiplicadores da run: enrage do boss e buff noturno. Escreve em
     // stats.moveSpeed/stats.attackDamage a partir da base guardada na 1ª chamada (18 scripts de
