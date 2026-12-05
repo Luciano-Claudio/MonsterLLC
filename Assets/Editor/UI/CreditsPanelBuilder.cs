@@ -91,6 +91,20 @@ public static class CreditsPanelBuilder
         scrt.sizeDelta = new Vector2(900f, 700f);
         var content = scroll.transform.Find("Viewport/Content");
         for (int i = content.childCount - 1; i >= 0; i--) Object.DestroyImmediate(content.GetChild(i).gameObject);
+        // A aba Controls usa ContentSizeFitter MinSize nos 2 eixos (linhas de tamanho fixo); texto com quebra de linha
+        // tem largura mínima ~0 e virava 1 letra por linha. Aqui: largura = a da área visível, altura = a do conteúdo.
+        var crt = (RectTransform)content;
+        crt.anchorMin = new Vector2(0f, 1f);
+        crt.anchorMax = new Vector2(1f, 1f);
+        crt.pivot = new Vector2(0.5f, 1f);
+        crt.sizeDelta = Vector2.zero;
+        crt.anchoredPosition = Vector2.zero;
+        var fitter = content.GetComponent<ContentSizeFitter>();
+        if (fitter != null)
+        {
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        }
         var layout = content.GetComponent<VerticalLayoutGroup>();
         layout.childAlignment = TextAnchor.UpperCenter;
         layout.childControlWidth = true;
@@ -98,14 +112,14 @@ public static class CreditsPanelBuilder
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = false;
         layout.spacing = 6f;
-        layout.padding = new RectOffset(20, 40, 20, 40);
+        layout.padding = new RectOffset(20, 40, 10, 20);
 
         int n = 0;
         foreach (var e in Entries)
         {
             if (e.header != null)
             {
-                if (n > 0) Spacer(content, 30f);
+                if (n > 0) Spacer(content, 14f);
                 NewText("Header_" + n, content, font, e.header, 46, Gold, TextAlignmentOptions.Center);
             }
             else
