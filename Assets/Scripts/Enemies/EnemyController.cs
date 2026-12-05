@@ -148,6 +148,12 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     private Color spriteOriginalColor;
     private float damageFlashTimer;
 
+    // 2026-12-05 — bug crítico: dano em sequência (principalmente DoT) prendia o monstro na animação de dano. DoT só
+    // pisca; hit direto toca a animação no máximo 1x a cada hurtAnimationCooldown segundos (HurtReactionRules).
+    [Tooltip("Segundos mínimos entre 2 animações de dano. Hits nesse intervalo (e todo DoT) só piscam branco.")]
+    [SerializeField] private float hurtAnimationCooldown = 1f;
+    private float lastHurtAnimationTime = float.NegativeInfinity;
+
     // Achado real (console do usuário, 2026-10-25): Animator.SetFloat num parâmetro que o
     // Controller não declara NÃO é um no-op silencioso — loga "Parameter 'X' does not exist"
     // TODO FRAME (mesmo achado já documentado em PetController.cs). A suposição antiga "todo
@@ -1392,8 +1398,18 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // quando o Animator confirma o estado "Walk", então ele nunca escapava pra sair da
         // área de dano — só acumulava mais hits. Ainda pisca branco em todo hit (feedback
         // visual continua), só não reinicia a pose enquanto já está reagindo a uma anterior.
-        else if (AnimatorStateCheck.IsInState(animator, "Damage")) TriggerDamageFlash();
-        else AnimatorTrigger("DamageTrigger");
+        //
+        // 2026-12-05: isso não bastava — o monstro SAÍA do Damage e o próximo tick (cada acúmulo de DoT tem o seu
+        // relógio) o jogava de volta antes de ele andar. Agora: DoT nunca toca a animação, e hit direto só toca de
+        // novo depois de hurtAnimationCooldown (HurtReactionRules). O resto só pisca.
+        else if (AnimatorStateCheck.IsInState(animator, "Damage")
+                 || !HurtReactionRules.ShouldPlayAnimation(isDirectPlayerHit, Time.time, lastHurtAnimationTime, hurtAnimationCooldown))
+            TriggerDamageFlash();
+        else
+        {
+            lastHurtAnimationTime = Time.time;
+            AnimatorTrigger("DamageTrigger");
+        }
     }
 
     // Orc Shaman (Bestiário Andar 3) — primeiro caso de cura em monstro (Totem de Heal).

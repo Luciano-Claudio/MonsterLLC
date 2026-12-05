@@ -1,0 +1,40 @@
+using NUnit.Framework;
+
+// 2026-12-05 — bug crítico: monstro levando dano em sequência (principalmente DoT) ficava preso na animação de dano
+// (o movimento só acontece no estado Walk). Regra nova: DoT só pisca; hit direto toca a animação no máximo 1x por
+// intervalo.
+public class HurtReactionRulesTests
+{
+    [Test]
+    public void Dot_never_plays_the_hurt_animation()
+    {
+        Assert.IsFalse(HurtReactionRules.ShouldPlayAnimation(isDirectHit: false, now: 100f, lastPlayedAt: float.NegativeInfinity, cooldown: 1f));
+        Assert.IsFalse(HurtReactionRules.ShouldPlayAnimation(false, 100f, 0f, 1f));
+    }
+
+    [Test]
+    public void First_direct_hit_plays()
+    {
+        Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(true, 0f, float.NegativeInfinity, 1f));
+    }
+
+    [Test]
+    public void Direct_hits_inside_the_cooldown_only_flash()
+    {
+        Assert.IsFalse(HurtReactionRules.ShouldPlayAnimation(true, 10.5f, 10f, 1f));
+        Assert.IsFalse(HurtReactionRules.ShouldPlayAnimation(true, 10.99f, 10f, 1f));
+    }
+
+    [Test]
+    public void Direct_hit_after_the_cooldown_plays_again()
+    {
+        Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(true, 11f, 10f, 1f));
+        Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(true, 30f, 10f, 1f));
+    }
+
+    [Test]
+    public void Zero_cooldown_keeps_old_behaviour_for_direct_hits()
+    {
+        Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(true, 10f, 10f, 0f));
+    }
+}
