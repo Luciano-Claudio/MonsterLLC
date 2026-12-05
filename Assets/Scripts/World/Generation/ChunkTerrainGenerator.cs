@@ -848,10 +848,28 @@ public class ChunkTerrainGenerator : MonoBehaviour
         }
     }
 
+    // 2026-12-05: o bioma do mundo inteiro vem do mapa escolhido no Map_Painel (RunState.map, ver MapCatalog).
+    // Cacheado pela run (a conta roda por célula); run nova/Continue = run diferente = recalcula.
+    private RunState mapGroupRun;
+    private int mapGroup;
+    private int MapTierGroup
+    {
+        get
+        {
+            var run = MainMenuUI.CurrentRun;
+            if (run != mapGroupRun)
+            {
+                mapGroupRun = run;
+                mapGroup = Mathf.Min(MapCatalog.TierGroupOf(run != null ? run.map : null), WorldTierSelector.TierGroupCount - 1);
+            }
+            return mapGroup;
+        }
+    }
+
     private int ActiveTierGroupAt(int cellX, int cellY, int actualDay)
     {
         if (forcedTierGroupOverride >= 0) return Mathf.Min(forcedTierGroupOverride, WorldTierSelector.TierGroupCount - 1); // 5 (antigo Tier10) vira o último grupo
-        if (SingleBiomeRun) return 0; // etapas 1+2: fase 1 = bioma do T1 no mundo inteiro
+        if (SingleBiomeRun) return MapTierGroup; // mundo inteiro = bioma do mapa escolhido (Heartlands = T1)
 
         float distanceFromCenter = Mathf.Sqrt((float)cellX * cellX + (float)cellY * cellY);
         int effectiveDay = WorldTierSelector.ComputeEffectiveSpawnDay(
@@ -880,7 +898,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
     private int ActiveTierGroupAtCached(int cellX, int cellY, int actualDay)
     {
         if (forcedTierGroupOverride >= 0) return Mathf.Min(forcedTierGroupOverride, WorldTierSelector.TierGroupCount - 1); // 5 (antigo Tier10) vira o último grupo
-        if (SingleBiomeRun) return 0; // etapas 1+2: fase 1 = bioma do T1 no mundo inteiro
+        if (SingleBiomeRun) return MapTierGroup; // mundo inteiro = bioma do mapa escolhido (Heartlands = T1)
 
         float distanceFromCenter = Mathf.Sqrt((float)cellX * cellX + (float)cellY * cellY);
         int effectiveDay = WorldTierSelector.ComputeEffectiveSpawnDay(

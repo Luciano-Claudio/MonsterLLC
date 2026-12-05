@@ -26,7 +26,8 @@ public class MainMenuUI : MonoBehaviour
     // callback passado pra LoadGameplayScene, não antes — bug real: fazer esse trabalho antes de
     // chamar a tela de loading travava o jogo por um tempo ANTES da tela sequer aparecer,
     // deixando o jogador sem feedback nenhum no clique do mapa.
-    public void StartRun(string heroName)
+    // map = chave do MapCatalog (bioma do mundo inteiro); padrão Heartlands (Tier1).
+    public void StartRun(string heroName, string map = MapCatalog.DefaultMap)
     {
         LoadGameplayScene(() =>
         {
@@ -41,9 +42,9 @@ public class MainMenuUI : MonoBehaviour
             // Continue) e só então spawnar o herói, resetar o dia e avançar pra
             // GameState.Gameplay.
             GameStateManager.Instance.SetState(GameState.MapSelect);
-            Debug.Log("[MainMenu] Map selecionado: Tower");
+            Debug.Log($"[MainMenu] Map selecionado: {map}");
 
-            CurrentRun = RunCreation.CreateNewRun("Standard", heroName, "Tower");
+            CurrentRun = RunCreation.CreateNewRun("Standard", heroName, map);
             Debug.Log($"[MainMenu] RunState criado — Dia {CurrentRun.day}, Gold {CurrentRun.gold}");
 
             // Perks resetam toda run nova (perkRanks vem vazio de RunCreation) — recomputa pra

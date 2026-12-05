@@ -105,19 +105,15 @@ public class MainMenuNavigationUI : MonoBehaviour
         }
     }
 
-    // Só existe 1 mundo (Tower) por hora — qualquer card aqui dentro dispara o mesmo início
-    // de run, sem precisar de chave por nome pro clique (ver MainMenuUI.StartRun). A chave só
-    // serve pro popup de hover (worldKey). Regex tira qualquer sufixo " (N)" que o Unity deixa
-    // em nomes de GameObject duplicados (ex.: "World1_Card (1)") antes de extrair a chave.
+    // 2026-12-05: cada card é um mapa (Heartlands, Badlands, Dreadwood, Ashlands, The_Void) — a chave sai do
+    // nome do card (MapCatalog.KeyFromCardName) e vai pro clique (bioma do mapa) e pro popup de hover.
     private void WireWorldCards()
     {
         var content = mapPanel.transform.Find("Map_Scroll_View/Viewport/Content");
         foreach (var button in content.GetComponentsInChildren<Button>(true))
         {
-            button.onClick.AddListener(OnWorldChosen);
-
-            string cardName = System.Text.RegularExpressions.Regex.Replace(button.transform.parent.name, @"\s*\(\d+\)$", "");
-            string worldKey = cardName.Replace("_Card", "").Replace("_", "");
+            string worldKey = MapCatalog.KeyFromCardName(button.transform.parent.name);
+            button.onClick.AddListener(() => OnWorldChosen(worldKey));
 
             var hover = button.gameObject.AddComponent<WorldCardHoverUI>();
             hover.Setup(worldKey, worldDisplayTable);
@@ -202,9 +198,9 @@ public class MainMenuNavigationUI : MonoBehaviour
         selectedHero = null;
     }
 
-    private void OnWorldChosen()
+    private void OnWorldChosen(string map)
     {
-        if (MainMenuUI.Instance != null) MainMenuUI.Instance.StartRun(selectedHero);
+        if (MainMenuUI.Instance != null) MainMenuUI.Instance.StartRun(selectedHero, map);
         else Debug.LogWarning("[MainMenuNavigationUI] MainMenuUI não está nesta cena — New Game não inicia a run de verdade ainda.");
     }
 
