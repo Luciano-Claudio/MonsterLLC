@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1160704501
   m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3340969525235018177, guid: 124caf390f905fd40a57d3c66f155c4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -181,6 +181,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96a2ada054369b64db2c482303db1297, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeroProjectile
+  rotateToDirection: 0
+  groundCrackTrailPrefab: {fileID: 0}
 --- !u!58 &7251143393532121459
 CircleCollider2D:
   m_ObjectHideFlags: 0
