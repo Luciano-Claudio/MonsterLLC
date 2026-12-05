@@ -32,6 +32,25 @@ public class HeroActionFx : MonoBehaviour
         body = GetComponent<SpriteRenderer>();
     }
 
+    // Etapa 5: hit stop nos golpes que importam (JuiceRules.HitStopSeconds).
+    private float lastUltimateHit = -10f;
+
+    private void OnEnable() => HeroDamage.OnDirectHit += HandleDirectHit;
+    private void OnDisable() => HeroDamage.OnDirectHit -= HandleDirectHit;
+
+    private void HandleDirectHit(HeroHit hit)
+    {
+        if (hit.target == null || hit.damage <= 0f) return;
+        bool bossLike = hit.target.IsBoss || hit.target.IsMiniBoss;
+        bool ultimateFirst = false;
+        if (hit.ability == CardAbility.Ultimate)
+        {
+            ultimateFirst = Time.unscaledTime - lastUltimateHit > 1f; // 1º acerto da Ultimate (os seguintes não travam)
+            lastUltimateHit = Time.unscaledTime;
+        }
+        HitStop.Request(JuiceRules.HitStopSeconds(hit.killed, bossLike, ultimateFirst, hit.crit));
+    }
+
     private void Update()
     {
         if (!GameplayGate.IsActive) return; // pausa congela
