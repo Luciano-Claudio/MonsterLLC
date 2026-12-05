@@ -33,12 +33,12 @@ public class WeatherEffects : MonoBehaviour
     [Header("Vulcânico (Ashlands) — cinzas pretas + faíscas raras; a luz avermelhada fica no DayNightLightController")]
     [SerializeField] private DriftingDustConfig ash = new DriftingDustConfig
     {
-        count = 50, wind = new Vector2(-1.5f, -1f), speedVariation = 0.4f, wobble = 0.6f,
+        count = 120, wind = new Vector2(-1.5f, -1f), speedVariation = 0.4f, wobble = 0.6f,
         color = new Color32(30, 26, 28, 210), bigChance = 0.4f,
     };
     [SerializeField] private DriftingDustConfig sparks = new DriftingDustConfig
     {
-        count = 8, wind = new Vector2(0.5f, 2.5f), speedVariation = 0.5f, wobble = 0.5f,
+        count = 20, wind = new Vector2(0.5f, 2.5f), speedVariation = 0.5f, wobble = 0.5f,
         color = new Color32(255, 160, 60, 255), bigChance = 0.2f, flicker = 0.7f, flickerSpeed = 10f, unlit = true,
         sortingOrder = 1002,
     };
