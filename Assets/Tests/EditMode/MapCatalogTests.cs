@@ -93,6 +93,6 @@ public class MapCatalogTests
         Assert.AreEqual(WeatherKind.Arid, MapCatalog.WeatherOf("Badlands"));
         Assert.AreEqual(WeatherKind.Rain, MapCatalog.WeatherOf("Dreadwood"));
         Assert.AreEqual(WeatherKind.Volcanic, MapCatalog.WeatherOf("Ashlands"));
-        Assert.AreEqual(WeatherKind.None, MapCatalog.WeatherOf("TheVoid"));
+        Assert.AreEqual(WeatherKind.VoidFog, MapCatalog.WeatherOf("TheVoid"));
     }
 }

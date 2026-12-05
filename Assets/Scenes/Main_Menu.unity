@@ -25146,6 +25146,20 @@ MonoBehaviour:
     unlit: 1
     sortingLayer: Foreground
     sortingOrder: 1002
+  voidFogMaterial: {fileID: 2100000, guid: a8f399410a407784a9b69eebc51a695c, type: 2}
+  voidFogSortingOrder: 1001
+  voidMotes:
+    count: 18
+    wind: {x: 0.3, y: 0.9}
+    speedVariation: 0.5
+    wobble: 0.7
+    color: {r: 0.6901961, g: 0.47058824, b: 1, a: 0.8627451}
+    bigChance: 0.35
+    flicker: 0.6
+    flickerSpeed: 3
+    unlit: 1
+    sortingLayer: Foreground
+    sortingOrder: 1002
   rain:
     frames:
     - {fileID: 6324236457810676451, guid: 3f9da092283a5014087c02ecde708cb9, type: 3}

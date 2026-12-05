@@ -32,7 +32,7 @@ public static class MapCatalog
 
     // Weather_Effects de cada mapa (2026-12-05): Heartlands = sombras de nuvem, Badlands = árido
     // (luz quente + poeira esparsa; a tempestade em camada cheia foi rejeitada); Dreadwood = chuva + trovão;
-    // Ashlands = vulcânico (luz avermelhada + cinzas pretas + faíscas raras);
+    // Ashlands = vulcânico (luz avermelhada + cinzas pretas + faíscas raras); The Void = névoa (shader) + partículas roxas.
     // os outros 3 ganham o seu depois. Mapa desconhecido = Heartlands, igual ao TierGroupOf.
     public static WeatherKind WeatherOf(string map) => TierGroupOf(map) switch
     {
@@ -40,6 +40,7 @@ public static class MapCatalog
         1 => WeatherKind.Arid,
         2 => WeatherKind.Rain,
         3 => WeatherKind.Volcanic,
+        4 => WeatherKind.VoidFog,
         _ => WeatherKind.None,
     };
 
@@ -89,4 +90,4 @@ public struct MapModifiers
     public static MapModifiers None => new MapModifiers { monsterHealth = 1f, monsterDamage = 1f, monsterSpeed = 1f, healMultiplier = 1f };
 }
 
-public enum WeatherKind { None, CloudShadows, Arid, Rain, Volcanic }
+public enum WeatherKind { None, CloudShadows, Arid, Rain, Volcanic, VoidFog }

@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 // 2026-12-05 — Weather_Effects por mapa (docs/superpowers/specs/2026-12-05-weather-nuvens-heartlands-design.md).
 // Badlands = árido: poeira esparsa (DriftingDust) + luz quente (DayNightLightController).
 // Ashlands = vulcânico: cinzas pretas + faíscas raras (2x DriftingDust) + luz avermelhada.
+// The Void = névoa procedural por shader (VoidFog) + partículas roxas subindo (DriftingDust).
 // Dreadwood = chuva: camadas da Rain_Left (TiledWeatherOverlay) + respingos (RainSplashes) + trovão (ThunderFlash) + luz nublada.
 // Heartlands = sombras de nuvem procedurais (RuleTile Clouds) num Tilemap próprio que anda
 // com o vento. O ruído vive no "espaço da nuvem" (células do Tilemap); o Grid inteiro é que se desloca. Só pinta
@@ -42,6 +43,17 @@ public class WeatherEffects : MonoBehaviour
         sortingOrder = 1002,
     };
 
+    [Header("The Void — névoa por shader + partículas roxas subindo")]
+    [Tooltip("Assets/Shaders/Weather/VoidFog.mat (shader MonsterLLC/Weather/VoidFog). Ajuste a névoa no material.")]
+    [SerializeField] private Material voidFogMaterial;
+    [SerializeField] private int voidFogSortingOrder = 1001;
+    [SerializeField] private DriftingDustConfig voidMotes = new DriftingDustConfig
+    {
+        count = 18, wind = new Vector2(0.3f, 0.9f), speedVariation = 0.5f, wobble = 0.7f,
+        color = new Color32(176, 120, 255, 220), bigChance = 0.35f, flicker = 0.6f, flickerSpeed = 3f, unlit = true,
+        sortingOrder = 1002,
+    };
+
     [Header("Chuva (Dreadwood) — camadas da Rain_Left, respingos da Rain_Splash e trovão da Thunder")]
     [SerializeField] private TiledOverlayConfig rain = RainDefaults();
     [SerializeField] private RainSplashConfig splashes = new RainSplashConfig();
@@ -60,7 +72,8 @@ public class WeatherEffects : MonoBehaviour
     private bool hasPainted;
     private float alpha = 1f;
     private DriftingDust dustEffect;
-    private DriftingDust ashEffect, sparksEffect;
+    private DriftingDust ashEffect, sparksEffect, motesEffect;
+    private VoidFog fogEffect;
     private TiledWeatherOverlay rainEffect;
     private RainSplashes splashEffect;
     private ThunderFlash thunderEffect;
@@ -109,6 +122,11 @@ public class WeatherEffects : MonoBehaviour
             ashEffect = DriftingDust.Create(transform, ash, worldSeed);
             sparksEffect = DriftingDust.Create(transform, sparks, worldSeed + 1);
         }
+        if (kind == WeatherKind.VoidFog)
+        {
+            if (voidFogMaterial != null) fogEffect = VoidFog.Create(transform, voidFogMaterial, sortingLayer, voidFogSortingOrder);
+            motesEffect = DriftingDust.Create(transform, voidMotes, worldSeed + 3);
+        }
         if (kind == WeatherKind.Rain)
         {
             if (rain.frames != null && rain.frames.Length > 0) rainEffect = TiledWeatherOverlay.Create(transform, "Rain", rain, worldSeed);
@@ -124,6 +142,8 @@ public class WeatherEffects : MonoBehaviour
         Kill(dustEffect); dustEffect = null;
         Kill(ashEffect); ashEffect = null;
         Kill(sparksEffect); sparksEffect = null;
+        Kill(motesEffect); motesEffect = null;
+        Kill(fogEffect); fogEffect = null;
         Kill(rainEffect); rainEffect = null;
         Kill(splashEffect); splashEffect = null;
         Kill(thunderEffect); thunderEffect = null;
@@ -142,6 +162,12 @@ public class WeatherEffects : MonoBehaviour
         var cam = Camera.main;
         if (cam == null || !cam.orthographic) return;
         if (active == WeatherKind.Arid) { dustEffect.Tick(cam, Time.deltaTime); return; } // continua à noite
+        if (active == WeatherKind.VoidFog)
+        {
+            if (fogEffect != null) fogEffect.Tick(cam);
+            motesEffect.Tick(cam, Time.deltaTime);
+            return;
+        }
         if (active == WeatherKind.Volcanic)
         {
             ashEffect.Tick(cam, Time.deltaTime);
