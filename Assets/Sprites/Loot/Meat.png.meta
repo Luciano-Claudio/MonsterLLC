@@ -164,7 +164,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -184,9 +184,9 @@ TextureImporter:
       name: Meat_1
       rect:
         serializedVersion: 2
-        x: 12
+        x: 10
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -206,9 +206,9 @@ TextureImporter:
       name: Meat_2
       rect:
         serializedVersion: 2
-        x: 24
+        x: 20
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -228,9 +228,9 @@ TextureImporter:
       name: Meat_3
       rect:
         serializedVersion: 2
-        x: 36
+        x: 30
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -250,9 +250,9 @@ TextureImporter:
       name: Meat_4
       rect:
         serializedVersion: 2
-        x: 48
+        x: 40
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -272,9 +272,9 @@ TextureImporter:
       name: Meat_5
       rect:
         serializedVersion: 2
-        x: 60
+        x: 50
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -294,9 +294,9 @@ TextureImporter:
       name: Meat_6
       rect:
         serializedVersion: 2
-        x: 72
+        x: 60
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -316,9 +316,9 @@ TextureImporter:
       name: Meat_7
       rect:
         serializedVersion: 2
-        x: 84
+        x: 70
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -338,9 +338,9 @@ TextureImporter:
       name: Meat_8
       rect:
         serializedVersion: 2
-        x: 96
+        x: 80
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -360,9 +360,9 @@ TextureImporter:
       name: Meat_9
       rect:
         serializedVersion: 2
-        x: 108
+        x: 90
         y: 0
-        width: 12
+        width: 10
         height: 14
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -374,6 +374,50 @@ TextureImporter:
       bones: []
       spriteID: 3f3799bbad9e5f74b99ce25618deeed7
       internalID: -3267446111865229493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Meat_10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58f40c22fc79c8f4682afae5f02d4635
+      internalID: 1550412543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Meat_11
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab350c531084af44aae56198012d3b86
+      internalID: -1892108983
       vertices: []
       indices: 
       edges: []
@@ -390,10 +434,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":10.0,"y":14.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Meat_0: 8984754096541894249
       Meat_1: 2073203306736515940
+      Meat_10: 1550412543
+      Meat_11: -1892108983
       Meat_2: 6669852852261953786
       Meat_3: -1994141993942582034
       Meat_4: -6551529566215524935
