@@ -68,6 +68,10 @@ public static class DisplaySettingsApplier
         if (mode == appliedScreenMode) return;
         appliedScreenMode = mode;
         if (Application.isEditor) return;
+        // WebGL (itch.io): quem manda no tamanho é a página. SetResolution com o tamanho do monitor deixava o
+        // canvas interno em 1920x1080 dentro do quadro de 960x600 e só o canto de cima aparecia (cortado).
+        // Tela cheia no navegador é pelo botão do próprio itch.io.
+        if (Application.platform == RuntimePlatform.WebGLPlayer) return;
         int w = Display.main.systemWidth, h = Display.main.systemHeight;
         switch (mode)
         {

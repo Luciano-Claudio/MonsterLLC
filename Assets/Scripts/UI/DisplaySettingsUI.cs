@@ -29,6 +29,8 @@ public class DisplaySettingsUI : MonoBehaviour
         };
 
         screenMode = Dropdown(content, "Fullscreen/Fullscreen_Dropdown", DisplayRules.ScreenModeLabels, DisplayOption.ScreenMode);
+        // No navegador o modo de tela não faz nada (DisplaySettingsApplier ignora): esconde a linha.
+        if (Application.platform == RuntimePlatform.WebGLPlayer) content.Find("Fullscreen")?.gameObject.SetActive(false);
         vsync = Dropdown(content, "V-Sync/V-Sync_Dropdown", DisplayRules.VSyncLabels, DisplayOption.VSync);
         fps = Dropdown(content, "Max_FPS/Max_FPS_Dropdown", DisplayRules.FpsLabels, DisplayOption.FpsIndex);
 
