@@ -1,0 +1,110 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// 2026-12-04 — aba Display das configurações: Settings/Display/Viewport/Content/{Brightness, Contrast, Saturation,
+// Camera-Max_Zoom_Out}/{Slider,Value}, {V-Sync,Max_FPS,Fullscreen}/<nome>_Dropdown e Reset_Default — mesma estrutura
+// no Main_Menu e na _TestScene. Adicionado sozinho pelo SettingsTabsUI; acha tudo por nome (igual SoundSettingsUI).
+// O bloco Theme tem o próprio componente (UIThemeToggles) e o Reset Default não mexe nele.
+public class DisplaySettingsUI : MonoBehaviour
+{
+    private struct SliderRow { public Slider slider; public TMP_Text label; public DisplayOption option; }
+
+    private SliderRow[] sliders;
+    private TMP_Dropdown screenMode, vsync, fps;
+    private bool refreshing;
+
+    private void Awake()
+    {
+        var content = transform.Find("Viewport/Content");
+        if (content == null) content = transform;
+
+        sliders = new[]
+        {
+            Row(content, "Brightness", DisplayOption.Brightness, DisplayRules.BrightnessMin, DisplayRules.BrightnessMax),
+            Row(content, "Contrast", DisplayOption.Contrast, DisplayRules.ContrastMin, DisplayRules.ContrastMax),
+            Row(content, "Saturation", DisplayOption.Saturation, DisplayRules.SaturationMin, DisplayRules.SaturationMax),
+            Row(content, "Camera-Max_Zoom_Out", DisplayOption.Zoom, DisplayRules.ZoomMin, DisplayRules.ZoomMax),
+        };
+
+        screenMode = Dropdown(content, "Fullscreen/Fullscreen_Dropdown", DisplayRules.ScreenModeLabels, DisplayOption.ScreenMode);
+        vsync = Dropdown(content, "V-Sync/V-Sync_Dropdown", DisplayRules.VSyncLabels, DisplayOption.VSync);
+        fps = Dropdown(content, "Max_FPS/Max_FPS_Dropdown", DisplayRules.FpsLabels, DisplayOption.FpsIndex);
+
+        var reset = content.Find("Reset_Default");
+        var button = reset != null ? reset.GetComponent<Button>() : null;
+        if (button != null) button.onClick.AddListener(() => { DisplaySettings.ResetDefaults(); Refresh(); });
+    }
+
+    private void OnEnable() => Refresh();
+
+    private SliderRow Row(Transform content, string name, DisplayOption option, float min, float max)
+    {
+        var row = content.Find(name);
+        var r = new SliderRow
+        {
+            option = option,
+            slider = row != null ? row.Find("Slider")?.GetComponent<Slider>() : null,
+            label = row != null ? row.Find("Value")?.GetComponent<TMP_Text>() : null,
+        };
+        if (r.slider != null)
+        {
+            r.slider.minValue = min;
+            r.slider.maxValue = max;
+            r.slider.wholeNumbers = false;
+            r.slider.onValueChanged.AddListener(v =>
+            {
+                if (refreshing) return;
+                DisplaySettings.Set(option, v);
+                SetLabel(r, v);
+            });
+        }
+        return r;
+    }
+
+    private TMP_Dropdown Dropdown(Transform content, string path, string[] labels, DisplayOption option)
+    {
+        var t = content.Find(path);
+        var d = t != null ? t.GetComponent<TMP_Dropdown>() : null;
+        if (d == null) return null;
+        d.ClearOptions();
+        d.AddOptions(new System.Collections.Generic.List<string>(labels));
+        d.onValueChanged.AddListener(i =>
+        {
+            if (refreshing) return;
+            DisplaySettings.Set(option, i);
+            UpdateFpsInteractable();
+        });
+        return d;
+    }
+
+    private void Refresh()
+    {
+        if (sliders == null) return;
+        refreshing = true;
+        foreach (var r in sliders)
+        {
+            float v = DisplaySettings.Get(r.option);
+            if (r.slider != null) r.slider.SetValueWithoutNotify(v);
+            SetLabel(r, v);
+        }
+        if (screenMode != null) screenMode.SetValueWithoutNotify(DisplaySettings.GetInt(DisplayOption.ScreenMode));
+        if (vsync != null) vsync.SetValueWithoutNotify(DisplaySettings.GetInt(DisplayOption.VSync));
+        if (fps != null) fps.SetValueWithoutNotify(DisplaySettings.GetInt(DisplayOption.FpsIndex));
+        UpdateFpsInteractable();
+        refreshing = false;
+    }
+
+    // V-Sync ligado = o Unity ignora o Max FPS; o dropdown fica apagado pra não parecer quebrado.
+    private void UpdateFpsInteractable()
+    {
+        if (fps != null) fps.interactable = DisplaySettings.GetInt(DisplayOption.VSync) == 0;
+    }
+
+    // Zoom mostra o tamanho REAL (o Pixel Perfect arredonda pra degraus); o resto mostra o próprio valor.
+    private static void SetLabel(SliderRow r, float v)
+    {
+        if (r.label == null) return;
+        r.label.text = DisplayRules.Label(r.option == DisplayOption.Zoom ? DisplaySettingsApplier.RealZoom(v) : v);
+    }
+}

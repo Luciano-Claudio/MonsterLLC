@@ -101,7 +101,8 @@ public class HitFeelController : MonoBehaviour
             yield return null;
         }
 
-        cinemachineCamera.Lens.OrthographicSize = baseSize;
+        // Volta pro zoom das configurações se ele mudou no meio do punch (Display > Camera Max Zoom Out).
+        cinemachineCamera.Lens.OrthographicSize = DisplaySettingsApplier.AppliedLensSize > 0f ? DisplaySettingsApplier.AppliedLensSize : baseSize;
         zoomRoutine = null;
     }
 }
