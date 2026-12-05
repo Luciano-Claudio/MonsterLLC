@@ -51,6 +51,7 @@ public class DayNightLightController : MonoBehaviour
     {
         MapPostProcess.Ensure(Weather); // pós por mapa (Resources/PostProcess)
         LightPatches.Ensure(Weather, MainMenuUI.CurrentRun != null ? MainMenuUI.CurrentRun.worldSeed : 0); // manchas de luz
+        LavaGlow.Ensure(Weather); // lava pulsando (só Ashlands)
         Apply();
     }
 
