@@ -24,6 +24,11 @@ public static class BlobShadowRules
         return new Vector2Int(w, h);
     }
 
+    // Largura que vira sombra: a do DESENHO (pixels opacos do sprite) é a mais fiel — a caixa de acerto às vezes
+    // não existe (Bear) ou é bem maior que o corpo (Mother_Slime). Caixa de acerto é o plano B; 1 unidade, o C.
+    public static float ChooseWidth(float visualWidth, float hurtboxWidth) =>
+        visualWidth > 0f ? visualWidth : hurtboxWidth > 0f ? hurtboxWidth : 1f;
+
     // Pixel (x, y) de uma textura w×h entra na elipse? Medido pelo centro do pixel.
     public static bool IsInsideEllipse(int x, int y, int w, int h)
     {

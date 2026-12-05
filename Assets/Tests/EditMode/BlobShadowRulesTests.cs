@@ -41,4 +41,13 @@ public class BlobShadowRulesTests
         Assert.AreEqual(0.175f, BlobShadowRules.FinalAlpha(true, 0.5f, 0.35f), 1e-4f);
         Assert.AreEqual(0.35f, BlobShadowRules.FinalAlpha(true, 3f, 0.35f), 1e-4f);
     }
+
+    [Test]
+    public void Width_prefers_the_drawn_sprite_then_the_hurtbox_then_one_unit()
+    {
+        Assert.AreEqual(2.25f, BlobShadowRules.ChooseWidth(visualWidth: 2.25f, hurtboxWidth: 0f), 1e-4f);
+        Assert.AreEqual(1.5f, BlobShadowRules.ChooseWidth(visualWidth: 1.5f, hurtboxWidth: 2.6f), 1e-4f);
+        Assert.AreEqual(1.2f, BlobShadowRules.ChooseWidth(visualWidth: 0f, hurtboxWidth: 1.2f), 1e-4f);
+        Assert.AreEqual(1f, BlobShadowRules.ChooseWidth(visualWidth: 0f, hurtboxWidth: 0f), 1e-4f);
+    }
 }
