@@ -65,6 +65,10 @@ MonoBehaviour:
   rerollDicePrefab: {fileID: 6529580717294033604, guid: 489da9f1c9635a5409d715ea719e9842, type: 3}
   diceChanceCommon: 0.002
   diceChanceBoss: 0.05
+  meatPrefab: {fileID: 6529580717294033604, guid: 4ffdcebac1fd9e24d9d852661dbeadb0, type: 3}
+  meatChanceCommon: 0.01
+  meatChanceBoss: 0.05
+  meatHeal: 10
   gemScale: 0.5
   maxGems: 400
   gemMagnetRadius: 2.5

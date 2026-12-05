@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Tipos de loot do chão (XpGemPool).
-public enum LootKind { Xp, Gold, GoldBag, StatItem, RerollDice }
+public enum LootKind { Xp, Gold, GoldBag, StatItem, RerollDice, Meat }
 
 // Loja permanente (docs/superpowers/specs/2026-11-26-loja-permanente-design.md) — chances dos loots novos.
 // Stat Item (só boss): 10% + 10% por nível de Luck (até 50%). Reroll_Dice: 1% em monstro comum e 5% em
@@ -14,6 +14,10 @@ public static class LootDropRules
     // Luck: +10% por nível de chance de 1 baú extra e (rolado à parte) de 1 vendedor extra na run.
     public static float ExtraRewardChance(int luck, float perLuck = 0.10f) => Mathf.Clamp01(perLuck * Mathf.Max(0, luck));
     public static bool RollsExtraReward(int luck, double roll) => (float)roll < ExtraRewardChance(luck); // em float: 0,40f > 0,40 em double
+
+    // Meat (2026-12-05): cura ao coletar. 1% em monstro comum, 5% em mini boss/boss (sem bônus de Luck).
+    public static float MeatChance(bool bossOrMiniBoss, float commonChance = 0.01f, float bossChance = 0.05f) =>
+        Mathf.Clamp01(bossOrMiniBoss ? bossChance : commonChance);
 
     public static float DiceChance(bool bossOrMiniBoss, int luck, float commonChance = 0.01f, float bossChance = 0.05f, float perLuck = 0.25f) =>
         Mathf.Clamp01((bossOrMiniBoss ? bossChance : commonChance) * (1f + perLuck * Mathf.Max(0, luck)));

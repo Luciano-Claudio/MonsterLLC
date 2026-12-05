@@ -193,6 +193,9 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // toca o Heal dos status 1 vez no herói (pedido do usuário 2026-11-30: a oração do Cleric parecia curar várias vezes).
     public void HealFromCard(float amount) { if (amount > 0f) CardVfx.HealSpark(this, Heal(amount)); }
 
+    // Meat do chão (2026-12-05): mesma cura com o brilho de Heal das cartas.
+    public void HealFromPickup(float amount) => HealFromCard(amount);
+
     // Catálogo de cartas — tira tempo da recarga do Shift (Relentless Casting).
     public void ReduceShiftCooldown(float seconds) => secondaryAbilityCooldown?.ReduceTimeRemaining(seconds);
 

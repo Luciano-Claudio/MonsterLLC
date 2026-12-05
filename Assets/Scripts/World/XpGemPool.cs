@@ -143,6 +143,7 @@ public class XpGemPool : MonoBehaviour
         LootKind.GoldBag => Settings.goldBagPrefab,
         LootKind.StatItem => Settings.statItemPrefab,
         LootKind.RerollDice => Settings.rerollDicePrefab,
+        LootKind.Meat => Settings.meatPrefab,
         _ => Settings.gemPrefab,
     };
 
@@ -198,6 +199,7 @@ public class XpGemPool : MonoBehaviour
                 break;
             case LootKind.StatItem: GameEvents.StatItemCollected(); break;
             case LootKind.RerollDice: GameEvents.RerollDiceCollected(); break;
+            case LootKind.Meat: HeroController.Instance?.HealFromPickup(RunSettings.Current.meatHeal); break;
         }
     }
 

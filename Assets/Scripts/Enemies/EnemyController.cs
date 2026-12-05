@@ -1772,6 +1772,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.StatItem, 1);
         if (Random.value < LootDropRules.DiceChance(bossOrMini, luck, settings.diceChanceCommon, settings.diceChanceBoss))
             pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.RerollDice, 1);
+        // Meat: cura ao coletar — 1% em monstro comum, 5% em mini boss/boss.
+        if (Random.value < LootDropRules.MeatChance(bossOrMini, settings.meatChanceCommon, settings.meatChanceBoss))
+            pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.Meat, 1);
     }
 
     private void DropLoot()
