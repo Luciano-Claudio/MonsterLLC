@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b918dc75bbb0bc34a9d7c7696cc6a06a, type: 3}
+  m_Name: EnvironmentProp_NightFire_Candles_T9
+  m_EditorClassIdentifier: Core::EnvironmentPropSO
+  id: NightFire_Candles_T9
+  prefab: {fileID: 3917375396555925290, guid: 5c8eb0f6818db1d4d8c35f7b9ca9d446, type: 3}
+  minSpacing: 32
+  density: 0.2
+  jitter: 0.6
+  forbiddenTerrains:
+  - {fileID: 11400000, guid: d82b93d2470142f1943cdbdeb8af304c, type: 2}
+  - {fileID: 11400000, guid: cc04d8c1315d45129aa7cc1cd91b38bd, type: 2}
+  footprintSize: {x: 2, y: 2}
+  canSpawnInSafeZone: 0
+  avoidTerrainEdges: 0
