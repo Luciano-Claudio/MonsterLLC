@@ -12,6 +12,7 @@ public abstract partial class HeroController
     protected struct AutoPlayScan
     {
         public bool HasTarget;
+        public EnemyController Target; // o mais perto (seguido frame a frame pra estimar a velocidade)
         public Vector2 Nearest;       // posição do monstro mais perto
         public float NearestSqr;
         public int UltCount;          // monstros no raio da Ultimate
@@ -56,7 +57,8 @@ public abstract partial class HeroController
 
     private void UpdateAutoPlayScan()
     {
-        if (!AutoPlayOn) { autoScan = default; autoScanPositions.Clear(); return; }
+        if (!AutoPlayOn) { autoScan = default; autoScanPositions.Clear(); autoTarget = null; return; }
+        TrackAutoTarget();
         autoScanTimer -= Time.deltaTime;
         if (autoScanTimer > 0f) return;
         autoScanTimer = AutoPlayRules.ScanInterval;
@@ -79,7 +81,7 @@ public abstract partial class HeroController
             Vector2 p = e.transform.position;
             autoScanPositions.Add(p);
             float d = (p - pos).sqrMagnitude;
-            if (d < s.NearestSqr) { s.NearestSqr = d; s.Nearest = p; s.HasTarget = true; }
+            if (d < s.NearestSqr) { s.NearestSqr = d; s.Nearest = p; s.HasTarget = true; s.Target = e; }
             if (d <= ultSqr) s.UltCount++;
             if (d <= closeSqr) s.CloseCount++;
             if (d <= surroundSqr) { s.SurroundCount++; surroundSum += p; }
@@ -87,6 +89,48 @@ public abstract partial class HeroController
         }
         if (s.SurroundCount > 0) s.SurroundCenter = surroundSum / s.SurroundCount;
         autoScan = s;
+    }
+
+    // Alvo seguido frame a frame: posição ao vivo (a varredura é só 10x/s) e velocidade estimada pela variação
+    // de posição (monstro anda por Translate, não tem Rigidbody com velocidade). Estimativa = mira não perfeita.
+    private EnemyController autoTarget;
+    private Vector2 autoTargetLastPos, autoTargetVelocity;
+
+    private void TrackAutoTarget()
+    {
+        var t = autoScan.Target;
+        if (t == null || t.IsDead) { autoTarget = null; autoTargetVelocity = Vector2.zero; return; }
+        Vector2 p = t.transform.position;
+        if (t != autoTarget) { autoTarget = t; autoTargetLastPos = p; autoTargetVelocity = Vector2.zero; return; }
+        if (Time.deltaTime > 0f) autoTargetVelocity = Vector2.Lerp(autoTargetVelocity, (p - autoTargetLastPos) / Time.deltaTime, 0.25f); // 🔢 suavização
+        autoTargetLastPos = p;
+    }
+
+    protected Vector2 AutoTargetPosition => autoTarget != null ? (Vector2)autoTarget.transform.position : autoScan.Nearest;
+    protected Vector2 AutoTargetVelocity => autoTarget != null ? autoTargetVelocity : Vector2.zero;
+
+    // Ponto pra onde a IA mira (default: o alvo). O Ranger sobrescreve com antecipação.
+    protected virtual Vector2 AutoPlayAimPoint() => AutoTargetPosition;
+    // Graus por segundo que a mira automática gira (0 = vira na hora). O Mage gira como um mouse.
+    protected virtual float AutoPlayAimTurnSpeed => 0f;
+
+    // Primário em andamento veio do Auto Play (não do botão)? Decide se o tiro usa a mira inteligente.
+    protected bool PrimaryFromAuto { get; private set; }
+
+    // Direção do tiro automático com antecipação + desvio humano (AutoPlayRules.AimErrorDegrees).
+    protected bool TryAutoLeadDirection(Vector2 origin, float projectileSpeed, out Vector2 direction)
+    {
+        direction = Vector2.zero;
+        if (!autoScan.HasTarget) return false;
+        Vector2 target = AutoTargetPosition;
+        if (!AutoPlayRules.TryIntercept(origin, target, AutoTargetVelocity, projectileSpeed, out direction))
+        {
+            direction = target - origin;
+            if (direction.sqrMagnitude < 0.0001f) return false;
+            direction.Normalize();
+        }
+        direction = AutoPlayRules.ApplyAimError(direction, Random.value);
+        return true;
     }
 
     // Chamado no começo de UpdateAimFromInput: com Auto Play, a IA mira (monstro mais perto; sem monstro,
@@ -100,9 +144,14 @@ public abstract partial class HeroController
         }
         if (!AutoPlayOn) return false;
         Vector2 pos = transform.position;
-        if (autoScan.HasTarget) ApplyAim(autoScan.Nearest - pos);
-        else if (autoScan.HasTarget) ApplyAim(autoScan.Nearest - pos);
-        else if (moveInput.sqrMagnitude > 0.0001f) ApplyAim(moveInput);
+        Vector2 desired;
+        if (autoScan.HasTarget) desired = AutoPlayAimPoint() - pos;
+        else if (moveInput.sqrMagnitude > 0.0001f) desired = moveInput;
+        else return true;
+        float turn = AutoPlayAimTurnSpeed;
+        if (turn > 0f && desired.sqrMagnitude > 0.0001f)
+            desired = AutoPlayRules.RotateToward(RawAimDirection, desired, turn * Time.deltaTime) * desired.magnitude;
+        ApplyAim(desired);
         return true;
     }
 

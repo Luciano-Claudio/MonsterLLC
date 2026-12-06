@@ -562,6 +562,7 @@ public class Mage : HeroController
     // cercado, teleporta pro ponto do alcance com MENOS monstros em volta (AutoPlayRules.SafestDirection),
     // desempatando pela fuga do grupo.
     protected override float AutoPlayPrimaryRange => 4.5f * attackHitboxSizeMultiplier; // 🔢
+    protected override float AutoPlayAimTurnSpeed => AutoPlayRules.MageTurnDegreesPerSecond; // chama gira, não pula
     protected override bool AutoPlayWantsShift() => AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
     protected override Vector2 AutoPlayShiftAim()
     {

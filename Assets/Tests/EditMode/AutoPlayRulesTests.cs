@@ -100,4 +100,58 @@ public class AutoPlayRulesTests
         Assert.AreEqual(1f, DisplayRules.InitialValue(DisplayOption.AutoPlay, saved: 0f, fallback: DisplayRules.AutoPlayDefault));
     [Test] public void Saved_option_uses_the_saved_value() =>
         Assert.AreEqual(2f, DisplayRules.InitialValue(DisplayOption.Zoom, saved: 2f, fallback: 1f));
+
+    // Mira inteligente do Ranger: atira onde o monstro VAI estar quando a flecha chegar.
+    [Test] public void Lead_on_a_still_target_is_straight()
+    {
+        Assert.IsTrue(AutoPlayRules.TryIntercept(Vector2.zero, new Vector2(5f, 0f), Vector2.zero, 10f, out Vector2 d));
+        Assert.AreEqual(1f, d.x, 1e-4f);
+        Assert.AreEqual(0f, d.y, 1e-4f);
+    }
+
+    [Test] public void Lead_aims_ahead_of_a_moving_target()
+    {
+        // Alvo a 10 à direita andando pra cima a 5/s; flecha a 10/s -> encontra em (10, 5,77), t = 1,155 s.
+        Assert.IsTrue(AutoPlayRules.TryIntercept(Vector2.zero, new Vector2(10f, 0f), new Vector2(0f, 5f), 10f, out Vector2 d));
+        Assert.AreEqual(30f, Vector2.Angle(Vector2.right, d), 0.1f);
+        Assert.Greater(d.y, 0f);
+    }
+
+    [Test] public void Lead_gives_up_on_a_target_faster_than_the_arrow() =>
+        Assert.IsFalse(AutoPlayRules.TryIntercept(Vector2.zero, new Vector2(5f, 0f), new Vector2(20f, 0f), 10f, out _));
+
+    [Test] public void Lead_ignores_absurdly_long_intercepts() =>
+        Assert.IsFalse(AutoPlayRules.TryIntercept(Vector2.zero, new Vector2(100f, 0f), new Vector2(0f, 1f), 10f, out _), "mais de MaxLeadSeconds: atira direto");
+
+    // Mira do Mage gira até o alvo (como mexer o mouse), sem pular.
+    [Test] public void Aim_turns_at_most_the_allowed_angle()
+    {
+        Vector2 d = AutoPlayRules.RotateToward(Vector2.right, Vector2.up, 30f);
+        Assert.AreEqual(30f, Vector2.Angle(Vector2.right, d), 0.01f);
+        Assert.Greater(d.y, 0f);
+    }
+
+    [Test] public void Aim_snaps_when_close_enough()
+    {
+        Vector2 d = AutoPlayRules.RotateToward(Vector2.right, new Vector2(1f, 0.1f), 30f);
+        Assert.AreEqual(0f, Vector2.Angle(new Vector2(1f, 0.1f), d), 0.01f);
+    }
+
+    [Test] public void Aim_turns_the_short_way()
+    {
+        Vector2 d = AutoPlayRules.RotateToward(Vector2.right, Vector2.down, 30f);
+        Assert.Less(d.y, 0f, "pra baixo é o caminho mais curto");
+    }
+
+    // Mira humana: o tiro automático ainda erra — desvio aleatório de até ±AimErrorDegrees.
+    [Test] public void Aim_error_stays_within_the_limit()
+    {
+        Vector2 lo = AutoPlayRules.ApplyAimError(Vector2.right, 0f);
+        Vector2 hi = AutoPlayRules.ApplyAimError(Vector2.right, 1f);
+        Assert.AreEqual(AutoPlayRules.AimErrorDegrees, Vector2.Angle(Vector2.right, lo), 0.01f);
+        Assert.AreEqual(AutoPlayRules.AimErrorDegrees, Vector2.Angle(Vector2.right, hi), 0.01f);
+        Assert.Less(lo.y * hi.y, 0f, "um pra cada lado");
+    }
+    [Test] public void Aim_error_middle_roll_is_exact() =>
+        Assert.AreEqual(0f, Vector2.Angle(Vector2.right, AutoPlayRules.ApplyAimError(Vector2.right, 0.5f)), 0.01f);
 }

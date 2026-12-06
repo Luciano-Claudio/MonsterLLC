@@ -83,4 +83,59 @@ public static class AutoPlayRules
         }
         return best;
     }
+
+    public const float MaxLeadSeconds = 2f;   // 🔢 encontro mais longe que isso = atira direto
+    public const float AimErrorDegrees = 8f;  // 🔢 o tiro automático ainda erra (pedido do usuário: mira não perfeita)
+    public const float MageTurnDegreesPerSecond = 240f; // 🔢 mira do Mage gira como um mouse, sem pular
+
+    // Mira com antecipação: direção pra acertar um alvo em movimento (velocidade estimada) com um projétil reto.
+    // false = sem solução útil (alvo mais rápido que o projétil, ou encontro longe demais) -> atirar direto.
+    public static bool TryIntercept(Vector2 shooter, Vector2 target, Vector2 targetVelocity, float projectileSpeed, out Vector2 direction)
+    {
+        direction = Vector2.zero;
+        Vector2 d = target - shooter;
+        if (projectileSpeed <= 0f || d.sqrMagnitude < 0.0001f) return false;
+        float a = Vector2.Dot(targetVelocity, targetVelocity) - projectileSpeed * projectileSpeed;
+        float b = 2f * Vector2.Dot(d, targetVelocity);
+        float c = Vector2.Dot(d, d);
+        float t;
+        if (Mathf.Abs(a) < 0.0001f)
+        {
+            if (b >= 0f) return false;
+            t = -c / b;
+        }
+        else
+        {
+            float disc = b * b - 4f * a * c;
+            if (disc < 0f) return false;
+            float sq = Mathf.Sqrt(disc);
+            float t1 = (-b - sq) / (2f * a), t2 = (-b + sq) / (2f * a);
+            t = Mathf.Min(t1, t2);
+            if (t <= 0f) t = Mathf.Max(t1, t2);
+        }
+        if (t <= 0f || t > MaxLeadSeconds) return false;
+        direction = (d + targetVelocity * t).normalized;
+        return true;
+    }
+
+    // Gira 'current' até 'desired' no máximo maxDegrees (pelo lado mais curto).
+    public static Vector2 RotateToward(Vector2 current, Vector2 desired, float maxDegrees)
+    {
+        if (desired.sqrMagnitude < 0.0001f) return current;
+        if (current.sqrMagnitude < 0.0001f) return desired.normalized;
+        float angle = Vector2.SignedAngle(current, desired);
+        float step = Mathf.Clamp(angle, -maxDegrees, maxDegrees);
+        float rad = step * Mathf.Deg2Rad;
+        Vector2 c = current.normalized;
+        return new Vector2(c.x * Mathf.Cos(rad) - c.y * Mathf.Sin(rad), c.x * Mathf.Sin(rad) + c.y * Mathf.Cos(rad));
+    }
+
+    // Desvio humano: roll 0..1 vira -AimErrorDegrees..+AimErrorDegrees (0,5 = exato).
+    public static Vector2 ApplyAimError(Vector2 direction, float roll)
+    {
+        float deg = (roll * 2f - 1f) * AimErrorDegrees;
+        float rad = deg * Mathf.Deg2Rad;
+        Vector2 c = direction.normalized;
+        return new Vector2(c.x * Mathf.Cos(rad) - c.y * Mathf.Sin(rad), c.x * Mathf.Sin(rad) + c.y * Mathf.Cos(rad));
+    }
 }

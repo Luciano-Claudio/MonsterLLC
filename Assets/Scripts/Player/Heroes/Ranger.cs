@@ -422,7 +422,9 @@ public class Ranger : HeroController
         // Direção crua do mouse (não travada nas 8 direções) — só a pose do personagem e a
         // sprite da flecha (RangerArrow.Launch escolhe o sub-sprite mais próximo) ficam
         // presas nas 8 poses possíveis; a trajetória de voo em si mira exato.
-        Vector2 forward = RawAimDirection;
+        // Auto Play: recalcula no frame do disparo, com antecipação (onde o monstro vai estar) + desvio humano.
+        Vector2 forward = PrimaryFromAuto && AutoPlayOn && TryAutoLeadDirection(transform.position, arrowSpeed, out Vector2 lead)
+            ? lead : RawAimDirection;
         Vector2 lateral = new Vector2(-forward.y, forward.x);
 
         // #26 "Ataque Furtivo" / Direita #13 "Emboscada Perfeita" — bônus/crítico garantido
@@ -561,6 +563,14 @@ public class Ranger : HeroController
     // Auto Play — flecha vai até velocidade × duração (limitado à tela em AutoPlayRules.CapRange);
     // Camuflagem só com HP baixo e monstro colado (no modo clássico ela prende o herói parado).
     protected override float AutoPlayPrimaryRange => arrowSpeed * arrowLifetime;
+    // Pose do arco já mira com antecipação (a flecha recalcula no disparo).
+    protected override Vector2 AutoPlayAimPoint()
+    {
+        Vector2 pos = transform.position;
+        Vector2 target = AutoTargetPosition;
+        return AutoPlayRules.TryIntercept(pos, target, AutoTargetVelocity, arrowSpeed, out Vector2 dir)
+            ? pos + dir * (target - pos).magnitude : target;
+    }
     protected override bool ShiftUsesAim => false; // Camuflagem não mira
     protected override bool AutoPlayWantsShift() => AutoPlayRules.RangerWantsCamouflage(HealthFraction, autoScan.CloseCount);
 

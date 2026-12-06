@@ -984,7 +984,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // o Cleric (primeiro herói cujo clique pode "não fazer nada" por falta de alvo no
         // raio) gastava o cooldown inteiro num clique que nem chegou a lançar o projétil.
         RunAutoPlayAbilities(); // Auto Play: Ultimate/Shift antes do primário (HeroController.AutoPlay.cs)
-        if (IsAttackHeld) TryPrimaryAttack(); // segurando o botão OU Auto Play com monstro no alcance
+        // Segurando o botão OU Auto Play com monstro no alcance; guarda quem disparou (mira inteligente só no automático).
+        if (IsAttackHeld && TryPrimaryAttack()) PrimaryFromAuto = !(attackHeld && !attackPressedOnUi);
 
         bool wantsToMove = moveInput.sqrMagnitude > 0.0001f;
         if (animator != null) animator.SetBool("IsMoving", wantsToMove);
