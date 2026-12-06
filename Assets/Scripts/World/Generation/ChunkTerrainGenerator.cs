@@ -115,6 +115,10 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // o anel ao redor pacea em vários frames. A tela sumia bem antes desse anel terminar,
     // deixando alguns quadros de chunk preto/não gerado visíveis. Verdadeiro só quando TODO
     // chunk que o ChunkStreamer já considera ativo terminou de pintar de verdade.
+    // Com a tela de loading na frente (anel inicial de chunks), gera bem mais por frame: não há jogo pra travar.
+    private static bool LoadingVisible => LoadingScreenUI.Instance != null && LoadingScreenUI.Instance.IsShowing;
+    private float CurrentBudgetMs => StreamingBudget.MsPerFrame(LoadingVisible, streamingMsBudgetPerFrame);
+
     public bool IsInitialAreaReady
     {
         get
@@ -1078,7 +1082,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
             {
                 ProcessCell(originX, originY, size, x, y);
 
-                if (paced && stopwatch.Elapsed.TotalMilliseconds >= streamingMsBudgetPerFrame)
+                if (paced && stopwatch.Elapsed.TotalMilliseconds >= CurrentBudgetMs)
                 {
                     yield return null;
                     stopwatch.Restart();
@@ -1114,27 +1118,27 @@ public class ChunkTerrainGenerator : MonoBehaviour
         {
             if (tierBaseTilemaps[g] == null) continue;
             tierBaseTilemaps[g].SetTilesBlock(bounds, tierBaseBuffer[g]);
-            yield return null; // 1 SetTilesBlock por frame
+            if (!LoadingVisible) yield return null; // 1 SetTilesBlock por frame (na tela de loading, tudo seguido)
         }
         if (patchesTilemap != null)
         {
             patchesTilemap.SetTilesBlock(bounds, patchesBuffer);
-            yield return null;
+            if (!LoadingVisible) yield return null;
         }
         if (nestedTilemap != null)
         {
             nestedTilemap.SetTilesBlock(bounds, nestedBuffer);
-            yield return null;
+            if (!LoadingVisible) yield return null;
         }
         if (baseVariantTilemap != null)
         {
             baseVariantTilemap.SetTilesBlock(bounds, variantBuffer);
-            yield return null;
+            if (!LoadingVisible) yield return null;
         }
         if (hazardCollisionTilemap != null)
         {
             hazardCollisionTilemap.SetTilesBlock(bounds, hazardBuffer);
-            yield return null;
+            if (!LoadingVisible) yield return null;
         }
 
         yield return StartCoroutine(SpawnPropsCore(coord, originX, originY, size, actualDay, paced: true));
@@ -1328,7 +1332,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
                     placedPropFootprintsThisChunk.Add((pos, halfExtent));
                 }
 
-                if (paced && stopwatch.Elapsed.TotalMilliseconds >= streamingMsBudgetPerFrame)
+                if (paced && stopwatch.Elapsed.TotalMilliseconds >= CurrentBudgetMs)
                 {
                     yield return null;
                     stopwatch.Restart();

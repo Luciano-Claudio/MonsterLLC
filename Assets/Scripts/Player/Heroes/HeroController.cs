@@ -301,7 +301,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
 
     // Mage (Chama Eterna, perk) — precisa saber se o jogador ainda está segurando o botão de
     // ataque pra decidir se recasta na hora ou deixa a ação terminar de vez.
-    protected bool IsAttackHeld => attackHeld;
+    // Auto-ataque ligado (Settings > Display) conta como botão segurado: mesma cadência, mesma mira.
+    protected bool IsAttackHeld => DisplayRules.WantsPrimaryAttack(attackHeld, DisplaySettings.GetInt(DisplayOption.AutoAttack) == 1);
 
     // Rede de segurança — se o Animation Event de fim do "die" nunca disparar (clipe sem o
     // evento configurado), força o respawn depois desse tempo em vez de travar o herói pra
@@ -940,7 +941,7 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // ShouldConsumeCooldownOnAttack() vem ANTES do TryConsume() de propósito — sem isso,
         // o Cleric (primeiro herói cujo clique pode "não fazer nada" por falta de alvo no
         // raio) gastava o cooldown inteiro num clique que nem chegou a lançar o projétil.
-        if (attackHeld) TryPrimaryAttack();
+        if (IsAttackHeld) TryPrimaryAttack(); // segurando o botão OU auto-ataque ligado
 
         bool wantsToMove = moveInput.sqrMagnitude > 0.0001f;
         if (animator != null) animator.SetBool("IsMoving", wantsToMove);
