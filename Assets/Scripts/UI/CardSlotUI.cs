@@ -14,11 +14,11 @@ public class CardSlotUI : MonoBehaviour
     [SerializeField] private TMP_Text kindLabel;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text description;
-    [Tooltip("Opcional: nível que a carta vai ter se escolhida.")]
+    [Tooltip("Opcional: selo de nível — NEW (carta que você ainda não tem) ou \"Lv 2 → 3\" (BuildView).")]
     [SerializeField] private TMP_Text level;
     [SerializeField] private Button button;
-    [Tooltip("Formato do nível. {0} = nível depois de escolher, {1} = nível máximo.")]
-    [SerializeField] private string levelFormat = "Nv {0}/{1}";
+    [SerializeField] private Color newColor = new Color(0.95f, 0.79f, 0.3f); // 🔢 dourado do NEW
+    [SerializeField] private Color levelColor = Color.white;
 
     private CardDefinition card;
     private Action<CardDefinition> onClick;
@@ -46,7 +46,11 @@ public class CardSlotUI : MonoBehaviour
         if (nameText != null) nameText.text = definition.title;
         // {0} = ganho do próximo nível; {1} = vida do item por nível (etapa 3).
         if (description != null) description.text = string.Format(definition.description ?? "", ValueText(definition, currentLevel), $"{definition.healthPerLevel * 100f:0.#}%");
-        if (level != null) level.text = string.Format(levelFormat, currentLevel + 1, definition.maxLevel);
+        if (level != null)
+        {
+            level.text = BuildView.OfferLevelText(currentLevel, definition.maxLevel);
+            level.color = currentLevel <= 0 ? newColor : levelColor;
+        }
         if (button != null)
         {
             button.onClick.RemoveListener(Click);
