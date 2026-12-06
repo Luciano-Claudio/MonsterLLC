@@ -102,7 +102,7 @@ public class BossEncounterCameraController : MonoBehaviour
     private IEnumerator PlayBossRevealSequence(IReadOnlyList<Transform> bosses)
     {
         revealInProgress = true;
-        TimeManager.Instance?.PauseBy(this);
+        TimeManager.Instance?.PauseBy(this, forced: true);
 
         var active = revealCamA;
         var idle = revealCamB;

@@ -320,10 +320,7 @@ public class Ranger : HeroController
             }
 
             camouflageElapsed += Time.deltaTime;
-            // #25 "Veterano de Guerra" — a janela de efeitos dura 30% menos nesse modo.
-            float maxDuration = (veteranoDeGuerraEnabled ? secondaryAbilityMaxDuration * 0.7f : secondaryAbilityMaxDuration)
-                * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // etapa 4 — carta de duração da camuflagem
-            if (camouflageElapsed >= maxDuration) EndCamouflage();
+            if (camouflageElapsed >= CamouflageMaxDuration) EndCamouflage();
         }
 
         // #29 "Segunda Rajada" — dispara a 2ª rodada de 8 facas sozinha, sem novo input nem
@@ -423,7 +420,7 @@ public class Ranger : HeroController
         // sprite da flecha (RangerArrow.Launch escolhe o sub-sprite mais próximo) ficam
         // presas nas 8 poses possíveis; a trajetória de voo em si mira exato.
         // Auto Play: recalcula no frame do disparo, com antecipação (onde o monstro vai estar) + desvio humano.
-        Vector2 forward = PrimaryFromAuto && AutoPlayOn && TryAutoLeadDirection(transform.position, arrowSpeed, out Vector2 lead)
+        Vector2 forward = PrimaryFromAuto && AutoAttackOn && TryAutoLeadDirection(transform.position, arrowSpeed, out Vector2 lead)
             ? lead : RawAimDirection;
         Vector2 lateral = new Vector2(-forward.y, forward.x);
 
@@ -706,6 +703,37 @@ public class Ranger : HeroController
         // Event logo abaixo).
         if (animator != null) animator.speed = transitionSpeedMultiplier;
         AnimatorTrigger("SecondaryAbilityEndTrigger");
+    }
+
+    // #25 "Veterano de Guerra" — a janela de efeitos dura 30% menos nesse modo.
+    private float CamouflageMaxDuration =>
+        (veteranoDeGuerraEnabled ? secondaryAbilityMaxDuration * 0.7f : secondaryAbilityMaxDuration)
+        * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // etapa 4 — carta de duração da camuflagem
+
+    // Camuflagem CLÁSSICA só termina pelo AnimationCamouflageEndEvent (ver HeroController.SecondaryEndsByAnimation).
+    // O Veterano termina por tempo (EndCamouflage no Update), então não precisa da rede.
+    private const float CamouflageClipsMargin = 3f; // 🔢 folga pros clipes de esconder + reaparecer
+    protected override bool SecondaryEndsByAnimation => !veteranoDeGuerraEnabled;
+    protected override float SecondaryAbilityMaxTrip => CamouflageMaxDuration + CamouflageClipsMargin;
+
+    // Prisão (teia/gelo) no meio da camuflagem, ou a animação de fim que nunca chegou: sai da
+    // camuflagem na hora, sem os bônus de "sair do disfarce" (não foi uma saída de verdade).
+    protected override void InterruptSecondaryAbility(bool byTrap)
+    {
+        isCamouflaged = false;
+        isAttacking = false;
+        isAttackingForCamouflage = false;
+        isUsingSecondaryAbility = false;
+        untargetableGraceRemaining = 0f;
+        IsPlayerUntargetable = false;
+        if (animator == null) return;
+        animator.speed = 1f; // #20 — a fase acelerada pode ter sido cortada no meio
+        // Gatilho armado e não consumido dispararia sozinho no próximo Shift (cortaria a camuflagem nova).
+        animator.ResetTrigger("SecondaryAbilityTrigger");
+        animator.ResetTrigger("SecondaryAbilityEndTrigger");
+        // Rede de tempo (sem Prisão): se o Animator ficou parado no "escondido", manda reaparecer.
+        if (!byTrap && animator.GetCurrentAnimatorStateInfo(0).IsName("shift_during"))
+            animator.SetTrigger("SecondaryAbilityEndTrigger");
     }
 
     // Animation Event, no fim do clipe de "reaparecendo" — só existe no modo clássico.

@@ -12,24 +12,48 @@ public class TimeManager : MonoBehaviour
 
     private static readonly object LegacyOwner = new object();
     private readonly HashSet<object> owners = new();
+    // Alguma pausa FORÇADA pelo jogo desde a última volta (ver ResumeGrace).
+    private bool forcedSinceResume;
 
     public bool IsPaused => owners.Count > 0;
 
-    private void Awake() => Instance = this;
+    private void Awake()
+    {
+        Instance = this;
+        ResumeGrace.Reset();
+    }
+
+    // Conta só com o jogo rodando — pausa de novo no meio da proteção congela o tempo dela.
+    private void Update()
+    {
+        if (!IsPaused) ResumeGrace.Tick(Time.deltaTime);
+    }
 
     public void Pause() => PauseBy(LegacyOwner);
     public void Resume() => ResumeBy(LegacyOwner);
 
-    public void PauseBy(object owner)
+    // forced: pausa que o JOGO impõe (cartas, especialização, câmera do chefe). Ao fim da última
+    // pausa, se alguma foi forçada, começa a proteção da volta (ResumeGrace). Esc/Bag: forced = false.
+    public void PauseBy(object owner, bool forced = false)
     {
-        if (owner != null) owners.Add(owner);
+        if (owner == null) return;
+        owners.Add(owner);
+        if (forced) forcedSinceResume = true;
     }
 
     public void ResumeBy(object owner)
     {
-        if (owner != null) owners.Remove(owner);
+        if (owner == null || !owners.Remove(owner)) return;
+        if (owners.Count > 0 || !forcedSinceResume) return;
+        forcedSinceResume = false;
+        ResumeGrace.Begin();
     }
 
     // Saída da run (menu): nenhuma pausa sobrevive.
-    public void ResumeAll() => owners.Clear();
+    public void ResumeAll()
+    {
+        owners.Clear();
+        forcedSinceResume = false;
+        ResumeGrace.Reset();
+    }
 }

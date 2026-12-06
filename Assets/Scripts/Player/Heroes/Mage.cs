@@ -663,7 +663,37 @@ public class Mage : HeroController
             foreach (var enemy in targets) enemy.TakeDamage(landingDamage, isDirectPlayerHit: false);
         }
 
+        // Preso (teia/gelo) durante o voo: o Animator está no Trapped e o teleport_end não toca —
+        // sem o evento de fim, o Shift (imunidade) nunca acabaria. Encerra aqui, já reaparecido.
+        if (isTrapped)
+        {
+            isAttacking = false;
+            isUsingSecondaryAbility = false;
+            return;
+        }
         AnimatorTrigger("TeleportArriveTrigger");
+    }
+
+    // Teleporte só termina pelo AnimationTeleportEndEvent (ver HeroController.SecondaryEndsByAnimation).
+    private const float TeleportClipsMargin = 4f; // 🔢 folga pros clipes de sumir + reaparecer
+    protected override bool SecondaryEndsByAnimation => true;
+    protected override float SecondaryAbilityMaxTrip =>
+        TeleportClipsMargin + secondaryAbilityMaxRange / Mathf.Max(1f, teleportProjectileSpeed);
+
+    // Prisão no meio do teleporte, ou a animação de fim que nunca chegou. Preso com o projétil ainda
+    // voando: deixa ele pousar (OnTeleportProjectileArrived encerra o Shift, ver lá). Fora isso,
+    // reaparece onde está e encerra na hora.
+    protected override void InterruptSecondaryAbility(bool byTrap)
+    {
+        if (byTrap && isTeleporting) return;
+        if (isTeleporting)
+        {
+            isTeleporting = false;
+            if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = true;
+        }
+        isAttacking = false;
+        isUsingSecondaryAbility = false;
+        if (animator != null) animator.ResetTrigger("TeleportArriveTrigger");
     }
 
     // Animation Event, no fim do clipe "teleport_end".

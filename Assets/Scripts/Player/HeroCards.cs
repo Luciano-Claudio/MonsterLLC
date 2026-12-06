@@ -161,7 +161,7 @@ public class HeroCards : MonoBehaviour
             }
 
             OfferOpen = true;
-            if (TimeManager.Instance != null) TimeManager.Instance.PauseBy(this);
+            if (TimeManager.Instance != null) TimeManager.Instance.PauseBy(this, forced: true);
             screen.Show(this);
             OfferReady?.Invoke(currentOffer);
             return;

@@ -305,7 +305,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Mage (Chama Eterna, perk) — precisa saber se o jogador ainda está segurando o botão de
     // ataque pra decidir se recasta na hora ou deixa a ação terminar de vez.
     // Auto Play ligado conta como botão segurado, mas só com monstro no alcance (HeroController.AutoPlay.cs).
-    protected bool IsAttackHeld => AutoPlayRules.WantsPrimary(attackHeld && !attackPressedOnUi, AutoPlayOn && !autoAbilityPending, AutoEnemyInPrimaryRange);
+    protected bool IsAttackHeld => AutoPlayRules.WantsPrimary(attackHeld && !attackPressedOnUi, AutoAttackOn && !autoAbilityPending, AutoEnemyInPrimaryRange);
 
     private void UpdateAttackPressOverUi()
     {
@@ -438,6 +438,32 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     protected bool isUsingSecondaryAbility;
     // Etapa 4 do polimento visual: HeroActionFx lê pra arrancada e o fantasma do Shift.
     public bool IsUsingSecondaryAbility => isUsingSecondaryAbility;
+
+    // Shift que só termina por Animation Event (camuflagem do Ranger, teleporte do Mage): se a cadeia
+    // de animação for cortada, o evento de fim nunca chega e o herói ficava "no Shift" pra sempre:
+    // imune a dano, ignorado pelos monstros e sem cooldown. Bug real (alpha, 2026-12-06): a teia/gelo
+    // do chefe prende o Ranger camuflado, o Animator pula pro Trapped pelo Any State e volta pro idle.
+    // Esses heróis dizem SecondaryEndsByAnimation e sabem se encerrar (InterruptSecondaryAbility):
+    // a Prisão encerra na hora, e o teto de tempo (SecondaryAbilityMaxTrip) cobre qualquer outro
+    // caminho que corte a animação. Heróis com Shift por tempo (Fúria do Barbarian) não entram nisso.
+    protected virtual bool SecondaryEndsByAnimation => false;
+    protected virtual float SecondaryAbilityMaxTrip => float.PositiveInfinity;
+    protected virtual void InterruptSecondaryAbility(bool byTrap)
+    {
+        isAttacking = false;
+        isUsingSecondaryAbility = false;
+    }
+    private float secondaryTripElapsed;
+
+    private void TickSecondaryTripNet(float dt)
+    {
+        if (!isUsingSecondaryAbility || !SecondaryEndsByAnimation) { secondaryTripElapsed = 0f; return; }
+        secondaryTripElapsed += dt;
+        if (secondaryTripElapsed < SecondaryAbilityMaxTrip) return;
+        Debug.LogWarning($"[{GetType().Name}] Shift passou de {SecondaryAbilityMaxTrip:0.#}s sem o Animation Event de fim — encerrando à força.");
+        secondaryTripElapsed = 0f;
+        InterruptSecondaryAbility(byTrap: false);
+    }
 
     // Exposição controlada dos 2 AttackCooldown privados pra perks bespoke de cooldown (Esquerda
     // #21-22/Direita #13-16/#23/#26/#29 do Barbarian) — nenhum herói precisa saber que existe um
@@ -896,6 +922,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // configurado. Checado antes do "if (isDead)" de propósito: morrer no meio da
         // habilidade também zera isUsingSecondaryAbility (OnDeath), e não queremos perder essa
         // transição só porque o resto do Update() retorna cedo nesse frame.
+        TickSecondaryTripNet(Time.deltaTime);
         if (wasUsingSecondaryAbility && !isUsingSecondaryAbility) secondaryAbilityCooldown.Start();
         wasUsingSecondaryAbility = isUsingSecondaryAbility;
 
@@ -903,6 +930,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         wasAttackResolving = isAttackResolving;
 
         UpdateDamageFlash();
+        UpdateResumeGraceBlink();
         UpdateGoldStatus();
         if (!isDead) UpdateHpRegen();
         UpdateAutoPlayScan();
@@ -1298,6 +1326,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             isReactingToDamage = false;
             damageSpeedMultiplier = 1f;
             if (animator != null) animator.SetFloat("DamageSpeedMultiplier", 1f);
+            // O Trapped corta a animação do Shift (Any State) — sem isto o evento de fim nunca chegava.
+            if (isUsingSecondaryAbility && SecondaryEndsByAnimation) InterruptSecondaryAbility(byTrap: true);
         }
         if (animator != null) animator.SetBool("IsTrapped", trapped);
     }
@@ -1317,7 +1347,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // um no-op ANTES de decidir aplicar um Efeito Nocivo (ex.: Fire) junto — sem isso, o
     // Efeito Nocivo "colava" mesmo com o dano bloqueado pela imunidade (Cambalhota do Rogue,
     // Owl do Druid, etc.), já que TakeDamage() não devolvia nenhum sinal de "bloqueei".
-    public bool IsCurrentlyDamageImmune => isDead || IsDamageImmune;
+    public bool IsCurrentlyDamageImmune => isDead || IsDamageImmune || ResumeGrace.HeroImmune;
 
     // `isDirectPlayerHit` não é usado aqui (só EnemyController se importa) — existe só pra
     // bater com a assinatura de IDamageable (ver comentário lá).
@@ -1332,6 +1362,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // duplicado — o EasyTransition não suporta duas transições concorrentes).
         if (isDead) return;
         if (IsDamageImmune) return;
+        if (ResumeGrace.HeroImmune) return; // volta de pausa forçada (cartas/chefe): 2 s pra se situar
         if (CardRunState.EmberInvulnerableRemaining > 0f) return; // catálogo de cartas — Last Ember
 
         // Catálogo de cartas — Dangerous Bargain: +15% de dano recebido.
@@ -1596,6 +1627,22 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     // Timer manual em vez de Coroutine — Coroutine não respeita GameplayGate (Sprint 13):
     // o flash continuaria contando e revertendo a cor durante a pausa.
+    // Pisca enquanto dura a proteção da volta de pausa (ResumeGrace) — só o alfa, pra não brigar
+    // com a cor do flash de dano.
+    private const float ResumeBlinkPeriod = 0.2f; // 🔢
+    private bool resumeBlinking;
+
+    private void UpdateResumeGraceBlink()
+    {
+        if (spriteRenderer == null) return;
+        bool blink = ResumeGrace.HeroImmune && Instance == this;
+        if (!blink && !resumeBlinking) return;
+        resumeBlinking = blink;
+        var c = spriteRenderer.color;
+        c.a = blink && Mathf.Repeat(ResumeGrace.HeroImmuneRemaining, ResumeBlinkPeriod) < ResumeBlinkPeriod * 0.5f ? 0.35f : spriteOriginalColor.a;
+        spriteRenderer.color = c;
+    }
+
     private void UpdateDamageFlash()
     {
         if (damageFlashTimer <= 0f) return;

@@ -6,7 +6,12 @@ using UnityEngine;
 // cada herói (regras em AutoPlayRules). O jogador só anda. Desligada, tudo manual como antes.
 public abstract partial class HeroController
 {
-    public static bool AutoPlayOn => DisplaySettings.GetInt(DisplayOption.AutoPlay) == 1;
+    // 3 toggles (alpha, 2026-12-06): cada habilidade automática liga sozinha. A varredura de inimigos
+    // roda se QUALQUER um estiver ligado; a mira da IA só com o ataque automático (desligado = mouse).
+    public static bool AutoAttackOn => DisplaySettings.GetInt(DisplayOption.AutoAttack) == 1;
+    public static bool AutoUltimateOn => DisplaySettings.GetInt(DisplayOption.AutoUltimate) == 1;
+    public static bool AutoShiftOn => DisplaySettings.GetInt(DisplayOption.AutoShift) == 1;
+    public static bool AutoPlayOn => AutoAttackOn || AutoUltimateOn || AutoShiftOn;
 
     // Resultado da última varredura (10x por segundo, ver AutoPlayRules.ScanInterval).
     protected struct AutoPlayScan
@@ -142,7 +147,7 @@ public abstract partial class HeroController
             if (shiftAutoAim.sqrMagnitude > 0.0001f) ApplyAim(shiftAutoAim); // trava: nunca o mouse
             return true;
         }
-        if (!AutoPlayOn) return false;
+        if (!AutoAttackOn) return false;
         Vector2 pos = transform.position;
         Vector2 desired;
         if (autoScan.HasTarget) desired = AutoPlayAimPoint() - pos;
@@ -161,9 +166,9 @@ public abstract partial class HeroController
         autoAbilityPending = false;
         if (!AutoPlayOn || isTrapped) return;
 
-        bool wantsUlt = UltimateEnergyReady && !IsUltimateActive
+        bool wantsUlt = AutoUltimateOn && UltimateEnergyReady && !IsUltimateActive
             && AutoPlayRules.ShouldUseUltimate(autoScan.UltCount, autoScan.BossNear);
-        bool wantsShift = !wantsUlt && !isUsingSecondaryAbility && secondaryAbilityCooldown.IsReady && AutoPlayWantsShift();
+        bool wantsShift = AutoShiftOn && !wantsUlt && !isUsingSecondaryAbility && secondaryAbilityCooldown.IsReady && AutoPlayWantsShift();
         if (!wantsUlt && !wantsShift) return;
 
         if (isAttacking) { autoAbilityPending = true; return; } // espera o golpe atual acabar

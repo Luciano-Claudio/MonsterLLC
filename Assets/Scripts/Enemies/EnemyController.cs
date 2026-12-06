@@ -652,7 +652,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     protected virtual void Update()
     {
-        bool shouldSimulate = GameplayGate.IsActive;
+        // Volta de pausa forçada: os monstros ficam parados mais 1 s, igual a uma pausa (ResumeGrace).
+        bool shouldSimulate = GameplayGate.IsActive && !ResumeGrace.MonstersFrozen;
         if (shouldSimulate != aiSimulating)
         {
             aiSimulating = shouldSimulate;

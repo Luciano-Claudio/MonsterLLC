@@ -2,12 +2,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Toggle do Auto Play no painel de Skills (durante a partida). Liga/desliga DisplayOption.AutoPlay,
-// que o HeroController lê a cada frame — vale na hora e fica salvo entre partidas.
+// Toggles do Auto Play no painel de Skills (durante a partida): um por habilidade (Ataque, Ult, Shift —
+// campo option). O HeroController lê a cada frame, então vale na hora; sempre começa ligado ao abrir o jogo.
 [RequireComponent(typeof(Toggle))]
 public class AutoPlayToggle : MonoBehaviour
 {
+    [SerializeField] private DisplayOption option = DisplayOption.AutoAttack;
     [SerializeField] private TMP_Text label; // "On"/"Off" — vazio = procura o filho "Label"
+    // false = o Label mostra o nome fixo da habilidade ("Ataque"/"Ult"/"Shift") e o estado fica só no check.
+    [SerializeField] private bool showOnOff = true;
     private Toggle toggle;
 
     private void Awake()
@@ -31,19 +34,19 @@ public class AutoPlayToggle : MonoBehaviour
 
     private void OnChanged(bool on)
     {
-        DisplaySettings.Set(DisplayOption.AutoPlay, on ? 1f : 0f);
+        DisplaySettings.Set(option, on ? 1f : 0f);
         SetLabel(on);
     }
 
     private void Refresh()
     {
-        bool on = DisplaySettings.GetInt(DisplayOption.AutoPlay) == 1;
+        bool on = DisplaySettings.GetInt(option) == 1;
         toggle.SetIsOnWithoutNotify(on);
         SetLabel(on);
     }
 
     private void SetLabel(bool on)
     {
-        if (label != null) label.text = AutoPlayRules.ToggleLabel(on);
+        if (showOnOff && label != null) label.text = AutoPlayRules.ToggleLabel(on);
     }
 }

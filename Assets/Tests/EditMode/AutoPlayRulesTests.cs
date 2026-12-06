@@ -60,11 +60,17 @@ public class AutoPlayRulesTests
         Assert.AreEqual(Vector2.up, AutoPlayRules.EscapeDirection(Vector2.one, Vector2.one, Vector2.up));
 
     [Test] public void Auto_play_is_on_by_default() => Assert.AreEqual(1f, DisplayRules.AutoPlayDefault);
-    [Test] public void Auto_play_clamps_to_on_off()
+    // 3 toggles (alpha, 2026-12-06): Ataque, Ult e Shift automáticos, cada um liga/desliga sozinho.
+    static readonly DisplayOption[] AutoToggles = { DisplayOption.AutoAttack, DisplayOption.AutoUltimate, DisplayOption.AutoShift };
+
+    [Test] public void Auto_toggles_clamp_to_on_off()
     {
-        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoPlay, 0.7f));
-        Assert.AreEqual(0f, DisplaySettings.Clamp(DisplayOption.AutoPlay, 0.2f));
-        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoPlay, float.NaN), "valor inválido = padrão (ligado)");
+        foreach (var o in AutoToggles)
+        {
+            Assert.AreEqual(1f, DisplaySettings.Clamp(o, 0.7f), o.ToString());
+            Assert.AreEqual(0f, DisplaySettings.Clamp(o, 0.2f), o.ToString());
+            Assert.AreEqual(1f, DisplaySettings.Clamp(o, float.NaN), o + ": valor inválido = padrão (ligado)");
+        }
     }
 
     // Teleporte do Mage: entre 16 pontos no alcance máximo, o que tem MENOS monstros em volta.
@@ -94,10 +100,13 @@ public class AutoPlayRulesTests
     [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));
 
     // Auto Play sempre começa ligado ao abrir o jogo (o toggle só vale pra sessão atual).
-    [Test] public void Auto_play_is_session_only() => Assert.IsTrue(DisplayRules.IsSessionOnly(DisplayOption.AutoPlay));
+    [Test] public void Auto_toggles_are_session_only()
+    {
+        foreach (var o in AutoToggles) Assert.IsTrue(DisplayRules.IsSessionOnly(o), o.ToString());
+    }
     [Test] public void Display_options_are_still_saved() => Assert.IsFalse(DisplayRules.IsSessionOnly(DisplayOption.Zoom));
     [Test] public void Session_option_ignores_the_saved_value() =>
-        Assert.AreEqual(1f, DisplayRules.InitialValue(DisplayOption.AutoPlay, saved: 0f, fallback: DisplayRules.AutoPlayDefault));
+        Assert.AreEqual(1f, DisplayRules.InitialValue(DisplayOption.AutoShift, saved: 0f, fallback: DisplayRules.AutoPlayDefault));
     [Test] public void Saved_option_uses_the_saved_value() =>
         Assert.AreEqual(2f, DisplayRules.InitialValue(DisplayOption.Zoom, saved: 2f, fallback: 1f));
 

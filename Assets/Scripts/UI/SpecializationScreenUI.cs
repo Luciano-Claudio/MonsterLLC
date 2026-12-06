@@ -80,7 +80,7 @@ public class SpecializationScreenUI : MonoBehaviour
         for (int i = 0; i < buttons.Length && i < options.Count; i++) Bind(i, options[i]);
 
         root.SetActive(true);
-        if (TimeManager.Instance != null) { TimeManager.Instance.PauseBy(this); pausedByMe = true; }
+        if (TimeManager.Instance != null) { TimeManager.Instance.PauseBy(this, forced: true); pausedByMe = true; }
     }
 
     private void Bind(int i, SpecializationDefinition spec)
