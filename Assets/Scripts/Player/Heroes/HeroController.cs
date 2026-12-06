@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class HeroController : MonoBehaviour, IDamageable
+public abstract partial class HeroController : MonoBehaviour, IDamageable
 {
     // Mesmo problema/mesma solução de EnemyController.CollectDistinct, só que pro lado do
     // herói: desde que o herói ganhou um 2º Collider2D (ProjectileHitbox, trigger, além do
@@ -298,11 +298,47 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     // tempo suficiente pra chegar perto, principalmente com knockback aplicado a cada hit.
     private AttackCooldown attackCooldown;
     private bool attackHeld;
+    // Clique que começou em cima da UI (UiClickGuard) — vale até soltar o botão. A checagem acontece no
+    // Update (não no callback do Input System, onde IsPointerOverGameObject não é confiável).
+    private bool attackPressCheckPending, attackPressedWithPointer, attackPressedOnUi;
 
     // Mage (Chama Eterna, perk) — precisa saber se o jogador ainda está segurando o botão de
     // ataque pra decidir se recasta na hora ou deixa a ação terminar de vez.
-    // Auto-ataque ligado (Settings > Display) conta como botão segurado: mesma cadência, mesma mira.
-    protected bool IsAttackHeld => DisplayRules.WantsPrimaryAttack(attackHeld, DisplaySettings.GetInt(DisplayOption.AutoAttack) == 1);
+    // Auto Play ligado conta como botão segurado, mas só com monstro no alcance (HeroController.AutoPlay.cs).
+    protected bool IsAttackHeld => AutoPlayRules.WantsPrimary(attackHeld && !attackPressedOnUi, AutoPlayOn && !autoAbilityPending, AutoEnemyInPrimaryRange);
+
+    private void UpdateAttackPressOverUi()
+    {
+        if (!attackPressCheckPending) return;
+        attackPressCheckPending = false;
+        attackPressedOnUi = UiClickGuard.BlocksGameplay(attackPressedWithPointer, attackPressedWithPointer && PointerOverVisibleUi());
+    }
+
+    // Não usa EventSystem.IsPointerOverGameObject(): ele conta qualquer Graphic com Raycast Target, inclusive
+    // painel transparente do tamanho da tela — aí todo clique virava "na UI" e o herói nunca atacava.
+    private static readonly System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult> uiHits =
+        new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>(16);
+
+    private static bool PointerOverVisibleUi()
+    {
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        var pointer = UnityEngine.InputSystem.Pointer.current;
+        if (es == null || pointer == null) return false;
+        var data = new UnityEngine.EventSystems.PointerEventData(es) { position = pointer.position.ReadValue() };
+        uiHits.Clear();
+        es.RaycastAll(data, uiHits);
+        for (int i = 0; i < uiHits.Count; i++)
+        {
+            if (!(uiHits[i].module is UnityEngine.UI.GraphicRaycaster)) continue; // só UI, nunca o mundo
+            var go = uiHits[i].gameObject;
+            var selectable = go.GetComponentInParent<UnityEngine.UI.Selectable>();
+            bool interactive = selectable != null && selectable.IsInteractable();
+            var graphic = go.GetComponent<UnityEngine.UI.Graphic>();
+            float alpha = graphic != null ? graphic.color.a * graphic.canvasRenderer.GetInheritedAlpha() : 0f;
+            if (UiClickGuard.CountsAsUi(interactive, alpha)) return true;
+        }
+        return false;
+    }
 
     // Rede de segurança — se o Animation Event de fim do "die" nunca disparar (clipe sem o
     // evento configurado), força o respawn depois desse tempo em vez de travar o herói pra
@@ -699,8 +735,12 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // Segurar o botão continua atacando sozinho, respeitando o cooldown — mesmo padrão
         // do movimento (bool guardado aqui, lido/consumido todo frame no Update()). O clique
         // único vira só o caso onde attackHeld fica true por 1 frame só.
-        controls.Gameplay.Attack.performed += ctx => attackHeld = true;
-        controls.Gameplay.Attack.canceled += ctx => attackHeld = false;
+        controls.Gameplay.Attack.performed += ctx =>
+        {
+            if (!attackHeld) { attackPressCheckPending = true; attackPressedWithPointer = ctx.control.device is UnityEngine.InputSystem.Pointer; }
+            attackHeld = true;
+        };
+        controls.Gameplay.Attack.canceled += ctx => { attackHeld = false; attackPressedOnUi = false; };
         controls.Gameplay.Ultimate.performed += ctx => { if (GameplayGate.IsActive && !isDead && !isTrapped) TryUseUltimate(); };
         // Shift: se já está usando, tenta cancelar (só faz efeito em habilidade cancelável —
         // CancelSecondaryAbility() default não faz nada); senão, tenta usar (respeitando
@@ -865,6 +905,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         UpdateDamageFlash();
         UpdateGoldStatus();
         if (!isDead) UpdateHpRegen();
+        UpdateAutoPlayScan();
+        UpdateAttackPressOverUi();
         UpdateAimFromInput();
         if (AutoFlipBodyCollider) ApplyBodyColliderFlip();
 
@@ -941,7 +983,8 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // ShouldConsumeCooldownOnAttack() vem ANTES do TryConsume() de propósito — sem isso,
         // o Cleric (primeiro herói cujo clique pode "não fazer nada" por falta de alvo no
         // raio) gastava o cooldown inteiro num clique que nem chegou a lançar o projétil.
-        if (IsAttackHeld) TryPrimaryAttack(); // segurando o botão OU auto-ataque ligado
+        RunAutoPlayAbilities(); // Auto Play: Ultimate/Shift antes do primário (HeroController.AutoPlay.cs)
+        if (IsAttackHeld) TryPrimaryAttack(); // segurando o botão OU Auto Play com monstro no alcance
 
         bool wantsToMove = moveInput.sqrMagnitude > 0.0001f;
         if (animator != null) animator.SetBool("IsMoving", wantsToMove);
@@ -1016,6 +1059,13 @@ public abstract class HeroController : MonoBehaviour, IDamageable
     private bool aimWithGamepad;
 
     private void UpdateAimFromInput()
+    {
+        if (TryAutoAim()) return;
+        ReadPlayerAim();
+    }
+
+    // Mira do jogador (mouse/analógico), sem passar pelo Auto Play — usada também pelo Shift apertado à mão.
+    private void ReadPlayerAim()
     {
         var mouse = UnityEngine.InputSystem.Mouse.current;
         var pad = UnityEngine.InputSystem.Gamepad.current;
@@ -1168,7 +1218,15 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         return true;
     }
 
-    public void TryUseUltimate()
+    private bool UltimateEnergyReady =>
+        EnergySystem.IsReady(stats.energy, stats.maxEnergy * UltimateChargeRequiredMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Cooldown));
+
+    // Botão/tecla do jogador (input e SkillsHUDUI) — mira com o mouse/analógico, mesmo com Auto Play.
+    public void TryUseUltimate() => TryUseUltimate(AbilitySource.Player, Vector2.zero);
+
+    // Auto Play passa AbilitySource.Auto + a mira da IA (autoAim); o mouse não entra em nada. Durante a
+    // Ultimate a mira já fica travada (isAttacking -> AttackWalkSwap.AimLocked), então vale até o fim dela.
+    private void TryUseUltimate(AbilitySource source, Vector2 autoAim)
     {
         if (isDead) return;
         // Sprint 21 (Druid) — só o Alce tem Ultimate com duração até hoje, então só ele
@@ -1180,19 +1238,24 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // (ex.: Coruja do Druid, isAttacking de qualquer herói) ainda perdia a energia toda,
         // já que UseUltimate() é void e o "return" cedo dele é invisível pra quem chamou.
         if (!CanUseUltimate()) return;
-        if (!EnergySystem.IsReady(stats.energy, stats.maxEnergy * UltimateChargeRequiredMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Cooldown))) return; // etapas 1+2 — carta de energia da Ultimate
+        if (!UltimateEnergyReady) return; // etapas 1+2 — carta de energia da Ultimate (dentro de UltimateEnergyReady)
         // Releitura forçada antes de congelar — o Input System processa este clique ANTES
         // do Update() deste frame, então sem isso a mira congelaria com o valor do frame
         // ANTERIOR (podendo estar bem perto do herói se o mouse só chegou na posição final
         // no exato frame do clique), não com a posição real do mouse agora.
-        UpdateAimFromInput();
+        if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
+        else ApplyAim(autoAim);
         UseUltimate();
         stats.energy = 0f;
         GameEvents.EnergyChanged(stats.energy, stats.maxEnergy);
         ultimateEnergyLockoutRemaining = ultimateEnergyLockoutDuration;
     }
 
-    public void TryUseSecondaryAbility()
+    // Botão/tecla do jogador (input e SkillsHUDUI) — sempre mira com o mouse/analógico, mesmo com Auto Play.
+    public void TryUseSecondaryAbility() => TryUseSecondaryAbility(AbilitySource.Player, Vector2.zero);
+
+    // Auto Play passa AbilitySource.Auto + a mira escolhida pela IA (autoAim); o mouse não entra em nada.
+    private void TryUseSecondaryAbility(AbilitySource source, Vector2 autoAim)
     {
         if (isDead) return;
         // Mesma trava que PrimaryAttack()/UseUltimate() já tinham e a Habilidade Secundária
@@ -1206,7 +1269,10 @@ public abstract class HeroController : MonoBehaviour, IDamageable
         // Só checa (IsReady), não consome mais aqui — o timer é armado depois, no Update(),
         // quando a habilidade termina de verdade (ver comentário lá e em AttackCooldown.Start()).
         if (!secondaryAbilityCooldown.IsReady) return;
-        UpdateAimFromInput();
+        if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
+        else ApplyAim(autoAim);
+        ShiftSource = source;
+        shiftAutoAim = autoAim;
         isUsingSecondaryAbility = true;
         OnShiftUsed?.Invoke(this); // catálogo de cartas
         UseSecondaryAbility();

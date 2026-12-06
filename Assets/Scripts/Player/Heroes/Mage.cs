@@ -558,6 +558,19 @@ public class Mage : HeroController
     protected override bool IsDamageImmune => isUsingSecondaryAbility;
 
     // Bloqueia tudo (isAttacking, mesma regra do Ranger) — não cancelável, roda até o fim.
+    // Auto Play — a chama alcança ~4,5 (hitbox 3,74 de altura a 0,7 do centro), cresce com o tamanho do ataque;
+    // cercado, teleporta pro ponto do alcance com MENOS monstros em volta (AutoPlayRules.SafestDirection),
+    // desempatando pela fuga do grupo.
+    protected override float AutoPlayPrimaryRange => 4.5f * attackHitboxSizeMultiplier; // 🔢
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
+    protected override Vector2 AutoPlayShiftAim()
+    {
+        Vector2 pos = transform.position;
+        Vector2 fallback = MoveInput.sqrMagnitude > 0.0001f ? MoveInput.normalized : -RawAimDirection;
+        Vector2 escape = AutoPlayRules.EscapeDirection(pos, autoScan.SurroundCenter, fallback);
+        return AutoPlayRules.SafestDirection(pos, AutoScanPositions, secondaryAbilityMaxRange, escape) * secondaryAbilityMaxRange;
+    }
+
     protected override void UseSecondaryAbility()
     {
         ApplyAbilityAnimSpeed(CardAbility.Shift); // etapa 4 — carta "Swift Blink"

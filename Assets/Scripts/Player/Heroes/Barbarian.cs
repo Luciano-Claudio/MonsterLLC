@@ -622,6 +622,11 @@ public class Barbarian : HeroController
     // Não seta isAttacking — de propósito: essa habilidade não bloqueia nada, ataque/
     // ultimate/movimento continuam funcionando normalmente durante o buff. Não cancelável
     // (sem override de CancelSecondaryAbility) — roda até secondaryAbilityDuration acabar.
+    // Auto Play — golpe corpo a corpo (hitboxes de raio 1,5 a ~1,4 do centro); Fúria sempre que tiver 2+ monstros perto ou chefe.
+    protected override float AutoPlayPrimaryRange => 3f; // 🔢
+    protected override bool ShiftUsesAim => false; // Fúria é buff, sem mira
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.BarbarianWantsFury(autoScan.CloseCount, autoScan.BossNear);
+
     protected override void UseSecondaryAbility()
     {
         // Carta Swift Fury (etapas 1+2, decisão do usuário): além de acelerar a animação, a Fúria dura mais

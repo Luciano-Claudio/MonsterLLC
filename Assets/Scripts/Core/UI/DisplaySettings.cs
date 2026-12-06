@@ -23,11 +23,9 @@ public static class DisplayRules
     public const int ScreenModeDefault = 0;
     public static readonly string[] VSyncLabels = { "OFF", "ON" };
 
-    // 2026-12-06 — auto-ataque (feedback da alpha: "ficar clicando pra atacar"). Ligado: o herói ataca sozinho na
-    // direção da mira; desligado: só enquanto o botão de ataque estiver apertado (como antes).
-    public const float AutoAttackDefault = 1f;
-    public static readonly string[] OnOffLabels = { "OFF", "ON" };
-    public static bool WantsPrimaryAttack(bool held, bool auto) => held || auto;
+    // 2026-12-06 — Auto Play (feedback da alpha): ligado, a IA mira/ataca/usa Ultimate e Shift (AutoPlayRules);
+    // desligado, tudo manual como antes. Toggle no painel de Skills durante a partida (AutoPlayToggle).
+    public const float AutoPlayDefault = 1f;
 
     public static int TargetFrameRate(int index) =>
         FpsOptions[index >= 0 && index < FpsOptions.Length ? index : FpsDefaultIndex];
@@ -71,15 +69,15 @@ public static class DisplayRules
     public static string Label(float v) => v.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
 }
 
-public enum DisplayOption { ScreenMode, VSync, FpsIndex, Zoom, Brightness, Contrast, Saturation, AutoAttack }
+public enum DisplayOption { ScreenMode, VSync, FpsIndex, Zoom, Brightness, Contrast, Saturation, AutoPlay }
 
 public static class DisplaySettings
 {
-    private static readonly string[] Keys = { "display.screen_mode", "display.vsync", "display.fps", "display.zoom", "display.brightness", "display.contrast", "display.saturation", "gameplay.auto_attack" };
+    private static readonly string[] Keys = { "display.screen_mode", "display.vsync", "display.fps", "display.zoom", "display.brightness", "display.contrast", "display.saturation", "gameplay.auto_play" };
     private static readonly float[] Defaults =
     {
         DisplayRules.ScreenModeDefault, 0f, DisplayRules.FpsDefaultIndex, DisplayRules.ZoomDefault,
-        DisplayRules.ColorDefault, DisplayRules.ColorDefault, DisplayRules.ColorDefault, DisplayRules.AutoAttackDefault,
+        DisplayRules.ColorDefault, DisplayRules.ColorDefault, DisplayRules.ColorDefault, DisplayRules.AutoPlayDefault,
     };
     private static readonly float[] cache = new float[Keys.Length];
     private static bool loaded;
@@ -125,7 +123,7 @@ public static class DisplaySettings
         {
             case DisplayOption.ScreenMode: return Mathf.Clamp(Mathf.Round(v), 0, DisplayRules.ScreenModeLabels.Length - 1);
             case DisplayOption.VSync:
-            case DisplayOption.AutoAttack: return v >= 0.5f ? 1f : 0f;
+            case DisplayOption.AutoPlay: return v >= 0.5f ? 1f : 0f;
             case DisplayOption.FpsIndex: return Mathf.Clamp(Mathf.Round(v), 0, DisplayRules.FpsOptions.Length - 1);
             case DisplayOption.Zoom: return Mathf.Clamp(v, DisplayRules.ZoomMin, DisplayRules.ZoomMax);
             case DisplayOption.Brightness: return Mathf.Clamp(v, DisplayRules.BrightnessMin, DisplayRules.BrightnessMax);

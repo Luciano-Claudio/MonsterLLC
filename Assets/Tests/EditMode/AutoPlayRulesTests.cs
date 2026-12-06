@@ -1,0 +1,95 @@
+using NUnit.Framework;
+using UnityEngine;
+
+// Auto Play (feedback da alpha, 2026-12-06: "tem que clicar em tudo"): a IA mira, ataca só com monstro
+// no alcance, solta a Ultimate em grupo/chefe e usa o Shift de cada herói; o jogador só anda.
+public class AutoPlayRulesTests
+{
+    [Test] public void Attacks_when_button_held_even_without_auto() => Assert.IsTrue(AutoPlayRules.WantsPrimary(held: true, autoPlay: false, enemyInRange: false));
+    [Test] public void Auto_attacks_only_with_enemy_in_range()
+    {
+        Assert.IsTrue(AutoPlayRules.WantsPrimary(held: false, autoPlay: true, enemyInRange: true));
+        Assert.IsFalse(AutoPlayRules.WantsPrimary(held: false, autoPlay: true, enemyInRange: false), "sem monstro no alcance não fica atacando o vento");
+        Assert.IsFalse(AutoPlayRules.WantsPrimary(held: false, autoPlay: false, enemyInRange: true));
+    }
+
+    [Test] public void In_range_uses_squared_distance()
+    {
+        Assert.IsTrue(AutoPlayRules.InRange(9f, 3f));
+        Assert.IsFalse(AutoPlayRules.InRange(9.1f, 3f));
+    }
+
+    [Test] public void Ranged_hero_range_is_capped_to_the_screen() => Assert.AreEqual(10f, AutoPlayRules.CapRange(20f));
+    [Test] public void Short_range_is_kept() => Assert.AreEqual(3f, AutoPlayRules.CapRange(3f));
+
+    [Test] public void Ultimate_waits_for_a_crowd()
+    {
+        Assert.IsFalse(AutoPlayRules.ShouldUseUltimate(nearCount: 5, bossNear: false));
+        Assert.IsTrue(AutoPlayRules.ShouldUseUltimate(nearCount: 6, bossNear: false));
+    }
+    [Test] public void Ultimate_fires_on_a_boss() => Assert.IsTrue(AutoPlayRules.ShouldUseUltimate(nearCount: 0, bossNear: true));
+
+    // Fúria "sempre no cooldown" (jeito que o usuário e os amigos jogam): 2 monstros perto já basta.
+    [Test] public void Barbarian_fury_with_two_close_or_boss()
+    {
+        Assert.IsFalse(AutoPlayRules.BarbarianWantsFury(near: 1, bossNear: false));
+        Assert.IsTrue(AutoPlayRules.BarbarianWantsFury(near: 2, bossNear: false));
+        Assert.IsTrue(AutoPlayRules.BarbarianWantsFury(near: 0, bossNear: true));
+    }
+
+    [Test] public void Ranger_camouflage_only_when_hurt_and_pressed()
+    {
+        Assert.IsTrue(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.3f, near: 3));
+        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.5f, near: 10), "HP alto: não se esconde");
+        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.1f, near: 2), "ninguém perto: não gasta");
+    }
+
+    [Test] public void Mage_teleports_when_surrounded()
+    {
+        Assert.IsFalse(AutoPlayRules.MageWantsTeleport(near: 3));
+        Assert.IsTrue(AutoPlayRules.MageWantsTeleport(near: 4));
+    }
+
+    [Test] public void Escape_points_away_from_the_crowd()
+    {
+        Vector2 d = AutoPlayRules.EscapeDirection(Vector2.zero, new Vector2(2f, 0f), Vector2.up);
+        Assert.AreEqual(-1f, d.x, 1e-4f);
+        Assert.AreEqual(0f, d.y, 1e-4f);
+    }
+    [Test] public void Escape_uses_fallback_when_crowd_is_on_top() =>
+        Assert.AreEqual(Vector2.up, AutoPlayRules.EscapeDirection(Vector2.one, Vector2.one, Vector2.up));
+
+    [Test] public void Auto_play_is_on_by_default() => Assert.AreEqual(1f, DisplayRules.AutoPlayDefault);
+    [Test] public void Auto_play_clamps_to_on_off()
+    {
+        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoPlay, 0.7f));
+        Assert.AreEqual(0f, DisplaySettings.Clamp(DisplayOption.AutoPlay, 0.2f));
+        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoPlay, float.NaN), "valor inválido = padrão (ligado)");
+    }
+
+    // Teleporte do Mage: entre 16 pontos no alcance máximo, o que tem MENOS monstros em volta.
+    [Test] public void Mage_teleport_picks_the_empty_side()
+    {
+        var enemies = new System.Collections.Generic.List<Vector2> { new Vector2(10f, 0f), new Vector2(10f, 1f), new Vector2(0f, 10f), new Vector2(0f, -10f) };
+        Vector2 d = AutoPlayRules.SafestDirection(Vector2.zero, enemies, 10f, preferred: Vector2.right);
+        Assert.AreEqual(-1f, d.x, 1e-3f, "lado direito/cima/baixo tem monstro: vai pra esquerda");
+        Assert.AreEqual(0f, d.y, 1e-3f);
+    }
+
+    [Test] public void Mage_teleport_ties_follow_the_escape_direction()
+    {
+        Vector2 d = AutoPlayRules.SafestDirection(Vector2.zero, new System.Collections.Generic.List<Vector2>(), 10f, preferred: Vector2.up);
+        Assert.AreEqual(0f, d.x, 1e-3f);
+        Assert.AreEqual(1f, d.y, 1e-3f);
+    }
+
+    [Test] public void Mage_teleport_result_is_a_unit_vector()
+    {
+        var enemies = new System.Collections.Generic.List<Vector2> { new Vector2(3f, 3f) };
+        Assert.AreEqual(1f, AutoPlayRules.SafestDirection(new Vector2(5f, 5f), enemies, 10f, Vector2.down).magnitude, 1e-4f);
+    }
+
+    // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
+    [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
+    [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));
+}

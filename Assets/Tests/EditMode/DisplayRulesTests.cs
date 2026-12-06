@@ -68,18 +68,4 @@ public class DisplayRulesTests
 
     [Test] public void Value_label_has_two_decimals() => Assert.AreEqual("11.25", DisplayRules.Label(11.25f));
 
-    // 2026-12-06 — auto-ataque (feedback da alpha: "ficar clicando pra atacar"): ligado por padrão, opção ON/OFF.
-    [Test] public void Auto_attack_is_on_by_default() => Assert.AreEqual(1f, DisplayRules.AutoAttackDefault);
-    [Test] public void Auto_attack_clamps_to_on_off()
-    {
-        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoAttack, 0.7f));
-        Assert.AreEqual(0f, DisplaySettings.Clamp(DisplayOption.AutoAttack, 0.2f));
-        Assert.AreEqual(1f, DisplaySettings.Clamp(DisplayOption.AutoAttack, float.NaN), "valor inválido = padrão (ligado)");
-    }
-    [Test] public void Attacks_when_held_or_auto()
-    {
-        Assert.IsTrue(DisplayRules.WantsPrimaryAttack(held: false, auto: true));
-        Assert.IsTrue(DisplayRules.WantsPrimaryAttack(held: true, auto: false));
-        Assert.IsFalse(DisplayRules.WantsPrimaryAttack(held: false, auto: false));
-    }
 }

@@ -558,6 +558,12 @@ public class Ranger : HeroController
         isAttacking = false;
     }
 
+    // Auto Play — flecha vai até velocidade × duração (limitado à tela em AutoPlayRules.CapRange);
+    // Camuflagem só com HP baixo e monstro colado (no modo clássico ela prende o herói parado).
+    protected override float AutoPlayPrimaryRange => arrowSpeed * arrowLifetime;
+    protected override bool ShiftUsesAim => false; // Camuflagem não mira
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.RangerWantsCamouflage(HealthFraction, autoScan.CloseCount);
+
     protected override void UseSecondaryAbility()
     {
         Sfx.Play(SoundId.RangerShift); // sistema de som
