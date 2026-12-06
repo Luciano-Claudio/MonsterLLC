@@ -2,16 +2,17 @@ using UnityEngine;
 
 // Etapas 1+2 (docs/superpowers/specs/2026-11-24-etapas-1-2-run-25min-cartas-design.md, 7) — curva da
 // horda de 25 min: meta de monstros COMUNS vivos em função do segundo da run (tempo real). Feedback da
-// alpha (2026-12-06, "muito bicho muito cedo"; antes chegava a 150 no minuto 4): de dia sobe devagar
-// 5 -> 10 (min 1) -> 20 (min 3) -> 40 (min 5) -> 70 (min 8) -> 110 (min 12) -> 150 (min 16) e fica em 150; à noite cresce conforme a noite (1ª +10%, 2ª +25%, 3ª +50%, da 4ª em diante o dobro),
+// alpha (2026-12-06, "muito bicho muito cedo"; antes chegava a 150 no minuto 4) e depois "agora tá MUITO
+// pouco" (150 só no min 16) — meio-termo: metade da velocidade antiga,
+// 10 -> 20 (min 1) -> 35 (min 2) -> 50 (min 3) -> 80 (min 5) -> 120 (min 8) -> 150 (min 10) e fica em 150; à noite cresce conforme a noite (1ª +10%, 2ª +25%, 3ª +50%, da 4ª em diante o dobro),
 // sempre limitado ao teto de desempenho (300, medido no D9.3).
 [System.Serializable]
 public class HordeCurveSettings
 {
     [Tooltip("Meta de monstros vivos DE DIA por segundo da run (linear entre as chaves).")]
     public AnimationCurve dayTargetBySecond = LinearCurve(
-        new Vector2(0f, 5f), new Vector2(60f, 10f), new Vector2(180f, 20f), new Vector2(300f, 40f),
-        new Vector2(480f, 70f), new Vector2(720f, 110f), new Vector2(960f, 150f), new Vector2(1500f, 150f)); // 🔢
+        new Vector2(0f, 10f), new Vector2(60f, 20f), new Vector2(120f, 35f), new Vector2(180f, 50f),
+        new Vector2(300f, 80f), new Vector2(480f, 120f), new Vector2(600f, 150f), new Vector2(1500f, 150f)); // 🔢
 
     [Tooltip("À noite a meta é a do dia vezes isto, por noite (1ª, 2ª, 3ª...). Depois da última, repete a última.")]
     public float[] nightMultipliers = { 1.10f, 1.25f, 1.50f, 2f }; // 🔢
