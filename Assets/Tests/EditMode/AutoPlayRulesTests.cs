@@ -92,4 +92,12 @@ public class AutoPlayRulesTests
     // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
     [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));
+
+    // Auto Play sempre começa ligado ao abrir o jogo (o toggle só vale pra sessão atual).
+    [Test] public void Auto_play_is_session_only() => Assert.IsTrue(DisplayRules.IsSessionOnly(DisplayOption.AutoPlay));
+    [Test] public void Display_options_are_still_saved() => Assert.IsFalse(DisplayRules.IsSessionOnly(DisplayOption.Zoom));
+    [Test] public void Session_option_ignores_the_saved_value() =>
+        Assert.AreEqual(1f, DisplayRules.InitialValue(DisplayOption.AutoPlay, saved: 0f, fallback: DisplayRules.AutoPlayDefault));
+    [Test] public void Saved_option_uses_the_saved_value() =>
+        Assert.AreEqual(2f, DisplayRules.InitialValue(DisplayOption.Zoom, saved: 2f, fallback: 1f));
 }

@@ -27,6 +27,11 @@ public static class DisplayRules
     // desligado, tudo manual como antes. Toggle no painel de Skills durante a partida (AutoPlayToggle).
     public const float AutoPlayDefault = 1f;
 
+    // Opção só da sessão: sempre começa no padrão ao abrir o jogo (pedido do usuário: Auto Play sempre ON no
+    // início), o valor salvo é ignorado.
+    public static bool IsSessionOnly(DisplayOption o) => o == DisplayOption.AutoPlay;
+    public static float InitialValue(DisplayOption o, float saved, float fallback) => IsSessionOnly(o) ? fallback : saved;
+
     public static int TargetFrameRate(int index) =>
         FpsOptions[index >= 0 && index < FpsOptions.Length ? index : FpsDefaultIndex];
 
@@ -134,7 +139,8 @@ public static class DisplaySettings
 
     private static void Load()
     {
-        for (int i = 0; i < Keys.Length; i++) cache[i] = Clamp((DisplayOption)i, PlayerPrefs.GetFloat(Keys[i], Defaults[i]));
+        for (int i = 0; i < Keys.Length; i++)
+            cache[i] = Clamp((DisplayOption)i, DisplayRules.InitialValue((DisplayOption)i, PlayerPrefs.GetFloat(Keys[i], Defaults[i]), Defaults[i]));
         loaded = true;
     }
 }
