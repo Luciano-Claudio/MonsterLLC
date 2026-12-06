@@ -6,8 +6,11 @@ using NUnit.Framework;
 public class HeroLevelRulesTests
 {
     [Test] public void First_level_costs_5() => Assert.AreEqual(5, HeroLevelRules.XpToNext(1)); // pedido do usuário (2026-11-25): 15 era alto demais
-    [Test] public void Level_2_costs_10() => Assert.AreEqual(10, HeroLevelRules.XpToNext(2));
-    [Test] public void Level_5_costs_40() => Assert.AreEqual(40, HeroLevelRules.XpToNext(5));
+    // Alpha (2026-12-06): o amigo morria na 1ª/2ª noite (min 1-3) com nível 2-3 — começo bem mais barato.
+    [Test] public void Level_2_costs_5() => Assert.AreEqual(5, HeroLevelRules.XpToNext(2));
+    [Test] public void Levels_3_and_4_cost_10() { Assert.AreEqual(10, HeroLevelRules.XpToNext(3)); Assert.AreEqual(10, HeroLevelRules.XpToNext(4)); }
+    [Test] public void From_level_5_costs_5_times_level_minus_2() { Assert.AreEqual(15, HeroLevelRules.XpToNext(5)); Assert.AreEqual(210, HeroLevelRules.XpToNext(44)); }
+    [Test] public void Steep_tail_from_45_is_unchanged() => Assert.AreEqual(260, HeroLevelRules.XpToNext(45));
 
     // Pedido do usuário (2026-11-25): só múltiplos de 5, e cada nível mais caro que o anterior.
     [Test]
@@ -18,11 +21,12 @@ public class HeroLevelRulesTests
         {
             long xp = HeroLevelRules.XpToNext(l);
             Assert.AreEqual(0, xp % 5, "nível " + l);
-            Assert.Greater(xp, prev, "nível " + l);
+            if (l > 4) Assert.Greater(xp, prev, "nível " + l); // 1-2 e 3-4 empatam de propósito (começo)
+            else Assert.GreaterOrEqual(xp, prev, "nível " + l);
             prev = xp;
         }
     }
-    [Test] public void Level_40_costs_215() => Assert.AreEqual(215, HeroLevelRules.XpToNext(40));
+    [Test] public void Level_40_costs_190() => Assert.AreEqual(190, HeroLevelRules.XpToNext(40));
     [Test] public void Level_59_costs_1495() => Assert.AreEqual(1495, HeroLevelRules.XpToNext(59));
     [Test] public void Level_60_is_max() => Assert.AreEqual(long.MaxValue, HeroLevelRules.XpToNext(60));
 
@@ -35,8 +39,8 @@ public class HeroLevelRulesTests
             if (l <= 39) to40 += HeroLevelRules.XpToNext(l);
             to60 += HeroLevelRules.XpToNext(l);
         }
-        Assert.AreEqual(4440, to40);
-        Assert.AreEqual(16375, to60);
+        Assert.AreEqual(3530, to40);
+        Assert.AreEqual(15340, to60);
     }
 
     [Test]
@@ -52,9 +56,9 @@ public class HeroLevelRulesTests
     [Test]
     public void Several_levels_at_once()
     {
-        var r = HeroLevelRules.AddXp(1, 0, 5 + 10 + 5);
+        var r = HeroLevelRules.AddXp(1, 0, 5 + 5 + 3);
         Assert.AreEqual(3, r.level);
-        Assert.AreEqual(5, r.xpIntoLevel);
+        Assert.AreEqual(3, r.xpIntoLevel);
         Assert.AreEqual(2, r.levelsGained);
     }
 

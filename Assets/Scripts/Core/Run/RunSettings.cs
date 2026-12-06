@@ -67,7 +67,7 @@ public class RunSettings : ScriptableObject
     [Tooltip("Limite de gemas no chão (desempenho). Passou disso, uma gema existente absorve o XP da nova.")]
     public int maxGems = 400; // 🔢
     [Tooltip("Raio do ímã (unidades) antes das cartas de ímã.")]
-    public float gemMagnetRadius = 2.5f; // 🔢
+    public float gemMagnetRadius = 3f; // 🔢
     public float gemFlySpeed = 12f; // 🔢 unidades/s
     public int miniBossGems = 5; // 🔢
     public int bossGems = 20; // 🔢

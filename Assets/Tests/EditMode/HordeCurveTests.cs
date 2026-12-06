@@ -19,10 +19,14 @@ public class HordeCurveTests
     [Test] public void Day_stays_150_later() => Assert.AreEqual(150, T(1200f));
     [Test] public void Grows_gradually_between_keys() => Assert.AreEqual(65, T(240f)); // 50 -> 80: metade
 
-    [Test] public void First_night_is_plus_10_percent() => Assert.AreEqual(26, T(75f, 1));    // 23,75 × 1,1
-    [Test] public void Second_night_is_plus_25_percent() => Assert.AreEqual(53, T(150f, 2)); // 42,5 × 1,25
-    [Test] public void Third_night_is_plus_50_percent() => Assert.AreEqual(225, T(960f, 3)); // 150 × 1,5
-    [Test] public void Fourth_night_doubles() => Assert.AreEqual(300, T(960f, 4));           // 150 × 2
+    // Alpha (2026-12-06): o amigo morria na 1ª/2ª noite — escada mais longa, o dobro só na 7ª (min 10).
+    [Test] public void First_night_adds_nothing() => Assert.AreEqual(24, T(75f, 1));          // 23,75 × 1
+    [Test] public void Second_night_is_plus_10_percent() => Assert.AreEqual(47, T(150f, 2)); // 42,5 × 1,1
+    [Test] public void Third_night_is_plus_20_percent() => Assert.AreEqual(180, T(960f, 3)); // 150 × 1,2
+    [Test] public void Fourth_night_is_plus_35_percent() => Assert.AreEqual(162, T(480f, 4)); // 120 × 1,35
+    [Test] public void Fifth_night_is_plus_50_percent() => Assert.AreEqual(180, T(480f, 5));  // 120 × 1,5
+    [Test] public void Sixth_night_is_plus_75_percent() => Assert.AreEqual(210, T(480f, 6));  // 120 × 1,75
+    [Test] public void Seventh_night_doubles() => Assert.AreEqual(240, T(480f, 7));           // 120 × 2
     [Test] public void Later_nights_keep_doubling_under_the_cap() => Assert.AreEqual(300, T(1200f, 10));
 
     // Loja permanente — Maldição: +20% de horda por nível (×2 no 5), sempre abaixo do limite de 300.
