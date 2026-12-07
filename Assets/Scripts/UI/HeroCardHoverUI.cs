@@ -22,7 +22,8 @@ public class HeroCardHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
         string description = table != null && table.TryGetEntry(heroKey, out var entry)
             ? PopupRichText.HeroStats(entry.baseHp, entry.baseDamage, Loc.Ui) + "\n\n" + PopupRichText.HighlightKeywords(Loc.HeroStory(heroKey, entry.story), Loc.Ui)
             : "???";
-        PopupController.Instance?.ShowSimple(gameObject, heroKey, description);
+        // Título = mesmo nome traduzido do rótulo da carta (txt.barbarian...); herói sem rótulo fica em inglês.
+        PopupController.Instance?.ShowSimple(gameObject, Loc.Ui(LocText.KeyFor("txt", heroKey), heroKey), description);
     }
 
     public void OnPointerExit(PointerEventData eventData) => PopupController.Instance?.Hide();
