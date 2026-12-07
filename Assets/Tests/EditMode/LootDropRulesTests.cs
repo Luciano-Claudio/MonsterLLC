@@ -38,11 +38,11 @@ public class LootDropRulesTests
         Assert.IsFalse(LootDropRules.RollsExtraReward(0, 0.0));
     }
 
-    // Meat (2026-12-05): 1% em monstro comum, 5% em mini boss/boss.
+    // Meat: 5% em monstro comum (amigos 2026-12-07: 1% era raro demais) e 5% em mini boss/boss.
     [Test]
-    public void Meat_drops_1_percent_from_monsters_and_5_from_bosses()
+    public void Meat_drops_5_percent_from_monsters_and_bosses()
     {
-        Assert.AreEqual(0.01f, LootDropRules.MeatChance(false), 1e-6f);
+        Assert.AreEqual(0.05f, LootDropRules.MeatChance(false), 1e-6f);
         Assert.AreEqual(0.05f, LootDropRules.MeatChance(true), 1e-6f);
     }
 }

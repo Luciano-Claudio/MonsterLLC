@@ -56,7 +56,7 @@ MonoBehaviour:
   gemSprite: {fileID: 0}
   bossHealthBarPrefab: {fileID: 1216533724564439539, guid: 54339f5d472ae7442b127fac9abc77fe, type: 3}
   goldCoinPrefab: {fileID: 5841871755401082378, guid: af4c6c584d0758c479f69091802ba672, type: 3}
-  goldDropChance: 0.1
+  goldDropChance: 0.2
   goldPerCoin: 1
   goldBagPrefab: {fileID: 2910042018728821841, guid: 2a1c44747c3b9e2479688d919ca34c0b, type: 3}
   goldBagValue: 25
@@ -66,9 +66,10 @@ MonoBehaviour:
   diceChanceCommon: 0.002
   diceChanceBoss: 0.05
   meatPrefab: {fileID: 6529580717294033604, guid: 4ffdcebac1fd9e24d9d852661dbeadb0, type: 3}
-  meatChanceCommon: 0.01
+  meatChanceCommon: 0.05
   meatChanceBoss: 0.05
   meatHeal: 4
+  meatScale: 1
   gemScale: 0.5
   maxGems: 400
   gemMagnetRadius: 3

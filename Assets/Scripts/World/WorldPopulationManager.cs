@@ -231,6 +231,7 @@ public class WorldPopulationManager : MonoBehaviour
         // no lugar do "1 a cada respawnInterval" e das rajadas da crise.
         int nightNumber = !IsNight ? 0 : Schedule != null ? Mathf.Max(1, Schedule.NightNumberAt(RunSeconds)) : 1;
         CurrentTarget = spawnSettings.horde.TargetAlive(RunSeconds, nightNumber, PermanentBonuses.HordeFactor); // + Maldição
+        if (!IsNight) CullExcessOffScreen();
         if (aliveEnemies.Count >= CurrentTarget)
         {
             spawnAccumulator = 0f;
@@ -242,6 +243,29 @@ public class WorldPopulationManager : MonoBehaviour
         {
             if (!SpawnOne()) break; // sem ponto válido fora da tela agora — tenta no próximo frame (acumulador guardado, limitado)
             spawnAccumulator -= 1f;
+        }
+    }
+
+    // Amanhecer (pedido do usuário 2026-12-07): a noite sobe a meta (ex.: 150 -> 300) e, de dia, a sobra
+    // continuava viva. Agora, de dia, os comuns acima da meta que estão FORA da tela somem (do fim da lista = os
+    // mais novos primeiro), no máximo CullPerFrame por frame. Nunca é morte (sem loot/XP/kill), igual ao
+    // HandleClearAllEnemies. Mini bosses ficam.
+    private const int CullPerFrame = 10;
+    private const float CullScreenMargin = 1.5f;
+
+    private void CullExcessOffScreen()
+    {
+        int toRemove = HordeCull.ToRemove(aliveEnemies.Count, CurrentTarget, CullPerFrame);
+        if (toRemove == 0) return;
+        WorldSpawnUtility.GetViewExtents(out Vector2 center, out float halfW, out float halfH);
+        for (int i = aliveEnemies.Count - 1; i >= 0 && toRemove > 0; i--)
+        {
+            var enemy = aliveEnemies[i];
+            if (enemy == null || enemy.IsDead || enemy.IsBoss || enemy.IsMiniBoss) continue;
+            if (!HordeCull.IsOffScreen(enemy.transform.position, center, halfW, halfH, CullScreenMargin)) continue;
+            aliveEnemies.RemoveAt(i);
+            Destroy(enemy.gameObject);
+            toRemove--;
         }
     }
 

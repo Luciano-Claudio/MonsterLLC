@@ -1,33 +1,51 @@
 using NUnit.Framework;
 using UnityEngine;
 
-// Curva da horda de 25 min — meio-termo (2026-12-06): a curva antiga (150 no min 4) foi criticada na alpha
-// ("muito bicho muito cedo") e a primeira correção (150 só no min 16) ficou parada demais. Agora:
-// 10 -> 20 (min 1) -> 35 (min 2) -> 50 (min 3) -> 80 (min 5) -> 120 (min 8) -> 150 (min 10) e fica em 150;
-// à noite +10% (1ª noite), +25% (2ª), +50% (3ª) e o dobro da 4ª em diante, sempre abaixo do limite (300).
+// Curva da horda de 25 min. Histórico: 150 no min 4 ("muito bicho muito cedo") -> 150 só no min 16 ("MUITO
+// pouco") -> meio-termo 50/80/120 nos min 3/5/8 -> amigos (2026-12-07): "ainda muito monstro nos min 3 a 7".
+// Agora: 10 -> 20 (min 1) -> 30 (min 2) -> 40 (min 3) -> 55 (min 5) -> 75 (min 7) -> 100 (min 9) -> 130 (min 11)
+// -> 150 (min 13) e fica em 150. Noites mais suaves no começo: 1ª igual ao dia, +5%, +10%, +15%, +25%, +50%,
+// +75% e o dobro da 8ª em diante, sempre abaixo do limite (300).
 public class HordeCurveTests
 {
     private static int T(float t, int night = 0, float curse = 1f) => new HordeCurveSettings().TargetAlive(t, night, curse);
 
     [Test] public void Run_starts_with_10() => Assert.AreEqual(10, T(0f));
     [Test] public void Minute_one_is_20() => Assert.AreEqual(20, T(60f));
-    [Test] public void Minute_two_is_35() => Assert.AreEqual(35, T(120f));
-    [Test] public void Minute_three_is_50() => Assert.AreEqual(50, T(180f));
-    [Test] public void Minute_five_is_80() => Assert.AreEqual(80, T(300f));
-    [Test] public void Minute_eight_is_120() => Assert.AreEqual(120, T(480f));
-    [Test] public void Minute_ten_is_150() => Assert.AreEqual(150, T(600f));
+    [Test] public void Minute_two_is_30() => Assert.AreEqual(30, T(120f));
+    [Test] public void Minute_three_is_40() => Assert.AreEqual(40, T(180f));
+    [Test] public void Minute_five_is_55() => Assert.AreEqual(55, T(300f));
+    [Test] public void Minute_seven_is_75() => Assert.AreEqual(75, T(420f));
+    [Test] public void Minute_nine_is_100() => Assert.AreEqual(100, T(540f));
+    [Test] public void Minute_eleven_is_130() => Assert.AreEqual(130, T(660f));
+    [Test] public void Minute_thirteen_is_150() => Assert.AreEqual(150, T(780f));
     [Test] public void Day_stays_150_later() => Assert.AreEqual(150, T(1200f));
-    [Test] public void Grows_gradually_between_keys() => Assert.AreEqual(65, T(240f)); // 50 -> 80: metade
+    [Test] public void Grows_gradually_between_keys() => Assert.AreEqual(65, T(360f)); // 55 -> 75: metade
 
-    // Alpha (2026-12-06): o amigo morria na 1ª/2ª noite — escada mais longa, o dobro só na 7ª (min 10).
-    [Test] public void First_night_adds_nothing() => Assert.AreEqual(24, T(75f, 1));          // 23,75 × 1
-    [Test] public void Second_night_is_plus_10_percent() => Assert.AreEqual(47, T(150f, 2)); // 42,5 × 1,1
-    [Test] public void Third_night_is_plus_20_percent() => Assert.AreEqual(180, T(960f, 3)); // 150 × 1,2
-    [Test] public void Fourth_night_is_plus_35_percent() => Assert.AreEqual(162, T(480f, 4)); // 120 × 1,35
-    [Test] public void Fifth_night_is_plus_50_percent() => Assert.AreEqual(180, T(480f, 5));  // 120 × 1,5
-    [Test] public void Sixth_night_is_plus_75_percent() => Assert.AreEqual(210, T(480f, 6));  // 120 × 1,75
-    [Test] public void Seventh_night_doubles() => Assert.AreEqual(240, T(480f, 7));           // 120 × 2
+    [Test] public void First_night_adds_nothing() => Assert.AreEqual(20, T(60f, 1));
+    [Test] public void Second_night_is_plus_5_percent() => Assert.AreEqual(105, T(540f, 2));
+    [Test] public void Third_night_is_plus_10_percent() => Assert.AreEqual(110, T(540f, 3));
+    [Test] public void Fourth_night_is_plus_15_percent() => Assert.AreEqual(115, T(540f, 4));
+    [Test] public void Fifth_night_is_plus_25_percent() => Assert.AreEqual(125, T(540f, 5));
+    [Test] public void Sixth_night_is_plus_50_percent() => Assert.AreEqual(150, T(540f, 6));
+    [Test] public void Seventh_night_is_plus_75_percent() => Assert.AreEqual(175, T(540f, 7));
+    [Test] public void Eighth_night_doubles() => Assert.AreEqual(200, T(540f, 8));
     [Test] public void Later_nights_keep_doubling_under_the_cap() => Assert.AreEqual(300, T(1200f, 10));
+
+    // Amanhecer (2026-12-07): o excesso da noite some fora da tela até voltar à meta do dia, aos poucos.
+    [Test] public void No_excess_removes_nobody() => Assert.AreEqual(0, HordeCull.ToRemove(150, 150, 20));
+    [Test] public void Excess_is_removed_up_to_the_frame_budget() => Assert.AreEqual(20, HordeCull.ToRemove(300, 150, 20));
+    [Test] public void Small_excess_is_removed_whole() => Assert.AreEqual(7, HordeCull.ToRemove(157, 150, 20));
+
+    [Test]
+    public void Only_monsters_outside_the_view_are_removed()
+    {
+        var center = Vector2.zero;
+        Assert.IsFalse(HordeCull.IsOffScreen(new Vector2(5f, 3f), center, 10f, 6f, 1f));  // dentro
+        Assert.IsFalse(HordeCull.IsOffScreen(new Vector2(10.5f, 0f), center, 10f, 6f, 1f)); // na borda (margem)
+        Assert.IsTrue(HordeCull.IsOffScreen(new Vector2(12f, 0f), center, 10f, 6f, 1f));
+        Assert.IsTrue(HordeCull.IsOffScreen(new Vector2(0f, -7.5f), center, 10f, 6f, 1f));
+    }
 
     // Loja permanente — Maldição: +20% de horda por nível (×2 no 5), sempre abaixo do limite de 300.
     [Test] public void Curse_multiplies_the_target() => Assert.AreEqual(40, T(60f, 0, 2f));

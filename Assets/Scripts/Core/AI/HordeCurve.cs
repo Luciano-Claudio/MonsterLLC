@@ -1,22 +1,24 @@
 using UnityEngine;
 
 // Etapas 1+2 (docs/superpowers/specs/2026-11-24-etapas-1-2-run-25min-cartas-design.md, 7) — curva da
-// horda de 25 min: meta de monstros COMUNS vivos em função do segundo da run (tempo real). Feedback da
-// alpha (2026-12-06, "muito bicho muito cedo"; antes chegava a 150 no minuto 4) e depois "agora tá MUITO
-// pouco" (150 só no min 16) — meio-termo: metade da velocidade antiga,
-// 10 -> 20 (min 1) -> 35 (min 2) -> 50 (min 3) -> 80 (min 5) -> 120 (min 8) -> 150 (min 10) e fica em 150; à noite cresce conforme a noite (alpha 2026-12-06, o amigo morria na 1ª/2ª noite: 1ª igual ao dia,
-// 2ª +10%, 3ª +20%, 4ª +35%, 5ª +50%, 6ª +75%, da 7ª em diante o dobro),
-// sempre limitado ao teto de desempenho (300, medido no D9.3).
+// horda de 25 min: meta de monstros COMUNS vivos em função do segundo da run (tempo real). Histórico: 150 no
+// min 4 ("muito bicho muito cedo") -> 150 só no min 16 ("MUITO pouco") -> meio-termo 50/80/120 nos min 3/5/8 ->
+// amigos (2026-12-07): "ainda muito monstro nos min 3 a 7". Agora:
+// 10 -> 20 (min 1) -> 30 (min 2) -> 40 (min 3) -> 55 (min 5) -> 75 (min 7) -> 100 (min 9) -> 130 (min 11) ->
+// 150 (min 13) e fica em 150. À noite cresce conforme a noite (1ª igual ao dia, +5%, +10%, +15%, +25%, +50%,
+// +75% e o dobro da 8ª em diante), sempre limitado ao teto de desempenho (300, medido no D9.3). No dia seguinte o
+// excesso da noite some fora da tela (HordeCull).
 [System.Serializable]
 public class HordeCurveSettings
 {
     [Tooltip("Meta de monstros vivos DE DIA por segundo da run (linear entre as chaves).")]
     public AnimationCurve dayTargetBySecond = LinearCurve(
-        new Vector2(0f, 10f), new Vector2(60f, 20f), new Vector2(120f, 35f), new Vector2(180f, 50f),
-        new Vector2(300f, 80f), new Vector2(480f, 120f), new Vector2(600f, 150f), new Vector2(1500f, 150f)); // 🔢
+        new Vector2(0f, 10f), new Vector2(60f, 20f), new Vector2(120f, 30f), new Vector2(180f, 40f),
+        new Vector2(300f, 55f), new Vector2(420f, 75f), new Vector2(540f, 100f), new Vector2(660f, 130f),
+        new Vector2(780f, 150f), new Vector2(1500f, 150f)); // 🔢
 
     [Tooltip("À noite a meta é a do dia vezes isto, por noite (1ª, 2ª, 3ª...). Depois da última, repete a última.")]
-    public float[] nightMultipliers = { 1f, 1.10f, 1.20f, 1.35f, 1.50f, 1.75f, 2f }; // 🔢
+    public float[] nightMultipliers = { 1f, 1.05f, 1.10f, 1.15f, 1.25f, 1.50f, 1.75f, 2f }; // 🔢
 
     [Tooltip("Limite absoluto de monstros comuns vivos (desempenho, medido no D9.3).")]
     public int hardCap = 300; // 🔢
@@ -51,6 +53,18 @@ public class HordeCurveSettings
         target *= Mathf.Max(0f, extraMultiplier);
         return Mathf.Min(hardCap, Mathf.RoundToInt(target));
     }
+}
+
+// Amanhecer (2026-12-07): de dia, monstro comum ACIMA da meta (sobra da noite) some — só fora da tela, pra
+// ninguém ver sumir, e no máximo `perFrame` por frame pra não engasgar. Não é morte (sem loot/XP/kill).
+public static class HordeCull
+{
+    public static int ToRemove(int alive, int target, int perFrame) =>
+        Mathf.Clamp(alive - target, 0, Mathf.Max(0, perFrame));
+
+    // Fora da área da câmera, com `margin` de folga (o sprite tem tamanho: o centro na borda ainda aparece).
+    public static bool IsOffScreen(Vector2 position, Vector2 viewCenter, float halfWidth, float halfHeight, float margin) =>
+        Mathf.Abs(position.x - viewCenter.x) > halfWidth + margin || Mathf.Abs(position.y - viewCenter.y) > halfHeight + margin;
 }
 
 public static class RangedGate

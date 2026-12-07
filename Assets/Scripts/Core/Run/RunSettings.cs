@@ -45,7 +45,7 @@ public class RunSettings : ScriptableObject
     [Tooltip("Prefab da moeda de gold no chão (animação em loop).")]
     public GameObject goldCoinPrefab;
     [Tooltip("Chance de cada monstro (bosses também) soltar 1 moeda.")]
-    [Range(0f, 1f)] public float goldDropChance = 0.10f; // 🔢
+    [Range(0f, 1f)] public float goldDropChance = 0.20f; // 🔢 20% (era 10% — amigos 2026-12-07: raro demais)
     public int goldPerCoin = 1; // 🔢
     [Header("Loot de boss e dado de reroll (loja permanente)")]
     [Tooltip("Gold Bag: cai sempre de boss e de mini boss.")]
@@ -60,9 +60,11 @@ public class RunSettings : ScriptableObject
     [Range(0f, 1f)] public float diceChanceBoss = 0.05f; // 🔢
     [Tooltip("Meat (2026-12-05): ao coletar, cura meatHeal de vida.")]
     public GameObject meatPrefab;
-    [Range(0f, 1f)] public float meatChanceCommon = 0.01f; // 🔢 1% em monstro comum
+    [Range(0f, 1f)] public float meatChanceCommon = 0.05f; // 🔢 5% em monstro comum (era 1% — amigos 2026-12-07)
     [Range(0f, 1f)] public float meatChanceBoss = 0.05f; // 🔢 5% em mini boss/boss
     public float meatHeal = 4f; // 🔢
+    [Tooltip("Tamanho do Meat no chão. Os outros loots usam gemScale; o Meat fica no tamanho do prefab (1).")]
+    public float meatScale = 1f; // 🔢
     public float gemScale = 0.5f; // 🔢
     [Tooltip("Limite de gemas no chão (desempenho). Passou disso, uma gema existente absorve o XP da nova.")]
     public int maxGems = 400; // 🔢

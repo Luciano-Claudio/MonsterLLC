@@ -112,7 +112,8 @@ public class XpGemPool : MonoBehaviour
         gem.age = 0f;
         if (gem.renderer != null) gem.renderer.enabled = true;
         gem.transform.position = position;
-        gem.transform.localScale = Vector3.one * Settings.gemScale;
+        // Meat no tamanho próprio (pedido do usuário 2026-12-07: com gemScale 0,5 ficava pequeno demais).
+        gem.transform.localScale = Vector3.one * (kind == LootKind.Meat ? Settings.meatScale : Settings.gemScale);
         gem.go.SetActive(true);
         active.Add(gem);
     }
