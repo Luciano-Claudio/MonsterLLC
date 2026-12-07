@@ -15,16 +15,8 @@ MonoBehaviour:
   m_TableCollectionName: UI Text
   m_TableCollectionNameGuidString: c57e068027eace74688c68195fcd21bb
   m_Entries:
-  - m_Id: 143766884352
-    m_Key: test.hello
-    m_Metadata:
-      m_Items: []
   - m_Id: 24559742394077184
     m_Key: menu.new_game
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24559742503129088
-    m_Key: menu.continue
     m_Metadata:
       m_Items: []
   - m_Id: 24559742507323392
@@ -131,24 +123,8 @@ MonoBehaviour:
     m_Key: settings.controls.interact
     m_Metadata:
       m_Items: []
-  - m_Id: 24559742528294920
-    m_Key: settings.controls.open_inventory
-    m_Metadata:
-      m_Items: []
   - m_Id: 24559742528294921
     m_Key: settings.controls.menu
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24559742528294922
-    m_Key: settings.controls.pick_up_magnet
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24559766700068864
-    m_Key: inventory.tab.inventory
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24559766700068865
-    m_Key: inventory.tab.stats
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -159,112 +135,16 @@ MonoBehaviour:
     m_Key: pause.main_menu
     m_Metadata:
       m_Items: []
-  - m_Id: 24560005544710144
-    m_Key: shop.tab.resume
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005553098752
-    m_Key: shop.tab.talents
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005557293056
-    m_Key: shop.perks.redefine
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005565681664
-    m_Key: shop.perks.area.world
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005569875968
-    m_Key: shop.perks.area.primary_attack
-    m_Metadata:
-      m_Items: []
   - m_Id: 24560005574070272
     m_Key: shop.perks.area.survival
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005582458880
-    m_Key: shop.perks.area.ultimate
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005607624704
-    m_Key: resume.day_summary_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005607624705
-    m_Key: resume.combat_summary_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005607624706
-    m_Key: resume.row.creatures_slain
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005611819008
-    m_Key: resume.row.bosses_defeated
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005611819009
-    m_Key: resume.row.gold_from_monsters
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005611819010
-    m_Key: resume.row.gold_from_bosses
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005616013312
-    m_Key: resume.loot_sold_header
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005620207616
-    m_Key: resume.loot.col_item
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005620207617
-    m_Key: resume.loot.col_qty
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005620207618
-    m_Key: resume.loot.col_unit
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005624401920
-    m_Key: resume.loot.col_subtotal
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005624401921
-    m_Key: resume.totals.kill_gold
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005624401922
-    m_Key: resume.totals.loot_gold
     m_Metadata:
       m_Items: []
   - m_Id: 24560005628596224
     m_Key: resume.totals.total
     m_Metadata:
       m_Items: []
-  - m_Id: 24560005628596225
-    m_Key: resume.talent_point_gained
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005632790528
-    m_Key: shop.tab.perks
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005653762048
-    m_Key: shop.talents.instruction
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005653762049
-    m_Key: shop.talents.choose_button
-    m_Metadata:
-      m_Items: []
   - m_Id: 24560005653762050
     m_Key: shop.talents.reroll_button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24560005653762051
-    m_Key: shop.talents.owned_header
     m_Metadata:
       m_Items: []
   - m_Id: 35488271998685184
@@ -287,24 +167,12 @@ MonoBehaviour:
     m_Key: txt.silver
     m_Metadata:
       m_Items: []
-  - m_Id: 35488272040628228
-    m_Key: txt.english
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488272040628229
-    m_Key: txt.teste
-    m_Metadata:
-      m_Items: []
   - m_Id: 35488272044822528
     m_Key: txt.v_sync
     m_Metadata:
       m_Items: []
   - m_Id: 35488272044822529
     m_Key: txt.off
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488272049016832
-    m_Key: txt.teste_2
     m_Metadata:
       m_Items: []
   - m_Id: 35488272049016833
@@ -487,10 +355,6 @@ MonoBehaviour:
     m_Key: txt.sell_all_upgrades
     m_Metadata:
       m_Items: []
-  - m_Id: 35488272069988355
-    m_Key: txt.raises_inflicted_damage_by_10_per_rank_m
-    m_Metadata:
-      m_Items: []
   - m_Id: 35488272069988356
     m_Key: txt.buy
     m_Metadata:
@@ -583,36 +447,8 @@ MonoBehaviour:
     m_Key: txt.upgrade
     m_Metadata:
       m_Items: []
-  - m_Id: 35488273970008070
-    m_Key: txt.multiple_shoot
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202368
-    m_Key: txt.primary_attack_1_arrow
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202369
-    m_Key: txt.new
-    m_Metadata:
-      m_Items: []
   - m_Id: 35488273974202370
     m_Key: txt.stat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202371
-    m_Key: txt.ancestral_strenght
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202372
-    m_Key: txt.25_all_damage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202373
-    m_Key: txt.swift_boots
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202374
-    m_Key: txt.15_movement_speed
     m_Metadata:
       m_Items: []
   - m_Id: 35488273974202375
@@ -635,10 +471,6 @@ MonoBehaviour:
     m_Key: txt.confirm_your_choice
     m_Metadata:
       m_Items: []
-  - m_Id: 35488273974202380
-    m_Key: txt.you_picked_heavy_blade_lv_1
-    m_Metadata:
-      m_Items: []
   - m_Id: 35488273974202381
     m_Key: txt.yes
     m_Metadata:
@@ -649,22 +481,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 35488273974202383
     m_Key: txt.choose_specialization
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202384
-    m_Key: txt.earthquake
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202385
-    m_Key: txt.primary_attacks_create_ground_cracks
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273974202386
-    m_Key: txt.bloodlust
-    m_Metadata:
-      m_Items: []
-  - m_Id: 35488273978396672
-    m_Key: txt.primary_attack_and_ultimate_apply_bleedi
     m_Metadata:
       m_Items: []
   - m_Id: 35488273978396673

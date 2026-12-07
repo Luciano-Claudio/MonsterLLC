@@ -70,6 +70,14 @@ public static class L10nContentSync
             if (table?.worlds == null) continue;
             foreach (var w in table.worlds) if (w != null && !string.IsNullOrEmpty(w.worldKey)) Put(LocKeys.MapStory(w.worldKey), w.story);
         }
+        // Loot de materiais está desligado na run (RunSettings.lootEnabled): sem textos dele na planilha.
+        bool lootOn = false;
+        foreach (var guid in AssetDatabase.FindAssets("t:RunSettings"))
+        {
+            var rs = AssetDatabase.LoadAssetAtPath<RunSettings>(AssetDatabase.GUIDToAssetPath(guid));
+            if (rs != null && rs.lootEnabled) lootOn = true;
+        }
+        if (lootOn)
         foreach (var guid in AssetDatabase.FindAssets("t:LootPricingSettings"))
         {
             var loot = AssetDatabase.LoadAssetAtPath<LootPricingSettings>(AssetDatabase.GUIDToAssetPath(guid));
