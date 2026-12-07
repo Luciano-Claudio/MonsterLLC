@@ -39,8 +39,6 @@ public class CardScreenUI : MonoBehaviour
     [SerializeField] private TMP_Text confirmInfo;
     [SerializeField] private Button confirmYes;
     [SerializeField] private Button confirmNo;
-    [Tooltip("{0} = nome da carta (na cor do tipo), {1} = nível que ela vai ter.")]
-    [SerializeField] private string confirmFormat = "You picked: {0} (Lv {1})";
 
     private HeroCards owner;
     private CardDefinition pendingCard;
@@ -121,8 +119,8 @@ public class CardScreenUI : MonoBehaviour
         if (confirmInfo != null)
         {
             var style = StyleOf(card.kind);
-            string name = style != null ? $"<color=#{ColorUtility.ToHtmlStringRGB(style.labelColor)}>{card.title}</color>" : card.title;
-            confirmInfo.text = string.Format(confirmFormat, name, owner.LevelOf(card) + 1);
+            string name = style != null ? $"<color=#{ColorUtility.ToHtmlStringRGB(style.labelColor)}>{Loc.CardTitle(card)}</color>" : Loc.CardTitle(card);
+            confirmInfo.text = string.Format(Loc.Ui(UiStrings.CardConfirm), name, owner.LevelOf(card) + 1);
         }
         confirmPanel.SetActive(true);
         SelectConfirmButton(); // controle: A confirma direto

@@ -47,6 +47,6 @@ public class AutoPlayToggle : MonoBehaviour
 
     private void SetLabel(bool on)
     {
-        if (showOnOff && label != null) label.text = AutoPlayRules.ToggleLabel(on);
+        if (showOnOff && label != null) label.text = AutoPlayRules.ToggleLabel(on, Loc.Ui);
     }
 }

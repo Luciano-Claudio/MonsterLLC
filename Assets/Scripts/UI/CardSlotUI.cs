@@ -41,14 +41,14 @@ public class CardSlotUI : MonoBehaviour
         gameObject.SetActive(true);
         boundBackground = style != null ? style.background : null;
         if (background != null && boundBackground != null) background.sprite = boundBackground;
-        if (kindLabel != null && style != null) { kindLabel.text = style.label; kindLabel.color = style.labelColor; }
+        if (kindLabel != null && style != null) { kindLabel.text = Loc.Ui(LocText.KeyFor("txt", style.label), style.label); kindLabel.color = style.labelColor; }
         if (icon != null) { icon.sprite = definition.icon; icon.enabled = definition.icon != null; }
-        if (nameText != null) nameText.text = definition.title;
+        if (nameText != null) nameText.text = Loc.CardTitle(definition);
         // {0} = ganho do próximo nível; {1} = vida do item por nível (etapa 3).
-        if (description != null) description.text = string.Format(definition.description ?? "", ValueText(definition, currentLevel), $"{definition.healthPerLevel * 100f:0.#}%");
+        if (description != null) description.text = string.Format(Loc.CardDescription(definition) ?? "", ValueText(definition, currentLevel), $"{definition.healthPerLevel * 100f:0.#}%");
         if (level != null)
         {
-            level.text = BuildView.OfferLevelText(currentLevel, definition.maxLevel);
+            level.text = BuildView.OfferLevelText(currentLevel, definition.maxLevel, Loc.Ui);
             level.color = currentLevel <= 0 ? newColor : levelColor;
         }
         if (button != null)

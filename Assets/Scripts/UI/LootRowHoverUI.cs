@@ -22,7 +22,7 @@ public class LootRowHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (pricingSettings == null || !pricingSettings.TryGetPrice(itemName, out long sellValue)) return;
 
         pricingSettings.TryGetDescription(itemName, out string description);
-        PopupController.Instance?.ShowItem(gameObject, itemName, description ?? "???", $"{LargeNumberFormatter.Format(sellValue)}g");
+        PopupController.Instance?.ShowItem(gameObject, Loc.LootName(itemName), description != null ? Loc.LootDescription(itemName, description) : "???", $"{LargeNumberFormatter.Format(sellValue)}g");
     }
 
     public void OnPointerExit(PointerEventData eventData) => PopupController.Instance?.Hide();

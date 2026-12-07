@@ -56,7 +56,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (hasItem && owner.Pricing != null && owner.Pricing.TryGetPrice(currentSlot.itemName, out long sellValue))
         {
             owner.Pricing.TryGetDescription(currentSlot.itemName, out string description);
-            PopupController.Instance?.ShowSimple(gameObject, currentSlot.itemName, description ?? "???", $"{LargeNumberFormatter.Format(sellValue)}g");
+            PopupController.Instance?.ShowSimple(gameObject, Loc.LootName(currentSlot.itemName), description != null ? Loc.LootDescription(currentSlot.itemName, description) : "???", $"{LargeNumberFormatter.Format(sellValue)}g");
         }
     }
 

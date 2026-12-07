@@ -1,0 +1,1275 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Content_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: f471eeb629d21264793da77ba9c8341b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 892112896
+    m_Localized: Affliction Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695808
+    m_Localized: 'Every 8 damage-over-time ticks (Bleed, Burn, Poison), an explosion
+      around the enemy deals {0} of your primary attack damage
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695809
+    m_Localized: Ashen Hourglass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695810
+    m_Localized: 'Your damage-over-time effects (Bleed, Burn, Poison) last {0} longer
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695811
+    m_Localized: Blight Crucible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695812
+    m_Localized: 'Your damage-over-time effects (Bleed, Burn, Poison) stack on the
+      same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack
+      per level
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890112
+    m_Localized: Cinder Halo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890113
+    m_Localized: 'Flames orbit around you. Enemies they touch catch Fire, burning
+      for {0} of your damage per second
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890114
+    m_Localized: Colossus Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890115
+    m_Localized: 'Your hero grows {0} bigger, and so does the area of all your attacks
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890116
+    m_Localized: Crimson Pact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890117
+    m_Localized: 'Every 10 hits, heal {0} of your max HP
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890118
+    m_Localized: Cursed Diadem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890119
+    m_Localized: 'Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance
+      to critically hit
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890120
+    m_Localized: Deadeye Lens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890121
+    m_Localized: '+{0} critical hit chance on all direct attacks (primary, Shift
+      and Ultimate)
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890122
+    m_Localized: Echo Fang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890123
+    m_Localized: 'Every 4th primary attack hit repeats {0} of its damage on the same
+      enemy
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084416
+    m_Localized: Everliving Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084417
+    m_Localized: 'Regenerate {0} of your max HP every 10s
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278720
+    m_Localized: Executioner's Mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278721
+    m_Localized: 'Direct attacks deal +{0} damage to enemies below 30% HP
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278722
+    m_Localized: Frostbite Charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278723
+    m_Localized: 'Hits and damage over time (DoTs, areas, explosions) have {0} chance
+      to freeze the enemy for 1s (bosses: 0.5s)
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278724
+    m_Localized: Gilded Hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278725
+    m_Localized: '+{0} gold pickup range and gold gained
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473024
+    m_Localized: Gravebound Plate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473025
+    m_Localized: '+{0} damage reduction for each enemy close to you (up to 10 enemies)
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473026
+    m_Localized: Gravity Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473027
+    m_Localized: 'Your arrows and knives are {0} bigger, making them easier to land
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473028
+    m_Localized: Last Ember
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473029
+    m_Localized: 'Once every 5 minutes, a killing blow leaves you alive with {0}
+      of your max HP and 2s of invulnerability
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473030
+    m_Localized: Mender's Seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473031
+    m_Localized: '+{0} healing and shields you receive
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667328
+    m_Localized: Plague Herald
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667329
+    m_Localized: 'When an enemy dies with a damage-over-time effect (Bleed, Burn,
+      Poison), {0} chance to spread it to up to 2 nearby enemies
+
+      +{1} max
+      HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667330
+    m_Localized: Predator's Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667331
+    m_Localized: 'Your arrows and knives chase the nearest enemy (+1 search range
+      per level). After a kill, they chase another one
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667332
+    m_Localized: Primal Bond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667333
+    m_Localized: 'Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and
+      +5% size
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861632
+    m_Localized: Razor Crown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861633
+    m_Localized: 'Critical hits deal +{0} more damage
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861634
+    m_Localized: Reaper's Feast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861635
+    m_Localized: 'Every 10 kills, heal {0} of your max HP
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861636
+    m_Localized: Shattered Fortune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861637
+    m_Localized: 'Critical hits have {0} chance to strike the enemy again for 50%
+      of the critical damage
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861638
+    m_Localized: Shattered Prism
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861639
+    m_Localized: 'Arrow and knife hits have {0} chance to split into 2 side shards,
+      each with 40% of the damage
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055936
+    m_Localized: Soul Furnace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055937
+    m_Localized: 'Kills give {0} more Ultimate energy
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055938
+    m_Localized: Sovereign's Bane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055939
+    m_Localized: 'Primary attack hits deal bonus damage equal to {0} of the enemy''s
+      max HP (great against bosses)
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055940
+    m_Localized: Stormstep Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055941
+    m_Localized: '+{0} movement speed
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250240
+    m_Localized: Thornwake Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250241
+    m_Localized: 'When an enemy hits you, shoot thorns in a circle (4 at level 1,
+      +2 per level), each dealing {0} of your max HP
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250242
+    m_Localized: Wellspring Chalice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250243
+    m_Localized: 'Using Shift heals {0} of your max HP (once every 10s)
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250244
+    m_Localized: Windpiercer Charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250245
+    m_Localized: 'Your arrows and knives fly {0} faster and reach {0} farther
+
+      +{1}
+      max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250246
+    m_Localized: Withering Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250247
+    m_Localized: 'Direct attacks deal +{0} damage to enemies suffering a damage-over-time
+      effect (Bleed, Burn, Poison)
+
+      +{1} max HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942444544
+    m_Localized: Adrenaline Rush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638848
+    m_Localized: When your HP drops below 25%, release a shockwave that pushes and
+      stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638849
+    m_Localized: Affliction Harvest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638850
+    m_Localized: Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give
+      +2% Ultimate energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638851
+    m_Localized: Blood Frenzy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638852
+    m_Localized: Killing an enemy while below 40% HP gives +25% damage and +25% movement
+      speed for 4s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638853
+    m_Localized: Collector's Instinct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638854
+    m_Localized: Doubles your XP Magnet Range. With Magnetic Pull at level 10, all
+      loot on the map (XP gems and gold coins) flies to you, from any distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638855
+    m_Localized: Critical Fever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638856
+    m_Localized: Each critical hit gives +2% damage and +2% movement speed for 4s.
+      Stacks up to 10 times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833152
+    m_Localized: Crowd Breaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833153
+    m_Localized: When one primary attack hits 3 or more enemies, your next primary
+      attack deals +40% damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833154
+    m_Localized: Dangerous Bargain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833155
+    m_Localized: Gain +30% XP, but take +15% damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833156
+    m_Localized: Death's Echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833157
+    m_Localized: Enemies killed by a damage-over-time effect (Bleed, Burn, Poison)
+      explode, dealing 50% of your primary attack damage around them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027456
+    m_Localized: Elemental Supremacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027457
+    m_Localized: Your primary attack deals +25% damage to enemies suffering a damage-over-time
+      effect (Bleed, Burn, Poison)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027458
+    m_Localized: Endless Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027459
+    m_Localized: 'Every 30 kills: +1% damage for the rest of the run (up to +25%)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027460
+    m_Localized: Final Judgment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027461
+    m_Localized: Your Ultimate deals +30% damage to bosses and mini-bosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027462
+    m_Localized: Final Stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027463
+    m_Localized: 'While below 30% HP: +20% damage reduction and +20% damage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221760
+    m_Localized: Golden Momentum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221761
+    m_Localized: 'Picking up loot gives +20% movement speed for 2s. Every 50 pickups,
+      a golden pulse marks up to 10 nearby enemies: marked enemies always drop a
+      gold coin'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221762
+    m_Localized: Greedbound Soul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221763
+    m_Localized: 'Every 25 kills: bonus permanent gold'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416064
+    m_Localized: Merchant's Whisper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416065
+    m_Localized: The merchant shows up 1 more time this run, and your first reroll
+      at each merchant is free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416066
+    m_Localized: Moving Fortress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416067
+    m_Localized: After moving nonstop for 1.5s, take 15% less damage while you keep
+      moving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416068
+    m_Localized: Overkill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416069
+    m_Localized: When a direct hit kills an enemy, 50% of the leftover damage hits
+      the nearest enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610368
+    m_Localized: Predator's Focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610369
+    m_Localized: Each consecutive primary attack hit on the same enemy deals +5%
+      more damage to it (up to +50%). Switching targets resets it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610370
+    m_Localized: Relentless Casting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610371
+    m_Localized: Each primary attack hit reduces your Shift cooldown by 0.1s (up
+      to 0.5s per second)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610372
+    m_Localized: Relentless Momentum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610373
+    m_Localized: After moving nonstop for 2s, your next primary attack deals +50%
+      damage with +30% area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610374
+    m_Localized: Ricochet Fate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610375
+    m_Localized: Your arrows and knives bounce once to another nearby enemy, dealing
+      60% damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804672
+    m_Localized: Scars of Battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804673
+    m_Localized: 'Each time an enemy hits you: +3% damage reduction for 4s. Stacks
+      up to 5 times'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804674
+    m_Localized: Shield Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804675
+    m_Localized: When a shield breaks, it turns into Ultimate energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804676
+    m_Localized: Spirit Link
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804677
+    m_Localized: Using Shift gives 10% Ultimate energy and calls lightning down on
+      up to 8 nearby enemies (bosses first), briefly stunning them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804678
+    m_Localized: Survivor's Legacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804679
+    m_Localized: Each boss or mini-boss you kill gives +5% Ultimate energy gain (up
+      to +50%). Killing a boss instantly fills 25% of your Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998976
+    m_Localized: Titan's Tribute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998977
+    m_Localized: 'Every 25 kills: +1% max HP and +1% size (up to +50%)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998978
+    m_Localized: Treasure Sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998979
+    m_Localized: 1 more chest appears this run, and your first reroll at each chest
+      is free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998980
+    m_Localized: Trophy Hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998981
+    m_Localized: Each boss or mini-boss you kill gives +5% damage against bosses
+      (up to +100%). Every boss that appears is marked for 10s and takes +25% damage
+      from everything
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998982
+    m_Localized: Unbroken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998983
+    m_Localized: Kill 15 enemies in a row without taking damage to gain a shield
+      of 20% max HP for 8s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998984
+    m_Localized: Warrior's Feast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998985
+    m_Localized: Killing a boss heals 25% of your max HP and grants a shield of 15%
+      max HP for 10s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193280
+    m_Localized: Wide Crack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193281
+    m_Localized: +{0} Ground Crack Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193282
+    m_Localized: Relentless Swings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193283
+    m_Localized: -{0} Swing Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193284
+    m_Localized: Swift Fury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193285
+    m_Localized: +{0} Fury Speed & Duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193286
+    m_Localized: Second Wind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193287
+    m_Localized: -{0} Fury Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387584
+    m_Localized: Swift Thunder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387585
+    m_Localized: +{0} Ultimate Animation Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581888
+    m_Localized: Giant Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581889
+    m_Localized: +{0} Thunder Blade Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581890
+    m_Localized: Pent-up Rage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581891
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581892
+    m_Localized: Thunder Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581893
+    m_Localized: +{0} Thunder Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581894
+    m_Localized: Magnetic Pull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581895
+    m_Localized: +{0} XP Magnet Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776192
+    m_Localized: Long Strides
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776193
+    m_Localized: +{0} Movement Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776194
+    m_Localized: Brute Force
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776195
+    m_Localized: +{0} Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776196
+    m_Localized: Iron Constitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776197
+    m_Localized: +{0} Max Health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776198
+    m_Localized: Phoenix Fury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776199
+    m_Localized: +{0} Phoenix Attack Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970496
+    m_Localized: Phoenix Haste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970497
+    m_Localized: -{0} Phoenix Attack Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970498
+    m_Localized: Greater Phoenix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970499
+    m_Localized: +{0} Phoenix Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970500
+    m_Localized: Wildfire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970501
+    m_Localized: +{0} Flame Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970502
+    m_Localized: Rekindle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970503
+    m_Localized: -{0} Flame Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970504
+    m_Localized: Lasting Flames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970505
+    m_Localized: '+{0} flame cycle. Level 10: endless while held'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164800
+    m_Localized: Swift Blink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164801
+    m_Localized: +{0} Teleport Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164802
+    m_Localized: Blink Mastery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164803
+    m_Localized: -{0} Teleport Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359104
+    m_Localized: Quick Cast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359105
+    m_Localized: +{0} Ultimate Cast Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359106
+    m_Localized: Great Fireball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359107
+    m_Localized: +{0} Fireball Explosion Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359108
+    m_Localized: Arcane Patience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359109
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359110
+    m_Localized: Bear Fury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359111
+    m_Localized: +{0} Bear Attack Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553408
+    m_Localized: Pack Instinct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553409
+    m_Localized: -{0} Bear Attack Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553410
+    m_Localized: Dire Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553411
+    m_Localized: +{0} Bear Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553412
+    m_Localized: Heavy Arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553413
+    m_Localized: +{0} Arrow Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747712
+    m_Localized: Quick Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747713
+    m_Localized: -{0} Shot Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747714
+    m_Localized: Multishot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747715
+    m_Localized: +{0} Arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942016
+    m_Localized: Long Shadow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942017
+    m_Localized: +{0} Camouflage Duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942018
+    m_Localized: Quick Hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942019
+    m_Localized: -{0} Camouflage Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942020
+    m_Localized: Quick Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942021
+    m_Localized: +{0} Ultimate Animation Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942022
+    m_Localized: Broad Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942023
+    m_Localized: +{0} Knife Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136320
+    m_Localized: Hunter's Patience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136321
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245184
+    m_Localized: Bloodlust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245185
+    m_Localized: Your attacks apply Bleeding. Bleeds applied while your Shift is
+      active are stronger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245186
+    m_Localized: Earthquake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245187
+    m_Localized: Your primary attack splits the ground, damaging enemies over time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245188
+    m_Localized: Immolation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245189
+    m_Localized: All your attacks set enemies on fire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439488
+    m_Localized: Phoenix Pact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439489
+    m_Localized: A phoenix fights by your side. Only your Ultimate burns.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439490
+    m_Localized: Beastmaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439491
+    m_Localized: A loyal bear fights by your side. Only your Ultimate applies Bleeding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439492
+    m_Localized: Crimson Arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439493
+    m_Localized: Every arrow and your Ultimate apply Bleeding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354048
+    m_Localized: Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354049
+    m_Localized: Reduces the damage you take by 2% per level (up to 10%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548352
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548353
+    m_Localized: Reduces the cooldown of your primary attack and Shift by 5% per
+      level (up to 15%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548354
+    m_Localized: Curse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548355
+    m_Localized: 'Per level: +20% more monsters, XP, gold, max HP and movement speed
+      for you. Monsters get +10% HP, speed and damage.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742656
+    m_Localized: Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742657
+    m_Localized: Increases all damage you deal by 10% per level (up to +50%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742658
+    m_Localized: Flame Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742659
+    m_Localized: Increases the area of your primary attack flame by 10% per level
+      (up to +30%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742660
+    m_Localized: Greed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742661
+    m_Localized: You gain 10% more gold per level (up to +50%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936960
+    m_Localized: Growth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936961
+    m_Localized: You gain 5% more XP per level (up to +25%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936962
+    m_Localized: Luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936963
+    m_Localized: 'Per level: +10% chance for bosses to drop a Stat Item (10% up to
+      50%), more Reroll Dice, and +10% chance of 1 extra chest and 1 extra merchant
+      each run.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936964
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936965
+    m_Localized: Increases the range you pull loot from by 20% per level (up to +60%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131264
+    m_Localized: Max Health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131265
+    m_Localized: Increases your max HP by 10% per level (up to +30%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131266
+    m_Localized: Move Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131267
+    m_Localized: Increases your movement speed by 5% per level (up to +15%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131268
+    m_Localized: Multishot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131269
+    m_Localized: Your primary attack shoots 1 more arrow per level (up to +5).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325568
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325569
+    m_Localized: Regenerate 5% / 15% / 25% of your max HP every 10s (by level)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325570
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325571
+    m_Localized: Start each run with 1 more reroll per level (up to 6 rerolls).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325572
+    m_Localized: Revival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325573
+    m_Localized: Once per run, a killing blow brings you back with 50% HP and 2s
+      of invulnerability.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325574
+    m_Localized: Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325575
+    m_Localized: Your hero grows 5% bigger per level (up to +15%), and so do the
+      attacks that grow with the body.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519872
+    m_Localized: Ultimate Charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519873
+    m_Localized: You gain 10% more Ultimate energy per level (up to +30%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519874
+    m_Localized: Ultimate Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519875
+    m_Localized: Your Ultimate needs 5% less energy per level (up to 15%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434432
+    m_Localized: 'Dashes through enemies while briefly invisible and teleports short
+      distances. Ultimate: an unstoppable, damage-immune blade storm.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434433
+    m_Localized: 'Passive: deals up to 3x damage the lower health drops. Ground slams
+      burn the floor over time, and the Ultimate fires projectiles in every direction.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434434
+    m_Localized: Commands a Blood Elemental pet, resummoned every day. Drains blood
+      from nearby enemies to heal, and the Ultimate unleashes an expanding shockwave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434435
+    m_Localized: 'Passive: primary attacks deal double damage. Heals in quick pulses,
+      and the Prayer Ultimate curses the surrounding area.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434436
+    m_Localized: 'Summons vines to strike nearby enemies and shifts into an Owl to
+      escape danger. Ultimate: transforms into a powerful Elk.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434437
+    m_Localized: 'Passive: all monsters drop double loot. Fires bursts of hitscan
+      shots, and the Ultimate homes in on the nearest enemy.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434438
+    m_Localized: Commands a Phoenix pet, resummoned every day. Fires a tracking flame
+      attack, and the Ultimate hurls an explosive, burning fireball.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434439
+    m_Localized: 'Passive: a self-regenerating shield absorbs all damage until it
+      breaks. Throws exploding hammers, and the Ultimate summons orbiting swords.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434440
+    m_Localized: 'Fires a volley of arrows that split their damage, and camouflage
+      grants a slow heal over time. [Pending] New passive idea: damage scales up
+      the longer an arrow has been flying before it hits.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434441
+    m_Localized: 'Passive: gains 4x Ultimate energy per kill. Leaves a damaging pulse
+      area while free to move, and rolls with full damage immunity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307348992
+    m_Localized: The Tower - a crumbling fortress overrun by monsters that grow stronger
+      with every passing day. Survive ten days, take down the bosses that rise at
+      dusk, and push as deep as you can before the horde overwhelms you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263552
+    m_Localized: Monster Essence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263553
+    m_Localized: A faint trace of magical residue left behind by a slain monster.
+      Common, but every bit counts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263554
+    m_Localized: Monster Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263555
+    m_Localized: A small fragment of a monster's body, still humming with leftover
+      energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263556
+    m_Localized: Spirit Dust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263557
+    m_Localized: Fine dust left behind when a restless spirit is finally put to rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263558
+    m_Localized: Arcane Shard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263559
+    m_Localized: A splinter of crystallized magic, prized by alchemists and enchanters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263560
+    m_Localized: Dark Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263561
+    m_Localized: A crystal that seems to swallow light instead of reflecting it.
+      Unsettling to hold.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263562
+    m_Localized: Soul Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263563
+    m_Localized: A sliver of a captured soul, still warm with the memory of life.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263564
+    m_Localized: Corrupted Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263565
+    m_Localized: The twisted heart of a corrupted creature, radiating a faint malice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263566
+    m_Localized: Elemental Shard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263567
+    m_Localized: A shard torn from a creature made of pure elemental energy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263568
+    m_Localized: Ancient Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263569
+    m_Localized: A relic fragment far older than anything else found in the Tower.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263570
+    m_Localized: Infernal Ash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263571
+    m_Localized: Ash from a creature born of flame itself. Still warm to the touch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263572
+    m_Localized: Chaos Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263573
+    m_Localized: A crystal pulsing with unstable, chaotic energy. Handle with care.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263574
+    m_Localized: Nightmare Residue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263575
+    m_Localized: The lingering residue of a creature born from pure nightmare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263576
+    m_Localized: Void Shard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263577
+    m_Localized: A shard of absolute emptiness, torn from the space between worlds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263578
+    m_Localized: Celestial Fragment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263579
+    m_Localized: A fragment that fell from somewhere far beyond the sky.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263580
+    m_Localized: Divine Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263581
+    m_Localized: The very core of something that was never meant to die.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

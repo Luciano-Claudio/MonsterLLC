@@ -1,37 +1,58 @@
 using NUnit.Framework;
 
-// Cores dos popups de heróis e mapas (2026-12-07).
+// Cores dos popups de heróis e mapas (2026-12-07) + tradução (Fase 1: tradutor opcional).
 public class PopupRichTextTests
 {
+    // Tradutor de teste: troca algumas frases, o resto fica em inglês.
+    private static string Pt(LocString s) => s.Key switch
+    {
+        "ui.hero.base_hp" => "HP Base:",
+        "ui.keyword.passive" => "Passiva",
+        "ui.map.debuffs" => "Penalidades:",
+        "ui.map.debuff_speed" => "Monstros {0} mais rápidos",
+        _ => s.English,
+    };
+
     [Test]
     public void Hero_stats_color_each_label()
     {
         var s = PopupRichText.HeroStats(42, 2f);
-        StringAssert.Contains("<color=#B02A30>HP Base:</color> <b>42</b>", s);
-        StringAssert.Contains("<color=#C0661C>Ataque Base:</color> <b>2</b>", s);
+        StringAssert.Contains("<color=#B02A30>Base HP:</color> <b>42</b>", s);
+        StringAssert.Contains("<color=#C0661C>Base Attack:</color> <b>2</b>", s);
+        StringAssert.Contains("<color=#B02A30>HP Base:</color> <b>42</b>", PopupRichText.HeroStats(42, 2f, Pt));
     }
 
     [Test]
-    public void Passive_and_ultimate_are_highlighted()
+    public void Passive_and_ultimate_are_highlighted_in_the_story_language()
     {
         var s = PopupRichText.HighlightKeywords("Passive: hits hard. Ultimate: boom.");
         StringAssert.StartsWith("<color=#6A3FA0><b>Passive:</b></color> hits hard.", s);
         StringAssert.Contains("<color=#6A3FA0><b>Ultimate:</b></color> boom.", s);
+        StringAssert.StartsWith("<color=#6A3FA0><b>Passiva:</b></color> bate", PopupRichText.HighlightKeywords("Passiva: bate", Pt));
     }
 
     [Test]
-    public void Debuff_header_and_numbers_are_red()
+    public void Debuff_header_and_values_are_red()
     {
-        var s = PopupRichText.Debuffs(MapCatalog.DebuffText("Badlands"));
+        var s = PopupRichText.MapDebuffs("Badlands");
         StringAssert.StartsWith("<color=#B02A30><b>Debuffs:</b></color>", s);
         StringAssert.Contains("<color=#B02A30><b>+50%</b></color> HP", s);
         StringAssert.Contains("<color=#B02A30><b>25%</b></color> faster", s);
-        StringAssert.Contains("<color=#B02A30><b>10s</b></color>", PopupRichText.Debuffs(MapCatalog.DebuffText("Ashlands")));
+        StringAssert.Contains("<color=#B02A30><b>10s</b></color>", PopupRichText.MapDebuffs("Ashlands"));
+    }
+
+    [Test]
+    public void Debuffs_are_translated_whole_sentences()
+    {
+        var s = PopupRichText.MapDebuffs("Badlands", Pt);
+        StringAssert.StartsWith("<color=#B02A30><b>Penalidades:</b></color>", s);
+        StringAssert.Contains("Monstros <color=#B02A30><b>25%</b></color> mais rápidos", s);
+        StringAssert.Contains("Monsters have <color=#B02A30><b>+50%</b></color> HP and damage", s); // sem tradução: inglês
     }
 
     [Test]
     public void No_debuff_map_is_green()
     {
-        Assert.AreEqual("<color=#2E7D32>No debuffs. A normal run.</color>", PopupRichText.Debuffs(MapCatalog.DebuffText("Heartlands")));
+        Assert.AreEqual("<color=#2E7D32>No debuffs. A normal run.</color>", PopupRichText.MapDebuffs("Heartlands"));
     }
 }

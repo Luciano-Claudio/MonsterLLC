@@ -1,7 +1,7 @@
 using UnityEngine.Localization.Settings;
 
-// Tradução, Fase 0 (docs/superpowers/plans/2026-12-07-traducao.md) — ponto único pra texto montado no código e
-// vindo de assets (cartas, especializações, loja, heróis, mapas). Sempre recebe o texto em inglês junto:
+// Tradução, Fase 0/1 (docs/superpowers/plans/2026-12-07-traducao.md) — ponto único pra texto montado no código e
+// vindo de assets (cartas, especializações, loja, heróis, mapas, loot). Sempre recebe o texto em inglês junto:
 // - tabela/chave faltando, ou o sistema ainda inicializando → devolve o inglês (nunca a chave crua);
 // - WebGL não carrega tabela de forma síncrona: só consulta depois da inicialização (tabelas pré-carregadas).
 public static class Loc
@@ -22,5 +22,18 @@ public static class Loc
     }
 
     public static string Ui(string key, string english) => Get(UiTable, key, english);
+    public static string Ui(LocString s) => Get(UiTable, s.Key, s.English);
     public static string Content(string key, string english) => Get(ContentTable, key, english);
+
+    // Conteúdo (tabela "Content", chaves em LocKeys).
+    public static string CardTitle(CardDefinition d) => d == null ? "" : Content(LocKeys.CardTitle(d.id), d.title);
+    public static string CardDescription(CardDefinition d) => d == null ? "" : Content(LocKeys.CardDescription(d.id), d.description);
+    public static string SpecName(SpecializationDefinition s) => s == null ? "" : Content(LocKeys.SpecName(s.id), s.displayName);
+    public static string SpecDescription(SpecializationDefinition s) => s == null ? "" : Content(LocKeys.SpecDescription(s.id), s.description);
+    public static string ShopTitle(PermanentUpgradeDefinition p) => p == null ? "" : Content(LocKeys.ShopTitle(p.id), p.title);
+    public static string ShopDescription(PermanentUpgradeDefinition p) => p == null ? "" : Content(LocKeys.ShopDescription(p.id), p.description);
+    public static string HeroStory(string heroKey, string english) => Content(LocKeys.HeroStory(heroKey), english);
+    public static string MapStory(string worldKey, string english) => Content(LocKeys.MapStory(worldKey), english);
+    public static string LootName(string itemName) => Content(LocKeys.LootName(itemName), itemName);
+    public static string LootDescription(string itemName, string english) => Content(LocKeys.LootDescription(itemName), english);
 }

@@ -1,0 +1,1243 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Content_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: f471eeb629d21264793da77ba9c8341b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 892112896
+    m_Localized: "Cora\xE7\xE3o da Afli\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695808
+    m_Localized: "A cada 8 ticks de dano cont\xEDnuo (Sangramento, Queimadura, Veneno),
+      uma explos\xE3o ao redor do inimigo causa {0} do dano do seu ataque prim\xE1rio\n+{1}
+      de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695809
+    m_Localized: Ampulheta de Cinzas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695810
+    m_Localized: "Seus efeitos de dano cont\xEDnuo (Sangramento, Queimadura, Veneno)
+      duram {0} a mais\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695811
+    m_Localized: Crisol da Praga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695812
+    m_Localized: "Seus efeitos de dano cont\xEDnuo (Sangramento, Queimadura, Veneno)
+      acumulam no mesmo inimigo, mas cada ac\xFAmulo causa 50% do dano: 2 ac\xFAmulos
+      no n\xEDvel 1, +1 ac\xFAmulo por n\xEDvel\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890112
+    m_Localized: Halo de Brasas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890113
+    m_Localized: "Chamas orbitam ao seu redor. Inimigos tocados pegam Fogo, queimando
+      {0} do seu dano por segundo\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890114
+    m_Localized: "Cora\xE7\xE3o do Colosso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890115
+    m_Localized: "Seu her\xF3i fica {0} maior, assim como a \xE1rea de todos os seus
+      ataques\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890116
+    m_Localized: Pacto Carmesim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890117
+    m_Localized: "A cada 10 acertos, cura {0} do seu HP m\xE1ximo\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890118
+    m_Localized: "Diadema Amaldi\xE7oado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890119
+    m_Localized: "Seus ticks de dano cont\xEDnuo (Sangramento, Queimadura, Veneno)
+      ganham {0} de chance de acerto cr\xEDtico\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890120
+    m_Localized: Lente do Atirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890121
+    m_Localized: "+{0} de chance de acerto cr\xEDtico em todos os ataques diretos
+      (prim\xE1rio, Shift e Definitiva)\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890122
+    m_Localized: Presa do Eco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890123
+    m_Localized: "A cada 4\xBA acerto do ataque prim\xE1rio, {0} do dano se repete
+      no mesmo inimigo\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084416
+    m_Localized: "Cora\xE7\xE3o Eterno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084417
+    m_Localized: "Regenera {0} do seu HP m\xE1ximo a cada 10s\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278720
+    m_Localized: Marca do Carrasco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278721
+    m_Localized: "Ataques diretos causam +{0} de dano a inimigos abaixo de 30% de
+      HP\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278722
+    m_Localized: Amuleto da Geada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278723
+    m_Localized: "Acertos e dano cont\xEDnuo (DoTs, \xE1reas, explos\xF5es) t\xEAm
+      {0} de chance de congelar o inimigo por 1s (chefes: 0,5s)\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278724
+    m_Localized: "M\xE3o Dourada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278725
+    m_Localized: "+{0} de alcance de coleta de ouro e de ouro ganho\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473024
+    m_Localized: "Placa do T\xFAmulo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473025
+    m_Localized: "+{0} de redu\xE7\xE3o de dano para cada inimigo perto de voc\xEA
+      (at\xE9 10 inimigos)\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473026
+    m_Localized: "N\xFAcleo Gravitacional"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473027
+    m_Localized: "Suas flechas e facas ficam {0} maiores, acertando com mais facilidade\n+{1}
+      de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473028
+    m_Localized: "\xDAltima Brasa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473029
+    m_Localized: "Uma vez a cada 5 minutos, um golpe fatal te deixa vivo com {0}
+      do seu HP m\xE1ximo e 2s de invulnerabilidade\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473030
+    m_Localized: Selo do Curandeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473031
+    m_Localized: "+{0} de cura e escudos recebidos\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667328
+    m_Localized: Arauto da Peste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667329
+    m_Localized: "Quando um inimigo morre com um efeito de dano cont\xEDnuo (Sangramento,
+      Queimadura, Veneno), {0} de chance de espalh\xE1-lo para at\xE9 2 inimigos
+      pr\xF3ximos\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667330
+    m_Localized: Olho do Predador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667331
+    m_Localized: "Suas flechas e facas perseguem o inimigo mais pr\xF3ximo (+1 de
+      alcance de busca por n\xEDvel). Depois de um abate, perseguem outro\n+{1} de
+      HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667332
+    m_Localized: "V\xEDnculo Primal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667333
+    m_Localized: "Seu pet (F\xEAnix ou Urso) ganha +{0} de dano, +5% de velocidade
+      de ataque e +5% de tamanho\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861632
+    m_Localized: "Coroa de L\xE2minas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861633
+    m_Localized: "Acertos cr\xEDticos causam +{0} de dano\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861634
+    m_Localized: Banquete do Ceifador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861635
+    m_Localized: "A cada 10 abates, cura {0} do seu HP m\xE1ximo\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861636
+    m_Localized: "Fortuna Estilha\xE7ada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861637
+    m_Localized: "Acertos cr\xEDticos t\xEAm {0} de chance de golpear o inimigo de
+      novo com 50% do dano cr\xEDtico\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861638
+    m_Localized: "Prisma Estilha\xE7ado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861639
+    m_Localized: "Acertos de flecha e faca t\xEAm {0} de chance de se dividir em
+      2 estilha\xE7os laterais, cada um com 40% do dano\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055936
+    m_Localized: Fornalha de Almas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055937
+    m_Localized: "Abates d\xE3o {0} a mais de energia da Definitiva\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055938
+    m_Localized: "Ru\xEDna do Soberano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055939
+    m_Localized: "Acertos do ataque prim\xE1rio causam dano extra igual a {0} do
+      HP m\xE1ximo do inimigo (\xF3timo contra chefes)\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055940
+    m_Localized: Botas da Tempestade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055941
+    m_Localized: "+{0} de velocidade de movimento\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250240
+    m_Localized: Armadura de Espinhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250241
+    m_Localized: "Quando um inimigo te acerta, dispara espinhos em c\xEDrculo (4
+      no n\xEDvel 1, +2 por n\xEDvel), cada um causando {0} do seu HP m\xE1ximo\n+{1}
+      de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250242
+    m_Localized: "C\xE1lice da Fonte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250243
+    m_Localized: "Usar o Shift cura {0} do seu HP m\xE1ximo (uma vez a cada 10s)\n+{1}
+      de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250244
+    m_Localized: Amuleto Corta-Vento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250245
+    m_Localized: "Suas flechas e facas voam {0} mais r\xE1pido e alcan\xE7am {0}
+      mais longe\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250246
+    m_Localized: Olho Definhador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250247
+    m_Localized: "Ataques diretos causam +{0} de dano a inimigos sofrendo dano cont\xEDnuo
+      (Sangramento, Queimadura, Veneno)\n+{1} de HP m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942444544
+    m_Localized: Descarga de Adrenalina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638848
+    m_Localized: "Quando seu HP cai abaixo de 25%, libera uma onda de choque que
+      empurra e atordoa inimigos pr\xF3ximos por 1,5s, e voc\xEA ganha +40% de velocidade
+      de movimento por 4s (recarga de 20s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638849
+    m_Localized: "Colheita da Afli\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638850
+    m_Localized: "A cada 20 ticks de dano cont\xEDnuo (Sangramento, Queimadura, Veneno)
+      que voc\xEA causa, ganha +2% de energia da Definitiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638851
+    m_Localized: Frenesi de Sangue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638852
+    m_Localized: "Abater um inimigo com menos de 40% de HP d\xE1 +25% de dano e +25%
+      de velocidade de movimento por 4s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638853
+    m_Localized: Instinto do Coletor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638854
+    m_Localized: "Dobra o alcance do seu \xCDm\xE3 de XP. Com Atra\xE7\xE3o Magn\xE9tica
+      no n\xEDvel 10, todo o loot do mapa (gemas de XP e moedas de ouro) voa at\xE9
+      voc\xEA, de qualquer dist\xE2ncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638855
+    m_Localized: "Febre Cr\xEDtica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638856
+    m_Localized: "Cada acerto cr\xEDtico d\xE1 +2% de dano e +2% de velocidade de
+      movimento por 4s. Acumula at\xE9 10 vezes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833152
+    m_Localized: "Quebra-Multid\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833153
+    m_Localized: "Quando um ataque prim\xE1rio acerta 3 ou mais inimigos, seu pr\xF3ximo
+      ataque prim\xE1rio causa +40% de dano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833154
+    m_Localized: Barganha Perigosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833155
+    m_Localized: Ganhe +30% de XP, mas receba +15% de dano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833156
+    m_Localized: Eco da Morte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833157
+    m_Localized: "Inimigos mortos por dano cont\xEDnuo (Sangramento, Queimadura,
+      Veneno) explodem, causando 50% do dano do seu ataque prim\xE1rio ao redor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027456
+    m_Localized: Supremacia Elemental
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027457
+    m_Localized: "Seu ataque prim\xE1rio causa +25% de dano a inimigos sofrendo dano
+      cont\xEDnuo (Sangramento, Queimadura, Veneno)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027458
+    m_Localized: Fome Sem Fim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027459
+    m_Localized: "A cada 30 abates: +1% de dano pelo resto da partida (at\xE9 +25%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027460
+    m_Localized: Julgamento Final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027461
+    m_Localized: Sua Definitiva causa +30% de dano a chefes e minichefes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027462
+    m_Localized: "\xDAltima Resist\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027463
+    m_Localized: "Enquanto estiver abaixo de 30% de HP: +20% de redu\xE7\xE3o de
+      dano e +20% de dano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221760
+    m_Localized: Impulso Dourado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221761
+    m_Localized: "Coletar loot d\xE1 +20% de velocidade de movimento por 2s. A cada
+      50 coletas, um pulso dourado marca at\xE9 10 inimigos pr\xF3ximos: inimigos
+      marcados sempre soltam uma moeda de ouro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221762
+    m_Localized: Alma Gananciosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221763
+    m_Localized: 'A cada 25 abates: ouro permanente extra'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416064
+    m_Localized: Sussurro do Mercador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416065
+    m_Localized: "O mercador aparece mais 1 vez nesta partida, e seu primeiro reroll
+      em cada mercador \xE9 gr\xE1tis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416066
+    m_Localized: "Fortaleza M\xF3vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416067
+    m_Localized: Depois de se mover sem parar por 1,5s, receba 15% menos dano enquanto
+      continuar se movendo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416068
+    m_Localized: "Excesso de For\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416069
+    m_Localized: "Quando um acerto direto mata um inimigo, 50% do dano que sobrou
+      atinge o inimigo mais pr\xF3ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610368
+    m_Localized: Foco do Predador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610369
+    m_Localized: "Cada acerto seguido do ataque prim\xE1rio no mesmo inimigo causa
+      +5% de dano a ele (at\xE9 +50%). Trocar de alvo zera o b\xF4nus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610370
+    m_Localized: "Conjura\xE7\xE3o Incans\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610371
+    m_Localized: "Cada acerto do ataque prim\xE1rio reduz a recarga do seu Shift
+      em 0,1s (at\xE9 0,5s por segundo)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610372
+    m_Localized: "Impulso Incans\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610373
+    m_Localized: "Depois de se mover sem parar por 2s, seu pr\xF3ximo ataque prim\xE1rio
+      causa +50% de dano com +30% de \xE1rea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610374
+    m_Localized: Destino do Ricochete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610375
+    m_Localized: "Suas flechas e facas ricocheteiam uma vez para outro inimigo pr\xF3ximo,
+      causando 60% do dano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804672
+    m_Localized: Cicatrizes de Batalha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804673
+    m_Localized: "Cada vez que um inimigo te acerta: +3% de redu\xE7\xE3o de dano
+      por 4s. Acumula at\xE9 5 vezes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804674
+    m_Localized: Bateria de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804675
+    m_Localized: Quando um escudo quebra, ele vira energia da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804676
+    m_Localized: Elo Espiritual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804677
+    m_Localized: "Usar o Shift d\xE1 10% de energia da Definitiva e invoca raios
+      em at\xE9 8 inimigos pr\xF3ximos (chefes primeiro), atordoando-os brevemente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804678
+    m_Localized: Legado do Sobrevivente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804679
+    m_Localized: "Cada chefe ou minichefe que voc\xEA mata d\xE1 +5% de ganho de
+      energia da Definitiva (at\xE9 +50%). Matar um chefe enche na hora 25% da sua
+      Definitiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998976
+    m_Localized: "Tributo do Tit\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998977
+    m_Localized: "A cada 25 abates: +1% de HP m\xE1ximo e +1% de tamanho (at\xE9
+      +50%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998978
+    m_Localized: Faro para Tesouros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998979
+    m_Localized: "Aparece 1 ba\xFA a mais nesta partida, e seu primeiro reroll em
+      cada ba\xFA \xE9 gr\xE1tis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998980
+    m_Localized: "Ca\xE7ador de Trof\xE9us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998981
+    m_Localized: "Cada chefe ou minichefe que voc\xEA mata d\xE1 +5% de dano contra
+      chefes (at\xE9 +100%). Todo chefe que aparece fica marcado por 10s e recebe
+      +25% de dano de tudo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998982
+    m_Localized: "Inquebr\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998983
+    m_Localized: "Mate 15 inimigos seguidos sem receber dano para ganhar um escudo
+      de 20% do HP m\xE1ximo por 8s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998984
+    m_Localized: Banquete do Guerreiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998985
+    m_Localized: "Matar um chefe cura 25% do seu HP m\xE1ximo e concede um escudo
+      de 15% do HP m\xE1ximo por 10s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193280
+    m_Localized: Fenda Larga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193281
+    m_Localized: "+{0} de \xC1rea da Rachadura"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193282
+    m_Localized: "Golpes Incans\xE1veis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193283
+    m_Localized: -{0} de Recarga do Golpe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193284
+    m_Localized: "F\xFAria Ligeira"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193285
+    m_Localized: "+{0} de Velocidade e Dura\xE7\xE3o da F\xFAria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193286
+    m_Localized: "Segundo F\xF4lego"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193287
+    m_Localized: "-{0} de Recarga da F\xFAria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387584
+    m_Localized: "Trov\xE3o Ligeiro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387585
+    m_Localized: "+{0} de Velocidade da Anima\xE7\xE3o da Definitiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581888
+    m_Localized: "L\xE2minas Gigantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581889
+    m_Localized: "+{0} de Tamanho da L\xE2mina Trovejante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581890
+    m_Localized: "F\xFAria Contida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581891
+    m_Localized: -{0} de Custo de Energia da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581892
+    m_Localized: "Tempestade de Trov\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581893
+    m_Localized: "+{0} L\xE2mina Trovejante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581894
+    m_Localized: "Atra\xE7\xE3o Magn\xE9tica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581895
+    m_Localized: "+{0} de Alcance do \xCDm\xE3 de XP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776192
+    m_Localized: Passos Largos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776193
+    m_Localized: +{0} de Velocidade de Movimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776194
+    m_Localized: "For\xE7a Bruta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776195
+    m_Localized: +{0} de Dano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776196
+    m_Localized: "Constitui\xE7\xE3o de Ferro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776197
+    m_Localized: "+{0} de Vida M\xE1xima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776198
+    m_Localized: "F\xFAria da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776199
+    m_Localized: "+{0} de Velocidade de Ataque da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970496
+    m_Localized: "Pressa da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970497
+    m_Localized: "-{0} de Recarga do Ataque da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970498
+    m_Localized: "F\xEAnix Maior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970499
+    m_Localized: "+{0} de Tamanho da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970500
+    m_Localized: Fogo Selvagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970501
+    m_Localized: +{0} de Tamanho da Chama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970502
+    m_Localized: Reacender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970503
+    m_Localized: -{0} de Recarga da Chama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970504
+    m_Localized: Chamas Duradouras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970505
+    m_Localized: "+{0} ciclo de chama. N\xEDvel 10: infinita enquanto segurar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164800
+    m_Localized: Lampejo Ligeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164801
+    m_Localized: +{0} de Velocidade do Teleporte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164802
+    m_Localized: "Dom\xEDnio do Lampejo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164803
+    m_Localized: -{0} de Recarga do Teleporte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359104
+    m_Localized: "Conjura\xE7\xE3o R\xE1pida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359105
+    m_Localized: "+{0} de Velocidade de Conjura\xE7\xE3o da Definitiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359106
+    m_Localized: Grande Bola de Fogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359107
+    m_Localized: "+{0} de Tamanho da Explos\xE3o da Bola de Fogo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359108
+    m_Localized: "Paci\xEAncia Arcana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359109
+    m_Localized: -{0} de Custo de Energia da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359110
+    m_Localized: "F\xFAria do Urso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359111
+    m_Localized: +{0} de Velocidade de Ataque do Urso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553408
+    m_Localized: Instinto da Matilha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553409
+    m_Localized: -{0} de Recarga do Ataque do Urso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553410
+    m_Localized: Urso Feroz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553411
+    m_Localized: +{0} de Tamanho do Urso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553412
+    m_Localized: Flechas Pesadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553413
+    m_Localized: +{0} de Tamanho da Flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747712
+    m_Localized: "Saque R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747713
+    m_Localized: -{0} de Recarga do Disparo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747714
+    m_Localized: "Disparo M\xFAltiplo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747715
+    m_Localized: +{0} Flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942016
+    m_Localized: Sombra Longa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942017
+    m_Localized: "+{0} de Dura\xE7\xE3o da Camuflagem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942018
+    m_Localized: "Esconderijo R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942019
+    m_Localized: -{0} de Recarga da Camuflagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942020
+    m_Localized: Saque Ligeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942021
+    m_Localized: "+{0} de Velocidade da Anima\xE7\xE3o da Definitiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942022
+    m_Localized: "L\xE2minas Largas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942023
+    m_Localized: +{0} de Tamanho da Faca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136320
+    m_Localized: "Paci\xEAncia do Ca\xE7ador"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136321
+    m_Localized: -{0} de Custo de Energia da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245184
+    m_Localized: Sede de Sangue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245185
+    m_Localized: "Seus ataques aplicam Sangramento. Sangramentos aplicados com o
+      Shift ativo s\xE3o mais fortes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245186
+    m_Localized: Terremoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245187
+    m_Localized: "Seu ataque prim\xE1rio racha o ch\xE3o, causando dano cont\xEDnuo
+      aos inimigos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245188
+    m_Localized: "Imola\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245189
+    m_Localized: Todos os seus ataques incendeiam os inimigos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439488
+    m_Localized: "Pacto da F\xEAnix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439489
+    m_Localized: "Uma f\xEAnix luta ao seu lado. S\xF3 a sua Definitiva queima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439490
+    m_Localized: Mestre das Feras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439491
+    m_Localized: "Um urso leal luta ao seu lado. S\xF3 a sua Definitiva aplica Sangramento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439492
+    m_Localized: Flecha Carmesim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439493
+    m_Localized: Toda flecha e a sua Definitiva aplicam Sangramento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354048
+    m_Localized: Armadura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354049
+    m_Localized: "Reduz o dano que voc\xEA recebe em 2% por n\xEDvel (at\xE9 10%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548352
+    m_Localized: Recarga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548353
+    m_Localized: "Reduz a recarga do ataque prim\xE1rio e do Shift em 5% por n\xEDvel
+      (at\xE9 15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548354
+    m_Localized: "Maldi\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548355
+    m_Localized: "Por n\xEDvel: +20% de monstros, XP, ouro, HP m\xE1ximo e velocidade
+      de movimento para voc\xEA. Os monstros ganham +10% de HP, velocidade e dano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742656
+    m_Localized: Dano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742657
+    m_Localized: "Aumenta todo o dano que voc\xEA causa em 10% por n\xEDvel (at\xE9
+      +50%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742658
+    m_Localized: "\xC1rea da Chama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742659
+    m_Localized: "Aumenta a \xE1rea da chama do ataque prim\xE1rio em 10% por n\xEDvel
+      (at\xE9 +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742660
+    m_Localized: "Gan\xE2ncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742661
+    m_Localized: "Voc\xEA ganha 10% a mais de ouro por n\xEDvel (at\xE9 +50%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936960
+    m_Localized: Crescimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936961
+    m_Localized: "Voc\xEA ganha 5% a mais de XP por n\xEDvel (at\xE9 +25%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936962
+    m_Localized: Sorte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936963
+    m_Localized: "Por n\xEDvel: +10% de chance de chefes soltarem um Item de Atributo
+      (de 10% at\xE9 50%), mais Dados de Reroll e +10% de chance de 1 ba\xFA e 1
+      mercador a mais em cada partida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936964
+    m_Localized: "\xCDm\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936965
+    m_Localized: "Aumenta o alcance em que voc\xEA atrai loot em 20% por n\xEDvel
+      (at\xE9 +60%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131264
+    m_Localized: "Vida M\xE1xima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131265
+    m_Localized: "Aumenta seu HP m\xE1ximo em 10% por n\xEDvel (at\xE9 +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131266
+    m_Localized: Velocidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131267
+    m_Localized: "Aumenta sua velocidade de movimento em 5% por n\xEDvel (at\xE9
+      +15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131268
+    m_Localized: "Disparo M\xFAltiplo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131269
+    m_Localized: "Seu ataque prim\xE1rio dispara 1 flecha a mais por n\xEDvel (at\xE9
+      +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325568
+    m_Localized: "Regenera\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325569
+    m_Localized: "Regenera 5% / 15% / 25% do seu HP m\xE1ximo a cada 10s (por n\xEDvel)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325570
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325571
+    m_Localized: "Comece cada partida com 1 reroll a mais por n\xEDvel (at\xE9 6
+      rerolls)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325572
+    m_Localized: Renascer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325573
+    m_Localized: Uma vez por partida, um golpe fatal te traz de volta com 50% de
+      HP e 2s de invulnerabilidade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325574
+    m_Localized: Tamanho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325575
+    m_Localized: "Seu her\xF3i fica 5% maior por n\xEDvel (at\xE9 +15%), assim como
+      os ataques que crescem com o corpo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519872
+    m_Localized: Carga da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519873
+    m_Localized: "Voc\xEA ganha 10% a mais de energia da Definitiva por n\xEDvel
+      (at\xE9 +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519874
+    m_Localized: Custo da Definitiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519875
+    m_Localized: "Sua Definitiva precisa de 5% menos energia por n\xEDvel (at\xE9
+      15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434432
+    m_Localized: "Avan\xE7a entre os inimigos enquanto fica invis\xEDvel por um instante
+      e se teleporta a curtas dist\xE2ncias. Definitiva: uma tempestade de l\xE2minas
+      impar\xE1vel e imune a dano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434433
+    m_Localized: "Passiva: causa at\xE9 3x de dano quanto menor estiver a vida. Golpes
+      no ch\xE3o queimam o solo com o tempo, e a Definitiva dispara proj\xE9teis
+      em todas as dire\xE7\xF5es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434434
+    m_Localized: "Comanda um pet Elemental de Sangue, reinvocado todo dia. Drena
+      sangue dos inimigos pr\xF3ximos para se curar, e a Definitiva libera uma onda
+      de choque que se expande."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434435
+    m_Localized: "Passiva: ataques prim\xE1rios causam o dobro de dano. Cura em pulsos
+      r\xE1pidos, e a Definitiva Ora\xE7\xE3o amaldi\xE7oa a \xE1rea ao redor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434436
+    m_Localized: "Invoca vinhas para atacar inimigos pr\xF3ximos e se transforma
+      em Coruja para fugir do perigo. Definitiva: se transforma em um Alce poderoso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434437
+    m_Localized: "Passiva: todos os monstros soltam o dobro de loot. Dispara rajadas
+      de tiros instant\xE2neos, e a Definitiva persegue o inimigo mais pr\xF3ximo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434438
+    m_Localized: "Comanda um pet F\xEAnix, reinvocado todo dia. Dispara uma chama
+      que persegue os inimigos, e a Definitiva lan\xE7a uma bola de fogo explosiva
+      que queima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434439
+    m_Localized: "Passiva: um escudo que se regenera absorve todo o dano at\xE9 quebrar.
+      Arremessa martelos que explodem, e a Definitiva invoca espadas que orbitam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434440
+    m_Localized: 'Dispara uma saraivada de flechas que dividem o dano, e a camuflagem
+      concede uma cura lenta com o tempo. [Pendente] Nova ideia de passiva: o dano
+      aumenta quanto mais tempo a flecha voa antes de acertar.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434441
+    m_Localized: "Passiva: ganha 4x de energia da Definitiva por abate. Deixa uma
+      \xE1rea de pulsos que causa dano enquanto se move livremente, e rola com imunidade
+      total a dano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1307348992
+    m_Localized: "A Torre - uma fortaleza em ru\xEDnas tomada por monstros que ficam
+      mais fortes a cada dia. Sobreviva dez dias, derrube os chefes que surgem ao
+      anoitecer e avance o m\xE1ximo que puder antes que a horda te sobrepuje."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263552
+    m_Localized: "Ess\xEAncia de Monstro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263553
+    m_Localized: "Um leve resqu\xEDcio de magia deixado por um monstro abatido. Comum,
+      mas cada pedacinho conta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263554
+    m_Localized: Fragmento de Monstro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263555
+    m_Localized: Um pequeno fragmento do corpo de um monstro, ainda vibrando com
+      a energia que restou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263556
+    m_Localized: "P\xF3 Espiritual"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263557
+    m_Localized: "P\xF3 fino que sobra quando um esp\xEDrito inquieto finalmente
+      descansa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263558
+    m_Localized: "Estilha\xE7o Arcano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263559
+    m_Localized: "Uma lasca de magia cristalizada, cobi\xE7ada por alquimistas e
+      encantadores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263560
+    m_Localized: Cristal Sombrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263561
+    m_Localized: Um cristal que parece engolir a luz em vez de refleti-la. Perturbador
+      de segurar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263562
+    m_Localized: Fragmento de Alma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263563
+    m_Localized: "Uma lasca de uma alma capturada, ainda quente com a lembran\xE7a
+      da vida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263564
+    m_Localized: "N\xFAcleo Corrompido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263565
+    m_Localized: "O cora\xE7\xE3o retorcido de uma criatura corrompida, emanando
+      uma leve mal\xEDcia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263566
+    m_Localized: "Estilha\xE7o Elemental"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263567
+    m_Localized: "Um estilha\xE7o arrancado de uma criatura feita de pura energia
+      elemental."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263568
+    m_Localized: Fragmento Ancestral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263569
+    m_Localized: "Um fragmento de rel\xEDquia muito mais antigo que qualquer outra
+      coisa encontrada na Torre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263570
+    m_Localized: Cinza Infernal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263571
+    m_Localized: "Cinza de uma criatura nascida do pr\xF3prio fogo. Ainda morna ao
+      toque."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263572
+    m_Localized: Cristal do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263573
+    m_Localized: "Um cristal pulsando com energia ca\xF3tica e inst\xE1vel. Manuseie
+      com cuidado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263574
+    m_Localized: "Res\xEDduo de Pesadelo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263575
+    m_Localized: "O res\xEDduo persistente de uma criatura nascida do puro pesadelo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263576
+    m_Localized: "Estilha\xE7o do Vazio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263577
+    m_Localized: "Um estilha\xE7o de vazio absoluto, arrancado do espa\xE7o entre
+      os mundos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263578
+    m_Localized: Fragmento Celestial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263579
+    m_Localized: "Um fragmento que caiu de algum lugar muito al\xE9m do c\xE9u."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263580
+    m_Localized: "N\xFAcleo Divino"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1370263581
+    m_Localized: "O pr\xF3prio n\xFAcleo de algo que nunca deveria ter morrido."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

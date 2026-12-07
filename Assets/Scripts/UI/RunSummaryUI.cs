@@ -36,9 +36,9 @@ public class RunSummaryUI : MonoBehaviour
         Stretch(background);
         background.gameObject.AddComponent<Image>().color = new Color(0.05f, 0.04f, 0.07f, 1f);
 
-        CreateText(go.transform, "Title", RunSummaryRules.ResultText(victory), 96, new Vector2(0f, 260f));
-        CreateText(go.transform, "Time", $"Tempo: {RunSummaryRules.FormatTime(secondsSurvived)}", 64, new Vector2(0f, 80f));
-        CreateText(go.transform, "Bosses", $"Bosses: {bossesKilled} / {totalBosses}", 64, new Vector2(0f, -30f));
+        CreateText(go.transform, "Title", RunSummaryRules.ResultText(victory, Loc.Ui), 96, new Vector2(0f, 260f));
+        CreateText(go.transform, "Time", string.Format(Loc.Ui(UiStrings.SummaryTime), RunSummaryRules.FormatTime(secondsSurvived)), 64, new Vector2(0f, 80f));
+        CreateText(go.transform, "Bosses", string.Format(Loc.Ui(UiStrings.SummaryBosses), bossesKilled, totalBosses), 64, new Vector2(0f, -30f));
 
         var buttonRect = CreateChild(go.transform, "ContinueButton");
         buttonRect.sizeDelta = new Vector2(480f, 120f);
@@ -48,7 +48,7 @@ public class RunSummaryUI : MonoBehaviour
         var button = buttonRect.gameObject.AddComponent<Button>();
         button.targetGraphic = buttonImage;
         button.onClick.AddListener(GoToMenu);
-        var label = CreateText(buttonRect, "Label", "Continuar", 56, Vector2.zero);
+        var label = CreateText(buttonRect, "Label", Loc.Ui(UiStrings.SummaryContinue), 56, Vector2.zero);
         Stretch((RectTransform)label.transform);
 
         return go.AddComponent<RunSummaryUI>();

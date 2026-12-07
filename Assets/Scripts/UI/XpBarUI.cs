@@ -10,11 +10,8 @@ public class XpBarUI : MonoBehaviour
     [SerializeField] private Image xpBar;
     [SerializeField] private RectTransform headBar;
     [SerializeField] private TMP_Text valueLabel;
-    [Tooltip("Opcional: texto do nível. {0} = nível.")]
+    [Tooltip("Opcional: texto do nível (UiStrings.XpLevel, traduzido).")]
     [SerializeField] private TMP_Text levelText;
-    [SerializeField] private string levelFormat = "Lv {0}";
-    [Tooltip("Texto do XP_Value no nível máximo.")]
-    [SerializeField] private string maxLabel = "MAX";
 
     [Header("Conteúdo visível dentro do canvas das sprites")]
     [Tooltip("Fração (0-1) de onde começa o conteúdo opaco do XP_Bar. Sprite UI_Inventory_2 é opaca de ponta a ponta -> 0.")]
@@ -36,8 +33,8 @@ public class XpBarUI : MonoBehaviour
         float fill = max ? 1f : Mathf.Clamp01((float)level.XpIntoLevel / toNext);
         if (xpBar != null) HealthBarVisuals.Apply(xpBar, headBar, fill, contentLeftFraction, contentRightFraction);
 
-        if (valueLabel != null) valueLabel.text = max ? maxLabel : $"{level.XpIntoLevel}/{toNext}";
-        if (levelText != null && level.Level != shownLevel) levelText.text = string.Format(levelFormat, level.Level);
+        if (valueLabel != null) valueLabel.text = max ? Loc.Ui(UiStrings.XpMax) : $"{level.XpIntoLevel}/{toNext}";
+        if (levelText != null && level.Level != shownLevel) levelText.text = string.Format(Loc.Ui(UiStrings.XpLevel), level.Level);
 
         shownLevel = level.Level;
         shownXp = level.XpIntoLevel;

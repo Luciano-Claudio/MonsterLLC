@@ -11,7 +11,7 @@ public class RunSummaryRulesTests
     [Test] public void Time_is_minutes_and_seconds() => Assert.AreEqual("12:05", RunSummaryRules.FormatTime(725.9f));
     [Test] public void Time_over_25_minutes_keeps_counting() => Assert.AreEqual("26:40", RunSummaryRules.FormatTime(1600f));
     [Test] public void Negative_time_is_zero() => Assert.AreEqual("00:00", RunSummaryRules.FormatTime(-3f));
-    [Test] public void Result_text() { Assert.AreEqual("Vitória", RunSummaryRules.ResultText(true)); Assert.AreEqual("Derrota", RunSummaryRules.ResultText(false)); }
+    [Test] public void Result_text() { Assert.AreEqual("Victory", RunSummaryRules.ResultText(true)); Assert.AreEqual("Defeat", RunSummaryRules.ResultText(false)); }
 
     // 2026-12-04: GameOver_Painel/Victory_Painel mostram o gold coletado NA RUN ("Total: XG").
     [Test] public void Gold_text_uses_large_number_format()

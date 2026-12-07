@@ -20,7 +20,7 @@ public class HeroCardHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExit
     public void OnPointerEnter(PointerEventData eventData)
     {
         string description = table != null && table.TryGetEntry(heroKey, out var entry)
-            ? PopupRichText.HeroStats(entry.baseHp, entry.baseDamage) + "\n\n" + PopupRichText.HighlightKeywords(entry.story)
+            ? PopupRichText.HeroStats(entry.baseHp, entry.baseDamage, Loc.Ui) + "\n\n" + PopupRichText.HighlightKeywords(Loc.HeroStory(heroKey, entry.story), Loc.Ui)
             : "???";
         PopupController.Instance?.ShowSimple(gameObject, heroKey, description);
     }

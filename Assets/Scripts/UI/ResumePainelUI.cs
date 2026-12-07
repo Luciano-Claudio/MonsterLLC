@@ -228,7 +228,7 @@ public class ResumePainelUI : MonoBehaviour
             if (row == null || !DayStatsTracker.IsItemKnown(itemName)) continue;
 
             var nameLabel = row.Find("Name_Txt")?.GetComponent<TMP_Text>();
-            if (nameLabel != null) nameLabel.text = itemName;
+            if (nameLabel != null) nameLabel.text = Loc.LootName(itemName);
 
             var icon = row.Find("Image")?.GetComponent<Image>();
             if (icon != null) icon.color = Color.white; // só remove o tom escuro — sprite placeholder fica

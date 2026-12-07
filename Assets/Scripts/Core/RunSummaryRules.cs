@@ -13,7 +13,7 @@ public static class RunSummaryRules
         return $"{total / 60:00}:{total % 60:00}";
     }
 
-    public static string ResultText(bool victory) => victory ? "Vitória" : "Derrota";
+    public static string ResultText(bool victory, System.Func<LocString, string> tr = null) => (victory ? UiStrings.SummaryVictory : UiStrings.SummaryDefeat).In(tr);
 
     // 2026-12-04: "Total: XG" — gold coletado na run, no mesmo formato do indicador de gold.
     public static string GoldText(long gold) => LargeNumberFormatter.Format(gold) + "G";

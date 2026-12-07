@@ -1,0 +1,57 @@
+// Tradução, Fase 1 (docs/superpowers/plans/2026-12-07-traducao.md) — TODAS as frases de UI montadas no código.
+// Tools/Localization/Sync Code Strings lê este arquivo (todo campo LocString público e estático) e põe o inglês
+// na tabela "UI Text". Frase com valor usa marcador ({0}) — nunca concatenar pedaços (a ordem das palavras
+// muda de idioma pra idioma).
+public static class UiStrings
+{
+    // Cartas
+    public static readonly LocString CardNew = new("ui.card.new", "NEW");
+    public static readonly LocString CardLevelNext = new("ui.card.level_next", "Lv {0} → {1}");
+    public static readonly LocString CardLevelToMax = new("ui.card.level_to_max", "Lv {0} → MAX");
+    public static readonly LocString CardLevelOf = new("ui.card.level_of", "Lv {0}/{1}");
+    public static readonly LocString CardConfirm = new("ui.card.confirm", "You picked: {0} (Lv {1})");
+    // Rótulo do tipo da carta: chave igual à do texto de cena (LocText.KeyFor("txt", rótulo)).
+    public static readonly LocString KindItem = new("txt.item", "Item");
+    public static readonly LocString KindStat = new("txt.stat", "Stat");
+    public static readonly LocString KindUpgrade = new("txt.upgrade", "Upgrade");
+
+    // HUD
+    public static readonly LocString XpLevel = new("ui.xp.level", "Lv {0}");
+    public static readonly LocString XpMax = new("ui.xp.max", "MAX");
+    public static readonly LocString ToggleOn = new("ui.toggle.on", "On");
+    public static readonly LocString ToggleOff = new("ui.toggle.off", "Off");
+
+    // Popups do Main_Menu
+    public static readonly LocString HeroBaseHp = new("ui.hero.base_hp", "Base HP:");
+    public static readonly LocString HeroBaseAttack = new("ui.hero.base_attack", "Base Attack:");
+    public static readonly LocString KeywordPassive = new("ui.keyword.passive", "Passive");
+    public static readonly LocString KeywordUltimate = new("ui.keyword.ultimate", "Ultimate");
+    public static readonly LocString MapNoDebuffs = new("ui.map.no_debuffs", "No debuffs. A normal run.");
+    public static readonly LocString MapDebuffs = new("ui.map.debuffs", "Debuffs:");
+    public static readonly LocString MapDebuffHpAndDamage = new("ui.map.debuff_hp_and_damage", "Monsters have {0} HP and damage");
+    public static readonly LocString MapDebuffHpDamage = new("ui.map.debuff_hp_damage", "Monsters have {0} HP and {1} damage");
+    public static readonly LocString MapDebuffSpeed = new("ui.map.debuff_speed", "Monsters are {0} faster");
+    public static readonly LocString MapDebuffHeal = new("ui.map.debuff_heal", "Healing from cards and Meat is reduced by {0}");
+    public static readonly LocString MapDebuffLoot = new("ui.map.debuff_loot", "Dropped loot vanishes after {0} if not collected");
+    public static readonly LocString MapDebuffNight = new("ui.map.debuff_night", "It is always night");
+
+    // Loja permanente
+    public static readonly LocString ShopHeader = new("ui.shop.header", "Permanent Upgrades");
+    public static readonly LocString ShopRefund = new("ui.shop.refund", "Refund All Upgrades");
+
+    // Carregamento e Controles
+    public static readonly LocString Loading = new("ui.loading.generic", "Loading...");
+    public static readonly LocString LoadingEnter = new("ui.loading.enter", "Entering world...");
+    public static readonly LocString LoadingWorld = new("ui.loading.world", "Generating world...");
+    public static readonly LocString LoadingEntities = new("ui.loading.entities", "Loading entities...");
+    public static readonly LocString LoadingShop = new("ui.loading.shop", "Reopening shop...");
+    public static readonly LocString ControlsPressKey = new("ui.controls.press_key", "Press a key or mouse button.\nEsc cancels.");
+    public static readonly LocString ControlsPressButton = new("ui.controls.press_button", "Press a controller button.\nEsc cancels.");
+
+    // Resumo da run (tela reserva, criada por código quando a cena não tem a própria)
+    public static readonly LocString SummaryVictory = new("ui.summary.victory", "Victory");
+    public static readonly LocString SummaryDefeat = new("ui.summary.defeat", "Defeat");
+    public static readonly LocString SummaryTime = new("ui.summary.time", "Time: {0}");
+    public static readonly LocString SummaryBosses = new("ui.summary.bosses", "Bosses: {0} / {1}");
+    public static readonly LocString SummaryContinue = new("ui.summary.continue", "Continue");
+}

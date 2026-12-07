@@ -50,20 +50,36 @@ public static class MapCatalog
 
     // Texto dos debuffs pro popup do card (inglês, igual ao resto da UI), gerado das regras acima — nunca fica
     // diferente do que o jogo faz.
-    public static string DebuffText(string map)
+    // Tradução (Fase 1): cada linha é uma frase inteira com marcador + os valores ("+50%", "10s"), pra traduzir
+    // sem quebrar a ordem das palavras. O popup colore os valores (PopupRichText.MapDebuffs).
+    public readonly struct DebuffLine
+    {
+        public readonly LocString text;
+        public readonly string[] values;
+        public DebuffLine(LocString text, params string[] values) { this.text = text; this.values = values; }
+    }
+
+    public static System.Collections.Generic.List<DebuffLine> DebuffLines(string map)
     {
         var m = ModifiersOf(map);
-        var lines = new System.Collections.Generic.List<string>();
+        var lines = new System.Collections.Generic.List<DebuffLine>();
         if (m.monsterHealth != 1f || m.monsterDamage != 1f)
             lines.Add(m.monsterHealth == m.monsterDamage
-                ? $"Monsters have +{Pct(m.monsterHealth - 1f)} HP and damage"
-                : $"Monsters have +{Pct(m.monsterHealth - 1f)} HP and +{Pct(m.monsterDamage - 1f)} damage");
-        if (m.monsterSpeed != 1f) lines.Add($"Monsters are {Pct(m.monsterSpeed - 1f)} faster");
-        if (m.healMultiplier != 1f) lines.Add($"Healing from cards and Meat is reduced by {Pct(1f - m.healMultiplier)}");
-        if (m.lootLifetime > 0f) lines.Add($"Dropped loot vanishes after {m.lootLifetime:0}s if not collected");
-        if (m.alwaysNight) lines.Add("It is always night");
-        if (lines.Count == 0) return "No debuffs. A normal run.";
-        return "Debuffs:\n- " + string.Join("\n- ", lines);
+                ? new DebuffLine(UiStrings.MapDebuffHpAndDamage, "+" + Pct(m.monsterHealth - 1f))
+                : new DebuffLine(UiStrings.MapDebuffHpDamage, "+" + Pct(m.monsterHealth - 1f), "+" + Pct(m.monsterDamage - 1f)));
+        if (m.monsterSpeed != 1f) lines.Add(new DebuffLine(UiStrings.MapDebuffSpeed, Pct(m.monsterSpeed - 1f)));
+        if (m.healMultiplier != 1f) lines.Add(new DebuffLine(UiStrings.MapDebuffHeal, Pct(1f - m.healMultiplier)));
+        if (m.lootLifetime > 0f) lines.Add(new DebuffLine(UiStrings.MapDebuffLoot, $"{m.lootLifetime:0}s"));
+        if (m.alwaysNight) lines.Add(new DebuffLine(UiStrings.MapDebuffNight));
+        return lines;
+    }
+
+    public static string DebuffText(string map, System.Func<LocString, string> tr = null)
+    {
+        var lines = DebuffLines(map);
+        if (lines.Count == 0) return UiStrings.MapNoDebuffs.In(tr);
+        var parts = lines.ConvertAll(l => string.Format(l.text.In(tr), l.values));
+        return UiStrings.MapDebuffs.In(tr) + "\n- " + string.Join("\n- ", parts);
     }
 
     private static string Pct(float fraction) =>

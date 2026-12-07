@@ -19,8 +19,8 @@ public class HudCardHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (card == null || PopupController.Instance == null) return;
         int level = HeroCards.Instance != null ? Mathf.Max(1, HeroCards.Instance.LevelOf(card)) : 1;
         var run = RunSettings.Current;
-        string description = CardText.Owned(card, level, run.frostChanceByLevel, run.cinderBurnDamagePerSecondFactor);
-        PopupController.Instance.ShowCard(gameObject, card.title, CardText.LevelText(level, card.maxLevel), description);
+        string description = CardText.Owned(card, level, run.frostChanceByLevel, run.cinderBurnDamagePerSecondFactor, Loc.CardDescription(card));
+        PopupController.Instance.ShowCard(gameObject, Loc.CardTitle(card), CardText.LevelText(level, card.maxLevel, Loc.Ui), description);
     }
 
     public void OnPointerExit(PointerEventData eventData) => PopupController.Instance?.Hide();

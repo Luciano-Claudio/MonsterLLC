@@ -41,10 +41,10 @@ public class GameplayBootstrap : MonoBehaviour
         switch (GameStateManager.Instance.CurrentState)
         {
             case GameState.MapSelect: // acabou de vir de um New Game
-                LoadingScreenUI.Instance?.SetStatus("Generating world...");
+                LoadingScreenUI.Instance?.SetStatus(Loc.Ui(UiStrings.LoadingWorld));
                 SpawnHero(MainMenuUI.CurrentRun.hero);
 
-                LoadingScreenUI.Instance?.SetStatus("Loading entities...");
+                LoadingScreenUI.Instance?.SetStatus(Loc.Ui(UiStrings.LoadingEntities));
                 DayTimer.Instance.StartRun(); // etapas 1+2 — início da run de 25 min
                 // GameState.Gameplay só é setado DEPOIS do mundo/câmera assentarem (dentro da
                 // coroutine) — achado real do usuário: setar aqui liberava GameplayGate.IsActive
@@ -54,7 +54,7 @@ public class GameplayBootstrap : MonoBehaviour
                 return;
 
             case GameState.Shop: // acabou de vir de um Continue Game
-                LoadingScreenUI.Instance?.SetStatus("Reopening shop...");
+                LoadingScreenUI.Instance?.SetStatus(Loc.Ui(UiStrings.LoadingShop));
                 // Reemite o evento pra quem só assinou GameEvents.OnGameStateChanged nesta cena
                 // nova (uma UI de Loja que more só na cena de gameplay, por exemplo) — o primeiro
                 // SetState (feito no MainMenuUI, antes do LoadScene) já passou sem ninguém aqui

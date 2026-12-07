@@ -27,10 +27,11 @@ public static class CardText
         return Percent(d.Multiplicative ? Mathf.Pow(d.valuePerLevel, level) - 1f : d.baseValue + d.valuePerLevel * level);
     }
 
-    public static string Owned(CardDefinition d, int level, float[] frostByLevel, float cinderFactor) =>
-        string.Format(d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(d.healthPerLevel * Mathf.Max(1, level)));
+    // descriptionTemplate: a descrição já traduzida (Loc.CardDescription); null = a do asset (inglês).
+    public static string Owned(CardDefinition d, int level, float[] frostByLevel, float cinderFactor, string descriptionTemplate = null) =>
+        string.Format(descriptionTemplate ?? d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(d.healthPerLevel * Mathf.Max(1, level)));
 
-    public static string LevelText(int level, int maxLevel) => $"Lv {level}/{maxLevel}";
+    public static string LevelText(int level, int maxLevel, System.Func<LocString, string> tr = null) => string.Format(UiStrings.CardLevelOf.In(tr), level, maxLevel);
 
     private static string Percent(float fraction) =>
         (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";

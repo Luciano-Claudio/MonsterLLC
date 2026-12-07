@@ -19,9 +19,9 @@ public class WorldCardHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExi
     public void OnPointerEnter(PointerEventData eventData)
     {
         // História (WorldDisplayTableSO, se tiver) + debuffs do mapa (MapCatalog, 2026-12-05).
-        string debuffs = PopupRichText.Debuffs(MapCatalog.DebuffText(worldKey));
+        string debuffs = PopupRichText.MapDebuffs(worldKey, Loc.Ui);
         string description = table != null && table.TryGetEntry(worldKey, out var entry) && !string.IsNullOrWhiteSpace(entry.story)
-            ? entry.story + "\n\n" + debuffs
+            ? Loc.MapStory(worldKey, entry.story) + "\n\n" + debuffs
             : debuffs;
         PopupController.Instance?.ShowSimple(gameObject, MapCatalog.DisplayName(worldKey), description);
     }

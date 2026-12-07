@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 
 // Cores dos popups de hover do Main_Menu (heróis e mapas), 2026-12-07 — pedido do usuário: "a cor única preta
 // tá muito chapada, coloque cores a mais". Cores escuras e saturadas: o fundo do Popup_Box é lilás claro.
+// Tradução (Fase 1): rótulos e frases vêm de UiStrings com tradutor opcional (sem ele = inglês).
 public static class PopupRichText
 {
     public const string HpColor = "#B02A30";      // vermelho
@@ -12,20 +13,26 @@ public static class PopupRichText
     public const string SafeColor = "#2E7D32";    // mapa sem debuff
     public const string MutedColor = "#8A7A94";   // separador
 
-    public static string HeroStats(int baseHp, float baseDamage) =>
-        $"<color={HpColor}>HP Base:</color> <b>{baseHp}</b>   <color={MutedColor}>|</color>   " +
-        $"<color={AttackColor}>Ataque Base:</color> <b>{baseDamage.ToString("0.##", CultureInfo.InvariantCulture)}</b>";
+    public static string HeroStats(int baseHp, float baseDamage, System.Func<LocString, string> tr = null) =>
+        $"<color={HpColor}>{UiStrings.HeroBaseHp.In(tr)}</color> <b>{baseHp}</b>   <color={MutedColor}>|</color>   " +
+        $"<color={AttackColor}>{UiStrings.HeroBaseAttack.In(tr)}</color> <b>{baseDamage.ToString("0.##", CultureInfo.InvariantCulture)}</b>";
 
-    // "Passive:" e "Ultimate:" em roxo e negrito.
-    public static string HighlightKeywords(string text) =>
-        string.IsNullOrEmpty(text) ? text : Regex.Replace(text, @"\b(Passive|Ultimate):", $"<color={KeywordColor}><b>$1:</b></color>");
-
-    // Texto do MapCatalog.DebuffText: "Debuffs:" e os números (+50%, 25%, 10s) em vermelho; sem debuff em verde.
-    public static string Debuffs(string text)
+    // "Passive:" e "Ultimate:" (já no idioma da história) em roxo e negrito.
+    public static string HighlightKeywords(string text, System.Func<LocString, string> tr = null)
     {
         if (string.IsNullOrEmpty(text)) return text;
-        if (!text.StartsWith("Debuffs:")) return $"<color={SafeColor}>{text}</color>";
-        text = $"<color={DangerColor}><b>Debuffs:</b></color>" + text.Substring("Debuffs:".Length);
-        return Regex.Replace(text, @"\+?\d+(?:\.\d+)?(?:%|s\b)", m => $"<color={DangerColor}><b>{m.Value}</b></color>");
+        foreach (var word in new[] { UiStrings.KeywordPassive.In(tr), UiStrings.KeywordUltimate.In(tr) })
+            text = Regex.Replace(text, Regex.Escape(word) + @"\s*:", m => $"<color={KeywordColor}><b>{m.Value}</b></color>");
+        return text;
+    }
+
+    // Debuffs do mapa: título e valores (+50%, 25%, 10s) em vermelho; sem debuff em verde.
+    public static string MapDebuffs(string map, System.Func<LocString, string> tr = null)
+    {
+        var lines = MapCatalog.DebuffLines(map);
+        if (lines.Count == 0) return $"<color={SafeColor}>{UiStrings.MapNoDebuffs.In(tr)}</color>";
+        var parts = lines.ConvertAll(l => string.Format(l.text.In(tr),
+            System.Array.ConvertAll(l.values, v => (object)$"<color={DangerColor}><b>{v}</b></color>")));
+        return $"<color={DangerColor}><b>{UiStrings.MapDebuffs.In(tr)}</b></color>\n- " + string.Join("\n- ", parts);
     }
 }

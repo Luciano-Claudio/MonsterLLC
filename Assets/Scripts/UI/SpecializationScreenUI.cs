@@ -86,8 +86,8 @@ public class SpecializationScreenUI : MonoBehaviour
     private void Bind(int i, SpecializationDefinition spec)
     {
         var view = buttons[i];
-        if (view.name != null) view.name.text = spec.displayName;
-        if (view.description != null) view.description.text = spec.description;
+        if (view.name != null) view.name.text = Loc.SpecName(spec);
+        if (view.description != null) view.description.text = Loc.SpecDescription(spec);
         if (view.icon != null && spec.icon != null) view.icon.sprite = spec.icon; // sem ícone: fica o do layout
         if (view.button != null)
         {

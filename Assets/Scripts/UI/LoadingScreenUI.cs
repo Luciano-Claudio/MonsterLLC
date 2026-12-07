@@ -61,7 +61,7 @@ public class LoadingScreenUI : MonoBehaviour
         // object is inactive"). O resto (os 2 frames de espera) fica dentro da coroutine.
         if (root != null) root.SetActive(true);
         SetFill(0f);
-        SetStatus("Loading...");
+        SetStatus(Loc.Ui(UiStrings.Loading));
 
         StartCoroutine(LoadSceneRoutine(sceneName, preLoadSetup));
     }
@@ -111,7 +111,7 @@ public class LoadingScreenUI : MonoBehaviour
         }
 
         SetFill(1f);
-        SetStatus("Entering world...");
+        SetStatus(Loc.Ui(UiStrings.LoadingEnter));
 
         // Tempo mínimo de tela de loading, pra não "flashar" em cenas pequenas — puramente
         // cosmético, ajustável/removível depois (minimumDuration acima).

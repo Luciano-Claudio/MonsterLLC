@@ -19,7 +19,7 @@ public static class AutoPlayRules
     public const float ScanInterval = 0.1f;       // 🔢 varre 10x por segundo, não todo frame
 
     // Texto do toggle do painel de Skills.
-    public static string ToggleLabel(bool on) => on ? "On" : "Off";
+    public static string ToggleLabel(bool on, System.Func<LocString, string> tr = null) => (on ? UiStrings.ToggleOn : UiStrings.ToggleOff).In(tr);
 
     public static bool WantsPrimary(bool held, bool autoPlay, bool enemyInRange) => held || (autoPlay && enemyInRange);
 

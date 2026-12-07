@@ -23,6 +23,20 @@ public static class LocText
         return result;
     }
 
+    // Chave estável a partir do texto em inglês: "Choose a card!" -> "txt.choose_a_card". Tags de rich text e
+    // símbolos saem; no máximo 40 caracteres depois do prefixo. Textos iguais dividem a mesma chave.
+    public static string KeyFor(string prefix, string english)
+    {
+        string plain = Regex.Replace(english ?? "", "<[^>]+>", " ").ToLowerInvariant();
+        plain = Regex.Replace(plain, "[^a-z0-9]+", "_").Trim('_');
+        if (plain.Length > 40) plain = plain.Substring(0, 40).TrimEnd('_');
+        return prefix + "." + (plain.Length > 0 ? plain : "empty");
+    }
+
+    // Pelo menos 2 letras? Número/símbolo ("4.1k", "00:00", "90/90") e tecla solta ("Q") não são traduzidos.
+    public static bool HasLetters(string text) =>
+        !string.IsNullOrEmpty(text) && Regex.Matches(Regex.Replace(text, "<[^>]+>", ""), @"\p{L}").Count >= 2;
+
     public static bool SamePlaceholders(string english, string translated)
     {
         var a = Placeholders(english);

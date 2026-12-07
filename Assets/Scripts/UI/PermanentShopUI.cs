@@ -12,9 +12,6 @@ using UnityEngine.UI;
 //   Background/Background_Description/{Background_icon/Image, Name_Permanent_Stat, Description_Permanent_Stat, Value, Buy, Active}
 public class PermanentShopUI : MonoBehaviour
 {
-    private const string HeaderText = "Permanent Upgrades";
-    private const string SellText = "Refund All Upgrades";
-
     private string hero;
     private IReadOnlyList<PermanentUpgradeDefinition> upgrades = new List<PermanentUpgradeDefinition>();
     private readonly Dictionary<PermanentUpgradeDefinition, Button> buttons = new();
@@ -56,10 +53,10 @@ public class PermanentShopUI : MonoBehaviour
         {
             sell.GetComponent<Button>()?.onClick.AddListener(RefundAll);
             var label = sell.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) label.text = SellText;
+            if (label != null) label.text = Loc.Ui(UiStrings.ShopRefund);
         }
         var header = transform.Find("Background/Text (TMP)")?.GetComponent<TMP_Text>();
-        if (header != null) header.text = HeaderText;
+        if (header != null) header.text = Loc.Ui(UiStrings.ShopHeader);
     }
 
     private void OnEnable() => GameEvents.OnPermanentGoldChanged += HandleGoldChanged;
@@ -94,7 +91,7 @@ public class PermanentShopUI : MonoBehaviour
                 if (button == null) { Debug.LogWarning($"[PermanentShopUI] Botão '{d.buttonName}' não achado em {heroKey}."); continue; }
                 buttons[d] = button;
                 var label = t.Find("Name_Permanent_Stat")?.GetComponent<TMP_Text>();
-                if (label != null) label.text = d.title;
+                if (label != null) label.text = Loc.ShopTitle(d);
                 var captured = d;
                 button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() => Select(captured));
@@ -142,8 +139,8 @@ public class PermanentShopUI : MonoBehaviour
     {
         if (Selected == null || description == null) return;
         if (descIcon != null) descIcon.sprite = Selected.icon;
-        if (descName != null) descName.text = Selected.title;
-        if (descText != null) descText.text = Selected.description;
+        if (descName != null) descName.text = Loc.ShopTitle(Selected);
+        if (descText != null) descText.text = Loc.ShopDescription(Selected);
         int level = PermanentShop.Level(hero, Selected.id);
         int price = PermanentShop.NextPrice(Selected, level);
         bool maxed = price < 0;

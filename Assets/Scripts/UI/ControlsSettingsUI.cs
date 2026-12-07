@@ -173,7 +173,7 @@ public class ControlsSettingsUI : MonoBehaviour
         string actionName = cell.row.row.Replace('_', ' ');
         bool keyboard = cell.group == ControlRules.KeyboardGroup;
         PopupController.Instance?.ShowModal(actionName.ToUpperInvariant(),
-            keyboard ? "Press a key or mouse button.\nEsc cancels." : "Press a controller button.\nEsc cancels.");
+            Loc.Ui(keyboard ? UiStrings.ControlsPressKey : UiStrings.ControlsPressButton));
 
         yield return WaitAllReleased(); // o clique/A que abriu a caixa não pode virar a tecla nova
 

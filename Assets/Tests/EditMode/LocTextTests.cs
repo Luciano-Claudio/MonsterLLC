@@ -21,6 +21,36 @@ public class LocTextTests
     }
 
     [Test]
+    public void Key_comes_from_english_text()
+    {
+        Assert.AreEqual("txt.choose_a_card", LocText.KeyFor("txt", "Choose a card!"));
+        Assert.AreEqual("txt.reset_default", LocText.KeyFor("txt", "<b>Reset</b> Default"));
+        Assert.AreEqual("txt.empty", LocText.KeyFor("txt", "!!!"));
+        Assert.LessOrEqual(LocText.KeyFor("txt", new string('a', 90)).Length, 44);
+    }
+
+    [Test]
+    public void Content_keys_come_from_asset_ids()
+    {
+        Assert.AreEqual("card.stat_swift_boots.title", LocKeys.CardTitle("stat_swift_boots"));
+        Assert.AreEqual("card.stat_swift_boots.desc", LocKeys.CardDescription("stat_swift_boots"));
+        Assert.AreEqual("spec.ranger_beastmaster.name", LocKeys.SpecName("ranger_beastmaster"));
+        Assert.AreEqual("hero.Barbarian.story", LocKeys.HeroStory("Barbarian"));
+        Assert.AreEqual("loot.monster_essence.name", LocKeys.LootName("Monster Essence"));
+    }
+
+    [Test]
+    public void Numbers_and_symbols_alone_are_not_translated()
+    {
+        Assert.IsFalse(LocText.HasLetters("00:00"));
+        Assert.IsFalse(LocText.HasLetters("90/90"));
+        Assert.IsFalse(LocText.HasLetters("<b>12</b>%"));
+        Assert.IsFalse(LocText.HasLetters("4.1k"));
+        Assert.IsFalse(LocText.HasLetters("Q"));
+        Assert.IsTrue(LocText.HasLetters("HP"));
+    }
+
+    [Test]
     public void Translation_must_keep_the_same_placeholders_as_english()
     {
         Assert.IsTrue(LocText.SamePlaceholders("Deal {0} damage ({1})", "Causa {0} de dano ({1})"));
