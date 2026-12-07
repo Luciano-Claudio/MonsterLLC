@@ -37,7 +37,9 @@ public class LanguageSelector : MonoBehaviour
 
         for (int i = 0; i < locales.Count; i++)
         {
-            options.Add(locales[i].Identifier.CultureInfo.NativeName);
+            // NativeName vem em minúscula em alguns idiomas ("português (Brasil)") — 1ª letra maiúscula.
+            var culture = locales[i].Identifier.CultureInfo;
+            options.Add(culture.TextInfo.ToUpper(culture.NativeName[0]) + culture.NativeName.Substring(1));
             if (locales[i] == LocalizationSettings.SelectedLocale) selectedIndex = i;
         }
 
