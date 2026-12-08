@@ -30,6 +30,7 @@ public struct SelfInfo
     public float endlessHunger;    // já com o teto
     public bool finalStand;        // atributo ativo e vida abaixo do limite
     public int feverStacks;        // Critical Fever
+    public bool voidFury;          // The Void: evento Fúria (+50%)
     public bool bloodFrenzy;       // buff ativo
     public float nextPrimaryBonus; // Relentless Momentum + Crowd Breaker pendentes (só no primário)
 }
@@ -57,12 +58,15 @@ public static class HeroDamageRules
         return m;
     }
 
+    public const float VoidFuryMultiplier = 1.5f;
+
     public static float SelfMultiplier(in SelfInfo s, RunSettings t)
     {
         float m = 1f + s.endlessHunger;
         if (s.finalStand) m *= 1f + t.finalStandDamage;
         if (s.feverStacks > 0) m *= 1f + s.feverStacks * t.feverPerStack;
         if (s.bloodFrenzy) m *= 1f + t.bloodFrenzyBonus;
+        if (s.voidFury) m *= VoidFuryMultiplier;
         if (s.ability == CardAbility.Primary) m *= 1f + s.nextPrimaryBonus;
         return m;
     }

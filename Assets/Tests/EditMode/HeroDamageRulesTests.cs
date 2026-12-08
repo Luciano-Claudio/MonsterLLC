@@ -106,6 +106,15 @@ public class HeroDamageRulesTests
     }
 
     [Test]
+    public void Void_fury_adds_50_percent() // The Void: evento Fúria
+    {
+        var s = new SelfInfo { ability = CardAbility.Shift, voidFury = true };
+        Assert.AreEqual(1.5f, HeroDamageRules.SelfMultiplier(s, t), 1e-4f);
+        s.voidFury = false;
+        Assert.AreEqual(1f, HeroDamageRules.SelfMultiplier(s, t), 1e-4f);
+    }
+
+    [Test]
     public void Run_state_reset_clears_everything()
     {
         CardRunState.Kills = 10; CardRunState.KillsSinceDamage = 4; CardRunState.BossesKilled = 2;

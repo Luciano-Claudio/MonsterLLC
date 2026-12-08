@@ -996,6 +996,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (ultimateEnergyLockoutRemaining > 0f) ultimateEnergyLockoutRemaining -= Time.deltaTime;
 
         secondaryAbilityCooldown.Tick(Time.deltaTime);
+        if (VoidEventState.Active(VoidEvent.FreeShift)) secondaryAbilityCooldown.ResetTimeRemaining(); // The Void: Shift livre
         attackCooldown.Tick(Time.deltaTime);
         GameEvents.PrimaryAttackCooldownChanged(attackCooldown.TimeRemaining, attackCooldown.Duration);
         GameEvents.SecondaryAbilityCooldownChanged(secondaryAbilityCooldown.TimeRemaining, secondaryAbilityCooldown.Duration);
@@ -1477,6 +1478,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Cura de verdade (com texto) é inteira, pra cima, mínimo 1 (HealRules). O drip por frame
         // (showFloatingText=false) fica fracionado — senão 0,016/frame viraria 1/frame (60 HP/s).
         // roundWhole=false: quem chama já arredondou (cura de carta com o debuff do mapa = meio ponto).
+        if (VoidEventState.Active(VoidEvent.NoHeal)) return 0f; // The Void: evento Sem cura
         if (showFloatingText && roundWhole) amount = HealRules.Whole(amount);
         float healthBefore = stats.health;
         stats.health = Mathf.Min(EffectiveMaxHealth, stats.health + amount);

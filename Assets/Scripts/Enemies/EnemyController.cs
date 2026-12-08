@@ -1729,7 +1729,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             externalSlowRemaining -= Time.deltaTime;
             if (externalSlowRemaining <= 0f) externalSlowMultiplier = 1f;
         }
-        if (ai != null) ai.maxSpeed = stats.moveSpeed * externalSlowMultiplier;
+        if (ai != null) ai.maxSpeed = stats.moveSpeed * externalSlowMultiplier * VoidEventState.MonsterSpeed; // The Void: Velozes
     }
 
     // Efeitos Nocivos de dano-ao-longo-do-tempo (GDD Seção 33) — componente compartilhado

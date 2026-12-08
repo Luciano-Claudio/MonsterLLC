@@ -103,6 +103,7 @@ public static class HeroDamage
             finalStand = cards.Sum(CardAbility.None, CardStat.FinalStand) > 0f && health01 < t.finalStandThreshold,
             feverStacks = cards.Sum(CardAbility.None, CardStat.CriticalFever) > 0f ? CardRunState.FeverStacks : 0,
             bloodFrenzy = CardRunState.BloodFrenzyRemaining > 0f,
+            voidFury = VoidEventState.Active(VoidEvent.Fury),
             nextPrimaryBonus = CardRunState.NextPrimaryBonus,
         };
     }
