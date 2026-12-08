@@ -1570,6 +1570,18 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stats.attackDamage *= f * map.monsterDamage;
     }
 
+    // Pacote alpha 0.2 (2026-12-08): todo mini boss nasce com a vida e o dano de mini boss do tier (MonsterScaling),
+    // calculados na hora. Os prefabs de boss não sorteados guardam os números de BOSS (40× vida, 2× dano) e os do
+    // roster tinham o dano antigo (1,5×); assim os dois ficam "bem nerfados" sem mexer em prefab.
+    public void ApplyMiniBossStats(int tier)
+    {
+        stats.maxHealth = MonsterScaling.TargetHealth(tier, MonsterKind.MiniBoss, 1f);
+        stats.health = stats.maxHealth;
+        stats.attackDamage = MonsterScaling.TargetDamage(tier, MonsterKind.MiniBoss, 1f);
+        ApplyCurseToHealthAndDamage();
+        RebaseRunStats();
+    }
+
     // Quem troca vida/dano DEPOIS do Awake (mímico pela tabela do dia, possessão) chama isto antes do
     // RebaseRunStats: reaplica a Maldição só na vida e no dano (a velocidade já foi no Awake).
     protected void ApplyCurseToHealthAndDamage()

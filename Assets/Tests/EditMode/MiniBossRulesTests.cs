@@ -39,4 +39,14 @@ public class MiniBossRulesTests
         Assert.AreEqual(30f, MiniBossRules.NextInterval(30f, 40f, 0f), 1e-5f);
         Assert.AreEqual(40f, MiniBossRules.NextInterval(30f, 40f, 1f), 1e-5f);
     }
+
+    // Pacote alpha 0.2: no máximo 2 mini bosses vivos; o próximo espera.
+    [Test]
+    public void CanSpawn_AteDoisVivos()
+    {
+        Assert.IsTrue(MiniBossRules.CanSpawn(0));
+        Assert.IsTrue(MiniBossRules.CanSpawn(1));
+        Assert.IsFalse(MiniBossRules.CanSpawn(2));
+        Assert.IsFalse(MiniBossRules.CanSpawn(3));
+    }
 }

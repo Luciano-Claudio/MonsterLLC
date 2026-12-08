@@ -149,7 +149,22 @@ public class WorldPopulationManager : MonoBehaviour
         hordeClock.Reset(debugHordeStartSeconds);
         lastMiniBossIndex = -1;
         miniBossSlot = 0;
+        BuildMiniBossPool();
         ScheduleNextMiniBoss();
+    }
+
+    // Pacote alpha 0.2: sorteio de mini bosses da partida = roster de sempre + bosses que NÃO foram sorteados
+    // como boss nesta partida (tier 10 nunca). Montado 1x no início da run.
+    private readonly List<(GameObject prefab, int tier)> miniBossPool = new();
+    private void BuildMiniBossPool()
+    {
+        miniBossPool.Clear();
+        var roster = spawnSettings != null ? spawnSettings.miniBossRoster : null;
+        if (roster != null)
+            foreach (var def in roster) if (def != null && def.prefab != null) miniBossPool.Add((def.prefab, def.tier));
+        var undrawn = DayTimer.Instance != null ? DayTimer.Instance.UndrawnBosses : null;
+        if (undrawn != null)
+            foreach (var b in undrawn) if (b != null && b.prefab != null && b.tier >= 1 && b.tier <= 9) miniBossPool.Add((b.prefab, b.tier));
     }
 
     // 1 mini boss por intervalo entre um boss e o seguinte (15-45 s depois do boss, RunSettings).
@@ -303,20 +318,18 @@ public class WorldPopulationManager : MonoBehaviour
     }
 
     // Mini bosses (etapas 1+2): 1 por intervalo entre bosses (RunSettings: 15-45 s depois do boss),
-    // sozinho e sem aviso, sorteado entre os do tier atual da run ou abaixo, sem repetir o último. Nasce mesmo com outro vivo (quem não mata, acumula). Sem lugar fora da
+    // sozinho e sem aviso, sorteado entre os do tier atual da run ou abaixo, sem repetir o último. No máximo 2 vivos (pacote alpha 0.2): com 2, o próximo espera. Sem lugar fora da
     // tela: tenta no próximo frame, sem reagendar. Nunca é boss (sem câmera, sem pausa).
     private void UpdateMiniBosses()
     {
-        var roster = spawnSettings.miniBossRoster;
-        if (roster == null || roster.Count == 0 || RunSeconds < nextMiniBossAt) return;
+        var roster = miniBossPool;
+        if (roster.Count == 0 || RunSeconds < nextMiniBossAt) return;
+        if (!MiniBossRules.CanSpawn(aliveMiniBosses.Count)) return; // pacote alpha 0.2: com 2 vivos, o próximo espera
 
         if (miniBossEligible.Length != roster.Count) miniBossEligible = new bool[roster.Count];
         int currentTier = Schedule != null ? Schedule.CurrentTier(RunSeconds) : 1;
         for (int i = 0; i < roster.Count; i++)
-        {
-            var def = roster[i];
-            miniBossEligible[i] = def != null && def.prefab != null && def.tier >= 1 && def.tier <= currentTier;
-        }
+            miniBossEligible[i] = roster[i].tier >= 1 && roster[i].tier <= currentTier;
 
         int pick = MiniBossRules.Pick(miniBossEligible, roster.Count, lastMiniBossIndex, Random.value);
         if (pick < 0)
@@ -355,6 +368,7 @@ public class WorldPopulationManager : MonoBehaviour
     {
         controller.SetIsBoss(false);
         controller.SetSpawnInfo(tier, true); // D9.6b — XP de mini boss (×3 do tier)
+        controller.ApplyMiniBossStats(tier); // pacote alpha 0.2: vida/dano de mini boss na hora (boss não sorteado incluso)
         controller.ForceImmediateAggro();
     }
 

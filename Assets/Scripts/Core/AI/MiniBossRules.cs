@@ -29,5 +29,9 @@ public static class MiniBossRules
         return -1;
     }
 
+    // Pacote alpha 0.2 (2026-12-08): no máximo 2 mini bosses vivos; com 2, o próximo espera a vez.
+    public const int MaxAlive = 2;
+    public static bool CanSpawn(int alive) => alive < MaxAlive;
+
     public static float NextInterval(float min, float max, float random01) => Mathf.Lerp(min, max, random01);
 }

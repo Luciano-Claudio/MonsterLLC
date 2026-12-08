@@ -16,6 +16,11 @@ public class MonsterScalingTests
         Assert.AreEqual(52.395f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1.5f), 1e-3f);
     }
 
+    // Pacote alpha 0.2: mini boss "bem nerfado" — dano igual ao melee do tier (era 1,5×).
+    [Test]
+    public void TargetDamage_MiniBossIgualAoMelee() =>
+        Assert.AreEqual(5.17f, MonsterScaling.TargetDamage(3, MonsterKind.MiniBoss, 1f), 1e-3f);
+
     [Test]
     public void TargetDamage_T9Ranged() =>
         Assert.AreEqual(58.95f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-3f);

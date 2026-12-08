@@ -49,7 +49,7 @@ public static class MonsterScaling
     public const float RangedHealthFactor = 0.7f;
     public const float RangedDamageFactor = 1.4f;
     public const float MiniBossHealthFactor = 8f;
-    public const float MiniBossDamageFactor = 1.5f;
+    public const float MiniBossDamageFactor = 1f; // pacote alpha 0.2: era 1,5 — mini boss "bem nerfado" (bosses não sorteados viram mini boss)
     public const int MiniBossXpFactor = 3;
     public const int BossXpFactor = 10;
 
