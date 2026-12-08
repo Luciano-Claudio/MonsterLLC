@@ -19,7 +19,7 @@ MonoBehaviour:
   icon: {fileID: -1712505318, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 3
   stat: 2
-  valuePerLevel: 0.2
+  valuePerLevel: 0.15
   maxLevel: 4
   baseValue: 0
   healthPerLevel: 0
@@ -28,3 +28,5 @@ MonoBehaviour:
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 
