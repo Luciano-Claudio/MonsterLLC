@@ -3,17 +3,17 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Painel BUILD da tela de escolha de cartas (alpha, 2026-12-06 — amigo: "mostrar quais cartas você já tem e os
-// níveis"). Decisão do usuário: só ITEMS e STATS (os upgrades são evolução das skills, não definem a build) e só
-// na escolha de cartas — durante a run as barras de baixo (InventoryHudUI) já mostram os mesmos 6 + 6.
+// níveis"). Só na escolha de cartas — durante a run as barras de baixo (InventoryHudUI) mostram itens e atributos.
+// 2026-12-08 (pedido do usuário): os UPGRADES também entram, na Row_Upgrades (Icon_0..17), na ordem em que foram pegos.
 // Cada ícone com o nível no canto e o popup de hover das barras.
-// Montado na cena (filho do Cards_Popup): Row_Items e Row_Stats, cada um com Label (em cima) e Icons
-// (Icon_0..5). Ícone sobrando fica escondido.
+// Montado na cena (filho do Cards_Popup): Row_Upgrades, Row_Items e Row_Stats, cada um com Label (em cima) e Icons
+// (Icon_N). Ícone sobrando fica escondido; linha que não existe na cena é ignorada.
 public class BuildPanelUI : MonoBehaviour
 {
     [Tooltip("Fonte do número de nível. Vazio = a de qualquer texto do Canvas.")]
     [SerializeField] private TMPro.TMP_FontAsset levelFont;
 
-    private static readonly string[] RowNames = { "Row_Items", "Row_Stats" };
+    private static readonly string[] RowNames = { "Row_Items", "Row_Stats", "Row_Upgrades" };
 
     private Image[][] icons;
     private TMPro.TMP_Text[][] levels;
@@ -22,7 +22,7 @@ public class BuildPanelUI : MonoBehaviour
     {
         var cards = HeroCards.Instance;
         if (cards == null) return null;
-        return row == 0 ? cards.OwnedItems : cards.OwnedStats;
+        return row == 0 ? cards.OwnedItems : row == 1 ? cards.OwnedStats : cards.OwnedUpgrades;
     }
 
     private void Awake()
