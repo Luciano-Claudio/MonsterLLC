@@ -28,6 +28,16 @@ public enum CardAbility { None, Primary, Shift, Ultimate }
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).
 public enum CardKind { Item, Upgrade, Stat }
 
+// 2026-12-08 — cartas mega do Badlands: 1 bônus de (habilidade, atributo). Dano = multiplicador (1,5 = +50%);
+// o resto soma (0,4 de Cooldown = -40%; 2 de ProjectileCount = +2).
+[System.Serializable]
+public struct CardBonus
+{
+    public CardAbility ability;
+    public CardStat stat;
+    public float value;
+}
+
 [CreateAssetMenu(fileName = "Card", menuName = "MonsterLLC/Card")]
 public class CardDefinition : ScriptableObject
 {
@@ -55,6 +65,12 @@ public class CardDefinition : ScriptableObject
     [Tooltip("Pré-requisito: só aparece com a carta deste id no nível requiresCardLevel (ex.: Collector's Instinct pede Magnetic Pull 10). Vazio = sem pré-requisito.")]
     public string requiresCardId = "";
     public int requiresCardLevel;
+    [Tooltip("Mapas-desafio (2026-12-08): vários bônus numa carta só. Preenchido = ability/stat/valuePerLevel/baseValue da carta são ignorados.")]
+    public CardBonus[] bonuses = new CardBonus[0];
+    [Tooltip("Só aparece na escolha do começo da run deste mapa (ex.: Badlands). Vazio = qualquer oferta.")]
+    public string exclusiveMap = "";
+
+    public bool HasBonuses => bonuses != null && bonuses.Length > 0;
 
     // Dano sempre multiplica. Vida: o UPGRADE geral de vida multiplica (×1,2/nível, etapa 4); a vida
     // dos itens (healthPerLevel) e o Stat Vitality continuam somando.

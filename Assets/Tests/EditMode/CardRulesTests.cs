@@ -770,4 +770,85 @@ public class CardRulesTests
         CardRules.RollOffer(OfferSource.Vendor, 3, pool, new Dictionary<string, int>(), "", SpecTag.None, 3, rng, never, result);
         Assert.IsTrue(result.Contains(owned) && result.Contains(other), "sem nenhuma cura: as duas aparecem");
     }
+
+    // 2026-12-08 — mapas-desafio: cartas mega do Badlands (vários bônus, só na oferta do começo do Badlands).
+    private CardDefinition Mega(string id, string heroId, params CardBonus[] bonuses)
+    {
+        var c = Kind(id, CardKind.Upgrade, 1);
+        c.heroId = heroId; c.exclusiveMap = "Badlands"; c.bonuses = bonuses;
+        c.stat = CardStat.MoveSpeed; c.valuePerLevel = 9f; // o stat "principal" não pode contar
+        return c;
+    }
+
+    private static CardBonus B(CardAbility a, CardStat s, float v) => new CardBonus { ability = a, stat = s, value = v };
+
+    [Test]
+    public void Multi_bonus_card_adds_every_bonus()
+    {
+        var mega = Mega("m", "Barbarian", B(CardAbility.Primary, CardStat.Damage, 1.5f), B(CardAbility.Primary, CardStat.Cooldown, 0.4f),
+            B(CardAbility.None, CardStat.HeroSize, 0.3f));
+        var bonuses = new CardBonuses();
+        bonuses.Recompute(new List<CardDefinition> { mega }, new Dictionary<string, int> { { "m", 1 } });
+        Assert.AreEqual(1.5f, bonuses.Get(CardAbility.Primary, CardStat.Damage), 1e-4f);
+        Assert.AreEqual(0.6f, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f);
+        Assert.AreEqual(0.3f, bonuses.Sum(CardAbility.None, CardStat.HeroSize), 1e-4f);
+        Assert.AreEqual(0f, bonuses.Sum(CardAbility.None, CardStat.MoveSpeed), 1e-4f, "stat principal ignorado");
+    }
+
+    private List<CardDefinition> PoolWithMegas()
+    {
+        var pool = new List<CardDefinition>();
+        for (int i = 0; i < 6; i++) pool.Add(Kind("u" + i, CardKind.Upgrade));
+        for (int i = 0; i < 8; i++) pool.Add(Kind("i" + i, CardKind.Item));
+        for (int i = 0; i < 6; i++) pool.Add(Kind("s" + i, CardKind.Stat, 3));
+        foreach (var hero in new[] { "Barbarian", "Ranger" })
+            foreach (var ab in new[] { "p", "s", "u" })
+                pool.Add(Mega("mega_" + hero + ab, hero, B(CardAbility.Primary, CardStat.Damage, 1.5f)));
+        return pool;
+    }
+
+    [Test]
+    public void Exclusive_cards_never_in_normal_offers()
+    {
+        var pool = PoolWithMegas();
+        var rules = Rules; rules.map = "Badlands"; rules.mapStartOffer = MapStartOffer.MegaUpgrades;
+        rules.testAlwaysOfferCards = new List<CardDefinition> { pool[pool.Count - 1] };
+        var rng = new System.Random(7);
+        var result = new List<CardDefinition>();
+        foreach (var src in new[] { OfferSource.LevelUp, OfferSource.Chest, OfferSource.Vendor, OfferSource.StatItem })
+            for (int n = 0; n < 100; n++)
+            {
+                CardRules.RollOffer(src, 1 + n % 7, pool, new Dictionary<string, int>(), "Barbarian", SpecTag.None, 3, rng, rules, result);
+                Assert.IsFalse(result.Exists(c => !string.IsNullOrEmpty(c.exclusiveMap)), src + " ofereceu carta mega");
+            }
+    }
+
+    [Test]
+    public void Badlands_start_offer_is_the_3_megas_of_the_hero()
+    {
+        var pool = PoolWithMegas();
+        var rules = Rules; rules.map = "Badlands"; rules.mapStartOffer = MapStartOffer.MegaUpgrades;
+        var result = new List<CardDefinition>();
+        CardRules.RollOffer(OfferSource.MapStart, 1, pool, new Dictionary<string, int>(), "Barbarian", SpecTag.None, 3, new System.Random(3), rules, result);
+        Assert.AreEqual(3, result.Count);
+        Assert.IsTrue(result.TrueForAll(c => c.id.StartsWith("mega_Barbarian")));
+    }
+
+    [Test]
+    public void Dreadwood_start_offer_is_3_stats()
+    {
+        var pool = PoolWithMegas();
+        var rules = Rules; rules.map = "Dreadwood"; rules.mapStartOffer = MapStartOffer.Stats;
+        var result = new List<CardDefinition>();
+        CardRules.RollOffer(OfferSource.MapStart, 1, pool, new Dictionary<string, int>(), "Barbarian", SpecTag.None, 3, new System.Random(3), rules, result);
+        Assert.AreEqual(3, result.Count);
+        Assert.IsTrue(result.TrueForAll(c => c.kind == CardKind.Stat));
+    }
+
+    [Test]
+    public void No_reroll_on_map_start()
+    {
+        Assert.IsFalse(CardRules.AllowsReroll(OfferSource.MapStart));
+        Assert.IsTrue(CardRules.AllowsReroll(OfferSource.LevelUp));
+    }
 }

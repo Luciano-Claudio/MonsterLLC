@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 // Etapa 3 (docs/superpowers/specs/2026-11-24-etapa-3-bau-vendedor-itens-design.md, 5.1) — de onde vem a oferta.
 // StatItem (loja permanente, 2026-11-27): o item que cai de boss — 3 itens, 3 upgrades ou 3 atributos.
-public enum OfferSource { LevelUp, Chest, Vendor, StatItem }
+public enum OfferSource { LevelUp, Chest, Vendor, StatItem, MapStart } // MapStart: escolha do começo da run (Badlands/Dreadwood)
 
 // Números da oferta (RunSettings): espaços de item, Stat a cada N níveis, chance de Stat no baú.
 public struct OfferRules
@@ -31,6 +31,9 @@ public struct OfferRules
     public int priorityFadeEndLevel;
     // Pedido do usuário (2026-11-30): com 1 carta de cura na mão, cura NOVA só entra nesta chance (por oferta).
     public float newHealCardChance01;
+    // Mapas-desafio (2026-12-08): mapa da run e a escolha do começo dele (OfferSource.MapStart).
+    public string map;
+    public MapStartOffer mapStartOffer;
 
     public static OfferRules From(RunSettings s) => new OfferRules
     {
@@ -103,6 +106,7 @@ public static class CardRules
         {
             var card = forced[i];
             if (card == null || result.Contains(card)) continue;
+            if (!string.IsNullOrEmpty(card.exclusiveMap)) continue; // carta mega nunca entra à força
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
             int level = LevelOf(owned, card);
             if (level >= card.maxLevel) continue;
@@ -137,6 +141,13 @@ public static class CardRules
             case OfferSource.Vendor:
                 Collect(pool, owned, heroId, heroTags, KindBit(CardKind.Item), caps, eligible);
                 while (result.Count < count && eligible.Count > 0) result.Add(TakeItem(pool, eligible, owned, rules.ownedItemWeight, rng));
+                return;
+
+            case OfferSource.MapStart:
+                if (rules.mapStartOffer == MapStartOffer.MegaUpgrades) CollectExclusive(pool, owned, heroId, rules.map, eligible);
+                else if (rules.mapStartOffer == MapStartOffer.Stats) Collect(pool, owned, heroId, heroTags, KindBit(CardKind.Stat), caps, eligible);
+                else eligible.Clear();
+                TakeRandom(pool, eligible, count, rng, result);
                 return;
 
             case OfferSource.StatItem:
@@ -332,6 +343,25 @@ public static class CardRules
             if (result.Count < count && !result.Contains(c)) result.Add(c);
     }
 
+    // Cartas mega do mapa (todas as do herói, ignora especialização), sem as que já estão no máximo.
+    private static void CollectExclusive(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned, string heroId,
+        string map, List<int> into)
+    {
+        into.Clear();
+        if (pool == null || string.IsNullOrEmpty(map)) return;
+        for (int i = 0; i < pool.Count; i++)
+        {
+            var card = pool[i];
+            if (card == null || card.exclusiveMap != map) continue;
+            if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
+            if (LevelOf(owned, card) >= card.maxLevel) continue;
+            into.Add(i);
+        }
+    }
+
+    // A escolha do começo do mapa não tem reroll (no Badlands só existem as 3 cartas do herói).
+    public static bool AllowsReroll(OfferSource source) => source != OfferSource.MapStart;
+
     private static void Collect(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned, string heroId,
         SpecTag heroTags, int kindMask, Caps caps, List<int> into)
     {
@@ -342,6 +372,7 @@ public static class CardRules
             var card = pool[i];
             if (card == null) continue;
             if (excluded != null && excluded.Contains(card)) continue; // reroll: nada da oferta anterior
+            if (!string.IsNullOrEmpty(card.exclusiveMap)) continue; // carta mega: só na escolha do começo do mapa
             if ((kindMask & KindBit(card.kind)) == 0) continue;
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
             if (card.requiredTags != SpecTag.None && (card.requiredTags & heroTags) == 0) continue; // etapa 4

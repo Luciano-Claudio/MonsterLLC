@@ -42,7 +42,7 @@ public class HeroCards : MonoBehaviour
     public int PendingOffers => pending.Count;
     public IReadOnlyList<CardDefinition> CurrentOffer => currentOffer;
     public OfferSource CurrentSource => current.source;
-    public bool RerollAvailable => OfferOpen && RerollRules.CanReroll(rerollStock, freeReroll);
+    public bool RerollAvailable => OfferOpen && CardRules.AllowsReroll(current.source) && RerollRules.CanReroll(rerollStock, freeReroll);
     public int RerollStock => rerollStock;
     public bool FreeRerollAvailable => OfferOpen && freeReroll;
 
@@ -96,7 +96,16 @@ public class HeroCards : MonoBehaviour
     private IReadOnlyList<CardDefinition> Pool => Catalog != null ? Catalog.cards : null;
     private static string HeroId => HeroController.Instance != null ? HeroController.Instance.GetType().Name : "Barbarian";
     private static int HeroLevelNow => HeroLevel.Instance != null ? HeroLevel.Instance.Level : 1;
-    private static OfferRules Rules => OfferRules.From(RunSettings.Current);
+    private static OfferRules Rules
+    {
+        get
+        {
+            var r = OfferRules.From(RunSettings.Current);
+            r.map = MainMenuUI.CurrentRun != null ? MainMenuUI.CurrentRun.map : null; // mapas-desafio: oferta do começo
+            r.mapStartOffer = MapCatalog.StartOfferOf(r.map);
+            return r;
+        }
+    }
 
     public int LevelOf(CardDefinition card) => CardRules.LevelOf(owned, card);
 
@@ -177,7 +186,7 @@ public class HeroCards : MonoBehaviour
 
     public bool Reroll()
     {
-        if (!OfferOpen || !RerollRules.Spend(ref rerollStock, ref freeReroll)) return false;
+        if (!OfferOpen || !CardRules.AllowsReroll(current.source) || !RerollRules.Spend(ref rerollStock, ref freeReroll)) return false;
         GameEvents.RerollsChanged(rerollStock);
         // Pedido do usuário: o reroll troca as 3 cartas por outras (até as garantidas do 1º level up).
         previousOffer.Clear();

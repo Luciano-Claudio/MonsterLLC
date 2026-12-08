@@ -35,12 +35,30 @@ public class CardBonuses
             var card = pool[i];
             int level = CardRules.LevelOf(owned, card);
             if (level <= 0) continue;
+            if (card.HasBonuses)
+            {
+                AddBonuses(card, level);
+                if (card.healthPerLevel != 0f) additive[(int)CardAbility.None * StatCount + (int)CardStat.MaxHealth] += card.healthPerLevel * level;
+                continue;
+            }
             int a = (int)card.ability;
             levels[a * StatCount + (int)card.stat] += level;
             if (card.Multiplicative && card.stat == CardStat.MaxHealth) healthMultiplier *= Mathf.Pow(card.valuePerLevel, level);
             else if (card.Multiplicative) damageMultiplier[a] *= Mathf.Pow(card.valuePerLevel, level);
             else additive[a * StatCount + (int)card.stat] += card.baseValue + card.valuePerLevel * level;
             if (card.healthPerLevel != 0f) additive[(int)CardAbility.None * StatCount + (int)CardStat.MaxHealth] += card.healthPerLevel * level;
+        }
+    }
+
+    // Carta mega (vários bônus): dano multiplica (value^nível); o resto soma value*nível.
+    private void AddBonuses(CardDefinition card, int level)
+    {
+        foreach (var b in card.bonuses)
+        {
+            int a = (int)b.ability, i = a * StatCount + (int)b.stat;
+            levels[i] += level;
+            if (b.stat == CardStat.Damage) damageMultiplier[a] *= Mathf.Pow(b.value, level);
+            else additive[i] += b.value * level;
         }
     }
 
