@@ -2,5 +2,6 @@
 // direto na _TestScene sem passar pelo menu) = Heartlands, sem debuff nenhum.
 public static class MapRun
 {
+    public static bool IsRandom => MainMenuUI.CurrentRun != null && MainMenuUI.CurrentRun.randomMap; // gold +50%
     public static MapModifiers Modifiers => MapCatalog.ModifiersOf(MainMenuUI.CurrentRun != null ? MainMenuUI.CurrentRun.map : null);
 }

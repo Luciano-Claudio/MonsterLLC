@@ -29,6 +29,8 @@ public class MainMenuUI : MonoBehaviour
     // map = chave do MapCatalog (bioma do mundo inteiro); padrão Heartlands (Tier1).
     public void StartRun(string heroName, string map = MapCatalog.DefaultMap)
     {
+        // Card Random (2026-12-08): sorteia o mapa aqui; a run guarda o sorteado + a marca de Random (gold +50%).
+        map = MapCatalog.ResolveRunMap(map, UnityEngine.Random.value, out bool randomMap);
         LoadGameplayScene(() =>
         {
             GameStateManager.Instance.SetState(GameState.ModeSelect);
@@ -45,6 +47,7 @@ public class MainMenuUI : MonoBehaviour
             Debug.Log($"[MainMenu] Map selecionado: {map}");
 
             CurrentRun = RunCreation.CreateNewRun("Standard", heroName, map);
+            CurrentRun.randomMap = randomMap;
             Debug.Log($"[MainMenu] RunState criado — Dia {CurrentRun.day}, Gold {CurrentRun.gold}");
 
             // Perks resetam toda run nova (perkRanks vem vazio de RunCreation) — recomputa pra

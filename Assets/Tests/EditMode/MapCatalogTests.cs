@@ -107,6 +107,14 @@ public class MapCatalogTests
     }
 
     [Test]
+    public void Resolving_run_map()
+    {
+        Assert.AreEqual("Badlands", MapCatalog.ResolveRunMap("Badlands", 0.9f, out bool r1)); Assert.IsFalse(r1, "mapa escolhido nunca é Random");
+        Assert.AreEqual("Heartlands", MapCatalog.ResolveRunMap("Random", 0f, out bool r2)); Assert.IsTrue(r2);
+        Assert.AreEqual("Heartlands", MapCatalog.ResolveRunMap(null, 0.5f, out bool r3)); Assert.IsFalse(r3);
+    }
+
+    [Test]
     public void Display_name_splits_words()
     {
         Assert.AreEqual("The Void", MapCatalog.DisplayName("TheVoid"));

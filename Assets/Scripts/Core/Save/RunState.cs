@@ -4,6 +4,7 @@ public class RunState
     public string mode = "Standard";
     public string hero = "Barbarian";
     public string map = MapCatalog.DefaultMap; // chave do MapCatalog (antes "Tower"; saves antigos caem no Heartlands)
+    public bool randomMap; // 2026-12-08: run começou pelo card Random (map = o sorteado) — gold +50%
     public int day = 1;
     public long gold = 0;
 

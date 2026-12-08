@@ -50,6 +50,14 @@ public static class MapCatalog
     public static string PickRandom(float random01) =>
         Maps[UnityEngine.Mathf.Clamp(UnityEngine.Mathf.FloorToInt(random01 * Maps.Length), 0, Maps.Length - 1)];
 
+    // Mapa de verdade da run: o card Random vira um dos 5 sorteado (random = true); vazio = Heartlands.
+    public static string ResolveRunMap(string chosen, float random01, out bool random)
+    {
+        random = IsRandom(chosen);
+        if (random) return PickRandom(random01);
+        return string.IsNullOrEmpty(chosen) ? DefaultMap : chosen;
+    }
+
     // Gold coletado: na run Random vale 1,5×, arredondado pra cima (1 vira 2).
     public static long GoldFor(long gold, bool randomRun) =>
         randomRun && gold > 0 ? (long)System.Math.Ceiling(gold * (double)RandomGoldFactor - 0.0001) : gold;
