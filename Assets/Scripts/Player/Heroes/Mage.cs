@@ -86,6 +86,7 @@ public class Mage : HeroController
     // este valor, aumente-o (ou dê um tratamento próprio, tipo o isTeleporting do Shift).
     [SerializeField] private float maxActionDuration = 3f; // 🔢 ajustável
     private float actionElapsed;
+    private bool primaryFlameAction; // 2026-12-08: só a chama do primário pode ser "infinita" (MageActionRules)
     private bool ultimateFired;
     private int ultimateUseCount; // Cima #30 Trindade Flamejante — conta a cada UseUltimate(), nunca reseta (a cada 3 usos, "a cada 3", nunca "por dia")
     private bool trindadeFlamejanteEnabled;
@@ -227,7 +228,7 @@ public class Mage : HeroController
         {
             actionElapsed += Time.deltaTime;
             int extraCycles = FlameExtraCycles;
-            if (extraCycles != PrimaryDuration.Infinite && actionElapsed >= maxActionDuration + extraCycles * FlameCycleSeconds)
+            if (MageActionRules.FailsafeExpired(primaryFlameAction, extraCycles, actionElapsed, maxActionDuration, FlameCycleSeconds))
             {
                 Debug.LogWarning("[Mage] Animation Event de fim de ação nunca chegou — forçando fim (verifique o Animator Controller).");
                 isAttacking = false;
@@ -258,7 +259,7 @@ public class Mage : HeroController
         ApplyAbilityAnimSpeed(CardAbility.Primary); // etapa 4 — volta pro valor base (Shift/Ultimate podem ter acelerado)
         if (isAttacking) return;
         isAttacking = true;
-        actionElapsed = 0f;
+        actionElapsed = 0f; primaryFlameAction = true;
         fireElapsed = -1f;
         if (animator != null) animator.SetBool("AttackDurationOver", false);
         AnimatorTrigger("AttackTrigger");
@@ -445,7 +446,7 @@ public class Mage : HeroController
     {
         ApplyAbilityAnimSpeed(CardAbility.Ultimate); // etapa 4 — carta "Quick Cast"
         isAttacking = true;
-        actionElapsed = 0f;
+        actionElapsed = 0f; primaryFlameAction = false;
         ultimateFired = false;
         ultimateUseCount++;
         AnimatorTrigger("UltimateTrigger");
@@ -576,7 +577,7 @@ public class Mage : HeroController
     {
         ApplyAbilityAnimSpeed(CardAbility.Shift); // etapa 4 — carta "Swift Blink"
         isAttacking = true;
-        actionElapsed = 0f;
+        actionElapsed = 0f; primaryFlameAction = false;
         // Congela a pose em TeleportAimX/Y — parâmetros PRÓPRIOS do teleporte, separados do
         // AimX/AimY genérico. teleport_start e teleport_end são 2 estados/Blend Trees
         // diferentes; se os dois lessem AimX/AimY direto, nada garante que valem o mesmo nos
@@ -721,7 +722,7 @@ public class Mage : HeroController
         bool busy = PetSummonRules.HeroBusy(isAttacking, isUsingSecondaryAbility || isTeleporting, isTrapped, HealthSystem.IsDead(stats.health));
         if (!petSummoner.ShouldStartSummon(busy)) return;
         isAttacking = true;
-        actionElapsed = 0f;
+        actionElapsed = 0f; primaryFlameAction = false;
         AnimatorTrigger("SummonPetTrigger");
     }
 

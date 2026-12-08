@@ -1531,7 +1531,29 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // armado (próximo Shift pulava direto pro teleport_end, sem sair do lugar), e o fogo contava 3 checagens
     // por animação (Lasting Flames terminava no 1º ciclo). Handler com parâmetro AnimationEvent: só aceita
     // o evento do clipe principal. Chamada direta por código (sem evento) passa sempre.
-    protected static bool FromMainClip(AnimationEvent e) => e == null || e.animatorClipInfo.weight >= 0.5f;
+    // Evento de blend tree: vale só o do PRIMEIRO clipe de maior peso (MainClipRules). O antigo "peso >= 0,5" descartava
+    // TODOS com a mira em (0,0) (4 clipes a 0,25 — cursor em cima do herói) e o pet do Mage nunca nascia (2026-12-08).
+    private readonly System.Collections.Generic.List<AnimatorClipInfo> mainClipInfos = new();
+    private readonly System.Collections.Generic.List<float> mainClipWeights = new();
+
+    protected bool FromMainClip(AnimationEvent e)
+    {
+        if (e == null || animator == null) return true;
+        var clip = e.animatorClipInfo.clip;
+        animator.GetCurrentAnimatorClipInfo(0, mainClipInfos);
+        int index = IndexOfClip(clip);
+        if (index < 0) { animator.GetNextAnimatorClipInfo(0, mainClipInfos); index = IndexOfClip(clip); }
+        if (index < 0) return e.animatorClipInfo.weight >= 0.5f; // clipe fora do layer 0: critério antigo
+        mainClipWeights.Clear();
+        for (int i = 0; i < mainClipInfos.Count; i++) mainClipWeights.Add(mainClipInfos[i].weight);
+        return MainClipRules.IsMain(index, mainClipWeights);
+    }
+
+    private int IndexOfClip(AnimationClip clip)
+    {
+        for (int i = 0; i < mainClipInfos.Count; i++) if (mainClipInfos[i].clip == clip) return i;
+        return -1;
+    }
 
     protected void AnimatorTrigger(string trigger)
     {
