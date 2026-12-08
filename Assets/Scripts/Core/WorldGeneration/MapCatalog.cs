@@ -16,19 +16,43 @@ public static class MapCatalog
         return 0;
     }
 
-    // Debuffs de cada mapa (2026-12-05, pedido do usuário). Acumulam do 2º mapa em diante:
-    // Heartlands = normal; Badlands = monstros +50% vida/dano e +25% velocidade; Dreadwood = + cura das cartas e da
-    // Meat pela metade; Ashlands = + loot do chão some após 10 s sem coleta; The Void = + sempre noite.
+    // Regras de cada mapa (2026-12-08, docs/superpowers/specs/2026-12-08-mapas-desafios-design.md): cada mapa tem a
+    // SUA regra, nada acumula. Heartlands = normal; Badlands = monstros e bosses +50% vida (e começa com 1 de 3 cartas
+    // mega); Dreadwood = cura pela metade e monstros e bosses +25% velocidade (e começa com 1 carta de atributo);
+    // Ashlands = regra própria na entrega 2; The Void = sempre noite (eventos na entrega 3).
     public static MapModifiers ModifiersOf(string map)
     {
-        int tier = TierGroupOf(map);
         var m = MapModifiers.None;
-        if (tier >= 1) { m.monsterHealth = 1.5f; m.monsterDamage = 1.5f; m.monsterSpeed = 1.25f; }
-        if (tier >= 2) m.healMultiplier = 0.5f;
-        if (tier >= 3) m.lootLifetime = 10f;
-        if (tier >= 4) m.alwaysNight = true;
+        switch (Maps[TierGroupOf(map)])
+        {
+            case "Badlands": m.monsterHealth = 1.5f; break;
+            case "Dreadwood": m.healMultiplier = 0.5f; m.monsterSpeed = 1.25f; break;
+            case "TheVoid": m.alwaysNight = true; break;
+        }
         return m;
     }
+
+    // Escolha de carta que abre logo no começo da run (depois da especialização).
+    public static MapStartOffer StartOfferOf(string map) => Maps[TierGroupOf(map)] switch
+    {
+        "Badlands" => MapStartOffer.MegaUpgrades,
+        "Dreadwood" => MapStartOffer.Stats,
+        _ => MapStartOffer.None,
+    };
+
+    // Card Random do Map_Painel: sorteia 1 dos 5 mapas (Heartlands incluído) e o gold da run vale +50%.
+    public const string RandomMap = "Random";
+    public const float RandomGoldFactor = 1.5f;
+
+    public static bool IsRandom(string key) => key == RandomMap;
+
+    // random01 em [0,1) — quem chama passa Random.value.
+    public static string PickRandom(float random01) =>
+        Maps[UnityEngine.Mathf.Clamp(UnityEngine.Mathf.FloorToInt(random01 * Maps.Length), 0, Maps.Length - 1)];
+
+    // Gold coletado: na run Random vale 1,5×, arredondado pra cima (1 vira 2).
+    public static long GoldFor(long gold, bool randomRun) =>
+        randomRun && gold > 0 ? (long)System.Math.Ceiling(gold * (double)RandomGoldFactor - 0.0001) : gold;
 
     // Weather_Effects de cada mapa (2026-12-05): Heartlands = sombras de nuvem, Badlands = árido
     // (luz quente + poeira esparsa; a tempestade em camada cheia foi rejeitada); Dreadwood = chuva + trovão;
@@ -105,5 +129,7 @@ public struct MapModifiers
 
     public static MapModifiers None => new MapModifiers { monsterHealth = 1f, monsterDamage = 1f, monsterSpeed = 1f, healMultiplier = 1f };
 }
+
+public enum MapStartOffer { None, MegaUpgrades, Stats }
 
 public enum WeatherKind { None, CloudShadows, Arid, Rain, Volcanic, VoidFog }

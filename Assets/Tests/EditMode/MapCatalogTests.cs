@@ -37,45 +37,63 @@ public class MapCatalogTests
     }
 
     [Test]
-    public void Badlands_makes_monsters_stronger_and_faster()
+    public void Badlands_only_adds_monster_health()
     {
         var m = MapCatalog.ModifiersOf("Badlands");
-        Assert.AreEqual(1.5f, m.monsterHealth); Assert.AreEqual(1.5f, m.monsterDamage); Assert.AreEqual(1.25f, m.monsterSpeed);
+        Assert.AreEqual(1.5f, m.monsterHealth); Assert.AreEqual(1f, m.monsterDamage); Assert.AreEqual(1f, m.monsterSpeed);
         Assert.AreEqual(1f, m.healMultiplier); Assert.AreEqual(0f, m.lootLifetime); Assert.IsFalse(m.alwaysNight);
     }
 
     [Test]
-    public void Dreadwood_also_halves_healing()
+    public void Dreadwood_halves_healing_and_speeds_monsters()
     {
         var m = MapCatalog.ModifiersOf("Dreadwood");
-        Assert.AreEqual(1.5f, m.monsterHealth); Assert.AreEqual(0.5f, m.healMultiplier); Assert.AreEqual(0f, m.lootLifetime);
+        Assert.AreEqual(0.5f, m.healMultiplier); Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(1f, m.monsterHealth);
+        Assert.AreEqual(1f, m.monsterDamage); Assert.IsFalse(m.alwaysNight);
     }
 
     [Test]
-    public void Ashlands_also_makes_loot_vanish_after_10s()
+    public void Ashlands_has_no_modifiers_yet()
     {
         var m = MapCatalog.ModifiersOf("Ashlands");
-        Assert.AreEqual(0.5f, m.healMultiplier); Assert.AreEqual(10f, m.lootLifetime); Assert.IsFalse(m.alwaysNight);
+        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(0f, m.lootLifetime); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.IsFalse(m.alwaysNight);
     }
 
     [Test]
-    public void The_Void_has_everything_and_is_always_night()
+    public void The_Void_is_only_always_night()
     {
         var m = MapCatalog.ModifiersOf("TheVoid");
-        Assert.AreEqual(1.5f, m.monsterDamage); Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(0.5f, m.healMultiplier);
-        Assert.AreEqual(10f, m.lootLifetime); Assert.IsTrue(m.alwaysNight);
+        Assert.IsTrue(m.alwaysNight); Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(0f, m.lootLifetime);
     }
 
     [Test]
-    public void Popup_text_lists_each_map_debuffs()
+    public void Start_offer_per_map()
     {
-        Assert.AreEqual("No debuffs. A normal run.", MapCatalog.DebuffText("Heartlands"));
-        Assert.AreEqual("Debuffs:\n- Monsters have +50% HP and damage\n- Monsters are 25% faster", MapCatalog.DebuffText("Badlands"));
-        StringAssert.Contains("Healing from cards and Meat is reduced by 50%", MapCatalog.DebuffText("Dreadwood"));
-        StringAssert.DoesNotContain("vanishes", MapCatalog.DebuffText("Dreadwood"));
-        StringAssert.Contains("Dropped loot vanishes after 10s if not collected", MapCatalog.DebuffText("Ashlands"));
-        StringAssert.DoesNotContain("night", MapCatalog.DebuffText("Ashlands"));
-        StringAssert.EndsWith("- It is always night", MapCatalog.DebuffText("TheVoid"));
+        Assert.AreEqual(MapStartOffer.MegaUpgrades, MapCatalog.StartOfferOf("Badlands"));
+        Assert.AreEqual(MapStartOffer.Stats, MapCatalog.StartOfferOf("Dreadwood"));
+        Assert.AreEqual(MapStartOffer.None, MapCatalog.StartOfferOf("Heartlands"));
+        Assert.AreEqual(MapStartOffer.None, MapCatalog.StartOfferOf(null));
+    }
+
+    [Test]
+    public void Random_picks_each_of_the_5_maps()
+    {
+        Assert.AreEqual("Heartlands", MapCatalog.PickRandom(0f));
+        Assert.AreEqual("TheVoid", MapCatalog.PickRandom(0.999f));
+        Assert.AreEqual("Dreadwood", MapCatalog.PickRandom(0.5f));
+        Assert.IsTrue(MapCatalog.IsRandom("Random"));
+        Assert.IsFalse(MapCatalog.IsRandom("Badlands"));
+    }
+
+    [Test]
+    public void Random_gold_is_50_percent_more_rounded_up()
+    {
+        Assert.AreEqual(15, MapCatalog.GoldFor(10, true));
+        Assert.AreEqual(2, MapCatalog.GoldFor(1, true));
+        Assert.AreEqual(0, MapCatalog.GoldFor(0, true));
+        Assert.AreEqual(10, MapCatalog.GoldFor(10, false));
     }
 
     [Test]
