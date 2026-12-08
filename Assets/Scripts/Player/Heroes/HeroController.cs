@@ -253,6 +253,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // dano recebido -% enquanto o Shift estiver ativo). Default 0 — nunca interfere com
     // DamageReductionPercent (World Perks, incondicional), os dois se acumulam.
     protected virtual float GetConditionalDamageReductionPercent() => 0f;
+    public float CurrentMoveSpeed => EffectiveMoveSpeed; // pet acompanha o herói (PetTargetRules.Speed)
     private float EffectiveMoveSpeed => stats.moveSpeed * MoveSpeedMultiplier * Cards.Get(CardAbility.None, CardStat.MoveSpeed) * CardSpeedFactor;
 
     // Catálogo de cartas — buffs temporários de velocidade (Golden Momentum, Adrenaline Rush, Critical

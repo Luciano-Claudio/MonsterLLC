@@ -35,7 +35,14 @@ public class PetController : MonoBehaviour
     private bool hasIsMovingParam;
     private bool hasActionSpeedMultiplierParam;
     private AttackCooldown attackCooldown;
-    private Transform currentTarget;
+    private EnemyController currentTarget;
+    private HeroController ownerHero;
+    // IA 2026-12-08 (PetTargetRules): candidatos reavaliados a cada RetargetInterval, buffers reaproveitados (zero GC).
+    private float retargetTimer;
+    private readonly Collider2D[] overlapBuffer = new Collider2D[256];
+    private readonly List<EnemyController> candidates = new();
+    private readonly List<PetTargetCandidate> candidateInfo = new();
+    private static readonly Color SmokeColor = new(0.75f, 0.75f, 0.75f, 0.9f);
     private float damageMultiplier = 1f;
 
     // Fênix Vingativa (Mage, Survival #27, perk) — bônus TEMPORÁRIO de dano, decaindo sozinho
@@ -62,6 +69,7 @@ public class PetController : MonoBehaviour
     public void Initialize(Transform petOwner, Transform spawnPoint, float sizeMultiplier, float actionSpeedMultiplier, float damageMult = 1f, float cooldownReductionMultiplier = 1f, float chaseRadiusMultiplier = 1f)
     {
         owner = petOwner;
+        ownerHero = petOwner != null ? petOwner.GetComponent<HeroController>() : null;
         teleportPoint = spawnPoint;
         damageMultiplier = damageMult;
         chaseRadius *= chaseRadiusMultiplier;
@@ -132,27 +140,79 @@ public class PetController : MonoBehaviour
         attackCooldown.Tick(Time.deltaTime);
         if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo
 
-        FindTarget();
+        // Coleira (2026-12-08): longe demais do herói larga o alvo e volta (1,5×); fora da tela reaparece ao lado dele.
+        float distToOwner = Vector2.Distance(transform.position, owner.position);
+        var leash = PetTargetRules.Leash(distToOwner);
+        float speed = PetTargetRules.Speed(moveSpeed, ownerHero != null ? ownerHero.CurrentMoveSpeed : 0f, leash);
+        if (leash == PetLeash.Teleport) { TeleportToOwner(); return; }
+        if (leash == PetLeash.Return) { currentTarget = null; MoveTowards(owner.position, speed); return; }
 
-        if (currentTarget != null)
+        retargetTimer -= Time.deltaTime;
+        if (retargetTimer <= 0f || currentTarget == null || currentTarget.IsDead)
         {
-            float distToTarget = Vector2.Distance(transform.position, currentTarget.position);
-            if (distToTarget <= contactRange)
+            retargetTimer = PetTargetRules.RetargetInterval;
+            Retarget();
+        }
+
+        // Bate em QUALQUER monstro vivo no alcance (não só no alvo) — "anda mais do que ataca".
+        var inReach = NearestInReach();
+        if (inReach != null)
+        {
+            SetMoving(false);
+            TryAttack(inReach.transform);
+        }
+        else if (currentTarget != null) MoveTowards(currentTarget.transform.position, speed);
+        else if (distToOwner > leashDistance) MoveTowards(owner.position, speed);
+        // Dentro do leash e sem alvo: fica parado, mantendo a última pose conhecida (Phoenix
+        // cobre parado+movendo num "Fly" só — o Elemental de Sangue usa IsMoving pra
+        // transicionar entre Idle e Move de verdade, ver SetMoving).
+        else SetMoving(false);
+    }
+
+    // Monta os candidatos (monstros vivos no raio do DONO) e escolhe o alvo pela PetTargetRules.
+    private void Retarget()
+    {
+        int count = Physics2D.OverlapCircle(owner.position, chaseRadius, ContactFilter2D.noFilter, overlapBuffer);
+        EnemyController.CollectDistinct(overlapBuffer, count, candidates);
+        candidateInfo.Clear();
+        int current = -1;
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            var e = candidates[i];
+            if (e == currentTarget) current = i;
+            candidateInfo.Add(new PetTargetCandidate
             {
-                SetMoving(false);
-                TryAttack();
-            }
-            else MoveTowards(currentTarget.position);
+                position = e.transform.position,
+                health = e.stats.health,
+                isBossOrMini = e.IsBoss || e.IsMiniBoss,
+                alive = !e.IsDead,
+            });
         }
-        else
+        int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, chaseRadius, current);
+        currentTarget = pick >= 0 ? candidates[pick] : null;
+    }
+
+    private EnemyController NearestInReach()
+    {
+        EnemyController best = null;
+        float bestDist = contactRange;
+        for (int i = 0; i < candidates.Count; i++)
         {
-            float distToOwner = Vector2.Distance(transform.position, owner.position);
-            if (distToOwner > leashDistance) MoveTowards(owner.position);
-            // Dentro do leash e sem alvo: fica parado, mantendo a última pose conhecida (Phoenix
-            // cobre parado+movendo num "Fly" só — o Elemental de Sangue usa IsMoving pra
-            // transicionar entre Idle e Move de verdade, ver SetMoving).
-            else SetMoving(false);
+            var e = candidates[i];
+            if (e == null || e.IsDead) continue;
+            float d = Vector2.Distance(transform.position, e.transform.position);
+            if (d <= bestDist) { bestDist = d; best = e; }
         }
+        return best;
+    }
+
+    private void TeleportToOwner()
+    {
+        PixelBurstPool.Burst(transform.position, 8, Vector2.up, 360f, 2f, 0f, 0.35f, SmokeColor, front: true);
+        transform.position = teleportPoint != null ? teleportPoint.position : owner.position;
+        PixelBurstPool.Burst(transform.position, 8, Vector2.up, 360f, 2f, 0f, 0.35f, SmokeColor, front: true);
+        currentTarget = null;
+        retargetTimer = 0f;
     }
 
     // Phoenix não tem esse parâmetro no Animator. Suposição antiga errada (achado real, console
@@ -165,31 +225,7 @@ public class PetController : MonoBehaviour
         if (hasIsMovingParam) animator.SetBool("IsMoving", moving);
     }
 
-    // Raio de perseguição centrado no DONO, não no pet (GDD, explícito) — um pet que já esteja
-    // longe perseguindo não passa a "enxergar" mais longe do que o próprio herói enxergaria.
-    // Trava no alvo escolhido até ele morrer de verdade (GameObject destruído) — não reavalia
-    // por distância a cada frame, senão o pet fica trocando de alvo toda vez que o jogador se
-    // move e um monstro diferente vira "o mais próximo". currentTarget (Transform) já vira
-    // null sozinho quando o GameObject é destruído (Unity sobrecarrega "!=" pra isso).
-    private void FindTarget()
-    {
-        if (currentTarget != null) return;
-
-        var hits = Physics2D.OverlapCircleAll(owner.position, chaseRadius);
-        float closest = float.MaxValue;
-        foreach (var hit in hits)
-        {
-            if (!hit.CompareTag("Enemy")) continue;
-            float dist = Vector2.Distance(transform.position, hit.transform.position);
-            if (dist < closest)
-            {
-                closest = dist;
-                currentTarget = hit.transform;
-            }
-        }
-    }
-
-    private void MoveTowards(Vector2 destination)
+    private void MoveTowards(Vector2 destination, float speed)
     {
         Vector2 dir = (destination - (Vector2)transform.position).normalized;
         facing = dir;
@@ -206,16 +242,16 @@ public class PetController : MonoBehaviour
         // de propósito: Phoenix cobre parado+movendo num "Fly" só, mas o Elemental de Sangue
         // (Sprint 30) tem Idle e Move separados — os 2 formatos precisam funcionar aqui.
         if (AnimatorStateCheck.IsInState(animator, "Summon")) return;
-        transform.position += (Vector3)(dir * moveSpeed * Time.deltaTime);
+        transform.position += (Vector3)(dir * speed * Time.deltaTime);
     }
 
-    private void TryAttack()
+    private void TryAttack(Transform target)
     {
         if (!attackCooldown.TryConsume()) return;
 
         isAttacking = true;
         attackHitFired = false;
-        if (currentTarget != null) facing = (currentTarget.position - transform.position).normalized;
+        if (target != null) facing = ((Vector2)(target.position - transform.position)).normalized;
         if (animator != null)
         {
             animator.SetFloat("DirX", facing.x);
