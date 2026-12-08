@@ -68,6 +68,7 @@ public class HeroCards : MonoBehaviour
     public IReadOnlyList<CardDefinition> OwnedUpgrades => ownedUpgrades;
     // Matilha (2026-12-08): RunElapsed de quando a carta foi pega; -1 = não tem.
     public float PackPickedAt { get; private set; } = -1f;
+    private bool mapStartGiven; // mapas-desafio: escolha do começo do Badlands/Dreadwood já foi aberta nesta run
 
     public event Action<IReadOnlyList<CardDefinition>> OfferReady;
     public event Action OfferClosed;
@@ -117,6 +118,7 @@ public class HeroCards : MonoBehaviour
         ownedStats.Clear();
         ownedUpgrades.Clear();
         PackPickedAt = -1f;
+        mapStartGiven = false;
         pending.Clear();
         CloseOffer(resume: false);
         if (TimeManager.Instance != null) TimeManager.Instance.ResumeBy(this); // nenhuma pausa de cartas da run anterior
@@ -125,6 +127,20 @@ public class HeroCards : MonoBehaviour
         freeReroll = false;
         GameEvents.RerollsChanged(rerollStock);
         GameEvents.ItemsChanged();
+    }
+
+    // Mapas-desafio: assim que a especialização se resolve, abre a escolha do começo do mapa (1× por run).
+    private void Update()
+    {
+        if (mapStartGiven) return;
+        var run = MainMenuUI.CurrentRun;
+        if (run == null || HeroController.Instance == null) return;
+        if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Gameplay) return;
+        var offer = MapCatalog.StartOfferOf(run.map);
+        if (offer == MapStartOffer.None) { mapStartGiven = true; return; }
+        if (!MapStartOfferRules.ShouldEnqueue(offer, RunSpecialization.IsSettled, mapStartGiven)) return;
+        mapStartGiven = true;
+        EnqueueOffer(OfferSource.MapStart);
     }
 
     private void HandleRunEnded(bool victory)
