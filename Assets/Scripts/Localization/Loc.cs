@@ -15,7 +15,14 @@ public static class Loc
         if (!string.IsNullOrEmpty(key) && LocalizationSettings.HasSettings
             && LocalizationSettings.InitializationOperation.IsDone)
         {
-            try { translated = LocalizationSettings.StringDatabase.GetLocalizedString(table, key); }
+            // Chave fora da tabela (ex.: herói inativo "txt.bloodmage") cai no inglês SEM pedir ao Localization — pedir
+            // gerava o aviso "No translation found" no console a cada popup/tela.
+            try
+            {
+                var t = LocalizationSettings.StringDatabase.GetTable(table);
+                var entry = t != null ? t.GetEntry(key) : null;
+                translated = entry != null ? entry.GetLocalizedString() : null;
+            }
             catch (System.Exception) { translated = null; } // tabela que não existe ainda
         }
         return LocText.OrFallback(translated, english);
