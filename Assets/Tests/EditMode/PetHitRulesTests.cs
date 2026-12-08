@@ -46,4 +46,12 @@ public class PetHitRulesTests
         Assert.AreEqual(1.5f, m, 1e-4f, "o de 2x já acabou");
         Assert.AreEqual(5f, left, 1e-4f);
     }
+
+    [Test]
+    public void Mordida_nao_troca_dot_mais_forte_do_heroi()
+    {
+        Assert.IsFalse(PetHitRules.ShouldApplyBite(strongestActiveDps: 10f, biteDps: 0.4f), "Fogo do Mage (10/s) não vira 0,4/s");
+        Assert.IsTrue(PetHitRules.ShouldApplyBite(0f, 0.4f), "sem DoT ativo, aplica");
+        Assert.IsTrue(PetHitRules.ShouldApplyBite(0.4f, 0.4f), "mesma força renova a duração");
+    }
 }

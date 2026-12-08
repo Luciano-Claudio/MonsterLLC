@@ -10,6 +10,10 @@ public static class PetHitRules
 
     public static float Heal(float totalDamage, float vital) => totalDamage * vital;
 
+    // Com 1 acúmulo só, aplicar troca o DoT ativo: a mordida (fraca) nunca pode apagar o Fogo/
+    // Sangramento mais forte que o próprio herói já pôs no monstro. Mesma força só renova.
+    public static bool ShouldApplyBite(float strongestActiveDps, float biteDps) => biteDps >= strongestActiveDps;
+
     // Bônus temporário de dano do pet (Fênix Vingativa, Fúria Compartilhada): o maior multiplicador ativo vence e fica a
     // maior duração restante — antes o mais novo sobrescrevia o outro.
     public static (float multiplier, float remaining) MergeBonus(float curMult, float curLeft, float newMult, float newLeft)

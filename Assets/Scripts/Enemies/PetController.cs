@@ -304,7 +304,9 @@ public class PetController : MonoBehaviour
             if (searing > 0f && enemy != null && !enemy.IsDead)
             {
                 var status = enemy.GetComponent<StatusEffectController>();
-                if (status != null) status.ApplyStatusEffect(biteEffect, PetHitRules.BiteDuration, PetHitRules.BiteDps(finalDamage, searing));
+                float biteDps = PetHitRules.BiteDps(finalDamage, searing);
+                if (status != null && PetHitRules.ShouldApplyBite(status.StrongestDps(biteEffect), status.EffectiveDps(biteDps)))
+                    status.ApplyStatusEffect(biteEffect, PetHitRules.BiteDuration, biteDps);
             }
         }
         // HealFromCard arredonda pra CIMA: 0,1 de cura viraria 1 a cada golpe (10x a carta). Junta e cura só o inteiro.

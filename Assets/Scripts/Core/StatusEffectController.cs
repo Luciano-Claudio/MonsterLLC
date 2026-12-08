@@ -92,6 +92,19 @@ public class StatusEffectController : MonoBehaviour
         }
     }
 
+    // Maior dano/s ativo desse tipo (0 = nenhum), já com os modificadores de DoT do herói.
+    public float StrongestDps(StatusEffectType type)
+    {
+        float max = 0f;
+        for (int i = 0; i < activeEffects.Count; i++)
+            if (activeEffects[i].type == type && activeEffects[i].damagePerSecond > max) max = activeEffects[i].damagePerSecond;
+        return max;
+    }
+
+    // Quanto um DoT de damagePerSecond vai valer depois de aplicado (mesma conta de ApplyStatusEffect).
+    public float EffectiveDps(float damagePerSecond) =>
+        UseHeroDotModifiers && DealsDamage(damagePerSecond) ? damagePerSecond * DotModifiers.DamageMultiplier : damagePerSecond;
+
     public bool IsEffectActive(StatusEffectType type)
     {
         for (int i = 0; i < activeEffects.Count; i++)
