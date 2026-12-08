@@ -734,7 +734,7 @@ public class Mage : HeroController
     {
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (petSummoner == null) return;
-        bool isExtra = petSummoner.Pets.Count >= petSummoner.BasePetCount;
+        bool isExtra = petSummoner.IsHalfDamage(petSummoner.Pets.Count); // só a Segunda Fênix (Matilha = dano cheio)
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed,
             isExtra ? PetDamage * 0.5f : PetDamage, PetCooldown, petChaseRadiusMultiplier);
     }
@@ -753,7 +753,7 @@ public class Mage : HeroController
         if (petSummoner == null) return;
         var pets = petSummoner.Pets;
         for (int i = 0; i < pets.Count; i++)
-            if (pets[i] != null) pets[i].ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, i >= petSummoner.BasePetCount ? PetDamage * 0.5f : PetDamage);
+            if (pets[i] != null) pets[i].ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, petSummoner.IsHalfDamage(i) ? PetDamage * 0.5f : PetDamage);
     }
 
     // Animation Event, no fim do clipe de invocação.
@@ -992,7 +992,7 @@ public class Mage : HeroController
         explosiveLandingPercent = PerkState.GetRank(MagePerkIds.DireitaPousoExplosivo) * 20f;
         vengefulPhoenixDamagePercent = PerkState.GetRank(MagePerkIds.DireitaFenixVingativa) * 25f;
         secondPhoenixEnabled = PerkState.GetRank(MagePerkIds.DireitaSegundaFenix) > 0;
-        if (petSummoner != null) petSummoner.ExtraPets = secondPhoenixEnabled ? 1 : 0;
+        if (petSummoner != null) petSummoner.HalfDamageExtras = secondPhoenixEnabled ? 1 : 0;
         instantTeleportEnabled = PerkState.GetRank(MagePerkIds.DireitaTeleporteInstantaneo) > 0;
 
         // Direita #28 "Renascimento" — redesenhado 2026-11-13 (pedido do usuário: a versão

@@ -30,9 +30,23 @@ public class PetSummoner : MonoBehaviour
     private bool lastHasPet;
     private int lastWantedCount;
 
-    // Pets extras além de petCount (ex.: perk "Segunda Fênix" do Mage, que sai no D9.6).
-    public int ExtraPets { get; set; }
+    // Pets extras além de petCount: Segunda Fênix (perk do Mage, metade do dano) + Matilha (carta, dano cheio, 2026-12-08).
+    public int HalfDamageExtras { get; set; }
+    public int PackExtras { get; private set; }
+    public int ExtraPets => HalfDamageExtras + PackExtras;
     public int WantedCount => petCount + ExtraPets;
+
+    // Pet de índice `index` (ordem de nascimento) nasce/fica com metade do dano? Só os da Segunda Fênix.
+    public bool IsHalfDamage(int index) => index >= petCount && index < petCount + HalfDamageExtras;
+
+    // Matilha: recalculada todo frame (barato) — a conferência de pets nota a mudança de WantedCount sozinha.
+    private void Update()
+    {
+        var cards = HeroCards.Instance;
+        bool hasPack = hasPet && cards != null && cards.PackPickedAt >= 0f;
+        float since = hasPack && DayTimer.Instance != null ? DayTimer.Instance.RunElapsed - cards.PackPickedAt : 0f;
+        PackExtras = PackRules.ExtraPets(hasPack, since, petCount + HalfDamageExtras);
+    }
     public int BasePetCount => petCount;
 
     public bool HasPet

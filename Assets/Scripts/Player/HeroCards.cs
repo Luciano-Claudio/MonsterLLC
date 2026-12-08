@@ -66,6 +66,8 @@ public class HeroCards : MonoBehaviour
     public IReadOnlyList<CardDefinition> OwnedItems => ownedItems;
     public IReadOnlyList<CardDefinition> OwnedStats => ownedStats;
     public IReadOnlyList<CardDefinition> OwnedUpgrades => ownedUpgrades;
+    // Matilha (2026-12-08): RunElapsed de quando a carta foi pega; -1 = não tem.
+    public float PackPickedAt { get; private set; } = -1f;
 
     public event Action<IReadOnlyList<CardDefinition>> OfferReady;
     public event Action OfferClosed;
@@ -105,6 +107,7 @@ public class HeroCards : MonoBehaviour
         ownedItems.Clear();
         ownedStats.Clear();
         ownedUpgrades.Clear();
+        PackPickedAt = -1f;
         pending.Clear();
         CloseOffer(resume: false);
         if (TimeManager.Instance != null) TimeManager.Instance.ResumeBy(this); // nenhuma pausa de cartas da run anterior
@@ -204,6 +207,7 @@ public class HeroCards : MonoBehaviour
         if (card.kind == CardKind.Item && !ownedItems.Contains(card)) ownedItems.Add(card);
         if (card.kind == CardKind.Stat && !ownedStats.Contains(card)) ownedStats.Add(card);
         if (card.kind == CardKind.Upgrade && !ownedUpgrades.Contains(card)) ownedUpgrades.Add(card);
+        if (card.stat == CardStat.Pack && PackPickedAt < 0f) PackPickedAt = DayTimer.Instance != null ? DayTimer.Instance.RunElapsed : 0f;
         HeroController.Cards.Recompute(Pool, owned);
         if (hero != null) hero.OnCardBonusesChanged(oldMaxHealth);
         Debug.Log($"[HeroCards] {card.title} -> nível {owned[card.id]}.");
