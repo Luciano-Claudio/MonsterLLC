@@ -87,7 +87,9 @@ public static class MapCatalog
     {
         var m = ModifiersOf(map);
         var lines = new System.Collections.Generic.List<DebuffLine>();
-        if (m.monsterHealth != 1f || m.monsterDamage != 1f)
+        if (m.monsterHealth != 1f && m.monsterDamage == 1f)
+            lines.Add(new DebuffLine(UiStrings.MapDebuffHp, "+" + Pct(m.monsterHealth - 1f)));
+        else if (m.monsterHealth != 1f || m.monsterDamage != 1f)
             lines.Add(m.monsterHealth == m.monsterDamage
                 ? new DebuffLine(UiStrings.MapDebuffHpAndDamage, "+" + Pct(m.monsterHealth - 1f))
                 : new DebuffLine(UiStrings.MapDebuffHpDamage, "+" + Pct(m.monsterHealth - 1f), "+" + Pct(m.monsterDamage - 1f)));
@@ -97,6 +99,21 @@ public static class MapCatalog
         if (m.alwaysNight) lines.Add(new DebuffLine(UiStrings.MapDebuffNight));
         return lines;
     }
+
+    // Vantagem do mapa (2026-12-08): a escolha de carta do começo da run.
+    public static System.Collections.Generic.List<DebuffLine> BonusLines(string map)
+    {
+        var lines = new System.Collections.Generic.List<DebuffLine>();
+        switch (StartOfferOf(map))
+        {
+            case MapStartOffer.MegaUpgrades: lines.Add(new DebuffLine(UiStrings.MapBonusMegaCard)); break;
+            case MapStartOffer.Stats: lines.Add(new DebuffLine(UiStrings.MapBonusStatCard)); break;
+        }
+        return lines;
+    }
+
+    public static string RandomText(System.Func<LocString, string> tr = null) =>
+        string.Format(UiStrings.MapRandom.In(tr), "+" + Pct(RandomGoldFactor - 1f));
 
     public static string DebuffText(string map, System.Func<LocString, string> tr = null)
     {

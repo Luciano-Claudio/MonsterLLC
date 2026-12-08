@@ -97,6 +97,16 @@ public class MapCatalogTests
     }
 
     [Test]
+    public void Popup_lists_bonus_and_price()
+    {
+        Assert.AreEqual(1, MapCatalog.BonusLines("Badlands").Count); Assert.AreEqual(1, MapCatalog.DebuffLines("Badlands").Count);
+        Assert.AreEqual(1, MapCatalog.BonusLines("Dreadwood").Count); Assert.AreEqual(2, MapCatalog.DebuffLines("Dreadwood").Count);
+        Assert.AreEqual(0, MapCatalog.BonusLines("Heartlands").Count); Assert.AreEqual(0, MapCatalog.DebuffLines("Heartlands").Count);
+        Assert.AreEqual(1, MapCatalog.DebuffLines("TheVoid").Count);
+        Assert.AreEqual("Plays a random map. Gold earned is +50%", MapCatalog.RandomText());
+    }
+
+    [Test]
     public void Display_name_splits_words()
     {
         Assert.AreEqual("The Void", MapCatalog.DisplayName("TheVoid"));

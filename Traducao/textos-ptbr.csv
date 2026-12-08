@@ -141,7 +141,7 @@ UI Text;ui.map.no_debuffs;No debuffs. A normal run.;Sem debuffs. Uma partida nor
 UI Text;ui.map.debuffs;Debuffs:;Debuffs:;
 UI Text;ui.map.debuff_hp_and_damage;Monsters have {0} HP and damage;Monstros têm {0} de HP e dano;
 UI Text;ui.map.debuff_hp_damage;Monsters have {0} HP and {1} damage;Monstros têm {0} de HP e {1} de dano;
-UI Text;ui.map.debuff_speed;Monsters are {0} faster;Monstros são {0} mais rápidos;
+UI Text;ui.map.debuff_speed;Monsters and bosses are {0} faster;Monstros e bosses são {0} mais rápidos;
 UI Text;ui.map.debuff_heal;Healing from cards and Meat is reduced by {0};A cura de cartas e da Carne é reduzida em {0};
 UI Text;ui.map.debuff_loot;Dropped loot vanishes after {0} if not collected;O loot no chão some depois de {0} se ninguém pegar;
 UI Text;ui.map.debuff_night;It is always night;É sempre noite;
@@ -164,6 +164,13 @@ UI Text;ui.summary.time;Time: {0};Tempo: {0};
 UI Text;ui.summary.bosses;Bosses: {0} / {1};Bosses: {0} / {1};
 UI Text;ui.summary.continue;Continue;Continuar;
 UI Text;txt.upgrades;UPGRADES;UPGRADES;
+UI Text;ui.map.debuff_hp;Monsters and bosses have {0} HP;Monstros e bosses têm {0} de vida;
+UI Text;ui.map.bonuses;Bonus:;Bônus:;
+UI Text;ui.map.bonus_mega_card;Start the run choosing 1 of 3 exclusive mega cards;Comece a run escolhendo 1 de 3 cartas mega exclusivas;
+UI Text;ui.map.bonus_stat_card;Start the run choosing a stat card;Comece a run escolhendo uma carta de atributo;
+UI Text;ui.map.random_title;Random;Aleatório;
+UI Text;ui.map.random;Plays a random map. Gold earned is {0};Joga um mapa sorteado. O gold ganho é {0};
+UI Text;ui.map.random_reveal;Random: {0};Aleatório: {0};
 Content;card.item_affliction_heart.title;Affliction Heart;Coração da Aflição;
 Content;card.item_affliction_heart.desc;"Every 8 damage-over-time ticks (Bleed, Burn, Poison), an explosion around the enemy deals {0} of your primary attack damage
 +{1} max HP";"A cada 8 ticks de sangramento, queimadura ou veneno, o inimigo explode e causa {0} do dano do seu ataque primário em volta

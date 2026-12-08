@@ -18,6 +18,13 @@ public class WorldCardHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        // Card Random (2026-12-08): sem história, só a regra (mapa sorteado, +50% de gold).
+        if (MapCatalog.IsRandom(worldKey))
+        {
+            PopupController.Instance?.ShowSimple(gameObject, UiStrings.MapRandomTitle.In(Loc.Ui),
+                $"<color={PopupRichText.SafeColor}>{MapCatalog.RandomText(Loc.Ui)}</color>");
+            return;
+        }
         // História (WorldDisplayTableSO, se tiver) + debuffs do mapa (MapCatalog, 2026-12-05).
         string debuffs = PopupRichText.MapDebuffs(worldKey, Loc.Ui);
         string description = table != null && table.TryGetEntry(worldKey, out var entry) && !string.IsNullOrWhiteSpace(entry.story)

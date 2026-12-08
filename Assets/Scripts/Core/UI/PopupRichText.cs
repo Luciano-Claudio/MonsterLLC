@@ -27,12 +27,19 @@ public static class PopupRichText
     }
 
     // Debuffs do mapa: título e valores (+50%, 25%, 10s) em vermelho; sem debuff em verde.
+    // Vantagem (verde) primeiro, depois o preço (vermelho). Sem nenhum dos dois = "corrida normal" em verde.
     public static string MapDebuffs(string map, System.Func<LocString, string> tr = null)
     {
+        var bonuses = MapCatalog.BonusLines(map);
         var lines = MapCatalog.DebuffLines(map);
-        if (lines.Count == 0) return $"<color={SafeColor}>{UiStrings.MapNoDebuffs.In(tr)}</color>";
+        if (lines.Count == 0 && bonuses.Count == 0) return $"<color={SafeColor}>{UiStrings.MapNoDebuffs.In(tr)}</color>";
+        string text = "";
+        if (bonuses.Count > 0)
+            text = $"<color={SafeColor}><b>{UiStrings.MapBonuses.In(tr)}</b></color>\n- " + string.Join("\n- ", bonuses.ConvertAll(l => l.text.In(tr)));
+        if (lines.Count == 0) return text;
         var parts = lines.ConvertAll(l => string.Format(l.text.In(tr),
             System.Array.ConvertAll(l.values, v => (object)$"<color={DangerColor}><b>{v}</b></color>")));
-        return $"<color={DangerColor}><b>{UiStrings.MapDebuffs.In(tr)}</b></color>\n- " + string.Join("\n- ", parts);
+        if (text.Length > 0) text += "\n\n";
+        return text + $"<color={DangerColor}><b>{UiStrings.MapDebuffs.In(tr)}</b></color>\n- " + string.Join("\n- ", parts);
     }
 }

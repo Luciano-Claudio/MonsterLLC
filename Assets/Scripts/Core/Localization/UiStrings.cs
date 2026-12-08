@@ -30,7 +30,15 @@ public static class UiStrings
     public static readonly LocString MapDebuffs = new("ui.map.debuffs", "Debuffs:");
     public static readonly LocString MapDebuffHpAndDamage = new("ui.map.debuff_hp_and_damage", "Monsters have {0} HP and damage");
     public static readonly LocString MapDebuffHpDamage = new("ui.map.debuff_hp_damage", "Monsters have {0} HP and {1} damage");
-    public static readonly LocString MapDebuffSpeed = new("ui.map.debuff_speed", "Monsters are {0} faster");
+    public static readonly LocString MapDebuffHp = new("ui.map.debuff_hp", "Monsters and bosses have {0} HP");
+    public static readonly LocString MapDebuffSpeed = new("ui.map.debuff_speed", "Monsters and bosses are {0} faster");
+    // 2026-12-08 — mapas-desafio: vantagem de cada mapa e o card Random.
+    public static readonly LocString MapBonuses = new("ui.map.bonuses", "Bonus:");
+    public static readonly LocString MapBonusMegaCard = new("ui.map.bonus_mega_card", "Start the run choosing 1 of 3 exclusive mega cards");
+    public static readonly LocString MapBonusStatCard = new("ui.map.bonus_stat_card", "Start the run choosing a stat card");
+    public static readonly LocString MapRandomTitle = new("ui.map.random_title", "Random");
+    public static readonly LocString MapRandom = new("ui.map.random", "Plays a random map. Gold earned is {0}");
+    public static readonly LocString MapRandomReveal = new("ui.map.random_reveal", "Random: {0}");
     public static readonly LocString MapDebuffHeal = new("ui.map.debuff_heal", "Healing from cards and Meat is reduced by {0}");
     public static readonly LocString MapDebuffLoot = new("ui.map.debuff_loot", "Dropped loot vanishes after {0} if not collected");
     public static readonly LocString MapDebuffNight = new("ui.map.debuff_night", "It is always night");

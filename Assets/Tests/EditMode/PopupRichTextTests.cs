@@ -9,7 +9,8 @@ public class PopupRichTextTests
         "ui.hero.base_hp" => "HP Base:",
         "ui.keyword.passive" => "Passiva",
         "ui.map.debuffs" => "Penalidades:",
-        "ui.map.debuff_speed" => "Monstros {0} mais rápidos",
+        "ui.map.debuff_speed" => "Monstros e bosses são {0} mais rápidos",
+        "ui.map.bonuses" => "Bônus:",
         _ => s.English,
     };
 
@@ -35,19 +36,26 @@ public class PopupRichTextTests
     public void Debuff_header_and_values_are_red()
     {
         var s = PopupRichText.MapDebuffs("Badlands");
-        StringAssert.StartsWith("<color=#B02A30><b>Debuffs:</b></color>", s);
-        StringAssert.Contains("<color=#B02A30><b>+50%</b></color> HP", s);
-        StringAssert.Contains("<color=#B02A30><b>25%</b></color> faster", s);
-        StringAssert.Contains("<color=#B02A30><b>10s</b></color>", PopupRichText.MapDebuffs("Ashlands"));
+        StringAssert.Contains("<color=#B02A30><b>Debuffs:</b></color>\n- Monsters and bosses have <color=#B02A30><b>+50%</b></color> HP", s);
+        StringAssert.Contains("<color=#B02A30><b>25%</b></color> faster", PopupRichText.MapDebuffs("Dreadwood"));
+    }
+
+    [Test]
+    public void Bonus_is_green_and_comes_first()
+    {
+        StringAssert.StartsWith("<color=#2E7D32><b>Bonus:</b></color>\n- Start the run choosing 1 of 3 exclusive mega cards\n\n",
+            PopupRichText.MapDebuffs("Badlands"));
+        StringAssert.StartsWith("<color=#2E7D32><b>Bonus:</b></color>\n- Start the run choosing a stat card", PopupRichText.MapDebuffs("Dreadwood"));
     }
 
     [Test]
     public void Debuffs_are_translated_whole_sentences()
     {
-        var s = PopupRichText.MapDebuffs("Badlands", Pt);
-        StringAssert.StartsWith("<color=#B02A30><b>Penalidades:</b></color>", s);
-        StringAssert.Contains("Monstros <color=#B02A30><b>25%</b></color> mais rápidos", s);
-        StringAssert.Contains("Monsters have <color=#B02A30><b>+50%</b></color> HP and damage", s); // sem tradução: inglês
+        var s = PopupRichText.MapDebuffs("Dreadwood", Pt);
+        StringAssert.StartsWith("<color=#2E7D32><b>Bônus:</b></color>", s);
+        StringAssert.Contains("<color=#B02A30><b>Penalidades:</b></color>", s);
+        StringAssert.Contains("Monstros e bosses são <color=#B02A30><b>25%</b></color> mais rápidos", s);
+        StringAssert.Contains("Healing from cards and Meat is reduced by <color=#B02A30><b>50%</b></color>", s); // sem tradução: inglês
     }
 
     [Test]
