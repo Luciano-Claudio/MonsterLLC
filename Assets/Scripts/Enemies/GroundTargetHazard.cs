@@ -33,6 +33,7 @@ public class GroundTargetHazard : MonoBehaviour
 
     private void Awake()
     {
+        DangerVisuals.Apply(gameObject, trail: false); // pacote alpha 0.2: área no chão — só contorno e ordem
         hazardCollider = GetComponent<Collider2D>();
     }
 

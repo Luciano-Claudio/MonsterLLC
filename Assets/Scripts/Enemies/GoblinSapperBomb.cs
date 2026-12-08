@@ -26,6 +26,7 @@ public class GoblinSapperBomb : MonoBehaviour
 
     private void Awake()
     {
+        DangerVisuals.Apply(gameObject, trail: false); // pacote alpha 0.2: bomba parada no chão — só contorno e ordem
         animator = GetComponent<Animator>();
         explodeAtSeconds = FindExplodeEventTime();
         if (warningSprite != null)

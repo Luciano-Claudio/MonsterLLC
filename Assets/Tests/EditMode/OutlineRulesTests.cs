@@ -27,4 +27,12 @@ public class OutlineRulesTests
         Assert.AreEqual(1f, max, 0.01f);
         Assert.AreEqual(OutlineRules.PulseAlpha(0.3f), OutlineRules.PulseAlpha(1.3f), 1e-4f, "1 Hz");
     }
+
+    // Pacote alpha 0.2 (Task 8): projétil/área de perigo de monstro com contorno magenta piscando.
+    [Test]
+    public void Perigo_magenta_e_pisca()
+    {
+        Assert.AreEqual(new Color(1f, 0.2f, 1f, 1f), OutlineRules.ColorFor(OutlineKind.Danger));
+        Assert.IsTrue(OutlineRules.Pulses(OutlineKind.Danger));
+    }
 }

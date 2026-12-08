@@ -90,6 +90,7 @@ public class EnemyProjectile : MonoBehaviour
 
     private void Awake()
     {
+        DangerVisuals.Apply(gameObject, trail: true); // pacote alpha 0.2: por cima da horda, contorno magenta e rastro
         animator = GetComponent<Animator>(); // pode não existir (ImpactMode.Simple não precisa de Animator)
         PhysicsUtility.EnsureKinematicRigidbody2D(gameObject); // ver PhysicsUtility — sem isso, o trigger pode nunca disparar (tunelamento)
     }
