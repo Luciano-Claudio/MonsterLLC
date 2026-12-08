@@ -24,6 +24,9 @@ public static class SkyCardRules
     public static SkyCardPhase PhaseAt(float age) =>
         age < WarnSeconds ? SkyCardPhase.Falling : age < WarnSeconds + GroundSeconds ? SkyCardPhase.Landed : SkyCardPhase.Gone;
 
+    // A sombra é a vantagem do herói (2 s para chegar antes); os monstros só correm quando a carta toca o chão.
+    public static bool LuresAt(SkyCardPhase phase) => phase == SkyCardPhase.Landed;
+
     public static float ShadowScale(float age) => Mathf.Lerp(ShadowStartScale, 1f, Mathf.Clamp01(age / WarnSeconds));
 
     public static bool DueToDrop(ref float timer, float dt)

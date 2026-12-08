@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 028549fb486dae34d8b61f7309cd294e, type: 3}
+  m_Name: SkyCardSettings
+  m_EditorClassIdentifier: Core::SkyCardSettings
+  cardSprite: {fileID: -1640349366038672558, guid: f874a7a619594c74fa25e2b4746fe5c2, type: 3}
+  shadowSprite: {fileID: 21300000, guid: cd682bd6b2b7cae4584111943461f27a, type: 3}
+  cardScale: 0.3

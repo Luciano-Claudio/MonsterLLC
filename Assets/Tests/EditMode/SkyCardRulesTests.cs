@@ -48,4 +48,14 @@ public class SkyCardRulesTests
         SkyCardRules.PickLured(m, Vector2.zero, r);
         CollectionAssert.AreEqual(new[] { 0, 2, 3, 4, 5 }, r);
     }
+
+    // Ajuste do teste no Play (2026-12-08): com atração desde a sombra os monstros já esperavam em cima do ponto e o
+    // herói nunca ganhava. A sombra é a vantagem do herói; os monstros só correm quando a carta toca o chão.
+    [Test]
+    public void Monsters_only_race_after_the_card_lands()
+    {
+        Assert.IsFalse(SkyCardRules.LuresAt(SkyCardPhase.Falling));
+        Assert.IsTrue(SkyCardRules.LuresAt(SkyCardPhase.Landed));
+        Assert.IsFalse(SkyCardRules.LuresAt(SkyCardPhase.Gone));
+    }
 }
