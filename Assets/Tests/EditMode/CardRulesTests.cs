@@ -126,8 +126,8 @@ public class CardRulesTests
                 && c.ability == CardAbility.Primary && c.stat == CardStat.Cooldown);
             Assert.IsNotNull(card, hero);
             Assert.AreEqual(hero.ToLowerInvariant() + "_primary_cooldown", card.id);
-            Assert.AreEqual(0.1f, card.valuePerLevel, 1e-4f, hero);
-            Assert.AreEqual(10, card.maxLevel, hero);
+            Assert.AreEqual(0.2f, card.valuePerLevel, 1e-4f, hero); // alpha 0.2: -20% por nível
+            Assert.AreEqual(4, card.maxLevel, hero); // nível 4 já chega no piso de 20%
             Assert.IsNotNull(card.icon, hero);
         }
     }

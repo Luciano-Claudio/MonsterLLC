@@ -952,8 +952,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: Reduces the cooldown of your primary attack and Shift by 5% per
-      level (up to 15%).
+    m_Localized: Reduces the cooldown of your primary attack and Shift by 20% per
+      level (up to 60%).
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1138,6 +1138,14 @@ MonoBehaviour:
   - m_Id: 1244434441
     m_Localized: 'Passive: gains 4x Ultimate energy per kill. Leaves a damaging pulse
       area while free to move, and rolls with full damage immunity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924411625472
+    m_Localized: Giant's Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924453568512
+    m_Localized: +{0} Size (body, swing and Ground Crack)
     m_Metadata:
       m_Items: []
   references:
