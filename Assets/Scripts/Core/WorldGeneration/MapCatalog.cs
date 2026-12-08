@@ -28,7 +28,7 @@ public static class MapCatalog
             case "Badlands": m.monsterHealth = 1.5f; break;
             case "Dreadwood": m.healMultiplier = 0.5f; m.monsterSpeed = 1.25f; break;
             case "Ashlands": m.skyCards = true; break;
-            case "TheVoid": m.alwaysNight = true; break;
+            case "TheVoid": m.alwaysNight = true; m.randomEvents = true; break;
         }
         return m;
     }
@@ -107,6 +107,7 @@ public static class MapCatalog
         if (m.lootLifetime > 0f) lines.Add(new DebuffLine(UiStrings.MapDebuffLoot, $"{m.lootLifetime:0}s"));
         if (m.alwaysNight) lines.Add(new DebuffLine(UiStrings.MapDebuffNight));
         if (m.skyCards) lines.Add(new DebuffLine(UiStrings.MapDebuffSkyCardMonster));
+        if (m.randomEvents) lines.Add(new DebuffLine(UiStrings.MapDebuffVoidEvents));
         return lines;
     }
 
@@ -120,6 +121,7 @@ public static class MapCatalog
             case MapStartOffer.Stats: lines.Add(new DebuffLine(UiStrings.MapBonusStatCard)); break;
         }
         if (ModifiersOf(map).skyCards) lines.Add(new DebuffLine(UiStrings.MapBonusSkyCards));
+        if (ModifiersOf(map).randomEvents) lines.Add(new DebuffLine(UiStrings.MapBonusVoidEvents));
         return lines;
     }
 
@@ -154,6 +156,7 @@ public struct MapModifiers
     public float healMultiplier; // cura das cartas e da Meat
     public float lootLifetime;   // segundos até o loot do chão sumir (0 = nunca some)
     public bool alwaysNight;
+    public bool randomEvents;    // The Void (entrega 3): evento aleatório a cada 60 s (VoidEventDirector)
     public bool skyCards;        // Ashlands (entrega 2): cartas caem do céu perto do herói (SkyCardDropper)
 
     public static MapModifiers None => new MapModifiers { monsterHealth = 1f, monsterDamage = 1f, monsterSpeed = 1f, healMultiplier = 1f };

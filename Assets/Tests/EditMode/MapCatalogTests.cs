@@ -73,11 +73,25 @@ public class MapCatalogTests
     }
 
     [Test]
-    public void The_Void_is_only_always_night()
+    public void The_Void_has_random_events_and_always_night()
     {
         var m = MapCatalog.ModifiersOf("TheVoid");
-        Assert.IsTrue(m.alwaysNight); Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.healMultiplier);
-        Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(0f, m.lootLifetime);
+        Assert.IsTrue(m.alwaysNight); Assert.IsTrue(m.randomEvents);
+        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(0f, m.lootLifetime); Assert.IsFalse(m.skyCards);
+        Assert.IsFalse(MapCatalog.ModifiersOf("Ashlands").randomEvents);
+        Assert.IsFalse(MapCatalog.ModifiersOf("Heartlands").randomEvents);
+    }
+
+    [Test]
+    public void The_Void_popup_lists_events()
+    {
+        var bonus = MapCatalog.BonusLines("TheVoid");
+        Assert.AreEqual(1, bonus.Count); Assert.AreEqual(UiStrings.MapBonusVoidEvents, bonus[0].text);
+        var debuffs = MapCatalog.DebuffLines("TheVoid");
+        Assert.AreEqual(2, debuffs.Count);
+        Assert.AreEqual(UiStrings.MapDebuffNight, debuffs[0].text);
+        Assert.AreEqual(UiStrings.MapDebuffVoidEvents, debuffs[1].text);
     }
 
     [Test]
@@ -114,7 +128,7 @@ public class MapCatalogTests
         Assert.AreEqual(1, MapCatalog.BonusLines("Badlands").Count); Assert.AreEqual(1, MapCatalog.DebuffLines("Badlands").Count);
         Assert.AreEqual(1, MapCatalog.BonusLines("Dreadwood").Count); Assert.AreEqual(2, MapCatalog.DebuffLines("Dreadwood").Count);
         Assert.AreEqual(0, MapCatalog.BonusLines("Heartlands").Count); Assert.AreEqual(0, MapCatalog.DebuffLines("Heartlands").Count);
-        Assert.AreEqual(1, MapCatalog.DebuffLines("TheVoid").Count);
+        Assert.AreEqual(2, MapCatalog.DebuffLines("TheVoid").Count); // entrega 3: sempre noite + eventos
         Assert.AreEqual("Plays a random map. Gold earned is +50%", MapCatalog.RandomText());
     }
 
