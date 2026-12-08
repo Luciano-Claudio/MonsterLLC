@@ -229,7 +229,7 @@ public class XpGemPool : MonoBehaviour
 
     // Congelar (alpha 0.2): Ice em todo monstro vivo — comuns e mini bosses o tempo cheio, boss a metade.
     // A imunidade a controle do boss/mini boss continua valendo (pode recusar se ele já levou 3 controles).
-    private static void FreezeAllEnemies(float seconds)
+    public static void FreezeAllEnemies(float seconds) // também o evento Congelar do The Void
     {
         var enemies = FindObjectsByType<EnemyController>(FindObjectsSortMode.None);
         for (int i = 0; i < enemies.Length; i++)

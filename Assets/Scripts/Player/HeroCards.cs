@@ -222,6 +222,16 @@ public class HeroCards : MonoBehaviour
         OpenNext();
     }
 
+    // The Void (evento Roleta): 1 carta da mesma mistura do baú, aplicada direto, sem abrir a tela. null = nada possível.
+    public CardDefinition GrantRandomCard()
+    {
+        var roll = new List<CardDefinition>(1);
+        CardRules.RollOffer(OfferSource.Chest, HeroLevelNow, Pool, owned, HeroId, RunSpecialization.Tags, 1, rng, Rules, roll);
+        if (roll.Count == 0) return null;
+        Grant(roll[0]);
+        return roll[0];
+    }
+
     // Sobe o nível da carta e recalcula os bônus.
     public void Grant(CardDefinition card)
     {
