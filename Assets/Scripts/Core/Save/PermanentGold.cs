@@ -36,6 +36,21 @@ public static class PermanentGold
 
     private static string FilePath => overridePath ?? Path.Combine(Application.persistentDataPath, "profile.json");
 
+    // Pacote alpha 0.2 (Task 10): no navegador o perfil mora no localStorage ("HeroShatter.profile"), que fica
+    // entre builds novas no itch (o persistentDataPath muda a cada build). Testes (overridePath) e PC: arquivo.
+    private const string StoreKey = "profile";
+    private static bool BrowserStorage => KeyValueStore.UsesBrowserStorage && overridePath == null;
+
+    private static string ReadRaw()
+    {
+        string fromFile = File.Exists(FilePath) ? File.ReadAllText(FilePath) : null;
+        if (!BrowserStorage) return fromFile;
+        string fromStore = KeyValueStore.GetString(StoreKey, null);
+        string chosen = SaveMigrationRules.Choose(fromStore, fromFile);
+        if (string.IsNullOrEmpty(fromStore) && !string.IsNullOrEmpty(chosen)) KeyValueStore.SetString(StoreKey, chosen); // migra o arquivo
+        return chosen;
+    }
+
     public static long Amount => Current.gold;
 
     private static Profile Current
@@ -45,14 +60,20 @@ public static class PermanentGold
             if (profile != null) return profile;
             try
             {
-                profile = File.Exists(FilePath) ? JsonUtility.FromJson<Profile>(File.ReadAllText(FilePath)) : null;
+                string json = ReadRaw();
+                profile = string.IsNullOrEmpty(json) ? null : JsonUtility.FromJson<Profile>(json);
             }
             catch (System.Exception e)
             {
                 // Revisão final: o arquivo estragado vira profile.json.corrupt ANTES de qualquer gravação
                 // nova, senão a próxima moeda apagaria todo o gold e as melhorias de vez.
                 Debug.LogWarning($"[PermanentGold] Não consegui ler {FilePath}: {e.Message}. Cópia em {FilePath}.corrupt");
-                try { File.Copy(FilePath, FilePath + ".corrupt", true); } catch (System.Exception) { }
+                try
+                {
+                    if (BrowserStorage) KeyValueStore.SetString(StoreKey + ".corrupt", KeyValueStore.GetString(StoreKey, ""));
+                    else File.Copy(FilePath, FilePath + ".corrupt", true);
+                }
+                catch (System.Exception) { }
                 profile = null;
             }
             profile ??= new Profile();
@@ -110,6 +131,7 @@ public static class PermanentGold
     private static void Save()
     {
         // Gravação atômica: escreve no .tmp e só então troca pelo arquivo real (queda no meio não estraga).
+        if (BrowserStorage) { KeyValueStore.SetString(StoreKey, JsonUtility.ToJson(Current, true)); return; }
         try
         {
             string tmp = FilePath + ".tmp";

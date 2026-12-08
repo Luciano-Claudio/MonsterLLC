@@ -16,6 +16,18 @@ public class LanguageSelector : MonoBehaviour
 {
     public const string PlayerPrefsKey = "language_locale_code";
 
+    // Pacote alpha 0.2: no navegador o PlayerPrefs some com a build nova. Antes da 1ª cena, devolve pro
+    // PlayerPrefLocaleSelector do Localization o idioma guardado no localStorage.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void RestoreLanguageFromBrowserStorage()
+    {
+        if (!KeyValueStore.UsesBrowserStorage) return;
+        string code = KeyValueStore.GetPrefString(PlayerPrefsKey, null);
+        if (string.IsNullOrEmpty(code) || !string.IsNullOrEmpty(PlayerPrefs.GetString(PlayerPrefsKey, ""))) return;
+        PlayerPrefs.SetString(PlayerPrefsKey, code);
+        PlayerPrefs.Save();
+    }
+
     private TMP_Dropdown dropdown;
     private readonly List<Locale> shown = new List<Locale>();
 
@@ -59,6 +71,11 @@ public class LanguageSelector : MonoBehaviour
         if (index < 0 || index >= shown.Count) return;
         var locale = shown[index];
         LocalizationSettings.SelectedLocale = locale;
-        if (!(locale is PseudoLocale)) PlayerPrefs.SetString(PlayerPrefsKey, locale.Identifier.Code);
+        if (!(locale is PseudoLocale))
+        {
+            PlayerPrefs.SetString(PlayerPrefsKey, locale.Identifier.Code); // lido pelo PlayerPrefLocaleSelector
+            KeyValueStore.SetPrefString(PlayerPrefsKey, locale.Identifier.Code); // navegador: sobrevive à build nova
+            KeyValueStore.SavePrefs();
+        }
     }
 }

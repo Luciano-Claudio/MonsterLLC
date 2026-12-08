@@ -35,8 +35,8 @@ public static class AudioVolumeSettings
     {
         if (!loaded) Load();
         cache[(int)c] = AudioVolumeRules.Clamp(value);
-        PlayerPrefs.SetFloat(Keys[(int)c], cache[(int)c]);
-        PlayerPrefs.Save();
+        KeyValueStore.SetPrefFloat(Keys[(int)c], cache[(int)c]);
+        KeyValueStore.SavePrefs();
         Apply();
     }
 
@@ -54,7 +54,7 @@ public static class AudioVolumeSettings
 
     private static void Load()
     {
-        for (int i = 0; i < 3; i++) cache[i] = AudioVolumeRules.Clamp(PlayerPrefs.GetFloat(Keys[i], AudioVolumeRules.Default));
+        for (int i = 0; i < 3; i++) cache[i] = AudioVolumeRules.Clamp(KeyValueStore.GetPrefFloat(Keys[i], AudioVolumeRules.Default));
         loaded = true;
     }
 }

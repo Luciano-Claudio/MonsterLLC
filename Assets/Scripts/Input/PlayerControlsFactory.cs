@@ -16,7 +16,7 @@ public static class PlayerControlsFactory
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { live.Clear(); Changed = null; }
 
-    public static string SavedJson => PlayerPrefs.GetString(PrefKey, "");
+    public static string SavedJson => KeyValueStore.GetPrefString(PrefKey, "");
 
     public static PlayerControls Create()
     {
@@ -29,15 +29,15 @@ public static class PlayerControlsFactory
     // A aba Controls troca as teclas numa cópia própria (desligada) e manda salvar a partir dela.
     public static void Save(InputActionAsset edited)
     {
-        PlayerPrefs.SetString(PrefKey, edited.SaveBindingOverridesAsJson());
-        PlayerPrefs.Save();
+        KeyValueStore.SetPrefString(PrefKey, edited.SaveBindingOverridesAsJson());
+        KeyValueStore.SavePrefs();
         ApplyAll();
     }
 
     public static void ResetDefaults()
     {
-        PlayerPrefs.DeleteKey(PrefKey);
-        PlayerPrefs.Save();
+        KeyValueStore.DeletePref(PrefKey);
+        KeyValueStore.SavePrefs();
         ApplyAll();
     }
 

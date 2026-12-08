@@ -107,8 +107,8 @@ public static class DisplaySettings
     {
         if (!loaded) Load();
         cache[(int)o] = Clamp(o, value);
-        PlayerPrefs.SetFloat(Keys[(int)o], cache[(int)o]);
-        PlayerPrefs.Save();
+        KeyValueStore.SetPrefFloat(Keys[(int)o], cache[(int)o]);
+        KeyValueStore.SavePrefs();
         Changed?.Invoke();
     }
 
@@ -118,9 +118,9 @@ public static class DisplaySettings
         for (int i = 0; i < Keys.Length; i++)
         {
             cache[i] = Defaults[i];
-            PlayerPrefs.SetFloat(Keys[i], cache[i]);
+            KeyValueStore.SetPrefFloat(Keys[i], cache[i]);
         }
-        PlayerPrefs.Save();
+        KeyValueStore.SavePrefs();
         Changed?.Invoke();
     }
 
@@ -145,7 +145,7 @@ public static class DisplaySettings
     private static void Load()
     {
         for (int i = 0; i < Keys.Length; i++)
-            cache[i] = Clamp((DisplayOption)i, DisplayRules.InitialValue((DisplayOption)i, PlayerPrefs.GetFloat(Keys[i], Defaults[i]), Defaults[i]));
+            cache[i] = Clamp((DisplayOption)i, DisplayRules.InitialValue((DisplayOption)i, KeyValueStore.GetPrefFloat(Keys[i], Defaults[i]), Defaults[i]));
         loaded = true;
     }
 }

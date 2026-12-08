@@ -30,7 +30,7 @@ public static class UITheme
         get
         {
             if (current == null)
-                current = Catalog != null ? Catalog.Resolve(PlayerPrefs.GetString(PrefKey, "")) : UIThemeCatalog.DefaultTheme;
+                current = Catalog != null ? Catalog.Resolve(KeyValueStore.GetPrefString(PrefKey, "")) : UIThemeCatalog.DefaultTheme;
             return current;
         }
     }
@@ -62,8 +62,8 @@ public static class UITheme
     {
         if (Catalog == null) return;
         string resolved = Catalog.Resolve(theme);
-        PlayerPrefs.SetString(PrefKey, resolved);
-        PlayerPrefs.Save();
+        KeyValueStore.SetPrefString(PrefKey, resolved);
+        KeyValueStore.SavePrefs();
         if (resolved == Current) return;
         current = resolved;
         ApplyAllLoaded();
