@@ -368,6 +368,23 @@ public class WorldPopulationManager : MonoBehaviour
     // sem knockback/empurrão, ouro de boss, BossesDefeated). O prefab fica intacto (decisão do
     // usuário: nenhuma mudança neles); o flag é corrigido no nascimento, como o
     // WorldBossSpawnManager faz no sentido contrário.
+    // Ashlands (entrega 2): os comuns vivos, para a carta do céu escolher quem atrai e quem a pegou.
+    public IReadOnlyList<EnemyController> AliveCommons => aliveEnemies;
+
+    // Ashlands: o monstro comum que pega a carta do céu vira mini boss do próprio tier (mínimo 1), na hora e no
+    // lugar. Ignora o limite de 2 mini bosses vivos (é o preço do mapa). Sai da lista de comuns (não some no amanhecer).
+    public bool PromoteToMiniBoss(EnemyController enemy)
+    {
+        if (enemy == null || enemy.IsDead || enemy.IsBoss || enemy.IsMiniBoss) return false;
+        aliveEnemies.Remove(enemy);
+        enemy.LureTarget = null;
+        PrepareMiniBoss(enemy, Mathf.Max(1, enemy.Tier));
+        aliveMiniBosses.Add(enemy);
+        BossArrivalFx.Play(enemy.transform.position);
+        Sfx.Play(SoundId.MiniBossSpawn);
+        return true;
+    }
+
     public static void PrepareMiniBoss(EnemyController controller, int tier)
     {
         controller.SetIsBoss(false);

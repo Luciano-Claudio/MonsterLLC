@@ -53,6 +53,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // critério do "summon não gera loot".
     public int Tier { get; private set; }
     public bool IsMiniBoss { get; private set; }
+    // Ashlands: ponto da carta do céu que este monstro está correndo para pegar (null = nenhum). Quem põe é o SkyCard.
+    [System.NonSerialized] public Vector2? LureTarget;
     [System.NonSerialized] public bool GrantsXp = true;
 
     public void SetSpawnInfo(int tier, bool miniBoss)
@@ -785,6 +787,20 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
                 EndAttackAnimation();
             }
             return;
+        }
+
+        // Ashlands (entrega 2 dos mapas-desafio): carta do céu por perto — o monstro comum corre até ela de propósito
+        // (SkyCard põe/tira o alvo) e não ataca no caminho. Boss e mini boss ignoram.
+        if (LureTarget.HasValue && !isBoss && !IsMiniBoss)
+        {
+            Vector2 toCard = LureTarget.Value - (Vector2)transform.position;
+            if (toCard.sqrMagnitude > 0.0001f)
+            {
+                SetMoving(true);
+                MoveInDirection(ApplyPackCohesion(toCard.normalized));
+                UpdateStuckEscape(decisionDeltaTime);
+                return;
+            }
         }
 
         // D9.1 (Assassin, decisão do usuário): com projéteis do Assassin no ar, o monstro em combate
