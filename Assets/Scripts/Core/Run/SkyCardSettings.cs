@@ -4,9 +4,9 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Monster LLC/Sky Card Settings", fileName = "SkyCardSettings")]
 public class SkyCardSettings : ScriptableObject
 {
-    public Sprite cardSprite;    // Cards_In_Game_0 (carta verde)
+    public Sprite[] cardFrames;  // Card_Ashlands_0..11 (Assets/Sprites/Item, desenho do usuário — a carta girando)
     public Sprite shadowSprite;  // BlobShadow_32x12
-    public float cardScale = 0.3f;
+    public float cardScale = 1f;  // 24x32 px no PPU 8 do mundo (mesmo grid de pixels)
 
     private static SkyCardSettings cached;
     public static SkyCardSettings Load() => cached != null ? cached : cached = Resources.Load<SkyCardSettings>("SkyCardSettings");

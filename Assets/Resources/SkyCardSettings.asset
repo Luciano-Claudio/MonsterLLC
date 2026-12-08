@@ -12,6 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 028549fb486dae34d8b61f7309cd294e, type: 3}
   m_Name: SkyCardSettings
   m_EditorClassIdentifier: Core::SkyCardSettings
-  cardSprite: {fileID: -1640349366038672558, guid: f874a7a619594c74fa25e2b4746fe5c2, type: 3}
+  cardFrames:
+  - {fileID: 2186143671948960217, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: -317143270007312807, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 8466813301758674440, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 6037902740877948701, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 7497386917643255757, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 8709539070143153478, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: -5622114740137797759, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: -7679009288941949058, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 1380665038581837338, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: -5513697737659686647, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: -839788319, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
+  - {fileID: 1910335738, guid: 3487b000698dad445aa16843baf6fd7a, type: 3}
   shadowSprite: {fileID: 21300000, guid: cd682bd6b2b7cae4584111943461f27a, type: 3}
-  cardScale: 0.3
+  cardScale: 1

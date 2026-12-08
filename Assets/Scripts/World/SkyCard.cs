@@ -16,6 +16,7 @@ public class SkyCard : MonoBehaviour
 
     private float age, relureTimer;
     private SpriteRenderer shadow, ring, card;
+    private Sprite[] frames;
     private bool finished;
     private readonly List<EnemyController> lured = new(SkyCardRules.MaxLured);
     private readonly List<EnemyController> candidates = new(64);
@@ -38,8 +39,9 @@ public class SkyCard : MonoBehaviour
         shadow.color = new Color(0f, 0f, 0f, ShadowAlpha);
         ring = MakeRenderer("Ring", RingSprite(), BlobShadowRules.SortingOrder + 1);
         ring.color = Gold;
-        card = MakeRenderer("Card", settings != null ? settings.cardSprite : null, 0);
-        card.transform.localScale = Vector3.one * (settings != null ? settings.cardScale : 0.3f);
+        frames = settings != null && settings.cardFrames != null ? settings.cardFrames : System.Array.Empty<Sprite>();
+        card = MakeRenderer("Card", frames.Length > 0 ? frames[0] : null, 0);
+        card.transform.localScale = Vector3.one * (settings != null ? settings.cardScale : 1f);
         card.enabled = false;
         var light = FireLight.Attach(transform, 2f, 0.5f, Gold);
         light.On = true;
@@ -87,6 +89,7 @@ public class SkyCard : MonoBehaviour
         card.enabled = untilLand <= DropSeconds;
         float y = untilLand > 0f ? DropHeight * Mathf.Clamp01(untilLand / DropSeconds) : 0f;
         card.transform.localPosition = new Vector3(0f, y, 0f);
+        if (frames.Length > 0) card.sprite = frames[SkyCardRules.FrameAt(age, frames.Length)];
     }
 
     // Monstros comuns vivos (boss e mini boss ficam de fora — eles não correm atrás nem pegam a carta).

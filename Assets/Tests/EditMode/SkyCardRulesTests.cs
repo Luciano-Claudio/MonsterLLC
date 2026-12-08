@@ -58,4 +58,14 @@ public class SkyCardRulesTests
         Assert.IsTrue(SkyCardRules.LuresAt(SkyCardPhase.Landed));
         Assert.IsFalse(SkyCardRules.LuresAt(SkyCardPhase.Gone));
     }
+
+    // Card_Ashlands (desenho do usuário): 12 quadros da carta girando, em loop.
+    [Test]
+    public void Card_frame_loops_at_10_fps()
+    {
+        Assert.AreEqual(0, SkyCardRules.FrameAt(0f, 12));
+        Assert.AreEqual(5, SkyCardRules.FrameAt(0.55f, 12));
+        Assert.AreEqual(0, SkyCardRules.FrameAt(1.2f, 12));
+        Assert.AreEqual(0, SkyCardRules.FrameAt(3f, 0));
+    }
 }

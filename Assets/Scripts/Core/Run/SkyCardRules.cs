@@ -27,6 +27,11 @@ public static class SkyCardRules
     // A sombra é a vantagem do herói (2 s para chegar antes); os monstros só correm quando a carta toca o chão.
     public static bool LuresAt(SkyCardPhase phase) => phase == SkyCardPhase.Landed;
 
+    // Card_Ashlands (desenho do usuário): a carta gira em loop, CardFps quadros por segundo.
+    public const float CardFps = 10f;
+    public static int FrameAt(float age, int frameCount) =>
+        frameCount <= 0 ? 0 : (int)Mathf.Repeat(Mathf.Floor(age * CardFps + 0.0001f), frameCount);
+
     public static float ShadowScale(float age) => Mathf.Lerp(ShadowStartScale, 1f, Mathf.Clamp01(age / WarnSeconds));
 
     public static bool DueToDrop(ref float timer, float dt)
