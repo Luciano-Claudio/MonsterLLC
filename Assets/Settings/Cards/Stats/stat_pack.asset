@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: stat_pack
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: stat_pack
+  kind: 2
+  title: Pack
+  description: Gain 1 extra pet now and 1 more every 4 minutes, up to 4 pets
+  icon: {fileID: -908841225, guid: af68189c4ba8721488d56e071db5c551, type: 3}
+  ability: 0
+  stat: 76
+  valuePerLevel: 1
+  maxLevel: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: 
+  requiredTags: 8
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
