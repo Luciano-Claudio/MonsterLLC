@@ -164,7 +164,7 @@ public class WorldPopulationManager : MonoBehaviour
             foreach (var def in roster) if (def != null && def.prefab != null) miniBossPool.Add((def.prefab, def.tier));
         var undrawn = DayTimer.Instance != null ? DayTimer.Instance.UndrawnBosses : null;
         if (undrawn != null)
-            foreach (var b in undrawn) if (b != null && b.prefab != null && b.tier >= 1 && b.tier <= 9) miniBossPool.Add((b.prefab, b.tier));
+            foreach (var b in undrawn) if (b != null && b.prefab != null && b.canBeMiniBoss && b.tier >= 1 && b.tier <= 9) miniBossPool.Add((b.prefab, b.tier));
     }
 
     // 1 mini boss por intervalo entre um boss e o seguinte (15-45 s depois do boss, RunSettings).

@@ -11,4 +11,7 @@ public class BossDefinitionSO : ScriptableObject
     public int tier = 1;
 
     public GameObject prefab;
+
+    [Tooltip("Adendo alpha 0.2: quando não é sorteado como boss, pode entrar no sorteio de mini boss. Falso em quem depende dos monstros do próprio tier (Dark Channeler).")]
+    public bool canBeMiniBoss = true;
 }
