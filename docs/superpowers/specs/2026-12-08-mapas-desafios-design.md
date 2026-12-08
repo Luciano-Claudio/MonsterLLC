@@ -1,6 +1,6 @@
 # Mapas como desafios + card Random — desenho
 
-Data: 2026-12-08. Status: aguardando aprovação do usuário.
+Data: 2026-12-08. Status: aprovado pelo usuário em 2026-12-08.
 
 ## Por quê
 
@@ -140,6 +140,12 @@ Ashlands + loot some em 10 s, The Void + sempre noite) **saem todas**. Cada mapa
 |---|---|
 | Teleporte | O herói vai para um lugar aleatório e livre do mapa |
 | Roleta | Ganha 1 carta aleatória, sem escolher |
+
+## Recarga das cartas (pedido do usuário, entra na entrega 1)
+
+As 9 cartas de recarga dos heróis da alpha (`*_primary_cooldown`, `*_shift_cooldown`, `*_ultimate_cooldown` de
+Barbarian, Ranger e Mage) passam de 20% para **15% por nível**. O nível máximo continua 4. O "-40% de recarga" das
+cartas mega não muda.
 
 ## O que fica com o construtor
 
