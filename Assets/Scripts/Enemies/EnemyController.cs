@@ -60,6 +60,14 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         Tier = tier;
         IsMiniBoss = miniBoss;
         RefreshOutline();
+        RefreshAvoidanceZone();
+    }
+
+    // Pacote alpha 0.2 (Task 4): boss/mini boss vivo abre uma área que os comuns contornam.
+    private void RefreshAvoidanceZone()
+    {
+        if (!isDead && (isBoss || IsMiniBoss)) BossAvoidanceZones.Register(transform);
+        else BossAvoidanceZones.Unregister(transform);
     }
 
     // Etapa 7 do polimento visual: aura pulsando em boss (vermelho) e mini boss (dourado); monstro comum (inclusive
@@ -967,6 +975,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
                 // ponto 4 unidades à frente caía na parede e o monstro ia e voltava pra sempre.
                 bool route = WantsFullRoute(direction);
                 if (route != wasRouting) { wasRouting = route; nextRepathTime = 0f; }
+                if (!route && !isBoss && !IsMiniBoss) direction = SteerAroundBosses(direction);
                 ai.destination = route ? player.position : transform.position + (Vector3)(direction * AiDestinationLookahead);
                 if (route)
                 {
@@ -998,6 +1007,22 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // (só placeholder cai aqui) — documentado, não corrigido, pra não encadear mais uma
         // mudança de assinatura (MoveInDirection) por um caminho sem uso real no momento.
         if (canWalk) transform.Translate(direction * stats.moveSpeed * Time.deltaTime);
+    }
+
+    // Pacote alpha 0.2 (Task 4): contorna a área de cada boss/mini boss vivo. Preso em parede, o ChaseProgress
+    // liga a rota completa (que ignora este desvio), como antes.
+    private Vector2 SteerAroundBosses(Vector2 direction)
+    {
+        int n = BossAvoidanceZones.Count;
+        if (n == 0 || player == null) return direction;
+        Vector2 pos = transform.position, hero = player.position;
+        for (int i = 0; i < n; i++)
+        {
+            var z = BossAvoidanceZones.Get(i);
+            if (z == null || z == transform) continue;
+            direction = BossAvoidanceRules.Steer(pos, direction, hero, z.position);
+        }
+        return direction;
     }
 
     private float nextRepathTime;
@@ -1535,7 +1560,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     // Sprint 24 (Boss Spawn System) — permite ao BossSpawnManager marcar o boss sem
     // depender do Inspector de cada prefab já vir configurado certo.
-    public void SetIsBoss(bool value) { isBoss = value; RefreshOutline(); }
+    public void SetIsBoss(bool value) { isBoss = value; RefreshOutline(); RefreshAvoidanceZone(); }
 
     // Etapas 1+2 (spec 5.3/5.6) — multiplicadores da run: enrage do boss e buff noturno. Escreve em
     // stats.moveSpeed/stats.attackDamage a partir da base guardada na 1ª chamada (18 scripts de
@@ -1717,6 +1742,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     protected virtual void Die()
     {
         isDead = true;
+        BossAvoidanceZones.Unregister(transform);
         // Etapa 5 do polimento: mancha no chão (cor pela família do monstro), só com o monstro na tela.
         GroundSplats.Spawn(transform.position, name, spriteRenderer != null ? spriteRenderer.bounds.size.x : 1f);
 

@@ -75,6 +75,7 @@ public class DayTimer : MonoBehaviour
 
     public void StartRun(RunSettings settings)
     {
+        BossAvoidanceZones.Clear(); // pacote alpha 0.2 — estático, vaza entre Plays/partidas
         DayResolver.ResetForNewRun();
         RunGold.Reset(); // "Total" do resumo conta só esta run
         Settings = settings;
