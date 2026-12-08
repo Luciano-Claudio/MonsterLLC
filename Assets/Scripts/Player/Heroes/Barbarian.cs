@@ -440,6 +440,11 @@ public class Barbarian : HeroController
         if (secondaryAbilityRemaining > 0f && shiftLifestealPercent > 0f)
             Heal(totalDamageDealt * shiftLifestealPercent / 100f);
 
+        // Pacote alpha 0.2: no Shift, 5% da vida máxima por inimigo atingido pelo golpe direto (até 5). A fenda
+        // e o sangramento não passam por aqui, então nunca curam.
+        if (secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
+            Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
+
         if (groundCrackPrefab != null && !bloodlust) // etapa 4: Bloodlust não abre fenda
         {
             // Pedido do usuário (2026-11-11): o dano base do Ground Crack passa a ser SEMPRE
@@ -470,7 +475,7 @@ public class Barbarian : HeroController
         var crack = crackObj.GetComponent<GroundCrack>();
         // "this" como dono — só o crack do golpe normal (não o do Eco do Impacto, ver
         // SpawnGroundCrackAt abaixo) acompanha Shift/HP perdido em tempo real.
-        if (crack != null) crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, groundCrackAreaMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardAttackSizeFactor, this);
+        if (crack != null) crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, groundCrackAreaMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardSizeFactor, this); // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
 
         if (permanent) activePermanentCracks.Add(new GroundCrackTracker { Instance = crackObj, OriginPosition = position, LeaveGraceRemaining = groundCrackDuration });
         else Destroy(crackObj, groundCrackDuration);
