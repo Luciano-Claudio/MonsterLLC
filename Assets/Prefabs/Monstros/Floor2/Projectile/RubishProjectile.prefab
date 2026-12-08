@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4811932902848929366}
   - component: {fileID: 4806901978131382215}
   - component: {fileID: 8485214433369753810}
+  - component: {fileID: 149395015422662077}
   m_Layer: 13
   m_Name: RubishProjectile
   m_TagString: Untagged
@@ -160,3 +161,16 @@ MonoBehaviour:
   groundedTickInterval: 1
   groundedDamagePerSecond: 2.3
   showExplosionGizmo: 1
+--- !u!114 &149395015422662077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7258247481004021426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.57370156, g: 0.5340903, b: 0.19391416, a: 1}

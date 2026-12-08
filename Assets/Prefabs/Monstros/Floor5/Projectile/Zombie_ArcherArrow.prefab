@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: -4881859712705860509}
   - component: {fileID: -6800309806917952496}
   - component: {fileID: 2374430261622854006}
+  - component: {fileID: 184794362459074081}
   m_Layer: 13
   m_Name: Zombie_ArcherArrow
   m_TagString: Untagged
@@ -159,3 +160,16 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.3
+--- !u!114 &184794362459074081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7971060752456843340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.4638656, g: 0.47801128, b: 0.48263305, a: 1}

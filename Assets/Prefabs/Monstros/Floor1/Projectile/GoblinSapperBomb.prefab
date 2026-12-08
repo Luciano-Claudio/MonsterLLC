@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 7696590659785892236}
   - component: {fileID: 907590761965606535}
   - component: {fileID: 6699934878102787476}
+  - component: {fileID: 1733450456318025480}
   m_Layer: 9
   m_Name: GoblinSapperBomb
   m_TagString: Untagged
@@ -218,3 +219,16 @@ MonoBehaviour:
   warningSortingOrder: 0
   warningColor: {r: 1, g: 0.15, b: 0.1, a: 0.6}
   warningFillColor: {r: 1, g: 0.15, b: 0.1, a: 1}
+--- !u!114 &1733450456318025480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8750390901523577627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.9632908, g: 0.8156445, b: 0.0033516414, a: 1}

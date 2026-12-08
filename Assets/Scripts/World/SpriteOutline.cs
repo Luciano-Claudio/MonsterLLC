@@ -17,6 +17,7 @@ public class SpriteOutline : MonoBehaviour
     private float time;
 
     public OutlineKind Kind { get; private set; }
+    private Color? customColor; // projétil de monstro: cor da própria paleta (DangerPaletteRules) em vez da do tipo
     public bool Active => target != null && target.sharedMaterial == OutlineMaterial && OutlineMaterial != null;
 
     public static Material OutlineMaterial
@@ -29,7 +30,7 @@ public class SpriteOutline : MonoBehaviour
     }
 
     // Liga (ou troca o tipo do) contorno no renderer. Nulo se o material atual não for o padrão.
-    public static SpriteOutline Apply(SpriteRenderer renderer, OutlineKind kind)
+    public static SpriteOutline Apply(SpriteRenderer renderer, OutlineKind kind, Color? color = null)
     {
         if (renderer == null || OutlineMaterial == null) return null;
         var o = renderer.GetComponent<SpriteOutline>();
@@ -43,9 +44,10 @@ public class SpriteOutline : MonoBehaviour
             o.block = new MaterialPropertyBlock();
         }
         o.Kind = kind;
+        o.customColor = color;
         o.time = 0f;
         o.target.sharedMaterial = OutlineMaterial;
-        o.SetColor(OutlineRules.ColorFor(kind));
+        o.SetColor(o.BaseColor);
         o.enabled = OutlineRules.Pulses(kind);
         return o;
     }
@@ -71,10 +73,12 @@ public class SpriteOutline : MonoBehaviour
     public void Tick(float dt)
     {
         time += dt;
-        var c = OutlineRules.ColorFor(Kind);
+        var c = BaseColor;
         c.a *= OutlineRules.PulseAlpha(time);
         SetColor(c);
     }
+
+    private Color BaseColor => customColor ?? OutlineRules.ColorFor(Kind);
 
     public Color CurrentColor
     {

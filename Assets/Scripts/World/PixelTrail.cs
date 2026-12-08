@@ -23,7 +23,7 @@ public class PixelTrail
     public static PixelTrail Arrow() => new(new Color(1f, 1f, 0.9f, 0.9f), 0.02f, 0.12f, 0f);
     public static PixelTrail Ember() => new(new Color(1f, 0.55f, 0.2f), 0.03f, 0.4f, 3f);
     public static PixelTrail Arcane() => new(new Color(0.7f, 0.5f, 1f), 0.02f, 0.25f, 0f);
-    public static PixelTrail Danger() => new(new Color(1f, 0.2f, 1f, 0.6f), 0.02f, 0.15f, 0f); // projétil de monstro (alpha 0.2)
+    public static PixelTrail Danger(Color color) => new(color, 0.02f, 0.15f, 0f); // projétil de monstro, na cor da paleta dele
 
     public void Tick(Vector2 position, float dt)
     {

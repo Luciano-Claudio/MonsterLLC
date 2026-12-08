@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1118929646429848614}
   - component: {fileID: 4338014908683223107}
   - component: {fileID: 3094765343856139604}
+  - component: {fileID: 8642934459759921019}
   m_Layer: 13
   m_Name: GoblinRaiderTorch
   m_TagString: Untagged
@@ -235,3 +236,16 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &8642934459759921019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99881449058746795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.99275583, g: 0.3737187, b: 0.0034167382, a: 1}

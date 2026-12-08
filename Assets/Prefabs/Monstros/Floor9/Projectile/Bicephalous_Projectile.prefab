@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: -4419489592512748054}
   - component: {fileID: -8155405097145121069}
   - component: {fileID: 5978512226009153040}
+  - component: {fileID: 3629541811842695373}
   m_Layer: 13
   m_Name: Bicephalous_Projectile
   m_TagString: Untagged
@@ -159,3 +160,16 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.3
+--- !u!114 &3629541811842695373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5811765459573257257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.5416667, g: 0.5, b: 0.5, a: 1}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -3373281771066881850}
   - component: {fileID: 6200669539303864382}
   - component: {fileID: 3569227967788925178}
+  - component: {fileID: 6185907919472966296}
   m_Layer: 9
   m_Name: Zombie_MageHazard
   m_TagString: Untagged
@@ -170,3 +171,16 @@ MonoBehaviour:
   statusEffectDuration: 3
   statusEffectDamagePerSecond: 0
   maxHazardDuration: 3
+--- !u!114 &6185907919472966296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: -42626721372132581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.46055165, g: 0.53911096, b: 0.5207731, a: 1}

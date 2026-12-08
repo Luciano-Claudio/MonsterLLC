@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -3722753555285943429}
   - component: {fileID: 4279359460585626446}
   - component: {fileID: -8841980723638540828}
+  - component: {fileID: 3356991831595712220}
   m_Layer: 9
   m_Name: Lich_IceHazard
   m_TagString: Untagged
@@ -170,3 +171,16 @@ MonoBehaviour:
   statusEffectDuration: 1
   statusEffectDamagePerSecond: 0
   maxHazardDuration: 3
+--- !u!114 &3356991831595712220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8318242698996802520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd525daae489c64d9b6a38347201a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DangerTint
+  accent: {r: 0.29308423, g: 0.42151535, b: 0.45017937, a: 1}
