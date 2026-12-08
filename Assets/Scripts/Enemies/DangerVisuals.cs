@@ -27,16 +27,32 @@ public static class DangerVisuals
     }
 }
 
-// Rastro na cor da paleta enquanto o projétil existe e o jogo está rodando.
+// Rastro na cor da paleta enquanto o projétil existe e o jogo está rodando: faixa de 2 px + faíscas de 1 px,
+// mais claras, que se soltam pros lados (pedido do usuário 2026-12-08: exagerar as partículas dos projéteis).
 public class DangerTrail : MonoBehaviour
 {
+    private const float SparkInterval = 0.06f, SparkSpeed = 1.5f, SparkLife = 0.35f;
     private PixelTrail trail;
+    private Color sparkColor;
+    private float sparkTimer;
 
-    public void Init(Color color) => trail = PixelTrail.Danger(color);
+    public void Init(Color color)
+    {
+        trail = PixelTrail.Danger(color);
+        sparkColor = Color.Lerp(color, Color.white, 0.4f);
+        sparkColor.a = 0.9f;
+    }
 
     private void Update()
     {
         if (trail == null || !GameplayGate.IsActive) return;
         trail.Tick(transform.position, Time.deltaTime);
+        sparkTimer += Time.deltaTime;
+        while (sparkTimer >= SparkInterval)
+        {
+            sparkTimer -= SparkInterval;
+            PixelBurstPool.Emit(transform.position, Random.insideUnitCircle.normalized * SparkSpeed * Random.Range(0.6f, 1.2f),
+                0f, SparkLife * Random.Range(0.8f, 1.2f), sparkColor, 1, front: true);
+        }
     }
 }

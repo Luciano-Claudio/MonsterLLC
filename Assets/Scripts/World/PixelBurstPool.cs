@@ -6,7 +6,7 @@ using UnityEngine;
 // recicla a mais velha. Pausa (GameplayGate fechado) congela tudo. Criado sob demanda, sem cena/prefab.
 public class PixelBurstPool : MonoBehaviour
 {
-    public const int MaxParticles = 256;
+    public const int MaxParticles = 512; // 2026-12-08: rastro de perigo exagerado (2 px + faíscas) em horda de atiradores
     public const int FrontOrder = 1001; // faísca/rastro: por cima de tudo, pequenos e curtos
     public const int GroundOrder = -50; // poeira: acima da sombra (-100), abaixo das criaturas (0)
     private const float PixelsPerUnit = 8f;
