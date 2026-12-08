@@ -1,7 +1,7 @@
 using NUnit.Framework;
 
 // 2026-12-08 — Mordida Ardente (golpe do pet aplica Fogo/Sangramento por 3 s, 20%/nível do dano do golpe por segundo)
-// e Vínculo Vital (herói cura 2%/nível do dano do pet).
+// e Vínculo Vital (a cada 10 golpes de pet, somando TODOS os pets, cura = nível da carta, igual ao Crimson Pact).
 public class PetHitRulesTests
 {
     [Test]
@@ -16,14 +16,27 @@ public class PetHitRulesTests
     public void Sem_carta_sem_mordida_nem_cura()
     {
         Assert.AreEqual(0f, PetHitRules.BiteDps(10f, 0f));
-        Assert.AreEqual(0f, PetHitRules.Heal(100f, 0f));
+        float c = 0f;
+        Assert.AreEqual(0, PetHitRules.VitalBondHeal(0, ref c, 50));
+        Assert.AreEqual(0f, c, "sem carta não conta golpe");
     }
 
     [Test]
-    public void Cura_nivel_1_e_5()
+    public void Cura_a_cada_10_golpes_vale_o_nivel()
     {
-        Assert.AreEqual(2f, PetHitRules.Heal(100f, 0.02f), 1e-4f);
-        Assert.AreEqual(10f, PetHitRules.Heal(100f, 0.1f), 1e-4f);
+        float c = 0f;
+        Assert.AreEqual(0, PetHitRules.VitalBondHeal(3, ref c, 9));
+        Assert.AreEqual(3, PetHitRules.VitalBondHeal(3, ref c, 1), "10º golpe cura o nível (3)");
+        Assert.AreEqual(0f, c, 1e-4f);
+        Assert.AreEqual(10, PetHitRules.VitalBondHeal(5, ref c, 20), "20 golpes de uma vez = 2 curas");
+    }
+
+    [Test]
+    public void Varios_pets_somam_no_mesmo_contador()
+    {
+        float c = 0f;
+        PetHitRules.VitalBondHeal(1, ref c, 5); // Fênix 1
+        Assert.AreEqual(1, PetHitRules.VitalBondHeal(1, ref c, 5), "Fênix 2 completa os 10");
     }
 
     // Fúria Compartilhada (×1,5 por 5 s) e Fênix Vingativa usam o mesmo bônus temporário: antes o mais novo apagava o

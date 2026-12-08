@@ -31,6 +31,7 @@ public static class CardRunState
     public static float ThornCooldown;
     public static float LifestealCarry;  // Crimson Pact: golpes contados (tick da chama do Mage = 1/3) até 10
     public static float KillHealCount;   // Reaper's Feast: kills contados até 10
+    public static float VitalBondHits;   // Vínculo Vital: golpes de TODOS os pets até 10
     public static float RelentlessCastingWindowStart;
     public static float RelentlessCastingInWindow;
     public static bool InEcho;            // guarda de reentrada (Echo Fang, Shattered Fortune, Overkill)
@@ -54,7 +55,7 @@ public static class CardRunState
         BloodFrenzyRemaining = 0f; SpeedBuffRemaining = 0f;
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f;
-        LifestealCarry = 0f; KillHealCount = 0f;
+        LifestealCarry = 0f; KillHealCount = 0f; VitalBondHits = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
         RunSeconds = 0f; EmberInvulnerableRemaining = 0f; ExtraReduction = 0f; RelentlessArmed = false;

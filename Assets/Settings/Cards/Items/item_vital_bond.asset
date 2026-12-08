@@ -15,13 +15,14 @@ MonoBehaviour:
   id: item_vital_bond
   kind: 0
   title: Vital Bond
-  description: 'You heal {0} of the damage your pet deals
+  description: 'Every 10 hits from your pets (all pets add up), heal {0} of your
+    max HP
 
     +{1} max HP'
   icon: {fileID: -665439015, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
   stat: 78
-  valuePerLevel: 0.02
+  valuePerLevel: 0.05
   maxLevel: 5
   baseValue: 0
   healthPerLevel: 0.1

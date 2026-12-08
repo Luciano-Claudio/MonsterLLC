@@ -41,7 +41,6 @@ public class PetController : MonoBehaviour
     private HeroController ownerHero;
     // IA 2026-12-08 (PetTargetRules): candidatos reavaliados a cada RetargetInterval, buffers reaproveitados (zero GC).
     private float retargetTimer;
-    private float vitalBondBank; // Vínculo Vital: cura fracionada acumulada
     private readonly Collider2D[] overlapBuffer = new Collider2D[256];
     private readonly List<EnemyController> candidates = new();
     private readonly List<PetTargetCandidate> candidateInfo = new();
@@ -292,15 +291,15 @@ public class PetController : MonoBehaviour
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, hitTargets);
         float finalDamage = damage * damageMultiplier * temporaryDamageBonusMultiplier;
-        // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói pelo dano causado.
+        // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói a cada 10 golpes.
         float searing = HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite);
-        float vital = HeroController.Cards.Sum(CardAbility.None, CardStat.VitalBond);
-        float total = 0f;
+        int vitalLevel = HeroController.Cards.Level(CardAbility.None, CardStat.VitalBond);
+        int hits = 0;
         foreach (var enemy in hitTargets)
         {
             if (enemy == null || enemy.IsDead) continue;
             enemy.TakeDamage(finalDamage, isDirectPlayerHit: false); // dano de Pet, sem Game Feel (decisão do usuário: só o hit direto do jogador aciona)
-            total += finalDamage;
+            hits++;
             if (searing > 0f && enemy != null && !enemy.IsDead)
             {
                 var status = enemy.GetComponent<StatusEffectController>();
@@ -309,17 +308,9 @@ public class PetController : MonoBehaviour
                     status.ApplyStatusEffect(biteEffect, PetHitRules.BiteDuration, biteDps);
             }
         }
-        // HealFromCard arredonda pra CIMA: 0,1 de cura viraria 1 a cada golpe (10x a carta). Junta e cura só o inteiro.
-        if (vital > 0f && total > 0f && ownerHero != null)
-        {
-            vitalBondBank += PetHitRules.Heal(total, vital);
-            if (vitalBondBank >= 1f)
-            {
-                float whole = Mathf.Floor(vitalBondBank);
-                vitalBondBank -= whole;
-                ownerHero.HealFromCard(whole);
-            }
-        }
+        // Contador único da run: todos os pets enchem os mesmos 10 golpes (pedido do usuário).
+        int heal = PetHitRules.VitalBondHeal(vitalLevel, ref CardRunState.VitalBondHits, hits);
+        if (heal > 0 && ownerHero != null) ownerHero.HealFromCard(heal);
     }
 
     // Animation Event, fim do clipe de ataque.
