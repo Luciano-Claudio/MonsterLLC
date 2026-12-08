@@ -1447,7 +1447,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // toca a animação, e o resto só toca de novo depois de hurtAnimationCooldown (HurtReactionRules); senão pisca.
         // Não usar isDirectPlayerHit aqui: significa "com tremida de câmera" e o primário do Mage passa false.
         else if (AnimatorStateCheck.IsInState(animator, "Damage")
-                 || !HurtReactionRules.ShouldPlayAnimation(IsDotTickNow(), Time.time, lastHurtAnimationTime, hurtAnimationCooldown))
+                 || !HurtReactionRules.ShouldPlayAnimation(IsDotTickNow(), InOwnAction, Time.time, lastHurtAnimationTime, hurtAnimationCooldown))
             TriggerDamageFlash();
         else
         {
@@ -1672,6 +1672,10 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // UpdatePatrol()/Update() (proximidade, contágio de GlobalAggroActive enquanto dormente, e
     // recuperação de target após camuflagem cair) — true pra todo o resto do jogo, sem mudar
     // nada do comportamento existente.
+    // Boss com ação fora do pipeline genérico de Attack (arremesso, teia, magia) em andamento: o dano só pisca, não
+    // toca DamageTrigger (Any State sem Exit Time cortaria a ação antes do evento que solta o golpe).
+    protected virtual bool InOwnAction => false;
+
     protected virtual bool CanAutoDetectPlayer => true;
 
     private void UpdateKnockback()

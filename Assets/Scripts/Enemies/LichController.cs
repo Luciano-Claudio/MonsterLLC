@@ -126,4 +126,6 @@ public class LichController : RangedEnemyController
     // em Move()/StartRandomCast() acima, cada uma com seu próprio Animation Event.
     protected override bool InAttackRange() => false;
     protected override void ExecuteAttackHit() { }
+
+    protected override bool InOwnAction => isCasting; // golpe do herói não corta a ação (HurtReactionRules)
 }

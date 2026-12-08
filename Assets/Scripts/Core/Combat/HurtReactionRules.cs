@@ -7,6 +7,14 @@
 // quer dizer "com tremida de câmera", e o ataque principal do Mage passa false nele (sumiu toda animação de dano).
 public static class HurtReactionRules
 {
+    // 2026-12-08: boss com ação própria em andamento (arremesso do Rat People Royalty, teia da Spider Queen, magia do
+    // Lich) só pisca — DamageTrigger é Any State sem Exit Time e cortava a ação antes do evento que solta o golpe.
+    public static bool ShouldPlayAnimation(bool isDotTick, bool inOwnAction, float now, float lastPlayedAt, float cooldown)
+    {
+        if (inOwnAction) return false;
+        return ShouldPlayAnimation(isDotTick, now, lastPlayedAt, cooldown);
+    }
+
     public static bool ShouldPlayAnimation(bool isDotTick, float now, float lastPlayedAt, float cooldown)
     {
         if (isDotTick) return false;

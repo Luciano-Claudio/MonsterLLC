@@ -39,4 +39,14 @@ public class HurtReactionRulesTests
     {
         Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(false, 10f, 10f, 0f));
     }
+
+    // 2026-12-08 — Rat People Royalty parou de jogar ratos: cada golpe do herói cortava o Throw (DamageTrigger é Any
+    // State sem Exit Time) antes do evento do arremesso, e ele ainda ficava 5 s parado até o failsafe. Boss com ação
+    // própria (arremesso, teia, magia) só pisca, igual o ataque normal.
+    [Test]
+    public void Acao_propria_do_boss_nunca_e_cortada_pela_animacao_de_dano()
+    {
+        Assert.IsFalse(HurtReactionRules.ShouldPlayAnimation(isDotTick: false, inOwnAction: true, now: 100f, lastPlayedAt: float.NegativeInfinity, cooldown: 1f));
+        Assert.IsTrue(HurtReactionRules.ShouldPlayAnimation(isDotTick: false, inOwnAction: false, now: 100f, lastPlayedAt: float.NegativeInfinity, cooldown: 1f));
+    }
 }

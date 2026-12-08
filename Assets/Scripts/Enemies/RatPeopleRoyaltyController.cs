@@ -181,4 +181,6 @@ public class RatPeopleRoyaltyController : EnemyController
     // em Move()/StartMeleeAttack()/StartThrow() acima, igual ao Goblin Sapper.
     protected override bool InAttackRange() => false;
     protected override void ExecuteAttackHit() { }
+
+    protected override bool InOwnAction => isAttacking || isThrowing; // golpe do herói não corta a ação (HurtReactionRules)
 }

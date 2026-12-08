@@ -177,4 +177,6 @@ public class SpiderQueenController : EnemyController
     // Move()/StartBite()/StartWeb() acima, igual ao Goblin Sapper/Rat People Royalty.
     protected override bool InAttackRange() => false;
     protected override void ExecuteAttackHit() { }
+
+    protected override bool InOwnAction => isAttacking; // golpe do herói não corta a ação (HurtReactionRules)
 }
