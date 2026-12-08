@@ -43,12 +43,15 @@ MonoBehaviour:
   daySeconds: 60
   nightSeconds: 30
   nightSpeedMultiplier: 1.15
-  enrageSpeedAfter: 60
-  enrageSpeedMultiplier: 1.5
-  enrageDamageAfter: 120
-  enrageDamageMultiplier: 1.5
-  enrageDamageStepSeconds: 30
-  enrageDamageStepPercent: 25
+  enrageStepSeconds: 15
+  enrageMoveStartSeconds: 30
+  enrageMoveStepPercent: 10
+  enrageHitStartSeconds: 60
+  enrageHitStepPercent: 25
+  enrageAttackRateStartSeconds: 60
+  enrageAttackRateStepPercent: 10
+  enrageAttackRateMax: 2
+  enrageTintFullSeconds: 120
   tierRampSeconds: 90
   miniBossMinDelay: 15
   miniBossMaxDelay: 45

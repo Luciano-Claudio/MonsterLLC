@@ -19,13 +19,17 @@ public class RunSettings : ScriptableObject
     [Tooltip("Velocidade dos monstros (e bosses) à noite.")]
     public float nightSpeedMultiplier = 1.15f; // 🔢
 
-    [Header("Enrage do boss")]
-    public float enrageSpeedAfter = 60f; // 🔢 segundos vivo
-    public float enrageSpeedMultiplier = 1.5f; // 🔢
-    public float enrageDamageAfter = 120f; // 🔢 segundos vivo
-    public float enrageDamageMultiplier = 1.5f; // 🔢
-    public float enrageDamageStepSeconds = 30f; // 🔢
-    public float enrageDamageStepPercent = 25f; // 🔢
+    [Header("Enrage do boss (alpha 0.2: sem limite, degraus de 15 s)")]
+    public float enrageStepSeconds = 15f; // 🔢 cada degrau
+    public float enrageMoveStartSeconds = 30f; // 🔢 segundos vivo até a velocidade começar a subir
+    public float enrageMoveStepPercent = 10f; // 🔢 % de velocidade por degrau
+    public float enrageHitStartSeconds = 60f; // 🔢 segundos vivo até o dano começar a subir
+    public float enrageHitStepPercent = 25f; // 🔢 % de dano por degrau
+    public float enrageAttackRateStartSeconds = 60f; // 🔢 segundos vivo até a velocidade de ataque subir
+    public float enrageAttackRateStepPercent = 10f; // 🔢 % de velocidade de ataque por degrau
+    public float enrageAttackRateMax = 2f; // 🔢 teto da velocidade de ataque
+    [Tooltip("Segundos vivo em que o tom vermelho chega ao máximo (começa junto com a velocidade).")]
+    public float enrageTintFullSeconds = 120f; // 🔢
 
     [Header("Troca de tier e mini boss")]
     [Tooltip("Segundos para os monstros do tier seguinte irem de 0% a 100% da horda.")]

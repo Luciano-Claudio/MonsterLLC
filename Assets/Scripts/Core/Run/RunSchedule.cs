@@ -7,7 +7,7 @@ public class RunSchedule
 {
     private readonly int[] bossTiers;
     private readonly float interval, runSeconds, daySeconds, nightSeconds;
-    private readonly float speedAfter, speedMult, damageAfter, damageMult, damageStepSeconds, damageStepPercent;
+    private readonly float stepSeconds, moveStart, moveStep, hitStart, hitStep, rateStart, rateStep, rateMax, tintFull;
     private readonly float ramp, miniMin, miniMax;
     private readonly bool hasFinalBoss;
 
@@ -24,9 +24,11 @@ public class RunSchedule
         this.bossTiers = bossTiers != null ? (int[])bossTiers.Clone() : new int[0];
         interval = s.bossIntervalSeconds; runSeconds = s.runSeconds;
         daySeconds = s.daySeconds; nightSeconds = s.nightSeconds;
-        speedAfter = s.enrageSpeedAfter; speedMult = s.enrageSpeedMultiplier;
-        damageAfter = s.enrageDamageAfter; damageMult = s.enrageDamageMultiplier;
-        damageStepSeconds = s.enrageDamageStepSeconds; damageStepPercent = s.enrageDamageStepPercent;
+        stepSeconds = s.enrageStepSeconds;
+        moveStart = s.enrageMoveStartSeconds; moveStep = s.enrageMoveStepPercent / 100f;
+        hitStart = s.enrageHitStartSeconds; hitStep = s.enrageHitStepPercent / 100f;
+        rateStart = s.enrageAttackRateStartSeconds; rateStep = s.enrageAttackRateStepPercent / 100f;
+        rateMax = s.enrageAttackRateMax; tintFull = s.enrageTintFullSeconds;
         ramp = s.tierRampSeconds; miniMin = s.miniBossMinDelay; miniMax = s.miniBossMaxDelay;
 
         int finalIndex = -1;
@@ -117,14 +119,23 @@ public class RunSchedule
         return n == 1 || shareA >= 0.5f ? a : b;
     }
 
-    public float EnrageSpeedMultiplier(float aliveSeconds) => aliveSeconds >= speedAfter ? speedMult : 1f;
-
-    public float EnrageDamageMultiplier(float aliveSeconds)
+    // Alpha 0.2: enrage sem limite. Ao chegar no início ganha 1 degrau; depois +1 degrau a cada stepSeconds.
+    private int EnrageSteps(float alive, float start)
     {
-        if (aliveSeconds < damageAfter) return 1f;
-        int steps = damageStepSeconds > 0f ? Mathf.FloorToInt((aliveSeconds - damageAfter) / damageStepSeconds) : 0;
-        return damageMult * (1f + steps * damageStepPercent / 100f);
+        if (alive < start) return 0;
+        return 1 + (stepSeconds > 0f ? Mathf.FloorToInt((alive - start) / stepSeconds) : 0);
     }
+
+    public float EnrageSpeedMultiplier(float aliveSeconds) => 1f + moveStep * EnrageSteps(aliveSeconds, moveStart);
+
+    public float EnrageDamageMultiplier(float aliveSeconds) => 1f + hitStep * EnrageSteps(aliveSeconds, hitStart);
+
+    public float EnrageAttackSpeedMultiplier(float aliveSeconds) =>
+        Mathf.Min(rateMax, 1f + rateStep * EnrageSteps(aliveSeconds, rateStart));
+
+    // 0 antes da velocidade começar a subir; sobe em linha até 1 em tintFull.
+    public float EnrageTint01(float aliveSeconds) =>
+        tintFull > moveStart ? Mathf.Clamp01((aliveSeconds - moveStart) / (tintFull - moveStart)) : (aliveSeconds >= moveStart ? 1f : 0f);
 
     public bool ClockPaused(float t, bool finalBossAlive) => t >= runSeconds && finalBossAlive;
 

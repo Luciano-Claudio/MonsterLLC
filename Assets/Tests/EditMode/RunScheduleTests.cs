@@ -73,16 +73,44 @@ public class RunScheduleTests
         Assert.AreEqual(9, s.CurrentTier(1480f));
     }
 
+    // Pacote alpha 0.2: enrage sem limite. Velocidade +10% a cada 15 s a partir de 30 s; dano +25% a cada 15 s a
+    // partir de 60 s; velocidade de ataque +10% a cada 15 s a partir de 60 s, até 2x.
     [Test]
-    public void Enrage_speed_after_60s_damage_after_120s_and_steps()
+    public void Enrage_velocidade_desde_30s_sem_limite()
     {
         var s = Spec();
-        Assert.AreEqual(1f, s.EnrageSpeedMultiplier(59f));
-        Assert.AreEqual(1.5f, s.EnrageSpeedMultiplier(60f));
-        Assert.AreEqual(1f, s.EnrageDamageMultiplier(119f));
-        Assert.AreEqual(1.5f, s.EnrageDamageMultiplier(120f), 1e-4f);
-        Assert.AreEqual(1.5f * 1.25f, s.EnrageDamageMultiplier(150f), 1e-4f);
-        Assert.AreEqual(1.5f * 1.5f, s.EnrageDamageMultiplier(180f), 1e-4f);
+        Assert.AreEqual(1f, s.EnrageSpeedMultiplier(29f), 1e-4f);
+        Assert.AreEqual(1.1f, s.EnrageSpeedMultiplier(30f), 1e-4f);
+        Assert.AreEqual(1.2f, s.EnrageSpeedMultiplier(45f), 1e-4f);
+        Assert.AreEqual(1f + 0.1f * 19, s.EnrageSpeedMultiplier(300f), 1e-4f);
+    }
+
+    [Test]
+    public void Enrage_dano_desde_60s_sem_limite()
+    {
+        var s = Spec();
+        Assert.AreEqual(1f, s.EnrageDamageMultiplier(59f), 1e-4f);
+        Assert.AreEqual(1.25f, s.EnrageDamageMultiplier(60f), 1e-4f);
+        Assert.AreEqual(1.5f, s.EnrageDamageMultiplier(75f), 1e-4f);
+        Assert.AreEqual(1f + 0.25f * 17, s.EnrageDamageMultiplier(300f), 1e-4f);
+    }
+
+    [Test]
+    public void Enrage_velocidade_de_ataque_ate_2x()
+    {
+        var s = Spec();
+        Assert.AreEqual(1f, s.EnrageAttackSpeedMultiplier(59f), 1e-4f);
+        Assert.AreEqual(1.1f, s.EnrageAttackSpeedMultiplier(60f), 1e-4f);
+        Assert.AreEqual(2f, s.EnrageAttackSpeedMultiplier(600f), 1e-4f);
+    }
+
+    [Test]
+    public void Enrage_tom_vermelho_de_30s_a_120s()
+    {
+        var s = Spec();
+        Assert.AreEqual(0f, s.EnrageTint01(29f), 1e-4f);
+        Assert.AreEqual(0.5f, s.EnrageTint01(75f), 1e-4f);
+        Assert.AreEqual(1f, s.EnrageTint01(500f), 1e-4f);
     }
 
     [Test]

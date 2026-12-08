@@ -1137,11 +1137,11 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         attackAnimElapsed = 0f;
         attackHitFired = false;
         attackSecondHitFired = false;
-        attackSpeedMultiplier = 1f;
+        attackSpeedMultiplier = runAttackRate;
         // Não confiar no valor default do parâmetro no Animator (Unity cria Float novo
         // com default 0, não 1) — sem isso, o primeiro ataque de cada instância tocaria
         // a 0x de velocidade e travaria parado pra sempre.
-        if (animator != null && hasAttackSpeedParam) animator.SetFloat("AttackSpeedMultiplier", 1f);
+        if (animator != null && hasAttackSpeedParam) animator.SetFloat("AttackSpeedMultiplier", runAttackRate);
         AnimatorTrigger("AttackTrigger");
     }
 
@@ -1486,13 +1486,13 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private bool IsFrozen => statusEffectController != null && statusEffectController.IsEffectActive(StatusEffectType.Ice);
 
-    private Color BaseSpriteColor() => JuiceRules.BaseColor(spriteOriginalColor, IsFrozen);
+    private Color BaseSpriteColor() => JuiceRules.BaseColor(spriteOriginalColor, IsFrozen, enrageTint01);
 
     private void UpdateIceTint()
     {
         if (spriteRenderer == null || damageFlashTimer > 0f) return;
         bool frozen = IsFrozen;
-        var target = JuiceRules.BaseColor(spriteOriginalColor, frozen);
+        var target = JuiceRules.BaseColor(spriteOriginalColor, frozen, enrageTint01);
         if (spriteRenderer.color != target) spriteRenderer.color = target;
         if (!frozen) { iceSparkleTimer = 0f; return; }
         iceSparkleTimer += Time.deltaTime;
@@ -1591,6 +1591,17 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stats.maxHealth *= f * map.monsterHealth;
         stats.health *= f * map.monsterHealth;
         stats.attackDamage *= f * map.monsterDamage;
+    }
+
+    // Pacote alpha 0.2 — enrage do boss: velocidade de ataque (cooldown menor e animação de golpe mais rápida,
+    // até 2×) e tom avermelhado crescente. Mini boss e monstro comum nunca chamam (ficam em 1 e 0).
+    private float runAttackRate = 1f, enrageTint01;
+
+    public void SetEnrage(float attackRate, float tint01)
+    {
+        runAttackRate = Mathf.Max(1f, attackRate);
+        if (attackAnimationCooldown != null) attackAnimationCooldown.DurationMultiplier = 1f / runAttackRate;
+        enrageTint01 = Mathf.Clamp01(tint01);
     }
 
     public void SetRunMultipliers(float speed, float damage)

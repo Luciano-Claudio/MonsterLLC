@@ -69,4 +69,14 @@ public class JuiceRulesTests
         Assert.Less(c.r, c.b);
         Assert.AreEqual(Color.white, JuiceRules.BaseColor(Color.white, frozen: false));
     }
+
+    [Test]
+    public void Enrage_sem_tom_mantem_cor_e_no_maximo_fica_avermelhado()
+    {
+        Assert.AreEqual(Color.white, JuiceRules.BaseColor(Color.white, false, 0f));
+        var max = JuiceRules.BaseColor(Color.white, false, 1f);
+        Assert.AreEqual(1f, max.r, 1e-4f);
+        Assert.AreEqual(0.45f, max.g, 1e-4f);
+        Assert.AreEqual(0.45f, max.b, 1e-4f);
+    }
 }

@@ -4,7 +4,8 @@ using UnityEngine;
 // Etapas 1+2 (docs/superpowers/specs/2026-11-24-etapas-1-2-run-25min-cartas-design.md, 5.2/5.3/5.6) —
 // Pacote alpha 0.2: 1 boss por tier (sorteado em DayTimer.StartRun) a cada 2:30, via DayTimer.Schedule.
 // - Vários bosses podem estar vivos; só o Divine God (último espaço) segura o relógio em 0.
-// - Enrage: com 1 min vivo ganha velocidade, com 2 min ganha dano (e o dano continua subindo).
+// - Alpha 0.2: boss +25% de velocidade (2× longe do herói). Enrage sem limite: velocidade desde 30 s,
+//   dano e velocidade de ataque (até 2×) desde 60 s, +1 degrau a cada 15 s; tom vermelho crescente.
 // - À noite, +velocidade (RunSettings.nightSpeedMultiplier), somado ao enrage.
 // - Boss longe demais do herói é teleportado pra perto (fora da câmera), como antes.
 // Saiu: Boss Timer por dia, escolha por peso de tier e a "bag sem repetição" (a ordem é fixa).
@@ -165,8 +166,11 @@ public class WorldBossSpawnManager : MonoBehaviour
         for (int i = 0; i < aliveBosses.Count; i++)
         {
             var boss = aliveBosses[i];
-            boss.SetRunMultipliers(schedule.EnrageSpeedMultiplier(boss.AliveSeconds) * night,
-                schedule.EnrageDamageMultiplier(boss.AliveSeconds));
+            float alive = boss.AliveSeconds;
+            float distance = player != null ? Vector2.Distance(boss.transform.position, player.position) : 0f;
+            boss.SetRunMultipliers(BossSpeedRules.Multiplier(distance) * schedule.EnrageSpeedMultiplier(alive) * night,
+                schedule.EnrageDamageMultiplier(alive));
+            boss.SetEnrage(schedule.EnrageAttackSpeedMultiplier(alive), schedule.EnrageTint01(alive));
         }
     }
 

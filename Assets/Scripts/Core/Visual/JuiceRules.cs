@@ -62,4 +62,12 @@ public static class JuiceRules
     }
 
     public static Color BaseColor(Color original, bool frozen) => frozen ? original * IceTint : original;
+
+    // Pacote alpha 0.2: boss em enrage vai ficando avermelhado (0 = cor normal, 1 = tom máximo).
+    public static readonly Color EnrageTintMax = new Color(1f, 0.45f, 0.45f, 1f);
+    public static Color BaseColor(Color original, bool frozen, float enrage01)
+    {
+        var c = BaseColor(original, frozen);
+        return enrage01 <= 0f ? c : c * Color.Lerp(Color.white, EnrageTintMax, Mathf.Clamp01(enrage01));
+    }
 }
