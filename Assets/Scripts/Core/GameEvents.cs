@@ -62,6 +62,9 @@ public static class GameEvents
     // só quando a energia enche (rework 2026-10-30).
     public static event Action<bool> OnUltimateActiveChanged;
     public static void UltimateActiveChanged(bool isActive) => OnUltimateActiveChanged?.Invoke(isActive);
+    // 2026-12-08 — Fúria Compartilhada: herói usou a Ultimate (depois de gastar a energia e disparar).
+    public static event Action OnUltimateUsed;
+    public static void UltimateUsed() => OnUltimateUsed?.Invoke();
 
     // Troca temporária do ícone de uma skill na UI (ex.: Alce do Druid trocando a garra/
     // Rugido/Cabeçada no lugar da vinha/Coruja/Leaves_Spell na forma de urso) — slot: 0 = Primary_Attack,

@@ -27,6 +27,8 @@ public class PetController : MonoBehaviour
     [SerializeField] private Collider2D attackHitboxSE;
     [SerializeField] private Collider2D attackHitboxSW;
     [SerializeField] private float attackCooldownDuration = 1f; // 🔢
+    [Tooltip("Mordida Ardente (carta): DoT que o golpe aplica. Fênix = Fire; Urso e Elemental de Sangue = Bleeding.")]
+    [SerializeField] private StatusEffectType biteEffect = StatusEffectType.Fire;
     [SerializeField] private float damage = 2f; // 🔢 — cartas específicas (dano/velocidade/vel. ataque) chegam no Card Framework, Sprint 35
 
     private Transform owner;
@@ -39,6 +41,7 @@ public class PetController : MonoBehaviour
     private HeroController ownerHero;
     // IA 2026-12-08 (PetTargetRules): candidatos reavaliados a cada RetargetInterval, buffers reaproveitados (zero GC).
     private float retargetTimer;
+    private float vitalBondBank; // Vínculo Vital: cura fracionada acumulada
     private readonly Collider2D[] overlapBuffer = new Collider2D[256];
     private readonly List<EnemyController> candidates = new();
     private readonly List<PetTargetCandidate> candidateInfo = new();
@@ -94,8 +97,21 @@ public class PetController : MonoBehaviour
     // StatusEffectController.ApplyStatusEffect) — nunca empilha o bônus em cima dele mesmo.
     public void ApplyTemporaryDamageBonus(float bonusMultiplier, float duration)
     {
-        temporaryDamageBonusMultiplier = bonusMultiplier;
-        temporaryDamageBonusRemaining = duration;
+        // 2026-12-08: Fúria Compartilhada usa o mesmo bônus — o maior multiplicador e a maior duração ficam (PetHitRules).
+        (temporaryDamageBonusMultiplier, temporaryDamageBonusRemaining) =
+            PetHitRules.MergeBonus(temporaryDamageBonusMultiplier, temporaryDamageBonusRemaining, bonusMultiplier, duration);
+    }
+
+    // Fúria Compartilhada (atributo): usar a Ultimate dá +50% de dano aos pets por 5 s.
+    public const float SharedFuryMultiplier = 1.5f, SharedFuryDuration = 5f;
+
+    private void OnEnable() => GameEvents.OnUltimateUsed += HandleUltimateUsed;
+    private void OnDisable() => GameEvents.OnUltimateUsed -= HandleUltimateUsed;
+
+    private void HandleUltimateUsed()
+    {
+        if (isDead || HeroController.Cards.Sum(CardAbility.None, CardStat.SharedFury) <= 0f) return;
+        ApplyTemporaryDamageBonus(SharedFuryMultiplier, SharedFuryDuration);
     }
 
     private void Awake()
@@ -276,7 +292,32 @@ public class PetController : MonoBehaviour
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, hitTargets);
         float finalDamage = damage * damageMultiplier * temporaryDamageBonusMultiplier;
-        foreach (var enemy in hitTargets) enemy.TakeDamage(finalDamage, isDirectPlayerHit: false); // dano de Pet, sem Game Feel (decisão do usuário: só o hit direto do jogador aciona)
+        // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói pelo dano causado.
+        float searing = HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite);
+        float vital = HeroController.Cards.Sum(CardAbility.None, CardStat.VitalBond);
+        float total = 0f;
+        foreach (var enemy in hitTargets)
+        {
+            if (enemy == null || enemy.IsDead) continue;
+            enemy.TakeDamage(finalDamage, isDirectPlayerHit: false); // dano de Pet, sem Game Feel (decisão do usuário: só o hit direto do jogador aciona)
+            total += finalDamage;
+            if (searing > 0f && enemy != null && !enemy.IsDead)
+            {
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status != null) status.ApplyStatusEffect(biteEffect, PetHitRules.BiteDuration, PetHitRules.BiteDps(finalDamage, searing));
+            }
+        }
+        // HealFromCard arredonda pra CIMA: 0,1 de cura viraria 1 a cada golpe (10x a carta). Junta e cura só o inteiro.
+        if (vital > 0f && total > 0f && ownerHero != null)
+        {
+            vitalBondBank += PetHitRules.Heal(total, vital);
+            if (vitalBondBank >= 1f)
+            {
+                float whole = Mathf.Floor(vitalBondBank);
+                vitalBondBank -= whole;
+                ownerHero.HealFromCard(whole);
+            }
+        }
     }
 
     // Animation Event, fim do clipe de ataque.

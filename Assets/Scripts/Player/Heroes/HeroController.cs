@@ -1276,6 +1276,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
         UseUltimate();
+        GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         stats.energy = 0f;
         GameEvents.EnergyChanged(stats.energy, stats.maxEnergy);
         ultimateEnergyLockoutRemaining = ultimateEnergyLockoutDuration;
