@@ -100,7 +100,34 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
     // Acumulado por chunk em SpawnProps — reaproveitado entre chamadas, limpo no início de
     // cada uma (ver TooCloseToPlacedProp).
-    private readonly List<(Vector2 pos, Vector2 halfExtent)> placedPropFootprintsThisChunk = new();
+    // Badlands com espaço (2026-12-08): uma lista de footprints POR CHUNK (antes era uma só, compartilhada — a
+    // pintura imediata do chunk do herói no meio de um chunk paceado limpava a lista dele e nasciam props
+    // encostados) e a checagem olha também os 8 chunks vizinhos (antes props na divisa podiam colar).
+    private readonly Dictionary<ChunkCoord, List<(Vector2 pos, Vector2 halfExtent, bool collider)>> propFootprintsByChunk = new();
+
+    // Badlands com espaço (2026-12-08): prop tem collider? (cache por asset) e o teste de célula proibida usado
+    // no anel de distância da água (campos em vez de closure por candidato: sem alocação).
+    private readonly Dictionary<EnvironmentPropSO, bool> propHasCollider = new();
+    private EnvironmentPropSO ringProp;
+    private BiomeProfileSO ringBiome;
+    private System.Func<int, int, bool> ringForbidden;
+
+    private bool HasCollider(EnvironmentPropSO prop)
+    {
+        if (!propHasCollider.TryGetValue(prop, out bool has))
+        {
+            has = prop.prefab != null && prop.prefab.GetComponentInChildren<Collider2D>(true) != null;
+            propHasCollider[prop] = has;
+        }
+        return has;
+    }
+
+    private bool IsForbiddenForRingProp(int x, int y)
+    {
+        int depth = TerrainSelector.ChooseTerrainStackNonAlloc(
+            x, y, seedOffsetX, seedOffsetY, ringBiome, propFootprintStackBuffer, settings.safeZoneRadius);
+        return ringProp.forbiddenTerrains.Contains(propFootprintStackBuffer[depth - 1]);
+    }
 
     // Fila de 1 chunk por vez, processada pela coroutine ProcessPipeline — espalha as chamadas
     // de SetTilesBlock de 1 ÚNICO chunk por VÁRIOS frames (1 chamada por frame), não só os
@@ -1254,6 +1281,18 @@ public class ChunkTerrainGenerator : MonoBehaviour
             }
         }
 
+        // Badlands com espaço (2026-12-08): prop com collider mantém N células de terreno proibido (água).
+        int ring = PropClearanceRules.Ring(settings.colliderPropWaterClearanceByGroup, tierGroup);
+        if (ring > 0 && prop.forbiddenTerrains != null && prop.forbiddenTerrains.Count > 0 && HasCollider(prop))
+        {
+            ringProp = prop;
+            ringBiome = biome;
+            ringForbidden ??= IsForbiddenForRingProp;
+            for (int cx = minX; cx <= maxX; cx++)
+                for (int cy = minY; cy <= maxY; cy++)
+                    if (!PropClearanceRules.RingClear(cx, cy, ring, ringForbidden)) return false;
+        }
+
         return true;
     }
 
@@ -1262,11 +1301,22 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // tipo (achado do usuário: cacto nascendo em cima de pedra, 2 props diferentes). AABB de
     // cada um expandida pela margem settings.minPropSpacing; "muito perto" = as 2 AABBs
     // expandidas se sobrepõem.
-    private bool TooCloseToPlacedProp(Vector2 pos, Vector2 halfExtent)
+    // Badlands com espaço (2026-12-08): se pelo menos um dos 2 tem collider, a folga é a do grupo de tier.
+    private bool TooCloseToPlacedProp(ChunkCoord coord, Vector2 pos, Vector2 halfExtent, bool collider, int tierGroup)
     {
-        float margin = settings.minPropSpacing;
-        foreach (var (otherPos, otherHalf) in placedPropFootprintsThisChunk)
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if (propFootprintsByChunk.TryGetValue(new ChunkCoord(coord.X + dx, coord.Y + dy), out var list)
+                    && TooCloseToAny(list, pos, halfExtent, collider, tierGroup)) return true;
+        return false;
+    }
+
+    private bool TooCloseToAny(List<(Vector2 pos, Vector2 halfExtent, bool collider)> placed, Vector2 pos, Vector2 halfExtent, bool collider, int tierGroup)
+    {
+        float colliderGap = PropClearanceRules.Gap(settings.colliderPropGapByGroup, tierGroup, settings.minPropSpacing);
+        foreach (var (otherPos, otherHalf, otherCollider) in placed)
         {
+            float margin = collider || otherCollider ? colliderGap : settings.minPropSpacing;
             float sumHalfX = halfExtent.x + otherHalf.x + margin;
             float sumHalfY = halfExtent.y + otherHalf.y + margin;
             if (Mathf.Abs(pos.x - otherPos.x) < sumHalfX && Mathf.Abs(pos.y - otherPos.y) < sumHalfY)
@@ -1287,7 +1337,12 @@ public class ChunkTerrainGenerator : MonoBehaviour
     private IEnumerator SpawnPropsCore(ChunkCoord coord, int originX, int originY, int size, int actualDay, bool paced)
     {
         var placedThisChunk = new List<GameObject>();
-        placedPropFootprintsThisChunk.Clear();
+        if (!propFootprintsByChunk.TryGetValue(coord, out var placedFootprints))
+        {
+            placedFootprints = new List<(Vector2 pos, Vector2 halfExtent, bool collider)>();
+            propFootprintsByChunk[coord] = placedFootprints;
+        }
+        placedFootprints.Clear();
 
         var stopwatch = paced ? System.Diagnostics.Stopwatch.StartNew() : null;
 
@@ -1314,6 +1369,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
                     originX, originY, size, prop.minSpacing, prop.density, prop.jitter, EffectiveWorldSeed, propSalt);
 
                 Vector2 halfExtent = prop.footprintSize * 0.5f;
+                bool collider = HasCollider(prop);
 
                 foreach (var pos in positions)
                 {
@@ -1324,12 +1380,12 @@ public class ChunkTerrainGenerator : MonoBehaviour
                     // Espaçamento mínimo global entre QUALQUER par de props (pedido explícito
                     // do usuário, >= 1 tile por padrão) — considera a área de cada um, não só
                     // o ponto central.
-                    if (TooCloseToPlacedProp(pos, halfExtent)) continue;
+                    if (TooCloseToPlacedProp(coord, pos, halfExtent, collider, g)) continue;
 
                     var instance = Instantiate(prop.prefab, new Vector3(pos.x, pos.y, 0f), Quaternion.identity, propContainer);
                     if (prop.sways) SwayingPlant.Attach(instance); // etapa 6: vegetação balança
                     placedThisChunk.Add(instance);
-                    placedPropFootprintsThisChunk.Add((pos, halfExtent));
+                    placedFootprints.Add((pos, halfExtent, collider));
                 }
 
                 if (paced && stopwatch.Elapsed.TotalMilliseconds >= CurrentBudgetMs)
@@ -1379,6 +1435,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
     private void DestroySpawnedProps(ChunkCoord coord)
     {
+        propFootprintsByChunk.Remove(coord);
         if (!spawnedProps.TryGetValue(coord, out var props)) return;
 
         foreach (var instance in props)

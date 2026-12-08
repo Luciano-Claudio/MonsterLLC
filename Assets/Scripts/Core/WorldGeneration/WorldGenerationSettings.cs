@@ -34,4 +34,13 @@ public class WorldGenerationSettings : ScriptableObject
 
     [Tooltip("Espaçamento mínimo (em unidades de mundo) entre QUALQUER par de props, mesmo de EnvironmentPropSO diferentes — considera a área de cada um (footprintSize), não só o ponto central. Default 1 = 8px no PPU=8 do projeto (1 tile), pedido explícito do usuário depois de props de tipos diferentes nascendo empilhados/colados (ex.: cacto em cima de pedra).")]
     public float minPropSpacing = 1f;
+
+    // Badlands com espaço (2026-12-08): monstros presos entre obstáculos e água no mapa 2. Por grupo de tier
+    // (= mapa, MapCatalog.TierGroupOf): folga entre props quando pelo menos um tem collider, e quantas células
+    // um prop com collider mantém de terreno proibido (água). Array curto = minPropSpacing / 0.
+    [Tooltip("Folga (células) entre props quando pelo menos um deles tem collider, por grupo de tier: Heartlands, Badlands, Dreadwood, Ashlands, The Void.")]
+    public float[] colliderPropGapByGroup = { 1.5f, 4f, 1.5f, 1.5f, 1.5f };
+
+    [Tooltip("Células livres entre um prop com collider e terreno proibido dele (água), por grupo de tier. 0 = só a própria célula (como antes).")]
+    public int[] colliderPropWaterClearanceByGroup = { 0, 3, 0, 0, 0 };
 }
