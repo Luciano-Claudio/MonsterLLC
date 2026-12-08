@@ -376,8 +376,8 @@ public class WorldPopulationManager : MonoBehaviour
     {
         if (spawnSettings.roster == null || spawnSettings.roster.Count == 0) return false;
 
-        // Etapas 1+2 — tier pela mistura da run (RunSchedule.TierShares: o tier seguinte entra aos
-        // poucos depois do último boss do tier atual). Isolamento de debug continua forçando 1 tier.
+        // Tier pela mistura da run (RunSchedule.TierShares; adendo alpha 0.2: o tier seguinte entra no minuto antes do boss dele,
+        // que nasce com 100% do tier). Isolamento de debug continua forçando 1 tier.
         int suppressedTierCount = 0;
         int tierIndex = RollRunTier() - 1;
 

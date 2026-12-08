@@ -6,7 +6,7 @@ using UnityEngine;
 public class RunSchedule
 {
     private readonly int[] bossTiers;
-    private readonly float interval, runSeconds, daySeconds, nightSeconds;
+    private readonly float firstBoss, interval, runSeconds, daySeconds, nightSeconds;
     private readonly float stepSeconds, moveStart, moveStep, hitStart, hitStep, rateStart, rateStep, rateMax, tintFull;
     private readonly float ramp, miniMin, miniMax;
     private readonly bool hasFinalBoss;
@@ -22,7 +22,7 @@ public class RunSchedule
     public RunSchedule(int[] bossTiers, RunSettings s)
     {
         this.bossTiers = bossTiers != null ? (int[])bossTiers.Clone() : new int[0];
-        interval = s.bossIntervalSeconds; runSeconds = s.runSeconds;
+        firstBoss = s.firstBossSeconds; interval = s.bossIntervalSeconds; runSeconds = s.runSeconds;
         daySeconds = s.daySeconds; nightSeconds = s.nightSeconds;
         stepSeconds = s.enrageStepSeconds;
         moveStart = s.enrageMoveStartSeconds; moveStep = s.enrageMoveStepPercent / 100f;
@@ -36,25 +36,26 @@ public class RunSchedule
         hasFinalBoss = finalIndex >= 0;
         FinalBossSecond = hasFinalBoss ? BossSpawnSecond(finalIndex) : runSeconds;
 
-        // Tiers de horda presentes (1-9; o T10 nunca entra como horda), em ordem crescente.
-        var lastIndexOfTier = new int[11];
-        for (int t = 0; t < 11; t++) lastIndexOfTier[t] = -1;
+        // Adendo alpha 0.2: tiers de horda presentes (1-10), em ordem crescente. A troca para o tier T TERMINA no
+        // 1º boss do T (ele nasce com 100% do tier dele) e começa tierRampSeconds antes.
+        var firstIndexOfTier = new int[11];
+        for (int t = 0; t < 11; t++) firstIndexOfTier[t] = -1;
         for (int i = 0; i < this.bossTiers.Length; i++)
         {
             int t = this.bossTiers[i];
-            if (t >= 1 && t <= 9) lastIndexOfTier[t] = i;
+            if (t >= 1 && t <= 10 && firstIndexOfTier[t] < 0) firstIndexOfTier[t] = i;
         }
         startTier = 1;
-        for (int t = 1; t <= 9; t++) if (lastIndexOfTier[t] >= 0) { startTier = t; break; }
+        for (int t = 1; t <= 10; t++) if (firstIndexOfTier[t] >= 0) { startTier = t; break; }
 
         int count = 0;
-        var from = new int[9]; var to = new int[9]; var start = new float[9];
+        var from = new int[10]; var to = new int[10]; var start = new float[10];
         int current = startTier;
-        for (int t = current + 1; t <= 9; t++)
+        for (int t = current + 1; t <= 10; t++)
         {
-            if (lastIndexOfTier[t] < 0) continue; // tier sem boss na lista é pulado
+            if (firstIndexOfTier[t] < 0) continue; // tier sem boss na lista é pulado
             from[count] = current; to[count] = t;
-            start[count] = lastIndexOfTier[current] >= 0 ? BossSpawnSecond(lastIndexOfTier[current]) : 0f;
+            start[count] = Mathf.Max(0f, BossSpawnSecond(firstIndexOfTier[t]) - ramp);
             if (count > 0 && start[count] < start[count - 1]) start[count] = start[count - 1]; // nunca volta no tempo
             count++; current = t;
         }
@@ -64,14 +65,13 @@ public class RunSchedule
         System.Array.Copy(start, transitionStart, count);
     }
 
-    // Espaço N nasce no FIM do minuto N+1 (1:00, 2:00 ... 25:00): a run nunca começa com boss.
-    // O Divine God (espaço 25) nasce aos 25:00, quando o relógio chega a 0 e fica parado.
-    public float BossSpawnSecond(int slot) => (slot + 1) * interval;
+    // Adendo alpha 0.2: 1º boss em firstBoss (1:00), depois a cada interval (2:40); o Divine God fecha em 25:00.
+    public float BossSpawnSecond(int slot) => firstBoss + slot * interval;
 
     public int SlotsDueBy(float t)
     {
-        if (bossTiers.Length == 0 || t < 0f || interval <= 0f) return 0;
-        return Mathf.Min(bossTiers.Length, Mathf.FloorToInt(t / interval));
+        if (bossTiers.Length == 0 || t < firstBoss || interval <= 0f) return 0;
+        return Mathf.Min(bossTiers.Length, Mathf.FloorToInt((t - firstBoss) / interval) + 1);
     }
 
     public int SlotTier(int slot) => slot >= 0 && slot < bossTiers.Length ? bossTiers[slot] : 0;

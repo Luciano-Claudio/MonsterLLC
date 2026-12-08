@@ -39,7 +39,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7120cb9ad9340a8a5ad49b57dc16e47, type: 2}
   - {fileID: 11400000, guid: eb85271a850a43d68a3f96a0ab49d769, type: 2}
   runSeconds: 1500
-  bossIntervalSeconds: 150
+  firstBossSeconds: 60
+  bossIntervalSeconds: 160
   daySeconds: 60
   nightSeconds: 30
   nightSpeedMultiplier: 1.15
@@ -52,7 +53,7 @@ MonoBehaviour:
   enrageAttackRateStepPercent: 10
   enrageAttackRateMax: 2
   enrageTintFullSeconds: 120
-  tierRampSeconds: 90
+  tierRampSeconds: 60
   miniBossMinDelay: 15
   miniBossMaxDelay: 45
   gemPrefab: {fileID: 7778687796795988047, guid: b7b0ccb3febd3b147aefe4803f2fe4e3, type: 3}

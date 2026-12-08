@@ -11,6 +11,8 @@ public class RunSettings : ScriptableObject
     [Tooltip("Ordem dos bosses (1 espaço por minuto). O Divine God (tier 10) tem que ser o último.")]
     public List<BossDefinitionSO> bossOrder = new();
     public float runSeconds = 1500f; // 🔢 25 min
+    [Tooltip("Adendo alpha 0.2: segundo em que nasce o 1º boss; os outros vêm a cada bossIntervalSeconds.")]
+    public float firstBossSeconds = 60f; // 🔢
     public float bossIntervalSeconds = 60f; // 🔢
 
     [Header("Dia e noite")]
@@ -32,7 +34,7 @@ public class RunSettings : ScriptableObject
     public float enrageTintFullSeconds = 120f; // 🔢
 
     [Header("Troca de tier e mini boss")]
-    [Tooltip("Segundos para os monstros do tier seguinte irem de 0% a 100% da horda.")]
+    [Tooltip("Segundos para os monstros do tier seguinte irem de 0% a 100% da horda. A troca TERMINA quando o boss do tier novo nasce.")]
     public float tierRampSeconds = 90f; // 🔢
     public float miniBossMinDelay = 15f; // 🔢 segundos depois do boss
     public float miniBossMaxDelay = 45f; // 🔢

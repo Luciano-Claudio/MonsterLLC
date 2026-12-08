@@ -41,36 +41,58 @@ public class RunScheduleTests
         Assert.IsTrue(s.IsNight(1600f));
     }
 
-    [Test]
-    public void Tier_ramps_to_next_after_last_boss_of_tier()
+    // Adendo alpha 0.2 (2026-12-08): 1 boss por tier, 1º com 1:00 e depois a cada 2:40; o tier N entra 1 min ANTES
+    // do boss N e está 100% quando ele nasce; T10 também vem como horda.
+    private RunSchedule Alpha02()
     {
-        var s = Spec();
-        Assert.AreEqual(1, s.TierShares(179f, out int a, out float shareA, out _));
-        Assert.AreEqual(1, a);
+        settings.firstBossSeconds = 60f;
+        settings.bossIntervalSeconds = 160f;
+        settings.tierRampSeconds = 60f;
+        return new RunSchedule(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, settings);
+    }
 
-        Assert.AreEqual(2, s.TierShares(225f, out a, out shareA, out int b));
+    [Test]
+    public void Bosses_a_1min_e_depois_a_cada_2min40()
+    {
+        var s = Alpha02();
+        Assert.AreEqual(60f, s.BossSpawnSecond(0));
+        Assert.AreEqual(220f, s.BossSpawnSecond(1));
+        Assert.AreEqual(1500f, s.BossSpawnSecond(9));
+        Assert.AreEqual(1500f, s.FinalBossSecond);
+        Assert.AreEqual(0, s.SlotsDueBy(59f));
+        Assert.AreEqual(1, s.SlotsDueBy(60f));
+        Assert.AreEqual(1, s.SlotsDueBy(219f));
+        Assert.AreEqual(2, s.SlotsDueBy(220f));
+        Assert.AreEqual(10, s.SlotsDueBy(5000f));
+    }
+
+    [Test]
+    public void Tier_entra_no_minuto_antes_do_boss_e_esta_completo_quando_ele_nasce()
+    {
+        var s = Alpha02();
+        Assert.AreEqual(1, s.TierShares(159f, out int a, out _, out _));
+        Assert.AreEqual(1, a);
+        Assert.AreEqual(2, s.TierShares(190f, out a, out float shareA, out int b));
         Assert.AreEqual(1, a);
         Assert.AreEqual(2, b);
         Assert.AreEqual(0.5f, shareA, 0.01f);
-
-        Assert.AreEqual(1, s.TierShares(270f, out a, out _, out _));
+        Assert.AreEqual(1, s.TierShares(220f, out a, out _, out _));
+        Assert.AreEqual(2, a);
+        Assert.AreEqual(1, s.TierShares(319f, out a, out _, out _)); // T2 puro de 3:40 a 5:20
         Assert.AreEqual(2, a);
     }
 
     [Test]
-    public void Late_tiers_never_have_three_at_once_and_t10_is_never_horde()
+    public void T10_vem_como_horda_antes_do_Divine_God()
     {
-        var s = Spec();
-        Assert.AreEqual(2, s.TierShares(1270f, out int a, out float shareA, out int b));
-        Assert.AreEqual(8, a);
-        Assert.AreEqual(9, b);
-        Assert.AreEqual(1f - 10f / 90f, shareA, 0.01f);
-
-        Assert.AreEqual(1, s.TierShares(1360f, out a, out _, out _));
+        var s = Alpha02();
+        Assert.AreEqual(2, s.TierShares(1470f, out int a, out float shareA, out int b));
         Assert.AreEqual(9, a);
-        Assert.AreEqual(1, s.TierShares(1480f, out a, out _, out _));
-        Assert.AreEqual(9, a);
-        Assert.AreEqual(9, s.CurrentTier(1480f));
+        Assert.AreEqual(10, b);
+        Assert.AreEqual(0.5f, shareA, 0.01f);
+        Assert.AreEqual(1, s.TierShares(1500f, out a, out _, out _));
+        Assert.AreEqual(10, a);
+        Assert.AreEqual(10, s.CurrentTier(1600f));
     }
 
     // Pacote alpha 0.2: enrage sem limite. Velocidade +10% a cada 15 s a partir de 30 s; dano +25% a cada 15 s a

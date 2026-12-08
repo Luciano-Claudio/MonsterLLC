@@ -34,16 +34,15 @@ public class BossDrawTests
     }
 
     [Test]
-    public void DezBossesACada150Segundos()
+    public void DezBosses_1min_e_depois_a_cada_160s()
     {
         var settings = ScriptableObject.CreateInstance<RunSettings>();
-        settings.bossIntervalSeconds = 150f;
+        settings.firstBossSeconds = 60f;
+        settings.bossIntervalSeconds = 160f;
         var s = new RunSchedule(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, settings);
-        Assert.AreEqual(150f, s.BossSpawnSecond(0));
+        Assert.AreEqual(60f, s.BossSpawnSecond(0));
         Assert.AreEqual(1500f, s.BossSpawnSecond(9));
         Assert.AreEqual(1500f, s.FinalBossSecond);
-        Assert.AreEqual(1, s.SlotsDueBy(299f));
-        Assert.AreEqual(2, s.SlotsDueBy(300f));
         Object.DestroyImmediate(settings);
     }
 }
