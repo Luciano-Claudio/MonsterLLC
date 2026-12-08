@@ -307,19 +307,26 @@ public class RunSettings : ScriptableObject
         return tiers;
     }
 
+    // Pacote alpha 0.2: a partida sorteia 1 boss por tier (BossDraw). Nulo onde o tier não tem boss.
+    public List<BossDefinitionSO> DrawRunBosses(System.Func<int, int> randomBelow)
+    {
+        var picks = BossDraw.PickPerTier(BossTiers(), randomBelow);
+        var run = new List<BossDefinitionSO>(picks.Length);
+        foreach (int i in picks) run.Add(i >= 0 ? bossOrder[i] : null);
+        return run;
+    }
+
+    // Pacote alpha 0.2: bossOrder é a lista de TODOS os bosses; a partida sorteia 1 por tier.
     public string[] Validate()
     {
         var warnings = new List<string>();
-        if (bossOrder.Count != 25) warnings.Add($"A ordem dos bosses tem {bossOrder.Count} espaços (esperado 25).");
         for (int i = 0; i < bossOrder.Count; i++)
-            if (bossOrder[i] == null) warnings.Add($"Espaço {i + 1} da ordem dos bosses está vazio (esse minuto fica sem boss).");
+            if (bossOrder[i] == null) warnings.Add($"Item {i + 1} da lista de bosses está vazio.");
             else if (bossOrder[i].prefab == null || bossOrder[i].prefab.GetComponent("EnemyController") == null)
-                warnings.Add($"Espaço {i + 1} ({bossOrder[i].name}): prefab sem EnemyController (esse minuto fica sem boss).");
-        if (bossOrder.Count > 0)
-        {
-            var last = bossOrder[bossOrder.Count - 1];
-            if (last == null || last.tier != 10) warnings.Add("O último espaço tem que ser o Divine God (tier 10).");
-        }
+                warnings.Add($"Item {i + 1} ({bossOrder[i].name}): prefab sem EnemyController (nunca nasce).");
+        var tiers = BossTiers();
+        for (int t = 1; t <= BossDraw.TierCount; t++)
+            if (System.Array.IndexOf(tiers, t) < 0) warnings.Add($"Nenhum boss no tier {t} (esse espaço da partida fica sem boss).");
         return warnings.ToArray();
     }
 

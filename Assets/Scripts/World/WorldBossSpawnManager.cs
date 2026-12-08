@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Etapas 1+2 (docs/superpowers/specs/2026-11-24-etapas-1-2-run-25min-cartas-design.md, 5.2/5.3/5.6) —
-// 1 boss por minuto, na ORDEM do RunSettings (escolhida pelo usuário), via DayTimer.Schedule.
+// Pacote alpha 0.2: 1 boss por tier (sorteado em DayTimer.StartRun) a cada 2:30, via DayTimer.Schedule.
 // - Vários bosses podem estar vivos; só o Divine God (último espaço) segura o relógio em 0.
 // - Enrage: com 1 min vivo ganha velocidade, com 2 min ganha dano (e o dano continua subindo).
 // - À noite, +velocidade (RunSettings.nightSpeedMultiplier), somado ao enrage.
@@ -131,7 +131,7 @@ public class WorldBossSpawnManager : MonoBehaviour
     private void SpawnDueBosses(DayTimer timer)
     {
         var schedule = timer.Schedule;
-        var order = timer.Settings != null ? timer.Settings.bossOrder : null;
+        var order = timer.RunBosses; // pacote alpha 0.2: os 10 sorteados da partida
         int due = schedule.SlotsDueBy(timer.RunElapsed);
         while (spawnedSlots < due)
         {

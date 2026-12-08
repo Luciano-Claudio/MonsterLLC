@@ -30,6 +30,12 @@ public class DayTimer : MonoBehaviour
     public float RunElapsed { get; private set; } // segundos de run decorridos (nunca pausa com boss)
     public bool FinalBossAlive { get; set; } // setado pelo WorldBossSpawnManager
 
+    // Pacote alpha 0.2: bosses sorteados desta partida (1 por tier, em ordem) e os que ficaram de fora.
+    private System.Collections.Generic.List<BossDefinitionSO> runBosses = new();
+    private readonly System.Collections.Generic.List<BossDefinitionSO> undrawnBosses = new();
+    public System.Collections.Generic.IReadOnlyList<BossDefinitionSO> RunBosses => runBosses;
+    public System.Collections.Generic.IReadOnlyList<BossDefinitionSO> UndrawnBosses => undrawnBosses;
+
     public float ElapsedFraction01 => currentDayDuration > 0f ? Mathf.Clamp01(RunElapsed / currentDayDuration) : 0f;
 
     private void Awake() => Instance = this;
@@ -73,7 +79,13 @@ public class DayTimer : MonoBehaviour
         RunGold.Reset(); // "Total" do resumo conta só esta run
         Settings = settings;
         if (Settings == null) Settings = ScriptableObject.CreateInstance<RunSettings>(); // sem asset: padrões (sem bosses)
-        Schedule = new RunSchedule(Settings.BossTiers(), Settings);
+        // Pacote alpha 0.2: 1 boss sorteado por tier; os não sorteados viram candidatos a mini boss.
+        runBosses = Settings.DrawRunBosses(n => Random.Range(0, n));
+        undrawnBosses.Clear();
+        foreach (var b in Settings.bossOrder) if (b != null && !runBosses.Contains(b)) undrawnBosses.Add(b);
+        var tiers = new int[runBosses.Count];
+        for (int i = 0; i < tiers.Length; i++) tiers[i] = runBosses[i] != null ? runBosses[i].tier : 0;
+        Schedule = new RunSchedule(tiers, Settings);
         currentDayDuration = Settings.runSeconds;
         RunElapsed = 0f;
         timeRemaining = currentDayDuration;
