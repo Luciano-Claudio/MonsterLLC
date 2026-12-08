@@ -36,6 +36,8 @@ public static class UiStrings
     public static readonly LocString MapBonuses = new("ui.map.bonuses", "Bonus:");
     public static readonly LocString MapBonusMegaCard = new("ui.map.bonus_mega_card", "Start the run choosing 1 of 3 exclusive mega cards");
     public static readonly LocString MapBonusStatCard = new("ui.map.bonus_stat_card", "Start the run choosing a stat card");
+    public static readonly LocString MapBonusSkyCards = new("ui.map.bonus_sky_cards", "Cards fall from the sky near you. Grab one to choose a card");
+    public static readonly LocString MapDebuffSkyCardMonster = new("ui.map.debuff_sky_card_monster", "Monsters race for the card. The one that grabs it becomes a mini boss");
     public static readonly LocString MapRandomTitle = new("ui.map.random_title", "Random");
     public static readonly LocString MapRandom = new("ui.map.random", "Plays a random map. Gold earned is {0}");
     public static readonly LocString MapRandomReveal = new("ui.map.random_reveal", "Random: {0}");

@@ -53,11 +53,23 @@ public class MapCatalogTests
     }
 
     [Test]
-    public void Ashlands_has_no_modifiers_yet()
+    public void Ashlands_drops_sky_cards_and_nothing_else()
     {
         var m = MapCatalog.ModifiersOf("Ashlands");
-        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(0f, m.lootLifetime); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.IsTrue(m.skyCards);
+        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(1f, m.healMultiplier);
         Assert.IsFalse(m.alwaysNight);
+        Assert.IsFalse(MapCatalog.ModifiersOf("Heartlands").skyCards);
+        Assert.IsFalse(MapCatalog.ModifiersOf("TheVoid").skyCards);
+    }
+
+    [Test]
+    public void Ashlands_popup_has_one_bonus_and_one_debuff()
+    {
+        Assert.AreEqual(UiStrings.MapBonusSkyCards, MapCatalog.BonusLines("Ashlands")[0].text);
+        Assert.AreEqual(1, MapCatalog.BonusLines("Ashlands").Count);
+        Assert.AreEqual(UiStrings.MapDebuffSkyCardMonster, MapCatalog.DebuffLines("Ashlands")[0].text);
+        Assert.AreEqual(1, MapCatalog.DebuffLines("Ashlands").Count);
     }
 
     [Test]
