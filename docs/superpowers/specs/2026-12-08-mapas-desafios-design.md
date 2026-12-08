@@ -56,7 +56,7 @@ Ashlands + loot some em 10 s, The Void + sempre noite) **saem todas**. Cada mapa
 | Mapa | Vantagem | Preço |
 |---|---|---|
 | Heartlands | — | — |
-| Badlands | Começa a run com um "Choose a card" de 3 upgrades: 1 do ataque primário, 1 do Shift, 1 da Ultimate | Monstros e bosses com +50% de vida |
+| Badlands | Começa a run escolhendo 1 de 3 cartas mega exclusivas do mapa (primário, Shift ou Ultimate do herói) | Monstros e bosses com +50% de vida |
 | Dreadwood | Começa a run com um "Choose a card" de 3 cartas de stats | Cura pela metade; monstros e bosses +25% mais rápidos |
 | Ashlands | Cartas caem do céu perto do jogador; pegar = ganha uma escolha de cartas | Se um monstro pegar a carta, ele vira mini boss |
 | The Void | Eventos aleatórios bons | Eventos aleatórios ruins; sempre noite |
@@ -73,9 +73,21 @@ Ashlands + loot some em 10 s, The Void + sempre noite) **saem todas**. Cada mapa
 ### Badlands e Dreadwood — "Choose a card" no começo
 
 - Abre logo depois da escolha da especialização (*minha decisão*), usando a tela de cartas que já existe.
-- Badlands: 3 cartas de **Upgrade**, uma de cada habilidade (Primary, Shift, Ultimate). Se faltar upgrade de alguma
-  habilidade para o herói, completa com outro upgrade qualquer do herói (*minha decisão*).
 - Dreadwood: 3 cartas de **Stat** do pool normal do herói.
+- Badlands (pedido do usuário): **9 cartas mega novas**, 3 por herói da alpha (uma por habilidade). A tela mostra
+  sempre as 3 do herói da run; o jogador escolhe 1. Essas cartas só existem no Badlands, nunca aparecem em outra
+  oferta, têm nível único (maxLevel 1) e somam por cima dos upgrades normais.
+- Cada carta mega junta **vários bônus** — novidade no sistema de cartas (hoje 1 carta = 1 `CardStat`). Usam só
+  bônus que já funcionam para o herói:
+
+| Herói | Primário | Shift | Ultimate |
+|---|---|---|---|
+| Barbarian | +50% dano, -40% recarga, +30% tamanho | +50% dano, -40% recarga, +30% vel. da animação, +30% tamanho | +50% dano, -40% recarga, +30% área, +2 projéteis, +30% tamanho |
+| Ranger | +50% dano, -40% recarga, +30% área, +2 flechas | -40% recarga, +30% vel. da animação | +50% dano, -40% recarga, +30% área |
+| Mage | +50% dano, -40% recarga, +30% área, +1 animação de chama | -40% recarga, +30% vel. da animação | +50% dano, -40% recarga, +30% área |
+
+  Tamanho do Barbarian = o mesmo bônus da carta `barbarian_size` (pedido do usuário: todas as 3 dão tamanho).
+  Se o Shift do Barbarian não causa dano, o "+50% dano" dele sai. Nomes e ícones das 9 cartas: a definir com o usuário.
 - É uma escolha a mais; não muda as outras escolhas da run.
 
 ### Ashlands — cartas caindo do céu
