@@ -1,0 +1,94 @@
+using UnityEngine;
+
+// The Void (entrega 3 dos mapas-desafio, docs/superpowers/specs/2026-12-08-mapas-desafios-design.md): um evento
+// aleatório a cada 60 s. Bom 45% / ruim 45% / curinga 10%; nunca o mesmo duas vezes seguidas. Nos 5 s finais o texto
+// The_Void_Timer_Event conta 5..1 (pedido do usuário) e depois mostra o nome do evento.
+public enum VoidEvent // só acrescentar no fim
+{
+    Freeze, Clear, UltimateCharge, Magnet, SkyChest, Fury, FreeShift, DoubleGold, Feast, Shrink,
+    DoubleBoss, Swift, Giants, NoHeal, Promotion, Regen, Meteors,
+    Teleport, Roulette,
+}
+
+public enum VoidEventKind { Good, Bad, Wild }
+
+public static class VoidEventRules
+{
+    public const float Interval = 60f;
+    public const float CountdownSeconds = 5f;
+    public const float NameSeconds = 2f;
+
+    private const float GoodChance = 0.45f, BadChance = 0.45f;
+
+    private static readonly VoidEvent[] Good = { VoidEvent.Freeze, VoidEvent.Clear, VoidEvent.UltimateCharge, VoidEvent.Magnet,
+        VoidEvent.SkyChest, VoidEvent.Fury, VoidEvent.FreeShift, VoidEvent.DoubleGold, VoidEvent.Feast, VoidEvent.Shrink };
+    private static readonly VoidEvent[] Bad = { VoidEvent.DoubleBoss, VoidEvent.Swift, VoidEvent.Giants, VoidEvent.NoHeal,
+        VoidEvent.Promotion, VoidEvent.Regen, VoidEvent.Meteors };
+    private static readonly VoidEvent[] Wild = { VoidEvent.Teleport, VoidEvent.Roulette };
+
+    public static VoidEventKind KindOf(VoidEvent e) =>
+        System.Array.IndexOf(Good, e) >= 0 ? VoidEventKind.Good : System.Array.IndexOf(Bad, e) >= 0 ? VoidEventKind.Bad : VoidEventKind.Wild;
+
+    // Chuva de meteoros fica fora do sorteio até existir o desenho do meteoro (o spec manda perguntar ao usuário).
+    public static bool Enabled(VoidEvent e) => e != VoidEvent.Meteors;
+
+    public static float DurationOf(VoidEvent e) => e switch
+    {
+        VoidEvent.Freeze => 5f,
+        VoidEvent.Fury => 15f,
+        VoidEvent.FreeShift => 10f,
+        VoidEvent.DoubleGold => 30f,
+        VoidEvent.Shrink => 20f,
+        VoidEvent.Swift => 20f,
+        VoidEvent.Giants => 20f,
+        VoidEvent.NoHeal => 15f,
+        VoidEvent.Regen => 20f,
+        VoidEvent.Clear => 10f,      // tempo para todos voltarem
+        VoidEvent.DoubleBoss => 10f, // intervalo até o 2º boss
+        _ => 0f,
+    };
+
+    // kind01/pick01 em [0,1) — quem chama passa Random.value.
+    public static VoidEvent Pick(VoidEvent? last, float kind01, float pick01)
+    {
+        var group = kind01 < GoodChance ? Good : kind01 < GoodChance + BadChance ? Bad : Wild;
+        int count = 0;
+        for (int i = 0; i < group.Length; i++) if (Allowed(group[i], last)) count++;
+        int target = Mathf.Clamp(Mathf.FloorToInt(pick01 * count), 0, count - 1);
+        for (int i = 0; i < group.Length; i++)
+        {
+            if (!Allowed(group[i], last)) continue;
+            if (target-- == 0) return group[i];
+        }
+        return group[0];
+    }
+
+    private static bool Allowed(VoidEvent e, VoidEvent? last) => Enabled(e) && (!last.HasValue || last.Value != e);
+
+    // 5..1 nos 5 s finais; 0 fora da contagem.
+    public static int CountdownNumber(float secondsToEvent) =>
+        secondsToEvent > 0f && secondsToEvent <= CountdownSeconds ? Mathf.CeilToInt(secondsToEvent) : 0;
+
+    public static LocString NameOf(VoidEvent e) => e switch
+    {
+        VoidEvent.Freeze => UiStrings.VoidFreeze,
+        VoidEvent.Clear => UiStrings.VoidClear,
+        VoidEvent.UltimateCharge => UiStrings.VoidUltimateCharge,
+        VoidEvent.Magnet => UiStrings.VoidMagnet,
+        VoidEvent.SkyChest => UiStrings.VoidSkyChest,
+        VoidEvent.Fury => UiStrings.VoidFury,
+        VoidEvent.FreeShift => UiStrings.VoidFreeShift,
+        VoidEvent.DoubleGold => UiStrings.VoidDoubleGold,
+        VoidEvent.Feast => UiStrings.VoidFeast,
+        VoidEvent.Shrink => UiStrings.VoidShrink,
+        VoidEvent.DoubleBoss => UiStrings.VoidDoubleBoss,
+        VoidEvent.Swift => UiStrings.VoidSwift,
+        VoidEvent.Giants => UiStrings.VoidGiants,
+        VoidEvent.NoHeal => UiStrings.VoidNoHeal,
+        VoidEvent.Promotion => UiStrings.VoidPromotion,
+        VoidEvent.Regen => UiStrings.VoidRegen,
+        VoidEvent.Meteors => UiStrings.VoidMeteors,
+        VoidEvent.Teleport => UiStrings.VoidTeleport,
+        _ => UiStrings.VoidRoulette,
+    };
+}

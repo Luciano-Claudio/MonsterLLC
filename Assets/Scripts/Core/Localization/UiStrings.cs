@@ -36,6 +36,27 @@ public static class UiStrings
     public static readonly LocString MapBonuses = new("ui.map.bonuses", "Bonus:");
     public static readonly LocString MapBonusMegaCard = new("ui.map.bonus_mega_card", "Start the run choosing 1 of 3 exclusive mega cards");
     public static readonly LocString MapBonusStatCard = new("ui.map.bonus_stat_card", "Start the run choosing a stat card");
+    // The Void (entrega 3): nomes dos eventos, mostrados no The_Void_Timer_Event depois da contagem.
+    public static readonly LocString VoidFreeze = new("ui.void.freeze", "Freeze");
+    public static readonly LocString VoidClear = new("ui.void.clear", "Clear");
+    public static readonly LocString VoidUltimateCharge = new("ui.void.ultimate_charge", "Ultimate Charged");
+    public static readonly LocString VoidMagnet = new("ui.void.magnet", "Magnet");
+    public static readonly LocString VoidSkyChest = new("ui.void.sky_chest", "Sky Chest");
+    public static readonly LocString VoidFury = new("ui.void.fury", "Fury");
+    public static readonly LocString VoidFreeShift = new("ui.void.free_shift", "Free Shift");
+    public static readonly LocString VoidDoubleGold = new("ui.void.double_gold", "Double Gold");
+    public static readonly LocString VoidFeast = new("ui.void.feast", "Feast");
+    public static readonly LocString VoidShrink = new("ui.void.shrink", "Shrink");
+    public static readonly LocString VoidDoubleBoss = new("ui.void.double_boss", "Double Boss");
+    public static readonly LocString VoidSwift = new("ui.void.swift", "Swift");
+    public static readonly LocString VoidGiants = new("ui.void.giants", "Giants");
+    public static readonly LocString VoidNoHeal = new("ui.void.no_heal", "No Healing");
+    public static readonly LocString VoidPromotion = new("ui.void.promotion", "Promotion");
+    public static readonly LocString VoidRegen = new("ui.void.regen", "Regeneration");
+    public static readonly LocString VoidMeteors = new("ui.void.meteors", "Meteor Shower");
+    public static readonly LocString VoidTeleport = new("ui.void.teleport", "Teleport");
+    public static readonly LocString VoidRoulette = new("ui.void.roulette", "Roulette");
+    public static readonly LocString VoidRouletteCard = new("ui.void.roulette_card", "Roulette: {0}");
     public static readonly LocString MapBonusVoidEvents = new("ui.map.bonus_void_events", "Every 60 s a random event happens. Some help you");
     public static readonly LocString MapDebuffVoidEvents = new("ui.map.debuff_void_events", "Others make the run harder");
     public static readonly LocString MapBonusSkyCards = new("ui.map.bonus_sky_cards", "Cards fall from the sky near you. Grab one to choose a card");
