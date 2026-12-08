@@ -314,8 +314,12 @@ public class WorldPopulationManager : MonoBehaviour
         var schedule = Schedule;
         if (schedule == null) return 1;
         int n = schedule.TierShares(RunSeconds, out int tierA, out float shareA, out int tierB);
-        return n == 1 || Random.value < shareA ? tierA : tierB;
+        // Adendo alpha 0.2: boss vivo de tier que o cronograma já deixou pra trás divide a horda (HordeTierRules).
+        if (WorldBossSpawnManager.Instance != null) WorldBossSpawnManager.Instance.CollectAliveBossTiers(aliveBossTiers);
+        else aliveBossTiers.Clear();
+        return HordeTierRules.Roll(n, tierA, shareA, tierB, aliveBossTiers, Random.value);
     }
+    private readonly List<int> aliveBossTiers = new(4);
 
     // Mini bosses (etapas 1+2): 1 por intervalo entre bosses (RunSettings: 15-45 s depois do boss),
     // sozinho e sem aviso, sorteado entre os do tier atual da run ou abaixo, sem repetir o último. No máximo 2 vivos (pacote alpha 0.2): com 2, o próximo espera. Sem lugar fora da

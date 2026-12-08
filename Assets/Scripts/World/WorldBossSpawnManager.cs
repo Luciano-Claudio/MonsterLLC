@@ -37,6 +37,17 @@ public class WorldBossSpawnManager : MonoBehaviour
     private bool finalBossKilledFired;
     public int BossesKilled { get; private set; }
 
+    // Adendo alpha 0.2: tiers dos bosses vivos (sem mini boss), pra horda se dividir entre eles (HordeTierRules).
+    public void CollectAliveBossTiers(List<int> into)
+    {
+        into.Clear();
+        for (int i = 0; i < aliveBosses.Count; i++)
+        {
+            var b = aliveBosses[i];
+            if (b != null && !b.IsDead && b.IsBoss && b.Tier >= 1) into.Add(b.Tier);
+        }
+    }
+
     // Maior tempo vivo entre os bosses vivos (telemetria do enrage). Lido 1x por segundo.
     public float MaxBossAliveSeconds
     {
