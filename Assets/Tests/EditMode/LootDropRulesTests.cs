@@ -45,4 +45,26 @@ public class LootDropRulesTests
         Assert.AreEqual(0.05f, LootDropRules.MeatChance(false), 1e-6f);
         Assert.AreEqual(0.05f, LootDropRules.MeatChance(true), 1e-6f);
     }
+
+    // Pacote alpha 0.2 (Task 7): Ímã 0,05% e Congelar 0,01% por monstro morto; congelar 5 s (boss 2,5 s).
+    [Test]
+    public void Ima_sai_abaixo_de_0_05_por_cento()
+    {
+        Assert.IsTrue(LootDropRules.RollsMagnet(0.0004));
+        Assert.IsFalse(LootDropRules.RollsMagnet(0.0005));
+    }
+
+    [Test]
+    public void Congelar_sai_abaixo_de_0_01_por_cento()
+    {
+        Assert.IsTrue(LootDropRules.RollsFreeze(0.00009));
+        Assert.IsFalse(LootDropRules.RollsFreeze(0.0001));
+    }
+
+    [Test]
+    public void Congelar_dura_5s_e_metade_no_boss()
+    {
+        Assert.AreEqual(5f, LootDropRules.FreezeSeconds(false), 1e-6f);
+        Assert.AreEqual(2.5f, LootDropRules.FreezeSeconds(true), 1e-6f);
+    }
 }

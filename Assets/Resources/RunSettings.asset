@@ -72,6 +72,11 @@ MonoBehaviour:
   meatChanceCommon: 0.05
   meatChanceBoss: 0.05
   meatHeal: 4
+  magnetPrefab: {fileID: 6498859775732467430, guid: 908ddd3e4acc1734192429a496dc469b, type: 3}
+  magnetDropChance: 0.0005
+  freezePrefab: {fileID: 6787717837505824132, guid: 4c388752f701f71449e1f753557cf0f5, type: 3}
+  freezeDropChance: 0.0001
+  freezeSeconds: 5
   meatScale: 1
   gemScale: 0.5
   maxGems: 400

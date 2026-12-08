@@ -1904,6 +1904,11 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // Meat: cura ao coletar — 1% em monstro comum, 5% em mini boss/boss.
         if (Random.value < LootDropRules.MeatChance(bossOrMini, settings.meatChanceCommon, settings.meatChanceBoss))
             pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.Meat, 1);
+        // Pacote alpha 0.2: Ímã (0,05%) e Congelar (0,01%), de qualquer monstro.
+        if (LootDropRules.RollsMagnet(Random.value, settings.magnetDropChance))
+            pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.Magnet, 1);
+        if (LootDropRules.RollsFreeze(Random.value, settings.freezeDropChance))
+            pool.SpawnLoot(origin + Random.insideUnitCircle * 0.4f, LootKind.Freeze, 1);
     }
 
     private void DropLoot()

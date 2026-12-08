@@ -67,6 +67,13 @@ public class RunSettings : ScriptableObject
     [Range(0f, 1f)] public float meatChanceCommon = 0.05f; // 🔢 5% em monstro comum (era 1% — amigos 2026-12-07)
     [Range(0f, 1f)] public float meatChanceBoss = 0.05f; // 🔢 5% em mini boss/boss
     public float meatHeal = 4f; // 🔢
+    [Tooltip("Pacote alpha 0.2 — Ímã: ao coletar, puxa todo o loot do chão. Sai de qualquer monstro.")]
+    public GameObject magnetPrefab;
+    [Range(0f, 1f)] public float magnetDropChance = 0.0005f; // 🔢 0,05%
+    [Tooltip("Pacote alpha 0.2 — Congelar: ao coletar, congela todos os monstros (boss pela metade do tempo).")]
+    public GameObject freezePrefab;
+    [Range(0f, 1f)] public float freezeDropChance = 0.0001f; // 🔢 0,01%
+    public float freezeSeconds = 5f; // 🔢
     [Tooltip("Tamanho do Meat no chão. Os outros loots usam gemScale; o Meat fica no tamanho do prefab (1).")]
     public float meatScale = 1f; // 🔢
     public float gemScale = 0.5f; // 🔢

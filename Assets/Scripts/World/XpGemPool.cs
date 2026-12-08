@@ -113,7 +113,9 @@ public class XpGemPool : MonoBehaviour
         if (gem.renderer != null) gem.renderer.enabled = true;
         gem.transform.position = position;
         // Meat no tamanho próprio (pedido do usuário 2026-12-07: com gemScale 0,5 ficava pequeno demais).
-        gem.transform.localScale = Vector3.one * (kind == LootKind.Meat ? Settings.meatScale : Settings.gemScale);
+        // Ímã e Congelar (alpha 0.2) também no tamanho do Meat: raros, precisam aparecer no chão.
+        bool big = kind == LootKind.Meat || kind == LootKind.Magnet || kind == LootKind.Freeze;
+        gem.transform.localScale = Vector3.one * (big ? Settings.meatScale : Settings.gemScale);
         gem.go.SetActive(true);
         active.Add(gem);
     }
@@ -149,6 +151,8 @@ public class XpGemPool : MonoBehaviour
         LootKind.StatItem => Settings.statItemPrefab,
         LootKind.RerollDice => Settings.rerollDicePrefab,
         LootKind.Meat => Settings.meatPrefab,
+        LootKind.Magnet => Settings.magnetPrefab,
+        LootKind.Freeze => Settings.freezePrefab,
         _ => Settings.gemPrefab,
     };
 
@@ -159,7 +163,10 @@ public class XpGemPool : MonoBehaviour
         {
             var instance = Instantiate(prefab, transform, false);
             instance.name = kind == LootKind.Xp ? "XpGem" : kind == LootKind.Gold ? "GoldCoin" : kind.ToString();
-            return new Gem { go = instance, transform = instance.transform, renderer = instance.GetComponentInChildren<SpriteRenderer>(), kind = kind };
+            var sr = instance.GetComponentInChildren<SpriteRenderer>();
+            // Raros (alpha 0.2): contorno dourado piscando, o mesmo do mini boss, pra se destacarem no chão.
+            if (sr != null && (kind == LootKind.Magnet || kind == LootKind.Freeze)) SpriteOutline.Apply(sr, OutlineKind.MiniBoss);
+            return new Gem { go = instance, transform = instance.transform, renderer = sr, kind = kind };
         }
 
         if (!renderInfoLoaded)
@@ -205,6 +212,32 @@ public class XpGemPool : MonoBehaviour
             case LootKind.StatItem: GameEvents.StatItemCollected(); break;
             case LootKind.RerollDice: GameEvents.RerollDiceCollected(); break;
             case LootKind.Meat: HeroController.Instance?.HealFromPickup(RunSettings.Current.meatHeal); break;
+            case LootKind.Magnet: Sfx.Play(SoundId.StatItem); Instance?.CollectAll(); break;
+            case LootKind.Freeze: Sfx.Play(SoundId.Frost); FreezeAllEnemies(RunSettings.Current.freezeSeconds); break;
+        }
+    }
+
+    // Ímã (alpha 0.2): todo loot do chão entra no ímã e voa até o herói (mesmo caminho do ímã normal).
+    public void CollectAll()
+    {
+        for (int i = 0; i < active.Count; i++)
+        {
+            active[i].attracted = true;
+            if (active[i].renderer != null) active[i].renderer.enabled = true;
+        }
+    }
+
+    // Congelar (alpha 0.2): Ice em todo monstro vivo — comuns e mini bosses o tempo cheio, boss a metade.
+    // A imunidade a controle do boss/mini boss continua valendo (pode recusar se ele já levou 3 controles).
+    private static void FreezeAllEnemies(float seconds)
+    {
+        var enemies = FindObjectsByType<EnemyController>(FindObjectsSortMode.None);
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            var e = enemies[i];
+            if (e == null || e.IsDead) continue;
+            var status = e.GetComponent<StatusEffectController>();
+            if (status != null) status.ApplyStatusEffect(StatusEffectType.Ice, LootDropRules.FreezeSeconds(e.IsBoss, seconds), 0f);
         }
     }
 

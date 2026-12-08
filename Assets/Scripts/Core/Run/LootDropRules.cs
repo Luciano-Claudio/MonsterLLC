@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Tipos de loot do chão (XpGemPool).
-public enum LootKind { Xp, Gold, GoldBag, StatItem, RerollDice, Meat }
+public enum LootKind { Xp, Gold, GoldBag, StatItem, RerollDice, Meat, Magnet, Freeze } // só acrescentar no fim
 
 // Loja permanente (docs/superpowers/specs/2026-11-26-loja-permanente-design.md) — chances dos loots novos.
 // Stat Item (só boss): 10% + 10% por nível de Luck (até 50%). Reroll_Dice: 1% em monstro comum e 5% em
@@ -22,4 +22,10 @@ public static class LootDropRules
 
     public static float DiceChance(bool bossOrMiniBoss, int luck, float commonChance = 0.01f, float bossChance = 0.05f, float perLuck = 0.25f) =>
         Mathf.Clamp01((bossOrMiniBoss ? bossChance : commonChance) * (1f + perLuck * Mathf.Max(0, luck)));
+
+    // Pacote alpha 0.2 (Task 7): itens raros de qualquer monstro. Ímã (0,05%) puxa todo loot do chão; Congelar
+    // (0,01%) congela todos os monstros — 5 s, metade no boss. Comparação em float, como RollsExtraReward.
+    public static bool RollsMagnet(double roll, float chance = 0.0005f) => (float)roll < chance;
+    public static bool RollsFreeze(double roll, float chance = 0.0001f) => (float)roll < chance;
+    public static float FreezeSeconds(bool isBoss, float seconds = 5f) => isBoss ? seconds * 0.5f : seconds;
 }
