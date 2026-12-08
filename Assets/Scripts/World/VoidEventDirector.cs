@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -15,6 +16,21 @@ public class VoidEventDirector : MonoBehaviour
     private const int PromotionCount = 3;
     private const float TeleportMin = 15f, TeleportMax = 30f;
     private const float RegenPerSecond = 0.02f;
+    private const float ShrinkScale = 0.5f, GiantScale = 1.5f, SizeRescanEvery = 0.5f;
+    private const float ClearReturnMin = 14f, ClearReturnMax = 20f;
+
+    // Encolher/Gigantes: escala original de cada monstro tocado (nunca acumula) e se a vida está pela metade.
+    private class Sized { public Vector3 scale; public bool halved; }
+    private readonly Dictionary<EnemyController, Sized> sized = new();
+    private float sizeRescan;
+
+    // Limpeza: desativados (continuam contando como vivos — nada nasce no lugar) e voltam um a um.
+    private readonly List<EnemyController> cleared = new();
+    private float clearTimer, clearStep;
+
+    // Boss duplo: o 1º agora, o 2º VoidEventRules.DurationOf(DoubleBoss) s depois (tenta de novo sem posição).
+    private BossDefinitionSO pendingBoss, secondBoss;
+    private float secondBossIn;
 
     private float elapsed, nameRemaining, regenTimer;
     private VoidEvent? last;
@@ -35,7 +51,14 @@ public class VoidEventDirector : MonoBehaviour
     private static void HandleRunStart()
     {
         var existing = FindAnyObjectByType<VoidEventDirector>();
-        if (!MapRun.Modifiers.randomEvents) { if (existing != null) Destroy(existing.gameObject); return; }
+        if (!MapRun.Modifiers.randomEvents)
+        {
+            if (existing != null) Destroy(existing.gameObject);
+            // O texto do usuário fica ativo na cena (com "100" de exemplo): fora do The Void ele nunca aparece.
+            var timerText = FindTimerText();
+            if (timerText != null) timerText.gameObject.SetActive(false);
+            return;
+        }
         if (existing != null) { existing.ResetClock(); return; }
         new GameObject("VoidEventDirector").AddComponent<VoidEventDirector>();
     }
@@ -73,6 +96,9 @@ public class VoidEventDirector : MonoBehaviour
         float dt = Time.deltaTime;
         VoidEventState.Tick(dt);
         TickRegen(dt);
+        TickSize(dt);
+        TickClear(dt);
+        TickDoubleBoss(dt);
 
         if (nameRemaining > 0f)
         {
@@ -151,6 +177,20 @@ public class VoidEventDirector : MonoBehaviour
             case VoidEvent.Regen:
                 VoidEventState.Start(e, VoidEventRules.DurationOf(e));
                 break;
+            case VoidEvent.Shrink:
+            case VoidEvent.Giants:
+                VoidEventState.Start(e, VoidEventRules.DurationOf(e));
+                sizeRescan = 0f;
+                break;
+            case VoidEvent.Clear:
+                ClearScreen();
+                break;
+            case VoidEvent.SkyChest:
+                DropChest(hero);
+                break;
+            case VoidEvent.DoubleBoss:
+                StartDoubleBoss();
+                break;
             case VoidEvent.Promotion:
                 Promote(hero, wpm);
                 break;
@@ -181,6 +221,119 @@ public class VoidEventDirector : MonoBehaviour
             if (enemy == null || enemy.IsDead) continue;
             enemy.stats.health = Mathf.Min(enemy.stats.maxHealth, enemy.stats.health + enemy.stats.maxHealth * RegenPerSecond);
         }
+    }
+
+    // Encolher/Gigantes: comuns e mini bosses vivos (e os que nascerem durante) — bosses ficam de fora. A escala é
+    // sempre original × fator dos efeitos ativos; sem efeito, tudo volta ao normal.
+    private void TickSize(float dt)
+    {
+        bool shrink = VoidEventState.Active(VoidEvent.Shrink), giants = VoidEventState.Active(VoidEvent.Giants);
+        if (!shrink && !giants)
+        {
+            if (sized.Count > 0) RestoreSizes();
+            return;
+        }
+        sizeRescan -= dt;
+        if (sizeRescan > 0f) return;
+        sizeRescan = SizeRescanEvery;
+        float factor = (shrink ? ShrinkScale : 1f) * (giants ? GiantScale : 1f);
+        foreach (var enemy in FindObjectsByType<EnemyController>(FindObjectsSortMode.None))
+        {
+            if (enemy == null || enemy.IsDead || enemy.IsBoss) continue;
+            if (!sized.TryGetValue(enemy, out var s)) sized[enemy] = s = new Sized { scale = enemy.transform.localScale };
+            enemy.transform.localScale = s.scale * factor;
+            SetHalved(enemy, s, shrink);
+        }
+    }
+
+    private void RestoreSizes()
+    {
+        foreach (var kv in sized)
+        {
+            if (kv.Key == null) continue;
+            kv.Key.transform.localScale = kv.Value.scale;
+            SetHalved(kv.Key, kv.Value, false);
+        }
+        sized.Clear();
+    }
+
+    private static void SetHalved(EnemyController enemy, Sized s, bool want)
+    {
+        if (s.halved == want || enemy.IsDead) return;
+        float f = want ? ShrinkScale : 1f / ShrinkScale;
+        enemy.stats.maxHealth *= f;
+        enemy.stats.health = Mathf.Max(1f, enemy.stats.health * f);
+        s.halved = want;
+    }
+
+    // Limpeza: os comuns visíveis somem (desativados, nunca deletados) e voltam um a um em 10 s, fora da tela.
+    private void ClearScreen()
+    {
+        var wpm = WorldPopulationManager.Instance;
+        if (wpm == null) return;
+        var list = wpm.AliveCommons;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var c = list[i];
+            if (c == null || c.IsDead || c.IsBoss || c.IsMiniBoss || !c.gameObject.activeInHierarchy || !c.IsOnScreen) continue;
+            c.gameObject.SetActive(false);
+            cleared.Add(c);
+        }
+        clearTimer = 0f;
+        clearStep = cleared.Count > 0 ? VoidEventRules.DurationOf(VoidEvent.Clear) / cleared.Count : 0f;
+    }
+
+    private void TickClear(float dt)
+    {
+        if (cleared.Count == 0) return;
+        clearTimer += dt;
+        var hero = HeroController.Instance;
+        while (cleared.Count > 0 && clearTimer >= clearStep)
+        {
+            clearTimer -= clearStep;
+            var c = cleared[0];
+            cleared.RemoveAt(0);
+            if (c == null) continue; // apagado no meio tempo (amanhecer/fim da run)
+            if (hero != null && WorldSpawnUtility.TryGetSpawnPosition(hero.transform.position, ClearReturnMin, ClearReturnMax, 0f, 10,
+                    out Vector3 pos, preferOutsideCameraView: true))
+                c.transform.position = pos;
+            c.gameObject.SetActive(true);
+            c.ForceImmediateAggro();
+        }
+    }
+
+    private static void DropChest(HeroController hero)
+    {
+        var chests = WorldChestSpawnManager.Instance;
+        if (hero == null || chests == null || chests.chestPrefab == null) return;
+        if (WorldSpawnUtility.TryGetSpawnPosition(hero.transform.position, SkyCardRules.MinDropDistance, SkyCardRules.MaxDropDistance, 0f, 20, out Vector3 pos))
+            SkyCard.SpawnChest(pos, chests.chestPrefab);
+    }
+
+    // Boss duplo: tier atual da mistura da run (o final, tier 10, nunca entra).
+    private void StartDoubleBoss()
+    {
+        var settings = RunSettings.Current;
+        var timer = DayTimer.Instance;
+        if (settings == null || settings.bossOrder == null || timer == null || timer.Schedule == null) return;
+        timer.Schedule.TierShares(timer.RunElapsed, out int tier, out _, out _);
+        tier = Mathf.Clamp(tier, 1, 9);
+        var tiers = new List<int>(settings.bossOrder.Count);
+        foreach (var b in settings.bossOrder) tiers.Add(b != null && b.prefab != null ? b.tier : 0);
+        VoidEventRules.PickDoubleBoss(tiers, tier, Random.value, Random.value, out int a, out int second);
+        pendingBoss = a >= 0 ? settings.bossOrder[a] : null;
+        secondBoss = second >= 0 ? settings.bossOrder[second] : null;
+        secondBossIn = VoidEventRules.DurationOf(VoidEvent.DoubleBoss);
+    }
+
+    private void TickDoubleBoss(float dt)
+    {
+        var bosses = WorldBossSpawnManager.Instance;
+        if (bosses == null) return;
+        if (pendingBoss != null && bosses.SpawnExtraBoss(pendingBoss) != null) pendingBoss = null;
+        if (secondBoss == null || pendingBoss != null) return;
+        secondBossIn -= dt;
+        if (secondBossIn <= 0f && bosses.SpawnExtraBoss(secondBoss) != null) secondBoss = null;
     }
 
     private static void Promote(HeroController hero, WorldPopulationManager wpm)

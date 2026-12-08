@@ -213,6 +213,17 @@ public class WorldBossSpawnManager : MonoBehaviour
         return true;
     }
 
+    // The Void (evento Boss duplo): boss fora do cronograma, com a mesma chegada (posição, fumaça, Boss Sign). null =
+    // sem posição agora (quem chama tenta de novo).
+    public EnemyController SpawnExtraBoss(BossDefinitionSO definition)
+    {
+        if (definition == null || definition.prefab == null || player == null) return null;
+        if (definition.prefab.GetComponent<EnemyController>() == null) return null;
+        var spawned = SpawnBoss(definition);
+        if (spawned != null) GameEvents.BossGroupSpawned(new[] { spawned.transform });
+        return spawned;
+    }
+
     private EnemyController SpawnBoss(BossDefinitionSO definition)
     {
         float minDistanceFromOrigin = worldSettings.safeZoneRadius + bossSettings.spawnSafetyPadding;

@@ -73,4 +73,19 @@ public class VoidEventRulesTests
         foreach (var e in All) Assert.IsFalse(string.IsNullOrEmpty(VoidEventRules.NameOf(e).Key), e.ToString());
         Assert.AreEqual("ui.void.teleport", VoidEventRules.NameOf(VoidEvent.Teleport).Key);
     }
+
+    // Boss duplo: 2 bosses do tier atual; se o tier só tiver 1, o 2º é do tier anterior.
+    [Test]
+    public void Double_boss_falls_back_to_previous_tier()
+    {
+        var tiers = new[] { 1, 2, 2, 3, 4, 4 };
+        VoidEventRules.PickDoubleBoss(tiers, 2, 0f, 0.99f, out int a, out int b);
+        Assert.AreEqual(2, tiers[a]); Assert.AreEqual(2, tiers[b]); Assert.AreNotEqual(a, b);
+        VoidEventRules.PickDoubleBoss(tiers, 3, 0.5f, 0.5f, out a, out b);
+        Assert.AreEqual(3, a); Assert.AreEqual(2, tiers[b]);
+        VoidEventRules.PickDoubleBoss(tiers, 1, 0.5f, 0.5f, out a, out b);
+        Assert.AreEqual(0, a); Assert.AreEqual(-1, b); // tier 1 sozinho e sem tier 0: um boss só
+        VoidEventRules.PickDoubleBoss(tiers, 7, 0.5f, 0.5f, out a, out b);
+        Assert.AreEqual(-1, a); Assert.AreEqual(-1, b);
+    }
 }

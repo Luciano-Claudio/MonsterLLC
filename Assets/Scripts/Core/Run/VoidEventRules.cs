@@ -65,6 +65,26 @@ public static class VoidEventRules
 
     private static bool Allowed(VoidEvent e, VoidEvent? last) => Enabled(e) && (!last.HasValue || last.Value != e);
 
+    // Boss duplo: índices (na lista de tiers dos bosses) do 1º e do 2º boss. Os dois do tier atual; se o tier só tiver 1,
+    // o 2º é do tier anterior. -1 = nenhum.
+    public static void PickDoubleBoss(System.Collections.Generic.IReadOnlyList<int> tiers, int tier, float r1, float r2, out int a, out int b)
+    {
+        a = PickOfTier(tiers, tier, r1, -1);
+        b = a < 0 ? -1 : PickOfTier(tiers, tier, r2, a);
+        if (a >= 0 && b < 0) b = PickOfTier(tiers, tier - 1, r2, -1);
+    }
+
+    private static int PickOfTier(System.Collections.Generic.IReadOnlyList<int> tiers, int tier, float r01, int exclude)
+    {
+        int count = 0;
+        for (int i = 0; i < tiers.Count; i++) if (tiers[i] == tier && i != exclude) count++;
+        if (count == 0) return -1;
+        int target = Mathf.Clamp(Mathf.FloorToInt(r01 * count), 0, count - 1);
+        for (int i = 0; i < tiers.Count; i++)
+            if (tiers[i] == tier && i != exclude && target-- == 0) return i;
+        return -1;
+    }
+
     // 5..1 nos 5 s finais; 0 fora da contagem.
     public static int CountdownNumber(float secondsToEvent) =>
         secondsToEvent > 0f && secondsToEvent <= CountdownSeconds ? Mathf.CeilToInt(secondsToEvent) : 0;

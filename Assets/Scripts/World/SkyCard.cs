@@ -18,6 +18,7 @@ public class SkyCard : MonoBehaviour
     private SpriteRenderer shadow, ring, card;
     private Sprite[] frames;
     private bool finished;
+    private GameObject chestPrefab; // The Void (Baú do céu): cai um baú em vez da carta; sem corrida
     private readonly List<EnemyController> lured = new(SkyCardRules.MaxLured);
     private readonly List<EnemyController> candidates = new(64);
     private readonly List<Vector2> positions = new(64);
@@ -28,6 +29,17 @@ public class SkyCard : MonoBehaviour
         var go = new GameObject("SkyCard");
         go.transform.position = position;
         var sc = go.AddComponent<SkyCard>();
+        sc.Build();
+        return sc;
+    }
+
+    // The Void, evento Baú do céu: mesma sombra/anel/queda; ao tocar o chão vira o baú de verdade.
+    public static SkyCard SpawnChest(Vector3 position, GameObject chestPrefab)
+    {
+        var go = new GameObject("SkyChest");
+        go.transform.position = position;
+        var sc = go.AddComponent<SkyCard>();
+        sc.chestPrefab = chestPrefab;
         sc.Build();
         return sc;
     }
@@ -43,6 +55,13 @@ public class SkyCard : MonoBehaviour
         card = MakeRenderer("Card", frames.Length > 0 ? frames[0] : null, 0);
         card.transform.localScale = Vector3.one * (settings != null ? settings.cardScale : 1f);
         card.enabled = false;
+        if (chestPrefab != null)
+        {
+            var chestRenderer = chestPrefab.GetComponentInChildren<SpriteRenderer>();
+            frames = chestRenderer != null && chestRenderer.sprite != null ? new[] { chestRenderer.sprite } : System.Array.Empty<Sprite>();
+            card.sprite = frames.Length > 0 ? frames[0] : null;
+            card.transform.localScale = Vector3.one;
+        }
         var light = FireLight.Attach(transform, 2f, 0.5f, Gold);
         light.On = true;
         ApplyVisuals();
@@ -67,6 +86,16 @@ public class SkyCard : MonoBehaviour
         if (phase == SkyCardPhase.Gone) { Finish(); return; }
 
         ApplyVisuals();
+
+        if (chestPrefab != null)
+        {
+            if (phase == SkyCardPhase.Landed)
+            {
+                Instantiate(chestPrefab, transform.position, Quaternion.identity);
+                Finish();
+            }
+            return;
+        }
 
         if (SkyCardRules.LuresAt(phase))
         {
