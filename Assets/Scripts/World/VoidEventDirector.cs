@@ -14,7 +14,7 @@ public class VoidEventDirector : MonoBehaviour
     private const int FeastMeats = 5;
     private const float FeastRadius = 2f;
     private const int PromotionCount = 3;
-    private const float TeleportMin = 15f, TeleportMax = 30f;
+    private const int TeleportTriesPerRing = 6;
     private const float RegenPerSecond = 0.02f;
     private const float ShrinkScale = 0.5f, GiantScale = 1.5f, SizeRescanEvery = 0.5f;
     private const float ClearReturnMin = 14f, ClearReturnMax = 20f;
@@ -377,11 +377,35 @@ public class VoidEventDirector : MonoBehaviour
     private static void Teleport(HeroController hero)
     {
         if (hero == null) return;
-        if (!WorldSpawnUtility.TryGetSpawnPosition(hero.transform.position, TeleportMin, TeleportMax, 0f, 30, out Vector3 pos)) return;
+        if (!TryTeleportTarget(hero.transform.position, out Vector2 pos)) return;
         var rb = hero.GetComponent<Rigidbody2D>();
         if (rb != null) rb.position = pos;
         hero.transform.position = pos;
         Sfx.Play(SoundId.MageTeleport);
+    }
+
+    // Destino na chunk do herói (já carregada e desenhada — o centro do streaming), do centro dela para fora
+    // (VoidTeleportRules). Sem ponto válido, o teleporte não acontece (nunca leva para chunk nova).
+    private static bool TryTeleportTarget(Vector2 from, out Vector2 pos)
+    {
+        pos = default;
+        var streamer = ChunkStreamer.Instance;
+        if (streamer == null || streamer.settings == null) return false;
+        int size = streamer.settings.chunkSize;
+        var chunk = ChunkCoord.FromWorldPosition(from, size);
+        for (int step = 0; step < VoidTeleportRules.Steps; step++)
+        {
+            int tries = step == 0 ? 1 : TeleportTriesPerRing;
+            for (int t = 0; t < tries; t++)
+            {
+                var candidate = VoidTeleportRules.Candidate(chunk, size, step, Random.value);
+                if (!WorldSpawnUtility.TryGetWalkableNear(candidate, from, out Vector2 snapped)) continue;
+                if (!VoidTeleportRules.Accept(snapped, from, chunk, size)) continue;
+                pos = snapped;
+                return true;
+            }
+        }
+        return false;
     }
 
 #if UNITY_EDITOR

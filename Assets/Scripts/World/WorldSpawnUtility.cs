@@ -41,6 +41,23 @@ public static class WorldSpawnUtility
     // guarda o primeiro candidato totalmente válido como fallback e continua tentando achar
     // um que TAMBÉM fique fora da visão atual da câmera; se as tentativas acabarem sem achar
     // um assim, usa o fallback (nunca falha o spawn só por causa disso).
+    // Nó andável do grafo bem perto de `candidate` (até SnapTolerance), na mesma ilha de `reference`
+    // (o herói) — mesmas regras do TryGetSpawnPosition, para quem já escolheu o ponto (teleporte do The Void).
+    public static bool TryGetWalkableNear(Vector2 candidate, Vector2 reference, out Vector2 snapped)
+    {
+        snapped = default;
+        var graph = ChunkTerrainGenerator.OpenWorldGraph;
+        if (graph == null || AstarPath.active == null) return false;
+        var constraint = NearestNodeConstraint.Walkable;
+        constraint.graphMask = GraphMask.FromGraph(graph);
+        var info = AstarPath.active.GetNearest(candidate, constraint);
+        if (info.node == null) return false;
+        var referenceNode = AstarPath.active.GetNearest(reference, constraint).node;
+        if (referenceNode != null && info.node.Area != referenceNode.Area) return false;
+        snapped = info.position;
+        return (snapped - candidate).sqrMagnitude <= SnapTolerance * SnapTolerance;
+    }
+
     public static bool TryGetSpawnPosition(
         Vector2 center,
         float minAnnulusDistance,
