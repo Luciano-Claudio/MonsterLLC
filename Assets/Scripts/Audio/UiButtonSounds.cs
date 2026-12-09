@@ -32,6 +32,7 @@ public class UiButtonSounds : MonoBehaviour, IPointerEnterHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (button != null && button.interactable) Sfx.Play(SoundId.UiHover);
+        if (button != null && button.interactable)
+            Sfx.Play(button.GetComponent<CardSlotUI>() != null ? SoundId.CardHover : SoundId.UiHover); // carta: som próprio
     }
 }

@@ -30,6 +30,7 @@ public class MeteorStrike : MonoBehaviour
         m.hitsHero = hitsHero;
         m.itemDamage = itemDamage;
         m.Build();
+        Sfx.Play(SoundId.MeteorFall); // aviso (sombra/anel) — som provisório
         return m;
     }
 
@@ -91,7 +92,7 @@ public class MeteorStrike : MonoBehaviour
     {
         landed = true;
         Vector2 at = transform.position;
-        Sfx.Play(SoundId.MageFireballExplode);
+        Sfx.Play(SoundId.MeteorImpact);
         // Explosão da bola de fogo do Mage (Vfx_EmberBurst, 64 px = 8 unidades) encolhida para o raio do meteoro;
         // a fila de efeitos volta a escala do prefab a cada uso, então o Last Ember não é afetado.
         var boom = CardVfx.Play(RunSettings.Current.vfxEmberBurst, at);

@@ -200,11 +200,12 @@ public class TutorDirector : MonoBehaviour
             return;
         }
 
-        if (PauseMenuUI.IsOpen) return; // menu de pausa por cima: a fala espera
+        if (PauseMenuUI.IsOpen) { Sfx.UiLoop(SoundId.TutorType, false); return; } // menu de pausa por cima: a fala espera
         typing.Tick(Time.unscaledDeltaTime);
         if (speech != null) speech.maxVisibleCharacters = typing.Visible;
         RefreshButtons();
         if (Time.frameCount != lineStartFrame && AnyPress(out bool submit)) HandlePress(submit);
+        Sfx.UiLoop(SoundId.TutorType, IsOpen && typing.Typing); // som de digitação: o toque que completa corta na hora
     }
 
     private void LateUpdate()
@@ -217,6 +218,7 @@ public class TutorDirector : MonoBehaviour
     private void Open()
     {
         popup.SetActive(true);
+        Sfx.Play(SoundId.TutorOpen);
         TutorGate.Blocking = true;
         if (TimeManager.Instance != null) TimeManager.Instance.PauseBy(this, forced: true);
         ShowNext();
@@ -319,7 +321,12 @@ public class TutorDirector : MonoBehaviour
 
     private void CloseNow(bool resume)
     {
-        if (popup != null && popup.activeSelf) popup.SetActive(false);
+        Sfx.UiLoop(SoundId.TutorType, false);
+        if (popup != null && popup.activeSelf)
+        {
+            popup.SetActive(false);
+            if (resume) Sfx.Play(SoundId.TutorClose);
+        }
         if (session.Current.HasValue) session.Finish();
         unblockAtLateUpdate = true;
         if (resume && TimeManager.Instance != null) TimeManager.Instance.ResumeBy(this);

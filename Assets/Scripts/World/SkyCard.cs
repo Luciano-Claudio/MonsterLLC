@@ -18,6 +18,7 @@ public class SkyCard : MonoBehaviour
     private SpriteRenderer shadow, ring, card;
     private Sprite[] frames;
     private bool finished;
+    private bool landSoundPlayed;
     private GameObject chestPrefab; // The Void (Baú do céu): cai um baú em vez da carta; sem corrida
     private readonly List<EnemyController> lured = new(SkyCardRules.MaxLured);
     private readonly List<EnemyController> candidates = new(64);
@@ -46,6 +47,7 @@ public class SkyCard : MonoBehaviour
 
     private void Build()
     {
+        Sfx.Play(SoundId.SkyCardFall);
         var settings = SkyCardSettings.Load();
         shadow = MakeRenderer("Shadow", settings != null ? settings.shadowSprite : null, BlobShadowRules.SortingOrder);
         shadow.color = new Color(0f, 0f, 0f, ShadowAlpha);
@@ -86,6 +88,7 @@ public class SkyCard : MonoBehaviour
         if (phase == SkyCardPhase.Gone) { Finish(); return; }
 
         ApplyVisuals();
+        if (phase == SkyCardPhase.Landed && !landSoundPlayed) { landSoundPlayed = true; Sfx.Play(SoundId.SkyCardLand); }
 
         if (chestPrefab != null)
         {

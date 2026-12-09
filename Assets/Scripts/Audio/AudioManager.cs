@@ -21,6 +21,8 @@ public class AudioManager : MonoBehaviour
     private SoundLibrary library;
     private AudioSource loopVoice; // som em loop (relógio do boss): fonte própria, fora da fila de SFX
     private SoundId loopId;
+    private AudioSource uiLoopVoice; // loop da interface (digitação do tutor): separado do relógio do boss
+    private SoundId uiLoopId;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => Instance = null;
@@ -68,6 +70,10 @@ public class AudioManager : MonoBehaviour
         loopVoice.playOnAwake = false;
         loopVoice.loop = true;
         loopVoice.spatialBlend = 0f;
+        uiLoopVoice = gameObject.AddComponent<AudioSource>();
+        uiLoopVoice.playOnAwake = false;
+        uiLoopVoice.loop = true;
+        uiLoopVoice.spatialBlend = 0f;
         int count = System.Enum.GetValues(typeof(SoundId)).Length;
         limiters = new VoiceLimiter[count];
         for (int i = 0; i < count; i++)
@@ -140,6 +146,24 @@ public class AudioManager : MonoBehaviour
         }
         if (LoopPaused) { loopVoice.UnPause(); LoopPaused = false; }
         else if (!loopVoice.isPlaying) loopVoice.Play();
+    }
+
+    public bool UiLoopPlaying => uiLoopVoice != null && uiLoopVoice.isPlaying;
+
+    // Loop da interface (2026-12-09: digitação do tutor) — toca com o jogo pausado; want=false corta na hora.
+    public void SetUiLoop(SoundId id, bool want)
+    {
+        if (uiLoopVoice == null || library == null) return;
+        var e = library.Get(id);
+        if (!want || e == null || e.clips == null || e.clips.Length == 0 || e.clips[0] == null)
+        {
+            if (uiLoopId == id && uiLoopVoice.isPlaying) uiLoopVoice.Stop();
+            return;
+        }
+        float category = e.category == SoundCategory.Ui ? library.uiVolume : library.sfxVolume;
+        uiLoopVoice.volume = e.volume * category * AudioVolumeSettings.Get(VolumeChannel.Sfx);
+        if (uiLoopId != id || uiLoopVoice.clip != e.clips[0]) { uiLoopVoice.Stop(); uiLoopId = id; uiLoopVoice.clip = e.clips[0]; }
+        if (!uiLoopVoice.isPlaying) uiLoopVoice.Play();
     }
 
     public void PlaySfx(SoundId id, float pitch)

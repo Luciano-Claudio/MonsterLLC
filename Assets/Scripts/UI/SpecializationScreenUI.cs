@@ -80,6 +80,7 @@ public class SpecializationScreenUI : MonoBehaviour
         for (int i = 0; i < buttons.Length && i < options.Count; i++) Bind(i, options[i]);
 
         root.SetActive(true);
+        Sfx.Play(SoundId.SpecOpen);
         if (TimeManager.Instance != null) { TimeManager.Instance.PauseBy(this, forced: true); pausedByMe = true; }
     }
 
@@ -117,6 +118,7 @@ public class SpecializationScreenUI : MonoBehaviour
     {
         if (!IsVisible || index < 0 || index >= options.Count) return;
         var spec = options[index];
+        Sfx.Play(SoundId.SpecPick);
         Close();
         RunSpecialization.Choose(spec);
     }

@@ -737,6 +737,7 @@ public class Mage : HeroController
         bool isExtra = petSummoner.IsHalfDamage(petSummoner.Pets.Count); // só a Segunda Fênix (Matilha = dano cheio)
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed,
             isExtra ? PetDamage * 0.5f : PetDamage, PetCooldown, petChaseRadiusMultiplier);
+        Sfx.Play(SoundId.PetPhoenixSummon);
     }
 
     // Etapa 4 — cartas do pet (Phoenix Pact): +tamanho, +velocidade de ataque, −cooldown (piso de 0,2).

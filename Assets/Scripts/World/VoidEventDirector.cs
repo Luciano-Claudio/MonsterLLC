@@ -142,6 +142,12 @@ public class VoidEventDirector : MonoBehaviour
         bool bossAlive = (bosses != null && bosses.AnyBossAlive(false)) || pendingBoss != null || secondBoss != null;
         var e = VoidEventRules.Pick(last, Random.value, Random.value, bossAlive);
         last = e;
+        Sfx.Play(VoidEventRules.KindOf(e) switch // anúncio pelo tipo; o som próprio do evento (se houver) toca junto
+        {
+            VoidEventKind.Good => SoundId.VoidEventGood,
+            VoidEventKind.Bad => SoundId.VoidEventBad,
+            _ => SoundId.VoidEventWild,
+        });
         string name = Run(e);
         ShowText(name);
         nameRemaining = VoidEventRules.NameSeconds;

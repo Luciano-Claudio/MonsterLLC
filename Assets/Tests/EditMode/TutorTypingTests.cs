@@ -44,4 +44,19 @@ public class TutorTypingTests
         Assert.AreEqual(TutorPress.Completed, t.Press(false));
         Assert.IsTrue(t.Complete);
     }
+
+    // Som de digitação (pedido do usuário 2026-12-09): toca só enquanto digita; o toque que completa corta na hora.
+    [Test]
+    public void Typing_sound_only_while_typing()
+    {
+        var t = new TutorTyping();
+        Assert.IsFalse(t.Typing, "nada começou");
+        t.Start(50);
+        Assert.IsTrue(t.Typing);
+        t.Press(false);
+        Assert.IsFalse(t.Typing, "toque completou: corta");
+        t.Start(10);
+        t.Tick(1f);
+        Assert.IsFalse(t.Typing, "terminou sozinho");
+    }
 }

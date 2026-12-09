@@ -15,6 +15,12 @@ public enum SoundId
     BossCountdown, // loop (AudioManager.SetLoop), não Sfx.Play
     RangerSummon, // assobio chamando o urso (Beastmaster)
     RangerKnife, // cada faca lançada na Ultimate (8 por giro)
+    // 2026-12-09 (docs/som/2026-12-09-sons-que-faltam.md, prioridade A) — começam com som PROVISÓRIO no SoundLibrary.
+    TutorOpen, TutorType /* loop: Sfx.UiLoop, só enquanto digita */, TutorClose,
+    PetPhoenixAttack, PetBearAttack, PetPhoenixSummon,
+    SkyCardFall, SkyCardLand, MeteorFall, MeteorImpact,
+    VoidEventGood, VoidEventBad, VoidEventWild,
+    SpecOpen, SpecPick, MapReveal,
 }
 
 public enum SoundCategory { Sfx, Ui }

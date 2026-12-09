@@ -76,6 +76,7 @@ public struct TutorTyping
     public int Length { get; private set; }
     public float Shown { get; private set; }
     public bool Complete => Shown >= Length;
+    public bool Typing => Length > 0 && !Complete; // som de digitação: só enquanto digita
     public int Visible => Mathf.Min(Length, Mathf.FloorToInt(Shown));
 
     public void Start(int length)

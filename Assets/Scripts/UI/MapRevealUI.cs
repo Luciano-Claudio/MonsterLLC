@@ -26,6 +26,7 @@ public class MapRevealUI : MonoBehaviour
 
     private void Show(string message)
     {
+        Sfx.Play(SoundId.MapReveal);
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 500;

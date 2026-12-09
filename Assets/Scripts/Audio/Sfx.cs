@@ -7,6 +7,12 @@ public static class Sfx
 
     public static void Play(SoundId id) => Play(id, 1f);
 
+    // Loop da interface (digitação do tutor): want=false corta na hora.
+    public static void UiLoop(SoundId id, bool want)
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.SetUiLoop(id, want);
+    }
+
     public static void Play(SoundId id, float pitch)
     {
         OnPlayedForTests?.Invoke(id, pitch);

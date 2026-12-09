@@ -327,6 +327,7 @@ public class PetController : MonoBehaviour
 
         Collider2D hitbox = GetHitboxForFacing();
         if (hitbox == null) return;
+        Sfx.Play(biteEffect == StatusEffectType.Fire ? SoundId.PetPhoenixAttack : SoundId.PetBearAttack); // Fênix = fogo; Urso/Elemental = sangue
 
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
