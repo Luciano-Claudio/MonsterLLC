@@ -11,7 +11,7 @@ using UnityEngine.Localization.Settings;
 // Tradução, Fase 0 (docs/superpowers/plans/2026-12-07-traducao.md):
 // - o idioma salvo é aplicado na INICIALIZAÇÃO pelo PlayerPrefLocaleSelector do Localization Settings (mesma
 //   chave daqui) — antes só valia quando o painel de Settings abria;
-// - o Pseudo-Locale (texto esticado/acentuado pra achar o que falta traduzir) só aparece no Editor e nunca é salvo.
+// - o Pseudo-Locale (texto esticado/acentuado pra achar o que falta traduzir) não aparece na lista (2026-12-09).
 public class LanguageSelector : MonoBehaviour
 {
     public const string PlayerPrefsKey = "language_locale_code";
@@ -51,11 +51,9 @@ public class LanguageSelector : MonoBehaviour
 
         foreach (var locale in LocalizationSettings.AvailableLocales.Locales)
         {
-            bool pseudo = locale is PseudoLocale;
-            if (pseudo && !Application.isEditor) continue;
+            if (locale is PseudoLocale) continue; // 2026-12-09 (usuário): o "Pseudo (teste)" saiu da lista, nem no Editor
             if (locale == LocalizationSettings.SelectedLocale) selectedIndex = shown.Count;
             shown.Add(locale);
-            if (pseudo) { options.Add("Pseudo (teste)"); continue; }
             // NativeName vem em minúscula em alguns idiomas ("português (Brasil)") — 1ª letra maiúscula.
             var culture = locale.Identifier.CultureInfo;
             options.Add(culture.TextInfo.ToUpper(culture.NativeName[0]) + culture.NativeName.Substring(1));
