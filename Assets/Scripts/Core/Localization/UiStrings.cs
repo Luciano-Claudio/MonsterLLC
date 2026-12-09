@@ -106,4 +106,5 @@ public static class UiStrings
     public static readonly LocString TutorLowHealth = new("ui.tutor.low_health", "You look awful. Eat the meat monsters drop.");
     public static readonly LocString TutorVoidEvent = new("ui.tutor.void_event", "Hear that ticking? Something's coming.");
     public static readonly LocString TutorDivineGod = new("ui.tutor.divine_god", "The Divine God. Kill it and the run is yours.");
+    public static readonly LocString TutorSkip = new("ui.tutor.skip", "Press any key to skip ->");
 }

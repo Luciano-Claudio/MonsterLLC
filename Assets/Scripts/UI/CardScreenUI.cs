@@ -98,7 +98,7 @@ public class CardScreenUI : MonoBehaviour
     // Teclas 1/2/3 (e as do teclado numérico) escolhem a carta da esquerda para a direita.
     private void Update()
     {
-        if (!IsVisible || PauseMenuUI.IsOpen) return;
+        if (!IsVisible || PauseMenuUI.IsOpen || TutorGate.Blocking) return; // tutor na frente: teclas são dele
         if (IsConfirming && GamepadMenuSupport.BackPressedThisFrame) { CancelChoice(); return; } // B do controle
         var kb = Keyboard.current;
         if (kb == null) return;
@@ -116,7 +116,7 @@ public class CardScreenUI : MonoBehaviour
     // Clique na carta: sem painel de confirmação na cena, escolhe direto (comportamento antigo).
     private void OnSlotClicked(CardDefinition card)
     {
-        if (card == null || owner == null) return;
+        if (card == null || owner == null || TutorGate.Blocking) return;
         if (confirmPanel == null) { PlayPick(card); owner.Choose(card); return; }
         pendingCard = card;
         if (confirmInfo != null)
@@ -194,6 +194,7 @@ public class CardScreenUI : MonoBehaviour
 
     private void OnRerollClicked()
     {
+        if (TutorGate.Blocking) return;
         CloseConfirm();
         Sfx.Play(SoundId.CardReroll); // sistema de som
         if (owner != null) owner.Reroll();

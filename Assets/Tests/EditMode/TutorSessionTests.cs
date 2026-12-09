@@ -83,4 +83,16 @@ public class TutorSessionTests
         Assert.IsTrue(s.Request(TutorTopic.Boss));
         Assert.AreEqual(2, s.Pending);
     }
+
+    [Test]
+    public void Peek_shows_the_head_without_taking_it()
+    {
+        var s = new TutorSession();
+        Assert.IsNull(s.Peek());
+        s.Request(TutorTopic.Boss);
+        s.Request(TutorTopic.Night);
+        Assert.AreEqual(TutorTopic.Boss, s.Peek());
+        Assert.AreEqual(2, s.Pending);
+        Assert.AreEqual(TutorTopic.Boss, s.Next());
+    }
 }

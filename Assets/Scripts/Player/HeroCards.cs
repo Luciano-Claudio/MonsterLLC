@@ -82,6 +82,7 @@ public class HeroCards : MonoBehaviour
         GameEvents.OnRerollDiceCollected += HandleRerollDice;
         GameEvents.OnDayStart += HandleRunStart;
         GameEvents.OnRunEnded += HandleRunEnded;
+        TutorGate.Released += HandleTutorReleased;
     }
 
     private void OnDisable()
@@ -91,6 +92,7 @@ public class HeroCards : MonoBehaviour
         GameEvents.OnRerollDiceCollected -= HandleRerollDice;
         GameEvents.OnDayStart -= HandleRunStart;
         GameEvents.OnRunEnded -= HandleRunEnded;
+        TutorGate.Released -= HandleTutorReleased;
     }
 
     private CardCatalog Catalog => catalog != null ? catalog : catalog = CardCatalog.Load();
@@ -168,7 +170,12 @@ public class HeroCards : MonoBehaviour
     private void Enqueue(PendingOffer offer)
     {
         pending.Enqueue(offer);
-        if (!OfferOpen) OpenNext();
+        if (!OfferOpen && !TutorGate.HoldsCards) OpenNext(); // tutor: cartas esperam a introdução + fala do mapa
+    }
+
+    private void HandleTutorReleased()
+    {
+        if (!OfferOpen && pending.Count > 0) OpenNext();
     }
 
     private void RollCurrent()

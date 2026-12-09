@@ -30,6 +30,9 @@ public class TutorSession
         return true;
     }
 
+    // Próximo da fila sem tirar (o director decide se pode mostrar agora).
+    public TutorTopic? Peek() => queue.Count > 0 ? queue[0] : (TutorTopic?)null;
+
     public TutorTopic? Next()
     {
         if (queue.Count == 0) { Current = null; return null; }
