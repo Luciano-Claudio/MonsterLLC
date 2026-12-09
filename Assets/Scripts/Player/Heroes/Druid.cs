@@ -693,7 +693,7 @@ public class Druid : HeroController
             RefreshActionSpeedMultiplier(); // trocar de controller reseta os parâmetros pro default dele
         }
         ApplyColliderShape(humanColliderOffset, humanColliderSize);
-        transform.localScale = Vector3.one * BaseScale * CardSizeFactor; // mesmo critério — se morreu em forma Alce, volta ao tamanho humano aqui
+        transform.localScale = Vector3.one * CardSizeFactor; // humano (BaseScale 1) — mesmo critério: se morreu em forma Alce, volta ao tamanho humano aqui
         base.AnimationDieEndEvent();
     }
 
