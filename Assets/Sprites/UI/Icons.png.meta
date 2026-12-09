@@ -4805,7 +4805,7 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4814,6 +4814,28 @@ TextureImporter:
       bones: []
       spriteID: cd134b25618502b458742177309e979e
       internalID: -421442168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_193
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 354
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4766d8d7b9070a41b2a63c3ed3d0b0c
+      internalID: -2002856625
       vertices: []
       indices: 
       edges: []
@@ -4939,6 +4961,7 @@ TextureImporter:
       Icons_190: 641428413
       Icons_191: -951078698
       Icons_192: -421442168
+      Icons_193: -2002856625
       Icons_2: -832277753
       Icons_20: 791347309
       Icons_21: -1872876307
