@@ -13,6 +13,7 @@ public struct PetTargetCandidate
     public float health;
     public bool isBossOrMini;
     public bool alive;
+    public bool claimed; // outro pet já está indo nele (2026-12-09: com 2+ pets, espalhar os alvos)
 }
 
 public enum PetLeash { Free, Return, Teleport }
@@ -24,25 +25,51 @@ public static class PetTargetRules
     public const float TeleportDistance = 14f;
     public const float ReturnSpeedMultiplier = 1.5f;
     public const float RetargetInterval = 0.25f;
+    public const float SeparationRadius = 1f; // 🔢 pets mais perto que isso se afastam (2026-12-09)
+    public const float SeparationSpeed = 3f; // 🔢 unidades/s com o empurrão cheio
 
     public static int Pick(IReadOnlyList<PetTargetCandidate> c, Vector2 petPos, Vector2 ownerPos, float chaseRadius, int currentIndex)
     {
-        int boss = -1, weakNear = -1, nearest = -1;
+        // 2026-12-09: com 2+ pets, comum que outro pet já pegou só serve se não houver outro (boss todos podem pegar).
+        int boss = -1, weakNear = -1, nearest = -1, weakNearAny = -1, nearestAny = -1;
         float bossDist = float.MaxValue, weakHealth = float.MaxValue, nearestDist = float.MaxValue;
+        float weakHealthAny = float.MaxValue, nearestDistAny = float.MaxValue;
         float radiusSq = chaseRadius * chaseRadius, nearSq = NearPetRadius * NearPetRadius;
         for (int i = 0; i < c.Count; i++)
         {
             if (!Valid(c[i], ownerPos, radiusSq)) continue;
             float d = (c[i].position - petPos).sqrMagnitude;
             if (c[i].isBossOrMini && d < bossDist) { bossDist = d; boss = i; }
+            if (d <= nearSq && c[i].health < weakHealthAny) { weakHealthAny = c[i].health; weakNearAny = i; }
+            if (d < nearestDistAny) { nearestDistAny = d; nearestAny = i; }
+            if (c[i].claimed) continue;
             if (d <= nearSq && c[i].health < weakHealth) { weakHealth = c[i].health; weakNear = i; }
             if (d < nearestDist) { nearestDist = d; nearest = i; }
         }
 
         bool currentValid = currentIndex >= 0 && currentIndex < c.Count && Valid(c[currentIndex], ownerPos, radiusSq);
-        if (currentValid && (c[currentIndex].isBossOrMini || boss < 0)) return currentIndex;
+        bool currentFree = currentValid && (!c[currentIndex].claimed || c[currentIndex].isBossOrMini || nearest < 0);
+        if (currentFree && (c[currentIndex].isBossOrMini || boss < 0)) return currentIndex;
         if (boss >= 0) return boss;
-        return weakNear >= 0 ? weakNear : nearest;
+        if (weakNear >= 0) return weakNear;
+        if (nearest >= 0) return nearest;
+        return weakNearAny >= 0 ? weakNearAny : nearestAny;
+    }
+
+    // Empurrão pra longe dos outros pets a menos de SeparationRadius (mais forte quanto mais perto). No mesmo ponto
+    // exato, cada pet vai pra um lado pelo índice (ângulo áureo) — senão os dois ficariam presos juntos.
+    public static Vector2 Separation(Vector2 self, IReadOnlyList<Vector2> others, int index)
+    {
+        Vector2 push = Vector2.zero;
+        for (int i = 0; i < others.Count; i++)
+        {
+            Vector2 away = self - others[i];
+            float d = away.magnitude;
+            if (d >= SeparationRadius) continue;
+            Vector2 dir = d > 1e-4f ? away / d : new Vector2(Mathf.Cos(index * 2.39996f), Mathf.Sin(index * 2.39996f));
+            push += dir * (1f - d / SeparationRadius);
+        }
+        return push;
     }
 
     private static bool Valid(PetTargetCandidate t, Vector2 ownerPos, float radiusSq) =>

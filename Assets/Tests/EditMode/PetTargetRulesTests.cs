@@ -78,4 +78,54 @@ public class PetTargetRulesTests
         Assert.AreEqual(3.5f, PetTargetRules.Speed(3.5f, 2f, PetLeash.Free), 1e-4f);
         Assert.AreEqual(7.5f, PetTargetRules.Speed(3.5f, 5f, PetLeash.Return), 1e-4f);
     }
+
+    // 2026-12-09 — usuário: com 2+ pets (Matilha) eles faziam tudo igual e ficavam um dentro do outro.
+    [Test]
+    public void Prefere_alvo_que_outro_pet_nao_pegou()
+    {
+        var c = new List<PetTargetCandidate> { C(1, 0), C(2, 0) };
+        var claimed = c[0]; claimed.claimed = true; c[0] = claimed;
+        Assert.AreEqual(1, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
+
+    [Test]
+    public void Todos_pegos_vai_no_mais_perto_mesmo_assim()
+    {
+        var c = new List<PetTargetCandidate> { C(1, 0), C(2, 0) };
+        for (int i = 0; i < c.Count; i++) { var x = c[i]; x.claimed = true; c[i] = x; }
+        Assert.AreEqual(0, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
+
+    [Test]
+    public void Boss_pego_por_outro_pet_ainda_ganha()
+    {
+        var c = new List<PetTargetCandidate> { C(1, 0), C(3, 0, 999f, boss: true) };
+        var b = c[1]; b.claimed = true; c[1] = b;
+        Assert.AreEqual(1, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
+
+    [Test]
+    public void Separacao_empurra_pra_longe_do_pet_perto()
+    {
+        var push = PetTargetRules.Separation(new Vector2(0.5f, 0f), new List<Vector2> { Vector2.zero }, 0);
+        Assert.Greater(push.x, 0f);
+        Assert.AreEqual(0f, push.y, 1e-4f);
+    }
+
+    [Test]
+    public void Separacao_zero_quando_longe()
+    {
+        var push = PetTargetRules.Separation(new Vector2(PetTargetRules.SeparationRadius + 0.1f, 0f), new List<Vector2> { Vector2.zero }, 0);
+        Assert.AreEqual(Vector2.zero, push);
+    }
+
+    [Test]
+    public void Separacao_no_mesmo_ponto_manda_cada_um_pra_um_lado()
+    {
+        var others = new List<Vector2> { Vector2.zero };
+        var a = PetTargetRules.Separation(Vector2.zero, others, 0);
+        var b = PetTargetRules.Separation(Vector2.zero, others, 1);
+        Assert.Greater(a.magnitude, 0f);
+        Assert.Less(Vector2.Dot(a, b), 0f, "direções opostas");
+    }
 }

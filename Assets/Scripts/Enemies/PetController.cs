@@ -104,8 +104,49 @@ public class PetController : MonoBehaviour
     // Fúria Compartilhada (atributo): usar a Ultimate dá +50% de dano aos pets por 5 s.
     public const float SharedFuryMultiplier = 1.5f, SharedFuryDuration = 5f;
 
-    private void OnEnable() => GameEvents.OnUltimateUsed += HandleUltimateUsed;
-    private void OnDisable() => GameEvents.OnUltimateUsed -= HandleUltimateUsed;
+    // 2026-12-09 (usuário): com 2+ pets eles faziam tudo igual e ficavam um dentro do outro. Todos os pets vivos,
+    // pra espalhar os alvos (claimed) e se afastarem (PetTargetRules.Separation).
+    private static readonly List<PetController> Active = new();
+    private readonly List<Vector2> otherPets = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetActive() => Active.Clear(); // domain reload OFF
+
+    private void OnEnable()
+    {
+        GameEvents.OnUltimateUsed += HandleUltimateUsed;
+        if (!Active.Contains(this)) Active.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnUltimateUsed -= HandleUltimateUsed;
+        Active.Remove(this);
+    }
+
+    private bool ClaimedByOtherPet(EnemyController e)
+    {
+        for (int i = 0; i < Active.Count; i++)
+            if (Active[i] != this && Active[i] != null && Active[i].currentTarget == e) return true;
+        return false;
+    }
+
+    // Afasta dos outros pets perto demais (inclusive parado), sem atravessar o "Summon".
+    private void SeparateFromOtherPets()
+    {
+        otherPets.Clear();
+        int index = 0;
+        for (int i = 0; i < Active.Count; i++)
+        {
+            var p = Active[i];
+            if (p == this) { index = i; continue; }
+            if (p != null && !p.isDead) otherPets.Add(p.transform.position);
+        }
+        if (otherPets.Count == 0) return;
+        Vector2 push = PetTargetRules.Separation(transform.position, otherPets, index);
+        if (push == Vector2.zero || AnimatorStateCheck.IsInState(animator, "Summon")) return;
+        transform.position += (Vector3)(push * PetTargetRules.SeparationSpeed * Time.deltaTime);
+    }
 
     private void HandleUltimateUsed()
     {
@@ -169,6 +210,8 @@ public class PetController : MonoBehaviour
             Retarget();
         }
 
+        SeparateFromOtherPets();
+
         // Bate em QUALQUER monstro vivo no alcance (não só no alvo) — "anda mais do que ataca".
         var inReach = NearestInReach();
         if (inReach != null)
@@ -201,6 +244,7 @@ public class PetController : MonoBehaviour
                 health = e.stats.health,
                 isBossOrMini = e.IsBoss || e.IsMiniBoss,
                 alive = !e.IsDead,
+                claimed = ClaimedByOtherPet(e),
             });
         }
         int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, chaseRadius, current);
