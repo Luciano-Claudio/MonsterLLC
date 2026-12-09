@@ -410,7 +410,8 @@ public class Druid : HeroController
     {
         if (!clawHitboxBaseScale.TryGetValue(hitbox, out var baseScale))
             clawHitboxBaseScale[hitbox] = baseScale = hitbox.transform.localScale;
-        Vector3 wanted = baseScale * PrimaryAreaFactor;
+        // A hitbox é filha do urso: já cresce com o tamanho dele. Aqui só entra carta de área do Primário (se houver).
+        Vector3 wanted = baseScale * Cards.Get(CardAbility.Primary, CardStat.Area);
         if (hitbox.transform.localScale == wanted) return;
         hitbox.transform.localScale = wanted;
         Physics2D.SyncTransforms(); // o Overlap logo abaixo precisa do collider já no tamanho novo
@@ -487,7 +488,7 @@ public class Druid : HeroController
         FireLight.Attach(crackObj.transform, 2f, 0.15f, NatureLight).On = true;
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
         if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval,
-            Cards.Get(CardAbility.Ultimate, CardStat.Area) * CardAttackSizeFactor); // carta de tamanho da Rachadura
+            BaseScale * CardSizeFactor * Cards.Get(CardAbility.Ultimate, CardStat.Area)); // cresce com o tamanho do urso (pedido do usuário)
         Destroy(crackObj, groundCrackDuration);
     }
 
@@ -568,7 +569,7 @@ public class Druid : HeroController
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
         var results = new Collider2D[128];
-        ScaleClawHitbox(hitbox); // carta de tamanho da garra
+        ScaleClawHitbox(hitbox); // área do Primário (o tamanho do urso já vem do corpo)
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);

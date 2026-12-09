@@ -17,7 +17,9 @@ MonoBehaviour:
   title: Badlands Roar
   description: '-40% Roar cooldown
 
-    +30% Roar duration'
+    +30% Roar duration
+
+    +30% Size'
   icon: {fileID: 142621221, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 2
   stat: 0
@@ -36,5 +38,8 @@ MonoBehaviour:
     value: 0.4
   - ability: 2
     stat: 3
+    value: 0.3
+  - ability: 0
+    stat: 31
     value: 0.3
   exclusiveMap: Badlands
