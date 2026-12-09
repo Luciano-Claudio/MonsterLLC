@@ -222,7 +222,7 @@ public class Druid : HeroController
         if (isOwlForm)
         {
             owlElapsed += Time.deltaTime;
-            if (owlElapsed >= owlDuration) EndOwlForm();
+            if (owlElapsed >= owlDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)) EndOwlForm(); // carta de duração do Shift
             UpdateOwlMoveParams();
         }
 
@@ -352,7 +352,8 @@ public class Druid : HeroController
             var vineObj = Instantiate(vinePrefab, enemies[i].transform.position, Quaternion.identity, HeroController.HerosContainer);
             var vine = vineObj.GetComponent<Vine>();
             // SUPOSIÇÃO (Seção 0, item 4) — dano direto = stats.damage, um hit cheio por vinha.
-            if (vine != null) vine.Launch(vineDamage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius);
+            if (vine != null) vine.Launch(vineDamage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius * PrimaryAreaFactor);
+            vineObj.transform.localScale *= PrimaryAreaFactor; // carta de tamanho da vinha
         }
     }
 
@@ -387,6 +388,23 @@ public class Druid : HeroController
     private float UltimateBaseDamage => stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage) * ShiftDamageDealtMultiplier;
     // Carta de dano do Shift (como o Ranger): vale enquanto a Coruja (Floresta) ou o Rugido (Feral) estão ativos.
     private float ShiftDamageDealtMultiplier => (isUsingSecondaryAbility || roarRemaining > 0f) ? Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
+
+    // Corpo: humano 1; urso = Alce + loja Natureza (só Feral). O HeroController multiplica as cartas de tamanho.
+    public override float BaseScale => DruidRules.BodyScale(isElkForm, elkSizeMultiplier, PermanentBonuses.DruidNatureLevel, isFeral);
+
+    // Cartas de área do Primário (vinha / garra), como a flecha do Ranger.
+    private static float PrimaryAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area) * CardAttackSizeFactor;
+
+    private readonly Dictionary<Collider2D, Vector3> clawHitboxBaseScale = new();
+    private void ScaleClawHitbox(Collider2D hitbox)
+    {
+        if (!clawHitboxBaseScale.TryGetValue(hitbox, out var baseScale))
+            clawHitboxBaseScale[hitbox] = baseScale = hitbox.transform.localScale;
+        Vector3 wanted = baseScale * PrimaryAreaFactor;
+        if (hitbox.transform.localScale == wanted) return;
+        hitbox.transform.localScale = wanted;
+        Physics2D.SyncTransforms(); // o Overlap logo abaixo precisa do collider já no tamanho novo
+    }
 
     // Pedido do usuário (2026-12-09): golpes do Feral durante o Rugido deixam o monstro em Poison (DoT).
     private static void ApplyRoarPoison(EnemyController enemy, float dps)
@@ -455,7 +473,8 @@ public class Druid : HeroController
         var crackObj = Instantiate(groundCrackPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
-        if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval);
+        if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval,
+            Cards.Get(CardAbility.Ultimate, CardStat.Area) * CardAttackSizeFactor); // carta de tamanho da Rachadura
         Destroy(crackObj, groundCrackDuration);
     }
 
@@ -465,7 +484,7 @@ public class Druid : HeroController
     {
         isAttacking = true; // trava ataque/movimento só durante a animação (AnimationRoarEndEvent)
         actionElapsed = 0f;
-        roarRemaining = roarDuration;
+        roarRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Roar (controller do urso)
     }
 
@@ -508,7 +527,7 @@ public class Druid : HeroController
         if (healedAmount > 0f) GameEvents.HealReceived(GetFloatingTextSpawnPosition(), healedAmount);
 
         ApplyColliderShape(elkColliderOffset, elkColliderSize);
-        transform.localScale = Vector3.one * elkSizeMultiplier;
+        transform.localScale = Vector3.one * BaseScale * CardSizeFactor; // urso: Alce + loja (BaseScale) x cartas de tamanho
 
         ApplyElkActionIcons();
     }
@@ -534,6 +553,7 @@ public class Druid : HeroController
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
         var results = new Collider2D[128];
+        ScaleClawHitbox(hitbox); // carta de tamanho da garra
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);
@@ -605,7 +625,7 @@ public class Druid : HeroController
             RefreshActionSpeedMultiplier(); // trocar de controller reseta os parâmetros pro default dele
         }
         ApplyColliderShape(humanColliderOffset, humanColliderSize);
-        transform.localScale = Vector3.one; // volta ao tamanho humano normal — size do urso só vale nele
+        transform.localScale = Vector3.one * BaseScale * CardSizeFactor; // volta ao tamanho humano — size do urso só vale nele
         ClearElkActionIcons();
     }
 
@@ -656,7 +676,7 @@ public class Druid : HeroController
             RefreshActionSpeedMultiplier(); // trocar de controller reseta os parâmetros pro default dele
         }
         ApplyColliderShape(humanColliderOffset, humanColliderSize);
-        transform.localScale = Vector3.one; // mesmo critério — se morreu em forma Alce, volta ao tamanho humano aqui
+        transform.localScale = Vector3.one * BaseScale * CardSizeFactor; // mesmo critério — se morreu em forma Alce, volta ao tamanho humano aqui
         base.AnimationDieEndEvent();
     }
 

@@ -835,6 +835,25 @@ public class CardRulesTests
     }
 
     [Test]
+    public void Badlands_start_offer_respects_spec_tags()
+    {
+        // Druid: as megas de cada forma exigem a tag da especialização (Floresta = Heal, Feral = Tank).
+        var pool = PoolWithMegas();
+        foreach (var form in new[] { ("forest", SpecTag.Heal), ("feral", SpecTag.Tank) })
+            foreach (var ab in new[] { "p", "s", "u" })
+            {
+                var m = Mega("mega_Druid_" + form.Item1 + ab, "Druid", B(CardAbility.Primary, CardStat.Damage, 1.5f));
+                m.requiredTags = form.Item2;
+                pool.Add(m);
+            }
+        var rules = Rules; rules.map = "Badlands"; rules.mapStartOffer = MapStartOffer.MegaUpgrades;
+        var result = new List<CardDefinition>();
+        CardRules.RollOffer(OfferSource.MapStart, 1, pool, new Dictionary<string, int>(), "Druid", SpecTag.Tank | SpecTag.Size, 3, new System.Random(3), rules, result);
+        Assert.AreEqual(3, result.Count);
+        Assert.IsTrue(result.TrueForAll(c => c.id.StartsWith("mega_Druid_feral")));
+    }
+
+    [Test]
     public void Dreadwood_start_offer_is_3_stats()
     {
         var pool = PoolWithMegas();

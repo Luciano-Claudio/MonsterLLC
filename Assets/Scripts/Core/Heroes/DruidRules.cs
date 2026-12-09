@@ -17,6 +17,11 @@ public static class DruidRules
 
     // Pedido do usuário (2026-12-09): golpe do Feral durante o Rugido (Shift) envenena — mesmo formato do Bloodlust do
     // Barbarian: % do dano do golpe por segundo, por RoarPoisonSeconds.
+    // Escala base do corpo (antes das cartas de tamanho, que o HeroController multiplica por cima):
+    // humano = 1; urso = escala do Alce + loja (só no Feral).
+    public static float BodyScale(bool elkForm, float elkBase, int permanentLevel, bool feral) =>
+        elkForm ? ElkScale(elkBase, 1f, permanentLevel, feral) : 1f;
+
     public const float RoarPoisonPercentOfHit = 50f; // 🔢
     public const float RoarPoisonSeconds = 3f;       // 🔢
     public static float RoarPoisonDps(float hitDamage, bool roarActive) => roarActive ? hitDamage * RoarPoisonPercentOfHit / 100f : 0f;

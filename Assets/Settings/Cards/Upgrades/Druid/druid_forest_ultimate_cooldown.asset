@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: druid_forest_ultimate_cooldown
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: druid_forest_ultimate_cooldown
+  kind: 1
+  title: Nature's Patience
+  description: -{0} Leaves Energy Cost
+  icon: {fileID: -1965174527, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
+  ability: 3
+  stat: 2
+  valuePerLevel: 0.15
+  maxLevel: 4
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Druid
+  requiredTags: 64
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

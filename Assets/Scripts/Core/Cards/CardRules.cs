@@ -144,7 +144,7 @@ public static class CardRules
                 return;
 
             case OfferSource.MapStart:
-                if (rules.mapStartOffer == MapStartOffer.MegaUpgrades) CollectExclusive(pool, owned, heroId, rules.map, eligible);
+                if (rules.mapStartOffer == MapStartOffer.MegaUpgrades) CollectExclusive(pool, owned, heroId, heroTags, rules.map, eligible);
                 else if (rules.mapStartOffer == MapStartOffer.Stats) Collect(pool, owned, heroId, heroTags, KindBit(CardKind.Stat), caps, eligible);
                 else eligible.Clear();
                 TakeRandom(pool, eligible, count, rng, result);
@@ -345,7 +345,7 @@ public static class CardRules
 
     // Cartas mega do mapa (todas as do herói, ignora especialização), sem as que já estão no máximo.
     private static void CollectExclusive(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned, string heroId,
-        string map, List<int> into)
+        SpecTag heroTags, string map, List<int> into)
     {
         into.Clear();
         if (pool == null || string.IsNullOrEmpty(map)) return;
@@ -353,6 +353,7 @@ public static class CardRules
         {
             var card = pool[i];
             if (card == null || card.exclusiveMap != map) continue;
+            if (card.requiredTags != SpecTag.None && (card.requiredTags & heroTags) == 0) continue; // Druid: mega de cada forma
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
             if (LevelOf(owned, card) >= card.maxLevel) continue;
             into.Add(i);

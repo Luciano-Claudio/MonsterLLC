@@ -60,4 +60,16 @@ public class DruidRulesTests
     {
         Assert.AreEqual(0f, DruidRules.RoarPoisonDps(10f, roarActive: false), 0.001f);
     }
+
+    [Test]
+    public void Human_form_has_base_scale_one()
+    {
+        Assert.AreEqual(1f, DruidRules.BodyScale(elkForm: false, elkBase: 1.5f, permanentLevel: 5, feral: true), 0.001f);
+    }
+
+    [Test]
+    public void Bear_form_uses_elk_base_and_shop()
+    {
+        Assert.AreEqual(1.875f, DruidRules.BodyScale(elkForm: true, elkBase: 1.5f, permanentLevel: 5, feral: true), 0.001f);
+    }
 }
