@@ -50,6 +50,10 @@ public abstract partial class HeroController
     protected virtual float AutoPlayPrimaryRange => 3f;
     // Cada herói diz quando o próprio Shift vale a pena (default: nunca).
     protected virtual bool AutoPlayWantsShift() => false;
+    // Quando a Ultimate automática sai (default: grupo colado ou chefe perto). O Druid da Floresta sobrescreve (Folhas = tela toda).
+    protected virtual bool AutoPlayWantsUltimate() => AutoPlayRules.ShouldUseUltimate(autoScan.UltCount, autoScan.BossNear);
+    // Monstros vivos que a última varredura viu (raio ScanRadius, ~a tela).
+    protected int AutoScanCount => autoScanPositions.Count;
     // Pra onde mirar a Ultimate automática: no monstro mais perto (chefe perto = o chefe costuma ser o mais perto).
     protected virtual Vector2 AutoPlayUltimateAim() => autoScan.HasTarget ? autoScan.Nearest - (Vector2)transform.position : RawAimDirection;
     // Pra onde mirar o Shift (default: no monstro mais perto). O Mage sobrescreve pra fugir.
@@ -167,7 +171,7 @@ public abstract partial class HeroController
         if (!AutoPlayOn || isTrapped) return;
 
         bool wantsUlt = AutoUltimateOn && UltimateEnergyReady && !IsUltimateActive
-            && AutoPlayRules.ShouldUseUltimate(autoScan.UltCount, autoScan.BossNear);
+            && AutoPlayWantsUltimate();
         bool wantsShift = AutoShiftOn && !wantsUlt && !isUsingSecondaryAbility && secondaryAbilityCooldown.IsReady && AutoPlayWantsShift();
         if (!wantsUlt && !wantsShift) return;
 

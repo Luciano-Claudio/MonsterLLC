@@ -72,4 +72,11 @@ public class DruidRulesTests
     {
         Assert.AreEqual(1.875f, DruidRules.BodyScale(elkForm: true, elkBase: 1.5f, permanentLevel: 5, feral: true), 0.001f);
     }
+
+    [Test]
+    public void Ground_crack_lasts_longer_with_cards()
+    {
+        Assert.AreEqual(3.9f, DruidRules.GroundCrackSeconds(baseSeconds: 3f, cardFactor: 1.3f), 0.001f);
+        Assert.AreEqual(3f, DruidRules.GroundCrackSeconds(3f, 1f), 0.001f);
+    }
 }

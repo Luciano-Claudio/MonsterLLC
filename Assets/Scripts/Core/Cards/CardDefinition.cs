@@ -24,7 +24,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // Cartas de pet (docs/superpowers/specs/2026-12-08-pets-ia-cartas-design.md):
     Pack, SearingBite, VitalBond, SharedFury,
     // Item Chamado de Meteoros (2026-12-09):
-    MeteorCall }
+    MeteorCall,
+    // Druid Feral: duração da Rachadura da Ultimate (2026-12-09):
+    GroundCrackDuration }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

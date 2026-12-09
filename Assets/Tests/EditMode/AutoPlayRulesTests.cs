@@ -41,7 +41,41 @@ public class AutoPlayRulesTests
     {
         Assert.IsTrue(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.3f, near: 3));
         Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.5f, near: 10), "HP alto: não se esconde");
-        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.1f, near: 2), "ninguém perto: não gasta");
+        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.2f, near: 2), "ninguém perto: não gasta");
+    }
+
+    [Test] public void Ranger_camouflage_heals_when_critical_even_alone()
+    {
+        // Pedido do usuário (2026-12-09): abaixo de 15% de vida se esconde pra se curar, mesmo sem monstro perto.
+        Assert.IsTrue(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.1f, near: 0));
+        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.15f, near: 0));
+    }
+
+    [Test] public void Druid_owl_only_when_hurt_and_pressed()
+    {
+        Assert.IsTrue(AutoPlayRules.DruidWantsOwl(healthFraction: 0.3f, near: 3));
+        Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.5f, near: 10), "HP alto: não foge");
+        Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.05f, near: 0), "Druid não se cura: sem caso de vida crítica sozinho");
+    }
+
+    [Test] public void Druid_roar_like_barbarian_fury()
+    {
+        Assert.IsTrue(AutoPlayRules.DruidWantsRoar(near: 2, bossNear: false));
+        Assert.IsTrue(AutoPlayRules.DruidWantsRoar(near: 0, bossNear: true));
+        Assert.IsFalse(AutoPlayRules.DruidWantsRoar(near: 1, bossNear: false));
+    }
+
+    [Test] public void Druid_leaves_need_a_full_screen_or_boss()
+    {
+        Assert.IsTrue(AutoPlayRules.DruidWantsLeaves(onScreen: 10, bossNear: false));
+        Assert.IsFalse(AutoPlayRules.DruidWantsLeaves(onScreen: 9, bossNear: false));
+        Assert.IsTrue(AutoPlayRules.DruidWantsLeaves(onScreen: 1, bossNear: true));
+    }
+
+    [Test] public void Druid_primary_range_per_form()
+    {
+        Assert.AreEqual(AutoPlayRules.MaxPrimaryRange, AutoPlayRules.DruidPrimaryRange(feral: false, bodyScale: 1f), 0.001f);
+        Assert.AreEqual(3.9f, AutoPlayRules.DruidPrimaryRange(feral: true, bodyScale: 1.3f), 0.001f);
     }
 
     [Test] public void Mage_teleports_when_surrounded()

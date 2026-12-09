@@ -400,6 +400,16 @@ public class Druid : HeroController
     // Luz verde fraca (polimento etapa 2) na Rachadura e nas vinhas — fraca de propósito (Additive forte apaga os sprites).
     public static readonly Color NatureLight = new(0.45f, 1f, 0.5f);
 
+    // ---------- Auto Play (2026-12-09): regras por forma (AutoPlayRules) ----------
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.DruidPrimaryRange(isFeral, transform.localScale.x);
+    protected override bool AutoPlayWantsShift() => isFeral
+        ? AutoPlayRules.DruidWantsRoar(autoScan.CloseCount, autoScan.BossNear)
+        : AutoPlayRules.DruidWantsOwl(HealthFraction, autoScan.CloseCount);
+    protected override bool AutoPlayWantsUltimate() => isFeral
+        ? base.AutoPlayWantsUltimate()
+        : AutoPlayRules.DruidWantsLeaves(AutoScanCount, autoScan.BossNear);
+    protected override bool ShiftUsesAim => false; // Coruja (anda pelo movimento) e Rugido (buff) não usam mira
+
     // Corpo: humano 1; urso = Alce + loja Natureza (só Feral). O HeroController multiplica as cartas de tamanho.
     public override float BaseScale => DruidRules.BodyScale(isElkForm, elkSizeMultiplier, PermanentBonuses.DruidNatureLevel, isFeral);
 
@@ -490,7 +500,7 @@ public class Druid : HeroController
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
         if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval,
             BaseScale * CardSizeFactor * Cards.Get(CardAbility.Ultimate, CardStat.Area)); // cresce com o tamanho do urso (pedido do usuário)
-        Destroy(crackObj, groundCrackDuration);
+        Destroy(crackObj, DruidRules.GroundCrackSeconds(groundCrackDuration, Cards.Get(CardAbility.Ultimate, CardStat.GroundCrackDuration))); // carta de duração
     }
 
     // ---------- Feral: Rugido (Shift) ----------

@@ -22,6 +22,9 @@ public static class DruidRules
     public static float BodyScale(bool elkForm, float elkBase, int permanentLevel, bool feral) =>
         elkForm ? ElkScale(elkBase, 1f, permanentLevel, feral) : 1f;
 
+    // Carta de duração da Rachadura (Feral, pedido do usuário 2026-12-09): +10%/nível.
+    public static float GroundCrackSeconds(float baseSeconds, float cardFactor) => baseSeconds * cardFactor;
+
     public const float RoarPoisonPercentOfHit = 50f; // 🔢
     public const float RoarPoisonSeconds = 3f;       // 🔢
     public static float RoarPoisonDps(float hitDamage, bool roarActive) => roarActive ? hitDamage * RoarPoisonPercentOfHit / 100f : 0f;

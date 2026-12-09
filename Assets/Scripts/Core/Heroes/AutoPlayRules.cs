@@ -30,7 +30,21 @@ public static class AutoPlayRules
     public static bool ShouldUseUltimate(int nearCount, bool bossNear) => bossNear || nearCount >= UltCrowdCount;
 
     public static bool BarbarianWantsFury(int near, bool bossNear) => bossNear || near >= 2; // 🔢 "sempre no cooldown"
-    public static bool RangerWantsCamouflage(float healthFraction, int near) => healthFraction < 0.4f && near >= 3; // 🔢
+    // Camuflagem: apertado (vida < 40% e 3+ colados) OU vida crítica (< 15%, mesmo sozinho) pra se curar (pedido do usuário).
+    public static bool RangerWantsCamouflage(float healthFraction, int near) =>
+        (healthFraction < 0.4f && near >= 3) || healthFraction < RangerCriticalHealth; // 🔢
+    public const float RangerCriticalHealth = 0.15f; // 🔢
+
+    // Druid (2026-12-09) — cada forma tem a própria regra.
+    public const float DruidFeralBaseRange = 3f;    // 🔢 alcance da garra (~2,9) no tamanho 1
+    public const int DruidLeavesScreenCount = 10;   // 🔢 Folhas pegam a tela inteira: precisa da tela cheia
+    // Coruja = fuga (intocável), como a Camuflagem — mas sem o caso de vida crítica (o Druid não se cura).
+    public static bool DruidWantsOwl(float healthFraction, int near) => healthFraction < 0.4f && near >= 3; // 🔢
+    // Rugido = buff (redução de dano + veneno nos golpes), como a Fúria do Barbarian: quase sempre ligado.
+    public static bool DruidWantsRoar(int near, bool bossNear) => BarbarianWantsFury(near, bossNear);
+    public static bool DruidWantsLeaves(int onScreen, bool bossNear) => bossNear || onScreen >= DruidLeavesScreenCount;
+    // Floresta: vinhas nascem longe (até o teto do Auto Play). Feral: garra, cresce com o tamanho do urso.
+    public static float DruidPrimaryRange(bool feral, float bodyScale) => feral ? DruidFeralBaseRange * bodyScale : MaxPrimaryRange;
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
 
     // Direção pra longe do centro do grupo; grupo em cima do herói = usa a direção reserva (ex.: andar).
