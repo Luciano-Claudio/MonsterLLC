@@ -271,6 +271,7 @@ public class Druid : HeroController
     // então trocar o controller já toca a animação (AnimationElkTransformInEndEvent no fim).
     private void StartFeralTransform()
     {
+        Sfx.Play(SoundId.DruidTransform); // som provisório (ativação do Druid)
         isAttacking = true;
         actionElapsed = 0f;
         isTransformImmune = true;
@@ -345,6 +346,7 @@ public class Druid : HeroController
         int count = Mathf.Min(DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
             PermanentBonuses.DruidNatureLevel, isFeral), enemies.Count);
         float vineDamage = PrimaryHitDamage;
+        if (count > 0) Sfx.Play(SoundId.DruidVine);
         for (int i = 0; i < count; i++)
         {
             if (vinePrefab == null) continue;
@@ -429,6 +431,7 @@ public class Druid : HeroController
     {
         if (leavesSpellFired) return;
         leavesSpellFired = true;
+        Sfx.Play(SoundId.DruidLeaves);
 
         var cam = Camera.main;
         if (cam == null) return;
@@ -482,6 +485,7 @@ public class Druid : HeroController
 
     private void StartRoar()
     {
+        Sfx.Play(SoundId.DruidRoar);
         isAttacking = true; // trava ataque/movimento só durante a animação (AnimationRoarEndEvent)
         actionElapsed = 0f;
         roarRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
@@ -545,6 +549,7 @@ public class Druid : HeroController
     {
         if (elkClawHitFired) return;
         elkClawHitFired = true;
+        Sfx.Play(SoundId.DruidClaw);
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário (garra)
 
         Collider2D hitbox = GetElkClawHitboxForFacing();
@@ -590,6 +595,7 @@ public class Druid : HeroController
     // transformar-de-volta.
     private void EndElkForm()
     {
+        Sfx.Play(SoundId.DruidTransform);
         isElkForm = false;
         isAttacking = true; // bloqueia de novo durante o clipe de transformar-de-volta
         isTransformImmune = true;
@@ -701,6 +707,7 @@ public class Druid : HeroController
         Physics2D.IgnoreLayerCollision(gameObject.layer, LayerMask.NameToLayer("Enemy"), true);
 
         AnimatorTrigger("OwlTransformStartTrigger");
+        Sfx.Play(SoundId.DruidOwl);
     }
 
     // Animation Event no fim do clipe "start" — o Animator já transiciona sozinho pro
@@ -738,6 +745,7 @@ public class Druid : HeroController
         isOwlForm = false;
         IsPlayerUntargetable = false;
         AnimatorTrigger("OwlTransformEndTrigger");
+        Sfx.Play(SoundId.DruidOwl);
     }
 
     // Animation Event no fim do clipe "end" (coruja virando herói de novo).
@@ -800,6 +808,7 @@ public class Druid : HeroController
     {
         if (elkHeadbuttHitFired) return;
         elkHeadbuttHitFired = true;
+        Sfx.Play(SoundId.DruidHeadbutt);
 
         if (elkHeadbuttHitbox == null) return;
 

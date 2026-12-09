@@ -178,3 +178,15 @@ sorteia entre elas.
 
 Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, não tem contagem subindo para tocar
 "tic"; se um dia tiver, entra) e o `PetVanish` na morte do herói (na morte o jogo silencia tudo menos o som da morte).
+
+## Druid (ativação, 2026-12-09) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `DruidVine` | vinhas saem do chão (1x por ataque, só se nasceu alguma) | `16bit/Wood-Chip` (3) |
+| `DruidClaw` | garrada do urso (no frame do golpe) | `16bit/Sword-Slash` (3) |
+| `DruidOwl` | vira Coruja e volta | `16bit/Fast-Whoosh` |
+| `DruidRoar` | Rugido (Shift do Feral) | `16bit/Low-Rumble` (não tem rosnado na biblioteca) |
+| `DruidHeadbutt` | Cabeçada acerta | `16bit/Kick-Impact` (3) |
+| `DruidLeaves` | Folhas venenosas na tela (Ultimate da Floresta) | `ogg/magic_curse_01–03` |
+| `DruidTransform` | vira urso / volta a humano | `16bit/Spell-Spiral` |

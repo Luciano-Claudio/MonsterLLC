@@ -26,6 +26,8 @@ public enum SoundId
     HeroStun, HeroTrapped,
     CardExtraHit, DotSpread, CardBuffOn,
     PetVanish, PetBloodAttack,
+    // Druid (ativação, 2026-12-09)
+    DruidVine, DruidClaw, DruidOwl, DruidRoar, DruidHeadbutt, DruidLeaves, DruidTransform,
 }
 
 public enum SoundCategory { Sfx, Ui }

@@ -1102,6 +1102,84 @@ MonoBehaviour:
     minInterval: 0.08
     important: 0
     startOffset: 0
+  - id: 94
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 2b808a7d1624c9543b84802bd3b8e60c, type: 3}
+    - {fileID: 8300000, guid: 364b9a138d97c0f4187fef9bae109d0d, type: 3}
+    - {fileID: 8300000, guid: b44a330bcaef3654db011e44d413c2e2, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    maxVoices: 3
+    minInterval: 0.06
+    important: 0
+    startOffset: 0
+  - id: 95
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: e4a097b3c15d01b478fee7cdfbb4c4e9, type: 3}
+    - {fileID: 8300000, guid: 8d79c3427c3cd5e4387914f4dbfb30b7, type: 3}
+    - {fileID: 8300000, guid: c8e60b2545abc184d9606d3e8b302f66, type: 3}
+    volume: 0.4
+    pitchJitter: 0.08
+    maxVoices: 2
+    minInterval: 0.08
+    important: 0
+    startOffset: 0
+  - id: 96
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 5c6a9bc2790e58c41afa7793a66ead1f, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    maxVoices: 1
+    minInterval: 0.3
+    important: 0
+    startOffset: 0
+  - id: 97
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 88861d73a3108e746934d814658b90d7, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0.5
+    important: 0
+    startOffset: 0
+  - id: 98
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 6dc2da9e581356047954fe16d8c6ad42, type: 3}
+    - {fileID: 8300000, guid: b8d8cf25445d0234da201ef42338905f, type: 3}
+    - {fileID: 8300000, guid: f0dd33311b3c55549b8bc3ad90c22ae9, type: 3}
+    volume: 0.7
+    pitchJitter: 0.05
+    maxVoices: 2
+    minInterval: 0.2
+    important: 0
+    startOffset: 0
+  - id: 99
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: ac7688559db9c144c824ad4bf414bc0a, type: 3}
+    - {fileID: 8300000, guid: 8f5d6cad8fbe84f47b27104b8dc9b51d, type: 3}
+    - {fileID: 8300000, guid: 45a3d367d0481f14484b619fc2b652ce, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    maxVoices: 1
+    minInterval: 0.5
+    important: 0
+    startOffset: 0
+  - id: 100
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 6a1823f31224a4a4282ef98a11568e16, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    maxVoices: 1
+    minInterval: 0.5
+    important: 0
+    startOffset: 0
   menu: {fileID: 8300000, guid: 5a1385081815cc04eaf5fa13e64ccf40, type: 3}
   run1: {fileID: 8300000, guid: b40bada8b620b474da3b23eb4b596717, type: 3}
   run2: {fileID: 8300000, guid: 13cd42796ea5bb149828abe6ac50afa2, type: 3}
