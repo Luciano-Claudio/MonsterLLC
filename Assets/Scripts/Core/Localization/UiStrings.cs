@@ -87,4 +87,23 @@ public static class UiStrings
     public static readonly LocString SummaryTime = new("ui.summary.time", "Time: {0}");
     public static readonly LocString SummaryBosses = new("ui.summary.bosses", "Bosses: {0} / {1}");
     public static readonly LocString SummaryContinue = new("ui.summary.continue", "Continue");
+
+    // Tutor (docs/superpowers/specs/2026-12-09-tutor-design.md): falas curtas do líder da guild.
+    public static readonly LocString TutorIntro = new("ui.tutor.intro", "Portal trips always make people queasy. I'm your Tutor. Turn my tips off now, or put up with me all run. Keep my tips?");
+    public static readonly LocString TutorMapHeartlands = new("ui.tutor.map_heartlands", "Let's see where that drunk wizard sent you... Heartlands. The easy one. Enjoy it.");
+    public static readonly LocString TutorMapBadlands = new("ui.tutor.map_badlands", "Let's see where that drunk wizard sent you... Badlands. Tough monsters, so take a MEGA card.");
+    public static readonly LocString TutorMapDreadwood = new("ui.tutor.map_dreadwood", "Let's see where that drunk wizard sent you... Dreadwood. Fast monsters, weak healing. Grab a Stat card.");
+    public static readonly LocString TutorMapAshlands = new("ui.tutor.map_ashlands", "Let's see where that drunk wizard sent you... Ashlands. Cards fall from the sky. Beat the monsters to them.");
+    public static readonly LocString TutorMapVoid = new("ui.tutor.map_void", "Let's see where that drunk wizard sent you... The Void?! Eternal night and random events. Good luck.");
+    public static readonly LocString TutorCards = new("ui.tutor.cards", "Pick ONE card. Upgrades boost skills, Stats boost you, Items add tricks.");
+    public static readonly LocString TutorMerchant = new("ui.tutor.merchant", "A friend of mine is selling stuff. Follow the arrow, bring gold.");
+    public static readonly LocString TutorChest = new("ui.tutor.chest", "A chest! Could be loot... or a Mimic. Careful.");
+    public static readonly LocString TutorBoss = new("ui.tutor.boss", "A boss! Kill it fast, it gets angrier with time.");
+    public static readonly LocString TutorNight = new("ui.tutor.night", "Night. Darker for you, not for them.");
+    public static readonly LocString TutorUltimate = new("ui.tutor.ultimate", "Ultimate ready! Show them who's boss.");
+    public static readonly LocString TutorReroll = new("ui.tutor.reroll", "A reroll die! Use it to swap cards you don't like.");
+    public static readonly LocString TutorMiniBoss = new("ui.tutor.miniboss", "Mini boss. Tougher than the rest, don't get cornered.");
+    public static readonly LocString TutorLowHealth = new("ui.tutor.low_health", "You look awful. Eat the meat monsters drop.");
+    public static readonly LocString TutorVoidEvent = new("ui.tutor.void_event", "Hear that ticking? Something's coming.");
+    public static readonly LocString TutorDivineGod = new("ui.tutor.divine_god", "The Divine God. Kill it and the run is yours.");
 }
