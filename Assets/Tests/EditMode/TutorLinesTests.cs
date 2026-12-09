@@ -40,7 +40,7 @@ public class TutorLinesTests
     {
         foreach (var t in All)
         foreach (var m in Maps)
-            Assert.LessOrEqual(TutorLines.For(t, m).English.Length, 130, $"{t}/{m}");
+            Assert.LessOrEqual(TutorLines.For(t, m).English.Length, 200, $"{t}/{m}");
     }
 
     [Test]

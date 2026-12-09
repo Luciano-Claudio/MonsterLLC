@@ -89,17 +89,17 @@ public static class UiStrings
     public static readonly LocString SummaryContinue = new("ui.summary.continue", "Continue");
 
     // Tutor (docs/superpowers/specs/2026-12-09-tutor-design.md): falas curtas do líder da guild.
-    public static readonly LocString TutorIntro = new("ui.tutor.intro", "Portal trips always make people queasy. I'm your Tutor. Turn my tips off now, or put up with me all run. Keep my tips?");
-    public static readonly LocString TutorMapHeartlands = new("ui.tutor.map_heartlands", "Let's see where that drunk wizard sent you... Heartlands. The easy one. Enjoy it.");
-    public static readonly LocString TutorMapBadlands = new("ui.tutor.map_badlands", "Let's see where that drunk wizard sent you... Badlands. Tough monsters, so take a MEGA card.");
-    public static readonly LocString TutorMapDreadwood = new("ui.tutor.map_dreadwood", "Let's see where that drunk wizard sent you... Dreadwood. Fast monsters, weak healing. Grab a Stat card.");
-    public static readonly LocString TutorMapAshlands = new("ui.tutor.map_ashlands", "Let's see where that drunk wizard sent you... Ashlands. Cards fall from the sky. Beat the monsters to them.");
-    public static readonly LocString TutorMapVoid = new("ui.tutor.map_void", "Let's see where that drunk wizard sent you... The Void?! Eternal night and random events. Good luck.");
+    public static readonly LocString TutorIntro = new("ui.tutor.intro", "These portal trips always make people queasy... You okay? Hi, I'm the Tutor. You can turn my tips off now, or put up with me explaining everything all run. Want the tips?");
+    public static readonly LocString TutorMapHeartlands = new("ui.tutor.map_heartlands", "Let's see where that drunk wizard sent you... Heartlands. It's calm here, no dimensional shifts. Monsters are still aggressive, but this world is pretty easy. Enjoy it.");
+    public static readonly LocString TutorMapBadlands = new("ui.tutor.map_badlands", "Let's see where that drunk wizard sent you... Badlands. I hate this filthy desert. Monsters here are much tougher, so take a MEGA card.");
+    public static readonly LocString TutorMapDreadwood = new("ui.tutor.map_dreadwood", "Let's see where that drunk wizard sent you... Dreadwood. This place scares me. Watch out: monsters are faster and healing is weaker. Grab a Stat card to make it easier.");
+    public static readonly LocString TutorMapAshlands = new("ui.tutor.map_ashlands", "Let's see where that drunk wizard sent you... Ashlands. Hot, hot, hot. I don't know how anyone stands this place. Cards fall from the sky here, try to grab them before the monsters do.");
+    public static readonly LocString TutorMapVoid = new("ui.tutor.map_void", "Let's see where that drunk wizard sent you... The Void?! Personally, I think it's the worst place and the funniest one... Night is eternal here and, out of nowhere, random events happen. Good luck.");
     public static readonly LocString TutorCards = new("ui.tutor.cards", "Pick ONE card. Upgrades boost skills, Stats boost you, Items add tricks.");
-    public static readonly LocString TutorMerchant = new("ui.tutor.merchant", "A friend of mine is selling stuff. Follow the arrow, bring gold.");
+    public static readonly LocString TutorMerchant = new("ui.tutor.merchant", "A friend of mine brought you some stuff. Follow the arrow.");
     public static readonly LocString TutorChest = new("ui.tutor.chest", "A chest! Could be loot... or a Mimic. Careful.");
     public static readonly LocString TutorBoss = new("ui.tutor.boss", "A boss! Kill it fast, it gets angrier with time.");
-    public static readonly LocString TutorNight = new("ui.tutor.night", "Night. Darker for you, not for them.");
+    public static readonly LocString TutorNight = new("ui.tutor.night", "Nightfall. Darker for you, not for them. And at night, more of them show up. Careful!");
     public static readonly LocString TutorUltimate = new("ui.tutor.ultimate", "Ultimate ready! Show them who's boss.");
     public static readonly LocString TutorReroll = new("ui.tutor.reroll", "A reroll die! Use it to swap cards you don't like.");
     public static readonly LocString TutorMiniBoss = new("ui.tutor.miniboss", "Mini boss. Tougher than the rest, don't get cornered.");
