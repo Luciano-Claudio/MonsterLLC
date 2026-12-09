@@ -136,3 +136,26 @@ Barbarian/Ranger/Mage têm hoje.
 **Feito (2026-12-09):** as 16 entradas acima já existem no `SoundLibrary` com som **provisório** (cópia de um som
 existente) e já tocam no jogo — é só trocar o arquivo de áudio em cada entrada. `CardHover` também já toca ao passar o
 mouse nas cartas.
+
+**Revisão dos provisórios (2026-12-09):** em vez de cópia de outro som do jogo, cada entrada agora usa um arquivo
+próprio, escolhido da biblioteca `Assets/Sound` (nenhum repete som que já toca em outro lugar). Com variantes, o jogo
+sorteia entre elas.
+
+| Entrada | Arquivo(s) | Por quê |
+|---|---|---|
+| `TutorOpen` | `ogg/quest_accept_01/02` | "nova missão" — combina com o líder da guild |
+| `TutorType` | `16bit/Text-Type` (loop) | tique de digitação de RPG |
+| `TutorClose` | `ogg/ui_menu_close_01/02` | fechar de menu, curto |
+| `PetPhoenixAttack` | `ogg/magic_fire_hit_01/02` | golpe de fogo |
+| `PetBearAttack` | `16bit/Heavy-Punch` (3) | pancada pesada |
+| `PetPhoenixSummon` | `16bit/Warm-Bloom` (3) | chama "florescendo" |
+| `SkyCardFall` | `16bit/Falling-Motion-Burst` (3) | algo caindo do céu |
+| `SkyCardLand` | `16bit/Quest-Marker-Ping` (3) | "tem coisa ali pra pegar" |
+| `MeteorFall` | `16bit/Incoming-Pulse` (3) | aviso de perigo chegando |
+| `MeteorImpact` | `16bit/Heavy-Boom` (3) | impacto mais pesado que as explosões do jogo |
+| `VoidEventGood` | `16bit/Bright-Ascent` (3) | acorde subindo |
+| `VoidEventBad` | `16bit/Low-Minor-Chord-Drop` (3) | acorde menor descendo |
+| `VoidEventWild` | `16bit/Phase-Leap` (3) | salto de fase/estranho |
+| `SpecOpen` | `16bit/Area-Discovered` (3) | descoberta |
+| `SpecPick` | `ogg/talent_unlock_01` | desbloquear talento |
+| `MapReveal` | `16bit/Map-Found` (3) | mapa encontrado |
