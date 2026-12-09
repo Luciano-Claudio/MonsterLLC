@@ -39,6 +39,11 @@ public class HeroCards : MonoBehaviour
     private CardCatalog catalog;
 
     public bool OfferOpen { get; private set; }
+    // Oferta aberta ou na fila (ex.: cartas do começo esperando o tutor).
+    public bool Busy => OfferOpen || pending.Count > 0;
+
+    // Abertura da run acabou (tutor + cartas do começo) — transformação/invocação só depois disso.
+    public static bool RunOpeningDone => RunOpeningRules.Done(TutorGate.HoldsCards, Instance != null && Instance.Busy);
     public int PendingOffers => pending.Count;
     public IReadOnlyList<CardDefinition> CurrentOffer => currentOffer;
     public OfferSource CurrentSource => current.source;

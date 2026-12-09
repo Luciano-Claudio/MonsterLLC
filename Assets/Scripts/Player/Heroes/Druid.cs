@@ -249,7 +249,8 @@ public class Druid : HeroController
     // assim que o Druid ficar livre, nunca corta ação, nunca no meio de uma transformação.
     private void UpdateFeralVariant()
     {
-        bool busy = isAttacking || isUsingSecondaryAbility || isTrapped || HealthSystem.IsDead(stats.health);
+        bool busy = isAttacking || isUsingSecondaryAbility || isTrapped || HealthSystem.IsDead(stats.health)
+            || !HeroCards.RunOpeningDone; // espera tutor + cartas do começo (som da transformação não sai na pausa)
         switch (DruidVariantRules.Next(isFeral, isElkForm, isTransformImmune, busy))
         {
             case DruidFormAction.TransformIn: StartFeralTransform(); break;

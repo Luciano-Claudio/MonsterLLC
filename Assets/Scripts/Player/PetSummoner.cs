@@ -83,7 +83,7 @@ public class PetSummoner : MonoBehaviour
 
         PruneDestroyed();
         int missing = PetSummonRules.Missing(hasPet && petPrefab != null, WantedCount, pets.Count);
-        var step = PetSummonRules.Next(checkPending, heroBusy, missing);
+        var step = PetSummonRules.Next(checkPending, heroBusy || !HeroCards.RunOpeningDone, missing); // espera tutor + cartas do começo
         if (step == PetSummonStep.Done) checkPending = false;
         return step == PetSummonStep.StartSummon;
     }
