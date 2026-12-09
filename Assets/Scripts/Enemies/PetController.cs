@@ -29,7 +29,8 @@ public class PetController : MonoBehaviour
     [SerializeField] private float attackCooldownDuration = 1f; // 🔢
     [Tooltip("Mordida Ardente (carta): DoT que o golpe aplica. Fênix = Fire; Urso e Elemental de Sangue = Bleeding.")]
     [SerializeField] private StatusEffectType biteEffect = StatusEffectType.Fire;
-    [SerializeField] private float damage = 2f; // 🔢 — cartas específicas (dano/velocidade/vel. ataque) chegam no Card Framework, Sprint 35
+    [Tooltip("Só reserva: o dano de verdade é metade do dano do herói (PetHitRules.HitDamage).")]
+    [SerializeField] private float damage = 2f; // 🔢
 
     private Transform owner;
     private bool ownedByBloodMage; // som do ataque: Elemental de Sangue (Blood Mage) x Urso (Ranger)
@@ -338,7 +339,10 @@ public class PetController : MonoBehaviour
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, hitTargets);
-        float finalDamage = damage * damageMultiplier * temporaryDamageBonusMultiplier;
+        // Metade do dano do herói (PetHitRules.HitDamage); sem herói (não acontece em jogo), cai no valor do prefab.
+        float finalDamage = ownerHero != null
+            ? PetHitRules.HitDamage(ownerHero.EffectsBaseDamage, damageMultiplier, temporaryDamageBonusMultiplier)
+            : damage * damageMultiplier * temporaryDamageBonusMultiplier;
         // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói a cada 10 golpes.
         float searing = HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite);
         int vitalLevel = HeroController.Cards.Level(CardAbility.None, CardStat.VitalBond);

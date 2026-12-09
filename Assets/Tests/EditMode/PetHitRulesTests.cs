@@ -67,4 +67,19 @@ public class PetHitRulesTests
         Assert.IsTrue(PetHitRules.ShouldApplyBite(0f, 0.4f), "sem DoT ativo, aplica");
         Assert.IsTrue(PetHitRules.ShouldApplyBite(0.4f, 0.4f), "mesma força renova a duração");
     }
+    // 2026-12-09 (usuário): o dano do pet é metade do dano do herói — acompanha a run em vez de ficar em 2 fixo.
+    [Test]
+    public void Pet_hits_for_half_the_hero_damage()
+    {
+        Assert.AreEqual(50f, PetHitRules.HitDamage(heroDamage: 100f, multiplier: 1f, temporaryBonus: 1f), 0.001f);
+    }
+
+    [Test]
+    public void Pet_cards_and_bonus_multiply_on_top_of_half()
+    {
+        // Primal Bond +50% e Fúria Compartilhada x1,5 em cima dos 50%.
+        Assert.AreEqual(112.5f, PetHitRules.HitDamage(100f, 1.5f, 1.5f), 0.001f);
+        // Segunda Fênix (multiplicador 0,5): um quarto do herói.
+        Assert.AreEqual(25f, PetHitRules.HitDamage(100f, 0.5f, 1f), 0.001f);
+    }
 }

@@ -6,6 +6,14 @@ public static class PetHitRules
 {
     public const float BiteDuration = 3f;
 
+    // 2026-12-09 (usuário): o pet bate METADE do dano do herói (o de um acerto do primário com as cartas, sem
+    // crítico — o mesmo dos efeitos de item). Antes era 2 fixo e sumia no meio da run. As cartas de pet (Primal
+    // Bond, Segunda Fênix = 0,5) e os bônus temporários (Fúria Compartilhada, Fênix Vingativa) multiplicam em cima.
+    public const float HeroDamageShare = 0.5f; // 🔢
+
+    public static float HitDamage(float heroDamage, float multiplier, float temporaryBonus) =>
+        heroDamage * HeroDamageShare * multiplier * temporaryBonus;
+
     public static float BiteDps(float hitDamage, float searing) => hitDamage * searing;
 
     // Vínculo Vital (pedido do usuário 2026-12-08): a cada 10 golpes de pet — contador ÚNICO da run, então mais
