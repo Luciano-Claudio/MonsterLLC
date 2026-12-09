@@ -99,7 +99,8 @@ public class VoidEventRulesTests
     [Test]
     public void Events_come_50_and_110_seconds_after_each_boss()
     {
-        Assert.AreEqual(110f, VoidEventRules.NextEventSecond(0f, First, Every, Final), 0.001f);
+        Assert.AreEqual(30f, VoidEventRules.NextEventSecond(0f, First, Every, Final), 0.001f, "1 antes do 1º boss");
+        Assert.AreEqual(110f, VoidEventRules.NextEventSecond(30f, First, Every, Final), 0.001f);
         Assert.AreEqual(170f, VoidEventRules.NextEventSecond(110f, First, Every, Final), 0.001f);
         Assert.AreEqual(270f, VoidEventRules.NextEventSecond(170f, First, Every, Final), 0.001f);
         Assert.AreEqual(330f, VoidEventRules.NextEventSecond(300f, First, Every, Final), 0.001f);
@@ -120,12 +121,24 @@ public class VoidEventRulesTests
         {
             count++;
             for (float boss = First; boss <= Final; boss += Every)
-                Assert.GreaterOrEqual(Mathf.Abs(t - boss), 50f, $"evento {t} perto do boss {boss}");
+                Assert.GreaterOrEqual(Mathf.Abs(t - boss), t < First ? 25f : 50f, $"evento {t} perto do boss {boss}");
         }
-        Assert.AreEqual(18, count);
+        Assert.AreEqual(19, count);
     }
 
     [Test]
     public void No_events_without_a_boss_interval() =>
         Assert.IsTrue(float.IsPositiveInfinity(VoidEventRules.NextEventSecond(0f, First, 0f, Final)));
+
+    [Test]
+    public void Double_boss_is_never_picked_with_a_boss_alive()
+    {
+        bool seenWithoutBoss = false;
+        for (float p = 0f; p < 1f; p += 0.01f)
+        {
+            Assert.AreNotEqual(VoidEvent.DoubleBoss, VoidEventRules.Pick(null, 0.5f, p, bossAlive: true));
+            seenWithoutBoss |= VoidEventRules.Pick(null, 0.5f, p, bossAlive: false) == VoidEvent.DoubleBoss;
+        }
+        Assert.IsTrue(seenWithoutBoss);
+    }
 }

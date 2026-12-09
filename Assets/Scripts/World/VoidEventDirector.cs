@@ -122,7 +122,9 @@ public class VoidEventDirector : MonoBehaviour
 
         nextEvent = NextFrom(now);
         SetTicking(false);
-        var e = VoidEventRules.Pick(last, Random.value, Random.value);
+        var bosses = WorldBossSpawnManager.Instance;
+        bool bossAlive = (bosses != null && bosses.AnyBossAlive(false)) || pendingBoss != null || secondBoss != null;
+        var e = VoidEventRules.Pick(last, Random.value, Random.value, bossAlive);
         last = e;
         string name = Run(e);
         ShowText(name);

@@ -16,13 +16,15 @@ public static class VoidEventRules
 {
     // 2026-12-09 (pedido do usuário): o relógio do evento nunca coincide com o do boss (eventos com mais de um boss
     // complicavam). Eventos 50 s e 110 s depois de cada boss — com um boss a cada 160 s, o evento fica a 50 s de
-    // qualquer boss. Nada antes do 1º boss nem a partir do boss final.
+    // qualquer boss. Antes do 1º boss, 1 só (aos 30 s); nada a partir do boss final.
     private static readonly float[] AfterBoss = { 50f, 110f }; // 🔢
+    private const float BeforeFirstBoss = 30f; // 🔢 1 evento antes do 1º boss (pedido do usuário 2026-12-09)
 
     // Próximo segundo de run (> after) com evento; PositiveInfinity = não tem mais.
     public static float NextEventSecond(float after, float firstBoss, float bossInterval, float finalBossSecond)
     {
         if (bossInterval <= 0f) return float.PositiveInfinity;
+        if (after < BeforeFirstBoss && BeforeFirstBoss < firstBoss) return BeforeFirstBoss;
         int slot = Mathf.Max(0, Mathf.FloorToInt((after - firstBoss) / bossInterval));
         for (; ; slot++)
         {
@@ -70,21 +72,23 @@ public static class VoidEventRules
     };
 
     // kind01/pick01 em [0,1) — quem chama passa Random.value.
-    public static VoidEvent Pick(VoidEvent? last, float kind01, float pick01)
+    // bossAlive: com boss vivo o Boss duplo sai do sorteio (pedido do usuário 2026-12-09: 3 bosses complicava).
+    public static VoidEvent Pick(VoidEvent? last, float kind01, float pick01, bool bossAlive = false)
     {
         var group = kind01 < GoodChance ? Good : kind01 < GoodChance + BadChance ? Bad : Wild;
         int count = 0;
-        for (int i = 0; i < group.Length; i++) if (Allowed(group[i], last)) count++;
+        for (int i = 0; i < group.Length; i++) if (Allowed(group[i], last, bossAlive)) count++;
         int target = Mathf.Clamp(Mathf.FloorToInt(pick01 * count), 0, count - 1);
         for (int i = 0; i < group.Length; i++)
         {
-            if (!Allowed(group[i], last)) continue;
+            if (!Allowed(group[i], last, bossAlive)) continue;
             if (target-- == 0) return group[i];
         }
         return group[0];
     }
 
-    private static bool Allowed(VoidEvent e, VoidEvent? last) => Enabled(e) && (!last.HasValue || last.Value != e);
+    private static bool Allowed(VoidEvent e, VoidEvent? last, bool bossAlive) =>
+        Enabled(e) && (!last.HasValue || last.Value != e) && !(bossAlive && e == VoidEvent.DoubleBoss);
 
     // Boss duplo: índices (na lista de tiers dos bosses) do 1º e do 2º boss. Os dois do tier atual; se o tier só tiver 1,
     // o 2º é do tier anterior. -1 = nenhum.
