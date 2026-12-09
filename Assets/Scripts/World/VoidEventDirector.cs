@@ -11,6 +11,7 @@ using UnityEngine;
 public class VoidEventDirector : MonoBehaviour
 {
     public const string TimerTextName = "The_Void_Timer_Event";
+    public const string DurationTextName = "The_Void_Timer_Event_Duration"; // duração do evento (usuário, 2026-12-09)
 
     private const int FeastMeats = 5;
     private const float FeastRadius = 2f;
@@ -35,7 +36,8 @@ public class VoidEventDirector : MonoBehaviour
 
     private float nextEvent, nameRemaining, regenTimer;
     private VoidEvent? last;
-    private TMP_Text text;
+    private TMP_Text text, durationText;
+    private float durationRemaining;
     private bool ticking;
 
     public static VoidEventDirector Instance { get; private set; }
@@ -56,8 +58,10 @@ public class VoidEventDirector : MonoBehaviour
         {
             if (existing != null) Destroy(existing.gameObject);
             // O texto do usuário fica ativo na cena (com "100" de exemplo): fora do The Void ele nunca aparece.
-            var timerText = FindTimerText();
+            var timerText = FindText(TimerTextName);
             if (timerText != null) timerText.gameObject.SetActive(false);
+            var durationLabel = FindText(DurationTextName);
+            if (durationLabel != null) durationLabel.gameObject.SetActive(false);
             return;
         }
         if (existing != null) { existing.ResetClock(); return; }
@@ -67,7 +71,8 @@ public class VoidEventDirector : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        text = FindTimerText();
+        text = FindText(TimerTextName);
+        durationText = FindText(DurationTextName);
         ResetClock();
     }
 
@@ -79,15 +84,16 @@ public class VoidEventDirector : MonoBehaviour
 
     private void ResetClock()
     {
-        nextEvent = NextFrom(0f); nameRemaining = 0f; last = null;
+        nextEvent = NextFrom(0f); nameRemaining = 0f; last = null; durationRemaining = 0f;
         SetTicking(false);
         ShowText(null);
+        ShowDuration(null);
     }
 
-    private static TMP_Text FindTimerText()
+    private static TMP_Text FindText(string name)
     {
         foreach (var t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            if (t.name == TimerTextName) return t;
+            if (t.name == name) return t;
         return null;
     }
 
@@ -100,6 +106,12 @@ public class VoidEventDirector : MonoBehaviour
         TickSize(dt);
         TickClear(dt);
         TickDoubleBoss(dt);
+
+        if (durationRemaining > 0f)
+        {
+            durationRemaining -= dt;
+            ShowDuration(VoidEventRules.DurationLabel(durationRemaining));
+        }
 
         if (nameRemaining > 0f)
         {
@@ -155,10 +167,20 @@ public class VoidEventDirector : MonoBehaviour
         if (text.gameObject.activeSelf != show) text.gameObject.SetActive(show);
     }
 
+    private void ShowDuration(string value)
+    {
+        if (durationText == null) return;
+        bool show = !string.IsNullOrEmpty(value);
+        if (show && durationText.text != value) durationText.text = value;
+        if (durationText.gameObject.activeSelf != show) durationText.gameObject.SetActive(show);
+    }
+
     // Executa o evento e devolve o nome a mostrar (já traduzido).
     public string Run(VoidEvent e)
     {
         string name = Loc.Ui(VoidEventRules.NameOf(e));
+        durationRemaining = VoidEventRules.DurationOf(e); // 0 = evento instantâneo: o texto de duração some
+        ShowDuration(VoidEventRules.DurationLabel(durationRemaining));
         var hero = HeroController.Instance;
         var wpm = WorldPopulationManager.Instance;
         switch (e)

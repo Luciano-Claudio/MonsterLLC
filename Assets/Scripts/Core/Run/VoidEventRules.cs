@@ -111,6 +111,10 @@ public static class VoidEventRules
     }
 
     // 5..1 nos 5 s finais; 0 fora da contagem.
+    // Texto The_Void_Timer_Event_Duration (criado pelo usuário): segundos que faltam do evento com duração; null = esconde.
+    public static string DurationLabel(float remaining) =>
+        remaining > 0f ? $"{Mathf.CeilToInt(remaining)}s" : null;
+
     public static int CountdownNumber(float secondsToEvent) =>
         secondsToEvent > 0f && secondsToEvent <= CountdownSeconds ? Mathf.CeilToInt(secondsToEvent) : 0;
 

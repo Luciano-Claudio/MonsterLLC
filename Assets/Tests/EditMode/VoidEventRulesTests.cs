@@ -141,4 +141,15 @@ public class VoidEventRulesTests
         }
         Assert.IsTrue(seenWithoutBoss);
     }
+
+    // 2026-12-09: texto The_Void_Timer_Event_Duration — o que falta do evento com duração.
+    [Test]
+    public void Duration_label_counts_whole_seconds_and_hides_at_zero()
+    {
+        Assert.AreEqual("15s", VoidEventRules.DurationLabel(15f));
+        Assert.AreEqual("15s", VoidEventRules.DurationLabel(14.2f));
+        Assert.AreEqual("1s", VoidEventRules.DurationLabel(0.3f));
+        Assert.IsNull(VoidEventRules.DurationLabel(0f));
+        Assert.IsNull(VoidEventRules.DurationLabel(-1f));
+    }
 }

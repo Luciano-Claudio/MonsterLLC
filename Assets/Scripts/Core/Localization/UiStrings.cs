@@ -57,7 +57,7 @@ public static class UiStrings
     public static readonly LocString VoidTeleport = new("ui.void.teleport", "Teleport");
     public static readonly LocString VoidRoulette = new("ui.void.roulette", "Roulette");
     public static readonly LocString VoidRouletteCard = new("ui.void.roulette_card", "Roulette: {0}");
-    public static readonly LocString MapBonusVoidEvents = new("ui.map.bonus_void_events", "Every 60 s a random event happens. Some help you");
+    public static readonly LocString MapBonusVoidEvents = new("ui.map.bonus_void_events", "Random events happen during the run. Some help you");
     public static readonly LocString MapDebuffVoidEvents = new("ui.map.debuff_void_events", "Others make the run harder");
     public static readonly LocString MapBonusSkyCards = new("ui.map.bonus_sky_cards", "Cards fall from the sky near you. Grab one to choose a card");
     public static readonly LocString MapDebuffSkyCardMonster = new("ui.map.debuff_sky_card_monster", "Monsters race for the card. The one that grabs it becomes a mini boss");
