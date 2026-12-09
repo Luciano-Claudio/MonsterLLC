@@ -29,7 +29,7 @@ public static class PermanentBonuses
     public static int LuckLevel { get; private set; }
     public static int CurseLevel { get; private set; }
     public static bool HasRevival { get; private set; }
-    // Druid — upgrade "Natureza" (Floresta: +1 vinha/nível; Feral: +5% de tamanho/nível). Preenchido na Task 4.
+    // Druid — upgrade "Natureza" (Floresta: +1 vinha/nível; Feral: +5% de tamanho/nível) — DruidRules lê o nível.
     public static int DruidNatureLevel { get; private set; }
 
     private static float goldFraction;
@@ -82,6 +82,7 @@ public static class PermanentBonuses
         ExtraArrows = Mathf.RoundToInt(V(PermanentStat.Multishot) * L(PermanentStat.Multishot));
         StartRerolls = 1 + Mathf.RoundToInt(V(PermanentStat.Reroll) * L(PermanentStat.Reroll));
         LuckLevel = L(PermanentStat.Luck);
+        DruidNatureLevel = L(PermanentStat.DruidNature);
         HasRevival = L(PermanentStat.Revival) > 0;
         goldFraction = 0f;
     }

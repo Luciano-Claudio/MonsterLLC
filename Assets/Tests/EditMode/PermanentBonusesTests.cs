@@ -88,4 +88,12 @@ public class PermanentBonusesTests
         for (int i = 0; i < 10; i++) total += PermanentBonuses.ScaleGold(1);
         Assert.AreEqual(11, total);
     }
+
+    [Test]
+    public void Druid_nature_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.DruidNature, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.DruidNatureLevel);
+    }
 }
