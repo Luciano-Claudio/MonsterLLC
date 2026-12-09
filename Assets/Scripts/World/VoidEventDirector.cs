@@ -42,6 +42,9 @@ public class VoidEventDirector : MonoBehaviour
 
     public static VoidEventDirector Instance { get; private set; }
 
+    // Tutor: a contagem 5..1 de um evento começou.
+    public static event System.Action CountdownStarted;
+
     // Domain reload OFF: tira antes de pôr (mesmo padrão do SkyCardDropper/MapRevealUI).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Init()
@@ -126,6 +129,7 @@ public class VoidEventDirector : MonoBehaviour
         int number = VoidEventRules.CountdownNumber(toEvent);
         if (number > 0)
         {
+            if (!ticking) CountdownStarted?.Invoke();
             SetTicking(true);
             ShowText(number.ToString());
             return;

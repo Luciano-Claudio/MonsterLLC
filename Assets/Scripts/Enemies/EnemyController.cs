@@ -57,10 +57,14 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     [System.NonSerialized] public Vector2? LureTarget;
     [System.NonSerialized] public bool GrantsXp = true;
 
+    // Tutor: avisa quando um mini boss aparece (a fala é uma vez por run).
+    public static event System.Action MiniBossAppeared;
+
     public void SetSpawnInfo(int tier, bool miniBoss)
     {
         Tier = tier;
         IsMiniBoss = miniBoss;
+        if (miniBoss) MiniBossAppeared?.Invoke();
         RefreshOutline();
         RefreshAvoidanceZone();
     }

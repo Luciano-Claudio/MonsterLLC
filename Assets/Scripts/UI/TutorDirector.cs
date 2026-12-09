@@ -57,8 +57,71 @@ public class TutorDirector : MonoBehaviour
         FindPopup();
     }
 
+    // Gatilhos dos assuntos (cada um fala uma vez por run; a sessão ignora repetidos e o "No").
+    private void OnEnable()
+    {
+        Unsubscribe();
+        GameEvents.OnBossGroupSpawned += HandleBossGroup;
+        GameEvents.OnDayNightPhaseChanged += HandlePhase;
+        GameEvents.OnEnergyChanged += HandleEnergy;
+        GameEvents.OnRerollDiceCollected += HandleRerollDie;
+        GameEvents.OnHealthChanged += HandleHealth;
+        EnemyController.MiniBossAppeared += HandleMiniBoss;
+        VoidEventDirector.CountdownStarted += HandleVoidCountdown;
+    }
+
+    private void OnDisable() => Unsubscribe();
+
+    private void Unsubscribe()
+    {
+        GameEvents.OnBossGroupSpawned -= HandleBossGroup;
+        GameEvents.OnDayNightPhaseChanged -= HandlePhase;
+        GameEvents.OnEnergyChanged -= HandleEnergy;
+        GameEvents.OnRerollDiceCollected -= HandleRerollDie;
+        GameEvents.OnHealthChanged -= HandleHealth;
+        EnemyController.MiniBossAppeared -= HandleMiniBoss;
+        VoidEventDirector.CountdownStarted -= HandleVoidCountdown;
+        if (cardsSource != null) cardsSource.OfferReady -= HandleOfferReady;
+        cardsSource = null;
+    }
+
+    private HeroCards cardsSource;
+
+    private void HandleOfferReady(System.Collections.Generic.IReadOnlyList<CardDefinition> _) => Say(TutorTopic.Cards);
+    private void HandlePhase(bool night) { if (night && !TutorLines.SkipNight(Map)) Say(TutorTopic.Night); }
+    private void HandleEnergy(float cur, float max) { if (max > 0f && cur >= max) Say(TutorTopic.UltimateReady); }
+    private void HandleRerollDie() => Say(TutorTopic.RerollDie);
+    private void HandleHealth(float cur, float max) { if (cur > 0f && cur < 0.3f * max) Say(TutorTopic.LowHealth); }
+    private void HandleMiniBoss() => Say(TutorTopic.MiniBoss);
+    private void HandleVoidCountdown() => Say(TutorTopic.VoidEvent);
+
+    private void HandleBossGroup(System.Collections.Generic.IReadOnlyList<Transform> bosses)
+    {
+        bool god = false;
+        if (bosses != null)
+            foreach (var b in bosses)
+                if (b != null && b.GetComponent<DivineGodController>() != null) { god = true; break; }
+        Say(god ? TutorTopic.DivineGod : TutorTopic.Boss);
+    }
+
+    // Assuntos sem evento: o vendedor e o baú existem (com seta ou já na tela).
+    private void PollWorld()
+    {
+        if (HeroCards.Instance != cardsSource)
+        {
+            if (cardsSource != null) cardsSource.OfferReady -= HandleOfferReady;
+            cardsSource = HeroCards.Instance;
+            if (cardsSource != null) cardsSource.OfferReady += HandleOfferReady;
+        }
+        if (session.Declined) return;
+        if (Vendor.Instance != null) Say(TutorTopic.Merchant);
+        var chests = WorldChestSpawnManager.Instance;
+        if (chests != null && chests.AliveChestTransform != null) Say(TutorTopic.Chest);
+    }
+
     private void OnDestroy()
     {
+        Unsubscribe();
         if (Instance != this) return;
         Instance = null;
         TutorGate.Reset();
@@ -122,6 +185,7 @@ public class TutorDirector : MonoBehaviour
     private void Update()
     {
         if (popup == null) return;
+        PollWorld();
         if (!introAsked && RunSpecialization.IsSettled && HeroController.Instance != null && InGameplay)
         {
             introAsked = true;
@@ -130,6 +194,7 @@ public class TutorDirector : MonoBehaviour
 
         if (!IsOpen)
         {
+            if (!introAsked) return; // nada fala antes da introdução
             var head = session.Peek();
             if (head.HasValue && CanShow(head.Value)) Open();
             return;
