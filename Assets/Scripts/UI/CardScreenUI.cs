@@ -83,12 +83,15 @@ public class CardScreenUI : MonoBehaviour
             rerollButton.interactable = cards.RerollAvailable;
         }
         UpdateRerollQuantity(cards.RerollStock);
+        // Oferta do início do mapa (Badlands): sem reroll e sem build — os objetos nem aparecem.
+        SetMapStartHidden(cards.CurrentSource == OfferSource.MapStart);
         (root != null ? root : gameObject).SetActive(true);
     }
 
     public void Hide()
     {
         CloseConfirm();
+        SetMapStartHidden(false);
         if (root != null) root.SetActive(false);
     }
 
@@ -150,6 +153,24 @@ public class CardScreenUI : MonoBehaviour
     {
         pendingCard = null;
         if (confirmPanel != null) confirmPanel.SetActive(false);
+    }
+
+    // Objetos do Cards_Popup que somem na oferta do mapa (achados pelo nome, criados pelo usuário).
+    private static readonly string[] MapStartHiddenNames = { "Reroll_Background", "Background_Build" };
+    private GameObject[] mapStartHidden;
+
+    private void SetMapStartHidden(bool hidden)
+    {
+        if (mapStartHidden == null)
+        {
+            var found = new System.Collections.Generic.List<GameObject>();
+            var top = root != null ? root.transform : transform;
+            foreach (var t in top.GetComponentsInChildren<Transform>(true))
+                if (System.Array.IndexOf(MapStartHiddenNames, t.name) >= 0) found.Add(t.gameObject);
+            mapStartHidden = found.ToArray();
+        }
+        foreach (var go in mapStartHidden) if (go != null) go.SetActive(!hidden);
+        if (rerollButton != null) rerollButton.gameObject.SetActive(!hidden);
     }
 
     private TMP_Text RerollQuantity
