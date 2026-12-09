@@ -35,6 +35,12 @@ public class Druid : HeroController
         set => isFeral = value;
     }
 
+    // Etapa 4: a especialização escolhe a forma da run — Verdant Grace = Floresta, Primal Fury = Feral.
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec != null) isFeral = DruidRules.FeralFor(spec.id) ?? isFeral;
+    }
+
     // ---------- Forma de urso (Alce no código/sprites) — Feral ----------
     [Header("Forma de urso (Alce) — Feral")]
     [SerializeField] private RuntimeAnimatorController elkAnimatorController; // substitui TODAS as animações durante a forma Alce
