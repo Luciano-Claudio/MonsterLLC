@@ -741,6 +741,7 @@ public class Barbarian : HeroController
         ReapplyRunSpecialization(); // etapa 4 — a especialização ganha dos perks
     }
 
+    public override bool ShiftFxActive => IsUsingSecondaryAbility; // nuvem + fantasmas no Shift
     public override float BaseScale => sizeMultiplier; // catálogo de cartas: escala dos perks, antes das cartas
 
     protected override void ApplySpecialization(SpecializationDefinition spec)

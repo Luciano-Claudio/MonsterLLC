@@ -272,6 +272,7 @@ public class Druid : HeroController
     private void StartFeralTransform()
     {
         Sfx.Play(SoundId.DruidTransform); // som provisório (ativação do Druid)
+        HeroActionFx.Cloud(transform.position); // polimento: nuvem na transformação
         isAttacking = true;
         actionElapsed = 0f;
         isTransformImmune = true;
@@ -391,6 +392,13 @@ public class Druid : HeroController
     // Carta de dano do Shift (como o Ranger): vale enquanto a Coruja (Floresta) ou o Rugido (Feral) estão ativos.
     private float ShiftDamageDealtMultiplier => (isUsingSecondaryAbility || roarRemaining > 0f) ? Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
 
+    // Pedido do usuário: o Rugido tem a nuvem + fantasmas do Shift do Barbarian (HeroActionFx).
+    public bool RoarActive => roarRemaining > 0f;
+    public override bool ShiftFxActive => RoarActive;
+
+    // Luz verde fraca (polimento etapa 2) na Rachadura e nas vinhas — fraca de propósito (Additive forte apaga os sprites).
+    public static readonly Color NatureLight = new(0.45f, 1f, 0.5f);
+
     // Corpo: humano 1; urso = Alce + loja Natureza (só Feral). O HeroController multiplica as cartas de tamanho.
     public override float BaseScale => DruidRules.BodyScale(isElkForm, elkSizeMultiplier, PermanentBonuses.DruidNatureLevel, isFeral);
 
@@ -475,6 +483,8 @@ public class Druid : HeroController
         if (groundCrackPrefab == null) return;
         var crackObj = Instantiate(groundCrackPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
+        HeroActionFx.Cloud(transform.position); // polimento: nuvem na Rachadura
+        FireLight.Attach(crackObj.transform, 2f, 0.15f, NatureLight).On = true;
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
         if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval,
             Cards.Get(CardAbility.Ultimate, CardStat.Area) * CardAttackSizeFactor); // carta de tamanho da Rachadura
@@ -596,6 +606,7 @@ public class Druid : HeroController
     private void EndElkForm()
     {
         Sfx.Play(SoundId.DruidTransform);
+        HeroActionFx.Cloud(transform.position);
         isElkForm = false;
         isAttacking = true; // bloqueia de novo durante o clipe de transformar-de-volta
         isTransformImmune = true;

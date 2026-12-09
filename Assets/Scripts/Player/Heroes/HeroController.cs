@@ -282,6 +282,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Escala "própria" do herói antes das cartas (o Barbarian tem a dele, dos perks).
     public virtual float BaseScale => 1f;
 
+    // Polimento: nuvem na arrancada + fantasmas enquanto true (HeroActionFx). Barbarian = Shift; Druid = Rugido.
+    public virtual bool ShiftFxActive => false;
+
     public bool IsMovingInput => moveInput.sqrMagnitude > 0.0001f;
 
     // Catálogo de cartas — dano direto recebido (Thornwake, Scars, Adrenaline) e uso do Shift (Wellspring, Spirit Link).

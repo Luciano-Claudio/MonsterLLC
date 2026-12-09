@@ -4,7 +4,7 @@ using UnityEngine;
 // efeitos de ação do herói, adicionados pelo próprio HeroController.
 // - Poeira nos pés enquanto anda de verdade (velocidade real, não só a tecla), na cor do chão do mapa.
 // - Nuvem de poeira (Cloud): arrancada do Shift do Barbarian, saída/chegada do teleporte do Mage.
-// - Fantasma no Shift do Barbarian: cópias do sprite atual que somem rápido (o "rastro de dash" com a arte dele).
+// - Fantasma no Shift do Barbarian e no Rugido do Druid: cópias do sprite atual que somem rápido (o "rastro de dash" com a arte dele).
 public class HeroActionFx : MonoBehaviour
 {
     public const float DustInterval = 0.25f;
@@ -57,7 +57,7 @@ public class HeroActionFx : MonoBehaviour
         if (!GameplayGate.IsActive) return; // pausa congela
         float dt = Time.deltaTime;
         TickDust(dt);
-        if (hero is Barbarian) TickShift(dt);
+        if (hero != null) TickShift(dt); // herói com ShiftFxActive (Barbarian: Shift; Druid: Rugido)
         TickGhosts(dt);
     }
 
@@ -80,7 +80,7 @@ public class HeroActionFx : MonoBehaviour
 
     private void TickShift(float dt)
     {
-        bool shift = hero.IsUsingSecondaryAbility;
+        bool shift = hero.ShiftFxActive;
         if (shift && !wasShift) Cloud(transform.position); // arrancada
         wasShift = shift;
         if (!shift) { ghostTimer = 0f; return; }

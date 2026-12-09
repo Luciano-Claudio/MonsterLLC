@@ -36,6 +36,7 @@ public class Vine : MonoBehaviour
 
     private void Start()
     {
+        FireLight.Attach(transform, 1.5f, 0.12f, Druid.NatureLight).On = true; // polimento: luz verde fraca
         Destroy(gameObject, lifetime);
     }
 
