@@ -32,6 +32,7 @@ public class PetController : MonoBehaviour
     [SerializeField] private float damage = 2f; // 🔢 — cartas específicas (dano/velocidade/vel. ataque) chegam no Card Framework, Sprint 35
 
     private Transform owner;
+    private bool ownedByBloodMage; // som do ataque: Elemental de Sangue (Blood Mage) x Urso (Ranger)
     private Transform teleportPoint; // pra onde o pet salta quando o jogador muda de andar
     private Animator animator;
     private bool hasIsMovingParam;
@@ -71,6 +72,7 @@ public class PetController : MonoBehaviour
     public void Initialize(Transform petOwner, Transform spawnPoint, float sizeMultiplier, float actionSpeedMultiplier, float damageMult = 1f, float cooldownReductionMultiplier = 1f, float chaseRadiusMultiplier = 1f)
     {
         owner = petOwner;
+        ownedByBloodMage = petOwner != null && petOwner.GetComponentInParent<BloodMage>() != null;
         ownerHero = petOwner != null ? petOwner.GetComponent<HeroController>() : null;
         teleportPoint = spawnPoint;
         damageMultiplier = damageMult;
@@ -267,6 +269,7 @@ public class PetController : MonoBehaviour
 
     private void TeleportToOwner()
     {
+        Sfx.Play(SoundId.PetVanish); // sistema de som (lista B) — "puf" de fumaça
         PixelBurstPool.Burst(transform.position, 8, Vector2.up, 360f, 2f, 0f, 0.35f, SmokeColor, front: true);
         transform.position = teleportPoint != null ? teleportPoint.position : owner.position;
         PixelBurstPool.Burst(transform.position, 8, Vector2.up, 360f, 2f, 0f, 0.35f, SmokeColor, front: true);
@@ -327,7 +330,7 @@ public class PetController : MonoBehaviour
 
         Collider2D hitbox = GetHitboxForFacing();
         if (hitbox == null) return;
-        Sfx.Play(biteEffect == StatusEffectType.Fire ? SoundId.PetPhoenixAttack : SoundId.PetBearAttack); // Fênix = fogo; Urso/Elemental = sangue
+        Sfx.Play(biteEffect == StatusEffectType.Fire ? SoundId.PetPhoenixAttack : ownedByBloodMage ? SoundId.PetBloodAttack : SoundId.PetBearAttack); // Fênix = fogo; Elemental de Sangue; Urso
 
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).

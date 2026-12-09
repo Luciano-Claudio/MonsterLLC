@@ -21,6 +21,11 @@ public enum SoundId
     SkyCardFall, SkyCardLand, MeteorFall, MeteorImpact,
     VoidEventGood, VoidEventBad, VoidEventWild,
     SpecOpen, SpecPick, MapReveal,
+    // Lista B (2026-12-09): ataques de monstro/boss, estados do herói, cartas e pets.
+    EnemySwing, EnemyShoot, BossCharge, BossSlam,
+    HeroStun, HeroTrapped,
+    CardExtraHit, DotSpread, CardBuffOn,
+    PetVanish, PetBloodAttack,
 }
 
 public enum SoundCategory { Sfx, Ui }

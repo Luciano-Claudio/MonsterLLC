@@ -114,6 +114,7 @@ public class SpiderQueenController : EnemyController
         isAttacking = true;
         customAttackElapsed = 0f;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator != null) animator.SetTrigger("BiteTrigger");
     }
 
@@ -122,12 +123,14 @@ public class SpiderQueenController : EnemyController
         isAttacking = true;
         customAttackElapsed = 0f;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator != null) animator.SetTrigger("WebTrigger");
     }
 
     // Animation Event, no frame exato em que a mordida conecta (clipes bite_ne/nw/se/sw).
     public void AnimationBiteEvent()
     {
+        PlayAttackSound(ranged: false); // sistema de som (lista B) — toca mesmo se errar
         var hitbox = GetHitboxForFacing();
         if (hitbox == null) return;
 
@@ -149,6 +152,7 @@ public class SpiderQueenController : EnemyController
     public void AnimationWebEvent()
     {
         if (webProjectilePrefab == null || player == null) return;
+        PlayAttackSound(ranged: true); // sistema de som (lista B)
 
         Vector2 dir = ((Vector2)player.position - (Vector2)transform.position).normalized;
         var obj = Instantiate(webProjectilePrefab, transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
@@ -176,6 +180,7 @@ public class SpiderQueenController : EnemyController
     // Pipeline genérico de Attack nunca é usado — bite e teia são tratados inteiramente em
     // Move()/StartBite()/StartWeb() acima, igual ao Goblin Sapper/Rat People Royalty.
     protected override bool InAttackRange() => false;
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { }
 
     protected override bool InOwnAction => isAttacking; // golpe do herói não corta a ação (HurtReactionRules)

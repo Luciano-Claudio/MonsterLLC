@@ -119,6 +119,7 @@ public class RatPeopleRoyaltyController : EnemyController
         isAttacking = true;
         customAttackElapsed = 0f;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator != null) animator.SetTrigger("AttackTrigger");
     }
 
@@ -127,12 +128,14 @@ public class RatPeopleRoyaltyController : EnemyController
         isThrowing = true;
         customAttackElapsed = 0f;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator != null) animator.SetTrigger("ThrowTrigger");
     }
 
     // Animation Event, no frame exato em que o golpe conecta (clipes attack_se/sw/ne/nw).
     public void AnimationMeleeHitEvent()
     {
+        PlayAttackSound(ranged: false); // sistema de som (lista B) — toca mesmo se errar
         var hitbox = GetHitboxForFacing();
         if (hitbox == null) return;
 
@@ -154,6 +157,7 @@ public class RatPeopleRoyaltyController : EnemyController
     public void AnimationThrowEvent()
     {
         if (throwProjectilePrefab == null || player == null) return;
+        PlayAttackSound(ranged: true); // sistema de som (lista B)
 
         var obj = Instantiate(throwProjectilePrefab, transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
         var proj = obj.GetComponent<RatPeopleThrowProjectile>();
@@ -180,6 +184,7 @@ public class RatPeopleRoyaltyController : EnemyController
     // Pipeline genérico de Attack nunca é usado — melee e arremesso são tratados inteiramente
     // em Move()/StartMeleeAttack()/StartThrow() acima, igual ao Goblin Sapper.
     protected override bool InAttackRange() => false;
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { }
 
     protected override bool InOwnAction => isAttacking || isThrowing; // golpe do herói não corta a ação (HurtReactionRules)

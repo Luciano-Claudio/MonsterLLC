@@ -159,3 +159,22 @@ sorteia entre elas.
 | `SpecOpen` | `16bit/Area-Discovered` (3) | descoberta |
 | `SpecPick` | `ogg/talent_unlock_01` | desbloquear talento |
 | `MapReveal` | `16bit/Map-Found` (3) | mapa encontrado |
+
+**Lista B feita (2026-12-09)** — 11 entradas novas, ligadas no código, com provisório próprio da biblioteca:
+
+| Entrada | Quando toca | Arquivo(s) |
+|---|---|---|
+| `EnemySwing` | golpe corpo a corpo de monstro comum (no frame do golpe; mordida do Rato/Aranha também) | `ogg/sword_swing_01–04` (baixo, máx. 3 ao mesmo tempo) |
+| `EnemyShoot` | monstro comum atira/conjura (arqueiro, caster, Slug crescida, teia, arremesso) | `16bit/Magic-Bolt` (3) |
+| `BossCharge` | boss começa um ataque (inclusive Lich, Xamã, Rato Rei, Aranha) | `ogg/magic_charge_01/02` |
+| `BossSlam` | golpe/disparo de boss | `16bit/Heavy-Thump` (3) |
+| `HeroStun` | herói atordoado (meteoro) — só ao começar | `16bit/Dry-Knock` (3) |
+| `HeroTrapped` | herói preso na teia/gelo — só ao começar | `16bit/Trap-Trigger` (3) |
+| `CardExtraHit` | golpe extra: Eco da Presa, Segundo Impacto, Overkill | `16bit/Counter-Hit` (3) |
+| `DotSpread` | DoT pula pra outro monstro (1x por espalhada) | `ogg/magic_whoosh_01/02` |
+| `CardBuffOn` | Adrenalina, Última Resistência, Fortaleza em Movimento, Ímpeto Implacável ligam | `16bit/Armor-Upgrade` (3), no máx. 1 por segundo |
+| `PetVanish` | pet teleporta de volta (longe demais) | `16bit/Soft-Air-Puff` (3) |
+| `PetBloodAttack` | Elemental de Sangue (Blood Mage) ataca | `16bit/Rubber-Splat` (3) |
+
+Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, não tem contagem subindo para tocar
+"tic"; se um dia tiver, entra) e o `PetVanish` na morte do herói (na morte o jogo silencia tudo menos o som da morte).

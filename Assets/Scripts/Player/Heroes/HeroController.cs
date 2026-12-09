@@ -974,6 +974,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             bool iceActive = statusEffectController.IsEffectActive(StatusEffectType.Ice);
             bool trapped = iceActive || statusEffectController.IsEffectActive(StatusEffectType.Stun);
             if (trapped != wasTrappedByStatus || iceActive != wasIceActive) SetTrapped(trapped, showTrappedAnimation: iceActive);
+            if (CombatSoundRules.HeroLock(iceActive, wasIceActive, trapped, wasTrappedByStatus) is SoundId lockSound) Sfx.Play(lockSound); // sistema de som (lista B)
             wasIceActive = iceActive;
             wasTrappedByStatus = trapped;
         }

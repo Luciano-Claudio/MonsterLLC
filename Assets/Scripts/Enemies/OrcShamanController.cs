@@ -116,6 +116,7 @@ public class OrcShamanController : RangedEnemyController
         pendingTotemPrefab = totemPrefab;
         pendingTotemPosition = position;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator != null) animator.SetTrigger(triggerName);
     }
 
@@ -143,6 +144,7 @@ public class OrcShamanController : RangedEnemyController
     // sabe qual totem plantar (decidido em StartCast, não aqui).
     public void AnimationCastEvent()
     {
+        if (pendingTotemPrefab != null) PlayAttackSound(ranged: true); // sistema de som (lista B)
         if (pendingTotemPrefab != null) Instantiate(pendingTotemPrefab, pendingTotemPosition, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
     }
 
@@ -156,5 +158,6 @@ public class OrcShamanController : RangedEnemyController
     // Pipeline genérico de Attack nunca é usado — os 3 casts são tratados inteiramente em
     // Move()/TryStartCast() acima, igual ao Rat People Royalty/Goblin Sapper.
     protected override bool InAttackRange() => false;
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { }
 }

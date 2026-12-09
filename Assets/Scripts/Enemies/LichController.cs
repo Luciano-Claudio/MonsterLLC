@@ -73,6 +73,7 @@ public class LichController : RangedEnemyController
         isCasting = true;
         customAttackElapsed = 0f;
         SetMoving(false);
+        if (IsBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B)
         if (animator == null) return;
         if (Random.value < 0.5f) animator.SetTrigger("IceClawsTrigger");
         else animator.SetTrigger("ReanimationTrigger");
@@ -82,6 +83,7 @@ public class LichController : RangedEnemyController
     public void AnimationIceClawsEvent()
     {
         if (iceHazardPrefab == null || player == null) return;
+        PlayAttackSound(ranged: true); // sistema de som (lista B)
         Instantiate(iceHazardPrefab, player.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
     }
 
@@ -125,6 +127,7 @@ public class LichController : RangedEnemyController
     // Pipeline genérico de Attack nunca é usado — as 2 conjurações são tratadas inteiramente
     // em Move()/StartRandomCast() acima, cada uma com seu próprio Animation Event.
     protected override bool InAttackRange() => false;
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { }
 
     protected override bool InOwnAction => isCasting; // golpe do herói não corta a ação (HurtReactionRules)

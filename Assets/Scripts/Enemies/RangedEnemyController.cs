@@ -35,6 +35,8 @@ public class RangedEnemyController : EnemyController
     protected override bool InAttackRange() =>
         Vector2.Distance(transform.position, player.position) <= stats.attackRadius;
 
+    protected override bool? HitEventSoundRanged => true;
+
     protected override void ExecuteAttackHit()
     {
         if (projectilePrefab == null)

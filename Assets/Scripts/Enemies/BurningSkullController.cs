@@ -39,6 +39,7 @@ public class BurningSkullController : EnemyController
     // Pipeline genérico de Attack nunca é usado — a única "ação" deste monstro é Move()
     // decidir ir pra Die acima.
     protected override bool InAttackRange() => false;
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { }
 
     // Animation Event, no início do clipe Die — dispara o crescimento visual da área

@@ -83,6 +83,7 @@ public class DotCardEffects : MonoBehaviour
                 if (strongest.Count > 0) CardVfx.PlayStatus(strongest[0].type, other.transform.position, null, t.plagueVfxSeconds);
                 targets++;
             }
+            if (targets > 0) Sfx.Play(SoundId.DotSpread); // sistema de som (lista B) — 1x por espalhada
         }
 
         if (killedByDot && cards.Sum(CardAbility.None, CardStat.DeathsEcho) > 0f)

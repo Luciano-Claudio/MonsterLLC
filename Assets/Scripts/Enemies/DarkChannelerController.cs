@@ -36,12 +36,14 @@ public class DarkChannelerController : RangedEnemyController
 
     protected override bool InAttackRange() => FindEligibleTargets().Count > 0;
 
+    protected override bool? HitEventSoundRanged => null; // som de golpe nos próprios eventos (ou nenhum)
     protected override void ExecuteAttackHit() { } // sem dano direto — ver AnimationCastTransformEvent
 
     // Animation Event, no frame certo do cast (clipes attack_ne/nw/se/sw) — dispara a
     // transformação de verdade, nos N mais próximos entre os alvos elegíveis no momento.
     public void AnimationCastTransformEvent()
     {
+        PlayAttackSound(ranged: true); // sistema de som (lista B)
         var targets = FindEligibleTargets();
         targets.Sort((a, b) =>
             Vector2.Distance(transform.position, a.transform.position)

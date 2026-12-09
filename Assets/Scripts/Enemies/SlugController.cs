@@ -126,6 +126,8 @@ public class SlugController : EnemyController
         return Vector2.Distance(transform.position, player.position) <= stats.attackRadius;
     }
 
+    protected override bool? HitEventSoundRanged => true;
+
     protected override void ExecuteAttackHit()
     {
         if (!isGrown) return; // nunca deveria ser chamado aqui, mas sem efeito se for

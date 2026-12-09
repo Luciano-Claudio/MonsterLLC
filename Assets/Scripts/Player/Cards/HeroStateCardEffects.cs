@@ -10,6 +10,7 @@ public class HeroStateCardEffects : MonoBehaviour
 {
     private static readonly List<EnemyController> nearby = new();
     private float crowdTimer;
+    private bool finalStandOn, fortressOn; // som CardBuffOn só na borda de ligar (lista B)
     private int crowdCount;
     private float lastScale = -1f;
 
@@ -72,6 +73,7 @@ public class HeroStateCardEffects : MonoBehaviour
         if (!CardRunState.RelentlessArmed && S(CardStat.RelentlessMomentum) > 0f && CardRunState.MovingSeconds >= t.relentlessMoveSeconds)
         {
             CardRunState.RelentlessArmed = true;
+            Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B)
             CardRunState.PendingPrimaryBonus += t.relentlessDamage;
             CardRunState.PendingPrimaryArea += t.relentlessArea;
         }
@@ -93,9 +95,15 @@ public class HeroStateCardEffects : MonoBehaviour
         float max = hero.EffectiveMaxHealth;
         float health01 = max > 0f ? hero.stats.health / max : 1f;
         float reduction = crowdCount * crowd;
-        if (S(CardStat.FinalStand) > 0f && health01 < t.finalStandThreshold) reduction += t.finalStandReduction;
+        bool finalStand = S(CardStat.FinalStand) > 0f && health01 < t.finalStandThreshold;
+        if (finalStand) reduction += t.finalStandReduction;
+        if (finalStand && !finalStandOn) Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — só ao ligar
+        finalStandOn = finalStand;
         if (S(CardStat.ScarsOfBattle) > 0f) reduction += CardRunState.ScarStacks * t.scarPerStack;
-        if (S(CardStat.MovingFortress) > 0f && CardRunState.MovingSeconds >= t.movingFortressSeconds) reduction += t.movingFortressReduction;
+        bool fortress = S(CardStat.MovingFortress) > 0f && CardRunState.MovingSeconds >= t.movingFortressSeconds;
+        if (fortress) reduction += t.movingFortressReduction;
+        if (fortress && !fortressOn) Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — só ao ligar
+        fortressOn = fortress;
         CardRunState.ExtraReduction = reduction;
 
         UpdateCinderHalo(hero, t);
@@ -197,6 +205,7 @@ public class HeroStateCardEffects : MonoBehaviour
             Vector2 center = hero.transform.position;
             CardVfx.Play(t.vfxShockwave, center);
             Sfx.Play(SoundId.ExplosionSmall); // sistema de som — onda de choque
+            Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — Adrenalina ligou
             LightFlashPool.Flash(center, LightFlashPool.HotWhite, t.adrenalineShockRadius * 1.5f, 0.8f); // etapa 2: clarão
             CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
             for (int i = 0; i < nearby.Count; i++)

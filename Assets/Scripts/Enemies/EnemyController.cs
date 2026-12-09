@@ -1182,6 +1182,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         attackAnimElapsed = 0f;
         attackHitFired = false;
         attackSecondHitFired = false;
+        if (isBoss) Sfx.Play(SoundId.BossCharge); // sistema de som (lista B) — carga grave antes do golpe do boss
         attackSpeedMultiplier = runAttackRate;
         // Não confiar no valor default do parâmetro no Animator (Unity cria Float novo
         // com default 0, não 1) — sem isso, o primeiro ataque de cada instância tocaria
@@ -1205,6 +1206,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // consultado em AccelerateAttack(), nunca aqui.
         if (attackHitFired) return;
         attackHitFired = true;
+        PlayHitEventSound();
         ExecuteAttackHit();
     }
 
@@ -1217,8 +1219,21 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         if (attackAnimState != AttackAnimState.Attacking) return;
         if (attackSecondHitFired) return;
         attackSecondHitFired = true;
+        PlayHitEventSound();
         ExecuteAttackHit();
     }
+
+    // Sistema de som (lista B): som do golpe no frame do AnimationHitEvent. true = projétil, false = corpo a
+    // corpo, null = sem som aqui (a subclasse toca o próprio nos seus eventos, ou o golpe não existe).
+    protected virtual bool? HitEventSoundRanged => false;
+
+    private void PlayHitEventSound()
+    {
+        if (HitEventSoundRanged is bool ranged) Sfx.Play(CombatSoundRules.EnemyAttack(isBoss, ranged));
+    }
+
+    // Som de golpe dos ataques próprios das subclasses (mordida, arremesso, feitiço).
+    protected void PlayAttackSound(bool ranged) => Sfx.Play(CombatSoundRules.EnemyAttack(isBoss, ranged));
 
     // Chamado por um Animation Event no último frame do clipe de ataque.
     public void AnimationAttackEndEvent()

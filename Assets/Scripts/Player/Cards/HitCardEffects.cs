@@ -170,6 +170,7 @@ public class HitCardEffects : MonoBehaviour
     private static void Echo(EnemyController target, float damage, CardAbility ability, float weight, GameObject vfx = null)
     {
         if (vfx != null && target != null) CardVfx.Play(vfx, target.transform.position);
+        Sfx.Play(SoundId.CardExtraHit); // sistema de som (lista B) — golpe extra das cartas
         CardRunState.InEcho = true;
         // raw: o valor já vem de um acerto com todos os bônus — nunca reaplica multiplicadores.
         try { HeroDamage.Direct(target, damage, ability, weight, canCrit: false, raw: true); }
