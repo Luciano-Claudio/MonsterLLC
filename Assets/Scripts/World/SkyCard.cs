@@ -212,7 +212,7 @@ public class SkyCard : MonoBehaviour
     // Elipse vazada 32x12 px (PPU 8), branca — a cor vem do SpriteRenderer. Gerada uma vez.
     private static Sprite ringSprite;
 
-    private static Sprite RingSprite()
+    public static Sprite RingSprite() // também marca a queda dos meteoros
     {
         if (ringSprite != null) return ringSprite;
         var tex = new Texture2D(RingWidthPx, RingHeightPx, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };

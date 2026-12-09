@@ -33,10 +33,12 @@ public class VoidEventRulesTests
     }
 
     [Test]
-    public void Meteors_is_never_picked()
+    public void Meteors_can_be_picked()
     {
-        Assert.IsFalse(VoidEventRules.Enabled(VoidEvent.Meteors));
-        for (float p = 0f; p < 1f; p += 0.01f) Assert.AreNotEqual(VoidEvent.Meteors, VoidEventRules.Pick(null, 0.5f, p));
+        Assert.IsTrue(VoidEventRules.Enabled(VoidEvent.Meteors));
+        bool seen = false;
+        for (float p = 0f; p < 1f; p += 0.01f) seen |= VoidEventRules.Pick(null, 0.5f, p) == VoidEvent.Meteors;
+        Assert.IsTrue(seen);
     }
 
     [Test]

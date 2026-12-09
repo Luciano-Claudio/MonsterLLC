@@ -194,6 +194,9 @@ public class VoidEventDirector : MonoBehaviour
             case VoidEvent.Promotion:
                 Promote(hero, wpm);
                 break;
+            case VoidEvent.Meteors:
+                MeteorShower(hero);
+                break;
             case VoidEvent.Teleport:
                 Teleport(hero);
                 break;
@@ -299,6 +302,21 @@ public class VoidEventDirector : MonoBehaviour
                 c.transform.position = pos;
             c.gameObject.SetActive(true);
             c.ForceImmediateAggro();
+        }
+    }
+
+    // Chuva de meteoros: 8 sombras em volta do herói; acertam monstros E o herói (MeteorRules).
+    private static void MeteorShower(HeroController hero)
+    {
+        if (hero == null) return;
+        Vector2 center = hero.transform.position;
+        for (int i = 0; i < MeteorRules.ShowerCount; i++)
+        {
+            // Ângulos espalhados (um setor por meteoro) para não amontoar tudo de um lado.
+            // O 1º cai em cima do herói: quem fica parado toma (o aviso de 1,5 s é a chance de sair).
+            float angle01 = (i + Random.value) / MeteorRules.ShowerCount;
+            Vector2 at = i == 0 ? center : MeteorRules.ShowerPoint(center, angle01, Random.value);
+            MeteorStrike.Spawn(at, MeteorRules.ShowerWarnSeconds, hitsHero: true, itemDamage: 0f);
         }
     }
 

@@ -29,8 +29,8 @@ public static class VoidEventRules
     public static VoidEventKind KindOf(VoidEvent e) =>
         System.Array.IndexOf(Good, e) >= 0 ? VoidEventKind.Good : System.Array.IndexOf(Bad, e) >= 0 ? VoidEventKind.Bad : VoidEventKind.Wild;
 
-    // Chuva de meteoros fica fora do sorteio até existir o desenho do meteoro (o spec manda perguntar ao usuário).
-    public static bool Enabled(VoidEvent e) => e != VoidEvent.Meteors;
+    // Todos entram no sorteio (a chuva de meteoros entrou em 2026-12-09, com a arte do usuário).
+    public static bool Enabled(VoidEvent e) => true;
 
     public static float DurationOf(VoidEvent e) => e switch
     {

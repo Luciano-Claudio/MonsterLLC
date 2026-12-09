@@ -99,6 +99,7 @@ public class HeroStateCardEffects : MonoBehaviour
         CardRunState.ExtraReduction = reduction;
 
         UpdateCinderHalo(hero, t);
+        UpdateMeteorCall(hero, dt);
 
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
@@ -149,6 +150,24 @@ public class HeroStateCardEffects : MonoBehaviour
                 cinderTouches.Add(new CinderTouch { flame = f, enemy = enemy, until = now + t.cinderReapplyInterval });
             }
         }
+    }
+
+    // Chamado de Meteoros: a cada ItemInterval, 1 meteoro em cada um dos monstros mais perto (até ItemCount do
+    // nível), dentro de ItemTargetRange. Dano = 100% do primário; nunca acerta o herói. Sem monstro perto, espera.
+    private static readonly List<EnemyController> meteorTargets = new(64);
+
+    private static void UpdateMeteorCall(HeroController hero, float dt)
+    {
+        int count = MeteorRules.ItemCount(Mathf.RoundToInt(S(CardStat.MeteorCall)));
+        if (count == 0) { CardRunState.MeteorTimer = 0f; return; }
+        CardRunState.MeteorTimer += dt;
+        if (CardRunState.MeteorTimer < MeteorRules.ItemInterval) return;
+        CardEffectsUtil.Nearby(hero.transform.position, MeteorRules.ItemTargetRange, null, meteorTargets);
+        if (meteorTargets.Count == 0) return;
+        CardRunState.MeteorTimer = 0f;
+        float damage = DotCardEffects.PrimaryDamage();
+        for (int i = 0; i < meteorTargets.Count && i < count; i++)
+            MeteorStrike.Spawn(meteorTargets[i].transform.position, MeteorRules.ItemWarnSeconds, hitsHero: false, itemDamage: damage);
     }
 
     private static bool CinderTouched(int flame, EnemyController enemy)

@@ -968,7 +968,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             // frame — StatusEffectController.Tick() já remove o Efeito sozinho quando a
             // duração acaba, então IsEffectActive virar false destrava automaticamente, sem
             // precisar de um timer próprio aqui.
-            bool iceActive = statusEffectController.IsEffectActive(StatusEffectType.Ice);
+            // Stun também prende (chuva de meteoros do The Void, 2026-12-09) — mesma Prisão da teia.
+            bool iceActive = statusEffectController.IsEffectActive(StatusEffectType.Ice)
+                || statusEffectController.IsEffectActive(StatusEffectType.Stun);
             if (iceActive != wasIceActive) SetTrapped(iceActive);
             wasIceActive = iceActive;
         }
