@@ -294,11 +294,25 @@ public class WorldPopulationManager : MonoBehaviour
             if (enemy.IsDead || enemy.IsBoss) continue;
             // Longe demais, OU preso num bolsão há ChaseProgress.RepositionAfter s e fora da tela (pedido do usuário
             // 2026-11-30 — ninguém vê o salto).
+            // 2026-12-09: NA tela também, se o bolsão é fechado (o A* diz que não existe caminho até o herói) — some com
+            // um "puf" de fumaça em vez de ficar preso pra sempre na frente do jogador (PocketRules).
             bool far = ((Vector2)enemy.transform.position - heroPos).sqrMagnitude > despawnSqr;
-            if (!far && !(enemy.WantsStuckReposition && !enemy.IsOnScreen)) continue;
+            bool onScreen = false;
+            if (!far)
+            {
+                if (!enemy.WantsStuckReposition) continue;
+                onScreen = enemy.IsOnScreen;
+                bool? path = onScreen ? PathReach.Possible(enemy.transform.position, heroPos) : null;
+                if (!PocketRules.Reposition(true, onScreen, path)) continue;
+            }
             if (!repositionBudget.TryConsume()) return; // orçamento do frame acabou (ou o anel está bloqueado) — o resto fica pro próximo frame
             if (TryPickRingPosition(out var newPosition, out bool inFront))
             {
+                if (onScreen)
+                {
+                    PixelBurstPool.Burst(enemy.transform.position, 10, Vector2.up, 360f, 2f, 0f, 0.4f, PocketSmoke, front: true);
+                    Sfx.Play(SoundId.PetVanish); // mesmo "puf" de fumaça do pet
+                }
                 enemy.TeleportTo(newPosition);
                 Kite.RecordSpawn(inFront);
             }
@@ -481,6 +495,11 @@ public class WorldPopulationManager : MonoBehaviour
     }
 
     // Tenta os setores do menos cheio pro mais cheio até achar um ponto válido fora da tela.
+    private static readonly Color PocketSmoke = new(0.75f, 0.75f, 0.75f, 0.9f);
+
+    // 2026-12-09 (usuário, bolsão fechado): o ponto precisa ter caminho a pé até o herói (PocketRules.SpawnAllowed).
+    // Se NENHUM setor tiver (ex.: o próprio herói numa área separada), usa o 1º ponto válido — como antes, sem
+    // travar o spawn.
     private bool TryPickRingPosition(out Vector3 position, out bool inFront)
     {
         position = default;
@@ -493,6 +512,8 @@ public class WorldPopulationManager : MonoBehaviour
         float minDistanceFromOrigin = worldSettings.safeZoneRadius + spawnSettings.spawnSafetyPadding;
         int attemptsPerSector = Mathf.Max(1, spawnSettings.maxSpawnPositionAttempts / 4);
         Vector2 heroPos = player.position;
+        int fallbackSector = -1;
+        Vector3 fallbackPosition = default;
         for (int k = 0; k < n; k++)
         {
             int sector = sectorOrder[k];
@@ -500,11 +521,20 @@ public class WorldPopulationManager : MonoBehaviour
                     minDistanceFromOrigin, attemptsPerSector, spawnSettings.spawnObstacleClearanceRadius, spawnSettings.obstacleLayerMask, out position))
                 continue;
 
+            if (!PocketRules.SpawnAllowed(PathReach.Possible(position, heroPos)))
+            {
+                if (fallbackSector < 0) { fallbackSector = sector; fallbackPosition = position; }
+                continue;
+            }
             sectorCounts[sector]++;
             inFront = sectorBias[sector] > 0f;
             return true;
         }
-        return false;
+        if (fallbackSector < 0) return false;
+        position = fallbackPosition;
+        sectorCounts[fallbackSector]++;
+        inFront = sectorBias[fallbackSector] > 0f;
+        return true;
     }
 
     // "Roll Monster Inside Tier" (doc, Seção 16) — roleta ponderada por
