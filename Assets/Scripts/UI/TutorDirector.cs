@@ -256,7 +256,7 @@ public class TutorDirector : MonoBehaviour
         if (no != null && no.gameObject.activeSelf != show) no.gameObject.SetActive(show);
     }
 
-    // Qualquer tecla (menos Esc), botão do mouse ou do controle (menos Start). submit = Enter.
+    // Qualquer tecla (menos Esc), botão do mouse ou botão do controle (menos Start, analógico e direcional). submit = Enter.
     private static bool AnyPress(out bool submit)
     {
         submit = false;
@@ -269,13 +269,16 @@ public class TutorDirector : MonoBehaviour
         var mouse = Mouse.current;
         if (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame))
             return true;
+        // Controle: só botões de verdade (usuário, 2026-12-09). Analógico e direcional NÃO contam — mexer o analógico
+        // pulava a fala; o direcional fica para navegar entre Yes/No. Start é do menu de pausa.
         var pad = Gamepad.current;
-        if (pad != null)
-        {
-            foreach (var c in pad.allControls)
-                if (c is UnityEngine.InputSystem.Controls.ButtonControl b && b != pad.startButton && !b.synthetic && b.wasPressedThisFrame)
-                    return true;
-        }
+        if (pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame
+            || pad.buttonWest.wasPressedThisFrame || pad.buttonNorth.wasPressedThisFrame
+            || pad.leftShoulder.wasPressedThisFrame || pad.rightShoulder.wasPressedThisFrame
+            || pad.leftTrigger.wasPressedThisFrame || pad.rightTrigger.wasPressedThisFrame
+            || pad.selectButton.wasPressedThisFrame
+            || pad.leftStickButton.wasPressedThisFrame || pad.rightStickButton.wasPressedThisFrame))
+            return true;
         return false;
     }
 
