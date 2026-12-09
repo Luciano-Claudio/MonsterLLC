@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// The Void (entrega 3 dos mapas-desafio, docs/superpowers/specs/2026-12-08-mapas-desafios-design.md): um evento
-// aleatório a cada 60 s. Bom 45% / ruim 45% / curinga 10%; nunca o mesmo duas vezes seguidas. Nos 5 s finais o texto
+// The Void (entrega 3 dos mapas-desafio, docs/superpowers/specs/2026-12-08-mapas-desafios-design.md): eventos
+// aleatórios entre os bosses (NextEventSecond). Bom 45% / ruim 45% / curinga 10%; nunca o mesmo duas vezes seguidas. Nos 5 s finais o texto
 // The_Void_Timer_Event conta 5..1 (pedido do usuário) e depois mostra o nome do evento.
 public enum VoidEvent // só acrescentar no fim
 {
@@ -14,7 +14,28 @@ public enum VoidEventKind { Good, Bad, Wild }
 
 public static class VoidEventRules
 {
-    public const float Interval = 60f;
+    // 2026-12-09 (pedido do usuário): o relógio do evento nunca coincide com o do boss (eventos com mais de um boss
+    // complicavam). Eventos 50 s e 110 s depois de cada boss — com um boss a cada 160 s, o evento fica a 50 s de
+    // qualquer boss. Nada antes do 1º boss nem a partir do boss final.
+    private static readonly float[] AfterBoss = { 50f, 110f }; // 🔢
+
+    // Próximo segundo de run (> after) com evento; PositiveInfinity = não tem mais.
+    public static float NextEventSecond(float after, float firstBoss, float bossInterval, float finalBossSecond)
+    {
+        if (bossInterval <= 0f) return float.PositiveInfinity;
+        int slot = Mathf.Max(0, Mathf.FloorToInt((after - firstBoss) / bossInterval));
+        for (; ; slot++)
+        {
+            float boss = firstBoss + slot * bossInterval;
+            if (boss >= finalBossSecond) return float.PositiveInfinity;
+            for (int i = 0; i < AfterBoss.Length; i++)
+            {
+                if (AfterBoss[i] >= bossInterval) continue; // bosses mais juntos que o evento: pula
+                float t = boss + AfterBoss[i];
+                if (t > after && t < finalBossSecond) return t;
+            }
+        }
+    }
     public const float CountdownSeconds = 5f;
     public const float NameSeconds = 2f;
 

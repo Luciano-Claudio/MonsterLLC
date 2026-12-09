@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-// The Void (entrega 3 dos mapas-desafio): um evento aleatório a cada VoidEventRules.Interval s de jogo ativo. Nos 5 s
+// The Void (entrega 3 dos mapas-desafio): eventos aleatórios entre os bosses (VoidEventRules.NextEventSecond, pelo
+// relógio da run — DayTimer.RunElapsed —, nunca junto do relógio do boss). Nos 5 s
 // finais, o texto "The_Void_Timer_Event" (criado pelo usuário na UI da _TestScene, achado pelo nome — a cena não é
 // tocada) conta 5, 4, 3, 2, 1 com o tique do relógio do boss (BossCountdown: mesma fonte de loop e música abaixando)
 // e depois mostra o nome do evento por VoidEventRules.NameSeconds s. Criado por código no começo da run, só quando
@@ -32,7 +33,7 @@ public class VoidEventDirector : MonoBehaviour
     private BossDefinitionSO pendingBoss, secondBoss;
     private float secondBossIn;
 
-    private float elapsed, nameRemaining, regenTimer;
+    private float nextEvent, nameRemaining, regenTimer;
     private VoidEvent? last;
     private TMP_Text text;
     private bool ticking;
@@ -78,7 +79,7 @@ public class VoidEventDirector : MonoBehaviour
 
     private void ResetClock()
     {
-        elapsed = 0f; nameRemaining = 0f; last = null;
+        nextEvent = NextFrom(0f); nameRemaining = 0f; last = null;
         SetTicking(false);
         ShowText(null);
     }
@@ -106,8 +107,10 @@ public class VoidEventDirector : MonoBehaviour
             if (nameRemaining <= 0f) ShowText(null);
         }
 
-        elapsed += dt;
-        float toEvent = VoidEventRules.Interval - elapsed;
+        var timer = DayTimer.Instance;
+        if (timer == null) return;
+        float now = timer.RunElapsed;
+        float toEvent = nextEvent - now;
         int number = VoidEventRules.CountdownNumber(toEvent);
         if (number > 0)
         {
@@ -117,13 +120,22 @@ public class VoidEventDirector : MonoBehaviour
         }
         if (toEvent > 0f) return;
 
-        elapsed -= VoidEventRules.Interval;
+        nextEvent = NextFrom(now);
         SetTicking(false);
         var e = VoidEventRules.Pick(last, Random.value, Random.value);
         last = e;
         string name = Run(e);
         ShowText(name);
         nameRemaining = VoidEventRules.NameSeconds;
+    }
+
+    private static float NextFrom(float now)
+    {
+        var s = RunSettings.Current;
+        var schedule = DayTimer.Instance != null ? DayTimer.Instance.Schedule : null;
+        if (s == null) return float.PositiveInfinity;
+        float final = schedule != null ? schedule.FinalBossSecond : s.runSeconds;
+        return VoidEventRules.NextEventSecond(now, s.firstBossSeconds, s.bossIntervalSeconds, final);
     }
 
     private void SetTicking(bool on)
@@ -410,6 +422,6 @@ public class VoidEventDirector : MonoBehaviour
 
 #if UNITY_EDITOR
     // Só para verificação no Editor (eval).
-    public void DebugSetElapsed(float seconds) => elapsed = seconds;
+    public float DebugNextEvent => nextEvent;
 #endif
 }

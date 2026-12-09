@@ -1,7 +1,8 @@
 using System.Linq;
 using NUnit.Framework;
+using UnityEngine;
 
-// The Void (entrega 3 dos mapas-desafio): evento aleatório a cada 60 s; contagem 5..1 antes.
+// The Void (entrega 3 dos mapas-desafio): evento aleatório entre os bosses; contagem 5..1 antes.
 public class VoidEventRulesTests
 {
     private static VoidEvent[] All => (VoidEvent[])System.Enum.GetValues(typeof(VoidEvent));
@@ -90,4 +91,41 @@ public class VoidEventRulesTests
         VoidEventRules.PickDoubleBoss(tiers, 7, 0.5f, 0.5f, out a, out b);
         Assert.AreEqual(-1, a); Assert.AreEqual(-1, b);
     }
+
+    // 2026-12-09 (pedido do usuário): eventos longe do relógio do boss — 50 s e 110 s depois de cada boss
+    // (1º boss 60 s, um a cada 160 s), nada antes do 1º boss nem depois do boss final (25:00).
+    private const float First = 60f, Every = 160f, Final = 1500f;
+
+    [Test]
+    public void Events_come_50_and_110_seconds_after_each_boss()
+    {
+        Assert.AreEqual(110f, VoidEventRules.NextEventSecond(0f, First, Every, Final), 0.001f);
+        Assert.AreEqual(170f, VoidEventRules.NextEventSecond(110f, First, Every, Final), 0.001f);
+        Assert.AreEqual(270f, VoidEventRules.NextEventSecond(170f, First, Every, Final), 0.001f);
+        Assert.AreEqual(330f, VoidEventRules.NextEventSecond(300f, First, Every, Final), 0.001f);
+    }
+
+    [Test]
+    public void No_event_after_the_final_boss()
+    {
+        Assert.AreEqual(1450f, VoidEventRules.NextEventSecond(1400f, First, Every, Final), 0.001f);
+        Assert.IsTrue(float.IsPositiveInfinity(VoidEventRules.NextEventSecond(1450f, First, Every, Final)));
+    }
+
+    [Test]
+    public void Event_countdown_never_overlaps_a_boss_countdown()
+    {
+        int count = 0;
+        for (float t = VoidEventRules.NextEventSecond(0f, First, Every, Final); !float.IsPositiveInfinity(t); t = VoidEventRules.NextEventSecond(t, First, Every, Final))
+        {
+            count++;
+            for (float boss = First; boss <= Final; boss += Every)
+                Assert.GreaterOrEqual(Mathf.Abs(t - boss), 50f, $"evento {t} perto do boss {boss}");
+        }
+        Assert.AreEqual(18, count);
+    }
+
+    [Test]
+    public void No_events_without_a_boss_interval() =>
+        Assert.IsTrue(float.IsPositiveInfinity(VoidEventRules.NextEventSecond(0f, First, 0f, Final)));
 }
