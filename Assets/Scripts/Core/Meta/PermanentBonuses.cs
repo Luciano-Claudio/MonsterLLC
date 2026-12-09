@@ -29,6 +29,8 @@ public static class PermanentBonuses
     public static int LuckLevel { get; private set; }
     public static int CurseLevel { get; private set; }
     public static bool HasRevival { get; private set; }
+    // Druid — upgrade "Natureza" (Floresta: +1 vinha/nível; Feral: +5% de tamanho/nível). Preenchido na Task 4.
+    public static int DruidNatureLevel { get; private set; }
 
     private static float goldFraction;
 

@@ -56,7 +56,7 @@ public class Vine : MonoBehaviour
             // monstro ser acertado por 2 vinhas DIFERENTES na mesma ativação (ver Launch()).
             if (hitThisActivation != null && !hitThisActivation.Add(enemy)) continue;
 
-            enemy.TakeDamage(damage);
+            HeroDamage.Direct(enemy, damage, CardAbility.Primary); // ativação do Druid: cartas, crítico, hit stop
         }
     }
 

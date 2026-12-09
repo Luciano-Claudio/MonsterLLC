@@ -300,6 +300,7 @@ public class Druid : HeroController
     {
         if (vineHitFired) return;
         vineHitFired = true;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário (as vinhas desta ativação)
 
         var hits = Physics2D.OverlapCircleAll(transform.position, vineSearchRadius, enemyLayerMask);
 
@@ -334,7 +335,10 @@ public class Druid : HeroController
         // depender de timing (2 vinhas podem disparar no mesmo frame).
         var hitThisActivation = new HashSet<EnemyController>();
 
-        int count = Mathf.Min(vineCount, enemies.Count);
+        // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
+        int count = Mathf.Min(DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
+            PermanentBonuses.DruidNatureLevel, isFeral), enemies.Count);
+        float vineDamage = PrimaryHitDamage;
         for (int i = 0; i < count; i++)
         {
             if (vinePrefab == null) continue;
@@ -342,7 +346,7 @@ public class Druid : HeroController
             var vineObj = Instantiate(vinePrefab, enemies[i].transform.position, Quaternion.identity, HeroController.HerosContainer);
             var vine = vineObj.GetComponent<Vine>();
             // SUPOSIÇÃO (Seção 0, item 4) — dano direto = stats.damage, um hit cheio por vinha.
-            if (vine != null) vine.Launch(stats.damage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius);
+            if (vine != null) vine.Launch(vineDamage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius);
         }
     }
 
@@ -368,6 +372,22 @@ public class Druid : HeroController
     {
         if (isElkForm) { StartHeadbutt(); return; }
         StartLeavesSpell();
+    }
+
+    // ---------- Ativação do Druid (2026-12-09): dano base dos golpes, igual ao Ranger/Mage ----------
+    // Primário (vinha/garra): o mesmo dos efeitos de item, com a carta de dano do primário, × bônus do Shift.
+    private float PrimaryHitDamage => EffectsBaseDamage * ShiftDamageDealtMultiplier;
+    // Ultimate (Cabeçada, Ground Crack, veneno das Folhas): carta de dano da Ultimate + Central, × bônus do Shift.
+    private float UltimateBaseDamage => stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage) * ShiftDamageDealtMultiplier;
+    // Carta de dano do Shift (como o Ranger): vale enquanto a Coruja (Floresta) ou o Rugido (Feral) estão ativos.
+    private float ShiftDamageDealtMultiplier => (isUsingSecondaryAbility || roarRemaining > 0f) ? Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
+
+    // Pedido do usuário (2026-12-09): golpes do Feral durante o Rugido deixam o monstro em Poison (DoT).
+    private static void ApplyRoarPoison(EnemyController enemy, float dps)
+    {
+        if (dps <= 0f || enemy == null || enemy.IsDead) return;
+        var status = enemy.GetComponent<StatusEffectController>();
+        if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.RoarPoisonSeconds, dps);
     }
 
     // ---------- Floresta: Leaves_Spell ----------
@@ -402,7 +422,7 @@ public class Druid : HeroController
         // Dedup obrigatório — todo monstro tem 2 Collider2D (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(screenOverlapBuffer, count, leavesTargets);
 
-        float poisonDps = stats.damage * leavesPoisonDamagePercent / 100f;
+        float poisonDps = UltimateBaseDamage * leavesPoisonDamagePercent / 100f; // ativação: escala com a carta de dano da Ultimate
         foreach (var enemy in leavesTargets)
         {
             if (enemy == null || enemy.IsDead) continue;
@@ -429,7 +449,7 @@ public class Druid : HeroController
         var crackObj = Instantiate(groundCrackPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
-        if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, stats.damage * groundCrackDamagePercent / 100f, groundCrackTickInterval);
+        if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval);
         Destroy(crackObj, groundCrackDuration);
     }
 
@@ -500,6 +520,7 @@ public class Druid : HeroController
     {
         if (elkClawHitFired) return;
         elkClawHitFired = true;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário (garra)
 
         Collider2D hitbox = GetElkClawHitboxForFacing();
         if (hitbox == null) return;
@@ -510,9 +531,12 @@ public class Druid : HeroController
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);
+        float clawDamage = PrimaryHitDamage; // stats.damage já é o do Alce (AnimationElkTransformInEndEvent)
+        float clawPoisonDps = DruidRules.RoarPoisonDps(clawDamage, roarRemaining > 0f); // golpe no Rugido envenena
         foreach (var enemy in elkClawTargets)
         {
-            enemy.TakeDamage(stats.damage); // já multiplicado (AnimationElkTransformInEndEvent)
+            HeroDamage.Direct(enemy, clawDamage, CardAbility.Primary);
+            ApplyRoarPoison(enemy, clawPoisonDps);
             enemy.ApplyKnockback(AimDirection, elkKnockbackForce);
         }
     }
@@ -760,7 +784,9 @@ public class Druid : HeroController
         EnemyController.CollectDistinct(results, count, elkHeadbuttTargets);
         foreach (var enemy in elkHeadbuttTargets)
         {
-            enemy.TakeDamage(stats.damage * elkHeadbuttDamageMultiplier); // já é o dano do Alce (multiplicado em AnimationElkTransformInEndEvent)
+            float headbuttDamage = UltimateBaseDamage * elkHeadbuttDamageMultiplier; // stats.damage já é o do Alce
+            HeroDamage.Direct(enemy, headbuttDamage, CardAbility.Ultimate);
+            ApplyRoarPoison(enemy, DruidRules.RoarPoisonDps(headbuttDamage, roarRemaining > 0f));
             // D9.1: quem leva a Cabeçada (Ultimate do Feral) fica stunado — mesma paralisia da
             // Oração do Cleric (EnemyController consulta StatusEffectController.IsIncapacitated).
             var statusEffects = enemy.GetComponent<StatusEffectController>();

@@ -1,0 +1,27 @@
+// Ativação do Druid (2026-12-09, docs/superpowers/plans/2026-12-09-druid-ativacao.md) — contas puras.
+// Upgrade "Natureza" da loja (usuário): Floresta = +1 vinha por nível; Feral = +5% de tamanho do urso por nível;
+// nunca os 2 — vale só o da especialização escolhida.
+public static class DruidRules
+{
+    public const string SpecVerdantGrace = "druid_verdant_grace"; // Floresta (humano: vinhas, Coruja, Folhas)
+    public const string SpecPrimalFury = "druid_primal_fury";     // Feral (urso: garra, Rugido, Cabeçada)
+    public const float SizePerLevel = 0.05f; // 🔢
+
+    // Vinhas por ataque: base + cartas (ProjectileCount, arredondado) + loja (só na Floresta).
+    public static int VineCount(int baseCount, float cardProjectiles, int permanentLevel, bool feral) =>
+        baseCount + UnityEngine.Mathf.RoundToInt(cardProjectiles) + (feral ? 0 : UnityEngine.Mathf.Max(0, permanentLevel));
+
+    // Escala do urso: base × cartas de tamanho × loja (só no Feral). Os fatores multiplicam, nenhum sobrescreve.
+    public static float ElkScale(float baseScale, float cardSizeFactor, int permanentLevel, bool feral) =>
+        baseScale * cardSizeFactor * (feral ? 1f + SizePerLevel * UnityEngine.Mathf.Max(0, permanentLevel) : 1f);
+
+    // Pedido do usuário (2026-12-09): golpe do Feral durante o Rugido (Shift) envenena — mesmo formato do Bloodlust do
+    // Barbarian: % do dano do golpe por segundo, por RoarPoisonSeconds.
+    public const float RoarPoisonPercentOfHit = 50f; // 🔢
+    public const float RoarPoisonSeconds = 3f;       // 🔢
+    public static float RoarPoisonDps(float hitDamage, bool roarActive) => roarActive ? hitDamage * RoarPoisonPercentOfHit / 100f : 0f;
+
+    // Forma pela especialização: null = não é do Druid (mantém a atual).
+    public static bool? FeralFor(string specId) =>
+        specId == SpecPrimalFury ? true : specId == SpecVerdantGrace ? false : (bool?)null;
+}
