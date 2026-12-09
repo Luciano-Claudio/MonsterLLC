@@ -506,6 +506,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Teia da Spider Queen (Efeito Ice) — detecta a transição pra chamar SetTrapped() só nas
     // bordas, ver Update().
     private bool wasIceActive;
+    private bool wasTrappedByStatus; // Ice ou Stun
 
     // Flag simples (não por-instância — só existe 1 herói jogável por vez) pra habilidades
     // tipo camuflagem/stealth: enquanto true, EnemyController trata o player como
@@ -968,11 +969,13 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             // frame — StatusEffectController.Tick() já remove o Efeito sozinho quando a
             // duração acaba, então IsEffectActive virar false destrava automaticamente, sem
             // precisar de um timer próprio aqui.
-            // Stun também prende (chuva de meteoros do The Void, 2026-12-09) — mesma Prisão da teia.
-            bool iceActive = statusEffectController.IsEffectActive(StatusEffectType.Ice)
-                || statusEffectController.IsEffectActive(StatusEffectType.Stun);
-            if (iceActive != wasIceActive) SetTrapped(iceActive);
+            // Stun (chuva de meteoros do The Void, 2026-12-09) também trava o herói, mas SEM a animação de
+            // preso: quem aparece é o status Stun do StatusEffectController (pedido do usuário).
+            bool iceActive = statusEffectController.IsEffectActive(StatusEffectType.Ice);
+            bool trapped = iceActive || statusEffectController.IsEffectActive(StatusEffectType.Stun);
+            if (trapped != wasTrappedByStatus || iceActive != wasIceActive) SetTrapped(trapped, showTrappedAnimation: iceActive);
             wasIceActive = iceActive;
+            wasTrappedByStatus = trapped;
         }
 
         // Morreu NESTE tick (DOT): para aqui. Sem isso, o resto do Update ainda processava o ataque
@@ -1321,7 +1324,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // isAttackResolving nesse caso, senão o clique reabre no meio dele.
     protected virtual bool PrimaryKeepsRunningWhenTrapped => false;
 
-    public void SetTrapped(bool trapped)
+    // showTrappedAnimation: false = só trava (Stun mostra o próprio status, não a animação de preso).
+    public void SetTrapped(bool trapped, bool showTrappedAnimation = true)
     {
         isTrapped = trapped;
         if (trapped)
@@ -1334,7 +1338,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             // O Trapped corta a animação do Shift (Any State) — sem isto o evento de fim nunca chegava.
             if (isUsingSecondaryAbility && SecondaryEndsByAnimation) InterruptSecondaryAbility(byTrap: true);
         }
-        if (animator != null) animator.SetBool("IsTrapped", trapped);
+        if (animator != null) animator.SetBool("IsTrapped", trapped && showTrappedAnimation);
     }
 
     [SerializeField] private float floatingTextHeightAdjust = -0.5f; // 🔢 ajuste fino, negativo baixa o texto
