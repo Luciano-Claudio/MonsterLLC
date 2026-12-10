@@ -46,4 +46,7 @@ public class LargeNumberFormatterTests
     // Feedback alpha 0.3 (2026-12-10): dano que o herói leva aparece com "-" (e em vermelho), separado do dano que ele causa.
     [Test] public void Hero_damage_label_has_minus() => Assert.AreEqual("-7", LargeNumberFormatter.FormatHeroDamage(7f));
     [Test] public void Hero_damage_label_keeps_suffixes() => Assert.AreEqual("-" + LargeNumberFormatter.Format(15000f), LargeNumberFormatter.FormatHeroDamage(15000f));
+
+    // Feedback alpha 0.3 (2026-12-10): "fonte ou cor diferente quando o dano critar" — crítico ganha "!".
+    [Test] public void Crit_label_has_exclamation() => Assert.AreEqual(LargeNumberFormatter.Format(1200f) + "!", LargeNumberFormatter.FormatCrit(1200f));
 }

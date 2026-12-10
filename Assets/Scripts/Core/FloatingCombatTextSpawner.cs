@@ -15,6 +15,7 @@ public class FloatingCombatTextSpawner : MonoBehaviour
     [SerializeField] private Transform canvasParent; // arrastar aqui o Canvas de HUD da cena
     [SerializeField] private Color healTextColor = new Color(0.6f, 1f, 0.6f); // 🔢 verde claro, ajustável
     [SerializeField] private Color heroDamageTextColor = new Color(1f, 0.35f, 0.35f); // 🔢 vermelho: dano que o herói levou
+    [SerializeField] private Color critTextColor = new Color(1f, 0.55f, 0.1f); // 🔢 laranja forte: acerto crítico
     [Tooltip("Textos criados (desligados) no carregamento da cena. Se precisar de mais ao mesmo tempo, cria e guarda.")]
     [SerializeField] private int prewarmCount = 300;
 
@@ -81,6 +82,7 @@ public class FloatingCombatTextSpawner : MonoBehaviour
         var text = Take();
         if (text == null) return;
         if (isPlayer) text.Setup(position, amount, heroDamageTextColor, isHeroDamage: true); // feedback alpha 0.3
+        else if (DamageTextFlags.Crit) text.Setup(position, amount, critTextColor, isCrit: true); // feedback alpha 0.3
         else text.Setup(position, amount);
     }
 

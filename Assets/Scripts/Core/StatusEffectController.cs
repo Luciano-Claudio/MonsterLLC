@@ -316,7 +316,9 @@ public class StatusEffectController : MonoBehaviour
                 if (crit) damage *= DotModifiers.CritMultiplier; // Cursed Diadem
                 var type = effect.type;
                 IsTicking = true;
+                DamageTextFlags.Crit = crit;
                 target.TakeDamage(damage, isDirectPlayerHit: false);
+                DamageTextFlags.Crit = false;
                 IsTicking = false;
                 if (UseHeroDotModifiers) GameEvents.DotTicked(this, type, damage, crit);
             }

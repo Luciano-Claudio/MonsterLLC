@@ -20,6 +20,9 @@ public static class LargeNumberFormatter
     // Dano que o herói levou (feedback alpha 0.3): "-" na frente, pra não confundir com o dano que ele causa.
     public static string FormatHeroDamage(float amount) => "-" + Format(amount);
 
+    // Acerto crítico (feedback alpha 0.3): "!" no fim — junto com cor laranja e tamanho maior no texto flutuante.
+    public static string FormatCrit(float amount) => Format(amount) + "!";
+
     public static string Format(double value)
     {
         if (value < 1000) return value.ToString("0", CultureInfo.InvariantCulture);

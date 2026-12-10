@@ -10,6 +10,8 @@ using TMPro;
 public class FloatingCombatText : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI label;
+    private const float CritSize = 1.5f; // 🔢 crítico 50% maior
+    private float sizeMultiplier = 1f;
     [SerializeField] private float lifetime = 1f; // 🔢 referência 0.8-1.2s, ajustável
     [SerializeField] private float horizontalSpeed = 0.6f; // 🔢 ajustável — velocidade lateral inicial
     [SerializeField] private float verticalSpeed = 1.5f; // 🔢 ajustável — velocidade pra cima inicial
@@ -31,7 +33,7 @@ public class FloatingCombatText : MonoBehaviour
     // overrideColor == null usa a cor já configurada no TextMeshProUGUI (dano normal). Passar
     // uma cor (ex.: dano bloqueado pelo shield do Paladin, cura) sobrescreve só essa instância.
     // isHeal só controla o "+" na frente do número (GameEvents.OnHealReceived).
-    public void Setup(Vector3 spawnWorldPosition, float amount, Color? overrideColor = null, bool isHeal = false, bool isHeroDamage = false)
+    public void Setup(Vector3 spawnWorldPosition, float amount, Color? overrideColor = null, bool isHeal = false, bool isHeroDamage = false, bool isCrit = false)
     {
         rectTransform = (RectTransform)transform;
         cam = Camera.main;
@@ -46,13 +48,15 @@ public class FloatingCombatText : MonoBehaviour
         {
             if (!hasDefaultColor) { defaultColor = label.color; hasDefaultColor = true; }
             label.text = isHeal ? "+" + LargeNumberFormatter.FormatHeal(amount) // cura aceita meio ponto
-                : isHeroDamage ? LargeNumberFormatter.FormatHeroDamage(amount) : LargeNumberFormatter.Format(amount);
+                : isHeroDamage ? LargeNumberFormatter.FormatHeroDamage(amount)
+                : isCrit ? LargeNumberFormatter.FormatCrit(amount) : LargeNumberFormatter.Format(amount);
             baseColor = overrideColor ?? defaultColor;
             label.color = baseColor;
         }
 
         elapsed = 0f;
-        rectTransform.localScale = Vector3.one;
+        sizeMultiplier = isCrit ? CritSize : 1f; // crítico maior (feedback alpha 0.3)
+        rectTransform.localScale = Vector3.one * sizeMultiplier;
         UpdateScreenPosition();
     }
 
@@ -74,7 +78,7 @@ public class FloatingCombatText : MonoBehaviour
         worldPosition += velocity * Time.deltaTime;
         UpdateScreenPosition();
 
-        rectTransform.localScale = Vector3.one * (1f - t);
+        rectTransform.localScale = Vector3.one * (sizeMultiplier * (1f - t));
 
         if (label != null)
         {

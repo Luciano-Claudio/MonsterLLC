@@ -86,8 +86,9 @@ public static class HeroDamage
 
         float before = target.stats.health;
         InDirectHit = true;
+        DamageTextFlags.Crit = hit.crit; // número do crítico sai diferente (FloatingCombatTextSpawner)
         try { target.TakeDamage(damage, isDirectPlayerHit: juice); }
-        finally { InDirectHit = false; }
+        finally { InDirectHit = false; DamageTextFlags.Crit = false; }
         hit.damage = damage;
         hit.killed = target.IsDead || HealthSystem.IsDead(target.stats.health);
         hit.overkill = hit.killed && !pierce ? Mathf.Max(0f, damage - before) : 0f;
