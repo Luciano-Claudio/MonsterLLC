@@ -124,9 +124,9 @@ MonoBehaviour:
   trophyMarkDamageTaken: 0.25
   focusPerHit: 0.05
   focusCap: 0.5
-  endlessKillsPerStep: 30
+  endlessKillsPerStep: 5
   endlessPerStep: 0.01
-  endlessCap: 0.25
+  endlessCap: 1
   finalStandThreshold: 0.3
   finalStandDamage: 0.2
   finalStandReduction: 0.2
@@ -145,8 +145,8 @@ MonoBehaviour:
   relentlessMoveSeconds: 2
   relentlessDamage: 0.5
   relentlessArea: 0.3
-  relentlessCastingPerHit: 0.1
-  relentlessCastingPerSecond: 0.5
+  relentlessCastingPerHit: 0.25
+  relentlessCastingPerSecond: 1.5
   dotExplosionEveryTicks: 8
   dotExplosionRadius: 1.5
   plagueRadius: 2.5

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: stat_relentless_casting
   kind: 2
   title: Relentless Casting
-  description: Each primary attack hit reduces your Shift cooldown by 0.1s (up to
-    0.5s per second)
+  description: Each primary attack hit reduces your Shift cooldown by 0.25s (up to
+    1.5s per second)
   icon: {fileID: -630628100, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 66
@@ -26,3 +26,8 @@ MonoBehaviour:
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

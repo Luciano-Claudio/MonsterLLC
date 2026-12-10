@@ -157,9 +157,9 @@ public class RunSettings : ScriptableObject
     public float trophyMarkDamageTaken = 0.25f; // 🔢 boss marcado toma +25% de TODO dano (inclusive DoT)
     public float focusPerHit = 0.05f; // 🔢 Predator's Focus
     public float focusCap = 0.50f; // 🔢
-    public int endlessKillsPerStep = 30; // 🔢 Endless Hunger
+    public int endlessKillsPerStep = 5; // 🔢 Endless Hunger (feedback alpha 0.3: era 30 até +25%)
     public float endlessPerStep = 0.01f; // 🔢
-    public float endlessCap = 0.25f; // 🔢
+    public float endlessCap = 1f; // 🔢 +100%
     public float finalStandThreshold = 0.30f; // 🔢
     public float finalStandDamage = 0.20f; // 🔢
     public float finalStandReduction = 0.20f; // 🔢
@@ -178,8 +178,8 @@ public class RunSettings : ScriptableObject
     public float relentlessMoveSeconds = 2f; // 🔢 Relentless Momentum
     public float relentlessDamage = 0.50f; // 🔢
     public float relentlessArea = 0.30f; // 🔢
-    public float relentlessCastingPerHit = 0.1f; // 🔢 segundos
-    public float relentlessCastingPerSecond = 0.5f; // 🔢 teto por segundo
+    public float relentlessCastingPerHit = 0.25f; // 🔢 segundos (feedback alpha 0.3: era 0,1 e 0,5/s)
+    public float relentlessCastingPerSecond = 1.5f; // 🔢 teto por segundo
 
     [Header("Catálogo de cartas — DOT")]
     public int dotExplosionEveryTicks = 8; // 🔢 Affliction Heart
