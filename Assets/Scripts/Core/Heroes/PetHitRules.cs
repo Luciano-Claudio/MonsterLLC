@@ -12,7 +12,11 @@ public static class PetHitRules
     public const float HeroDamageShare = 0.5f; // 🔢
 
     public static float HitDamage(float heroDamage, float multiplier, float temporaryBonus) =>
-        heroDamage * HeroDamageShare * multiplier * temporaryBonus;
+        HitDamage(heroDamage, HeroDamageShare, multiplier, temporaryBonus);
+
+    // Companheiros (2026-12-10): fatia própria do dano do herói (Arma Desperta 0,4; Clone 1).
+    public static float HitDamage(float heroDamage, float share, float multiplier, float temporaryBonus) =>
+        heroDamage * share * multiplier * temporaryBonus;
 
     public static float BiteDps(float hitDamage, float searing) => hitDamage * searing;
 

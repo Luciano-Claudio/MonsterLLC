@@ -32,6 +32,30 @@ public class PetController : MonoBehaviour
     [Tooltip("Só reserva: o dano de verdade é metade do dano do herói (PetHitRules.HitDamage).")]
     [SerializeField] private float damage = 2f; // 🔢
 
+    [Header("Companheiro (cartas 2026-12-10: Arma Desperta, Clone)")]
+    [Tooltip("Fatia do dano do herói por golpe. Pets normais 0,5; Arma Desperta 0,4; Clone 1.")]
+    [SerializeField] private float heroDamageShare = PetHitRules.HeroDamageShare;
+    [Tooltip("Desligado = cartas de pet (Mordida Ardente, Vínculo Vital, Fúria Compartilhada) não valem para este.")]
+    [SerializeField] private bool petCardsApply = true;
+    [Tooltip("0 = golpe de contato (hitboxes). >0 = para a essa distância e dispara RangedAttack (o herói dono atira).")]
+    [SerializeField] private float attackRange = 0f;
+
+    // Tempo de vida (Clone): 0 = para sempre. Ao acabar, Disappear() (clipe de sumir).
+    public float Lifetime { get; set; }
+    private float lifeElapsed;
+
+    // Golpe de contato acertou: (este, alvos, dano por alvo) — o herói aplica os efeitos dele (ex.: Barbarian).
+    public event System.Action<PetController, List<EnemyController>, float> HitLanded;
+    // Ataque de longe chegou no quadro do acerto: (este, alvo) — o herói dono cria o projétil/vinha/chama.
+    public event System.Action<PetController, EnemyController> RangedAttack;
+
+    public HeroController OwnerHero => ownerHero;
+    public Vector2 Facing => facing;
+    public float HitDamageNow => ownerHero != null
+        ? PetHitRules.HitDamage(ownerHero.EffectsBaseDamage, heroDamageShare, damageMultiplier, temporaryDamageBonusMultiplier)
+        : damage * damageMultiplier * temporaryDamageBonusMultiplier;
+    private EnemyController attackTarget;
+
     private Transform owner;
     private bool ownedByBloodMage; // som do ataque: Elemental de Sangue (Blood Mage) x Urso (Ranger)
     private Transform teleportPoint; // pra onde o pet salta quando o jogador muda de andar
@@ -153,7 +177,7 @@ public class PetController : MonoBehaviour
 
     private void HandleUltimateUsed()
     {
-        if (isDead || HeroController.Cards.Sum(CardAbility.None, CardStat.SharedFury) <= 0f) return;
+        if (isDead || !petCardsApply || HeroController.Cards.Sum(CardAbility.None, CardStat.SharedFury) <= 0f) return;
         ApplyTemporaryDamageBonus(SharedFuryMultiplier, SharedFuryDuration);
     }
 
@@ -195,6 +219,9 @@ public class PetController : MonoBehaviour
             temporaryDamageBonusRemaining -= Time.deltaTime;
             if (temporaryDamageBonusRemaining <= 0f) temporaryDamageBonusMultiplier = 1f;
         }
+
+        lifeElapsed += Time.deltaTime;
+        if (CompanionRules.Expired(Lifetime, lifeElapsed)) { Disappear(); return; }
 
         attackCooldown.Tick(Time.deltaTime);
         if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo
@@ -257,7 +284,7 @@ public class PetController : MonoBehaviour
     private EnemyController NearestInReach()
     {
         EnemyController best = null;
-        float bestDist = contactRange;
+        float bestDist = attackRange > 0f ? attackRange : contactRange;
         for (int i = 0; i < candidates.Count; i++)
         {
             var e = candidates[i];
@@ -314,6 +341,7 @@ public class PetController : MonoBehaviour
 
         isAttacking = true;
         attackHitFired = false;
+        attackTarget = target != null ? target.GetComponent<EnemyController>() : null;
         if (target != null) facing = ((Vector2)(target.position - transform.position)).normalized;
         if (animator != null)
         {
@@ -329,6 +357,12 @@ public class PetController : MonoBehaviour
         if (attackHitFired) return;
         attackHitFired = true;
 
+        if (attackRange > 0f)
+        {
+            if (attackTarget != null && !attackTarget.IsDead) RangedAttack?.Invoke(this, attackTarget);
+            return;
+        }
+
         Collider2D hitbox = GetHitboxForFacing();
         if (hitbox == null) return;
         Sfx.Play(biteEffect == StatusEffectType.Fire ? SoundId.PetPhoenixAttack : ownedByBloodMage ? SoundId.PetBloodAttack : SoundId.PetBearAttack); // Fênix = fogo; Elemental de Sangue; Urso
@@ -340,12 +374,10 @@ public class PetController : MonoBehaviour
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, hitTargets);
         // Metade do dano do herói (PetHitRules.HitDamage); sem herói (não acontece em jogo), cai no valor do prefab.
-        float finalDamage = ownerHero != null
-            ? PetHitRules.HitDamage(ownerHero.EffectsBaseDamage, damageMultiplier, temporaryDamageBonusMultiplier)
-            : damage * damageMultiplier * temporaryDamageBonusMultiplier;
+        float finalDamage = HitDamageNow;
         // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói a cada 10 golpes.
-        float searing = HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite);
-        int vitalLevel = HeroController.Cards.Level(CardAbility.None, CardStat.VitalBond);
+        float searing = petCardsApply ? HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite) : 0f;
+        int vitalLevel = petCardsApply ? HeroController.Cards.Level(CardAbility.None, CardStat.VitalBond) : 0;
         int hits = 0;
         foreach (var enemy in hitTargets)
         {
@@ -363,6 +395,7 @@ public class PetController : MonoBehaviour
         // Contador único da run: todos os pets enchem os mesmos 10 golpes (pedido do usuário).
         int heal = PetHitRules.VitalBondHeal(vitalLevel, ref CardRunState.VitalBondHits, hits);
         if (heal > 0 && ownerHero != null) ownerHero.HealFromCard(heal);
+        if (hits > 0) HitLanded?.Invoke(this, hitTargets, finalDamage);
     }
 
     // Animation Event, fim do clipe de ataque.

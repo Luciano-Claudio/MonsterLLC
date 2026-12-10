@@ -1,0 +1,32 @@
+using NUnit.Framework;
+
+// Companheiros (1ª leva de cartas impactantes): Arma Desperta e Clone reaproveitam o PetController.
+public class CompanionRulesTests
+{
+    [Test] public void Hit_damage_uses_share() => Assert.AreEqual(4f, PetHitRules.HitDamage(10f, 0.4f, 1f, 1f), 1e-4f);
+
+    [Test] public void Old_hit_damage_is_still_half() => Assert.AreEqual(5f, PetHitRules.HitDamage(10f, 1f, 1f), 1e-4f);
+
+    [Test]
+    public void Weapon_count_caps_at_4()
+    {
+        Assert.AreEqual(0, CompanionRules.WeaponCount(0));
+        Assert.AreEqual(4, CompanionRules.WeaponCount(7));
+    }
+
+    [Test]
+    public void Clone_cooldown_by_level()
+    {
+        Assert.AreEqual(40f, CompanionRules.CloneCooldown(1));
+        Assert.AreEqual(20f, CompanionRules.CloneCooldown(5));
+        Assert.AreEqual(0f, CompanionRules.CloneCooldown(0));
+    }
+
+    [Test]
+    public void Lifetime_ends_companion()
+    {
+        Assert.IsFalse(CompanionRules.Expired(lifetime: 0f, elapsed: 999f), "0 = para sempre");
+        Assert.IsFalse(CompanionRules.Expired(8f, 7.9f));
+        Assert.IsTrue(CompanionRules.Expired(8f, 8f));
+    }
+}
