@@ -5,6 +5,16 @@
 public static class UiStrings
 {
     // Cartas
+    // Tooltips das skills do HUD (feedback alpha 0.3).
+    public static readonly LocString SkillDamage = new("ui.skill.damage", "Damage");
+    public static readonly LocString SkillArea = new("ui.skill.area", "Area");
+    public static readonly LocString SkillCooldown = new("ui.skill.cooldown", "Cooldown");
+    public static readonly LocString SkillEnergyCost = new("ui.skill.energy_cost", "Energy cost");
+    public static readonly LocString SkillDuration = new("ui.skill.duration", "Duration");
+    public static readonly LocString SkillCount = new("ui.skill.count", "Count");
+    public static readonly LocString SkillPrimaryName = new("ui.skill.primary", "Primary Attack");
+    public static readonly LocString SkillShiftName = new("ui.skill.shift", "Shift");
+    public static readonly LocString SkillUltimateName = new("ui.skill.ultimate", "Ultimate");
     public static readonly LocString CardNew = new("ui.card.new", "NEW");
     public static readonly LocString CardLevelNext = new("ui.card.level_next", "Lv {0} → {1}");
     public static readonly LocString CardLevelToMax = new("ui.card.level_to_max", "Lv {0} → MAX");
