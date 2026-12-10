@@ -56,7 +56,7 @@ public class ChestMimicController : SlimeEnemyController
         if (rewardGranted) return;
         rewardGranted = true;
 
-        ChestRewardSystem.GrantReward();
+        ChestRewardSystem.GrantReward(transform.position);
         base.AnimationDieEndEvent();
     }
 }

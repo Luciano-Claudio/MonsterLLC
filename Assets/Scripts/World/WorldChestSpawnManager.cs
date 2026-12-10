@@ -149,9 +149,7 @@ public class WorldChestSpawnManager : MonoBehaviour
 
         if (nextVendor < vendorTimes.Length && now >= vendorTimes[nextVendor] && aliveVendor == null)
         {
-            var cards = HeroCards.Instance;
-            if (cards != null && !cards.CanOffer(OfferSource.Vendor)) nextVendor = vendorTimes.Length; // nada a oferecer: acabou o vendedor
-            else if (SpawnVendor()) nextVendor++;
+            if (SpawnVendor()) nextVendor++; // sem item possível ele ainda vem: deixa ouro (Vendor.Interact)
         }
     }
 

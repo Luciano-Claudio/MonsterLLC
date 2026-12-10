@@ -32,6 +32,6 @@ public class Chest : Interactable
         // perto (normal), o prompt de interação ficaria preso num baú já aberto até ele se afastar.
         InteractionManager.Instance.ClearAvailable(this);
 
-        ChestRewardSystem.GrantReward(gameObject);
+        ChestRewardSystem.GrantReward(transform.position, gameObject);
     }
 }

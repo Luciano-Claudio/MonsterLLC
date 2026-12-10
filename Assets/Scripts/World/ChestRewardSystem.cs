@@ -7,9 +7,19 @@ using UnityEngine;
 public static class ChestRewardSystem
 {
     // `collectedObject`: o baú a destruir (null na morte do mímico, que cuida do próprio ciclo de vida).
-    public static void GrantReward(GameObject collectedObject = null)
+    // Sem nenhuma carta possível (build completa), o baú vira ouro em `position` (2026-12-10, usuário).
+    public static void GrantReward(Vector2 position, GameObject collectedObject = null)
     {
-        if (HeroCards.Instance != null) HeroCards.Instance.EnqueueOffer(OfferSource.Chest);
+        var cards = HeroCards.Instance;
+        if (cards != null && !cards.CanOffer(OfferSource.Chest)) DropEmptyOfferGold(position);
+        else if (cards != null) cards.EnqueueOffer(OfferSource.Chest);
         if (collectedObject != null) Object.Destroy(collectedObject);
+    }
+
+    // Baú/vendedor vazio: 1 Gold Bag (passa pelos mesmos bônus de ouro do mapa/Greed ao ser coletado).
+    public static void DropEmptyOfferGold(Vector2 position)
+    {
+        var pool = XpGemPool.Instance;
+        if (pool != null) pool.SpawnLoot(position, LootKind.GoldBag, RunSettings.Current.emptyOfferGold);
     }
 }

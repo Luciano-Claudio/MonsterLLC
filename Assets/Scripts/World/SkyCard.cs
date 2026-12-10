@@ -180,7 +180,7 @@ public class SkyCard : MonoBehaviour
         {
             case SkyCardTaker.Hero:
                 Sfx.Play(SoundId.ChestOpen);
-                ChestRewardSystem.GrantReward();
+                ChestRewardSystem.GrantReward(transform.position);
                 Finish();
                 break;
             case SkyCardTaker.Monster:

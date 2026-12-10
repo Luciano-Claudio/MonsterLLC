@@ -883,4 +883,66 @@ public class CardRulesTests
         Assert.IsFalse(CardRules.AllowsReroll(OfferSource.MapStart));
         Assert.IsTrue(CardRules.AllowsReroll(OfferSource.LevelUp));
     }
+
+    // ---- Fim da build (2026-12-10, pergunta do usuário): só falta 1 carta de um tipo ----
+    // MixedPool: 6 upgrades (máx 5), 8 itens (máx 5), 6 stats (máx 3); 6 espaços de item e 6 de stat.
+
+    private static Dictionary<string, int> EndGame(string missingId)
+    {
+        var owned = new Dictionary<string, int>();
+        for (int i = 0; i < 6; i++) owned["u" + i] = 5;
+        for (int i = 0; i < 6; i++) owned["i" + i] = 5; // 6 espaços cheios: i6 e i7 nunca cabem
+        for (int i = 0; i < 6; i++) owned["s" + i] = 3;
+        owned[missingId] -= 1; // a única carta que ainda sobe
+        return owned;
+    }
+
+    private List<CardDefinition> Offer(OfferSource source, List<CardDefinition> pool, Dictionary<string, int> owned, int level = 7)
+    {
+        var result = new List<CardDefinition>();
+        CardRules.RollOffer(source, level, pool, owned, "", SpecTag.None, 3, new System.Random(11), Rules, result);
+        return result;
+    }
+
+    private static string Ids(List<CardDefinition> cards) => string.Join(",", cards.ConvertAll(c => c.id));
+
+    [Test]
+    public void Only_one_item_left_every_source_but_the_chest_offers_just_that_item()
+    {
+        var pool = MixedPool(); var owned = EndGame("i5");
+        Assert.AreEqual("i5", Ids(Offer(OfferSource.Vendor, pool, owned)));
+        Assert.AreEqual("i5", Ids(Offer(OfferSource.LevelUp, pool, owned)));
+        Assert.AreEqual("i5", Ids(Offer(OfferSource.LevelUp, pool, owned, level: 10))); // nível de stat: cai na mistura
+        Assert.AreEqual("i5", Ids(Offer(OfferSource.StatItem, pool, owned)));
+        Assert.AreEqual("", Ids(Offer(OfferSource.Chest, pool, owned)));
+    }
+
+    [Test]
+    public void Only_one_upgrade_left_the_vendor_is_empty()
+    {
+        var pool = MixedPool(); var owned = EndGame("u5");
+        Assert.AreEqual("", Ids(Offer(OfferSource.Vendor, pool, owned)));
+        Assert.AreEqual("u5", Ids(Offer(OfferSource.Chest, pool, owned)));
+        Assert.AreEqual("u5", Ids(Offer(OfferSource.LevelUp, pool, owned)));
+        Assert.AreEqual("u5", Ids(Offer(OfferSource.StatItem, pool, owned)));
+    }
+
+    [Test]
+    public void Only_one_stat_left_the_vendor_is_empty()
+    {
+        var pool = MixedPool(); var owned = EndGame("s5");
+        Assert.AreEqual("", Ids(Offer(OfferSource.Vendor, pool, owned)));
+        Assert.AreEqual("s5", Ids(Offer(OfferSource.Chest, pool, owned)));
+        Assert.AreEqual("s5", Ids(Offer(OfferSource.LevelUp, pool, owned)));
+        Assert.AreEqual("s5", Ids(Offer(OfferSource.StatItem, pool, owned)));
+    }
+
+    [Test]
+    public void Reroll_with_a_single_card_left_brings_the_same_card_back()
+    {
+        var pool = MixedPool(); var owned = EndGame("i5"); var result = new List<CardDefinition>();
+        var previous = Offer(OfferSource.Vendor, pool, owned);
+        CardRules.RollOfferExcluding(OfferSource.Vendor, 7, pool, owned, "", SpecTag.None, 3, new System.Random(5), Rules, previous, result);
+        Assert.AreEqual("i5", Ids(result));
+    }
 }

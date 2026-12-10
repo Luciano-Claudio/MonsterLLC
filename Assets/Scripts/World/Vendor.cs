@@ -40,11 +40,13 @@ public class Vendor : Interactable
     {
         if (used) return;
         var cards = HeroCards.Instance;
-        if (cards == null || !cards.CanOffer(OfferSource.Vendor)) return; // nada possível: o vendedor fica
+        if (cards == null) return;
         used = true;
         Sfx.Play(SoundId.Vendor); // sistema de som
         if (InteractionManager.Instance != null) InteractionManager.Instance.ClearAvailable(this);
-        cards.EnqueueOffer(OfferSource.Vendor);
+        // Nenhum item possível (build completa): o vendedor deixa ouro (2026-12-10, usuário).
+        if (cards.CanOffer(OfferSource.Vendor)) cards.EnqueueOffer(OfferSource.Vendor);
+        else ChestRewardSystem.DropEmptyOfferGold(transform.position);
         if (Instance == this) Instance = null;
         Destroy(gameObject);
     }
