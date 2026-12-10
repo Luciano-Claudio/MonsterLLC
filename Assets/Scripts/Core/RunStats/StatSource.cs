@@ -12,6 +12,15 @@ public static class StatSource
     public const string Pickup = "pickup";
 
     public static string Skill(int slot) => "skill:" + slot;
+    // Botão → slot do HUD (0 primário, 1 Shift, 2 Ultimate). No Bombardier a bomba já é CardAbility.Primary
+    // e o pulso CardAbility.Ultimate, então a ordem do HUD sai certa sem caso especial.
+    public static string SkillFor(CardAbility ability) => ability switch
+    {
+        CardAbility.Primary => Skill(0),
+        CardAbility.Shift => Skill(1),
+        CardAbility.Ultimate => Skill(2),
+        _ => Other,
+    };
     public static string Card(string cardId) => "card:" + cardId;
     public static string Dot(StatusEffectType type) => "dot:" + type;
     public static string Shop(string stat) => "shop:" + stat;

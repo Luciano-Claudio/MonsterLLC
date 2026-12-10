@@ -317,7 +317,7 @@ public class StatusEffectController : MonoBehaviour
                 var type = effect.type;
                 IsTicking = true;
                 DamageTextFlags.Crit = crit;
-                target.TakeDamage(damage, isDirectPlayerHit: false);
+                using (StatSource.Push(StatSource.Dot(type))) target.TakeDamage(damage, isDirectPlayerHit: false); // resumo da run: DoT por tipo
                 DamageTextFlags.Crit = false;
                 IsTicking = false;
                 if (UseHeroDotModifiers) GameEvents.DotTicked(this, type, damage, crit);

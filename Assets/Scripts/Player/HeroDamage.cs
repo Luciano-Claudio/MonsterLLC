@@ -87,6 +87,8 @@ public static class HeroDamage
         float before = target.stats.health;
         InDirectHit = true;
         DamageTextFlags.Crit = hit.crit; // número do crítico sai diferente (FloatingCombatTextSpawner)
+        // Resumo da run: quem etiquetou antes (carta/pet) manda; senão clone ou a skill do botão.
+        using var statSource = StatSource.Push(StatSource.Current ?? (hit.source != null ? StatSource.Clone : StatSource.SkillFor(ability)));
         try { target.TakeDamage(damage, isDirectPlayerHit: juice); }
         finally { InDirectHit = false; DamageTextFlags.Crit = false; }
         hit.damage = damage;
