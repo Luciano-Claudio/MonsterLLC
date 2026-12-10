@@ -485,7 +485,11 @@ public class Barbarian : HeroController, ICloneHero
         ApplyPrimaryHits(hitbox, clone.transform.position, f, dir);
     }
 
-    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        Sfx.Play(SoundId.BarbarianUltimate);
+        FireUltimateFrom(clone.transform.position);
+    }
     public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
 
     // Arma Desperta (carta 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
@@ -589,7 +593,14 @@ public class Barbarian : HeroController, ICloneHero
         if (ultimateLandFired) return;
         ultimateLandFired = true;
         Sfx.Play(SoundId.BarbarianUltimate); // sistema de som
+        FireUltimateFrom(transform.position);
+    }
 
+    // A ultimate inteira saindo de `origin` (herói ou clone — CloneSource.Current diz quem). O "a cada 5 usos" e a cura por
+    // acerto das lâminas são só do herói.
+    private void FireUltimateFrom(Vector2 origin)
+    {
+        bool self = CloneSource.Current == null;
         if (ultimateProjectilePrefab == null) return;
 
         // Catálogo de cartas: crítico por acerto de lâmina, no HeroDamage.Direct.
@@ -599,22 +610,22 @@ public class Barbarian : HeroController, ICloneHero
         ultimateBleedDamagePerSecond = bloodlust ? reserve * bloodlustBleedPercentOfHit / 100f : 0f;
 
         // #29 "Avatar da Destruição" — a cada 5 usos, o 5º vem com o dobro de dano e projéteis.
-        bool isDoubledUse = ultimateEveryFifthUseDoubled && ultimateUseCount % 5 == 0;
+        bool isDoubledUse = self && ultimateEveryFifthUseDoubled && ultimateUseCount % 5 == 0;
         if (isDoubledUse) reserve *= 2f;
 
         int bladeCount = ultimateProjectileCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount)); // etapa 4
-        FireUltimateVolley(reserve, isDoubledUse ? bladeCount * 2 : bladeCount);
+        FireUltimateVolley(origin, reserve, isDoubledUse ? bladeCount * 2 : bladeCount);
 
         // #27 "Fúria Repetida" — chance de uma 2ª rodada completa, automática, na mesma posição.
         if (ultimateRepeatVolleyChance > 0f && Random.value < ultimateRepeatVolleyChance / 100f)
-            FireUltimateVolley(reserve, bladeCount);
+            FireUltimateVolley(origin, reserve, bladeCount);
 
         // #25 "Pouso Sísmico" — dano em área no ponto de aterrissagem, independente dos projéteis.
         if (ultimateLandingAreaRadius > 0f && ultimateLandingAreaDamagePercent > 0f)
         {
             float landingDamage = reserve * ultimateLandingAreaDamagePercent / 100f;
             var results = new Collider2D[64];
-            int count = Physics2D.OverlapCircle(transform.position, ultimateLandingAreaRadius, ContactFilter2D.noFilter, results);
+            int count = Physics2D.OverlapCircle(origin, ultimateLandingAreaRadius, ContactFilter2D.noFilter, results);
             var landingHits = new List<EnemyController>();
             EnemyController.CollectDistinct(results, count, landingHits);
             foreach (var enemy in landingHits) enemy.TakeDamage(landingDamage);
@@ -623,11 +634,11 @@ public class Barbarian : HeroController, ICloneHero
 
     // Extraído pra ser reaproveitado por #27 (2ª rodada) e #28 (disparo automático) sem
     // duplicar a lógica de spawn — count já vem PRONTO (dobrado ou não pelo #29).
-    private void FireUltimateVolley(float reserve, int count)
+    private void FireUltimateVolley(Vector2 origin, float reserve, int count)
     {
         foreach (Vector2 dir in GetUltimateDirections(count))
         {
-            var obj = HeroProjectilePool.Spawn(ultimateProjectilePrefab, transform.position, HeroController.HerosContainer); // fila de projéteis
+            var obj = HeroProjectilePool.Spawn(ultimateProjectilePrefab, origin, HeroController.HerosContainer); // fila de projéteis
             // Mesmo multiplicador do próprio corpo — Barbarian maior upgrada joga projéteis maiores junto.
             obj.transform.localScale = Vector3.one * sizeMultiplier * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area) * HeroController.CardAttackSizeFactor; // etapas 1+2 — carta de tamanho das lâminas (Thunder Blades)
             var projectile = obj.GetComponent<HeroProjectile>();
@@ -636,7 +647,7 @@ public class Barbarian : HeroController, ICloneHero
             projectile.Launch(dir, reserve, projectileSpeed, projectileMaxDistance, projectileKnockbackForce);
             projectile.SetOwner(this);
             if (ultimateExplosionRadius > 0f) projectile.SetExplosion(ultimateExplosionRadius, ultimateExplosionDamagePercent);
-            if (ultimateHealPercentPerHit > 0f) projectile.SetHealOnHit(ultimateHealPercentPerHit);
+            if (ultimateHealPercentPerHit > 0f && CloneSource.Current == null) projectile.SetHealOnHit(ultimateHealPercentPerHit);
             if (bloodlust && ultimateBleedDamagePerSecond > 0f) projectile.SetBleed(ultimateBleedDamagePerSecond, bloodlustBleedDuration);
             if (ultimateGroundCrackTrailChance > 0f && groundCrackPrefab != null)
                 projectile.SetGroundCrackTrail(groundCrackPrefab, ultimateGroundCrackTrailChance / 100f, groundCrackDamagePerSecond, groundCrackTickInterval, groundCrackDuration);

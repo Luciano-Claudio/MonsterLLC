@@ -333,7 +333,28 @@ public class Druid : HeroController, ICloneHero
             Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.DruidNatureLevel, false));
     }
 
-    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    // Floresta: as folhas na tela inteira. Feral: a Cabeçada na frente do clone (raio do hitbox do herói) + Rachadura no pé dele.
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (!s.Feral)
+        {
+            Sfx.Play(SoundId.DruidLeaves);
+            CastLeaves();
+            return;
+        }
+        Sfx.Play(SoundId.DruidHeadbutt);
+        Vector2 origin = clone.transform.position;
+        if (elkHeadbuttHitbox != null)
+        {
+            // Raio do círculo do herói no tamanho do clone (o collider pode estar desligado se o herói está na Floresta).
+            float radius = elkHeadbuttHitbox.radius * Mathf.Abs(elkHeadbuttHitbox.transform.localScale.x) * Mathf.Abs(clone.transform.lossyScale.x);
+            var results = new Collider2D[128];
+            int count = Physics2D.OverlapCircle(origin + clone.Facing * radius, radius, ContactFilter2D.noFilter, results);
+            EnemyController.CollectDistinct(results, count, elkHeadbuttTargets);
+            ApplyHeadbuttHits(origin, s.ShiftRemaining > 0f);
+        }
+        SpawnUltimateGroundCrackAt(origin);
+    }
     public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
 
     public override float ClonePrimaryRange(CloneSource s, float cloneScale) =>
@@ -486,7 +507,12 @@ public class Druid : HeroController, ICloneHero
         if (leavesSpellFired) return;
         leavesSpellFired = true;
         Sfx.Play(SoundId.DruidLeaves);
+        CastLeaves();
+    }
 
+    // As folhas envenenam a tela inteira (herói ou clone Floresta — o veneno escala com a carta de dano da Ultimate).
+    private void CastLeaves()
+    {
         var cam = Camera.main;
         if (cam == null) return;
         Vector2 min = cam.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
@@ -524,12 +550,14 @@ public class Druid : HeroController, ICloneHero
 
     // ---------- Feral: Ground Crack no fim da Cabeçada ----------
 
-    private void SpawnUltimateGroundCrack()
+    private void SpawnUltimateGroundCrack() => SpawnUltimateGroundCrackAt(transform.position);
+
+    private void SpawnUltimateGroundCrackAt(Vector2 origin)
     {
         if (groundCrackPrefab == null) return;
-        var crackObj = Instantiate(groundCrackPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+        var crackObj = Instantiate(groundCrackPrefab, origin, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
-        HeroActionFx.Cloud(transform.position); // polimento: nuvem na Rachadura
+        HeroActionFx.Cloud(origin); // polimento: nuvem na Rachadura
         FireLight.Attach(crackObj.transform, 2f, 0.15f, NatureLight).On = true;
         // Direção irrelevante: o override do Druid toca o mesmo clipe radial nas 4.
         if (crack != null) crack.Initialize(GroundCrack.Direction.SE, groundCrackSizeMultiplier, UltimateBaseDamage * groundCrackDamagePercent / 100f, groundCrackTickInterval,
@@ -920,16 +948,22 @@ public class Druid : HeroController, ICloneHero
         var results = new Collider2D[128];
         int count = elkHeadbuttHitbox.Overlap(ContactFilter2D.noFilter, results);
         EnemyController.CollectDistinct(results, count, elkHeadbuttTargets);
+        ApplyHeadbuttHits(transform.position, roarRemaining > 0f);
+    }
+
+    // Dano, veneno do Rugido, atordoamento e empurrão da Cabeçada nos elkHeadbuttTargets (herói ou clone Feral).
+    private void ApplyHeadbuttHits(Vector2 from, bool roar)
+    {
         foreach (var enemy in elkHeadbuttTargets)
         {
             float headbuttDamage = UltimateBaseDamage * elkHeadbuttDamageMultiplier; // stats.damage já é o do Alce
             HeroDamage.Direct(enemy, headbuttDamage, CardAbility.Ultimate);
-            ApplyRoarPoison(enemy, DruidRules.RoarPoisonDps(headbuttDamage, roarRemaining > 0f));
+            ApplyRoarPoison(enemy, DruidRules.RoarPoisonDps(headbuttDamage, roar));
             // D9.1: quem leva a Cabeçada (Ultimate do Feral) fica stunado — mesma paralisia da
             // Oração do Cleric (EnemyController consulta StatusEffectController.IsIncapacitated).
             var statusEffects = enemy.GetComponent<StatusEffectController>();
             if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Stun, headbuttStunDuration, 0f);
-            Vector2 direction = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
+            Vector2 direction = ((Vector2)enemy.transform.position - from).normalized;
             enemy.ApplyKnockback(direction, elkHeadbuttKnockbackForce);
         }
     }

@@ -305,7 +305,13 @@ public class Mage : HeroController, ICloneHero
         CloneFlameBurst(clone.transform.position, dir, Mathf.Abs(clone.transform.lossyScale.x));
     }
 
-    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        Vector2 aim = target != null ? ((Vector2)(target.transform.position - clone.transform.position)).normalized : clone.Facing;
+        if (aim == Vector2.zero) return;
+        Sfx.Play(SoundId.MageFireballCast);
+        FireUltimateFrom(clone.transform.position, aim);
+    }
     public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5 (teleporte não é ofensivo)
 
     public void CloneFlameBurst(Vector2 origin, Vector2 dir, float scale)
@@ -501,7 +507,14 @@ public class Mage : HeroController, ICloneHero
         if (ultimateFired) return;
         ultimateFired = true;
         Sfx.Play(SoundId.MageFireballCast); // sistema de som
+        FireUltimateFrom(transform.position, RawAimDirection);
+    }
 
+    // A bola de fogo da ultimate saindo de `origin` rumo a `aim` (herói ou clone — CloneSource.Current diz quem). A
+    // Trindade ("a cada 3 usos") e a trilha rastreada são só do herói.
+    private void FireUltimateFrom(Vector2 origin, Vector2 aim)
+    {
+        bool self = CloneSource.Current == null;
         if (fireballPrefab == null) return;
 
         // Catálogo de cartas: o crítico é sorteado no HeroDamage.Direct, por inimigo da explosão.
@@ -520,26 +533,26 @@ public class Mage : HeroController, ICloneHero
         // Cima #30 "Trindade Flamejante" — a cada 3 usos da Ultimate (nunca reseta por dia),
         // sai 1 projétil extra pra cada lado (ângulos próximos), TODOS com dano cheio (nenhuma
         // divisão entre eles — "full damage" na descrição do perk).
-        if (trindadeFlamejanteEnabled && ultimateUseCount % 3 == 0)
+        if (self && trindadeFlamejanteEnabled && ultimateUseCount % 3 == 0)
         {
-            SpawnUltimateFireball(RotateDirection(RawAimDirection, -TrindadeFlamejanteSpreadAngleDegrees),
+            SpawnUltimateFireball(origin, RotateDirection(aim, -TrindadeFlamejanteSpreadAngleDegrees),
                 impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: false);
-            SpawnUltimateFireball(RawAimDirection,
+            SpawnUltimateFireball(origin, aim,
                 impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: true);
-            SpawnUltimateFireball(RotateDirection(RawAimDirection, TrindadeFlamejanteSpreadAngleDegrees),
+            SpawnUltimateFireball(origin, RotateDirection(aim, TrindadeFlamejanteSpreadAngleDegrees),
                 impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: false);
         }
         else
         {
-            SpawnUltimateFireball(RawAimDirection,
-                impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: true);
+            SpawnUltimateFireball(origin, aim,
+                impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: self);
         }
     }
 
-    private void SpawnUltimateFireball(Vector2 direction, float impactDamage, float trailDamagePerTick, float fireStatusDamagePerSecond,
+    private void SpawnUltimateFireball(Vector2 origin, Vector2 direction, float impactDamage, float trailDamagePerTick, float fireStatusDamagePerSecond,
         float explosionRadius, float groundedRadius, bool trackForTrail)
     {
-        var obj = HeroProjectilePool.Spawn(fireballPrefab, transform.position, HeroController.HerosContainer); // fila de projéteis
+        var obj = HeroProjectilePool.Spawn(fireballPrefab, origin, HeroController.HerosContainer); // fila de projéteis
         obj.transform.localScale = Vector3.one * ultimateSizeMultiplier;
         var fireball = obj.GetComponent<MageFireball>();
         if (fireball == null) return;

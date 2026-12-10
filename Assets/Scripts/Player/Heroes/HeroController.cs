@@ -814,6 +814,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Clone (carta): o clone ataca no ritmo e na velocidade de animação do herói agora.
     public float PrimaryCooldownSeconds => attackCooldown != null ? attackCooldown.Duration : 1f;
     public float CloneActionSpeed => actionSpeedMultiplier;
+    public float UltimateEnergyLockoutSeconds => ultimateEnergyLockoutDuration;
 
     // Pros perks de velocidade de animação (ex.: Esquerda #18-20 do Barbarian) recomputarem o
     // valor sem precisar duplicar o SetFloat do Animator aqui — RefreshActionSpeedMultiplier()

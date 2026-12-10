@@ -31,6 +31,23 @@ public class CompanionRulesTests
     }
 
     [Test]
+    public void Clone_ult_needs_full_energy_and_target()
+    {
+        Assert.IsFalse(CompanionRules.CloneReadyToUlt(99f, 100f, true));
+        Assert.IsTrue(CompanionRules.CloneReadyToUlt(100f, 100f, true));
+        Assert.IsFalse(CompanionRules.CloneReadyToUlt(100f, 100f, false));
+        Assert.IsFalse(CompanionRules.CloneReadyToUlt(0f, 0f, true));
+    }
+
+    [Test]
+    public void Clone_shift_only_offensive()
+    {
+        Assert.IsTrue(CompanionRules.UsesShift(barbarian: true, feral: false));
+        Assert.IsTrue(CompanionRules.UsesShift(barbarian: false, feral: true));
+        Assert.IsFalse(CompanionRules.UsesShift(barbarian: false, feral: false));
+    }
+
+    [Test]
     public void Clone_scale_ignores_hero_avatar()
     {
         Assert.AreEqual(1f, CompanionRules.CloneScale(4f, 4f, 1f), 1e-5f);

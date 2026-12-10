@@ -17,6 +17,12 @@ public static class CompanionRules
     // Clone ataca no ritmo do primário do herói (piso 0,1 s para nunca travar em 0).
     public static float CloneAttackInterval(float heroCooldownSeconds) => Mathf.Max(0.1f, heroCooldownSeconds);
 
+    // Clone solta a ultimate do herói quando a barra própria enche e há um monstro para mirar.
+    public static bool CloneReadyToUlt(float energy, float max, bool hasTarget) => max > 0f && energy >= max && hasTarget;
+
+    // Clone só usa o Shift que dá dano: Fúria do Barbarian e Rugido do Druid Feral (teleporte, camuflagem e cura não).
+    public static bool UsesShift(bool barbarian, bool feral) => barbarian || feral;
+
     // Tamanho do clone: o do herói sem o Avatar do herói, vezes o Avatar do próprio clone.
     public static float CloneScale(float heroScale, float heroAvatar, float cloneAvatar) =>
         heroScale / Mathf.Max(0.0001f, heroAvatar) * cloneAvatar;

@@ -104,6 +104,7 @@ public class PetController : MonoBehaviour
     private Vector2 facing = new Vector2(0.7f, -0.7f);
     private bool isAttacking;
     private bool attackHitFired;
+    private bool hasUltimateTriggerParam; // só os clones têm o estado Ultimate
     private bool isDead;
     private readonly List<EnemyController> hitTargets = new();
 
@@ -212,6 +213,7 @@ public class PetController : MonoBehaviour
         // não) — ver comentário de SetMoving abaixo.
         hasIsMovingParam = HasParameter("IsMoving");
         hasActionSpeedMultiplierParam = HasParameter("ActionSpeedMultiplier");
+        hasUltimateTriggerParam = HasParameter("UltimateTrigger");
         attackCooldown = new AttackCooldown(attackCooldownDuration);
     }
 
@@ -244,7 +246,11 @@ public class PetController : MonoBehaviour
         lifeElapsed += Time.deltaTime;
         if (CompanionRules.Expired(Lifetime, lifeElapsed)) { Disappear(); return; }
 
-        if (Source != null) FollowHero();
+        if (Source != null)
+        {
+            FollowHero();
+            if (Source.LockoutRemaining > 0f) Source.LockoutRemaining -= Time.deltaTime;
+        }
         attackCooldown.Tick(Time.deltaTime);
         if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo
 
@@ -366,11 +372,13 @@ public class PetController : MonoBehaviour
         attackHitFired = false;
         attackTarget = target != null ? target.GetComponent<EnemyController>() : null;
         if (target != null) facing = ((Vector2)(target.position - transform.position)).normalized;
+        // Clone com a barra própria cheia: a ultimate do herói no lugar do golpe.
+        bool ult = Source != null && hasUltimateTriggerParam && CompanionRules.CloneReadyToUlt(Source.Energy, Source.EnergyMax, attackTarget != null);
         if (animator != null)
         {
             animator.SetFloat("DirX", facing.x);
             animator.SetFloat("DirY", facing.y);
-            animator.SetTrigger("AttackTrigger");
+            animator.SetTrigger(ult ? "UltimateTrigger" : "AttackTrigger");
         }
     }
 
@@ -426,6 +434,18 @@ public class PetController : MonoBehaviour
         int heal = PetHitRules.VitalBondHeal(vitalLevel, ref CardRunState.VitalBondHits, hits);
         if (heal > 0 && ownerHero != null) ownerHero.HealFromCard(heal);
         if (hits > 0) HitLanded?.Invoke(this, hitTargets, finalDamage);
+    }
+
+    // Animation Event do clone, no instante do impacto da ultimate do herói. A barra volta a 0 e, como no herói, os
+    // abates logo depois não enchem (lockout).
+    public void AnimationCloneUltimateEvent()
+    {
+        if (attackHitFired || Source == null) return;
+        attackHitFired = true;
+        Source.Energy = 0f;
+        if (ownerHero != null) Source.LockoutRemaining = ownerHero.UltimateEnergyLockoutSeconds;
+        if (ownerHero is ICloneHero cloneHero)
+            using (CloneSource.Enter(Source)) cloneHero.CloneUltimate(Source, this, attackTarget != null && !attackTarget.IsDead ? attackTarget : null);
     }
 
     // Animation Event, fim do clipe de ataque.

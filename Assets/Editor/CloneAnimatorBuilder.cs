@@ -19,17 +19,25 @@ public static class CloneAnimatorBuilder
     {
         var druid = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Heros/Druid/Druid.prefab").GetComponent<Druid>();
         var elk = new SerializedObject(druid).FindProperty("elkAnimatorController").objectReferenceValue as RuntimeAnimatorController;
-        Build(Load("Assets/Animation/Heros/Barbarian/Barbarian.controller"), "Clone_Barbarian", "idle_", "walk_", "attack_", "AnimationAttackHitEvent");
-        Build(elk, "Clone_DruidFeral", "elk_idle_", "elk_walk_", "elk_attack_", "AnimationElkClawHitEvent");
-        Build(Load("Assets/Animation/Heros/Ranger/Ranger.controller"), "Clone_Ranger", "idle_", "walk_", "attack_", "AnimationShootEvent");
-        Build(Load("Assets/Animation/Heros/Druid/Druid.controller"), "Clone_DruidForest", "idle_", "walk_", "attack_", "AnimationVineSummonEvent");
-        Build(Load("Assets/Animation/Heros/Mage/Mage.controller"), "Clone_Mage", "idle_", "walk_", "attack_continuous_", "AnimationFireStartEvent");
+        // Ultimate (2026-12-10, clone reflexo): clipe da ult do herói; o evento do impacto vira AnimationCloneUltimateEvent
+        // (Ranger: a 1ª faca — o clone joga as 8 de uma vez).
+        Build(Load("Assets/Animation/Heros/Barbarian/Barbarian.controller"), "Clone_Barbarian", "idle_", "walk_", "attack_", "AnimationAttackHitEvent",
+            "ult_", "AnimationUltimateLandEvent");
+        Build(elk, "Clone_DruidFeral", "elk_idle_", "elk_walk_", "elk_attack_", "AnimationElkClawHitEvent",
+            "shift_ult_", "AnimationElkHeadbuttHitEvent");
+        Build(Load("Assets/Animation/Heros/Ranger/Ranger.controller"), "Clone_Ranger", "idle_", "walk_", "attack_", "AnimationShootEvent",
+            "ult_", "AnimationThrowKnife_");
+        Build(Load("Assets/Animation/Heros/Druid/Druid.controller"), "Clone_DruidForest", "idle_", "walk_", "attack_", "AnimationVineSummonEvent",
+            "ult_leaves_", "AnimationLeavesSpellEvent");
+        Build(Load("Assets/Animation/Heros/Mage/Mage.controller"), "Clone_Mage", "idle_", "walk_", "attack_continuous_", "AnimationFireStartEvent",
+            "ult_", "AnimationUltimateLaunchEvent");
         AssetDatabase.SaveAssets();
     }
 
     private static RuntimeAnimatorController Load(string path) => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(path);
 
-    public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent)
+    public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent,
+        string ultPrefix = null, string ultEvent = null)
     {
         if (!AssetDatabase.IsValidFolder("Assets/Animation/Cards")) AssetDatabase.CreateFolder("Assets/Animation", "Cards");
         if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder("Assets/Animation/Cards", "Clones");
@@ -45,16 +53,28 @@ public static class CloneAnimatorBuilder
             clips["idle_" + d] = SaveCopy(source[idlePrefix + d], folder + "/idle_" + d + ".anim", null, true);
             clips["move_" + d] = SaveCopy(source[walkPrefix + d], folder + "/move_" + d + ".anim", null, true);
             clips["attack_" + d] = SaveCopy(source[attackPrefix + d], folder + "/attack_" + d + ".anim", hitEvent, false);
+            if (ultPrefix != null)
+                clips["ult_" + d] = SaveCopy(source[ultPrefix + d], folder + "/ult_" + d + ".anim", ultEvent, false, "AnimationCloneUltimateEvent");
         }
 
         string path = folder + "/" + outName + ".controller";
-        AssetDatabase.DeleteAsset(path);
-        var ctrl = AnimatorController.CreateAnimatorControllerAtPath(path);
+        // Reaproveita o asset (mesmo GUID): os prefabs Clone_* apontam para ele. Limpa estados, árvores e parâmetros.
+        var ctrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+        if (ctrl == null) ctrl = AnimatorController.CreateAnimatorControllerAtPath(path);
+        else
+        {
+            foreach (var sub in AssetDatabase.LoadAllAssetsAtPath(path))
+                if (sub != ctrl) Object.DestroyImmediate(sub, true);
+            ctrl.parameters = new AnimatorControllerParameter[0];
+            ctrl.layers = new AnimatorControllerLayer[0];
+            ctrl.AddLayer("Base Layer");
+        }
         ctrl.AddParameter("DirX", AnimatorControllerParameterType.Float);
         ctrl.AddParameter("DirY", AnimatorControllerParameterType.Float);
         ctrl.AddParameter("IsMoving", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("AttackTrigger", AnimatorControllerParameterType.Trigger);
         ctrl.AddParameter("DieTrigger", AnimatorControllerParameterType.Trigger);
+        if (ultPrefix != null) ctrl.AddParameter("UltimateTrigger", AnimatorControllerParameterType.Trigger);
         ctrl.AddParameter(new AnimatorControllerParameter { name = "ActionSpeedMultiplier", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
         var sm = ctrl.layers[0].stateMachine;
         var summon = sm.AddState("Summon");
@@ -71,6 +91,12 @@ public static class CloneAnimatorBuilder
         Cond(move, idle, AnimatorConditionMode.IfNot);
         Exit(attack, idle);
         var a1 = sm.AddAnyStateTransition(attack); a1.duration = 0f; a1.AddCondition(AnimatorConditionMode.If, 0, "AttackTrigger");
+        if (ultPrefix != null)
+        {
+            var ult = sm.AddState("Ultimate"); ult.motion = Tree(ctrl, "ult_", clips);
+            Exit(ult, idle);
+            var u = sm.AddAnyStateTransition(ult); u.duration = 0f; u.AddCondition(AnimatorConditionMode.If, 0, "UltimateTrigger");
+        }
         var a2 = sm.AddAnyStateTransition(die); a2.duration = 0f; a2.AddCondition(AnimatorConditionMode.If, 0, "DieTrigger");
         EditorUtility.SetDirty(ctrl);
         return ctrl;
@@ -95,7 +121,8 @@ public static class CloneAnimatorBuilder
     }
 
     // Só os quadros da raiz (m_Sprite) — outras curvas do herói (hitboxes, filhos) não existem no clone.
-    private static AnimationClip SaveCopy(AnimationClip src, string path, string hitEvent, bool loop)
+    // hitEvent casa pelo começo do nome (Ranger: "AnimationThrowKnife_" = a 1ª faca); vale o 1º evento que casar.
+    private static AnimationClip SaveCopy(AnimationClip src, string path, string hitEvent, bool loop, string outHitEvent = "AnimationAttackHitEvent")
     {
         var clip = new AnimationClip { frameRate = src.frameRate };
         var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
@@ -105,13 +132,14 @@ public static class CloneAnimatorBuilder
         AnimationUtility.SetAnimationClipSettings(clip, settings);
         if (hitEvent != null)
         {
-            float hit = 0f, end = src.length;
+            float hit = -1f, end = src.length;
             var events = AnimationUtility.GetAnimationEvents(src);
-            foreach (var e in events) if (e.functionName == hitEvent) hit = e.time;
+            foreach (var e in events) if (hit < 0f && e.functionName.StartsWith(hitEvent)) hit = e.time;
+            if (hit < 0f) { Debug.LogError($"CloneAnimatorBuilder: {src.name} não tem o evento {hitEvent}"); hit = 0f; }
             if (events.Length > 0) end = Mathf.Max(hit, events[events.Length - 1].time);
             AnimationUtility.SetAnimationEvents(clip, new[]
             {
-                new AnimationEvent { functionName = "AnimationAttackHitEvent", time = hit },
+                new AnimationEvent { functionName = outHitEvent, time = hit },
                 new AnimationEvent { functionName = "AnimationAttackEndEvent", time = end },
             });
         }

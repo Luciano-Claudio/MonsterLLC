@@ -484,7 +484,12 @@ public class Ranger : HeroController, ICloneHero
         FireArrowVolley(clone.transform.position, dir, ArrowReserve(0f, 1f));
     }
 
-    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    // A ultimate do clone: as 8 facas de uma vez, a partir dele.
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        Sfx.Play(SoundId.RangerKnife);
+        for (int i = 0; i < 8; i++) ThrowKnifeFrom(clone.transform.position, i);
+    }
     public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5 (camuflagem não é ofensiva)
 
     // Animation Event, no fim do clipe de ataque — só aqui o cooldown real começa a contar
@@ -534,7 +539,12 @@ public class Ranger : HeroController, ICloneHero
         if (knifeThrown[directionIndex]) return;
         knifeThrown[directionIndex] = true;
         Sfx.Play(SoundId.RangerKnife); // sistema de som — 1 por faca (o Sharp-Slice do início continua)
+        ThrowKnifeFrom(transform.position, directionIndex);
+    }
 
+    // Uma faca da ultimate saindo de `origin` (herói ou clone) na direção `directionIndex` (0..7).
+    private void ThrowKnifeFrom(Vector2 origin, int directionIndex)
+    {
         Vector2 dir = DirectionUtility.DirectionFromIndex(directionIndex);
         float shiftMultiplier = GetShiftDamageDealtMultiplier();
         // Cima "Dano em voo" (#1-5) + Central entram aqui, mesma fórmula do Barbarian.
@@ -552,18 +562,18 @@ public class Ranger : HeroController, ICloneHero
             // #30 "Chuva de Lâminas" — 2 facas por lançamento, pequeno desvio angular entre
             // elas (a animação continua sendo a do estado mais próximo, só a trajetória real
             // de voo diverge — mesmo critério de RawAimDirection na RangerArrow).
-            LaunchKnife(RotateDirection(dir, ChuvaDeLaminasAngleOffset), flightDamage, groundedDamage, bleedDamagePerSecond);
-            LaunchKnife(RotateDirection(dir, -ChuvaDeLaminasAngleOffset), flightDamage, groundedDamage, bleedDamagePerSecond);
+            LaunchKnife(origin, RotateDirection(dir, ChuvaDeLaminasAngleOffset), flightDamage, groundedDamage, bleedDamagePerSecond);
+            LaunchKnife(origin, RotateDirection(dir, -ChuvaDeLaminasAngleOffset), flightDamage, groundedDamage, bleedDamagePerSecond);
         }
         else
         {
-            LaunchKnife(dir, flightDamage, groundedDamage, bleedDamagePerSecond);
+            LaunchKnife(origin, dir, flightDamage, groundedDamage, bleedDamagePerSecond);
         }
     }
 
-    private void LaunchKnife(Vector2 dir, float flightDamage, float groundedDamage, float bleedDamagePerSecond)
+    private void LaunchKnife(Vector2 origin, Vector2 dir, float flightDamage, float groundedDamage, float bleedDamagePerSecond)
     {
-        var knifeObj = HeroProjectilePool.Spawn(knifePrefab, transform.position, HeroController.HerosContainer); // fila de projéteis
+        var knifeObj = HeroProjectilePool.Spawn(knifePrefab, origin, HeroController.HerosContainer); // fila de projéteis
         float knifeScale = HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area) * HeroController.CardAttackSizeFactor; // etapa 4 + Colossus
         if (knifeScale != 1f) knifeObj.transform.localScale *= knifeScale;
         knifeObj.GetComponent<RangerKnife>().Launch(dir, flightDamage, groundedDamage, bleedDamagePerSecond,
