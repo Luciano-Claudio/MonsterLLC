@@ -29,6 +29,11 @@ public static class DruidRules
     public const float RoarPoisonSeconds = 3f;       // 🔢
     public static float RoarPoisonDps(float hitDamage, bool roarActive) => roarActive ? hitDamage * RoarPoisonPercentOfHit / 100f : 0f;
 
+    // 2026-12-10 (usuário): a vinha do Druid Floresta envenena (e a Floresta ganhou a tag Dot) — mesmo formato do Rugido.
+    public const float VinePoisonPercentOfHit = 50f; // 🔢
+    public const float VinePoisonSeconds = 3f;       // 🔢
+    public static float VinePoisonDps(float hitDamage) => hitDamage > 0f ? hitDamage * VinePoisonPercentOfHit / 100f : 0f;
+
     // Forma pela especialização: null = não é do Druid (mantém a atual).
     public static bool? FeralFor(string specId) =>
         specId == SpecPrimalFury ? true : specId == SpecVerdantGrace ? false : (bool?)null;

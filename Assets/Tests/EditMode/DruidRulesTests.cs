@@ -79,4 +79,13 @@ public class DruidRulesTests
         Assert.AreEqual(3.9f, DruidRules.GroundCrackSeconds(baseSeconds: 3f, cardFactor: 1.3f), 0.001f);
         Assert.AreEqual(3f, DruidRules.GroundCrackSeconds(3f, 1f), 0.001f);
     }
+
+    // 2026-12-10 (usuário): a vinha do Druid Floresta envenena (tag Dot) — 50% do dano do golpe por segundo, por 3 s.
+    [Test]
+    public void Forest_vine_poison_is_half_the_hit_per_second_for_3_seconds()
+    {
+        Assert.AreEqual(50f, DruidRules.VinePoisonDps(100f), 1e-4f);
+        Assert.AreEqual(0f, DruidRules.VinePoisonDps(0f));
+        Assert.AreEqual(3f, DruidRules.VinePoisonSeconds);
+    }
 }

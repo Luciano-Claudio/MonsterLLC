@@ -62,6 +62,12 @@ public class Vine : MonoBehaviour
             if (hitThisActivation != null && !hitThisActivation.Add(enemy)) continue;
 
             HeroDamage.Direct(enemy, damage, CardAbility.Primary, from: cloneSource); // ativação do Druid: cartas, crítico, hit stop
+            // 2026-12-10 (usuário): a vinha envenena (tag Dot na Floresta) — cartas de DOT valem pra ele.
+            if (!enemy.IsDead)
+            {
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.VinePoisonSeconds, DruidRules.VinePoisonDps(damage));
+            }
         }
     }
 
