@@ -12,7 +12,8 @@ public class MonsterHealthBarUI : MonoBehaviour
 {
     [SerializeField] private EnemyController enemy;
     private HeroController hero;
-    private Vector3 baseScale, heroBaseScale = Vector3.one;
+    private Vector3 heroBaseScale = Vector3.one;
+    private int pixelMultiplier = 1; // 2026-12-10: 1 pixel da arte = k pixels de tela (barra comum k=1; bosses maiores k inteiro)
     [SerializeField] private Image healthBar;
     [SerializeField] private RectTransform headBar;
 
@@ -42,7 +43,7 @@ public class MonsterHealthBarUI : MonoBehaviour
         if (enemy == null) hero = GetComponentInParent<HeroController>();
         follow = enemy != null ? enemy.transform : hero != null ? hero.transform : transform.parent;
         if (usePlacedPosition && follow != null) worldOffset = transform.position - follow.position;
-        baseScale = transform.localScale;
+        pixelMultiplier = HealthBarPixelRules.PixelMultiplier(Mathf.Abs(transform.lossyScale.x));
         if (hero != null) heroBaseScale = hero.transform.localScale;
     }
 
@@ -69,11 +70,32 @@ public class MonsterHealthBarUI : MonoBehaviour
     private void LateUpdate()
     {
         if (follow == null) return;
-        if (hero == null) { transform.position = follow.position + worldOffset; return; }
         // Herói cresce com cartas (Colossus/Titan): os pés descem junto, mas a barra mantém o tamanho.
-        float grow = heroBaseScale.y != 0f ? follow.localScale.y / heroBaseScale.y : 1f;
-        transform.position = follow.position + worldOffset * grow;
-        transform.localScale = grow != 0f ? baseScale / grow : baseScale;
+        float grow = hero != null && heroBaseScale.y != 0f ? follow.localScale.y / heroBaseScale.y : 1f;
+        Vector3 pos = follow.position + worldOffset * grow;
+
+        // Pixel-exata: o tamanho no mundo acompanha a resolução da tela (1 pixel da arte = k pixels de tela),
+        // e a posição encaixa na grade de pixels da câmera — nada de pixel sumindo/dobrando em 720p.
+        Camera cam = Camera.main;
+        if (cam != null && cam.orthographic)
+        {
+            float step = HealthBarPixelRules.WorldPerScreenPixel(cam.orthographicSize, cam.pixelHeight);
+            Vector3 camPos = cam.transform.position;
+            pos.x = HealthBarPixelRules.Snap(pos.x, camPos.x, step);
+            pos.y = HealthBarPixelRules.Snap(pos.y, camPos.y, step);
+            SetWorldScale(pixelMultiplier * step);
+        }
+        transform.position = pos;
+    }
+
+    private void SetWorldScale(float world)
+    {
+        Transform parent = transform.parent;
+        Vector3 p = parent != null ? parent.lossyScale : Vector3.one;
+        transform.localScale = new Vector3(
+            p.x != 0f ? world / p.x : world,
+            p.y != 0f ? world / p.y : world,
+            p.z != 0f ? world / p.z : world);
     }
 
     private void UpdateHealth(float current, float max)
