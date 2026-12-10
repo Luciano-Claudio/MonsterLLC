@@ -110,6 +110,7 @@ public class HeroStateCardEffects : MonoBehaviour
         UpdateMeteorCall(hero, dt);
         UpdateAvatar(hero, dt);
         UpdateAbyss(hero, dt);
+        LodestoneMagnets.Tick(dt); // Magnetita: flechas/facas/vinhas puxam como ímã
         UpdateFlameTrail(hero);
 
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.

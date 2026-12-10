@@ -1598,6 +1598,13 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         knockbackVelocity = Vector2.zero;
     }
 
+    // Magnetita (LodestoneMagnets): um passo do ímã, sem animação nem atordoamento. Boss/mini boss nunca.
+    public void MagnetStep(Vector2 position)
+    {
+        if (isBoss || IsMiniBoss || isDead) return;
+        transform.position = new Vector3(position.x, position.y, transform.position.z);
+    }
+
     private void UpdatePull()
     {
         if (pullSeconds <= 0f) return;

@@ -87,6 +87,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         direction = dir.normalized;
         flightDamageReserve = flightDamage;
+        LodestoneMagnets.Add(transform); // Magnetita
         groundedDamagePerTick = groundedDamage;
         bleedDamagePerSecond = bleedPerSecond;
         flightSpeed = speed * ProjectileCards.SpeedFactor;      // Windpiercer

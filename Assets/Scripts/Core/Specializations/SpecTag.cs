@@ -14,5 +14,6 @@ public enum SpecTag
     Heal = 64,
     Size = 128,
     Earthquake = 256,
-    Melee = 512, // corpo a corpo (2026-12-10): Barbarian e Druid Feral — cartas como o Abismo
+    Melee = 512, // corpo a corpo (2026-12-10): Barbarian e Druid Feral
+    Prefab = 1024, // solta objetos no mapa (2026-12-10): Druid Floresta (vinhas) — Magnetita
 }

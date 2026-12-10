@@ -88,6 +88,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         bleedDuration = bleedDur;
         boomerangEnabled = boomerang;
         infinitePierceEnabled = infinitePierce;
+        LodestoneMagnets.Add(transform); // Magnetita
 
         // Sprite de referência nasce apontando pra "cima" (N, +Y) — por isso o -90°: sem
         // ele, ângulo 0 (Leste) deixaria o sprite ainda apontando pra cima em vez de deitado

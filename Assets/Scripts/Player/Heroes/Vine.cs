@@ -35,6 +35,7 @@ public class Vine : MonoBehaviour
         hitThisActivation = sharedHitSet;
         lifetime = vineLifetime;
         hitRadius = vineHitRadius;
+        LodestoneMagnets.Add(transform); // Magnetita
     }
 
     private void Start()
