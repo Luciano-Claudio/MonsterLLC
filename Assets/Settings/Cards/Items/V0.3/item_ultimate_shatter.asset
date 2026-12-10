@@ -10,21 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
-  m_Name: ranger_ultimate_fan
+  m_Name: item_ultimate_shatter
   m_EditorClassIdentifier: Core::CardDefinition
-  id: ranger_ultimate_fan
-  kind: 1
-  title: Knife Fan
-  description: +{0} knife per direction in a fan
+  id: item_ultimate_shatter
+  kind: 0
+  title: Shattering Ultimate
+  description: Ultimate hits burst into 3 shards with {0} of the damage / +{1} max
+    HP
   icon: {fileID: -1965174527, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 3
-  stat: 12
+  stat: 90
   valuePerLevel: 1
   maxLevel: 5
   baseValue: 0
-  healthPerLevel: 0
-  heroId: Ranger
-  requiredTags: 0
+  healthPerLevel: 0.1
+  heroId: 
+  requiredTags: 2048
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

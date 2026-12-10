@@ -126,3 +126,18 @@ não propor de novo.
 4. Nuvem (`HeroActionFx.Cloud`) e/ou fantasma nos deslocamentos especiais.
 5. Conferir o collider na camada `Player` (vegetação) e decidir sobre pegadas em estados invisíveis.
 6. Testar pelo Main_Menu nos 5 mapas.
+
+## Tags das especializações (cartas)
+
+Ao criar as especializações de cada herói, conferir as tags que as cartas pedem (`SpecTag`).
+
+- **`UltProjectile`** (2026-12-10) — Ultimate que solta projétil. É ela que libera os itens **Ultimate em Leque** e
+  **Ultimate Estilhaçada**. Hoje: Barbarian, Ranger e Mage (todas as especializações).
+  - **Rogue:** a Ultimate é a bomba (`RogueBomb`), então entra. **Detalhe pendente (usuário, 2026-12-10):** a
+    especialização **Bombardeiro** vai trocar a Ultimate pelo ataque primário. Decidir com o usuário, na hora de criar o
+    Rogue, se a bomba (agora no primário) e a nova Ultimate dessa especialização continuam com a tag, e ligar
+    Leque/Estilhaçada no lançador certo (`SetShatter` + `UltimateCardRules.FanOffsets`).
+  - **Gunslinger:** a Ultimate é uma sequência de tiros hitscan (sem projétil voando), então **não** entra — a não ser
+    que a Ultimate dele mude.
+  - Assassin (forma sombria), Blood Mage (anel de choque), Cleric (Oração em área) e Paladin (espadas orbitando):
+    **não** entram pela Ultimate atual (conferido em 2026-12-10). Rever se alguma Ultimate mudar.

@@ -16,4 +16,5 @@ public enum SpecTag
     Earthquake = 256,
     Melee = 512, // corpo a corpo (2026-12-10): Barbarian e Druid Feral
     Prefab = 1024, // solta objetos no mapa (2026-12-10): Druid Floresta (vinhas) — Magnetita
+    UltProjectile = 2048, // Ultimate solta projétil (2026-12-10): Barbarian, Ranger, Mage — Ultimate em Leque/Estilhaçada
 }

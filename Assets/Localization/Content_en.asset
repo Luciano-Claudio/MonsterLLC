@@ -1335,114 +1335,6 @@ MonoBehaviour:
       and size cards.'
     m_Metadata:
       m_Items: []
-  - m_Id: 781131363160064
-    m_Localized: Badlands Thorns
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781131400908800
-    m_Localized: '+50% Primary damage
-
-      -40% Primary cooldown
-
-      +30% Vine
-      and Claw size'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781132168466432
-    m_Localized: Badlands Wilds
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781132168466433
-    m_Localized: '-40% Shift cooldown
-
-      +30% Owl and Roar duration'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781132877303808
-    m_Localized: Badlands Stampede
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781132877303809
-    m_Localized: '+50% Ultimate damage
-
-      -40% Ultimate energy cost
-
-      +30%
-      Ground Crack size'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781133640667136
-    m_Localized: Rapid Growth
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781133640667137
-    m_Localized: -{0} Primary Cooldown
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781134362087424
-    m_Localized: Thick Roots
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781134362087425
-    m_Localized: +{0} Vine and Claw Size
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781135058341888
-    m_Localized: Overgrowth
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781135058341889
-    m_Localized: +{0} Vine
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781135809122304
-    m_Localized: Long Call
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781135809122305
-    m_Localized: +{0} Owl and Roar Duration
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781136551514112
-    m_Localized: Restless Spirit
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781136551514113
-    m_Localized: -{0} Shift Cooldown
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781137277128704
-    m_Localized: Wild Rhythm
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781137277128705
-    m_Localized: +{0} Ultimate Animation Speed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781138019520512
-    m_Localized: Deep Crack
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781138019520513
-    m_Localized: +{0} Ground Crack Size
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781138782883840
-    m_Localized: Nature's Patience
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781138782883841
-    m_Localized: -{0} Ultimate Energy Cost
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781139554635776
-    m_Localized: Great Bear
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781139554635777
-    m_Localized: +{0} Bear Size (body and claws)
-    m_Metadata:
-      m_Items: []
   - m_Id: 781900439130112
     m_Localized: Badlands Thorns
     m_Metadata:
@@ -1579,14 +1471,6 @@ MonoBehaviour:
     m_Localized: -{0} Claw Cooldown
     m_Metadata:
       m_Items: []
-  - m_Id: 781911377874944
-    m_Localized: Long Claws
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781911377874945
-    m_Localized: +{0} Claw Size
-    m_Metadata:
-      m_Items: []
   - m_Id: 781912137043968
     m_Localized: Endless Roar
     m_Metadata:
@@ -1609,14 +1493,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 781913693130753
     m_Localized: +{0} Headbutt Animation Speed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781914494242816
-    m_Localized: Deep Crack
-    m_Metadata:
-      m_Items: []
-  - m_Id: 781914494242817
-    m_Localized: +{0} Ground Crack Size
     m_Metadata:
       m_Items: []
   - m_Id: 781915286966272
@@ -1724,44 +1600,21 @@ MonoBehaviour:
     m_Localized: Casts your Ultimate for free every {0}s / +{1} max HP
     m_Metadata:
       m_Items: []
-  - m_Id: 1155861681311744
-    m_Localized: Fireball Fan
+  - m_Id: 1163853495570432
+    m_Localized: Ultimate Fan
     m_Metadata:
       m_Items: []
-  - m_Id: 1155861706477568
-    m_Localized: +{0} Ultimate fireball in a fan
+  - m_Id: 1163853529124864
+    m_Localized: +{0} Ultimate projectile in a fan / +{1} max HP
     m_Metadata:
       m_Items: []
-  - m_Id: 1155861706477569
-    m_Localized: Knife Fan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1155861706477570
-    m_Localized: +{0} knife per direction in a fan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1157929003421696
+  - m_Id: 1163853529124865
     m_Localized: Shattering Ultimate
     m_Metadata:
       m_Items: []
-  - m_Id: 1157929032781824
-    m_Localized: Ultimate hits burst into 3 shards with {0} of the damage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1157929032781825
-    m_Localized: Shattering Ultimate
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1157929032781826
-    m_Localized: Ultimate hits burst into 3 shards with {0} of the damage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1157929032781827
-    m_Localized: Shattering Ultimate
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1157929032781828
-    m_Localized: Ultimate hits burst into 3 shards with {0} of the damage
+  - m_Id: 1163853529124866
+    m_Localized: Ultimate hits burst into 3 shards with {0} of the damage / +{1}
+      max HP
     m_Metadata:
       m_Items: []
   references:

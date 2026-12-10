@@ -25,7 +25,7 @@ visível de cada herói, e hoje as cartas dela são só área, velocidade, recar
 - Vale para o Druid (Folhas na Floresta, Cabeçada no Feral).
 - Clone: não usa (o clone já tem energia própria).
 
-### 2. Ultimate em Leque (Upgrade por herói: Ranger e Mage)
+### 2. Ultimate em Leque (Item, tag `UltProjectile`)
 
 - Reaproveita o stat que o Barbarian já usa (`ProjectileCount` com habilidade Ultimate — carta
   `barbarian_ultimate_projectiles`). Cartas novas: `ranger_ultimate_fan`, `mage_ultimate_fan`, +1 por nível, nível 1–5
@@ -35,7 +35,7 @@ visível de cada herói, e hoje as cartas dela são só área, velocidade, recar
 - **Ranger:** cada uma das 8 direções solta 1 + nível facas, abertas **10°** entre elas em volta da direção.
 - Barbarian: nada novo (já tem).
 
-### 3. Ultimate Estilhaçada (Upgrade por herói: Barbarian, Ranger e Mage)
+### 3. Ultimate Estilhaçada (Item, tag `UltProjectile`)
 
 - Cartas novas: `barbarian_ultimate_shatter`, `ranger_ultimate_shatter`, `mage_ultimate_shatter`; stat novo
   `UltimateShatter`, nível 1–5.
@@ -45,6 +45,13 @@ visível de cada herói, e hoje as cartas dela são só área, velocidade, recar
 - **Barbarian:** estilhaços são lâminas (`HeroProjectile`) menores.
 - **Ranger:** estilhaços são facas (`RangerKnife`) menores; caem no chão como as outras.
 - **Mage:** a bola de fogo explode ao acertar; os 3 estilhaços são bolas de fogo menores saindo do ponto da explosão.
+
+## Correção do usuário (2026-12-10)
+
+- Leque e Estilhaçada são **itens** (`item_ultimate_fan`, `item_ultimate_shatter`, +10% de vida por nível), não upgrades
+  por herói. Tag nova `UltProjectile` (Ultimate solta projétil): Barbarian, Ranger, Mage. No Barbarian o Leque soma
+  lâminas junto com a Thunder Storm. Rogue (bomba) entra quando for criado; Gunslinger (hitscan) não. Ver
+  `docs/superpowers/plans/2026-12-05-pendencias-polimento-outros-herois.md`.
 
 ## Chamadas minhas (ajustar depois do teste)
 
