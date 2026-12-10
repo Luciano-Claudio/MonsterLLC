@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract partial class HeroController : MonoBehaviour, IDamageable
@@ -1279,6 +1280,45 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     private bool UltimateEnergyReady => EnergySystem.IsReady(stats.energy, UltimateEnergyNeeded);
 
     // Energia que a ultimate pede agora (o clone usa o mesmo valor como a barra cheia dele).
+    // ---------- Tooltips das skills do HUD (feedback alpha 0.3) ----------
+    // slot = posição no HUD (0 primário, 1 Shift, 2 Ultimate). A base põe recarga/custo; cada herói soma as linhas
+    // dele com as MESMAS contas que a skill usa (spec docs/superpowers/specs/2026-12-10-tooltips-skills-design.md).
+    public virtual void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        if (slot == 0) lines.Add(new SkillStatLine(UiStrings.SkillCooldown, SkillTooltipRules.Seconds(PrimaryCooldownSeconds, comma)));
+        else if (slot == 1 && secondaryAbilityCooldown != null)
+            lines.Add(new SkillStatLine(UiStrings.SkillCooldown, SkillTooltipRules.Seconds(secondaryAbilityCooldown.Duration, comma)));
+        else if (slot == 2) lines.Add(new SkillStatLine(UiStrings.SkillEnergyCost, Mathf.RoundToInt(UltimateEnergyNeeded).ToString()));
+    }
+
+    private static LocString GenericSkillName(int slot) =>
+        slot == 0 ? UiStrings.SkillPrimaryName : slot == 1 ? UiStrings.SkillShiftName : UiStrings.SkillUltimateName;
+
+    // Sem especialização escolhida ainda: nome genérico e sem descrição.
+    public string SkillTitle(int slot)
+    {
+        string generic = Loc.Ui(GenericSkillName(slot));
+        var spec = AppliedSpecialization;
+        return spec == null ? generic : Loc.Content(LocKeys.SkillName(spec.id, slot), generic);
+    }
+
+    public string SkillDescription(int slot)
+    {
+        var spec = AppliedSpecialization;
+        return spec == null ? "" : Loc.Content(LocKeys.SkillDescription(spec.id, slot), "");
+    }
+
+    // Texto completo da caixa (descrição + números de agora).
+    public string SkillTooltipText(int slot)
+    {
+        var lines = new List<SkillStatLine>();
+        DescribeSkill(slot, lines);
+        var shown = new List<(string, string)>(lines.Count);
+        foreach (var l in lines) shown.Add((Loc.Ui(l.Label), l.Value));
+        return SkillTooltipRules.Compose(SkillDescription(slot), shown);
+    }
+
     public float UltimateEnergyNeeded => stats.maxEnergy * UltimateChargeRequiredMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Cooldown);
 
     // Botão/tecla do jogador (input e SkillsHUDUI) — mira com o mouse/analógico, mesmo com Auto Play.

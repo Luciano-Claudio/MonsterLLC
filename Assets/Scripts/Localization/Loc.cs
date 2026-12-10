@@ -28,6 +28,11 @@ public static class Loc
         return LocText.OrFallback(translated, english);
     }
 
+    // Idioma atual usa vírgula decimal (pt-BR)? Tooltips das skills: "1,2 s" x "1.2 s".
+    public static bool UsesDecimalComma =>
+        LocalizationSettings.HasSettings && LocalizationSettings.SelectedLocale != null
+        && LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("pt");
+
     public static string Ui(string key, string english) => Get(UiTable, key, english);
     public static string Ui(LocString s) => Get(UiTable, s.Key, s.English);
     public static string Content(string key, string english) => Get(ContentTable, key, english);

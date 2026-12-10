@@ -37,6 +37,22 @@ public class SkillsHUDUI : MonoBehaviour
     private Sprite defaultShiftIcon;
     private Sprite defaultUltimateIcon;
 
+    private void Awake()
+    {
+        // Tooltips das skills (feedback alpha 0.3): hover nos 3 botões.
+        AddHover(primaryButton, 0);
+        AddHover(shiftButton, 1);
+        AddHover(ultimateButton, 2);
+    }
+
+    private static void AddHover(Button button, int slot)
+    {
+        if (button == null) return;
+        var hover = button.GetComponent<SkillHoverUI>();
+        if (hover == null) hover = button.gameObject.AddComponent<SkillHoverUI>();
+        hover.Setup(slot);
+    }
+
     private void OnEnable()
     {
         GameEvents.OnHeroSpawned += HandleHeroSpawned;

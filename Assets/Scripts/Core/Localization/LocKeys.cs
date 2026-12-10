@@ -7,6 +7,9 @@ public static class LocKeys
     public static string CardDescription(string id) => $"card.{id}.desc";
     public static string SpecName(string id) => $"spec.{id}.name";
     public static string SpecDescription(string id) => $"spec.{id}.desc";
+    // Tooltips das skills (slot do HUD: 0 primário, 1 Shift, 2 Ultimate).
+    public static string SkillName(string specId, int slot) => $"skill.{specId}.{slot}.name";
+    public static string SkillDescription(string specId, int slot) => $"skill.{specId}.{slot}.desc";
     public static string ShopTitle(string id) => $"shop.{id}.title";
     public static string ShopDescription(string id) => $"shop.{id}.desc";
     public static string HeroStory(string heroKey) => $"hero.{heroKey}.story";

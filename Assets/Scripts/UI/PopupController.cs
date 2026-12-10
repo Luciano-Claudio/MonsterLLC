@@ -245,6 +245,16 @@ public class PopupController : MonoBehaviour
         animRoutine = StartCoroutine(AnimateTo(canvasGroup, instance, 1f, 1f, deactivateAtEnd: false));
     }
 
+    // Fecha na hora, sem animação — pra quem chama no OnDisable (troca de cena: o Canvas já está desligando e
+    // não pode começar coroutine).
+    public void HideImmediate()
+    {
+        modal = false;
+        currentSource = null;
+        if (animRoutine != null) { StopCoroutine(animRoutine); animRoutine = null; }
+        if (activeInstance != null) activeInstance.gameObject.SetActive(false);
+    }
+
     public void Hide()
     {
         modal = false;
