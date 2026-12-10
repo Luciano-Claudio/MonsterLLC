@@ -824,6 +824,19 @@ public class CardRulesTests
     }
 
     [Test]
+    public void Test_forced_cards_not_owned_come_first()
+    {
+        var pool = new List<CardDefinition>();
+        for (int i = 0; i < 6; i++) pool.Add(Kind("s" + i, CardKind.Stat));
+        var rules = Rules;
+        rules.testAlwaysOfferCards = new List<CardDefinition> { pool[0], pool[1], pool[2], pool[3] };
+        var owned = new Dictionary<string, int> { { "s0", 1 } };
+        var result = new List<CardDefinition>();
+        CardRules.RollOffer(OfferSource.LevelUp, 2, pool, owned, "Barbarian", SpecTag.None, 3, new System.Random(5), rules, result);
+        CollectionAssert.AreEqual(new[] { "s1", "s2", "s3" }, result.ConvertAll(c => c.id));
+    }
+
+    [Test]
     public void Badlands_start_offer_is_the_3_megas_of_the_hero()
     {
         var pool = PoolWithMegas();

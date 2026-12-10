@@ -96,21 +96,33 @@ public static class CardRules
 
     // TESTE: as cartas de testAlwaysOfferCards entram na frente (ignora especialização e o tipo da oferta;
     // respeita herói, nível máximo e os 6 espaços de item). A oferta continua com `count` cartas.
+    // As que o herói ainda não tem vêm antes das que ele já pegou: cada carta nova aparece logo na 1ª oferta
+    // depois de você pegar as anteriores, sem esperar as outras chegarem ao nível máximo.
     private static void ApplyTestAlwaysOffer(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned,
         string heroId, int count, OfferRules rules, List<CardDefinition> result)
     {
         var forced = rules.testAlwaysOfferCards;
         if (forced == null || forced.Count == 0 || count <= 0) return;
+        InsertForced(pool, owned, heroId, count, rules, result, newOnes: false);
+        InsertForced(pool, owned, heroId, count, rules, result, newOnes: true);
+    }
+
+    private static void InsertForced(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned,
+        string heroId, int count, OfferRules rules, List<CardDefinition> result, bool newOnes)
+    {
+        var forced = rules.testAlwaysOfferCards;
         bool itemsFull = CountOwned(pool, owned, CardKind.Item) >= rules.maxItemSlots;
         for (int i = forced.Count - 1; i >= 0; i--)
         {
             var card = forced[i];
-            if (card == null || result.Contains(card)) continue;
+            if (card == null) continue;
+            int level = LevelOf(owned, card);
+            if ((level == 0) != newOnes) continue;
             if (!string.IsNullOrEmpty(card.exclusiveMap)) continue; // carta mega nunca entra à força
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
-            int level = LevelOf(owned, card);
             if (level >= card.maxLevel) continue;
             if (itemsFull && card.kind == CardKind.Item && level == 0) continue;
+            result.Remove(card); // pode ter vindo no sorteio normal: vai para a frente, sem repetir
             result.Insert(0, card);
             if (result.Count > count) result.RemoveAt(result.Count - 1);
         }
