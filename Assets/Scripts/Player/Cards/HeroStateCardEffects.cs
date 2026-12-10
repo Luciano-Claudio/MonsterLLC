@@ -109,6 +109,7 @@ public class HeroStateCardEffects : MonoBehaviour
         UpdateCinderHalo(hero, t);
         UpdateMeteorCall(hero, dt);
         UpdateAvatar(hero, dt);
+        UpdateAbyss(hero, dt);
 
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
@@ -197,6 +198,33 @@ public class HeroStateCardEffects : MonoBehaviour
         CardRunState.AvatarScale = AvatarRules.ScaleAt(CardRunState.AvatarElapsed, duration);
         hero.SetAvatarGlow(CardRunState.AvatarScale > 1f);
         if (CardRunState.AvatarElapsed >= duration) { CardRunState.AvatarElapsed = -1f; CardRunState.AvatarScale = 1f; hero.SetAvatarGlow(false); }
+    }
+
+    // Abismo: a cada AbyssRules.Interval, puxa os monstros no raio do nível até perto do herói (boss/mini boss não).
+    // Sem monstro no raio, espera (não gasta o puxão à toa).
+    private static readonly List<EnemyController> abyssTargets = new(64);
+
+    private static void UpdateAbyss(HeroController hero, float dt)
+    {
+        float radius = AbyssRules.Radius(HeroController.Cards.Level(CardAbility.None, CardStat.AbyssPull));
+        if (radius <= 0f) { CardRunState.AbyssTimer = 0f; return; }
+        CardRunState.AbyssTimer += dt;
+        if (CardRunState.AbyssTimer < AbyssRules.Interval) return;
+        Vector2 center = hero.transform.position;
+        CardEffectsUtil.Nearby(center, radius, null, abyssTargets);
+        if (abyssTargets.Count == 0) return;
+        CardRunState.AbyssTimer = 0f;
+        PullAround(center, abyssTargets);
+        CardVfx.Play(RunSettings.Current != null ? RunSettings.Current.vfxShockwave : null, center);
+        Sfx.Play(SoundId.CardBuffOn); // som provisório
+    }
+
+    // Também usado pelo Rugido do Feral.
+    public static void PullAround(Vector2 center, List<EnemyController> targets)
+    {
+        foreach (var enemy in targets)
+            if (enemy != null && !enemy.IsDead && AbyssRules.ShouldPull(enemy.IsBoss, enemy.IsMiniBoss))
+                enemy.PullTo(AbyssRules.Destination(enemy.transform.position, center), AbyssRules.PullSeconds);
     }
 
     private static bool CinderTouched(int flame, EnemyController enemy)

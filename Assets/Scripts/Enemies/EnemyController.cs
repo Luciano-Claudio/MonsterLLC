@@ -1582,6 +1582,30 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // Barbarian, entre outros). Boss nunca é empurrado.
     private Vector2 crowdPushVelocity;
 
+    // Abismo / Rugido do Feral (2026-12-10): puxão até `destination` em `seconds` (translação, como o knockback).
+    private Vector2 pullFrom, pullTo;
+    private float pullElapsed, pullSeconds;
+
+    public void PullTo(Vector2 destination, float seconds)
+    {
+        if (isBoss || IsMiniBoss || isDead) return;
+        pullFrom = transform.position;
+        pullTo = destination;
+        pullElapsed = 0f;
+        pullSeconds = Mathf.Max(0.01f, seconds);
+        knockbackVelocity = Vector2.zero;
+    }
+
+    private void UpdatePull()
+    {
+        if (pullSeconds <= 0f) return;
+        pullElapsed += Time.deltaTime;
+        float k = Mathf.Clamp01(pullElapsed / pullSeconds);
+        Vector2 p = Vector2.Lerp(pullFrom, pullTo, k);
+        transform.position = new Vector3(p.x, p.y, transform.position.z);
+        if (k >= 1f) pullSeconds = 0f;
+    }
+
     public void ApplyCrowdPush(Vector2 direction, float force)
     {
         if (isBoss || isDead) return;
@@ -1715,6 +1739,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private void UpdateKnockback()
     {
+        UpdatePull();
         if (crowdPushVelocity.sqrMagnitude > 0.01f)
         {
             transform.Translate(crowdPushVelocity * Time.deltaTime);
