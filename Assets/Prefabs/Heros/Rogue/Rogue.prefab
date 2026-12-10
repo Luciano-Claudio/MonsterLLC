@@ -926,6 +926,9 @@ MonoBehaviour:
   pulseDuration: 3
   pulseTickInterval: 1
   pulseSizeMultiplier: 1
+  isBombardier: 0
+  attackIcon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
+  ultimateIcon: {fileID: -924598941573296639, guid: b17c80a058e13fd4c8c4d331e321ce63, type: 3}
   maxActionDuration: 3
   bombPrefab: {fileID: 5688042726266711231, guid: 02789da4ceebbb745b610b6b08e58a45, type: 3}
   bombDamageMultiplier: 4

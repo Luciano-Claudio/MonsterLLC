@@ -32,8 +32,25 @@ public class Rogue : HeroController
 
     // O pulso segue ativo durante a Prisão — o primário continua "resolvendo" (UI vermelha, sem
     // novo clique) até o attack_end de verdade.
-    protected override bool PrimaryKeepsRunningWhenTrapped => isPulseActive || attackEndPending;
+    protected override bool PrimaryKeepsRunningWhenTrapped => !pulseIsUltimate && (isPulseActive || attackEndPending);
     private float pulseElapsed;
+
+    // ---------- Especializações (RogueRules) ----------
+    // Bloodletter (false): o Rogue de sempre — pulso no primário, bomba na Ultimate.
+    // Bombardier (true): troca os botões — bomba no primário (em leque que cresce) e o pulso
+    // vira a Ultimate (maior, mais forte, mais longo). Ícones da HUD trocam junto.
+    [Header("Especializações")]
+    [SerializeField] private bool isBombardier = false;
+    [SerializeField] private Sprite attackIcon;   // Heros_Skills/Rogue/Attack.png — vai pro slot da Ultimate no Bombardier
+    [SerializeField] private Sprite ultimateIcon; // Heros_Skills/Rogue/Ult.png — vai pro slot do primário no Bombardier
+    public bool IsBombardier => isBombardier;
+
+    // Papel do pulso/bomba EM ANDAMENTO (decidido no clique, não no evento — trocar de spec no
+    // meio não muda uma ação já começada).
+    private bool pulseIsUltimate;
+    private bool bombIsPrimary;
+    private float activePulseDuration;
+    private readonly List<float> fanAngles = new List<float>();
     // AttackEndTrigger é AnyState no controller — se o pulso esgotar durante a Cambalhota
     // (isAttacking fica true a viagem INTEIRA dela), disparar na hora arrancaria o Animator do
     // meio do Roll. Mesma trava de segurança do stealthEndPending do Assassin: só marca a
@@ -107,7 +124,7 @@ public class Rogue : HeroController
         if (isPulseActive)
         {
             pulseElapsed += Time.deltaTime;
-            if (pulseElapsed >= pulseDuration) EndPulse();
+            if (pulseElapsed >= activePulseDuration) EndPulse();
         }
 
         // Só dispara o AttackEndTrigger de verdade quando a ação atual (ex.: Cambalhota) já
@@ -129,9 +146,19 @@ public class Rogue : HeroController
 
         isAttacking = true;
         actionElapsed = 0f;
+        if (isBombardier) BeginBombThrow(asPrimary: true);
+        else BeginPulse(asUltimate: false);
+    }
+
+    private void BeginPulse(bool asUltimate)
+    {
         attackStartEndFired = false;
+        pulseIsUltimate = asUltimate;
         AnimatorTrigger("AttackTrigger"); // Animator decide AttackStart via AnyState
     }
+
+    // Dano base de cada botão (cartas de dano do botão + multiplicadores centrais).
+    private float UltimateBaseDamage => stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
 
     // Animation Event, no fim do clipe "attack_start" (4 diagonais) — libera o Rogue pra se
     // mover livremente (decisão do usuário) e ativa a área de dano (filho RoguePulseArea, que
@@ -144,13 +171,25 @@ public class Rogue : HeroController
 
         isAttacking = false;
 
+        // Ultimate do Bombardier: área 2× fixa (sem carta de área — pedido do usuário), dano 3×
+        // e 6 s; cartas dela só de dano e duração. Primário do Bloodletter: como sempre.
+        float area = pulseIsUltimate
+            ? RogueRules.PulseAreaFactor(true, 0)
+            : RogueRules.PulseAreaFactor(false, 0) * Cards.Get(CardAbility.Primary, CardStat.Area);
+        float damage = pulseIsUltimate
+            ? UltimateBaseDamage * RogueRules.UltPulseDamageMultiplier
+            : EffectsBaseDamage;
+        activePulseDuration = pulseIsUltimate
+            ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.PulseDuration)
+            : pulseDuration * Cards.Get(CardAbility.Primary, CardStat.PulseDuration);
+
         if (pulseArea != null)
         {
             // Escala o GameObject — RoguePulseArea já lê transform.localScale sozinho (via
             // CircleCollider2D/SpriteRenderer nativos da Unity), então só o multiplicador
             // precisa ser aplicado aqui, 1 único lugar.
-            pulseArea.transform.localScale = Vector3.one * pulseSizeMultiplier;
-            pulseArea.Activate(stats.damage, pulseTickInterval);
+            pulseArea.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
+            pulseArea.Activate(damage, pulseTickInterval);
         }
         isPulseActive = true;
         pulseElapsed = 0f;
@@ -185,19 +224,29 @@ public class Rogue : HeroController
     public void AnimationAttackEndEvent()
     {
         isAttacking = false;
-        isAttackResolving = false;
+        // Pulso da Ultimate (Bombardier) não é o primário — não mexe no cooldown dele.
+        if (!pulseIsUltimate) isAttackResolving = false;
     }
 
     // ===================== ULTIMATE — BOMBA =====================
 
-    // Sem isso, dava pra disparar a bomba no meio do Pulso ou da Cambalhota.
-    protected override bool CanUseUltimate() => !isAttacking;
+    // Sem isso, dava pra disparar a bomba no meio do Pulso ou da Cambalhota. Bombardier: o
+    // pulso É a Ultimate — apertar de novo com ele ativo não reinicia nem cancela.
+    protected override bool CanUseUltimate() => !isAttacking
+        && !(isBombardier && (isPulseActive || attackEndPending));
 
     protected override void UseUltimate()
     {
         isAttacking = true;
         actionElapsed = 0f;
+        if (isBombardier) BeginPulse(asUltimate: true);
+        else BeginBombThrow(asPrimary: false);
+    }
+
+    private void BeginBombThrow(bool asPrimary)
+    {
         bombLaunchFired = false;
+        bombIsPrimary = asPrimary;
         AnimatorTrigger("UltimateTrigger");
     }
 
@@ -212,9 +261,27 @@ public class Rogue : HeroController
         bombLaunchFired = true;
         if (bombPrefab == null) return;
 
+        if (!bombIsPrimary)
+        {
+            SpawnBomb(RawAimDirection, UltimateBaseDamage * bombDamageMultiplier,
+                bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area));
+            return;
+        }
+
+        // Bombardier: leque como os martelos do Paladin, sem teto (cartas de projétil).
+        int count = RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), 0);
+        RogueRules.FanAngles(count, RawAimDirection.y, fanAngles);
+        float damage = EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
+        float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+        foreach (float angle in fanAngles)
+            SpawnBomb(Quaternion.Euler(0f, 0f, angle) * RawAimDirection, damage, radius);
+    }
+
+    private void SpawnBomb(Vector2 direction, float damage, float radius)
+    {
         var bombObj = Instantiate(bombPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var bomb = bombObj.GetComponent<RogueBomb>();
-        if (bomb != null) bomb.Launch(RawAimDirection, stats.damage * bombDamageMultiplier, enemyLayerMask, bombSpeed, bombMaxDistance, bombExplosionRadius);
+        if (bomb != null) bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius);
     }
 
     // Animation Event, no fim do clipe de lançar a bomba — a bomba já está viajando sozinha
@@ -224,6 +291,8 @@ public class Rogue : HeroController
     public void AnimationBombEndEvent()
     {
         isAttacking = false;
+        // Bombardier: a bomba é o primário — o cooldown dele começa aqui.
+        if (bombIsPrimary) isAttackResolving = false;
     }
 
     // ===================== SECUNDÁRIA (SHIFT) — CAMBALHOTA =====================
@@ -347,6 +416,16 @@ public class Rogue : HeroController
         attackEndPending = false; // sem isso, o respawn (isAttacking volta a false) dispararia um AttackEndTrigger póstumo
     }
 
-    // Passiva (GDD Seção 17.5) — "4× mais Energia de Ultimate por kill".
-    protected override float UltimateEnergyMultiplier => 4f;
+    // Passiva (GDD Seção 17.5) — "4× mais Energia de Ultimate por kill". Só o Bloodletter; o
+    // Bombardier só troca os botões (pedido do usuário).
+    protected override float UltimateEnergyMultiplier => RogueRules.EnergyMultiplier(isBombardier);
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec != null) isBombardier = RogueRules.BombardierFor(spec.id) ?? isBombardier;
+        // Bombardier: a bomba (ícone da Ult) vai pro primário e o pulso (ícone do ataque) pra
+        // Ultimate. null = volta pro ícone de fábrica (troca de spec entre runs).
+        GameEvents.ActionIconOverrideChanged(0, isBombardier ? ultimateIcon : null);
+        GameEvents.ActionIconOverrideChanged(2, isBombardier ? attackIcon : null);
+    }
 }
