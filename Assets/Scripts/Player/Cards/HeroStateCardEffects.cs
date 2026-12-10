@@ -110,6 +110,7 @@ public class HeroStateCardEffects : MonoBehaviour
         UpdateMeteorCall(hero, dt);
         UpdateAvatar(hero, dt);
         UpdateAbyss(hero, dt);
+        UpdateFlameTrail(hero);
 
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
@@ -217,6 +218,22 @@ public class HeroStateCardEffects : MonoBehaviour
         PullAround(center, abyssTargets);
         CardVfx.Play(RunSettings.Current != null ? RunSettings.Current.vfxShockwave : null, center);
         Sfx.Play(SoundId.CardBuffOn); // som provisório
+    }
+
+    // Rastro de Chamas: a cada FlameTrailRules.Spacing andado, uma poça de fogo atrás do herói.
+    private static void UpdateFlameTrail(HeroController hero)
+    {
+        Vector2 now = hero.transform.position;
+        float dps = FlameTrailRules.Dps(HeroController.Cards.Level(CardAbility.None, CardStat.FlameTrail));
+        Vector2? last = CardRunState.TrailLastPosition;
+        CardRunState.TrailLastPosition = now;
+        var prefab = RunSettings.Current != null ? RunSettings.Current.vfxFlameTrail : null;
+        if (dps <= 0f || prefab == null || last == null) return;
+        if (!FlameTrailRules.ShouldDrop(ref CardRunState.TrailDistance, Vector2.Distance(last.Value, now))) return;
+        var obj = HeroProjectilePool.Spawn(prefab, now, HeroController.HerosContainer);
+        obj.transform.localScale = Vector3.one * FlameTrailRules.PatchScale;
+        var patch = obj.GetComponent<FlameTrailPatch>();
+        if (patch != null) patch.Launch(hero.EffectsBaseDamage * dps);
     }
 
     // Também usado pelo Rugido do Feral.

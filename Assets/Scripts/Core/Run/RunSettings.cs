@@ -256,6 +256,7 @@ public class RunSettings : ScriptableObject
     public GameObject vfxSoulDrop; // Soul Furnace
     public GameObject vfxCardShield; // escudo das cartas (Unbroken, Warrior's Feast...) — cópia do escudo do Paladin
     public GameObject vfxShockwave; // Adrenaline Rush
+    public GameObject vfxFlameTrail; // Rastro de Chamas (FlameTrailPatch)
     public GameObject vfxStatusClip; // Status.controller inteiro (Fire/Shock/Heal/Ice) — chamas, raios, espalhamento
 
     public float executeVfxInterval = 1f; // 🔢 raio do Executioner's Mark: no máximo 1 por monstro a cada isto
