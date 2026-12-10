@@ -15,7 +15,7 @@ MonoBehaviour:
   id: item_last_ember
   kind: 0
   title: Last Ember
-  description: 'Once every 5 minutes, a killing blow leaves you alive with {0} of
+  description: 'Once every 2 minutes, a killing blow leaves you alive with {0} of
     your max HP and 2s of invulnerability
 
     +{1} max HP'
@@ -28,3 +28,8 @@ MonoBehaviour:
   healthPerLevel: 0.1
   heroId: 
   requiredTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

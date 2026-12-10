@@ -198,7 +198,7 @@ public class RunSettings : ScriptableObject
     public float thornRange = 4f; // 🔢
     [Tooltip("Prefab do espinho do Thornwake Armor (precisa de HeroProjectile). Provisório: a Thunder Blade.")]
     public GameObject thornProjectilePrefab;
-    public float lastEmberCooldown = 300f; // 🔢 5 minutos
+    public float lastEmberCooldown = 120f; // 🔢 2 minutos (2026-12-10, usuário)
     public float lastEmberInvulnerable = 2f; // 🔢
     public float graveboundRadius = 2.5f; // 🔢
     public int graveboundMaxEnemies = 10; // 🔢
