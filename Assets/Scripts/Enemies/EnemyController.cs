@@ -1602,7 +1602,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     public void MagnetStep(Vector2 position)
     {
         if (isBoss || IsMiniBoss || isDead) return;
-        transform.position = new Vector3(position.x, position.y, transform.position.z);
+        SafeMoveTo(position);
     }
 
     private void UpdatePull()
@@ -1611,8 +1611,25 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         pullElapsed += Time.deltaTime;
         float k = Mathf.Clamp01(pullElapsed / pullSeconds);
         Vector2 p = Vector2.Lerp(pullFrom, pullTo, k);
+        if (!SafeMoveTo(p) || k >= 1f) pullSeconds = 0f; // bateu em água/lava/parede: o puxão acaba ali
+    }
+
+    // Movimento forçado seguro (2026-12-10, usuário): puxão, Magnetita, knockback e empurrão da horda nunca
+    // deixam o monstro em água/lava/prop nem atravessam parede (SafeMoveRules). false = não chegou em `target`.
+    private static int obstacleMask = -1;
+    private static int ObstacleMask => obstacleMask >= 0 ? obstacleMask : (obstacleMask = LayerMask.GetMask("Collision"));
+    private static readonly System.Func<Vector2, bool> SafeWalkable = IsReachable;
+    private static readonly System.Func<Vector2, Vector2, bool> SafeBlocked = (a, b) =>
+    {
+        var hit = Physics2D.Linecast(a, b, ObstacleMask);
+        return hit.collider != null && hit.fraction > 0f; // fraction 0 = já começou encostado: deixa sair
+    };
+
+    private bool SafeMoveTo(Vector2 target)
+    {
+        Vector2 p = SafeMoveRules.Resolve(transform.position, target, SafeWalkable, SafeBlocked);
         transform.position = new Vector3(p.x, p.y, transform.position.z);
-        if (k >= 1f) pullSeconds = 0f;
+        return (p - target).sqrMagnitude < 1e-6f;
     }
 
     public void ApplyCrowdPush(Vector2 direction, float force)
@@ -1751,11 +1768,11 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         UpdatePull();
         if (crowdPushVelocity.sqrMagnitude > 0.01f)
         {
-            transform.Translate(crowdPushVelocity * Time.deltaTime);
+            if (!SafeMoveTo((Vector2)transform.position + crowdPushVelocity * Time.deltaTime)) crowdPushVelocity = Vector2.zero;
             crowdPushVelocity = Vector2.Lerp(crowdPushVelocity, Vector2.zero, KnockbackDecay * Time.deltaTime);
         }
         if (knockbackVelocity.sqrMagnitude <= 0.01f) return;
-        transform.Translate(knockbackVelocity * Time.deltaTime);
+        if (!SafeMoveTo((Vector2)transform.position + knockbackVelocity * Time.deltaTime)) knockbackVelocity = Vector2.zero; // bateu: para
         knockbackVelocity = Vector2.Lerp(knockbackVelocity, Vector2.zero, KnockbackDecay * Time.deltaTime);
     }
 
