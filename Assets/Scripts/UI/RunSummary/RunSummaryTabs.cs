@@ -20,7 +20,7 @@ public class RunSummaryContext
     public bool won;
     public float seconds;
     public int bossesKilled, totalBosses;
-    public HeroController hero; // pode ser null (herói já destruído)
+    public HeroController hero; // pode ser null (herói já destruído) — os dados vêm de RunSummaryHero (foto do fim da run)
     public RunState run;        // pode ser null (Play direto na _TestScene)
 }
 
@@ -56,7 +56,7 @@ public static class RunSummaryTabs
 
     private static string T(LocString s) => Loc.Ui(s);
     private static string N(double v) => LargeNumberFormatter.Format(v);
-    private static string Name(string id, RunSummaryContext ctx) => RunSummaryLabels.Label(id, ctx.hero);
+    private static string Name(string id, RunSummaryContext ctx) => RunSummaryLabels.Label(id, RunSummaryHero.Get(ctx.hero));
 
     private static double Total(IReadOnlyDictionary<string, SourceTotals> map)
     {
@@ -85,7 +85,7 @@ public static class RunSummaryTabs
     {
         string heroKey = ctx.run != null ? ctx.run.hero : null;
         string hero = heroKey != null ? Loc.Ui(LocText.KeyFor("txt", heroKey), heroKey) : Empty;
-        var spec = ctx.hero != null ? ctx.hero.AppliedSpecialization : null;
+        var spec = RunSummaryHero.Get(ctx.hero)?.spec;
         list.Add(RunSummaryEntry.Header(spec != null ? hero + " — " + Loc.SpecName(spec) : hero));
         list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryMap), ctx.run != null ? MapCatalog.DisplayName(ctx.run.map) : Empty));
         list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryLevel), System.Math.Max(1, RunStats.Level).ToString()));
@@ -151,11 +151,11 @@ public static class RunSummaryTabs
 
     private static void Health(List<RunSummaryEntry> list, RunSummaryContext ctx)
     {
-        if (ctx.hero == null) { list.Add(RunSummaryEntry.Note(Empty)); return; }
-        list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryBaseHealth), N(ctx.hero.stats.maxHealth)));
-        list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryFinalHealth), N(ctx.hero.EffectiveMaxHealth)));
-        var parts = new List<(string src, float amount)>();
-        ctx.hero.DescribeMaxHealth(parts);
+        var hero = RunSummaryHero.Get(ctx.hero);
+        if (hero == null) { list.Add(RunSummaryEntry.Note(Empty)); return; }
+        list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryBaseHealth), N(hero.baseHealth)));
+        list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryFinalHealth), N(hero.finalHealth)));
+        var parts = hero.healthParts;
         var values = new Dictionary<string, double>();
         foreach (var (src, amount) in parts) values[src] = (values.TryGetValue(src, out var v) ? v : 0) + amount;
         list.Add(RunSummaryEntry.Header(T(UiStrings.SummaryBySource)));
@@ -164,7 +164,7 @@ public static class RunSummaryTabs
 
     private static void BuildTab(List<RunSummaryEntry> list, RunSummaryContext ctx)
     {
-        var spec = ctx.hero != null ? ctx.hero.AppliedSpecialization : null;
+        var spec = RunSummaryHero.Get(ctx.hero)?.spec;
         if (spec != null) list.Add(RunSummaryEntry.Header(Loc.SpecName(spec)));
         list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryCardsPicked), N(RunStats.CardPicks.Count)));
         foreach (var kind in new[] { CardKind.Item, CardKind.Upgrade, CardKind.Stat })

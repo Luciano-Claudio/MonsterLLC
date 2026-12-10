@@ -20,9 +20,13 @@ public class CardRunStateReset : MonoBehaviour
     private static void HandleKill(string name, bool isBoss, int directHits, int dotTicks, float maxHealth, int energy, Vector3 position) =>
         RunStats.AddKill(miniBoss: false, boss: isBoss);
     // Loja permanente: fora da run, os bônus comprados não valem (montados de novo no próximo SpawnHero).
-    private static void HandleRunEnded(bool victory) => PermanentBonuses.Reset();
+    private static void HandleRunEnded(bool victory)
+    {
+        RunSummaryHero.Capture(HeroController.Instance); // resumo da run: antes do Reset (a vida da loja entra na conta)
+        PermanentBonuses.Reset();
+    }
     private static void HandleCardGranted(string cardId, int levelAfter) =>
         RunStats.AddCardPick(cardId, levelAfter, DayTimer.Instance != null ? DayTimer.Instance.RunElapsed : 0f);
 
-    private static void HandleRunStart() { CardRunState.Reset(); CloneSource.ResetCurrent(); RunStats.Reset(); StatSource.ResetCurrent(); } // clone: nenhuma fonte sobra de uma run para a outra
+    private static void HandleRunStart() { CardRunState.Reset(); CloneSource.ResetCurrent(); RunStats.Reset(); StatSource.ResetCurrent(); RunSummaryHero.Clear(); } // clone: nenhuma fonte sobra de uma run para a outra
 }

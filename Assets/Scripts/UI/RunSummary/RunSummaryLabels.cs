@@ -3,8 +3,10 @@ public static class RunSummaryLabels
 {
     private static System.Collections.Generic.Dictionary<string, CardDefinition> cardsById;
 
-    public static string Label(string id, HeroController hero) =>
-        StatSourceNames.Label(id, Loc.Ui, slot => hero != null ? hero.SkillTitle(slot) : Loc.Ui(GenericSkill(slot)), CardTitle);
+    public static string Label(string id, HeroController hero) => Label(id, RunSummaryHero.Get(hero));
+
+    public static string Label(string id, RunSummaryHero.Data hero) =>
+        StatSourceNames.Label(id, Loc.Ui, slot => hero != null && slot >= 0 && slot < hero.skills.Length ? hero.skills[slot] : Loc.Ui(GenericSkill(slot)), CardTitle);
 
     public static string CardTitle(string cardId)
     {
