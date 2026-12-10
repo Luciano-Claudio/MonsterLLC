@@ -110,6 +110,7 @@ public class HeroStateCardEffects : MonoBehaviour
         UpdateMeteorCall(hero, dt);
         UpdateAvatar(hero, dt);
         UpdateAbyss(hero, dt);
+        UpdateAutoUltimate(hero, dt);
         LodestoneMagnets.Tick(dt); // Magnetita: flechas/facas/vinhas puxam como ímã
         UpdateFlameTrail(hero);
 
@@ -225,6 +226,17 @@ public class HeroStateCardEffects : MonoBehaviour
         CardRunState.AbyssTimer += dt;
         if (CardRunState.AbyssTimer < AbyssRules.Interval(abyssLevel)) return;
         if (AbyssPullAt(hero.transform.position, radius)) CardRunState.AbyssTimer = 0f;
+    }
+
+    // Ultimate Automática: a cada X s a Ultimate sai de graça. Se não puder sair agora (golpe, Alce, preso...),
+    // tenta de novo no frame seguinte; o relógio só zera quando ela sai.
+    private static void UpdateAutoUltimate(HeroController hero, float dt)
+    {
+        int level = HeroController.Cards.Level(CardAbility.None, CardStat.AutoUltimate);
+        if (level <= 0) { CardRunState.AutoUltimateElapsed = 0f; return; }
+        CardRunState.AutoUltimateElapsed += dt;
+        if (UltimateCardRules.AutoDue(CardRunState.AutoUltimateElapsed, level) && hero.TryFreeUltimate())
+            CardRunState.AutoUltimateElapsed = 0f;
     }
 
     // Puxão do Abismo em volta de `center` (herói ou clone). false = ninguém no raio (espera).

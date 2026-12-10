@@ -1309,6 +1309,17 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         ultimateEnergyLockoutRemaining = ultimateEnergyLockoutDuration;
     }
 
+    // Ultimate Automática (carta): solta a Ultimate de graça — não gasta nem zera energia, não mexe no lockout e
+    // nunca cancela uma Ultimate com duração (Alce). Mira = a do Auto Play. false = não saiu agora (tenta depois).
+    public bool TryFreeUltimate()
+    {
+        if (isDead || isTrapped || isAttacking || IsUltimateActive || !CanUseUltimate()) return false;
+        ApplyAim(AutoPlayUltimateAim());
+        UseUltimate();
+        GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
+        return true;
+    }
+
     // Botão/tecla do jogador (input e SkillsHUDUI) — sempre mira com o mouse/analógico, mesmo com Auto Play.
     public void TryUseSecondaryAbility() => TryUseSecondaryAbility(AbilitySource.Player, Vector2.zero);
 

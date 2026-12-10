@@ -30,6 +30,14 @@ public class UltimateCardRulesTests
     }
 
     [Test]
+    public void Run_reset_clears_auto_clock()
+    {
+        CardRunState.AutoUltimateElapsed = 33f;
+        CardRunState.Reset();
+        Assert.AreEqual(0f, CardRunState.AutoUltimateElapsed);
+    }
+
+    [Test]
     public void Shatter_percent_by_level()
     {
         Assert.AreEqual(0f, UltimateCardRules.ShatterPercent(0));

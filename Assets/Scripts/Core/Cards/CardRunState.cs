@@ -36,6 +36,7 @@ public static class CardRunState
     // Morte do herói (2026-12-10, usuário): o Avatar acaba na hora (tamanho normal) e a animação de morte toca.
     public static void EndAvatar() { AvatarElapsed = -1f; AvatarScale = 1f; }
     public static float AbyssTimer;          // Abismo: segundos desde o último puxão
+    public static float AutoUltimateElapsed; // Ultimate Automática: segundos desde a última Ultimate grátis
     public static float TrailDistance;       // Rastro de Chamas: distância andada desde a última poça
     public static UnityEngine.Vector2? TrailLastPosition; // Rastro de Chamas: posição do herói no frame anterior
     public static float ThornCooldown;
@@ -65,7 +66,7 @@ public static class CardRunState
         BloodFrenzyRemaining = 0f; SpeedBuffRemaining = 0f;
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f; MeteorTimer = 0f;
-        AvatarTimer = 0f; AvatarElapsed = -1f; AvatarScale = 1f; AbyssTimer = 0f; TrailDistance = 0f; TrailLastPosition = null;
+        AvatarTimer = 0f; AvatarElapsed = -1f; AvatarScale = 1f; AbyssTimer = 0f; AutoUltimateElapsed = 0f; TrailDistance = 0f; TrailLastPosition = null;
         LifestealCarry = 0f; KillHealCount = 0f; VitalBondHits = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
