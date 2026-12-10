@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Barbarian : HeroController
+public class Barbarian : HeroController, ICloneHero
 {
     public override string CentralPerkId => BarbarianPerkIds.Central;
 
@@ -383,6 +383,14 @@ public class Barbarian : HeroController
 
         var (hitbox, facingDirection) = GetHitboxForFacing();
         if (hitbox == null) return;
+        ApplyPrimaryHits(hitbox, transform.position, AimDirection, facingDirection);
+    }
+
+    // Aplicação do golpe (herói ou clone — CloneSource.Current diz quem): mesmo dano, Direct, knockback, sangramento e
+    // rachadura no pé de quem golpeou. Curas do Shift só no herói.
+    private void ApplyPrimaryHits(Collider2D hitbox, Vector2 origin, Vector2 aim, GroundCrack.Direction facingDirection)
+    {
+        bool self = CloneSource.Current == null;
 
         // Catálogo de cartas: o crítico agora é sorteado no HeroDamage.Direct (por inimigo atingido).
         float damage = stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
@@ -413,7 +421,7 @@ public class Barbarian : HeroController
         foreach (var enemy in hitTargets)
         {
             var hit = HeroDamage.Direct(enemy, damage, CardAbility.Primary);
-            enemy.ApplyKnockback(AimDirection, knockbackForce);
+            enemy.ApplyKnockback(aim, knockbackForce);
             totalDamageDealt += hit.damage;
 
             if (bloodlustBleedDps > 0f)
@@ -437,12 +445,12 @@ public class Barbarian : HeroController
         }
 
         // #22 "Sede de Sangue" (Direita) — cura % do dano causado como HP, só durante o Shift.
-        if (secondaryAbilityRemaining > 0f && shiftLifestealPercent > 0f)
+        if (self && secondaryAbilityRemaining > 0f && shiftLifestealPercent > 0f)
             Heal(totalDamageDealt * shiftLifestealPercent / 100f);
 
         // Pacote alpha 0.2: no Shift, 5% da vida máxima por inimigo atingido pelo golpe direto (até 5). A fenda
         // e o sangramento não passam por aqui, então nunca curam.
-        if (secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
+        if (self && secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
             Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
 
         if (groundCrackPrefab != null && !bloodlust) // etapa 4: Bloodlust não abre fenda
@@ -461,12 +469,26 @@ public class Barbarian : HeroController
             // Sempre no pé do Barbarian (transform.position — pivot do sprite já fica na base),
             // nunca no centro da hitbox diagonal (que fica deslocada pra longe dele). Só a
             // ANIMAÇÃO muda conforme a direção do golpe, não a posição de nascimento.
-            SpawnGroundCrackAtWithDamage(transform.position, facingDirection, crackDamage, groundCrackPermanent);
+            SpawnGroundCrackAtWithDamage(origin, facingDirection, crackDamage, groundCrackPermanent);
             Sfx.Play(SoundId.BarbarianSlam); // sistema de som
         }
     }
 
-    // Arma Desperta / Clone (cartas 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
+    // Clone (carta): o golpe do herói no hitbox do clone, virado para onde o clone olha.
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        var hitbox = clone.HitboxForFacing;
+        if (hitbox == null) return;
+        Vector2 f = clone.Facing;
+        var dir = f.y >= 0f ? (f.x >= 0f ? GroundCrack.Direction.NE : GroundCrack.Direction.NW)
+                            : (f.x >= 0f ? GroundCrack.Direction.SE : GroundCrack.Direction.SW);
+        ApplyPrimaryHits(hitbox, clone.transform.position, f, dir);
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
+
+    // Arma Desperta (carta 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
     // Sangue sangra (mesma % e duração do golpe do herói); Terremoto abre a Rachadura no pé do companheiro, na direção
     // dele, com metade do dano do golpe (a fatia do companheiro já está em `damage`). Sem som: 4 armas virariam ruído.
     public void ApplyCompanionHit(PetController pet, List<EnemyController> hits, float damage)

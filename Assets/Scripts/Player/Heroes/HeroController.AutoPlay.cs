@@ -48,6 +48,8 @@ public abstract partial class HeroController
 
     // Alcance do primário de cada herói (unidades do mundo) — só decide QUANDO a IA ataca.
     protected virtual float AutoPlayPrimaryRange => 3f;
+    // Clone (carta): para a esta distância do monstro para atacar — o mesmo alcance do Auto Play do herói.
+    public virtual float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(AutoPlayPrimaryRange);
     // Cada herói diz quando o próprio Shift vale a pena (default: nunca).
     protected virtual bool AutoPlayWantsShift() => false;
     // Quando a Ultimate automática sai (default: grupo colado ou chefe perto). O Druid da Floresta sobrescreve (Folhas = tela toda).

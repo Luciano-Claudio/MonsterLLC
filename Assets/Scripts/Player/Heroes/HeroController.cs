@@ -811,6 +811,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // repassarem o mesmo multiplicador — SetFloat não propaga entre Animators diferentes.
     protected float ActionSpeedMultiplier => actionSpeedMultiplier;
 
+    // Clone (carta): o clone ataca no ritmo e na velocidade de animação do herói agora.
+    public float PrimaryCooldownSeconds => attackCooldown != null ? attackCooldown.Duration : 1f;
+    public float CloneActionSpeed => actionSpeedMultiplier;
+
     // Pros perks de velocidade de animação (ex.: Esquerda #18-20 do Barbarian) recomputarem o
     // valor sem precisar duplicar o SetFloat do Animator aqui — RefreshActionSpeedMultiplier()
     // já faz isso.
@@ -1266,8 +1270,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         return true;
     }
 
-    private bool UltimateEnergyReady =>
-        EnergySystem.IsReady(stats.energy, stats.maxEnergy * UltimateChargeRequiredMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Cooldown));
+    private bool UltimateEnergyReady => EnergySystem.IsReady(stats.energy, UltimateEnergyNeeded);
+
+    // Energia que a ultimate pede agora (o clone usa o mesmo valor como a barra cheia dele).
+    public float UltimateEnergyNeeded => stats.maxEnergy * UltimateChargeRequiredMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Cooldown);
 
     // Botão/tecla do jogador (input e SkillsHUDUI) — mira com o mouse/analógico, mesmo com Auto Play.
     public void TryUseUltimate() => TryUseUltimate(AbilitySource.Player, Vector2.zero);

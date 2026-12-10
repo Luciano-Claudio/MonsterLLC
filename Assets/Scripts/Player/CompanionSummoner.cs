@@ -37,18 +37,14 @@ public class CompanionSummoner : MonoBehaviour
         if (cooldown <= 0f) { cloneTimer = 0f; return; }
         cloneTimer += Time.deltaTime;
         if (cloneTimer < cooldown) return;
-        var prefab = hero is Druid druid && druid.IsFeral && clonePrefabFeral != null ? clonePrefabFeral : clonePrefab;
+        bool feral = hero is Druid druid && druid.IsFeral && clonePrefabFeral != null;
+        var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return;
         cloneTimer = 0f;
         var clone = Spawn(prefab, Mathf.Abs(transform.localScale.x));
         clone.Lifetime = CompanionRules.CloneDuration(HeroController.Cards.Level(CardAbility.None, CardStat.CloneCall));
-        clone.RangedAttack += OnCloneRangedAttack;
-    }
-
-    // Ataque de longe do clone (Ranger, Mage, Druid Floresta) — o herói cria o projétil/chama/vinha (tarefa 10).
-    private void OnCloneRangedAttack(PetController clone, EnemyController target)
-    {
-        if (hero is ICloneRangedAttack ranged) ranged.CloneRangedAttack(clone, target);
+        // Reflexo do herói: golpe/ritmo/tamanho do herói; energia própria começando em 0.
+        clone.InitClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded });
     }
 
     private PetController Spawn(GameObject prefab, float size = 1f)

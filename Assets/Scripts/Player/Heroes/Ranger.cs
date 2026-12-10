@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Ranger : HeroController, ICloneRangedAttack
+public class Ranger : HeroController, ICloneHero
 {
     [SerializeField] private GameObject arrowPrefab;
     [SerializeField] private int arrowCount = 1; // 🔢 teto de 15, +1 por tier de arma — hook de Tier real chega na Sprint 33
@@ -422,7 +422,6 @@ public class Ranger : HeroController, ICloneRangedAttack
         // Auto Play: recalcula no frame do disparo, com antecipação (onde o monstro vai estar) + desvio humano.
         Vector2 forward = PrimaryFromAuto && AutoAttackOn && TryAutoLeadDirection(transform.position, arrowSpeed, out Vector2 lead)
             ? lead : RawAimDirection;
-        Vector2 lateral = new Vector2(-forward.y, forward.x);
 
         // #26 "Ataque Furtivo" / Direita #13 "Emboscada Perfeita" — bônus/crítico garantido
         // só no 1º disparo depois de sair da camuflagem, consumidos aqui (no disparo em si,
@@ -437,7 +436,13 @@ public class Ranger : HeroController, ICloneRangedAttack
         // 17.2 original foi revertido. Cada flecha agora carrega o dano CHEIO do golpe como
         // sua própria reserva de perfuração, não mais uma fração. Esquerda "Dano" (#1-5) +
         // #26 + Central entram todos aqui, mesma fórmula do Barbarian.
-        float reservePerArrow = ArrowReserve(stealthBonus, guaranteedCritMultiplier);
+        FireArrowVolley(transform.position, forward, ArrowReserve(stealthBonus, guaranteedCritMultiplier));
+    }
+
+    // A rajada do primário (herói ou clone — CloneSource.Current diz quem): mesma quantidade de flechas, na formação.
+    private void FireArrowVolley(Vector2 origin, Vector2 forward, float reservePerArrow)
+    {
+        Vector2 lateral = new Vector2(-forward.y, forward.x);
         float arrowBleedPerSecond = ArrowBleedPerSecond();
         float arrowScale = ArrowScale();
 
@@ -446,7 +451,7 @@ public class Ranger : HeroController, ICloneRangedAttack
         Vector2[] offsets = ArrowFormation.GetOffsets(totalArrows, arrowLateralStep, arrowForwardStep);
         foreach (var offset in offsets)
         {
-            Vector3 spawnPos = transform.position + (Vector3)(forward * offset.x + lateral * offset.y);
+            Vector3 spawnPos = origin + forward * offset.x + lateral * offset.y;
             var arrowObj = HeroProjectilePool.Spawn(arrowPrefab, spawnPos, HeroController.HerosContainer); // fila de projéteis
             if (arrowScale != 1f) arrowObj.transform.localScale *= arrowScale;
             // #28 "Flechas Sangrentas" é "mesmo efeito da Ultimate" (GDD) — reaproveita a
@@ -458,7 +463,7 @@ public class Ranger : HeroController, ICloneRangedAttack
         }
     }
 
-    // Dano/sangramento/tamanho de cada flecha do primário — o mesmo cálculo serve ao clone (FireCloneArrow).
+    // Dano/sangramento/tamanho de cada flecha do primário — o mesmo cálculo serve ao clone (CloneAttack).
     private float ArrowReserve(float stealthBonus, float guaranteedCritMultiplier) =>
         stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f)
             * (1f + stealthBonus) * guaranteedCritMultiplier * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
@@ -468,22 +473,19 @@ public class Ranger : HeroController, ICloneRangedAttack
         * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage); // etapa 4: congela o Shift e as cartas de dano
 
     private float ArrowScale() => HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardAttackSizeFactor
-        * (1f + CardRunState.NextPrimaryArea); // etapa 4 + Colossus + Relentless Momentum
+        * (1f + (CloneSource.Current == null ? CardRunState.NextPrimaryArea : 0f)); // etapa 4 + Colossus + Relentless Momentum (só do herói)
 
-    // Clone (carta): 1 flecha com o mesmo dano do primário, sem os bônus de "primeiro disparo" da camuflagem.
-    public void FireCloneArrow(Vector2 origin, Vector2 dir)
+    // Clone (carta): a rajada inteira do primário saindo do clone, sem os bônus de "primeiro disparo" da camuflagem.
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
     {
+        Vector2 dir = target != null ? ((Vector2)(target.transform.position - clone.transform.position)).normalized : clone.Facing;
+        if (dir == Vector2.zero) return;
         Sfx.Play(SoundId.RangerShot);
-        var arrowObj = HeroProjectilePool.Spawn(arrowPrefab, origin, HeroController.HerosContainer);
-        float arrowScale = ArrowScale();
-        if (arrowScale != 1f) arrowObj.transform.localScale *= arrowScale;
-        arrowObj.GetComponent<RangerArrow>().Launch(dir, ArrowReserve(0f, 1f), arrowSpeed, arrowLifetime, arrowKnockbackForce,
-            distanceDamageBonusPercent, arrowBleedChancePercent, ArrowBleedPerSecond(), knifeBleedDuration,
-            boomerangArrowEnabled, infinitePierceEnabled);
+        FireArrowVolley(clone.transform.position, dir, ArrowReserve(0f, 1f));
     }
 
-    public void CloneRangedAttack(PetController clone, EnemyController target) =>
-        FireCloneArrow(clone.transform.position, ((Vector2)(target.transform.position - clone.transform.position)).normalized);
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5 (camuflagem não é ofensiva)
 
     // Animation Event, no fim do clipe de ataque — só aqui o cooldown real começa a contar
     // (Seção 53 do GDD).

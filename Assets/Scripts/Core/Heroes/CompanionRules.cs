@@ -14,6 +14,13 @@ public static class CompanionRules
 
     public static float CloneCooldown(int level) => level <= 0 ? 0f : 41f - Mathf.Min(level, 5);
 
+    // Clone ataca no ritmo do primário do herói (piso 0,1 s para nunca travar em 0).
+    public static float CloneAttackInterval(float heroCooldownSeconds) => Mathf.Max(0.1f, heroCooldownSeconds);
+
+    // Tamanho do clone: o do herói sem o Avatar do herói, vezes o Avatar do próprio clone.
+    public static float CloneScale(float heroScale, float heroAvatar, float cloneAvatar) =>
+        heroScale / Mathf.Max(0.0001f, heroAvatar) * cloneAvatar;
+
     public static float CloneDuration(int level) => level <= 0 ? 0f : 6f + 2f * Mathf.Min(level, 5);
 
     // Alcance do clone de quem ataca de longe (para e dispara RangedAttack); 0 = golpe de contato.

@@ -24,6 +24,20 @@ public class CompanionRulesTests
     }
 
     [Test]
+    public void Clone_attack_interval_follows_hero()
+    {
+        Assert.AreEqual(0.8f, CompanionRules.CloneAttackInterval(0.8f), 1e-5f);
+        Assert.AreEqual(0.1f, CompanionRules.CloneAttackInterval(0f), 1e-5f);
+    }
+
+    [Test]
+    public void Clone_scale_ignores_hero_avatar()
+    {
+        Assert.AreEqual(1f, CompanionRules.CloneScale(4f, 4f, 1f), 1e-5f);
+        Assert.AreEqual(8f, CompanionRules.CloneScale(2f, 1f, 4f), 1e-5f);
+    }
+
+    [Test]
     public void Clone_duration_by_level()
     {
         Assert.AreEqual(8f, CompanionRules.CloneDuration(1));

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Druid : HeroController, ICloneRangedAttack
+public class Druid : HeroController, ICloneHero
 {
     // ---------- Ataque primário — vinhas (GDD Seção 17.4) ----------
     [Header("Ataque primário — vinhas")]
@@ -320,9 +320,24 @@ public class Druid : HeroController, ICloneRangedAttack
     }
 
     // Clone (carta): o clone da forma Floresta solta as vinhas do primário nos monstros perto DELE.
-    public void CloneRangedAttack(PetController clone, EnemyController target) =>
+    // O clone Feral dá a garra do herói no hitbox dele.
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (s.Feral)
+        {
+            var hitbox = clone.HitboxForFacing;
+            if (hitbox != null) { Sfx.Play(SoundId.DruidClaw); ApplyClawHits(hitbox, clone.Facing, s.ShiftRemaining > 0f); }
+            return;
+        }
         SpawnVinesOn(EnemiesNear(clone.transform.position), DruidRules.VineCount(vineCount,
             Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.DruidNatureLevel, false));
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
+
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) =>
+        AutoPlayRules.CapRange(AutoPlayRules.DruidPrimaryRange(s.Feral, cloneScale));
 
     // Monstros vivos a até vineSearchRadius de `center`, do mais perto ao mais longe.
     private List<EnemyController> EnemiesNear(Vector2 center)
@@ -635,7 +650,13 @@ public class Druid : HeroController, ICloneRangedAttack
 
         Collider2D hitbox = GetElkClawHitboxForFacing();
         if (hitbox == null) return;
+        ApplyClawHits(hitbox, AimDirection, roarRemaining > 0f);
+    }
 
+    // Aplicação da garra (herói ou clone Feral — CloneSource.Current diz quem): mesmo dano, Direct, veneno do Rugido e
+    // knockback. `roar` = o Rugido de quem golpeou está ativo.
+    private void ApplyClawHits(Collider2D hitbox, Vector2 aim, bool roar)
+    {
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
         var results = new Collider2D[128];
@@ -644,12 +665,12 @@ public class Druid : HeroController, ICloneRangedAttack
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);
         float clawDamage = PrimaryHitDamage; // stats.damage já é o do Alce (AnimationElkTransformInEndEvent)
-        float clawPoisonDps = DruidRules.RoarPoisonDps(clawDamage, roarRemaining > 0f); // golpe no Rugido envenena
+        float clawPoisonDps = DruidRules.RoarPoisonDps(clawDamage, roar); // golpe no Rugido envenena
         foreach (var enemy in elkClawTargets)
         {
             HeroDamage.Direct(enemy, clawDamage, CardAbility.Primary);
             ApplyRoarPoison(enemy, clawPoisonDps);
-            enemy.ApplyKnockback(AimDirection, elkKnockbackForce);
+            enemy.ApplyKnockback(aim, elkKnockbackForce);
         }
     }
 

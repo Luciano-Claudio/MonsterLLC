@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Mage : HeroController, ICloneRangedAttack
+public class Mage : HeroController, ICloneHero
 {
     // Ataque primário (GDD Seção 17.3) — GameObject filho, sempre girando pra acompanhar a
     // mira em tempo real (gira aqui no Update(), não dentro do próprio filho), dispara sua
@@ -298,13 +298,19 @@ public class Mage : HeroController, ICloneRangedAttack
 
     // Clone (carta): uma cópia da chama do primário na frente do clone, virada para o alvo, faz 1 ciclo
     // (1 animação) e some. Mesmo dano por tick do Mage; não conta como ataque primário para as cartas.
-    public void CloneRangedAttack(PetController clone, EnemyController target) =>
-        CloneFlameBurst(clone.transform.position, ((Vector2)(target.transform.position - clone.transform.position)).normalized);
+    // Tamanho = o do clone (segue Colossus/Titan do herói, mas o Avatar é o do clone).
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        Vector2 dir = target != null ? ((Vector2)(target.transform.position - clone.transform.position)).normalized : clone.Facing;
+        CloneFlameBurst(clone.transform.position, dir, Mathf.Abs(clone.transform.lossyScale.x));
+    }
 
-    public void CloneFlameBurst(Vector2 origin, Vector2 dir)
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // Tarefa 4
+    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5 (teleporte não é ofensivo)
+
+    public void CloneFlameBurst(Vector2 origin, Vector2 dir, float scale)
     {
         if (attackHitbox == null || dir == Vector2.zero) return;
-        float scale = Mathf.Abs(transform.lossyScale.x);
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
         var copy = Instantiate(attackHitbox, origin + dir * attackHitbox.transform.localPosition.y * scale,
             Quaternion.Euler(0f, 0f, angle), HeroController.HerosContainer);

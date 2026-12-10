@@ -109,7 +109,7 @@ public static class HeroDamage
             feverStacks = cards.Sum(CardAbility.None, CardStat.CriticalFever) > 0f ? CardRunState.FeverStacks : 0,
             bloodFrenzy = CardRunState.BloodFrenzyRemaining > 0f,
             voidFury = VoidEventState.Active(VoidEvent.Fury),
-            nextPrimaryBonus = CardRunState.NextPrimaryBonus,
+            nextPrimaryBonus = CloneSource.Current == null ? CardRunState.NextPrimaryBonus : 0f, // bônus guardado é do herói
             bruteMass = hero != null && cards.Sum(CardAbility.None, CardStat.BruteMass) > 0f
                 ? BruteMassRules.DamageBonus(hero.RunStartMaxHealth, hero.EffectiveMaxHealth) : 0f,
             avatar = (CloneSource.Current != null ? CloneSource.Current.AvatarScale : CardRunState.AvatarScale) > 1f, // Avatar do clone é dele

@@ -51,6 +51,27 @@ public class PetController : MonoBehaviour
 
     public HeroController OwnerHero => ownerHero;
     public Vector2 Facing => facing;
+    // Clone (carta, 2026-12-10): não nulo = este pet é o clone do herói — golpe, ritmo, velocidade, alcance e tamanho
+    // são os do herói agora (ICloneHero), nunca os números do prefab.
+    public CloneSource Source { get; private set; }
+    public Collider2D HitboxForFacing => GetHitboxForFacing();
+
+    public void InitClone(CloneSource source)
+    {
+        Source = source;
+        source.Body = this;
+        source.IsAlive = () => this != null && !isDead;
+        FollowHero();
+    }
+
+    // A cada quadro: tamanho do herói sem o Avatar dele (o clone tem o próprio), ritmo do primário e velocidade de animação.
+    private void FollowHero()
+    {
+        if (ownerHero == null) return;
+        transform.localScale = Vector3.one * CompanionRules.CloneScale(Mathf.Abs(owner.localScale.x), CardRunState.AvatarScale, Source.AvatarScale);
+        if (hasActionSpeedMultiplierParam) animator.SetFloat("ActionSpeedMultiplier", ownerHero.CloneActionSpeed);
+        attackCooldown.DurationMultiplier = CompanionRules.CloneAttackInterval(ownerHero.PrimaryCooldownSeconds) / Mathf.Max(0.0001f, attackCooldownDuration);
+    }
     public float HitDamageNow => ownerHero != null
         ? PetHitRules.HitDamage(ownerHero.EffectsBaseDamage, heroDamageShare, damageMultiplier, temporaryDamageBonusMultiplier)
         : damage * damageMultiplier * temporaryDamageBonusMultiplier;
@@ -223,13 +244,14 @@ public class PetController : MonoBehaviour
         lifeElapsed += Time.deltaTime;
         if (CompanionRules.Expired(Lifetime, lifeElapsed)) { Disappear(); return; }
 
+        if (Source != null) FollowHero();
         attackCooldown.Tick(Time.deltaTime);
         if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo
 
         // Coleira (2026-12-08): longe demais do herói larga o alvo e volta (1,5×); fora da tela reaparece ao lado dele.
         float distToOwner = Vector2.Distance(transform.position, owner.position);
         var leash = PetTargetRules.Leash(distToOwner);
-        float speed = PetTargetRules.Speed(moveSpeed, ownerHero != null ? ownerHero.CurrentMoveSpeed : 0f, leash);
+        float speed = PetTargetRules.Speed(Source != null && ownerHero != null ? ownerHero.CurrentMoveSpeed : moveSpeed, ownerHero != null ? ownerHero.CurrentMoveSpeed : 0f, leash);
         if (leash == PetLeash.Teleport) { TeleportToOwner(); return; }
         if (leash == PetLeash.Return) { currentTarget = null; MoveTowards(owner.position, speed); return; }
 
@@ -284,7 +306,8 @@ public class PetController : MonoBehaviour
     private EnemyController NearestInReach()
     {
         EnemyController best = null;
-        float bestDist = attackRange > 0f ? attackRange : contactRange;
+        float bestDist = Source != null && ownerHero != null ? ownerHero.ClonePrimaryRange(Source, transform.localScale.x)
+            : attackRange > 0f ? attackRange : contactRange;
         for (int i = 0; i < candidates.Count; i++)
         {
             var e = candidates[i];
@@ -356,6 +379,13 @@ public class PetController : MonoBehaviour
     {
         if (attackHitFired) return;
         attackHitFired = true;
+
+        if (Source != null)
+        {
+            if (ownerHero is ICloneHero cloneHero)
+                using (CloneSource.Enter(Source)) cloneHero.CloneAttack(Source, this, attackTarget != null && !attackTarget.IsDead ? attackTarget : null);
+            return;
+        }
 
         if (attackRange > 0f)
         {
