@@ -49,6 +49,7 @@ public class HitFeelController : MonoBehaviour
 
         if (isPlayer)
         {
+            if (!isDirectPlayerHit) return; // DoT no herói: sem tremida a cada tick
             if (!TryConsumeShakeBudget(ref heroHitWindowStart, ref heroHitShakesInWindow)) return;
             impulseSource.GenerateImpulseWithForce(heroHitShakeForce);
             return;

@@ -79,7 +79,7 @@ public class SoundHooks : MonoBehaviour
 
     private static void HandleDamageTaken(Vector3 position, float amount, bool isPlayer, bool isDirect)
     {
-        if (isPlayer && amount > 0f) Sfx.Play(SoundId.HeroHurt);
+        if (isPlayer && isDirect && amount > 0f) Sfx.Play(SoundId.HeroHurt); // DoT: sem som de dor a cada tick
     }
 
     private static void HandleHeal(Vector3 position, float amount)

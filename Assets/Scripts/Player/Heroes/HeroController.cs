@@ -1484,17 +1484,20 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
         // isDirectPlayerHit não importa aqui (isPlayer=true) — valor fixo, nunca lido pelo HitFeelController nesse caso.
-        GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: true, isDirectPlayerHit: true);
+        GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), amount, isPlayer: true, isDirectPlayerHit: isDirectPlayerHit);
         if (isDirectPlayerHit && amount > 0f && !HealthSystem.IsDead(stats.health)) OnHeroDirectDamaged?.Invoke(this, amount);
 
         // Golpe fatal vai direto pro DieTrigger — não dispara Damage no mesmo frame que
         // já vai morrer.
-        if (HealthSystem.IsDead(stats.health)) OnDeath();
-        // isTrapped aqui também: sem Trapped -> Damage no grafo, um DamageTrigger disparado
-        // preso ficaria armado e só dispararia (fora de hora) quando o Trapped terminasse.
-        else if (isAttacking || isTrapped) TriggerDamageFlash();
-        else if (isReactingToDamage) AccelerateDamageReaction();
-        else StartDamageReaction();
+        if (HealthSystem.IsDead(stats.health)) { OnDeath(); return; }
+        // isTrapped: sem Trapped -> Damage no grafo, um DamageTrigger disparado preso ficaria armado e só
+        // dispararia (fora de hora) quando o Trapped terminasse. DoT/aura (indireto): só pisca, não trava.
+        switch (HeroHitReactionRules.For(isDirectPlayerHit, isAttacking, isTrapped, isReactingToDamage))
+        {
+            case HeroHitReaction.Flash: TriggerDamageFlash(); break;
+            case HeroHitReaction.Accelerate: AccelerateDamageReaction(); break;
+            default: StartDamageReaction(); break;
+        }
     }
 
     // Wrapper público só pro HeroProjectile (Cima #26 do Barbarian, "Renovação de Batalha") —
