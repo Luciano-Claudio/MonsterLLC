@@ -35,6 +35,19 @@ energia 0 e não coleta nada.
 Cinder Halo (chamas orbitando), Chamado de Meteoros, Abismo, Rastro de Chamas e Avatar acontecem também em volta do
 clone, cada um com **relógio próprio do clone** (começam do zero quando ele nasce). Avatar no clone = clone 4× e dourado.
 
+### Cartas que dependem de tomar dano → soltam sozinhas no clone (decisão do usuário)
+
+O clone é invulnerável. As cartas que só disparam quando o herói toma dano **disparam sozinhas no clone, sem precisar
+de dano**, sempre que a recarga da carta (no relógio do clone) termina:
+- **Armadura de Espinhos (Thornwake):** espinhos em volta do clone a cada `thornCooldown` (0,5 s hoje). A quantidade e
+  o dano são os do herói (dano = % da vida máxima do herói).
+- **Adrenalina:** onda de choque (empurra e atordoa) em volta do clone a cada `adrenalineCooldown` (20 s hoje). A parte
+  de "vida baixa" não se aplica.
+- Scars of Battle: só defesa, nada no clone.
+
+Cartas que disparam **ao usar o Shift** (ex.: Spirit Link: raios + energia) disparam quando o **clone** usa o Shift;
+os raios saem em volta do clone e a energia vai para o clone.
+
 ### Energia e ultimate
 
 - Energia do clone começa em 0. Máximo = o do herói (com os mesmos multiplicadores de carga necessária).
