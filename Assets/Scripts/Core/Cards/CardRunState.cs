@@ -29,6 +29,9 @@ public static class CardRunState
     public static float AdrenalineCooldown;
     public static float WellspringCooldown;
     public static float MeteorTimer; // Chamado de Meteoros: segundos desde a última chuva do item
+    public static float AvatarTimer;   // Avatar: segundos desde o último (conta só fora do Avatar)
+    public static float AvatarElapsed = -1f; // Avatar: segundos dentro do Avatar atual; -1 = fora
+    public static float AvatarScale = 1f;    // Avatar: multiplicador de tamanho agora (1 fora)
     public static float ThornCooldown;
     public static float LifestealCarry;  // Crimson Pact: golpes contados (tick da chama do Mage = 1/3) até 10
     public static float KillHealCount;   // Reaper's Feast: kills contados até 10
@@ -56,6 +59,7 @@ public static class CardRunState
         BloodFrenzyRemaining = 0f; SpeedBuffRemaining = 0f;
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f; MeteorTimer = 0f;
+        AvatarTimer = 0f; AvatarElapsed = -1f; AvatarScale = 1f;
         LifestealCarry = 0f; KillHealCount = 0f; VitalBondHits = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;

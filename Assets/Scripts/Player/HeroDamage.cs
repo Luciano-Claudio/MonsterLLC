@@ -107,6 +107,7 @@ public static class HeroDamage
             nextPrimaryBonus = CardRunState.NextPrimaryBonus,
             bruteMass = hero != null && cards.Sum(CardAbility.None, CardStat.BruteMass) > 0f
                 ? BruteMassRules.DamageBonus(hero.RunStartMaxHealth, hero.EffectiveMaxHealth) : 0f,
+            avatar = CardRunState.AvatarScale > 1f,
         };
     }
 

@@ -71,6 +71,7 @@ public static class HeroDamageRules
         if (s.voidFury) m *= VoidFuryMultiplier;
         if (s.ability == CardAbility.Primary) m *= 1f + s.nextPrimaryBonus;
         m *= 1f + s.bruteMass;
+        if (s.avatar) m *= 1f + AvatarRules.DamageBonus;
         return m;
     }
 

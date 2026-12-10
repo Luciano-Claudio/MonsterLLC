@@ -274,10 +274,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     // Catálogo de cartas — tamanho do herói: Colossus Heart (+% por nível) × Titan's Tribute.
     private const float RevivalHealthPercent = 0.5f; // 🔢 loja permanente — vida ao ressuscitar
-    public static float CardSizeFactor => (1f + Cards.Sum(CardAbility.None, CardStat.HeroSize)) * TitanTributeFactor * PermanentBonuses.SizeFactor; // + loja permanente (Size, só no Barbarian)
+    public static float CardSizeFactor => (1f + Cards.Sum(CardAbility.None, CardStat.HeroSize)) * TitanTributeFactor * PermanentBonuses.SizeFactor * CardRunState.AvatarScale; // + loja permanente (Size, só no Barbarian)
     // Colossus Heart nos ataques que NÃO são filhos do herói (projéteis, Ground Crack, explosões). Os filhos
     // (chama do Mage, golpe do Barbarian) já crescem com o transform do herói — não multiplicar de novo.
-    public static float CardAttackSizeFactor => 1f + Cards.Sum(CardAbility.None, CardStat.HeroSize);
+    public static float CardAttackSizeFactor => (1f + Cards.Sum(CardAbility.None, CardStat.HeroSize)) * CardRunState.AvatarScale; // + Avatar
 
     // Escala "própria" do herói antes das cartas (o Barbarian tem a dele, dos perks).
     public virtual float BaseScale => 1f;
@@ -1659,6 +1659,18 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     public static readonly Color DamageFlashColor = new(1f, 0.35f, 0.35f);
 
+    // Avatar (carta, 2026-12-10): herói dourado enquanto gigante. A cor "de repouso" troca; o flash de dano volta pra ela.
+    public static readonly Color AvatarGlowColor = new(1f, 0.85f, 0.4f);
+    private bool avatarGlow;
+    private Color RestColor => avatarGlow ? AvatarGlowColor : spriteOriginalColor;
+
+    public void SetAvatarGlow(bool on)
+    {
+        if (avatarGlow == on) return;
+        avatarGlow = on;
+        if (spriteRenderer != null && damageFlashTimer <= 0f) spriteRenderer.color = RestColor;
+    }
+
     private void TriggerDamageFlash()
     {
         if (spriteRenderer == null) return;
@@ -1688,7 +1700,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     {
         if (damageFlashTimer <= 0f) return;
         damageFlashTimer -= Time.deltaTime;
-        if (damageFlashTimer <= 0f && spriteRenderer != null) spriteRenderer.color = spriteOriginalColor;
+        if (damageFlashTimer <= 0f && spriteRenderer != null) spriteRenderer.color = RestColor;
     }
 
     // GDD Seção 11 — "Morte: ordem de eventos". Os passos 1-4 são só estado/dado, acontecem

@@ -108,6 +108,7 @@ public class HeroStateCardEffects : MonoBehaviour
 
         UpdateCinderHalo(hero, t);
         UpdateMeteorCall(hero, dt);
+        UpdateAvatar(hero, dt);
 
         // Escala (Colossus Heart / Titan's Tribute) — só quando muda.
         float scale = hero.BaseScale * HeroController.CardSizeFactor;
@@ -176,6 +177,26 @@ public class HeroStateCardEffects : MonoBehaviour
         float damage = DotCardEffects.PrimaryDamage();
         for (int i = 0; i < meteorTargets.Count && i < count; i++)
             MeteorStrike.Spawn(meteorTargets[i].transform.position, MeteorRules.ItemWarnSeconds, hitsHero: false, itemDamage: damage);
+    }
+
+    // Avatar: a cada AvatarRules.Cooldown, o herói vira gigante dourado por Duration(nível). O bloco "Escala" do
+    // Update aplica o tamanho (CardSizeFactor já multiplica AvatarScale); o dano vem do SelfInfo.avatar.
+    private static void UpdateAvatar(HeroController hero, float dt)
+    {
+        float duration = AvatarRules.Duration(HeroController.Cards.Level(CardAbility.None, CardStat.Avatar));
+        if (duration <= 0f) { CardRunState.AvatarTimer = 0f; CardRunState.AvatarElapsed = -1f; CardRunState.AvatarScale = 1f; hero.SetAvatarGlow(false); return; }
+        if (CardRunState.AvatarElapsed < 0f)
+        {
+            CardRunState.AvatarTimer += dt;
+            if (CardRunState.AvatarTimer < AvatarRules.Cooldown) return;
+            CardRunState.AvatarTimer = 0f;
+            CardRunState.AvatarElapsed = 0f;
+            Sfx.Play(SoundId.CardBuffOn); // som provisório
+        }
+        CardRunState.AvatarElapsed += dt;
+        CardRunState.AvatarScale = AvatarRules.ScaleAt(CardRunState.AvatarElapsed, duration);
+        hero.SetAvatarGlow(CardRunState.AvatarScale > 1f);
+        if (CardRunState.AvatarElapsed >= duration) { CardRunState.AvatarElapsed = -1f; CardRunState.AvatarScale = 1f; hero.SetAvatarGlow(false); }
     }
 
     private static bool CinderTouched(int flame, EnemyController enemy)
