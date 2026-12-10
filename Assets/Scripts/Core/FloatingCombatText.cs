@@ -31,7 +31,7 @@ public class FloatingCombatText : MonoBehaviour
     // overrideColor == null usa a cor já configurada no TextMeshProUGUI (dano normal). Passar
     // uma cor (ex.: dano bloqueado pelo shield do Paladin, cura) sobrescreve só essa instância.
     // isHeal só controla o "+" na frente do número (GameEvents.OnHealReceived).
-    public void Setup(Vector3 spawnWorldPosition, float amount, Color? overrideColor = null, bool isHeal = false)
+    public void Setup(Vector3 spawnWorldPosition, float amount, Color? overrideColor = null, bool isHeal = false, bool isHeroDamage = false)
     {
         rectTransform = (RectTransform)transform;
         cam = Camera.main;
@@ -45,7 +45,8 @@ public class FloatingCombatText : MonoBehaviour
         if (label != null)
         {
             if (!hasDefaultColor) { defaultColor = label.color; hasDefaultColor = true; }
-            label.text = isHeal ? "+" + LargeNumberFormatter.FormatHeal(amount) : LargeNumberFormatter.Format(amount); // cura aceita meio ponto
+            label.text = isHeal ? "+" + LargeNumberFormatter.FormatHeal(amount) // cura aceita meio ponto
+                : isHeroDamage ? LargeNumberFormatter.FormatHeroDamage(amount) : LargeNumberFormatter.Format(amount);
             baseColor = overrideColor ?? defaultColor;
             label.color = baseColor;
         }

@@ -17,6 +17,9 @@ public static class LargeNumberFormatter
     public static string FormatHeal(double value) =>
         value < 1000 ? value.ToString("0.#", CultureInfo.InvariantCulture) : Format(value);
 
+    // Dano que o herói levou (feedback alpha 0.3): "-" na frente, pra não confundir com o dano que ele causa.
+    public static string FormatHeroDamage(float amount) => "-" + Format(amount);
+
     public static string Format(double value)
     {
         if (value < 1000) return value.ToString("0", CultureInfo.InvariantCulture);

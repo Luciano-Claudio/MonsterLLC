@@ -14,6 +14,7 @@ public class FloatingCombatTextSpawner : MonoBehaviour
     [SerializeField] private GameObject floatingCombatTextPrefab; // precisa ter FloatingCombatText
     [SerializeField] private Transform canvasParent; // arrastar aqui o Canvas de HUD da cena
     [SerializeField] private Color healTextColor = new Color(0.6f, 1f, 0.6f); // 🔢 verde claro, ajustável
+    [SerializeField] private Color heroDamageTextColor = new Color(1f, 0.35f, 0.35f); // 🔢 vermelho: dano que o herói levou
     [Tooltip("Textos criados (desligados) no carregamento da cena. Se precisar de mais ao mesmo tempo, cria e guarda.")]
     [SerializeField] private int prewarmCount = 300;
 
@@ -73,12 +74,14 @@ public class FloatingCombatTextSpawner : MonoBehaviour
         GameEvents.OnHealReceived -= HandleHealReceived;
     }
 
-    // `isPlayer`/`isDirectPlayerHit` não importam pro texto flutuante (mesmo visual sempre,
-    // inclusive DoT/Pet) — só existem no evento pra quem precisa diferenciar (HitFeelController).
+    // isPlayer = dano que o HERÓI levou: vermelho com "-" (feedback alpha 0.3 — sumia no meio do dano amarelo
+    // dos monstros). isDirectPlayerHit não muda o visual (DoT/Pet igual).
     private void HandleDamageTaken(Vector3 position, float amount, bool isPlayer, bool isDirectPlayerHit)
     {
         var text = Take();
-        if (text != null) text.Setup(position, amount);
+        if (text == null) return;
+        if (isPlayer) text.Setup(position, amount, heroDamageTextColor, isHeroDamage: true); // feedback alpha 0.3
+        else text.Setup(position, amount);
     }
 
     private void HandleDamageBlocked(Vector3 position, float amount, Color color)

@@ -42,4 +42,8 @@ public class LargeNumberFormatterTests
         Assert.AreEqual("4", LargeNumberFormatter.FormatHeal(4));
         Assert.AreEqual("1.2k", LargeNumberFormatter.FormatHeal(1200));
     }
+
+    // Feedback alpha 0.3 (2026-12-10): dano que o herói leva aparece com "-" (e em vermelho), separado do dano que ele causa.
+    [Test] public void Hero_damage_label_has_minus() => Assert.AreEqual("-7", LargeNumberFormatter.FormatHeroDamage(7f));
+    [Test] public void Hero_damage_label_keeps_suffixes() => Assert.AreEqual("-" + LargeNumberFormatter.Format(15000f), LargeNumberFormatter.FormatHeroDamage(15000f));
 }
