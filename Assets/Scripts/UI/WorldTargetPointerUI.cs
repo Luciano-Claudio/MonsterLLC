@@ -24,6 +24,7 @@ public class WorldTargetPointerUI : MonoBehaviour
     [SerializeField] private float angleOffsetDegrees = 0f;
 
     private RectTransform selfRect;
+    private Vector3 baseScale = Vector3.one; // escala do prefab/cena; a distância multiplica por cima
     private RectTransform canvasRect;
     private Graphic graphic; // desliga só a Image, nunca o GameObject — o Update() deste
     // script precisa continuar rodando mesmo "invisível", pra conseguir religar sozinho
@@ -32,6 +33,7 @@ public class WorldTargetPointerUI : MonoBehaviour
     private void Awake()
     {
         selfRect = GetComponent<RectTransform>();
+        baseScale = selfRect.localScale;
         graphic = GetComponent<Graphic>();
         var canvas = GetComponentInParent<Canvas>();
         canvasRect = canvas != null ? canvas.GetComponent<RectTransform>() : null;
@@ -108,6 +110,11 @@ public class WorldTargetPointerUI : MonoBehaviour
         }
 
         selfRect.localRotation = Quaternion.Euler(0f, 0f, angle * Mathf.Rad2Deg + angleOffsetDegrees);
+
+        // Feedback alpha 0.3: quanto mais perto, maior a seta (dá pra ver qual alvo está mais perto).
+        var hero = HeroController.Instance;
+        float distance = hero != null ? Vector2.Distance(hero.transform.position, target.position) : WorldPointerRules.FarDistance;
+        selfRect.localScale = baseScale * WorldPointerRules.Scale(distance);
     }
 
     private void SetVisible(bool visible)
