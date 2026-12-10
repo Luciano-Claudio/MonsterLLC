@@ -17,6 +17,14 @@ public class AudioVolumeRulesTests
     {
         Assert.AreEqual(1f, AudioVolumeRules.Clamp(1.4f));
         Assert.AreEqual(0f, AudioVolumeRules.Clamp(-0.2f));
-        Assert.AreEqual(1f, AudioVolumeRules.Clamp(float.NaN), "valor inválido salvo volta ao padrão");
+        Assert.AreEqual(AudioVolumeRules.Default, AudioVolumeRules.Clamp(float.NaN), "valor inválido salvo volta ao padrão");
+    }
+
+    [Test]
+    public void Default_volume_is_half()
+    {
+        // Feedback da alpha (2026-12-10): todo mundo baixava o som ao abrir o jogo — já começa em 50.
+        Assert.AreEqual(0.5f, AudioVolumeRules.Default);
+        Assert.AreEqual("50", AudioVolumeRules.Label(AudioVolumeRules.Default));
     }
 }

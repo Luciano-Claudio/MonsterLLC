@@ -7,7 +7,7 @@ public enum VolumeChannel { Master, Music, Sfx }
 
 public static class AudioVolumeRules
 {
-    public const float Default = 1f;
+    public const float Default = 0.5f; // feedback da alpha (2026-12-10): todo mundo baixava o som ao abrir — começa em 50
 
     public static float Clamp(float v) => float.IsNaN(v) ? Default : Mathf.Clamp01(v);
 
