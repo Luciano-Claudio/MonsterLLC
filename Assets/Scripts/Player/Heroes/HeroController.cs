@@ -1409,6 +1409,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (reduction > 0f) amount *= 1f - Mathf.Min(Mathf.Clamp01(reduction), RunSettings.Current.damageReductionCapPercent / 100f);
         float conditionalReduction = GetConditionalDamageReductionPercent();
         if (conditionalReduction > 0f) amount *= 1f - Mathf.Clamp01(conditionalReduction / 100f);
+        amount *= AvatarRules.DamageTakenFactor(CardRunState.AvatarScale); // Avatar: gigante toma -50% (fora do teto de redução)
         LastDamageTaken = amount;
 
         // Escudo (ex.: Último Fôlego do Barbarian) absorve ANTES do HP — mesma ordem do resto

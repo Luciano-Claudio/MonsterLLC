@@ -27,6 +27,10 @@ public static class AutoPlayRules
 
     public static float CapRange(float range) => Mathf.Min(range, MaxPrimaryRange);
 
+    // Mage: a chama tem 4,5 de alcance no tamanho base e cresce com o tamanho da chama, a área do Primário e o corpo.
+    public static float MagePrimaryRange(float hitboxSize, float primaryArea, float bodyScale) =>
+        CapRange(4.5f * hitboxSize * primaryArea * bodyScale);
+
     public static bool ShouldUseUltimate(int nearCount, bool bossNear) => bossNear || nearCount >= UltCrowdCount;
 
     public static bool BarbarianWantsFury(int near, bool bossNear) => bossNear || near >= 2; // 🔢 "sempre no cooldown"

@@ -197,4 +197,14 @@ public class AutoPlayRulesTests
     }
     [Test] public void Aim_error_middle_roll_is_exact() =>
         Assert.AreEqual(0f, Vector2.Angle(Vector2.right, AutoPlayRules.ApplyAimError(Vector2.right, 0.5f)), 0.01f);
+
+    // 2026-12-10 (usuário): o Auto Play do Mage enxerga mais longe quando a chama cresce (área do Primário e tamanho).
+    [Test]
+    public void Mage_range_grows_with_primary_area()
+    {
+        Assert.AreEqual(4.5f, AutoPlayRules.MagePrimaryRange(1f, 1f, 1f), 1e-4f);
+        Assert.AreEqual(6.75f, AutoPlayRules.MagePrimaryRange(1f, 1.5f, 1f), 1e-4f);
+        Assert.AreEqual(9f, AutoPlayRules.MagePrimaryRange(1f, 1f, 2f), 1e-4f);
+        Assert.AreEqual(AutoPlayRules.MaxPrimaryRange, AutoPlayRules.MagePrimaryRange(2f, 2f, 1f), 1e-4f);
+    }
 }

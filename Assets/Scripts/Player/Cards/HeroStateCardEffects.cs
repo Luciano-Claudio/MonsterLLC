@@ -212,16 +212,17 @@ public class HeroStateCardEffects : MonoBehaviour
         if (CardRunState.AvatarElapsed >= duration) { CardRunState.AvatarElapsed = -1f; CardRunState.AvatarScale = 1f; hero.SetAvatarGlow(false); }
     }
 
-    // Abismo: a cada AbyssRules.Interval, puxa os monstros no raio do nível até perto do herói (boss/mini boss não).
+    // Abismo: a cada AbyssRules.Interval(nível) (9 s → 5 s), puxa os monstros no raio do nível até perto do herói (boss/mini boss não).
     // Sem monstro no raio, espera (não gasta o puxão à toa).
     private static readonly List<EnemyController> abyssTargets = new(64);
 
     private static void UpdateAbyss(HeroController hero, float dt)
     {
-        float radius = AbyssRules.Radius(HeroController.Cards.Level(CardAbility.None, CardStat.AbyssPull));
+        int abyssLevel = HeroController.Cards.Level(CardAbility.None, CardStat.AbyssPull);
+        float radius = AbyssRules.Radius(abyssLevel);
         if (radius <= 0f) { CardRunState.AbyssTimer = 0f; return; }
         CardRunState.AbyssTimer += dt;
-        if (CardRunState.AbyssTimer < AbyssRules.Interval) return;
+        if (CardRunState.AbyssTimer < AbyssRules.Interval(abyssLevel)) return;
         if (AbyssPullAt(hero.transform.position, radius)) CardRunState.AbyssTimer = 0f;
     }
 
@@ -249,15 +250,16 @@ public class HeroStateCardEffects : MonoBehaviour
         DropFlamePatch(now, hero.EffectsBaseDamage * dps);
     }
 
-    // Uma poça do Rastro de Chamas em `at` (herói ou clone).
+    // Uma poça do Rastro de Chamas em `at` (herói ou clone); tamanho e duração pelo nível da carta.
     public static void DropFlamePatch(Vector2 at, float damagePerSecond)
     {
+        int level = HeroController.Cards.Level(CardAbility.None, CardStat.FlameTrail);
         var prefab = RunSettings.Current != null ? RunSettings.Current.vfxFlameTrail : null;
         if (prefab == null) return;
         var obj = HeroProjectilePool.Spawn(prefab, at, HeroController.HerosContainer);
-        obj.transform.localScale = Vector3.one * FlameTrailRules.PatchScale;
+        obj.transform.localScale = Vector3.one * FlameTrailRules.PatchScaleAt(level);
         var patch = obj.GetComponent<FlameTrailPatch>();
-        if (patch != null) patch.Launch(damagePerSecond);
+        if (patch != null) patch.Launch(damagePerSecond, FlameTrailRules.PatchSecondsAt(level));
     }
 
     // Também usado pelo Rugido do Feral.

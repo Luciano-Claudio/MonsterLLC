@@ -1512,7 +1512,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: "+{0} de Dura\xE7\xE3o do Rugido"
+    m_Localized: "+{0} de Dura\xE7\xE3o e Raio do Rugido"
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1577,8 +1577,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496424366080
-    m_Localized: "A cada 8s, puxa os inimigos pr\xF3ximos at\xE9 voc\xEA (raio {0}).
-      Chefes n\xE3o s\xE3o puxados / +{1} de vida m\xE1x."
+    m_Localized: "A cada {0}s, puxa os inimigos pr\xF3ximos at\xE9 voc\xEA (o raio
+      cresce a cada n\xEDvel). Chefes n\xE3o s\xE3o puxados / +{1} de vida m\xE1x."
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1586,8 +1586,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560385
-    m_Localized: "A cada 30s, vira um gigante (4x o tamanho, +50% de dano) por {0}s
-      / +{1} de vida m\xE1x."
+    m_Localized: "A cada 30s, vira um gigante (4x o tamanho, +50% de dano, -50% de
+      dano recebido) por {0}s / +{1} de vida m\xE1x."
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754688
@@ -1605,7 +1605,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496441143297
     m_Localized: "Andando, voc\xEA deixa fogo no ch\xE3o que queima os inimigos com
-      {0} do seu dano por segundo / +{1} de vida m\xE1x."
+      {0} do seu dano por segundo. O fogo cresce e dura mais a cada n\xEDvel / +{1}
+      de vida m\xE1x."
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1624,15 +1625,6 @@ MonoBehaviour:
   - m_Id: 1086496525029377
     m_Localized: '+{0} Arma Desperta: seu machado flutua ao seu lado e luta sozinho
       (40% do dano, mesmo Sangramento/Rachadura)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1086496550195200
-    m_Localized: Bosque Sagrado
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1086496550195201
-    m_Localized: "Parado por 2s, {0} vinhas brotam nos inimigos pr\xF3ximos a cada
-      3s"
     m_Metadata:
       m_Items: []
   references:

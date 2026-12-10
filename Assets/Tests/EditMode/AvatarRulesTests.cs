@@ -36,4 +36,13 @@ public class AvatarRulesTests
         try { Assert.AreEqual(1.5f, HeroDamageRules.SelfMultiplier(new SelfInfo { avatar = true }, t), 1e-4f); }
         finally { Object.DestroyImmediate(t); }
     }
+
+    // 2026-12-10 (usuário): gigante toma metade do dano.
+    [Test]
+    public void Giant_takes_half_damage()
+    {
+        Assert.AreEqual(0.5f, AvatarRules.DamageTakenFactor(4f), 1e-4f);
+        Assert.AreEqual(0.5f, AvatarRules.DamageTakenFactor(1.2f), 1e-4f);
+        Assert.AreEqual(1f, AvatarRules.DamageTakenFactor(1f), 1e-4f);
+    }
 }

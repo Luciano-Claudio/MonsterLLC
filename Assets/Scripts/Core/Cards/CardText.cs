@@ -14,9 +14,8 @@ public static class CardText
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor); // queimadura das chamas
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(currentLevel + 1)}"; // meteoros do próximo nível
         if (d.stat == CardStat.Avatar) return $"{AvatarRules.Duration(currentLevel + 1):0}"; // segundos do próximo nível
-        if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Radius(currentLevel + 1):0}"; // raio do próximo nível
+        if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Interval(currentLevel + 1):0}"; // segundos do próximo nível
         if (d.stat == CardStat.FlameTrail) return Percent(FlameTrailRules.Dps(currentLevel + 1));
-        if (d.stat == CardStat.SacredGrove) return $"{SacredGroveRules.VinesPerPulse(currentLevel + 1)}";
         if (d.stat == CardStat.AwakenedWeapon) return "1"; // +1 arma por nível
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(currentLevel + 1):0}"; // espera do próximo nível
         if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}";
@@ -32,9 +31,8 @@ public static class CardText
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor);
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(level)}";
         if (d.stat == CardStat.Avatar) return $"{AvatarRules.Duration(level):0}";
-        if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Radius(level):0}";
+        if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Interval(level):0}";
         if (d.stat == CardStat.FlameTrail) return Percent(FlameTrailRules.Dps(level));
-        if (d.stat == CardStat.SacredGrove) return $"{SacredGroveRules.VinesPerPulse(level)}";
         if (d.stat == CardStat.AwakenedWeapon) return $"{CompanionRules.WeaponCount(level)}";
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(level):0}";
         if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";

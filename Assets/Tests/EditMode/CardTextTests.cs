@@ -34,7 +34,8 @@ public class CardTextTests
     [Test] public void Avatar_text_is_duration() => Assert.AreEqual("6", CardText.CurrentValue(Card(CardStat.Avatar, 1f), 1, Frost, Cinder));
     [Test] public void Avatar_next_level_is_duration() => Assert.AreEqual("7", CardText.NextLevelValue(Card(CardStat.Avatar, 1f), 1, Frost, Cinder));
     [Test] public void Flame_trail_text_is_dps_percent() => Assert.AreEqual("15%", CardText.CurrentValue(Card(CardStat.FlameTrail, 1f), 2, Frost, Cinder));
-    [Test] public void Sacred_grove_text_is_vine_count() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.SacredGrove, 1f), 2, Frost, Cinder));
+    [Test] public void Abyss_text_is_interval() => Assert.AreEqual("8", CardText.CurrentValue(Card(CardStat.AbyssPull, 1f), 2, Frost, Cinder));
+    [Test] public void Abyss_next_level_is_interval() => Assert.AreEqual("8", CardText.NextLevelValue(Card(CardStat.AbyssPull, 1f), 1, Frost, Cinder));
     [Test] public void Awakened_weapon_text_is_weapon_count() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.AwakenedWeapon, 1f, kind: CardKind.Upgrade), 2, Frost, Cinder));
     [Test] public void Awakened_weapon_next_level_is_plus_one() => Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.AwakenedWeapon, 1f, kind: CardKind.Upgrade), 1, Frost, Cinder));
     [Test] public void Clone_text_is_cooldown() => Assert.AreEqual("40", CardText.CurrentValue(Card(CardStat.CloneCall, 1f), 1, Frost, Cinder));

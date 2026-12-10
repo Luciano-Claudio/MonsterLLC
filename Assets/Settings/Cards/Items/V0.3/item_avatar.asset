@@ -15,8 +15,8 @@ MonoBehaviour:
   id: item_avatar
   kind: 0
   title: Avatar
-  description: Every 30s, become a giant (4x size, +50% damage) for {0}s / +{1} max
-    HP
+  description: Every 30s, become a giant (4x size, +50% damage, -50% damage taken)
+    for {0}s / +{1} max HP
   icon: {fileID: -342703119, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
   stat: 84
@@ -25,7 +25,7 @@ MonoBehaviour:
   baseValue: 0
   healthPerLevel: 0.1
   heroId: 
-  requiredTags: 0
+  requiredTags: 128
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

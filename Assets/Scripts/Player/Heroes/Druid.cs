@@ -228,7 +228,6 @@ public class Druid : HeroController, ICloneHero
 
         if (isHeadbuttCharging) UpdateHeadbuttCharge();
         UpdateRoar();
-        UpdateSacredGrove();
     }
 
     protected override void OnEnable()
@@ -588,26 +587,6 @@ public class Druid : HeroController, ICloneHero
         RoarPullAndStun();
     }
 
-    // Bosque Sagrado (carta da Floresta, 2026-12-10): parado 2 s → vinhas a cada 3 s nos monstros mais perto.
-    private Vector2 groveLastPosition;
-    private float groveStill, groveSincePulse;
-    private readonly List<EnemyController> groveTargets = new(64);
-
-    private void UpdateSacredGrove()
-    {
-        int vines = SacredGroveRules.VinesPerPulse(Cards.Level(CardAbility.None, CardStat.SacredGrove));
-        Vector2 now = transform.position;
-        bool moved = (now - groveLastPosition).sqrMagnitude > 0.0001f;
-        groveLastPosition = now;
-        if (vines == 0 || isFeral || isOwlForm || moved) { groveStill = 0f; groveSincePulse = 0f; return; }
-        groveStill += Time.deltaTime;
-        if (!SacredGroveRules.ShouldPulse(groveStill, ref groveSincePulse, Time.deltaTime)) return;
-        CardEffectsUtil.Nearby(now, SacredGroveRules.Radius, null, groveTargets);
-        groveTargets.RemoveAll(e => e == null || e.IsDead);
-        groveTargets.Sort((a, b) => (now - (Vector2)a.transform.position).sqrMagnitude.CompareTo((now - (Vector2)b.transform.position).sqrMagnitude));
-        SpawnVinesOn(groveTargets, vines);
-    }
-
     // 2026-12-10 (usuário): o Feral estava fraco — o Rugido sempre puxa os monstros num raio de 6 até perto do urso
     // (boss/mini boss não) e atordoa 1 s (boss/mini boss 0,5 s). Combina com a garra, que só acerta de perto.
     private static readonly List<EnemyController> roarTargets = new(64);
@@ -616,7 +595,8 @@ public class Druid : HeroController, ICloneHero
 
     private void RoarPullAndStun(Vector2 center)
     {
-        CardEffectsUtil.Nearby(center, AbyssRules.RoarRadius, null, roarTargets);
+        // Endless Roar: o mesmo +10% por nível que alonga o Rugido aumenta o raio do puxão.
+        CardEffectsUtil.Nearby(center, AbyssRules.RoarRadiusFor(Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)), null, roarTargets);
         HeroStateCardEffects.PullAround(center, roarTargets);
         foreach (var enemy in roarTargets)
         {

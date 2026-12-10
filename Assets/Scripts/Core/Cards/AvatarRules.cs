@@ -8,6 +8,10 @@ public static class AvatarRules
     public const float GrowSeconds = 0.5f;
     public const float SizeMultiplier = 4f;
     public const float DamageBonus = 0.5f;
+    public const float DamageTakenWhileGiant = 0.5f; // 2026-12-10 (usuário): gigante toma -50% de dano
+
+    // Multiplicador do dano recebido com a escala atual do Avatar (qualquer escala acima de 1 = gigante).
+    public static float DamageTakenFactor(float avatarScale) => avatarScale > 1f ? DamageTakenWhileGiant : 1f;
 
     public static float Duration(int level) => level <= 0 ? 0f : 5f + level;
 

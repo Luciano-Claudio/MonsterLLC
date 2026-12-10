@@ -614,7 +614,9 @@ public class Mage : HeroController, ICloneHero
     // Auto Play — a chama alcança ~4,5 (hitbox 3,74 de altura a 0,7 do centro), cresce com o tamanho do ataque;
     // cercado, teleporta pro ponto do alcance com MENOS monstros em volta (AutoPlayRules.SafestDirection),
     // desempatando pela fuga do grupo.
-    protected override float AutoPlayPrimaryRange => 4.5f * attackHitboxSizeMultiplier; // 🔢
+    // 2026-12-10 (usuário): cresce junto com a chama (área do Primário + tamanho do corpo).
+    protected override float AutoPlayPrimaryRange =>
+        AutoPlayRules.MagePrimaryRange(attackHitboxSizeMultiplier, HeroController.Cards.Get(CardAbility.Primary, CardStat.Area), Mathf.Abs(transform.localScale.x));
     protected override float AutoPlayAimTurnSpeed => AutoPlayRules.MageTurnDegreesPerSecond; // chama gira, não pula
     protected override bool AutoPlayWantsShift() => AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
     protected override Vector2 AutoPlayShiftAim()

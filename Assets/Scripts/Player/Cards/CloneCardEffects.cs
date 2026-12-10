@@ -46,7 +46,7 @@ public class CloneCardEffects : MonoBehaviour
                 timers.Meteor = 0f;
 
             float abyss = AbyssRules.Radius(L(CardStat.AbyssPull));
-            if (abyss > 0f && (timers.Abyss += dt) >= AbyssRules.Interval && HeroStateCardEffects.AbyssPullAt(pos, abyss))
+            if (abyss > 0f && (timers.Abyss += dt) >= AbyssRules.Interval(L(CardStat.AbyssPull)) && HeroStateCardEffects.AbyssPullAt(pos, abyss))
                 timers.Abyss = 0f;
 
             float trailDps = FlameTrailRules.Dps(L(CardStat.FlameTrail));

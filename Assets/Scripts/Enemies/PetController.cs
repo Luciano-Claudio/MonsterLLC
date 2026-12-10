@@ -120,6 +120,8 @@ public class PetController : MonoBehaviour
     private bool isAttacking;
     private bool attackHitFired;
     private bool hasUltimateTriggerParam; // só os clones têm o estado Ultimate
+    private float cloneAttackElapsed;
+    private const float CloneAttackTimeout = 3f; // 🔢 o clipe mais longo (ult do Ranger) tem ~1,6 s
     private bool isDead;
     private readonly List<EnemyController> hitTargets = new();
 
@@ -270,7 +272,11 @@ public class PetController : MonoBehaviour
             TryCloneShift();
         }
         attackCooldown.Tick(Time.deltaTime);
-        if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo
+        // Trava de segurança do clone: golpe/ult que nunca recebeu o evento de fim (estado interrompido) não deixa o
+        // clone parado para sempre.
+        if (isAttacking && Source != null && (cloneAttackElapsed += Time.deltaTime) > CloneAttackTimeout) { isAttacking = false; attackCooldown.Start(); }
+        if (isAttacking) return;
+        cloneAttackElapsed = 0f; // golpe em andamento -- não se move nem re-escolhe alvo
 
         // Coleira (2026-12-08): longe demais do herói larga o alvo e volta (1,5×); fora da tela reaparece ao lado dele.
         float distToOwner = Vector2.Distance(transform.position, owner.position);
@@ -470,6 +476,9 @@ public class PetController : MonoBehaviour
     public void AnimationAttackEndEvent()
     {
         isAttacking = false;
+        // Clone: como no herói, a recarga do primário só começa a contar quando o golpe termina (senão a animação
+        // "comia" a recarga e o clone atacava bem mais rápido que o herói).
+        if (Source != null) attackCooldown.Start();
     }
 
     // Mesmo critério de 4 quadrantes do Barbarian.GetHitboxForFacing().

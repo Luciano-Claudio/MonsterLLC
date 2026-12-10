@@ -33,4 +33,21 @@ public class AbyssRulesTests
     }
 
     [Test] public void Boss_stun_is_half() => Assert.AreEqual(1f, AbyssRules.BossStun(2f));
+
+    // 2026-12-10 (usuário): o Abismo começa a cada 9 s e perde 1 s por nível (9, 8, 7, 6, 5).
+    [Test]
+    public void Interval_drops_one_second_per_level()
+    {
+        Assert.AreEqual(0f, AbyssRules.Interval(0));
+        Assert.AreEqual(9f, AbyssRules.Interval(1));
+        Assert.AreEqual(5f, AbyssRules.Interval(5));
+    }
+
+    // Endless Roar: o mesmo +10% por nível da duração aumenta o raio do puxão (6 → 12 no nível 10).
+    [Test]
+    public void Roar_radius_grows_with_endless_roar()
+    {
+        Assert.AreEqual(6f, AbyssRules.RoarRadiusFor(1f), 1e-4f);
+        Assert.AreEqual(12f, AbyssRules.RoarRadiusFor(2f), 1e-4f);
+    }
 }

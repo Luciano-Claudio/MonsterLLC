@@ -1592,7 +1592,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: +{0} Roar Duration
+    m_Localized: +{0} Roar Duration and Pull Radius
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1657,8 +1657,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496424366080
-    m_Localized: Every 8s, pull nearby enemies to you (radius {0}). Bosses are not
-      pulled / +{1} max HP
+    m_Localized: Every {0}s, pull nearby enemies to you (the radius grows each level).
+      Bosses are not pulled / +{1} max HP
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1666,8 +1666,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560385
-    m_Localized: Every 30s, become a giant (4x size, +50% damage) for {0}s / +{1}
-      max HP
+    m_Localized: Every 30s, become a giant (4x size, +50% damage, -50% damage taken)
+      for {0}s / +{1} max HP
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754688
@@ -1685,7 +1685,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496441143297
     m_Localized: Walking leaves fire on the ground that burns enemies for {0} of
-      your damage per second / +{1} max HP
+      your damage per second. The fire grows and lasts longer each level / +{1} max
+      HP
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1703,15 +1704,6 @@ MonoBehaviour:
   - m_Id: 1086496525029377
     m_Localized: '+{0} Awakened Weapon: your axe floats beside you and fights on
       its own (40% damage, same Bleed/Ground Crack)'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1086496550195200
-    m_Localized: Sacred Grove
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1086496550195201
-    m_Localized: Standing still for 2s, {0} vines sprout on nearby enemies every
-      3s
     m_Metadata:
       m_Items: []
   references:

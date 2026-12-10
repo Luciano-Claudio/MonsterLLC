@@ -9,16 +9,17 @@ public class FlameTrailPatch : MonoBehaviour, IPooledProjectile
     [SerializeField] private float touchRadius = 1f; // raio no tamanho cheio do sprite (a escala do objeto multiplica)
 
     private Animator animator;
-    private float elapsed, touchTimer, dps;
+    private float elapsed, touchTimer, dps, lifetime = FlameTrailRules.PatchSeconds;
     private bool disappearing;
     private readonly Dictionary<EnemyController, float> touched = new();
     private readonly Collider2D[] buffer = new Collider2D[128];
     private readonly List<EnemyController> hits = new();
 
-    public void Launch(float damagePerSecond)
+    public void Launch(float damagePerSecond, float seconds = FlameTrailRules.PatchSeconds)
     {
         if (animator == null) animator = GetComponent<Animator>();
         dps = damagePerSecond;
+        lifetime = seconds;
         if (animator != null) animator.Play("GroundedFire", 0, 0f);
     }
 
@@ -32,7 +33,7 @@ public class FlameTrailPatch : MonoBehaviour, IPooledProjectile
         if (!GameplayGate.IsActive) return;
         float dt = Time.deltaTime;
         elapsed += dt;
-        if (!disappearing && elapsed >= FlameTrailRules.PatchSeconds - DisappearSeconds)
+        if (!disappearing && elapsed >= lifetime - DisappearSeconds)
         {
             disappearing = true;
             if (animator != null) animator.Play("Disapear", 0, 0f); else HeroProjectilePool.Release(gameObject);
