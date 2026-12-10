@@ -7,10 +7,14 @@ using UnityEngine;
 // - 1→2 e 2→3 custam 5; 3→4 e 4→5 custam 10.
 // - Do 5→6 ao 44→45: 5 × (nível − 2) (15, 20, 25 ... 210).
 // - Do 45 em diante, a cauda íngreme antiga (+12% por nível) sem mudança.
-// - Nível máximo 60. Total até o 40: 3.530 XP; até o 60: 15.340.
+// - Total até o 40: 3.530 XP; até o 60: 15.340.
+// - 2026-12-10 (usuário): SEM nível máximo. Do 60 em diante cada nível custa +30% do anterior,
+//   arredondado pra cima no múltiplo de 5 (60→61 = 1.945, 61→62 = 2.530, ...).
 public static class HeroLevelRules
 {
-    public const int MaxLevel = 60;
+    public const int TableEndLevel = 60; // a partir daqui vale o +30% 🔢
+    public const long GrowthPercentPastTable = 130; // 🔢 (+30%)
+    private const long Cap = long.MaxValue / 1000; // nunca estoura (nível absurdo fica "impossível")
 
     // XP pra subir DO nível (índice + 1) pro seguinte. 59 valores (1→2 até 59→60). Editável. 🔢
     private static readonly long[] XpTable =
@@ -25,8 +29,15 @@ public static class HeroLevelRules
 
     public static long XpToNext(int level)
     {
-        if (level < 1 || level >= MaxLevel) return long.MaxValue;
-        return XpTable[level - 1];
+        if (level < 1) return long.MaxValue;
+        if (level < TableEndLevel) return XpTable[level - 1];
+        long xp = XpTable[XpTable.Length - 1];
+        for (int l = TableEndLevel; l <= level && xp < Cap; l++)
+        {
+            long next = (xp * GrowthPercentPastTable + 499) / 500 * 5; // conta inteira: × 1,3 pra cima no múltiplo de 5
+            xp = next >= Cap ? Cap : next;
+        }
+        return xp;
     }
 
     public struct XpResult
@@ -36,13 +47,12 @@ public static class HeroLevelRules
         public int levelsGained;
     }
 
-    // Aplica um ganho de XP: sobe quantos níveis couberem. No nível máximo a barra fica cheia e o
-    // resto se perde.
+    // Aplica um ganho de XP: sobe quantos níveis couberem (sem nível máximo).
     public static XpResult AddXp(int level, long xpIntoLevel, long xpGained)
     {
         var r = new XpResult { level = Mathf.Max(1, level), xpIntoLevel = System.Math.Max(0, xpIntoLevel) };
         long remaining = System.Math.Max(0, xpGained);
-        while (remaining > 0 && r.level < MaxLevel)
+        while (remaining > 0)
         {
             long need = XpToNext(r.level) - r.xpIntoLevel;
             if (remaining < need) { r.xpIntoLevel += remaining; break; }

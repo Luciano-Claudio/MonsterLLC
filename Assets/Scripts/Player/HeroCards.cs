@@ -47,7 +47,8 @@ public class HeroCards : MonoBehaviour
     public int PendingOffers => pending.Count;
     public IReadOnlyList<CardDefinition> CurrentOffer => currentOffer;
     public OfferSource CurrentSource => current.source;
-    public bool RerollAvailable => OfferOpen && CardRules.AllowsReroll(current.source) && RerollRules.CanReroll(rerollStock, freeReroll);
+    public bool RerollAvailable => OfferOpen && CardRules.AllowsReroll(current.source) && RerollRules.WorthRerolling(currentOffer.Count)
+        && RerollRules.CanReroll(rerollStock, freeReroll);
     public int RerollStock => rerollStock;
     public bool FreeRerollAvailable => OfferOpen && freeReroll;
 
@@ -192,7 +193,12 @@ public class HeroCards : MonoBehaviour
         {
             current = pending.Dequeue();
             RollCurrent();
-            if (currentOffer.Count == 0) continue; // nada possível (tudo no máximo / 6 itens): pula sem pausar
+            if (currentOffer.Count == 0) // nada possível (tudo no máximo / 6 itens): pula sem pausar
+            {
+                // Build completa (2026-12-10, usuário): subir de nível vira ouro, sem tela de cartas.
+                if (current.source == OfferSource.LevelUp) XpGemPool.GrantGoldNow(RunSettings.Current.levelUpMaxedGold);
+                continue;
+            }
 
             ResetRerolls();
             var screen = CardScreenUI.Find();
@@ -214,7 +220,7 @@ public class HeroCards : MonoBehaviour
 
     public bool Reroll()
     {
-        if (!OfferOpen || !CardRules.AllowsReroll(current.source) || !RerollRules.Spend(ref rerollStock, ref freeReroll)) return false;
+        if (!RerollAvailable || !RerollRules.Spend(ref rerollStock, ref freeReroll)) return false;
         GameEvents.RerollsChanged(rerollStock);
         // Pedido do usuário: o reroll troca as 3 cartas por outras (até as garantidas do 1º level up).
         previousOffer.Clear();

@@ -8,6 +8,9 @@ public static class RerollRules
 
     public static bool CanReroll(int stock, bool freeAvailable) => freeAvailable || stock > 0;
 
+    // 2026-12-10 (usuário): com 1 carta só (fim da build), o reroll devolvia a mesma carta e gastava o dado.
+    public static bool WorthRerolling(int offerCount) => offerCount > 1;
+
     // Gasta o grátis primeiro; depois o estoque. false = nenhum reroll disponível.
     public static bool Spend(ref int stock, ref bool freeAvailable)
     {

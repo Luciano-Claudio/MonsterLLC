@@ -59,6 +59,8 @@ public class RunSettings : ScriptableObject
     public int goldBagValue = 25; // 🔢
     [Tooltip("Baú ou vendedor sem nenhuma carta possível (build completa): solta 1 Gold Bag com este valor.")]
     public int emptyOfferGold = 50; // 🔢 (2026-12-10, usuário: baú/vendedor vazio vira ouro)
+    [Tooltip("Subir de nível com todas as cartas completas: dá este ouro direto (sem tela de cartas).")]
+    public int levelUpMaxedGold = 60; // 🔢 (2026-12-10, usuário)
     [Tooltip("Stat Item: só de boss; 10% + 10% por nível de Luck. Coletado, abre a tela de cartas.")]
     public GameObject statItemPrefab;
     [Range(0f, 1f)] public float statItemBaseChance = 0.10f; // 🔢

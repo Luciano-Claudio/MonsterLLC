@@ -17,7 +17,7 @@ public class HeroLevelRulesTests
     public void Every_cost_is_a_multiple_of_5_and_strictly_increasing()
     {
         long prev = 0;
-        for (int l = 1; l < HeroLevelRules.MaxLevel; l++)
+        for (int l = 1; l < 60; l++)
         {
             long xp = HeroLevelRules.XpToNext(l);
             Assert.AreEqual(0, xp % 5, "nível " + l);
@@ -28,7 +28,24 @@ public class HeroLevelRulesTests
     }
     [Test] public void Level_40_costs_190() => Assert.AreEqual(190, HeroLevelRules.XpToNext(40));
     [Test] public void Level_59_costs_1495() => Assert.AreEqual(1495, HeroLevelRules.XpToNext(59));
-    [Test] public void Level_60_is_max() => Assert.AreEqual(long.MaxValue, HeroLevelRules.XpToNext(60));
+    // 2026-12-10 (usuário): sem nível máximo. Do 60 em diante, cada nível custa +30% do anterior
+    // (arredondado PRA CIMA no múltiplo de 5): 1495 × 1,3 = 1943,5 -> 1945; 1945 × 1,3 = 2528,5 -> 2530.
+    [Test] public void Level_60_costs_30_percent_more_than_59() => Assert.AreEqual(1945, HeroLevelRules.XpToNext(60));
+    [Test] public void Level_61_costs_30_percent_more_than_60() => Assert.AreEqual(2530, HeroLevelRules.XpToNext(61));
+
+    [Test]
+    public void Past_60_every_cost_is_a_multiple_of_5_and_about_30_percent_more()
+    {
+        for (int l = 60; l < 90; l++)
+        {
+            long prev = HeroLevelRules.XpToNext(l - 1), xp = HeroLevelRules.XpToNext(l);
+            Assert.AreEqual(0, xp % 5, "nível " + l);
+            Assert.GreaterOrEqual(xp, prev * 1.3, "nível " + l);
+            Assert.Less(xp, prev * 1.3 + 5, "nível " + l);
+        }
+    }
+
+    [Test] public void Very_high_levels_never_overflow() => Assert.Greater(HeroLevelRules.XpToNext(500), 0);
 
     [Test]
     public void Cumulative_xp_to_40_and_to_60()
@@ -63,18 +80,11 @@ public class HeroLevelRulesTests
     }
 
     [Test]
-    public void Max_level_discards_xp()
+    public void Level_60_keeps_leveling()
     {
-        var r = HeroLevelRules.AddXp(60, 0, 999);
-        Assert.AreEqual(60, r.level);
-        Assert.AreEqual(0, r.levelsGained);
-    }
-
-    [Test]
-    public void Reaching_max_mid_gain_stops_there()
-    {
-        var r = HeroLevelRules.AddXp(59, 0, 100000);
-        Assert.AreEqual(60, r.level);
-        Assert.AreEqual(1, r.levelsGained);
+        var r = HeroLevelRules.AddXp(60, 0, 1945 + 2530 + 7);
+        Assert.AreEqual(62, r.level);
+        Assert.AreEqual(7, r.xpIntoLevel);
+        Assert.AreEqual(2, r.levelsGained);
     }
 }

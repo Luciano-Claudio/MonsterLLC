@@ -35,4 +35,14 @@ public class RerollRulesTests
         Assert.IsTrue(RerollRules.CanReroll(0, true));
         Assert.IsTrue(RerollRules.CanReroll(1, false));
     }
+
+    // 2026-12-10 (usuário): com 1 carta só na tela, o reroll devolvia a mesma carta e gastava o dado.
+    [Test]
+    public void A_single_card_offer_is_not_worth_rerolling()
+    {
+        Assert.IsFalse(RerollRules.WorthRerolling(1));
+        Assert.IsFalse(RerollRules.WorthRerolling(0));
+        Assert.IsTrue(RerollRules.WorthRerolling(2));
+        Assert.IsTrue(RerollRules.WorthRerolling(3));
+    }
 }

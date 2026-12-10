@@ -196,6 +196,9 @@ public class XpGemPool : MonoBehaviour
         stack.Push(gem);
     }
 
+    // Ouro dado direto, sem loot no chão (subir de nível com a build completa): mesmos bônus e som do saco.
+    public static void GrantGoldNow(int gold) => Collect(LootKind.GoldBag, gold);
+
     private static void Collect(LootKind kind, int value)
     {
         switch (kind)
