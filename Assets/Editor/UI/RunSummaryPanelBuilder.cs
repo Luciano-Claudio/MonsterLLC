@@ -114,6 +114,7 @@ public static class RunSummaryPanelBuilder
         var viewport = NewRect("Viewport", scrollRt);
         Stretch(viewport); viewport.offsetMax = new Vector2(-24f, 0f);
         viewport.gameObject.AddComponent<RectMask2D>();
+        var wheel = viewport.gameObject.AddComponent<Image>(); wheel.color = Color.clear; // roda do mouse na área toda
         var content = NewRect("Content", viewport);
         content.anchorMin = new Vector2(0f, 1f); content.anchorMax = new Vector2(1f, 1f); content.pivot = new Vector2(0.5f, 1f);
         content.sizeDelta = Vector2.zero; content.anchoredPosition = Vector2.zero;

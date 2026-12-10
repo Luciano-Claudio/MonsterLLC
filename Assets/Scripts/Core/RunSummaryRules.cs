@@ -38,4 +38,16 @@ public static class RunSummaryRules
     }
 
     public static double PerSecond(double total, float seconds) => seconds > 0f ? total / seconds : 0;
+
+    // Fonte "card:<id>" -> id da carta (null se a fonte não é carta). Ícone e popup das linhas do resumo.
+    public static string CardIdOf(string sourceId) =>
+        sourceId != null && sourceId.StartsWith("card:") ? sourceId.Substring(5) : null;
+
+    // Nível que a carta chegou na run (1 se não está nos picks — ex.: carta dada sem escolha).
+    public static int PickedLevel(System.Collections.Generic.IReadOnlyList<RunStats.CardPick> picks, string cardId)
+    {
+        if (picks != null)
+            foreach (var p in picks) if (p.Id == cardId) return Mathf.Max(1, p.Level);
+        return 1;
+    }
 }

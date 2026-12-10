@@ -62,4 +62,22 @@ public class RunSummaryRulesTests
         Assert.AreEqual(0.0, RunSummaryRules.PerSecond(500, 0f), 1e-9);
         Assert.AreEqual(5.0, RunSummaryRules.PerSecond(500, 100f), 1e-9);
     }
+
+    // Feedback 2026-12-10: popup da carta no resumo usa o nível que ela chegou na run (o herói já sumiu na morte).
+    [Test] public void Card_source_id_gives_card_id()
+    {
+        Assert.AreEqual("item_x", RunSummaryRules.CardIdOf(StatSource.Card("item_x")));
+        Assert.IsNull(RunSummaryRules.CardIdOf("skill:0"));
+        Assert.IsNull(RunSummaryRules.CardIdOf(null));
+    }
+
+    [Test] public void Picked_level_is_the_last_level_reached()
+    {
+        RunStats.Reset();
+        RunStats.AddCardPick("item_x", 1, 30f);
+        RunStats.AddCardPick("item_x", 3, 300f);
+        Assert.AreEqual(3, RunSummaryRules.PickedLevel(RunStats.CardPicks, "item_x"));
+        Assert.AreEqual(1, RunSummaryRules.PickedLevel(RunStats.CardPicks, "item_never_picked"));
+        RunStats.Reset();
+    }
 }

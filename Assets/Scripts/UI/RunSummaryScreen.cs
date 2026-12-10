@@ -79,6 +79,7 @@ public class RunSummaryScreen : MonoBehaviour
 
     private void WireTabs(ResultPanel p)
     {
+        EnsureWheelTarget(p.scroll);
         for (int i = 0; i < p.tabButtons.Length; i++)
         {
             int tab = i;
@@ -132,7 +133,57 @@ public class RunSummaryScreen : MonoBehaviour
             var fill = bar.Find("Fill") as RectTransform;
             if (fill != null) fill.anchorMax = new Vector2(Mathf.Clamp01(e.bar), 1f);
         }
+        AddCardVisuals(go, e);
         return go;
+    }
+
+    // Roda do mouse (feedback 2026-12-10): o Viewport não tinha gráfico nenhum, então a roda só pegava em cima das
+    // barras. Um Image transparente no Viewport faz a área inteira receber a rolagem.
+    private static void EnsureWheelTarget(ScrollRect scroll)
+    {
+        if (scroll == null) return;
+        var target = scroll.viewport != null ? scroll.viewport.gameObject : scroll.gameObject;
+        if (target.GetComponent<Graphic>() != null) return;
+        var img = target.AddComponent<Image>();
+        img.color = Color.clear;
+        img.raycastTarget = true;
+    }
+
+    // Linha de carta/melhoria da loja: ícone à esquerda do nome (com o nível no canto, igual ao BUILD) e popup de
+    // hover na linha inteira (Image transparente na raiz recebe o mouse; a roda sobe pro ScrollRect).
+    private const float IconSize = 44f, IconGap = 12f;
+    private static void AddCardVisuals(GameObject row, RunSummaryEntry e)
+    {
+        var card = e.cardId != null ? RunSummaryLabels.Card(e.cardId) : null;
+        if (card == null && e.shop == null) return;
+        var sprite = card != null ? card.icon : e.shop.icon;
+        var t = row.transform;
+        var name = t.Find("Name") as RectTransform;
+        if (sprite != null)
+        {
+            var icon = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            var rt = icon.GetComponent<RectTransform>();
+            rt.SetParent(t, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
+            rt.pivot = new Vector2(0f, 0.5f);
+            rt.sizeDelta = new Vector2(IconSize, IconSize);
+            rt.anchoredPosition = Vector2.zero;
+            var img = icon.GetComponent<Image>();
+            img.sprite = sprite; img.preserveAspect = true; img.raycastTarget = false;
+            var nameText = name != null ? name.GetComponent<TMP_Text>() : null;
+            if (card != null && nameText != null)
+            {
+                var badge = CardLevelBadge.Ensure(rt, nameText.font);
+                CardLevelBadge.Set(badge, e.level);
+            }
+            if (name != null) name.offsetMin = new Vector2(name.offsetMin.x + IconSize + IconGap, name.offsetMin.y);
+        }
+        if (row.GetComponent<Graphic>() == null)
+        {
+            var hit = row.AddComponent<Image>();
+            hit.color = Color.clear;
+        }
+        row.AddComponent<RunSummaryHoverUI>().Setup(card, card != null ? null : e.shop, e.level);
     }
 
     private static void SetText(Transform parent, string child, string value)

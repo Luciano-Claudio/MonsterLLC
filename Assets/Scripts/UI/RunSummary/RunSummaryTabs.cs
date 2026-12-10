@@ -9,6 +9,10 @@ public struct RunSummaryEntry
     public string name, value;
     public int percent; // -1 = sem %
     public float bar;   // -1 = sem barra
+    // Feedback 2026-12-10: linha de carta/melhoria da loja ganha ícone e popup de hover (RunSummaryScreen).
+    public string cardId;     // null = não é carta
+    public int level;         // nível da carta (o que chegou na run) ou da melhoria
+    public PermanentUpgradeDefinition shop; // null = não é melhoria da loja
 
     public static RunSummaryEntry Header(string text) => new() { kind = Kind.Header, name = text, percent = -1, bar = -1f };
     public static RunSummaryEntry Note(string text) => new() { kind = Kind.Note, name = text, percent = -1, bar = -1f };
@@ -78,7 +82,15 @@ public static class RunSummaryTabs
         var shares = RunSummaryRules.Shares(values);
         if (shares.Count == 0) { list.Add(RunSummaryEntry.Note(Empty)); return; }
         foreach (var s in shares)
-            list.Add(new RunSummaryEntry { kind = RunSummaryEntry.Kind.Row, name = Name(s.Id, ctx), value = N(s.Value), percent = s.Percent, bar = s.Bar });
+            list.Add(WithCard(new RunSummaryEntry { kind = RunSummaryEntry.Kind.Row, name = Name(s.Id, ctx), value = N(s.Value), percent = s.Percent, bar = s.Bar }, s.Id));
+    }
+
+    // Fonte que é carta: guarda o id e o nível que ela chegou na run (ícone + popup).
+    private static RunSummaryEntry WithCard(RunSummaryEntry e, string sourceId)
+    {
+        e.cardId = RunSummaryRules.CardIdOf(sourceId);
+        if (e.cardId != null) e.level = RunSummaryRules.PickedLevel(RunStats.CardPicks, e.cardId);
+        return e;
     }
 
     private static void Summary(List<RunSummaryEntry> list, RunSummaryContext ctx)
@@ -100,7 +112,7 @@ public static class RunSummaryTabs
         var top = RunSummaryRules.Shares(Amounts(RunStats.Dealt));
         if (top.Count == 0) list.Add(RunSummaryEntry.Note(Empty));
         for (int i = 0; i < top.Count && i < 3; i++)
-            list.Add(new RunSummaryEntry { kind = RunSummaryEntry.Kind.Row, name = Name(top[i].Id, ctx), value = N(top[i].Value), percent = top[i].Percent, bar = top[i].Bar });
+            list.Add(WithCard(new RunSummaryEntry { kind = RunSummaryEntry.Kind.Row, name = Name(top[i].Id, ctx), value = N(top[i].Value), percent = top[i].Percent, bar = top[i].Bar }, top[i].Id));
 
         list.Add(RunSummaryEntry.Header(T(UiStrings.SummaryTabSummary)));
         list.Add(RunSummaryEntry.Row(T(UiStrings.SummaryTotalDamage), N(dealt)));
@@ -175,7 +187,9 @@ public static class RunSummaryTabs
             {
                 var card = RunSummaryLabels.Card(pick.Id);
                 if (card == null || card.kind != kind) continue;
-                list.Add(RunSummaryEntry.Row(Loc.CardTitle(card), string.Format(T(UiStrings.SummaryCardLine), pick.Level, pick.Minute)));
+                var row = RunSummaryEntry.Row(Loc.CardTitle(card), string.Format(T(UiStrings.SummaryCardLine), pick.Level, pick.Minute));
+                row.cardId = pick.Id; row.level = System.Math.Max(1, pick.Level);
+                list.Add(row);
             }
             if (list.Count == before) list.Add(RunSummaryEntry.Note(Empty));
         }
@@ -191,7 +205,10 @@ public static class RunSummaryTabs
                 foreach (var u in h.upgrades)
                 {
                     int level = u != null ? PermanentShop.EffectiveLevel(heroKey, u.id) : 0;
-                    if (level > 0) list.Add(RunSummaryEntry.Row(Loc.ShopTitle(u), string.Format(T(UiStrings.CardLevelOf), level, u.maxLevel)));
+                    if (level <= 0) continue;
+                    var row = RunSummaryEntry.Row(Loc.ShopTitle(u), string.Format(T(UiStrings.CardLevelOf), level, u.maxLevel));
+                    row.shop = u; row.level = level;
+                    list.Add(row);
                 }
             }
         if (list.Count == shopBefore) list.Add(RunSummaryEntry.Note(Empty));

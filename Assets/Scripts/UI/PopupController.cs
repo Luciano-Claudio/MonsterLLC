@@ -48,6 +48,9 @@ public class PopupController : MonoBehaviour
     private CanvasGroup activeCanvasGroup;
     private GameObject currentSource;
     private Coroutine animRoutine;
+    // Some já em andamento: o Update (rede de segurança, currentSource nulo) chamava Hide() todo quadro e
+    // reiniciava o fade, que nunca chegava ao fim — o popup ficava ativo, quase transparente, pra sempre.
+    private bool hiding;
     private bool modal; // caixa fixa no centro da tela (aba Controls: "aperte uma tecla") — não segue o mouse
 
     private void Awake()
@@ -242,7 +245,26 @@ public class PopupController : MonoBehaviour
 
         activeInstance = instance;
         activeCanvasGroup = canvasGroup;
+        hiding = false;
         animRoutine = StartCoroutine(AnimateTo(canvasGroup, instance, 1f, 1f, deactivateAtEnd: false));
+    }
+
+    // Tela que desenha acima do Canvas do popup (resumo da run, order 30000) — sem isto o popup abria por trás dela.
+    // Canvas aninhado com override no popup aberto, 1 acima da tela. Chamar DEPOIS de abrir (o Unity ignora
+    // overrideSorting em Canvas desativado). Só sobe, nunca desce.
+    public void DrawAbove(Canvas screen)
+    {
+        if (screen == null) return;
+        int order = screen.rootCanvas.sortingOrder + 1;
+        foreach (var rt in new[] { simpleInstance, headerInstance })
+        {
+            if (rt == null || !rt.gameObject.activeInHierarchy) continue;
+            var c = rt.GetComponent<Canvas>();
+            if (c == null) c = rt.gameObject.AddComponent<Canvas>();
+            if (c.overrideSorting && c.sortingOrder >= order) continue;
+            c.overrideSorting = true;
+            c.sortingOrder = order;
+        }
     }
 
     // Fecha na hora, sem animação — pra quem chama no OnDisable (troca de cena: o Canvas já está desligando e
@@ -252,6 +274,7 @@ public class PopupController : MonoBehaviour
         modal = false;
         currentSource = null;
         if (animRoutine != null) { StopCoroutine(animRoutine); animRoutine = null; }
+        hiding = false;
         if (activeInstance != null) activeInstance.gameObject.SetActive(false);
     }
 
@@ -259,8 +282,9 @@ public class PopupController : MonoBehaviour
     {
         modal = false;
         currentSource = null;
-        if (activeInstance == null || !activeInstance.gameObject.activeSelf) return;
+        if (activeInstance == null || !activeInstance.gameObject.activeSelf || hiding) return;
         if (animRoutine != null) StopCoroutine(animRoutine);
+        hiding = true;
         animRoutine = StartCoroutine(AnimateTo(activeCanvasGroup, activeInstance, 0f, 0.8f, deactivateAtEnd: true));
     }
 
@@ -280,7 +304,7 @@ public class PopupController : MonoBehaviour
         }
         canvasGroup.alpha = targetAlpha;
         rect.localScale = new Vector3(targetScale, targetScale, 1f);
-        if (deactivateAtEnd) rect.gameObject.SetActive(false);
+        if (deactivateAtEnd) { rect.gameObject.SetActive(false); hiding = false; }
     }
 
     // Monta "<valor antigo riscado> -> <valor novo>" (ex.: preço de item subindo por um perk) —
