@@ -50,6 +50,11 @@ public static class L10nContentSync
             if (s == null || string.IsNullOrEmpty(s.id)) continue;
             Put(LocKeys.SpecName(s.id), s.displayName);
             Put(LocKeys.SpecDescription(s.id), s.description);
+            for (int i = 0; i < 3; i++)
+            {
+                if (s.skillNames != null && i < s.skillNames.Length && !string.IsNullOrEmpty(s.skillNames[i])) Put(LocKeys.SkillName(s.id, i), s.skillNames[i]);
+                if (s.skillDescriptions != null && i < s.skillDescriptions.Length && !string.IsNullOrEmpty(s.skillDescriptions[i])) Put(LocKeys.SkillDescription(s.id, i), s.skillDescriptions[i]);
+            }
         }
         foreach (var guid in AssetDatabase.FindAssets("t:PermanentUpgradeDefinition"))
         {

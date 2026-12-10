@@ -1300,13 +1300,17 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     {
         string generic = Loc.Ui(GenericSkillName(slot));
         var spec = AppliedSpecialization;
-        return spec == null ? generic : Loc.Content(LocKeys.SkillName(spec.id, slot), generic);
+        if (spec == null) return generic;
+        string english = spec.skillNames != null && slot < spec.skillNames.Length && !string.IsNullOrEmpty(spec.skillNames[slot]) ? spec.skillNames[slot] : generic;
+        return Loc.Content(LocKeys.SkillName(spec.id, slot), english);
     }
 
     public string SkillDescription(int slot)
     {
         var spec = AppliedSpecialization;
-        return spec == null ? "" : Loc.Content(LocKeys.SkillDescription(spec.id, slot), "");
+        if (spec == null) return "";
+        string english = spec.skillDescriptions != null && slot < spec.skillDescriptions.Length ? spec.skillDescriptions[slot] ?? "" : "";
+        return Loc.Content(LocKeys.SkillDescription(spec.id, slot), english);
     }
 
     // Texto completo da caixa (descrição + números de agora).

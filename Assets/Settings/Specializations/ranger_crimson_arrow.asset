@@ -19,3 +19,12 @@ MonoBehaviour:
   description: Every arrow and your Ultimate apply Bleeding.
   icon: {fileID: -1461691758, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 2050
+  skillNames:
+  - Crimson Arrow
+  - Camouflage
+  - Knife Spin
+  skillDescriptions:
+  - Shoots arrows toward your aim. Every arrow applies Bleeding.
+  - Hides and heals over time; enemies lose track of you. Press again to come out.
+  - Spins and throws 8 knives in every direction. They make enemies bleed and stay
+    on the ground hurting whoever steps on them.

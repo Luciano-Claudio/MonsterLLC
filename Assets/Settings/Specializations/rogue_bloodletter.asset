@@ -19,3 +19,12 @@ MonoBehaviour:
   description: Pulse, roll and bomb. Every attack poisons.
   icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
   tags: 2049
+  skillNames:
+  - Pulse
+  - Roll
+  - Bomb
+  skillDescriptions:
+  - Releases a pulse around you that damages nearby enemies for a few seconds. Every
+    hit poisons.
+  - Rolls toward your aim, immune to damage and passing through enemies.
+  - Throws a bomb toward your aim that explodes in an area. The explosion poisons.

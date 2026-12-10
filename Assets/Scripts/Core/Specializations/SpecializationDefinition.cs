@@ -13,4 +13,8 @@ public class SpecializationDefinition : ScriptableObject
     [TextArea] public string description;
     public Sprite icon; // o usuário coloca à mão
     public SpecTag tags;
+    // Tooltips das skills do HUD (feedback alpha 0.3) — EN; índice = slot do HUD (0 primário, 1 Shift, 2 Ultimate).
+    // Viram tradução skill.<id>.<slot>.name/.desc pelo L10nContentSync.
+    public string[] skillNames = new string[3];
+    [TextArea] public string[] skillDescriptions = new string[3];
 }
