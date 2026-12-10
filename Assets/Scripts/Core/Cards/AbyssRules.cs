@@ -8,6 +8,7 @@ public static class AbyssRules
     public const float StopDistance = 1.5f;
     public const float PullSeconds = 0.3f;
     public const float RoarRadius = 6f;
+    public const float RoarStun = 1f; // Rugido do Feral: atordoamento padrão (boss: BossStun)
 
     public static float Radius(int level) => level <= 0 ? 0f : 3f + level;
 

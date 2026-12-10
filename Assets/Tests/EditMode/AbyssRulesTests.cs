@@ -24,5 +24,13 @@ public class AbyssRulesTests
 
     [Test] public void Already_close_stays() => Assert.AreEqual(new Vector2(1f, 0f), AbyssRules.Destination(new Vector2(1f, 0f), Vector2.zero));
 
+    // Rugido do Feral (padrão desde 2026-12-10, decisão do usuário): atordoa 1 s; boss/mini boss 0,5 s.
+    [Test]
+    public void Feral_roar_stuns_one_second_half_on_bosses()
+    {
+        Assert.AreEqual(1f, AbyssRules.RoarStun);
+        Assert.AreEqual(0.5f, AbyssRules.BossStun(AbyssRules.RoarStun));
+    }
+
     [Test] public void Boss_stun_is_half() => Assert.AreEqual(1f, AbyssRules.BossStun(2f));
 }

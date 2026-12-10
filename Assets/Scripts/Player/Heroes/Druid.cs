@@ -512,6 +512,26 @@ public class Druid : HeroController
         actionElapsed = 0f;
         roarRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Roar (controller do urso)
+        RoarPullAndStun();
+    }
+
+    // 2026-12-10 (usuário): o Feral estava fraco — o Rugido sempre puxa os monstros num raio de 6 até perto do urso
+    // (boss/mini boss não) e atordoa 1 s (boss/mini boss 0,5 s). Combina com a garra, que só acerta de perto.
+    private static readonly List<EnemyController> roarTargets = new(64);
+
+    private void RoarPullAndStun()
+    {
+        Vector2 center = transform.position;
+        CardEffectsUtil.Nearby(center, AbyssRules.RoarRadius, null, roarTargets);
+        HeroStateCardEffects.PullAround(center, roarTargets);
+        foreach (var enemy in roarTargets)
+        {
+            if (enemy == null || enemy.IsDead) continue;
+            var status = enemy.GetComponent<StatusEffectController>();
+            if (status == null) continue;
+            bool big = enemy.IsBoss || enemy.IsMiniBoss;
+            status.ApplyStatusEffect(StatusEffectType.Stun, big ? AbyssRules.BossStun(AbyssRules.RoarStun) : AbyssRules.RoarStun, 0f);
+        }
     }
 
     // Animation Event, último frame do roar_* — libera o urso; a redução de dano segue até
