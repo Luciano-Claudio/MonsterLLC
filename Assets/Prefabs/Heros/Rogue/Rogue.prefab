@@ -708,6 +708,7 @@ GameObject:
   - component: {fileID: 4667160624128414624}
   - component: {fileID: 1294547129462255283}
   - component: {fileID: -8973737408006799038}
+  - component: {fileID: 9091299714697979869}
   m_Layer: 8
   m_Name: Rogue
   m_TagString: Player
@@ -991,6 +992,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.5}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
+--- !u!114 &9091299714697979869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8504150220569845969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 7600000000000001, guid: c960a5e41859d0149ac6d2413c2af157, type: 3}
+  clonePrefabFeral: {fileID: 7600000000000001, guid: 793c1598f5529f1459d4208cc7fb7eb2, type: 3}
+  spawnDistance: 1.2
 --- !u!1001 &1435561689476454117
 PrefabInstance:
   m_ObjectHideFlags: 0

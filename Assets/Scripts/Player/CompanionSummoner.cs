@@ -10,7 +10,7 @@ public class CompanionSummoner : MonoBehaviour
     [SerializeField] private GameObject weaponPrefab; // Arma Desperta (só no Barbarian)
     [Tooltip("Clone (carta, todos): cópia translúcida do herói. No Druid, esta é a forma humana (Floresta).")]
     [SerializeField] private GameObject clonePrefab;
-    [Tooltip("Só Druid: clone da forma de urso (Feral).")]
+    [Tooltip("Druid: clone da forma de urso (Feral). Rogue: clone do Bombardier.")]
     [SerializeField] private GameObject clonePrefabFeral;
     [SerializeField] private float spawnDistance = 1.2f; // 🔢 distância do herói onde a arma aparece
 
@@ -38,7 +38,8 @@ public class CompanionSummoner : MonoBehaviour
         if (cooldown <= 0f) { cloneTimer = 0f; return; }
         cloneTimer += Time.deltaTime;
         if (cloneTimer < cooldown) return;
-        bool feral = hero is Druid druid && druid.IsFeral && clonePrefabFeral != null;
+        // Segunda variante: Druid urso (Feral) ou Rogue Bombardier — CloneSource.Feral guarda qual nasceu.
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier)) && clonePrefabFeral != null;
         var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return;
         cloneTimer = 0f;

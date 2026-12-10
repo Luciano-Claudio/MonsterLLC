@@ -31,6 +31,18 @@ public static class CloneAnimatorBuilder
             "ult_leaves_", "AnimationLeavesSpellEvent");
         Build(Load("Assets/Animation/Heros/Mage/Mage.controller"), "Clone_Mage", "idle_", "walk_", "attack_continuous_", "AnimationFireStartEvent",
             "ult_", "AnimationUltimateLaunchEvent");
+        BuildRogue();
+        AssetDatabase.SaveAssets();
+    }
+
+    // Rogue (2026-12-10): o golpe do clone segue a especialização — Bloodletter ataca com o pulso e solta a bomba na
+    // ult; Bombardier o contrário (bomba no golpe, pulso na ult).
+    [MenuItem("Tools/Cards/Build Rogue Clone Animators")]
+    public static void BuildRogue()
+    {
+        var rogue = Load("Assets/Animation/Heros/Rogue/Rogue.controller");
+        Build(rogue, "Clone_RogueBloodletter", "idle_", "walk_", "attack_start_", "AnimationAttackStartEndEvent", "ult_", "AnimationBombLaunchEvent");
+        Build(rogue, "Clone_RogueBombardier", "idle_", "walk_", "ult_", "AnimationBombLaunchEvent", "attack_start_", "AnimationAttackStartEndEvent");
         AssetDatabase.SaveAssets();
     }
 

@@ -36,6 +36,7 @@ public class RogueBomb : MonoBehaviour
     // ricochete, estilhaço) nunca geram filhas e contam na mesma Volley.
     [System.NonSerialized] public GameObject SourcePrefab; // de onde nascem as filhas (o Rogue preenche)
     private bool projectileCards;
+    private CloneSource cloneSource; // nulo = herói; bomba lançada pelo clone = o clone
     private bool isChild;
     private EnemyController ignoreTarget; // filha: passa por quem gerou ela
     private EnemyController homingTarget;
@@ -54,6 +55,7 @@ public class RogueBomb : MonoBehaviour
     public void Launch(Vector2 dir, float bombDamage, LayerMask layerMask, float bombSpeed, float maxDistance, float bombExplosionRadius,
         CardAbility bombAbility, bool applyPoison, Volley bombVolley)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto desta bomba é de quem lançou
         ability = bombAbility;
         poison = applyPoison;
         volley = bombVolley;
@@ -160,7 +162,7 @@ public class RogueBomb : MonoBehaviour
             if (ReferenceEquals(enemy, ignoreTarget)) continue; // filha não acerta quem gerou ela
             float factor = volley == null ? 1f
                 : VolleyRules.HitFactor(volley.RegisterHit(enemy.GetInstanceID()), enemy.IsBoss || enemy.IsMiniBoss);
-            HeroDamage.Direct(enemy, damage * factor, ability);
+            HeroDamage.Direct(enemy, damage * factor, ability, from: cloneSource);
             if (poison) Rogue.ApplyBloodletterPoison(enemy, damage * factor);
             if (source == null) source = enemy;
         }
@@ -203,6 +205,7 @@ public class RogueBomb : MonoBehaviour
         // speed/distância já trazem o SpeedFactor do pai — a filha não multiplica de novo.
         bool cards = projectileCards;
         child.Launch(dir, damage * percent, enemyLayerMask, speed, distance, explosionRadius * scale, ability, poison, volley);
+        child.cloneSource = cloneSource; // filha da bomba do clone continua sendo do clone
         if (cards) { child.speed = speed; child.defaultMaxDistance = distance; }
     }
 

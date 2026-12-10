@@ -25,6 +25,7 @@ public class RoguePulseArea : MonoBehaviour
     private float damagePerTick;
     private CardAbility ability = CardAbility.Primary; // Bloodletter: primário; Bombardier: Ultimate
     private bool poison; // Bloodletter: cada tick envenena (RogueRules.PoisonDps)
+    public CloneSource Source; // nulo = herói; cópia presa no clone = o clone (acerto/abate dele)
     private readonly PerTargetTickTracker tickTracker = new PerTargetTickTracker(1f);
     private float nextPruneTime;
     private const float PruneInterval = 1f;
@@ -88,7 +89,7 @@ public class RoguePulseArea : MonoBehaviour
             if (enemy == null || enemy.IsDead) continue;
             if (!tickTracker.TryHit(enemy.GetInstanceID(), now)) continue;
             // Área pulsante, sem Game Feel (juice false) — mesmo critério do rastro do MageFireball.
-            HeroDamage.Direct(enemy, damagePerTick, ability, juice: false);
+            HeroDamage.Direct(enemy, damagePerTick, ability, juice: false, from: Source);
             if (poison) Rogue.ApplyBloodletterPoison(enemy, damagePerTick);
         }
 

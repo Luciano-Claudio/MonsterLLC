@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Rogue : HeroController
+public class Rogue : HeroController, ICloneHero
 {
     // ---------- Ataque primário — Self Area Pulse (GDD Seção 17.5) ----------
     // Redesenho a pedido do usuário: 3 estágios. 1) attack_start (corpo do Rogue, 4 diagonais)
@@ -160,6 +160,29 @@ public class Rogue : HeroController
     // Dano base de cada botão (cartas de dano do botão + multiplicadores centrais).
     private float UltimateBaseDamage => stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
 
+    // Números do pulso (herói e clone). Ultimate do Bombardier: área 2× fixa (sem carta de área —
+    // pedido do usuário), dano 3× e 6 s; cartas dela só de dano e duração. Primário do
+    // Bloodletter: como sempre, com as cartas de área/duração do primário.
+    private void PulseNumbers(bool asUltimate, out float area, out float damage, out float duration)
+    {
+        area = asUltimate
+            ? RogueRules.PulseAreaFactor(true, 0)
+            : RogueRules.PulseAreaFactor(false, 0) * Cards.Get(CardAbility.Primary, CardStat.Area);
+        damage = asUltimate ? UltimateBaseDamage * RogueRules.UltPulseDamageMultiplier : EffectsBaseDamage;
+        duration = asUltimate
+            ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.PulseDuration)
+            : pulseDuration * Cards.Get(CardAbility.Primary, CardStat.PulseDuration);
+    }
+
+    // Raio do pulso no mundo (Auto Play e clone decidem por ele).
+    private float PulseWorldRadius(bool asUltimate, float bodyScale)
+    {
+        PulseNumbers(asUltimate, out float area, out _, out _);
+        var circle = pulseArea != null ? pulseArea.GetComponent<CircleCollider2D>() : null;
+        float baseRadius = circle != null ? circle.radius : 1f;
+        return baseRadius * pulseSizeMultiplier * area * Mathf.Abs(bodyScale);
+    }
+
     // Animation Event, no fim do clipe "attack_start" (4 diagonais) — libera o Rogue pra se
     // mover livremente (decisão do usuário) e ativa a área de dano (filho RoguePulseArea, que
     // segue o Rogue por ser filho de verdade). O dano em si não acontece mais aqui — é tudo
@@ -171,24 +194,14 @@ public class Rogue : HeroController
 
         isAttacking = false;
 
-        // Ultimate do Bombardier: área 2× fixa (sem carta de área — pedido do usuário), dano 3×
-        // e 6 s; cartas dela só de dano e duração. Primário do Bloodletter: como sempre.
-        float area = pulseIsUltimate
-            ? RogueRules.PulseAreaFactor(true, 0)
-            : RogueRules.PulseAreaFactor(false, 0) * Cards.Get(CardAbility.Primary, CardStat.Area);
-        float damage = pulseIsUltimate
-            ? UltimateBaseDamage * RogueRules.UltPulseDamageMultiplier
-            : EffectsBaseDamage;
-        activePulseDuration = pulseIsUltimate
-            ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.PulseDuration)
-            : pulseDuration * Cards.Get(CardAbility.Primary, CardStat.PulseDuration);
-
+        PulseNumbers(pulseIsUltimate, out float area, out float damage, out activePulseDuration);
         if (pulseArea != null)
         {
             // Escala o GameObject — RoguePulseArea já lê transform.localScale sozinho (via
             // CircleCollider2D/SpriteRenderer nativos da Unity), então só o multiplicador
             // precisa ser aplicado aqui, 1 único lugar.
             pulseArea.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
+            pulseArea.Source = null;
             pulseArea.Activate(damage, pulseTickInterval,
                 pulseIsUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !isBombardier);
         }
@@ -261,8 +274,16 @@ public class Rogue : HeroController
         if (bombLaunchFired) return;
         bombLaunchFired = true;
         if (bombPrefab == null) return;
+        LaunchBombs(transform.position, RawAimDirection, bombIsPrimary, isBombardier);
+    }
 
-        if (!bombIsPrimary)
+    // Bombas do herói ou do clone (origem e mira de quem lança). asPrimary: leque do Bombardier;
+    // senão a bomba da Ultimate do Bloodletter. bombardier decide o veneno.
+    private void LaunchBombs(Vector2 origin, Vector2 aim, bool asPrimary, bool bombardier)
+    {
+        if (bombPrefab == null) return;
+        if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
+        if (!asPrimary)
         {
             // Ultimate do Bloodletter (tag UltProjectile): itens Leque (+1 bomba por nível, 15°) e
             // Estilhaçada (3 bombas menores na explosão).
@@ -272,7 +293,7 @@ public class Rogue : HeroController
             float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
             foreach (float offset in UltimateCardRules.FanOffsets(1 + fanExtra, UltimateCardRules.MageFanSpacing))
             {
-                var ultBomb = SpawnBomb(Quaternion.Euler(0f, 0f, offset) * RawAimDirection, ultDamage, ultRadius, CardAbility.Ultimate, null);
+                var ultBomb = SpawnBomb(origin, Quaternion.Euler(0f, 0f, offset) * aim, ultDamage, ultRadius, CardAbility.Ultimate, null, bombardier);
                 if (ultBomb != null) ultBomb.SetShatter(shatter);
             }
             return;
@@ -280,22 +301,22 @@ public class Rogue : HeroController
 
         // Bombardier: leque como os martelos do Paladin, sem teto (cartas de projétil).
         int count = RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), 0);
-        RogueRules.FanAngles(count, RawAimDirection.y, fanAngles);
+        RogueRules.FanAngles(count, aim.y, fanAngles);
         float damage = EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
         float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
         var volley = new Volley(); // 1 leva por clique: boss/mini boss leva só 1 explosão cheia, as outras 25%
         foreach (float angle in fanAngles)
-            SpawnBomb(Quaternion.Euler(0f, 0f, angle) * RawAimDirection, damage, radius, CardAbility.Primary, volley);
+            SpawnBomb(origin, Quaternion.Euler(0f, 0f, angle) * aim, damage, radius, CardAbility.Primary, volley, bombardier);
     }
 
-    private RogueBomb SpawnBomb(Vector2 direction, float damage, float radius, CardAbility ability, Volley volley)
+    private RogueBomb SpawnBomb(Vector2 origin, Vector2 direction, float damage, float radius, CardAbility ability, Volley volley, bool bombardier)
     {
-        var bombObj = Instantiate(bombPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+        var bombObj = Instantiate(bombPrefab, origin, Quaternion.identity, HeroController.HerosContainer);
         var bomb = bombObj.GetComponent<RogueBomb>();
         if (bomb == null) return null;
         bomb.SourcePrefab = bombPrefab; // filhas (divisão/ricochete/estilhaço) nascem do mesmo prefab
         bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius,
-            ability, applyPoison: !isBombardier, volley);
+            ability, applyPoison: !bombardier, volley);
         return bomb;
     }
 
@@ -445,6 +466,54 @@ public class Rogue : HeroController
     // Passiva (GDD Seção 17.5) — "4× mais Energia de Ultimate por kill". Só o Bloodletter; o
     // Bombardier só troca os botões (pedido do usuário).
     protected override float UltimateEnergyMultiplier => RogueRules.EnergyMultiplier(isBombardier);
+
+    // ---------- Auto Play e clone (2026-12-10) ----------
+    // Bombardier: bomba no primário (alcance da bomba), pulso grande na Ultimate (sai com monstro no
+    // raio dele). Bloodletter: pulso no primário (monstro no raio do pulso), bomba na Ultimate (regra padrão).
+    protected override float AutoPlayPrimaryRange => isBombardier
+        ? bombMaxDistance * ProjectileCards.SpeedFactor
+        : PulseWorldRadius(false, transform.localScale.x);
+    protected override bool AutoPlayWantsUltimate() => isBombardier
+        ? autoScan.HasTarget && AutoPlayRules.InRange(autoScan.NearestSqr, PulseWorldRadius(true, transform.localScale.x))
+        : base.AutoPlayWantsUltimate();
+
+    // Clone: nasce com a especialização do herói (CloneSource.Feral = "nasceu Bombardier", mesmo campo
+    // da forma do Druid — ver CompanionSummoner) e solta o golpe dela a partir de onde está.
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (s.Feral) LaunchBombs(clone.transform.position, CloneAim(clone, target), asPrimary: true, bombardier: true);
+        else ClonePulse(clone, asUltimate: false, bombardier: false);
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (s.Feral) ClonePulse(clone, asUltimate: true, bombardier: true);
+        else LaunchBombs(clone.transform.position, CloneAim(clone, target), asPrimary: false, bombardier: false);
+    }
+
+    public bool CloneShift(CloneSource s, PetController clone) => false; // a Cambalhota não é ofensiva
+
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(s.Feral
+        ? bombMaxDistance * ProjectileCards.SpeedFactor
+        : PulseWorldRadius(false, cloneScale));
+
+    private static Vector2 CloneAim(PetController clone, EnemyController target) => target != null
+        ? ((Vector2)(target.transform.position - clone.transform.position)).normalized
+        : clone.Facing;
+
+    // Pulso do clone: cópia da área do herói presa no clone, pelo tempo do pulso (some junto com ele).
+    private void ClonePulse(PetController clone, bool asUltimate, bool bombardier)
+    {
+        if (pulseArea == null) return;
+        PulseNumbers(asUltimate, out float area, out float damage, out float duration);
+        var obj = Instantiate(pulseArea.gameObject, clone.transform);
+        obj.transform.localPosition = pulseArea.transform.localPosition;
+        obj.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
+        var copy = obj.GetComponent<RoguePulseArea>();
+        copy.Source = CloneSource.Current; // acerto (e abate) é do clone
+        copy.Activate(damage, pulseTickInterval, asUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !bombardier);
+        Destroy(obj, duration);
+    }
 
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
