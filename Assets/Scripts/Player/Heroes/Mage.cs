@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Mage : HeroController, ICloneHero
@@ -287,7 +288,7 @@ public class Mage : HeroController, ICloneHero
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
         rollFireTickDamage ??= RollFireTickDamage;
         fireStatusDpsGetter ??= PrimaryFireStatusDps;
-        attackHitbox.transform.localScale = Vector3.one * attackHitboxSizeMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area)
+        attackHitbox.transform.localScale = Vector3.one * PrimaryAreaFactor()
             * (1f + CardRunState.NextPrimaryArea); // catálogo de cartas: Relentless Momentum
         attackHitbox.TickHitWeight = 1f / PrimaryDuration.PiecesPerCycle;
         attackHitbox.StartFire(rollFireTickDamage, ActionSpeedMultiplier,
@@ -323,7 +324,7 @@ public class Mage : HeroController, ICloneHero
         // A cópia herda o FireLight do original e ganha outro no Awake — fica só o novo (último).
         var lights = copy.GetComponentsInChildren<FireLight>(true);
         for (int i = 0; i < lights.Length - 1; i++) Destroy(lights[i].gameObject);
-        copy.transform.localScale = Vector3.one * scale * attackHitboxSizeMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area);
+        copy.transform.localScale = Vector3.one * scale * PrimaryAreaFactor();
         copy.TickHitWeight = 1f / PrimaryDuration.PiecesPerCycle;
         copy.StartFire(RollFireTickDamage, ActionSpeedMultiplier, immolation ? PrimaryFireStatusDps : null, fireballFireStatusDuration);
         float frame = FlameCycleSeconds / PrimaryDuration.CycleFrames;
@@ -375,9 +376,14 @@ public class Mage : HeroController, ICloneHero
 
     // Dano de 1 tick do fogo — regra do usuário: cada animação (ciclo) dá o dano do Mage naquele momento,
     // dividido em 3 ticks (1 por pedaço). O crítico é sorteado no HeroDamage.Direct.
-    private float RollFireTickDamage()
-        => stats.damage * attackDamageMultiplier * HeroController.CentralDamageMultiplier
-            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage) / PrimaryDuration.PiecesPerCycle;
+    private float RollFireTickDamage() => FlameCycleDamage() / PrimaryDuration.PiecesPerCycle;
+
+    // Dano de 1 animação inteira da chama (também mostrado no tooltip do HUD).
+    private float FlameCycleDamage() => stats.damage * attackDamageMultiplier * HeroController.CentralDamageMultiplier
+        * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
+
+    // Tamanho da chama: perks + carta de área do primário (+ loja, dentro do Get).
+    private float PrimaryAreaFactor() => attackHitboxSizeMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area);
 
     // Duração real de 1 ciclo da chama (clipe attack_continuous ÷ velocidade de ação). 1 s se não achar o clipe.
     private float flameClipSeconds = -1f;
@@ -518,23 +524,21 @@ public class Mage : HeroController, ICloneHero
         if (fireballPrefab == null) return;
 
         // Catálogo de cartas: o crítico é sorteado no HeroDamage.Direct, por inimigo da explosão.
-        float impactDamage = stats.damage * ultimateDamageMultiplier * HeroController.CentralDamageMultiplier
-            * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        float impactDamage = FireballImpactDamage();
         float trailDamagePerTick = stats.damage * ultimateTrailDamageMultiplier * HeroController.CentralDamageMultiplier;
         float fireStatusDamagePerSecond = stats.damage * fireStatusDamageMultiplier * HeroController.CentralDamageMultiplier
             * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage); // etapa 4 — DOT segue o ataque inicial
         // Explosão e área no chão escalam junto com o tamanho da bola de fogo — valor FINAL
         // (já multiplicado) calculado aqui, não dentro do MageFireball (ver comentário lá
         // sobre circleCollider.radius precisar compensar a escala do GameObject).
-        float ultimateAreaCard = HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area) * HeroController.CardAttackSizeFactor; // etapa 4 + Colossus
-        float explosionRadius = fireballExplosionRadius * ultimateSizeMultiplier * ultimateAreaCard;
-        float groundedRadius = fireballGroundedRadius * ultimateSizeMultiplier * ultimateAreaCard;
+        float explosionRadius = fireballExplosionRadius * UltimateAreaFactor();
+        float groundedRadius = fireballGroundedRadius * UltimateAreaFactor();
 
         bool trindade = self && trindadeFlamejanteEnabled && ultimateUseCount % 3 == 0;
 
         // Ultimate em Leque (carta, 2026-12-10): +1 bola por nível, 15° entre elas, todas com dano cheio. Na
         // vez da Trindade, as 2 extras dela entram no mesmo leque. Só a bola do meio deixa a trilha.
-        int fanExtra = Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+        int fanExtra = FireballCount() - 1;
         if (fanExtra > 0)
         {
             var offsets = UltimateCardRules.FanOffsets(1 + fanExtra + (trindade ? 2 : 0), UltimateCardRules.MageFanSpacing);
@@ -561,6 +565,34 @@ public class Mage : HeroController, ICloneHero
             SpawnUltimateFireball(origin, aim,
                 impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: self);
         }
+    }
+
+    // Contas da bola de fogo, compartilhadas com o tooltip do HUD.
+    private float FireballImpactDamage() => stats.damage * ultimateDamageMultiplier * HeroController.CentralDamageMultiplier
+        * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+    // Explosão e área no chão: tamanho da bola (perks) × carta de área da Ultimate × Colossus (etapa 4).
+    private float UltimateAreaFactor() => ultimateSizeMultiplier * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area) * HeroController.CardAttackSizeFactor;
+    // 1 bola + Ultimate em Leque (a Trindade soma 2 só a cada 3 usos — fora da conta fixa).
+    private int FireballCount() => 1 + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+
+    public override void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        if (slot == 0)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(FlameCycleDamage())));
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(PrimaryAreaFactor())));
+            int extra = FlameExtraCycles; // chama = 1 animação + Lasting Flames (nível 10 = enquanto segurar)
+            lines.Add(new SkillStatLine(UiStrings.SkillDuration, extra == PrimaryDuration.Infinite ? "∞"
+                : SkillTooltipRules.Seconds((1 + extra) * FlameCycleSeconds, comma)));
+        }
+        else if (slot == 2)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(FireballImpactDamage())));
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(UltimateAreaFactor())));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, FireballCount().ToString()));
+        }
+        base.DescribeSkill(slot, lines);
     }
 
     private void SpawnUltimateFireball(Vector2 origin, Vector2 direction, float impactDamage, float trailDamagePerTick, float fireStatusDamagePerSecond,

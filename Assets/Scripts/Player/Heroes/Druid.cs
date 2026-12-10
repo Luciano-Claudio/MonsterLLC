@@ -222,7 +222,7 @@ public class Druid : HeroController, ICloneHero
         if (isOwlForm)
         {
             owlElapsed += Time.deltaTime;
-            if (owlElapsed >= owlDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)) EndOwlForm(); // carta de duração do Shift
+            if (owlElapsed >= OwlDuration()) EndOwlForm(); // carta de duração do Shift
             UpdateOwlMoveParams();
         }
 
@@ -314,8 +314,7 @@ public class Druid : HeroController, ICloneHero
         var enemies = EnemiesNear(transform.position);
 
         // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
-        SpawnVinesOn(enemies, DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
-            PermanentBonuses.DruidNatureLevel, isFeral));
+        SpawnVinesOn(enemies, VineCountFor(isFeral));
     }
 
     // Clone (carta): o clone da forma Floresta solta as vinhas do primário nos monstros perto DELE.
@@ -328,8 +327,7 @@ public class Druid : HeroController, ICloneHero
             if (hitbox != null) { Sfx.Play(SoundId.DruidClaw); ApplyClawHits(hitbox, clone.Facing, s.ShiftRemaining > 0f); }
             return;
         }
-        SpawnVinesOn(EnemiesNear(clone.transform.position), DruidRules.VineCount(vineCount,
-            Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.DruidNatureLevel, false));
+        SpawnVinesOn(EnemiesNear(clone.transform.position), VineCountFor(false));
     }
 
     // Floresta: as folhas na tela inteira. Feral: a Cabeçada na frente do clone (raio do hitbox do herói) + Rachadura no pé dele.
@@ -360,7 +358,7 @@ public class Druid : HeroController, ICloneHero
         if (!CompanionRules.UsesShift(barbarian: false, feral: s.Feral)) return false;
         var (close, boss) = CountAround(clone.transform.position);
         if (!AutoPlayRules.DruidWantsRoar(close, boss)) return false;
-        s.ShiftRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+        s.ShiftRemaining = RoarDuration();
         Sfx.Play(SoundId.DruidRoar);
         RoarPullAndStun(clone.transform.position);
         return true;
@@ -480,6 +478,39 @@ public class Druid : HeroController, ICloneHero
 
     // Cartas de área do Primário (vinha / garra), como a flecha do Ranger.
     private static float PrimaryAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area) * CardAttackSizeFactor;
+    // Garra: a hitbox já cresce com o urso; aqui só a carta de área do Primário.
+    private static float ClawAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area);
+
+    // Contas compartilhadas entre as skills e o tooltip do HUD (feedback alpha 0.3).
+    // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
+    private int VineCountFor(bool feral) => DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
+        PermanentBonuses.DruidNatureLevel, feral);
+    private float OwlDuration() => owlDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
+    private float RoarDuration() => roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
+    private float LeavesPoisonDps => UltimateBaseDamage * leavesPoisonDamagePercent / 100f;
+    private float HeadbuttDamage => UltimateBaseDamage * elkHeadbuttDamageMultiplier;
+
+    public override void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        if (slot == 0)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage)));
+            if (isFeral) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(ClawAreaFactor)));
+            else lines.Add(new SkillStatLine(UiStrings.SkillCount, VineCountFor(false).ToString()));
+        }
+        else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(isFeral ? RoarDuration() : OwlDuration(), comma)));
+        else if (slot == 2)
+        {
+            if (isFeral) lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(HeadbuttDamage)));
+            else
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(LeavesPoisonDps)));
+                lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(leavesPoisonDuration, comma)));
+            }
+        }
+        base.DescribeSkill(slot, lines);
+    }
 
     private readonly Dictionary<Collider2D, Vector3> clawHitboxBaseScale = new();
     private void ScaleClawHitbox(Collider2D hitbox)
@@ -487,7 +518,7 @@ public class Druid : HeroController, ICloneHero
         if (!clawHitboxBaseScale.TryGetValue(hitbox, out var baseScale))
             clawHitboxBaseScale[hitbox] = baseScale = hitbox.transform.localScale;
         // A hitbox é filha do urso: já cresce com o tamanho dele. Aqui só entra carta de área do Primário (se houver).
-        Vector3 wanted = baseScale * Cards.Get(CardAbility.Primary, CardStat.Area);
+        Vector3 wanted = baseScale * ClawAreaFactor;
         if (hitbox.transform.localScale == wanted) return;
         hitbox.transform.localScale = wanted;
         Physics2D.SyncTransforms(); // o Overlap logo abaixo precisa do collider já no tamanho novo
@@ -539,7 +570,7 @@ public class Druid : HeroController, ICloneHero
         // Dedup obrigatório — todo monstro tem 2 Collider2D (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(screenOverlapBuffer, count, leavesTargets);
 
-        float poisonDps = UltimateBaseDamage * leavesPoisonDamagePercent / 100f; // ativação: escala com a carta de dano da Ultimate
+        float poisonDps = LeavesPoisonDps; // ativação: escala com a carta de dano da Ultimate
         foreach (var enemy in leavesTargets)
         {
             if (enemy == null || enemy.IsDead) continue;
@@ -582,7 +613,7 @@ public class Druid : HeroController, ICloneHero
         Sfx.Play(SoundId.DruidRoar);
         isAttacking = true; // trava ataque/movimento só durante a animação (AnimationRoarEndEvent)
         actionElapsed = 0f;
-        roarRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
+        roarRemaining = RoarDuration(); // carta de duração do Shift
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Roar (controller do urso)
         RoarPullAndStun();
     }
@@ -948,7 +979,7 @@ public class Druid : HeroController, ICloneHero
     {
         foreach (var enemy in elkHeadbuttTargets)
         {
-            float headbuttDamage = UltimateBaseDamage * elkHeadbuttDamageMultiplier; // stats.damage já é o do Alce
+            float headbuttDamage = HeadbuttDamage; // stats.damage já é o do Alce
             HeroDamage.Direct(enemy, headbuttDamage, CardAbility.Ultimate);
             ApplyRoarPoison(enemy, DruidRules.RoarPoisonDps(headbuttDamage, roar));
             // D9.1: quem leva a Cabeçada (Ultimate do Feral) fica stunado — mesma paralisia da

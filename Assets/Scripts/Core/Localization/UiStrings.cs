@@ -7,6 +7,7 @@ public static class UiStrings
     // Cartas
     // Tooltips das skills do HUD (feedback alpha 0.3).
     public static readonly LocString SkillDamage = new("ui.skill.damage", "Damage");
+    public static readonly LocString SkillDamagePerSecond = new("ui.skill.damage_per_second", "Damage per second");
     public static readonly LocString SkillArea = new("ui.skill.area", "Area");
     public static readonly LocString SkillCooldown = new("ui.skill.cooldown", "Cooldown");
     public static readonly LocString SkillEnergyCost = new("ui.skill.energy_cost", "Energy cost");
