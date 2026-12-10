@@ -4827,7 +4827,7 @@ TextureImporter:
         width: 16
         height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4836,6 +4836,160 @@ TextureImporter:
       bones: []
       spriteID: f4766d8d7b9070a41b2a63c3ed3d0b0c
       internalID: -2002856625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_194
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 496
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf42bcfbbf29d294595e7c5b2f12191f
+      internalID: -1922289228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_195
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 496
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36cad8d75b117de4ba6516435f02f33c
+      internalID: 402161368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_196
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 528
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6597ffd7222d68c49a1ac499085855fe
+      internalID: -71299679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_197
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 496
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 696e486485b3ed64d975663e0fb4aa99
+      internalID: -904668921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_198
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 583
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9898f75e95cf9d45a56e8cd10a13966
+      internalID: -53928247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_199
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 560
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58293c0038b44c04cb43f3123841487d
+      internalID: 1165917613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_200
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 496
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 526c91ae6b1fe0f4a85ffa4a8ec3b20e
+      internalID: 1017773573
       vertices: []
       indices: 
       edges: []
@@ -4962,8 +5116,15 @@ TextureImporter:
       Icons_191: -951078698
       Icons_192: -421442168
       Icons_193: -2002856625
+      Icons_194: -1922289228
+      Icons_195: 402161368
+      Icons_196: -71299679
+      Icons_197: -904668921
+      Icons_198: -53928247
+      Icons_199: 1165917613
       Icons_2: -832277753
       Icons_20: 791347309
+      Icons_200: 1017773573
       Icons_21: -1872876307
       Icons_22: 639710015
       Icons_23: 1787019264
