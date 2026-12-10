@@ -466,6 +466,29 @@ public class Barbarian : HeroController
         }
     }
 
+    // Arma Desperta / Clone (cartas 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
+    // Sangue sangra (mesma % e duração do golpe do herói); Terremoto abre a Rachadura no pé do companheiro, na direção
+    // dele, com metade do dano do golpe (a fatia do companheiro já está em `damage`). Sem som: 4 armas virariam ruído.
+    public void ApplyCompanionHit(PetController pet, List<EnemyController> hits, float damage)
+    {
+        if (bloodlust)
+        {
+            float dps = damage * bloodlustBleedPercentOfHit / 100f;
+            foreach (var enemy in hits)
+            {
+                if (enemy == null || enemy.IsDead) continue;
+                var status = enemy.GetComponent<StatusEffectController>();
+                if (status != null) status.ApplyStatusEffect(StatusEffectType.Bleeding, bloodlustBleedDuration, dps);
+            }
+            return;
+        }
+        if (groundCrackPrefab == null || pet == null) return;
+        Vector2 f = pet.Facing;
+        var dir = f.y >= 0f ? (f.x >= 0f ? GroundCrack.Direction.NE : GroundCrack.Direction.NW)
+                            : (f.x >= 0f ? GroundCrack.Direction.SE : GroundCrack.Direction.SW);
+        SpawnGroundCrackAtWithDamage(pet.transform.position, dir, Mathf.Max(1f, damage * 0.5f), permanent: false);
+    }
+
     // Extraído de AnimationAttackHitEvent (dano configurável) pra ser reaproveitado por #30
     // "Eco do Impacto" (SpawnGroundCrackAt, abaixo, com o dano/tick BASE, sem os bônus
     // condicionais do golpe original — o eco é sempre "o crack normal", nunca turbinado 2x).
