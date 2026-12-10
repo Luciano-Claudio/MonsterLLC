@@ -154,6 +154,7 @@ public class Rogue : HeroController, ICloneHero
     {
         attackStartEndFired = false;
         pulseIsUltimate = asUltimate;
+        ApplyAbilityAnimSpeed(asUltimate ? CardAbility.Ultimate : CardAbility.Primary);
         AnimatorTrigger("AttackTrigger"); // Animator decide AttackStart via AnyState
     }
 
@@ -261,6 +262,8 @@ public class Rogue : HeroController, ICloneHero
     {
         bombLaunchFired = false;
         bombIsPrimary = asPrimary;
+        // Carta de velocidade do arremesso (Ultimate do Bloodletter); no primário volta ao valor base.
+        ApplyAbilityAnimSpeed(asPrimary ? CardAbility.Primary : CardAbility.Ultimate);
         AnimatorTrigger("UltimateTrigger");
     }
 
@@ -391,8 +394,11 @@ public class Rogue : HeroController, ICloneHero
             // velocidade neste mesmo frame (não está em "Walk"); aqui sobrescreve com a
             // velocidade do roll, agora bloqueada de verdade por Collider2D sólido (ex.:
             // props) em vez de atravessar.
-            if (rb != null) rb.linearVelocity = rollDirection * rollSpeed;
-            else transform.Translate(rollDirection * rollSpeed * Time.deltaTime);
+            // Carta "velocidade da Cambalhota" (AnimSpeed do Shift): rola mais rápido no mesmo
+            // clipe, ou seja, mais longe — o estado Roll do Animator não usa ActionSpeedMultiplier.
+            float speed = rollSpeed * AbilityAnimSpeedFactor(CardAbility.Shift);
+            if (rb != null) rb.linearVelocity = rollDirection * speed;
+            else transform.Translate(rollDirection * speed * Time.deltaTime);
 
             // Empurra (sem dano) cada monstro no caminho 1x só por ativação; sem o HashSet, um
             // monstro parado no trajeto levaria um knockback por frame.

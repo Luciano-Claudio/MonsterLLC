@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: rogue_bomb_ult_area
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: rogue_bomb_ult_area
+  kind: 1
+  title: Big Boom
+  description: +{0} Bomb Explosion Size
+  icon: {fileID: -924598941573296639, guid: b17c80a058e13fd4c8c4d331e321ce63, type: 3}
+  ability: 3
+  stat: 1
+  valuePerLevel: 0.15
+  maxLevel: 10
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Rogue
+  requiredTags: 1
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 
