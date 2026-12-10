@@ -22,7 +22,7 @@ public class AncientDangerLeaderController : MeleeEnemyController
         var hero = PlayerHero;
         if (hero == null) return;
 
-        hero.TakeDamage(stats.attackDamage);
+        using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
 
         if (impactEffectPrefab != null)
             Instantiate(impactEffectPrefab, hitbox.transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));

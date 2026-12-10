@@ -43,7 +43,7 @@ public class DragonController : MeleeEnemyController
         var hero = PlayerHero;
         if (hero == null) return;
 
-        hero.TakeDamage(stats.attackDamage);
+        using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
 
         isContinuousAttacking = true;
         attackEndRequested = false;
@@ -74,7 +74,7 @@ public class DragonController : MeleeEnemyController
 
         continuousDamageTick.Tick(Time.deltaTime);
         if (continuousDamageTick.TryConsume())
-            hero.TakeDamage(stats.attackDamage);
+            using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 
     // Animation Event, 1º frame do attack_end — fecha de vez o ciclo contínuo (o Update()

@@ -22,6 +22,9 @@ public class HeroStateCardEffects : MonoBehaviour
     private OrbitingEffects orbit;
 
     public static float ExtraReduction => CardRunState.ExtraReduction;
+    // Resumo da run: de qual carta veio cada pedaço do ExtraReduction (stat, valor) — recalculado no Update.
+    private static readonly List<(CardStat stat, float value)> extraReductionParts = new();
+    public static IReadOnlyList<(CardStat stat, float value)> ExtraReductionParts => extraReductionParts;
 
     private void OnEnable()
     {
@@ -65,7 +68,7 @@ public class HeroStateCardEffects : MonoBehaviour
         if (CardRunState.ScarRemaining > 0f && (CardRunState.ScarRemaining -= dt) <= 0f) CardRunState.ScarStacks = 0;
 
         var hero = HeroController.Instance;
-        if (hero == null) { CardRunState.ExtraReduction = 0f; return; }
+        if (hero == null) { CardRunState.ExtraReduction = 0f; extraReductionParts.Clear(); return; }
 
         // Movimento contínuo (Relentless Momentum, Moving Fortress).
         if (hero.IsMovingInput) CardRunState.MovingSeconds += dt;
@@ -95,13 +98,19 @@ public class HeroStateCardEffects : MonoBehaviour
         float max = hero.EffectiveMaxHealth;
         float health01 = max > 0f ? hero.stats.health / max : 1f;
         float reduction = crowdCount * crowd;
+        extraReductionParts.Clear();
+        if (reduction > 0f) extraReductionParts.Add((CardStat.CrowdArmor, reduction));
         bool finalStand = S(CardStat.FinalStand) > 0f && health01 < t.finalStandThreshold;
-        if (finalStand) reduction += t.finalStandReduction;
+        if (finalStand) { reduction += t.finalStandReduction; extraReductionParts.Add((CardStat.FinalStand, t.finalStandReduction)); }
         if (finalStand && !finalStandOn) Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — só ao ligar
         finalStandOn = finalStand;
-        if (S(CardStat.ScarsOfBattle) > 0f) reduction += CardRunState.ScarStacks * t.scarPerStack;
+        if (S(CardStat.ScarsOfBattle) > 0f && CardRunState.ScarStacks > 0)
+        {
+            reduction += CardRunState.ScarStacks * t.scarPerStack;
+            extraReductionParts.Add((CardStat.ScarsOfBattle, CardRunState.ScarStacks * t.scarPerStack));
+        }
         bool fortress = S(CardStat.MovingFortress) > 0f && CardRunState.MovingSeconds >= t.movingFortressSeconds;
-        if (fortress) reduction += t.movingFortressReduction;
+        if (fortress) { reduction += t.movingFortressReduction; extraReductionParts.Add((CardStat.MovingFortress, t.movingFortressReduction)); }
         if (fortress && !fortressOn) Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — só ao ligar
         fortressOn = fortress;
         CardRunState.ExtraReduction = reduction;

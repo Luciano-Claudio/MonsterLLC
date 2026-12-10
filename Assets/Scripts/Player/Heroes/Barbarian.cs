@@ -718,6 +718,7 @@ public class Barbarian : HeroController, ICloneHero
     }
 
     protected override bool IsDamageImmune => furiaFinalInvulnRemaining > 0f;
+    protected override string DamageImmunitySource => StatSource.Perk; // Fúria Final (perk antigo)
 
     // #21 "Fúria Protetora" — dano recebido -%, só durante o Shift.
     protected override float GetConditionalDamageReductionPercent() =>

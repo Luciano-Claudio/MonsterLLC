@@ -14,7 +14,7 @@ public class GroundCasterEnemyController : RangedEnemyController
         {
             Debug.LogWarning("[GroundCasterEnemyController] Sem groundHazardPrefab — dano aplicado direto como fallback.");
             var heroFallback = PlayerHero;
-            if (heroFallback != null) heroFallback.TakeDamage(stats.attackDamage);
+            if (heroFallback != null) using (StatSource.Push(StatSourceId)) heroFallback.TakeDamage(stats.attackDamage);
             return;
         }
 
@@ -23,5 +23,6 @@ public class GroundCasterEnemyController : RangedEnemyController
         var hazardObj = Instantiate(groundHazardPrefab, player.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
         var hazard = hazardObj.GetComponent<GroundTargetHazard>() ?? hazardObj.AddComponent<GroundTargetHazard>();
         hazard.damage = stats.attackDamage;
+        hazard.AttackerSource = StatSourceId;
     }
 }

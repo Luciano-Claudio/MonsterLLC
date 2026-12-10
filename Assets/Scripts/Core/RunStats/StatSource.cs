@@ -22,7 +22,13 @@ public static class StatSource
         CardAbility.Ultimate => Skill(2),
         _ => Other,
     };
-    public static string Card(string cardId) => "card:" + cardId;
+    private static readonly System.Collections.Generic.Dictionary<string, string> cardIds = new();
+    public static string Card(string cardId)
+    {
+        if (cardId == null) return Other;
+        if (!cardIds.TryGetValue(cardId, out var id)) cardIds[cardId] = id = "card:" + cardId;
+        return id;
+    }
     public static string Dot(StatusEffectType type) => "dot:" + type;
     public static string Shop(string stat) => "shop:" + stat;
     public static string Enemy(string name) => "enemy:" + name;

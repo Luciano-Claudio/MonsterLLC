@@ -40,6 +40,6 @@ public class EnemyContactDamage : MonoBehaviour
         if (!cooldown.TryConsume()) return;
 
         var hero = other.GetComponent<HeroController>();
-        if (hero != null) hero.TakeDamage(damage);
+        if (hero != null) using (StatSource.Push(owner != null ? owner.StatSourceId : null)) hero.TakeDamage(damage);
     }
 }

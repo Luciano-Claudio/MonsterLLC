@@ -43,13 +43,14 @@ public class RangedEnemyController : EnemyController
         {
             Debug.LogWarning("[RangedEnemyController] Sem projectilePrefab — dano aplicado direto como fallback.");
             var heroFallback = PlayerHero;
-            if (heroFallback != null) heroFallback.TakeDamage(stats.attackDamage);
+            if (heroFallback != null) using (StatSource.Push(StatSourceId)) heroFallback.TakeDamage(stats.attackDamage);
             return;
         }
 
         var projObj = Instantiate(projectilePrefab, transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
         var proj = projObj.GetComponent<EnemyProjectile>() ?? projObj.AddComponent<EnemyProjectile>();
         proj.speed = projectileSpeed;
+        proj.AttackerSource = StatSourceId;
         // Sem telegraph — mira a posição atual do player no instante exato em que a
         // animação de conjuração manda o Animation Event, não uma posição travada. Passa a
         // distância real pro Launch() garantir alcance suficiente (ver comentário lá) — o

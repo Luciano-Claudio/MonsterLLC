@@ -139,7 +139,7 @@ public class SpiderQueenController : EnemyController
         if (!hitbox.IsTouching(heroCollider)) return; // player fora do trigger nesse frame exato -> o golpe erra
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 
     // Animation Event, no fim do clipe de mordida.

@@ -12,6 +12,7 @@ using UnityEngine;
 // mais nada durante a animação de desaparecer, só se destrói no final dela.
 public class OrcShamanTotem : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     public enum TotemKind { Heal, Fire, Ice }
 
     [Header("Tipo e área")]
@@ -127,7 +128,7 @@ public class OrcShamanTotem : MonoBehaviour
             var damageable = hero.GetComponent<IDamageable>();
             // false: dano em área por tick, não é hit direto — mesmo critério de qualquer
             // outro DoT/rastro do jogo (MageFireball.UpdateGrounded, etc.).
-            damageable?.TakeDamage(damagePerTick, isDirectPlayerHit: false);
+            using (StatSource.Push(AttackerSource)) damageable?.TakeDamage(damagePerTick, isDirectPlayerHit: false);
         }
         else
         {

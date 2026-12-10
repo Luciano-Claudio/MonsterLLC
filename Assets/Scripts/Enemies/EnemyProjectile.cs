@@ -8,6 +8,7 @@ using UnityEngine;
 // o hit/a área é sempre o Player, nunca outro monstro (só existe 1 Player no jogo).
 public class EnemyProjectile : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     private enum Phase { Flying, Impacting, Grounded, Disappearing }
 
     public enum ImpactMode
@@ -157,7 +158,7 @@ public class EnemyProjectile : MonoBehaviour
             {
                 if (hero != null)
                 {
-                    hero.TakeDamage(damage);
+                    using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
                     if (appliesStatusEffect) ApplyStatus(hero);
                 }
             }
@@ -253,7 +254,7 @@ public class EnemyProjectile : MonoBehaviour
         // pivô) — a distância entre os 2 PIVÔS passava do explosionRadius com frequência,
         // mesmo com os colliders de verdade se tocando. Nunca re-valida um toque já provado.
 
-        hero.TakeDamage(damage);
+        using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
         if (appliesStatusEffect) ApplyStatus(hero);
     }
 
@@ -313,7 +314,7 @@ public class EnemyProjectile : MonoBehaviour
         groundedTick.Tick(Time.deltaTime);
         if (!groundedTick.TryConsume()) return;
 
-        heroInGroundedArea.TakeDamage(groundedDamagePerSecond * groundedTickInterval);
+        using (StatSource.Push(AttackerSource)) heroInGroundedArea.TakeDamage(groundedDamagePerSecond * groundedTickInterval);
         if (appliesStatusEffect) ApplyStatus(heroInGroundedArea);
     }
 

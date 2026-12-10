@@ -21,6 +21,6 @@ public class StickmanController : MeleeEnemyController
         if (!areaHitbox.IsTouching(heroCollider)) return;
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 }

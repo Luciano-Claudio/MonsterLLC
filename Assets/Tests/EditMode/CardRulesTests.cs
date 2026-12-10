@@ -132,6 +132,41 @@ public class CardRulesTests
         }
     }
 
+    // Resumo final da run: quanto cada carta deu de um atributo (as partes somam o Sum).
+    [Test]
+    public void Contributions_split_the_sum_per_card()
+    {
+        var pool = new List<CardDefinition>
+        {
+            Card("hp_a", CardAbility.None, CardStat.MaxHealth, 0.10f),
+            Card("hp_b", CardAbility.None, CardStat.MaxHealth, 0.05f),
+            Card("spd", CardAbility.None, CardStat.MoveSpeed, 0.08f),
+        };
+        pool[0].kind = CardKind.Item; pool[1].kind = CardKind.Item; // Upgrade de vida multiplica (ver HealthFactors)
+        var b = Bonuses(pool, new Dictionary<string, int> { { "hp_a", 2 }, { "hp_b", 3 }, { "spd", 1 } });
+        var parts = b.Contributions(CardAbility.None, CardStat.MaxHealth);
+        Assert.AreEqual(2, parts.Count);
+        float total = 0f;
+        foreach (var (id, value) in parts)
+        {
+            total += value;
+            if (id == "hp_a") Assert.AreEqual(0.20f, value, 1e-4f);
+            else Assert.AreEqual("hp_b", id);
+        }
+        Assert.AreEqual(b.Sum(CardAbility.None, CardStat.MaxHealth), total, 1e-4f);
+        Assert.AreEqual(0, b.Contributions(CardAbility.Shift, CardStat.Cooldown).Count);
+    }
+
+    [Test]
+    public void HealthFactors_list_each_multiplicative_health_card()
+    {
+        var pool = new List<CardDefinition> { Card("hp_up", CardAbility.None, CardStat.MaxHealth, 1.2f) };
+        var b = Bonuses(pool, new Dictionary<string, int> { { "hp_up", 2 } });
+        Assert.AreEqual(1, b.HealthFactors.Count);
+        Assert.AreEqual("hp_up", b.HealthFactors[0].cardId);
+        Assert.AreEqual(1.44f, b.HealthFactors[0].factor, 1e-4f);
+    }
+
     // ---- Etapa 3, Task 1: bônus gerais, vida por nível, valor base ----
 
     private CardBonuses Bonuses(List<CardDefinition> pool, Dictionary<string, int> owned)

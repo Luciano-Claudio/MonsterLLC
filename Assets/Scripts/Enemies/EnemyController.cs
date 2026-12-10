@@ -1726,6 +1726,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         stats.attackDamage = runBaseAttackDamage * damage;
     }
     public bool IsBoss => isBoss;
+    // Resumo final da run: "enemy:<prefab>" de quem bateu no herói (nome do prefab, sem "(Clone)").
+    private string statSourceId;
+    public string StatSourceId => statSourceId ??= StatSource.Enemy(gameObject.name.Replace("(Clone)", "").Trim());
 
     // Regra do usuário: quem spawna decide o container — monstro comum manda pra ENEMYS,
     // boss manda pra BOSSES, independente do que está sendo spawnado (summon, projétil,

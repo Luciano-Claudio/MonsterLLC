@@ -11,6 +11,7 @@ using UnityEngine;
 // calculado à parte.
 public class RatPeopleThrowProjectile : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     [SerializeField] private float speed = 6f; // 🔢 ajustável
     [SerializeField] private float maxDistance = 8f; // 🔢 ajustável
     [SerializeField] private GameObject ratPeoplePrefab; // precisa ter EnemyController — Rat_People.prefab comum
@@ -57,7 +58,7 @@ public class RatPeopleThrowProjectile : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         var hero = other.GetComponent<HeroController>();
-        if (hero != null) hero.TakeDamage(damage);
+        if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
         Impact();
     }
 

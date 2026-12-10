@@ -8,6 +8,7 @@ using UnityEngine;
 // evento" usado pelo golpe do Melee comum).
 public class GroundTargetHazard : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     public float damage;
 
     // Lich (Bestiário Andar 5) — círculo de gelo: dano + lentidão. Mesmo padrão de campos já
@@ -63,7 +64,7 @@ public class GroundTargetHazard : MonoBehaviour
         if (!hazardCollider.IsTouching(playerCollider)) return; // fugiu a tempo -> sem dano
 
         var hero = playerObj.GetComponent<HeroController>();
-        if (hero != null) hero.TakeDamage(damage);
+        if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
 
         if (appliesStatusEffect && hero != null && !hero.IsCurrentlyDamageImmune)
         {

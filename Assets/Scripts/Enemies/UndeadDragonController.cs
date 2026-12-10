@@ -21,7 +21,7 @@ public class UndeadDragonController : MeleeEnemyController
         var hero = PlayerHero;
         if (hero == null) return;
 
-        hero.TakeDamage(stats.attackDamage);
+        using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
 
         if (!hero.IsCurrentlyDamageImmune)
         {

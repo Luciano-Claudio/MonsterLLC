@@ -102,6 +102,7 @@ public class GoblinSapperController : EnemyController
         {
             var bombObj = Instantiate(bombPrefab, player.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
             var bomb = bombObj.GetComponent<GoblinSapperBomb>();
+            if (bomb != null) bomb.AttackerSource = StatSourceId;
             if (bomb != null) bomb.Initialize(stats.attackDamage * bombExplosionDamageMultiplier);
         }
         phase = SapperPhase.Fleeing;
@@ -125,7 +126,7 @@ public class GoblinSapperController : EnemyController
         if (Vector2.Distance(DieExplosionCenter, player.position) > dieExplosionRadius) return;
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage * dieExplosionDamageMultiplier);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage * dieExplosionDamageMultiplier);
     }
 
     private Vector3 DieExplosionCenter => transform.position + new Vector3(0f, dieExplosionOffsetY, 0f);

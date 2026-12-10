@@ -6,6 +6,7 @@ using UnityEngine;
 // afastar antes disso e escapar ileso (única janela de esquiva real da ficha).
 public class GoblinSapperBomb : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     [SerializeField] private float explosionRadius = 1.5f; // 🔢 ajustável
     private float damage;
     private Animator animator;
@@ -88,7 +89,7 @@ public class GoblinSapperBomb : MonoBehaviour
         if (Vector2.Distance(transform.position, playerObj.transform.position) > explosionRadius) return;
 
         var hero = playerObj.GetComponent<HeroController>();
-        if (hero != null) hero.TakeDamage(damage);
+        if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
     }
 
     // Animation Event, no último frame do clipe — só agora o GameObject é destruído de

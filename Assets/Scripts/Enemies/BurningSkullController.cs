@@ -62,6 +62,6 @@ public class BurningSkullController : EnemyController
         if (Vector2.Distance(transform.position, player.position) > radius) return;
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 }

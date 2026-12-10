@@ -74,7 +74,7 @@ public class DivineGodController : EnemyController
         if (!meleeHitbox.IsTouching(heroCollider)) return;
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 
     // Animation Event, 1x por loop do clipe de cast — dispara raysPerCast vezes em sequência
@@ -90,6 +90,7 @@ public class DivineGodController : EnemyController
             Vector2 target = (Vector2)player.position + Random.insideUnitCircle * rayScatterRadius;
             var obj = Instantiate(rayStrikePrefab, target, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
             var ray = obj.GetComponent<DivineRayStrike>();
+            if (ray != null) ray.AttackerSource = StatSourceId;
             if (ray != null) ray.Initialize(stats.attackDamage, player);
         }
 

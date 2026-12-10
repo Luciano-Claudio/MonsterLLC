@@ -15,6 +15,11 @@ public class CardBonuses
     private float healthMultiplier = 1f; // etapa 4 — upgrade geral de vida (multiplica a soma dos itens/Stats)
     private readonly float[] additive = new float[AbilityCount * StatCount];
     private readonly int[] levels = new int[AbilityCount * StatCount]; // níveis somados — curas fixas por nível (HealRules)
+    // Resumo final da run: a parte de cada carta em cada aditivo (as partes somam o Sum).
+    private readonly Dictionary<int, List<(string cardId, float value)>> contributions = new();
+    private static readonly List<(string cardId, float value)> NoContributions = new();
+    private readonly List<(string cardId, float factor)> healthFactors = new();
+    public IReadOnlyList<(string cardId, float factor)> HealthFactors => healthFactors; // upgrades de vida (multiplicam)
 
     public CardBonuses() => Reset();
 
@@ -24,6 +29,8 @@ public class CardBonuses
         healthMultiplier = 1f;
         System.Array.Clear(additive, 0, additive.Length);
         System.Array.Clear(levels, 0, levels.Length);
+        contributions.Clear();
+        healthFactors.Clear();
     }
 
     public void Recompute(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned)
@@ -38,15 +45,20 @@ public class CardBonuses
             if (card.HasBonuses)
             {
                 AddBonuses(card, level);
-                if (card.healthPerLevel != 0f) additive[(int)CardAbility.None * StatCount + (int)CardStat.MaxHealth] += card.healthPerLevel * level;
+                if (card.healthPerLevel != 0f) AddAdditive(card.id, (int)CardAbility.None * StatCount + (int)CardStat.MaxHealth, card.healthPerLevel * level);
                 continue;
             }
             int a = (int)card.ability;
             levels[a * StatCount + (int)card.stat] += level;
-            if (card.Multiplicative && card.stat == CardStat.MaxHealth) healthMultiplier *= Mathf.Pow(card.valuePerLevel, level);
+            if (card.Multiplicative && card.stat == CardStat.MaxHealth)
+            {
+                float factor = Mathf.Pow(card.valuePerLevel, level);
+                healthMultiplier *= factor;
+                healthFactors.Add((card.id, factor));
+            }
             else if (card.Multiplicative) damageMultiplier[a] *= Mathf.Pow(card.valuePerLevel, level);
-            else additive[a * StatCount + (int)card.stat] += card.baseValue + card.valuePerLevel * level;
-            if (card.healthPerLevel != 0f) additive[(int)CardAbility.None * StatCount + (int)CardStat.MaxHealth] += card.healthPerLevel * level;
+            else AddAdditive(card.id, a * StatCount + (int)card.stat, card.baseValue + card.valuePerLevel * level);
+            if (card.healthPerLevel != 0f) AddAdditive(card.id, (int)CardAbility.None * StatCount + (int)CardStat.MaxHealth, card.healthPerLevel * level);
         }
     }
 
@@ -58,9 +70,22 @@ public class CardBonuses
             int a = (int)b.ability, i = a * StatCount + (int)b.stat;
             levels[i] += level;
             if (b.stat == CardStat.Damage) damageMultiplier[a] *= Mathf.Pow(b.value, level);
-            else additive[i] += b.value * level;
+            else AddAdditive(card.id, i, b.value * level);
         }
     }
+
+    private void AddAdditive(string cardId, int index, float value)
+    {
+        additive[index] += value;
+        if (!contributions.TryGetValue(index, out var list)) contributions[index] = list = new List<(string, float)>();
+        for (int k = 0; k < list.Count; k++)
+            if (list[k].cardId == cardId) { list[k] = (cardId, list[k].value + value); return; }
+        list.Add((cardId, value));
+    }
+
+    // Resumo final da run: quanto cada carta pôs neste aditivo (redução de dano, vida, regeneração...).
+    public IReadOnlyList<(string cardId, float value)> Contributions(CardAbility ability, CardStat stat) =>
+        contributions.TryGetValue((int)ability * StatCount + (int)stat, out var list) ? list : NoContributions;
 
     // Etapa 3: o bônus geral (habilidade None — itens e Stats "de tudo") MULTIPLICA o da habilidade.
     // Loja permanente: os bônus comprados (PermanentBonuses) entram aqui, no mesmo ponto das cartas.

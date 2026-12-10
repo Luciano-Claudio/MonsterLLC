@@ -106,13 +106,19 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // deve "empilhar" escudo, só garantir o valor configurado.
     private float shieldAmount;
     public float ShieldAmount => shieldAmount;
-    public void AddShield(float amount) => shieldAmount = Mathf.Max(shieldAmount, amount);
+    private string shieldSource; // resumo da run: quem deu o escudo (absorvido = evitado dessa fonte)
+    public void AddShield(float amount)
+    {
+        shieldAmount = Mathf.Max(shieldAmount, amount);
+        shieldSource = StatSource.Current ?? StatSource.Perk;
+    }
 
     // Catálogo de cartas — escudo temporário (Unbroken, Warrior's Feast): some quando o tempo acaba.
     private float shieldRemaining = float.PositiveInfinity;
-    public void AddShield(float amount, float duration)
+    public void AddShield(float amount, float duration, string source = null)
     {
         if (amount <= 0f) return;
+        shieldSource = source ?? StatSource.Current ?? StatSource.Other;
         if (shieldAmount <= 0f) Sfx.Play(SoundId.ShieldGain); // sistema de som
         shieldAmount = Mathf.Max(shieldAmount, amount);
         shieldRemaining = duration;
@@ -232,6 +238,34 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     public float EffectiveMaxHealth => stats.maxHealth * MaxHealthMultiplier * CentralHealthMultiplier * Cards.Get(CardAbility.None, CardStat.MaxHealth)
         * (1f + GetConditionalMaxHealthBonusPercent() / 100f) * TitanTributeFactor;
+
+    // Resumo final da run: de onde veio cada ponto da vida máxima. Base + a parte de cada fator (regra do log,
+    // RunStatsRules.SplitMultiplicative); o fator das cartas aditivas (1 + soma) é dividido entre elas na
+    // proporção do que cada uma deu. As partes somam EffectiveMaxHealth.
+    public void DescribeMaxHealth(List<(string src, float amount)> into)
+    {
+        into.Clear();
+        into.Add((StatSource.Base, stats.maxHealth));
+        var sources = new List<string>();
+        var factors = new List<float>();
+        sources.Add(StatSource.Perk); factors.Add(MaxHealthMultiplier * CentralHealthMultiplier);
+        sources.Add(null); factors.Add(1f + Cards.Sum(CardAbility.None, CardStat.MaxHealth)); // cartas aditivas
+        foreach (var (cardId, factor) in Cards.HealthFactors) { sources.Add(StatSource.Card(cardId)); factors.Add(factor); }
+        sources.Add(StatSource.Shop("maxhealth")); factors.Add(PermanentBonuses.MaxHealthFactor);
+        sources.Add(StatSource.Skill(1)); factors.Add(1f + GetConditionalMaxHealthBonusPercent() / 100f);
+        sources.Add(CardSources.For(CardStat.TitansTribute)); factors.Add(TitanTributeFactor);
+        var parts = RunStatsRules.SplitMultiplicative(stats.maxHealth, factors);
+        for (int i = 0; i < parts.Length; i++)
+        {
+            if (Mathf.Abs(parts[i]) < 0.0001f) continue;
+            if (sources[i] != null) { into.Add((sources[i], parts[i])); continue; }
+            var additive = Cards.Contributions(CardAbility.None, CardStat.MaxHealth);
+            var weights = new List<float>();
+            foreach (var (_, value) in additive) weights.Add(value);
+            var split = RunStatsRules.SplitProportional(parts[i], weights);
+            for (int k = 0; k < split.Length; k++) into.Add((StatSource.Card(additive[k].cardId), split[k]));
+        }
+    }
 
     // Catálogo de cartas — Titan's Tribute: +1% a cada 25 abates (até +50%), sobre a vida máxima ATUAL.
     public static float TitanTributeFactor
@@ -1454,6 +1488,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // um no-op ANTES de decidir aplicar um Efeito Nocivo (ex.: Fire) junto — sem isso, o
     // Efeito Nocivo "colava" mesmo com o dano bloqueado pela imunidade (Cambalhota do Rogue,
     // Owl do Druid, etc.), já que TakeDamage() não devolvia nenhum sinal de "bloqueei".
+    // Resumo da run: a quem creditar o dano evitado pela imunidade (IsDamageImmune) deste herói.
+    protected virtual string DamageImmunitySource => StatSource.Skill(1);
+
     public bool IsCurrentlyDamageImmune => isDead || IsDamageImmune || ResumeGrace.HeroImmune;
 
     // `isDirectPlayerHit` não é usado aqui (só EnemyController se importa) — existe só pra
@@ -1468,9 +1505,15 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // disparam OnDeath() duas vezes (penalidade de -30s duplicada, PlayTransition
         // duplicado — o EasyTransition não suporta duas transições concorrentes).
         if (isDead) return;
-        if (IsDamageImmune) return;
-        if (ResumeGrace.HeroImmune) return; // volta de pausa forçada (cartas/chefe): 2 s pra se situar
-        if (CardRunState.EmberInvulnerableRemaining > 0f) return; // catálogo de cartas — Last Ember
+        string attacker = StatSource.Current ?? StatSource.Other; // resumo da run: quem bateu (enemy:<prefab>)
+        if (IsDamageImmune) { RunStats.AddAvoided(DamageImmunitySource, amount); return; }
+        if (ResumeGrace.HeroImmune) return; // volta de pausa forçada (cartas/chefe): 2 s pra se situar — não conta no resumo
+        if (CardRunState.EmberInvulnerableRemaining > 0f) // catálogo de cartas — Last Ember
+        {
+            RunStats.AddAvoided(CardRunState.RevivalUsed && Cards.Sum(CardAbility.None, CardStat.CheatDeath) <= 0f
+                ? StatSource.Shop("revival") : CardSources.For(CardStat.CheatDeath), amount);
+            return;
+        }
 
         // Catálogo de cartas — Dangerous Bargain: +15% de dano recebido.
         if (Cards.Sum(CardAbility.None, CardStat.DangerousBargain) > 0f) amount *= 1f + RunSettings.Current.dangerousDamageTaken;
@@ -1483,10 +1526,22 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Etapa 3: Iron Plate/Iron Will (cartas DamageTaken) somam com a de Mundo, com teto (RunSettings).
         float reduction = DamageReductionPercent / 100f + Cards.Sum(CardAbility.None, CardStat.DamageTaken) + CardRunState.ExtraReduction
             + PermanentBonuses.ArmorAdd; // loja permanente (Armor)
-        if (reduction > 0f) amount *= 1f - Mathf.Min(Mathf.Clamp01(reduction), RunSettings.Current.damageReductionCapPercent / 100f);
+        if (reduction > 0f)
+        {
+            float before = amount;
+            amount *= 1f - Mathf.Min(Mathf.Clamp01(reduction), RunSettings.Current.damageReductionCapPercent / 100f);
+            RecordSummedReduction(before - amount);
+        }
         float conditionalReduction = GetConditionalDamageReductionPercent();
-        if (conditionalReduction > 0f) amount *= 1f - Mathf.Clamp01(conditionalReduction / 100f);
-        amount *= AvatarRules.DamageTakenFactor(CardRunState.AvatarScale); // Avatar: gigante toma -50% (fora do teto de redução)
+        if (conditionalReduction > 0f)
+        {
+            float before = amount;
+            amount *= 1f - Mathf.Clamp01(conditionalReduction / 100f);
+            RunStats.AddAvoided(StatSource.Skill(1), before - amount);
+        }
+        float avatarFactor = AvatarRules.DamageTakenFactor(CardRunState.AvatarScale); // Avatar: gigante toma -50% (fora do teto de redução)
+        if (avatarFactor < 1f) RunStats.AddAvoided(CardSources.For(CardStat.Avatar), amount * (1f - avatarFactor));
+        amount *= avatarFactor;
         LastDamageTaken = amount;
 
         // Escudo (ex.: Último Fôlego do Barbarian) absorve ANTES do HP — mesma ordem do resto
@@ -1497,7 +1552,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             shieldAmount -= absorbed;
             Sfx.Play(shieldAmount <= 0f ? SoundId.ShieldBreak : SoundId.ShieldAbsorb); // sistema de som
             amount -= absorbed;
+            RunStats.AddAvoided(shieldSource, absorbed);
         }
+        RunStats.AddTaken(attacker, Mathf.Min(amount, stats.health)); // resumo: só o que de fato saiu da vida
 
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
 
@@ -1742,12 +1799,31 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // primário e de cartas, sem crítico. Heróis com fórmula própria sobrescrevem.
     public virtual float EffectsBaseDamage => stats.damage * PrimaryDamageMultiplier * Cards.Get(CardAbility.Primary, CardStat.Damage) * CentralDamageMultiplier;
 
+    // Resumo da run: a redução somada (Mundo + cartas DamageTaken + cartas de estado + loja) divide o evitado
+    // na proporção de cada parte (RunStatsRules.SplitProportional).
+    private static readonly List<string> reductionSources = new();
+    private static readonly List<float> reductionWeights = new();
+    private void RecordSummedReduction(float avoided)
+    {
+        if (avoided <= 0f) return;
+        reductionSources.Clear(); reductionWeights.Clear();
+        reductionSources.Add(StatSource.Perk); reductionWeights.Add(DamageReductionPercent / 100f);
+        foreach (var (cardId, value) in Cards.Contributions(CardAbility.None, CardStat.DamageTaken))
+        { reductionSources.Add(StatSource.Card(cardId)); reductionWeights.Add(value); }
+        foreach (var (stat, value) in HeroStateCardEffects.ExtraReductionParts)
+        { reductionSources.Add(CardSources.For(stat)); reductionWeights.Add(value); }
+        reductionSources.Add(StatSource.Shop("armor")); reductionWeights.Add(PermanentBonuses.ArmorAdd);
+        var parts = RunStatsRules.SplitProportional(avoided, reductionWeights);
+        for (int i = 0; i < parts.Length; i++) RunStats.AddAvoided(reductionSources[i], parts[i]);
+    }
+
     // Golpe melee de um inimigo no herói. Os espinhos antigos (Thorn Mail) saíram no catálogo de
     // cartas; o Thornwake Armor reage a qualquer dano direto recebido (ver HeroStateCardEffects).
     public static void HitByMelee(EnemyController attacker, HeroController hero, float amount)
     {
         if (hero == null) return;
         hero.LastDamageTaken = 0f; // override que absorve tudo sem chamar a base (escudo do Paladin) = 0
+        using var statSource = StatSource.Push(attacker != null ? attacker.StatSourceId : null); // resumo: quem bateu
         hero.TakeDamage(amount);
     }
 

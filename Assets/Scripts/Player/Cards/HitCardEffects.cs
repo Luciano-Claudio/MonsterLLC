@@ -222,13 +222,13 @@ public class HitCardEffects : MonoBehaviour
         if (isBoss && S(CardStat.WarriorsFeast) > 0f)
         {
             hero.HealFromCard(max * t.warriorsHeal); // Heal dos status 1 vez
-            hero.AddShield(max * t.warriorsShield, t.warriorsDuration);
+            hero.AddShield(max * t.warriorsShield, t.warriorsDuration, CardSources.For(CardStat.WarriorsFeast));
         }
 
         // Unbroken
         if (S(CardStat.Unbroken) > 0f && CardRunState.KillsSinceDamage >= t.unbrokenKills)
         {
-            hero.AddShield(max * t.unbrokenShield, t.unbrokenDuration);
+            hero.AddShield(max * t.unbrokenShield, t.unbrokenDuration, CardSources.For(CardStat.Unbroken));
             CardRunState.KillsSinceDamage = 0;
         }
     }

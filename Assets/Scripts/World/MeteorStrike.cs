@@ -114,7 +114,7 @@ public class MeteorStrike : MonoBehaviour
         var hero = HeroController.Instance;
         if (hitsHero && hero != null && MeteorRules.InBlast(at, hero.transform.position))
         {
-            hero.TakeDamage(MeteorRules.HeroDamage(hero.EffectiveMaxHealth));
+            using (StatSource.Push(StatSource.Environment)) hero.TakeDamage(MeteorRules.HeroDamage(hero.EffectiveMaxHealth)); // resumo: meteoro do mapa
             // Stun só se o golpe pegou (Shift/invulnerável/escudo = sem Stun).
             if (hero.LastDamageTaken > 0f)
             {

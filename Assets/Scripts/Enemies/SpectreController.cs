@@ -23,7 +23,7 @@ public class SpectreController : MeleeEnemyController
         var hero = PlayerHero;
         if (hero == null) return;
 
-        hero.TakeDamage(stats.attackDamage);
+        using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
 
         // Pedido do usuário (2026-10-26): nasce no pé do player de verdade, não no centro do
         // trigger de ataque (que é uma posição fixa do prefab do Spectre, não de onde o player

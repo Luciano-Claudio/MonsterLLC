@@ -144,7 +144,7 @@ public class RatPeopleRoyaltyController : EnemyController
         if (!hitbox.IsTouching(heroCollider)) return; // player fora do trigger nesse frame exato -> o golpe erra
 
         var hero = PlayerHero;
-        if (hero != null) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
     }
 
     // Animation Event, no fim do clipe de ataque corpo a corpo.
@@ -161,6 +161,7 @@ public class RatPeopleRoyaltyController : EnemyController
 
         var obj = Instantiate(throwProjectilePrefab, transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
         var proj = obj.GetComponent<RatPeopleThrowProjectile>();
+        if (proj != null) proj.AttackerSource = StatSourceId;
         if (proj != null) proj.Launch((player.position - transform.position).normalized, stats.attackDamage);
     }
 

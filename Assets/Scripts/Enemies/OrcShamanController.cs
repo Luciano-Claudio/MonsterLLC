@@ -145,7 +145,11 @@ public class OrcShamanController : RangedEnemyController
     public void AnimationCastEvent()
     {
         if (pendingTotemPrefab != null) PlayAttackSound(ranged: true); // sistema de som (lista B)
-        if (pendingTotemPrefab != null) Instantiate(pendingTotemPrefab, pendingTotemPosition, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
+        if (pendingTotemPrefab != null)
+        {
+            var totem = Instantiate(pendingTotemPrefab, pendingTotemPosition, Quaternion.identity, EnemyController.ContainerFor(IsBoss)).GetComponent<OrcShamanTotem>();
+            if (totem != null) totem.AttackerSource = StatSourceId;
+        }
     }
 
     // Animation Event, no fim de qualquer um dos 3 clipes de cast.

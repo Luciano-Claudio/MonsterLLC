@@ -135,13 +135,14 @@ public class SlugController : EnemyController
         if (projectilePrefab == null)
         {
             var heroFallback = PlayerHero;
-            if (heroFallback != null) heroFallback.TakeDamage(grownAttackDamage);
+            if (heroFallback != null) using (StatSource.Push(StatSourceId)) heroFallback.TakeDamage(grownAttackDamage);
             return;
         }
 
         var projObj = Instantiate(projectilePrefab, transform.position, Quaternion.identity, EnemyController.ContainerFor(IsBoss));
         var proj = projObj.GetComponent<EnemyProjectile>() ?? projObj.AddComponent<EnemyProjectile>();
         proj.speed = projectileSpeed;
+        proj.AttackerSource = StatSourceId;
         Vector2 toPlayer = player.position - transform.position;
         proj.Launch(toPlayer.normalized, grownAttackDamage, toPlayer.magnitude, IsBoss);
         proj.SpawnTier = Tier;

@@ -7,6 +7,7 @@ using UnityEngine;
 // ela joga — não há dano nenhum no instante em que o objeto nasce.
 public class DivineRayStrike : MonoBehaviour
 {
+    public string AttackerSource; // resumo da run: "enemy:<prefab>" de quem criou este ataque
     [SerializeField] private Collider2D hitbox; // trigger, ajustável no Editor (gizmo)
 
     private float damage;
@@ -27,7 +28,7 @@ public class DivineRayStrike : MonoBehaviour
             if (heroCollider != null && hitbox.IsTouching(heroCollider))
             {
                 var hero = player.GetComponent<HeroController>();
-                if (hero != null) hero.TakeDamage(damage);
+                if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
             }
         }
 
