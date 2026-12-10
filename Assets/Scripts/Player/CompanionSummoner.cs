@@ -8,10 +8,15 @@ using UnityEngine;
 public class CompanionSummoner : MonoBehaviour
 {
     [SerializeField] private GameObject weaponPrefab; // Arma Desperta (só no Barbarian)
+    [Tooltip("Clone (carta, todos): cópia translúcida do herói. No Druid, esta é a forma humana (Floresta).")]
+    [SerializeField] private GameObject clonePrefab;
+    [Tooltip("Só Druid: clone da forma de urso (Feral).")]
+    [SerializeField] private GameObject clonePrefabFeral;
     [SerializeField] private float spawnDistance = 1.2f; // 🔢 distância do herói onde a arma aparece
 
     private readonly List<PetController> weapons = new();
     private HeroController hero;
+    private float cloneTimer;
 
     private void Awake() => hero = GetComponent<HeroController>();
 
@@ -21,15 +26,38 @@ public class CompanionSummoner : MonoBehaviour
         weapons.RemoveAll(w => w == null);
         int want = CompanionRules.WeaponCount(HeroController.Cards.Level(CardAbility.None, CardStat.AwakenedWeapon));
         while (weaponPrefab != null && weapons.Count < want) weapons.Add(Spawn(weaponPrefab));
+        UpdateClone();
     }
 
-    private PetController Spawn(GameObject prefab)
+    // Clone: a cada CloneCooldown(nível) s de jogo, 1 clone por CloneDuration s. Nasce com a forma atual do herói
+    // (Druid: urso ou humano) e fica com ela até sumir.
+    private void UpdateClone()
+    {
+        float cooldown = CompanionRules.CloneCooldown(HeroController.Cards.Level(CardAbility.None, CardStat.CloneCall));
+        if (cooldown <= 0f) { cloneTimer = 0f; return; }
+        cloneTimer += Time.deltaTime;
+        if (cloneTimer < cooldown) return;
+        var prefab = hero is Druid druid && druid.IsFeral && clonePrefabFeral != null ? clonePrefabFeral : clonePrefab;
+        if (prefab == null) return;
+        cloneTimer = 0f;
+        var clone = Spawn(prefab, Mathf.Abs(transform.localScale.x));
+        clone.Lifetime = CompanionRules.CloneDuration;
+        clone.RangedAttack += OnCloneRangedAttack;
+    }
+
+    // Ataque de longe do clone (Ranger, Mage, Druid Floresta) — o herói cria o projétil/chama/vinha (tarefa 10).
+    private void OnCloneRangedAttack(PetController clone, EnemyController target)
+    {
+        if (hero is ICloneRangedAttack ranged) ranged.CloneRangedAttack(clone, target);
+    }
+
+    private PetController Spawn(GameObject prefab, float size = 1f)
     {
         float angle = weapons.Count * Mathf.PI * 0.5f + Mathf.PI * 0.25f; // espalha as 4 em volta do herói
         Vector3 pos = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle)) * spawnDistance;
         var obj = Instantiate(prefab, pos, Quaternion.identity, HeroController.HerosContainer);
         var pet = obj.GetComponent<PetController>();
-        pet.Initialize(transform, transform, 1f, 1f);
+        pet.Initialize(transform, transform, size, 1f);
         pet.HitLanded += OnCompanionHit;
         Sfx.Play(SoundId.PetVanish); // "puf" da fumaça (provisório)
         return pet;

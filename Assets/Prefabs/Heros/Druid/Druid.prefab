@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5041678116504528419}
   - component: {fileID: 4459035152162319188}
   - component: {fileID: 2372082576982194782}
+  - component: {fileID: 3926380074028670297}
   m_Layer: 8
   m_Name: Druid
   m_TagString: Player
@@ -326,6 +327,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.5}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
+--- !u!114 &3926380074028670297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223030176114211151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 0}
+  clonePrefabFeral: {fileID: 7600000000000001, guid: 544968237a383004c8d6fe2b06785b12, type: 3}
+  spawnDistance: 1.2
 --- !u!1 &1199863990899326909
 GameObject:
   m_ObjectHideFlags: 0

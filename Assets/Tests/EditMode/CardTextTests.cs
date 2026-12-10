@@ -37,6 +37,8 @@ public class CardTextTests
     [Test] public void Sacred_grove_text_is_vine_count() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.SacredGrove, 1f), 2, Frost, Cinder));
     [Test] public void Awakened_weapon_text_is_weapon_count() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.AwakenedWeapon, 1f, kind: CardKind.Upgrade), 2, Frost, Cinder));
     [Test] public void Awakened_weapon_next_level_is_plus_one() => Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.AwakenedWeapon, 1f, kind: CardKind.Upgrade), 1, Frost, Cinder));
+    [Test] public void Clone_text_is_cooldown() => Assert.AreEqual("40", CardText.CurrentValue(Card(CardStat.CloneCall, 1f), 1, Frost, Cinder));
+    [Test] public void Clone_next_level_is_cooldown() => Assert.AreEqual("35", CardText.NextLevelValue(Card(CardStat.CloneCall, 1f), 1, Frost, Cinder));
     [Test] public void Meteor_call_next_level_is_meteor_count() => Assert.AreEqual("2", CardText.NextLevelValue(Card(CardStat.MeteorCall, 1f), 0, Frost, Cinder));
     [Test] public void Cooldown_total_is_sum() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.Cooldown, 0.1f, kind: CardKind.Upgrade), 3, Frost, Cinder));
 
