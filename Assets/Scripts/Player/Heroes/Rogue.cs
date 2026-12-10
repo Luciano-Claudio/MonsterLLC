@@ -277,12 +277,36 @@ public class Rogue : HeroController, ICloneHero
         if (bombLaunchFired) return;
         bombLaunchFired = true;
         if (bombPrefab == null) return;
-        LaunchBombs(transform.position, RawAimDirection, bombIsPrimary, isBombardier);
+        Vector2 aim = RawAimDirection;
+        float detonate = -1f;
+        if (bombIsPrimary && isBombardier && PrimaryFromAuto && AutoAttackOn)
+            TryAutoBombAim(bombSpeed * ProjectileCards.SpeedFactor, bombMaxDistance * ProjectileCards.SpeedFactor, ref aim, ref detonate);
+        else if (!bombIsPrimary && !isBombardier && UltimateFromAuto)
+            TryAutoBombAim(bombSpeed, bombMaxDistance, ref aim, ref detonate); // Ultimate do Bloodletter: mesma bomba, mesma mira
+        LaunchBombs(transform.position, aim, bombIsPrimary, isBombardier, detonate);
+    }
+
+    // Auto Play do Bombardier (2026-12-10, usuário: "erra MUITA bomba", pior andando): mira refeita AQUI,
+    // no frame do lançamento e da posição atual (o herói andou durante a animação), prevendo o monstro
+    // (bomba lenta) e sem o desvio humano do Ranger — errar custa o cooldown inteiro. A bomba detona
+    // no ponto previsto: passar raspando ainda pega na explosão.
+    private bool TryAutoBombAim(float speed, float maxDistance, ref Vector2 aim, ref float detonate)
+    {
+        if (!autoScan.HasTarget) return false;
+        Vector2 pos = transform.position;
+        Vector2 target = AutoTargetPosition;
+        Vector2 point = AutoPlayRules.TryInterceptPoint(pos, target, AutoTargetVelocity, speed, out Vector2 p) ? p : target;
+        Vector2 dir = point - pos;
+        if (dir.sqrMagnitude < 0.0001f) return false;
+        aim = dir.normalized;
+        detonate = RogueRules.AutoBombDistance(dir.magnitude, maxDistance);
+        return true;
     }
 
     // Bombas do herói ou do clone (origem e mira de quem lança). asPrimary: leque do Bombardier;
     // senão a bomba da Ultimate do Bloodletter. bombardier decide o veneno.
-    private void LaunchBombs(Vector2 origin, Vector2 aim, bool asPrimary, bool bombardier)
+    // detonateDistance > 0: a bomba do primário explode nessa distância (mira do Auto Play).
+    private void LaunchBombs(Vector2 origin, Vector2 aim, bool asPrimary, bool bombardier, float detonateDistance = -1f)
     {
         if (bombPrefab == null) return;
         if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
@@ -298,7 +322,7 @@ public class Rogue : HeroController, ICloneHero
             foreach (float offset in UltimateCardRules.FanOffsets(1 + fanExtra, UltimateCardRules.MageFanSpacing))
             {
                 var ultBomb = SpawnBomb(origin, Quaternion.Euler(0f, 0f, offset) * aim, ultDamage, ultRadius, CardAbility.Ultimate, null, bombardier);
-                if (ultBomb != null) ultBomb.SetShatter(shatter);
+                if (ultBomb != null) { ultBomb.SetShatter(shatter); if (detonateDistance > 0f) ultBomb.SetDetonateDistance(detonateDistance); }
             }
             return;
         }
@@ -310,7 +334,10 @@ public class Rogue : HeroController, ICloneHero
         float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
         var volley = new Volley(); // 1 leva por clique: boss/mini boss leva só 1 explosão cheia, as outras 25%
         foreach (float angle in fanAngles)
-            SpawnBomb(origin, Quaternion.Euler(0f, 0f, angle) * aim, damage, radius, CardAbility.Primary, volley, bombardier);
+        {
+            var bomb = SpawnBomb(origin, Quaternion.Euler(0f, 0f, angle) * aim, damage, radius, CardAbility.Primary, volley, bombardier);
+            if (bomb != null && detonateDistance > 0f) bomb.SetDetonateDistance(detonateDistance);
+        }
     }
 
     private RogueBomb SpawnBomb(Vector2 origin, Vector2 direction, float damage, float radius, CardAbility ability, Volley volley, bool bombardier)
@@ -479,6 +506,35 @@ public class Rogue : HeroController, ICloneHero
     // ---------- Auto Play e clone (2026-12-10) ----------
     // Bombardier: bomba no primário (alcance da bomba), pulso grande na Ultimate (sai com monstro no
     // raio dele). Bloodletter: pulso no primário (monstro no raio do pulso), bomba na Ultimate (regra padrão).
+    // Bombardier mira onde tem mais monstros juntos (raio da explosão), dentro do alcance da bomba.
+    // Bloodletter: o pulso não mira, então o alvo seguido serve à bomba da Ultimate (raio e alcance dela).
+    protected override int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions)
+    {
+        if (isBombardier)
+        {
+            float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area) * ProjectileCards.SizeFactor;
+            return AutoPlayRules.BestClusterIndex(positions, transform.position, AutoPlayRules.CapRange(AutoPlayPrimaryRange), radius);
+        }
+        float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
+        return AutoPlayRules.BestClusterIndex(positions, transform.position, AutoPlayRules.CapRange(bombMaxDistance), ultRadius);
+    }
+
+    // Pose da Ultimate do Bloodletter já mira no grupo com antecipação (a bomba recalcula no lançamento).
+    protected override Vector2 AutoPlayUltimateAim()
+    {
+        if (isBombardier || !autoScan.HasTarget) return base.AutoPlayUltimateAim();
+        Vector2 pos = transform.position;
+        return (AutoPlayRules.TryInterceptPoint(pos, AutoTargetPosition, AutoTargetVelocity, bombSpeed, out Vector2 p) ? p : AutoTargetPosition) - pos;
+    }
+
+    // Pose do lançamento já mira com antecipação (a bomba recalcula no frame do lançamento).
+    protected override Vector2 AutoPlayAimPoint()
+    {
+        if (!isBombardier) return base.AutoPlayAimPoint();
+        Vector2 pos = transform.position;
+        return AutoPlayRules.TryInterceptPoint(pos, AutoTargetPosition, AutoTargetVelocity, bombSpeed * ProjectileCards.SpeedFactor, out Vector2 p)
+            ? p : AutoTargetPosition;
+    }
     protected override float AutoPlayPrimaryRange => isBombardier
         ? bombMaxDistance * ProjectileCards.SpeedFactor
         : PulseWorldRadius(false, transform.localScale.x);

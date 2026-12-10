@@ -32,6 +32,7 @@ public abstract partial class HeroController
     private readonly Collider2D[] autoScanHits = new Collider2D[256];
     private readonly List<EnemyController> autoScanEnemies = new List<EnemyController>(128);
     private readonly List<Vector2> autoScanPositions = new List<Vector2>(128);
+    private readonly List<EnemyController> autoScanAlive = new List<EnemyController>(128); // paralela a autoScanPositions
     // Posições dos monstros vivos da última varredura (teleporte do Mage escolhe o lado vazio).
     protected IReadOnlyList<Vector2> AutoScanPositions => autoScanPositions;
 
@@ -101,12 +102,14 @@ public abstract partial class HeroController
         float bossSqr = AutoPlayRules.BossNearRadius * AutoPlayRules.BossNearRadius;
         Vector2 surroundSum = Vector2.zero;
         autoScanPositions.Clear();
+        autoScanAlive.Clear();
         for (int i = 0; i < autoScanEnemies.Count; i++)
         {
             var e = autoScanEnemies[i];
             if (e == null || e.IsDead) continue;
             Vector2 p = e.transform.position;
             autoScanPositions.Add(p);
+            autoScanAlive.Add(e);
             float d = (p - pos).sqrMagnitude;
             if (d < s.NearestSqr) { s.NearestSqr = d; s.Nearest = p; s.HasTarget = true; s.Target = e; }
             if (d <= ultSqr) s.UltCount++;
@@ -115,6 +118,9 @@ public abstract partial class HeroController
             if (d <= bossSqr && (e.IsBoss || e.IsMiniBoss)) s.BossNear = true;
         }
         if (s.SurroundCount > 0) s.SurroundCenter = surroundSum / s.SurroundCount;
+        // Alvo da mira (seguido frame a frame): o mais perto, ou quem o herói preferir (Bombardier = grupo).
+        int pick = AutoPlayPickTargetIndex(autoScanPositions);
+        if (pick >= 0 && pick < autoScanAlive.Count) s.Target = autoScanAlive[pick];
         autoScan = s;
     }
 
@@ -136,6 +142,9 @@ public abstract partial class HeroController
     protected Vector2 AutoTargetPosition => autoTarget != null ? (Vector2)autoTarget.transform.position : autoScan.Nearest;
     protected Vector2 AutoTargetVelocity => autoTarget != null ? autoTargetVelocity : Vector2.zero;
 
+    // Índice (em AutoScanPositions) do monstro que a mira segue; -1 = o mais perto (default).
+    protected virtual int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions) => -1;
+
     // Ponto pra onde a IA mira (default: o alvo). O Ranger sobrescreve com antecipação.
     protected virtual Vector2 AutoPlayAimPoint() => AutoTargetPosition;
     // Graus por segundo que a mira automática gira (0 = vira na hora). O Mage gira como um mouse.
@@ -143,6 +152,8 @@ public abstract partial class HeroController
 
     // Primário em andamento veio do Auto Play (não do botão)? Decide se o tiro usa a mira inteligente.
     protected bool PrimaryFromAuto { get; private set; }
+    // Ultimate em andamento veio do Auto Play ou da carta Ultimate Automática (mira da IA, não do mouse)?
+    protected bool UltimateFromAuto { get; private set; }
 
     // Direção do tiro automático com antecipação + desvio humano (AutoPlayRules.AimErrorDegrees).
     protected bool TryAutoLeadDirection(Vector2 origin, float projectileSpeed, out Vector2 direction)

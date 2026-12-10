@@ -97,6 +97,12 @@ public class RogueBomb : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
+    // Auto Play do Bombardier: detona no ponto previsto do alvo (chamado logo após Launch).
+    public void SetDetonateDistance(float distance)
+    {
+        if (distance > 0f) defaultMaxDistance = distance;
+    }
+
     private void Update()
     {
         if (!GameplayGate.IsActive) return;

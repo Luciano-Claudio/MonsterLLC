@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -158,6 +159,41 @@ public class AutoPlayRulesTests
         Assert.IsTrue(AutoPlayRules.TryIntercept(Vector2.zero, new Vector2(10f, 0f), new Vector2(0f, 5f), 10f, out Vector2 d));
         Assert.AreEqual(30f, Vector2.Angle(Vector2.right, d), 0.1f);
         Assert.Greater(d.y, 0f);
+    }
+
+    // Bomba do Bombardier explode no ponto de encontro (não passa do alvo).
+    [Test] public void Intercept_point_is_where_the_projectile_meets_the_target()
+    {
+        Assert.IsTrue(AutoPlayRules.TryInterceptPoint(Vector2.zero, new Vector2(10f, 0f), new Vector2(0f, 5f), 10f, out Vector2 p));
+        Assert.AreEqual(10f, p.x, 0.01f);
+        Assert.AreEqual(5.77f, p.y, 0.01f);
+    }
+
+    [Test] public void Intercept_point_of_a_still_target_is_the_target()
+    {
+        Assert.IsTrue(AutoPlayRules.TryInterceptPoint(new Vector2(1f, 1f), new Vector2(4f, 5f), Vector2.zero, 8f, out Vector2 p));
+        Assert.AreEqual(4f, p.x, 1e-4f);
+        Assert.AreEqual(5f, p.y, 1e-4f);
+    }
+
+    // Bombardier (usuário 2026-12-10): prefere onde tem mais monstros juntos, não o mais perto.
+    [Test] public void Cluster_prefers_the_group_over_the_nearest()
+    {
+        var p = new List<Vector2> { new Vector2(2f, 0f), new Vector2(6f, 0f), new Vector2(6.5f, 0.5f), new Vector2(6f, 1f) };
+        Assert.AreEqual(1, AutoPlayRules.BestClusterIndex(p, Vector2.zero, 10f, 1.5f));
+    }
+
+    [Test] public void Cluster_ties_go_to_the_nearest()
+    {
+        var p = new List<Vector2> { new Vector2(5f, 0f), new Vector2(2f, 0f), new Vector2(0f, 8f) };
+        Assert.AreEqual(1, AutoPlayRules.BestClusterIndex(p, Vector2.zero, 10f, 1.5f));
+    }
+
+    [Test] public void Cluster_ignores_groups_out_of_range()
+    {
+        var p = new List<Vector2> { new Vector2(3f, 0f), new Vector2(20f, 0f), new Vector2(20.5f, 0f), new Vector2(20f, 0.5f) };
+        Assert.AreEqual(0, AutoPlayRules.BestClusterIndex(p, Vector2.zero, 10f, 1.5f));
+        Assert.AreEqual(-1, AutoPlayRules.BestClusterIndex(new List<Vector2> { new Vector2(30f, 0f) }, Vector2.zero, 10f, 1.5f));
     }
 
     [Test] public void Lead_gives_up_on_a_target_faster_than_the_arrow() =>

@@ -111,6 +111,15 @@ public static class AutoPlayRules
     public static bool TryIntercept(Vector2 shooter, Vector2 target, Vector2 targetVelocity, float projectileSpeed, out Vector2 direction)
     {
         direction = Vector2.zero;
+        if (!TryInterceptPoint(shooter, target, targetVelocity, projectileSpeed, out Vector2 point)) return false;
+        direction = (point - shooter).normalized;
+        return true;
+    }
+
+    // Ponto de encontro do projétil reto com o alvo (a bomba do Bombardier detona aqui).
+    public static bool TryInterceptPoint(Vector2 shooter, Vector2 target, Vector2 targetVelocity, float projectileSpeed, out Vector2 point)
+    {
+        point = Vector2.zero;
         Vector2 d = target - shooter;
         if (projectileSpeed <= 0f || d.sqrMagnitude < 0.0001f) return false;
         float a = Vector2.Dot(targetVelocity, targetVelocity) - projectileSpeed * projectileSpeed;
@@ -132,8 +141,26 @@ public static class AutoPlayRules
             if (t <= 0f) t = Mathf.Max(t1, t2);
         }
         if (t <= 0f || t > MaxLeadSeconds) return false;
-        direction = (d + targetVelocity * t).normalized;
+        point = target + targetVelocity * t;
         return true;
+    }
+
+    // Mira em grupo (Bombardier, usuário 2026-12-10: "preferir onde tem mais monstros juntos"): entre os monstros
+    // até maxRange, o que tem mais vizinhos dentro do raio da explosão; empate = o mais perto. -1 = nenhum no alcance.
+    public static int BestClusterIndex(IReadOnlyList<Vector2> positions, Vector2 origin, float maxRange, float radius)
+    {
+        int best = -1, bestCount = 0;
+        float bestSqr = float.MaxValue, rangeSqr = maxRange * maxRange, radiusSqr = radius * radius;
+        for (int i = 0; i < positions.Count; i++)
+        {
+            float d = (positions[i] - origin).sqrMagnitude;
+            if (d > rangeSqr) continue;
+            int count = 0;
+            for (int j = 0; j < positions.Count; j++)
+                if ((positions[j] - positions[i]).sqrMagnitude <= radiusSqr) count++;
+            if (count > bestCount || (count == bestCount && d < bestSqr)) { best = i; bestCount = count; bestSqr = d; }
+        }
+        return best;
     }
 
     // Gira 'current' até 'desired' no máximo maxDegrees (pelo lado mais curto).

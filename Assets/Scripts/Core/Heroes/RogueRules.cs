@@ -13,6 +13,12 @@ public static class RogueRules
     public const float PoisonPercentOfHit = 50f;      // mesmo veneno da vinha do Druid
     public const float PoisonSeconds = 3f;
     private const float FanStepDegrees = 15f;         // mesma conta dos martelos do Paladin
+    public const float AutoBombMinDistance = 1f;      // 🔢 não detona colada no próprio Rogue
+
+    // Auto Play do Bombardier (2026-12-10, usuário: "erra MUITA bomba"): a bomba detona no ponto previsto
+    // do alvo — passar raspando ainda pega na explosão — e nunca além do alcance normal.
+    public static float AutoBombDistance(float targetDistance, float maxDistance) =>
+        Mathf.Clamp(targetDistance, Mathf.Min(AutoBombMinDistance, maxDistance), maxDistance);
 
     public static bool? BombardierFor(string specId) =>
         specId == "rogue_bombardier" ? true : specId == "rogue_bloodletter" ? false : (bool?)null;

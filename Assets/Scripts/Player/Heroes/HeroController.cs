@@ -1302,6 +1302,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // no exato frame do clique), não com a posição real do mouse agora.
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
+        UltimateFromAuto = !AutoPlayRules.ReadsPlayerAim(source);
         UseUltimate();
         GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         stats.energy = 0f;
@@ -1315,6 +1316,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     {
         if (isDead || isTrapped || isAttacking || IsUltimateActive || !CanUseUltimate()) return false;
         ApplyAim(AutoPlayUltimateAim());
+        UltimateFromAuto = true;
         UseUltimate();
         GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         return true;

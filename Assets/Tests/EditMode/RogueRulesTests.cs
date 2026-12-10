@@ -50,4 +50,13 @@ public class RogueRulesTests
         Assert.AreEqual(5f, RogueRules.PoisonDps(10f));
         Assert.AreEqual(0f, RogueRules.PoisonDps(0f));
     }
+
+    // Auto Play: a bomba detona no ponto previsto do alvo, nunca além do alcance máximo.
+    [Test]
+    public void Auto_bomb_detonates_at_the_target()
+    {
+        Assert.AreEqual(6f, RogueRules.AutoBombDistance(6f, 10f));
+        Assert.AreEqual(10f, RogueRules.AutoBombDistance(14f, 10f));
+        Assert.AreEqual(RogueRules.AutoBombMinDistance, RogueRules.AutoBombDistance(0.2f, 10f));
+    }
 }
