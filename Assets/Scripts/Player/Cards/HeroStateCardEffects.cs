@@ -349,6 +349,7 @@ public class HeroStateCardEffects : MonoBehaviour
     // Espinhos saindo de `center` (herói ou clone); dano = % da vida máxima do HERÓI.
     public static void FireThorns(Vector2 center)
     {
+        using var statSource = StatSource.Push(CardSources.For(CardStat.ThornSpikes)); // resumo da run: espinhos são da carta
         var t = RunSettings.Current;
         float thorns = S(CardStat.ThornSpikes);
         var hero = HeroController.Instance;

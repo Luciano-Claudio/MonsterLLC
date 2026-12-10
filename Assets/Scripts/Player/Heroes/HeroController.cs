@@ -1559,6 +1559,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             RunStats.AddAvoided(shieldSource, absorbed);
         }
         RunStats.AddTaken(attacker, Mathf.Min(amount, stats.health)); // resumo: só o que de fato saiu da vida
+        // Daqui pra baixo o golpe já foi contado: reações ao dano (espinhos, cartas de "ao levar dano") não são do
+        // atacante — sem fonte, cada uma usa a própria (ou cai na regra padrão do HeroDamage).
+        using var reactionSource = StatSource.Push(null);
 
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
 
