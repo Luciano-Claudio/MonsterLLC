@@ -8,6 +8,7 @@ using UnityEngine;
 public static class ProjectileCards
 {
     private static readonly List<EnemyController> nearby = new();
+    private static readonly List<int> nearbyIds = new();
     public const float HomingTurnDegreesPerSecond = 360f; // 🔢
 
     private static float S(CardStat stat) => HeroController.Cards.Sum(CardAbility.None, stat);
@@ -28,14 +29,24 @@ public static class ProjectileCards
     }
 
     // Vira a direção na direção do alvo (guardado em `target`; procura outro quando ele morre).
-    public static Vector2 Steer(Vector2 position, Vector2 direction, ref EnemyController target, float dt)
+    // `volley` (flechas do Ranger, 2026-12-10): cada flecha da rajada prefere o alvo que menos flechas escolheram.
+    public static Vector2 Steer(Vector2 position, Vector2 direction, ref EnemyController target, float dt, Volley volley = null)
     {
         float radius = HomingRadius;
         if (radius <= 0f) return direction;
         if (target == null || target.IsDead || ((Vector2)target.transform.position - position).sqrMagnitude > radius * radius)
         {
             CardEffectsUtil.Nearby(position, radius, null, nearby);
-            target = nearby.Count > 0 ? nearby[0] : null;
+            if (volley == null) target = nearby.Count > 0 ? nearby[0] : null;
+            else
+            {
+                if (!ReferenceEquals(target, null)) volley.Unclaim(target.GetInstanceID()); // funciona mesmo destruído
+                nearbyIds.Clear();
+                foreach (var e in nearby) nearbyIds.Add(e.GetInstanceID());
+                int pick = VolleyRules.PickSpreadTarget(nearbyIds, volley);
+                target = pick >= 0 ? nearby[pick] : null;
+                if (target != null) volley.Claim(target.GetInstanceID());
+            }
         }
         if (target == null) return direction;
         Vector2 wanted = ((Vector2)target.transform.position - position).normalized;

@@ -449,6 +449,7 @@ public class Ranger : HeroController, ICloneHero
         int totalArrows = arrowCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount)) // etapa 4
             + PermanentBonuses.ExtraArrows; // loja permanente (Multishot)
         Vector2[] offsets = ArrowFormation.GetOffsets(totalArrows, arrowLateralStep, arrowForwardStep);
+        var volley = new Volley(); // 2026-12-10: boss só leva 1 flecha cheia por rajada; teleguiado espalha
         foreach (var offset in offsets)
         {
             Vector3 spawnPos = origin + forward * offset.x + lateral * offset.y;
@@ -457,9 +458,11 @@ public class Ranger : HeroController, ICloneHero
             // #28 "Flechas Sangrentas" é "mesmo efeito da Ultimate" (GDD) — reaproveita a
             // magnitude/duração do bleed das facas (bleedDamageMultiplier/knifeBleedDuration),
             // só a CHANCE por flecha é própria desta família.
-            arrowObj.GetComponent<RangerArrow>().Launch(forward, reservePerArrow, arrowSpeed, arrowLifetime, arrowKnockbackForce,
+            var arrow = arrowObj.GetComponent<RangerArrow>();
+            arrow.Launch(forward, reservePerArrow, arrowSpeed, arrowLifetime, arrowKnockbackForce,
                 distanceDamageBonusPercent, arrowBleedChancePercent, arrowBleedPerSecond, knifeBleedDuration,
                 boomerangArrowEnabled, infinitePierceEnabled);
+            arrow.SetVolley(volley);
         }
     }
 

@@ -64,8 +64,16 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         boomerangEnabled = false; hasBoomeranged = false;
         infinitePierceEnabled = false;
         launchKnockback = 0f; launchBleedChance = 0f; launchBleedPerSecond = 0f; launchBleedDuration = 0f; launchLifetime = 0f;
-        isChild = false; ignoreTarget = null; homingTarget = null;
+        if (volley != null && !ReferenceEquals(homingTarget, null)) volley.Unclaim(homingTarget.GetInstanceID());
+        isChild = false; ignoreTarget = null; homingTarget = null; volley = null;
     }
+
+    // Rajada (2026-12-10): todas as flechas de um disparo (e as filhas) dividem o mesmo Volley — ver VolleyRules.
+    private Volley volley;
+    public void SetVolley(Volley v) => volley = v;
+
+    private float VolleyFactor(EnemyController enemy) =>
+        volley == null ? 1f : VolleyRules.HitFactor(volley.RegisterHit(enemy.GetInstanceID()), enemy.IsBoss || enemy.IsMiniBoss);
 
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
 
@@ -111,7 +119,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
     public void Simulate(float dt)
     {
         // Predator's Eye: vira na direção do inimigo mais perto.
-        var steered = ProjectileCards.Steer(transform.position, direction, ref homingTarget, dt);
+        var steered = ProjectileCards.Steer(transform.position, direction, ref homingTarget, dt, volley);
         if (steered != direction)
         {
             direction = steered;
@@ -147,22 +155,23 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         // #27 "Tiro à Distância" — bônus proporcional à fração do alcance já percorrida.
         float distanceFraction = lifetime > 0f ? Mathf.Clamp01(timer / lifetime) : 0f;
         float effectiveReserve = damageReserve * (1f + distanceDamageBonusPercent / 100f * distanceFraction);
+        float volleyFactor = VolleyFactor(enemy); // boss/mini boss: só a 1ª flecha da rajada é cheia
 
         if (infinitePierceEnabled)
         {
             // #30 "Enxame Perfurante" — dano cheio em TODO monstro no caminho, a reserva
             // nunca é consumida (nunca morre por perfuração — só por "lifetime"/bumerangue).
-            HeroDamage.Direct(enemy, effectiveReserve, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
+            HeroDamage.Direct(enemy, effectiveReserve * volleyFactor, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
             enemy.ApplyKnockback(direction, knockbackForce);
             RollBleed(enemy);
             return;
         }
 
         float damageDealt = Mathf.Min(effectiveReserve, enemy.stats.health);
-        HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
+        HeroDamage.Direct(enemy, damageDealt * volleyFactor, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
         enemy.ApplyKnockback(direction, knockbackForce);
         RollBleed(enemy);
-        SpawnCardChildren(enemy, damageDealt);
+        SpawnCardChildren(enemy, damageDealt * volleyFactor);
 
         // A reserva real gasta é a fração NÃO bonificada (o bônus de distância é "dano
         // extra", não reserva extra) — senão a Enxame Perfurante ficaria redundante com
@@ -197,6 +206,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         child.ignoreTarget = source;
         child.Launch(dir, reserve, speed / ProjectileCards.SpeedFactor, launchLifetime, launchKnockback, 0f,
             launchBleedChance, launchBleedPerSecond, launchBleedDuration);
+        child.SetVolley(volley); // filha conta na mesma rajada
     }
 
     private void RollBleed(EnemyController enemy)
