@@ -79,9 +79,12 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         if (circleCollider != null) circleCollider.radius = flightRadius;
     }
 
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void Launch(Vector2 dir, float flightDamage, float groundedDamage, float bleedPerSecond,
         float speed, float distance, float flightKnockback, float groundDuration, float groundTickInterval, float groundRadius, float groundKnockback, float bleedDur)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         direction = dir.normalized;
         flightDamageReserve = flightDamage;
         groundedDamagePerTick = groundedDamage;
@@ -166,7 +169,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         {
             if (ReferenceEquals(enemy, ignoreTarget)) return;
             float damageDealt = Mathf.Min(flightDamageReserve, enemy.stats.health);
-            HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true); // catálogo de cartas: ponto único
+            HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
             enemy.ApplyKnockback(direction, flightKnockbackForce);
             ApplyBleeding(enemy);
             SpawnCardChildren(enemy, damageDealt);

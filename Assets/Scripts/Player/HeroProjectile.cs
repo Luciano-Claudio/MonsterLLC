@@ -141,8 +141,11 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
     private const float MaxLifetimeSeconds = 10f;
     private float lifetimeElapsed;
 
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void Launch(Vector2 dir, float reserve, float projectileSpeed, float projectileMaxDistance, float projectileKnockbackForce)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         direction = dir.normalized;
         damageReserve = reserve;
         speed = projectileSpeed;
@@ -221,7 +224,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         if (enemy == null) return;
 
         float damageDealt = Mathf.Min(damageReserve, enemy.stats.health);
-        if (countsAsHeroHit) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true); // catálogo de cartas: ponto único
+        if (countsAsHeroHit) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
         else enemy.TakeDamage(damageDealt, isDirectPlayerHit: false);
         enemy.ApplyKnockback(direction, knockbackForce);
 

@@ -1235,6 +1235,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         }
     }
 
+    // Clone (reflexo do herói): a mesma conta de energia por abate do herói, para o clone ganhar a dele.
+    public float KillEnergyFactor => UltimateEnergyMultiplier * EnergyGainMultiplier * CardKillEnergyFactor;
+
     // Catálogo de cartas — energia da Ultimate vinda de cartas (Affliction Harvest, Spirit Link...).
     public void AddUltimateEnergyPercent(float percent) => GainEnergyPercentOfMax(percent);
 

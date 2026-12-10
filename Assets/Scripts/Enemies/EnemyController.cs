@@ -166,6 +166,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // precisa saber se o próprio hit matou um inimigo em chamas, e não é subclasse de
     // EnemyController (é um componente à parte, mesmo critério de qualquer projétil).
     public bool IsDead => isDead;
+    // Clone (reflexo do herói): quem deu o último acerto direto (nulo = herói). No abate, o clone ganha a energia dele.
+    public CloneSource LastHitSource { get; set; }
 
     private bool dieHandled; // evita destruir/dropar loot duas vezes (evento + timeout de segurança)
     protected Animator animator;
@@ -1847,6 +1849,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         }
         AnimatorTrigger("DieTrigger");
         GameEvents.EnemyKilled(energyReward, isBoss);
+        if (LastHitSource != null && HeroController.Instance != null) LastHitSource.AddKillEnergy(energyReward, HeroController.Instance.KillEnergyFactor);
+        LastHitSource = null;
         if (IsMiniBoss && !isBoss) GameEvents.MiniBossKilled();
         if (GrantsXp) DropXpGems(); // etapas 1+2 — gemas de XP no chão (no lugar do XP direto do D9.6b)
         GameEvents.EnemyKilledDetailed(gameObject.name, isBoss, directHitsThisLife, dotTicksThisLife, stats.maxHealth, energyReward, transform.position);

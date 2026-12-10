@@ -25,8 +25,11 @@ public class Vine : MonoBehaviour
     // ao stats do Druid. sharedHitSet é a MESMA referência em todas as vinhas nascidas na
     // mesma ativação — garante que um monstro não tome dano de 2 vinhas diferentes mesmo se
     // os raios delas se sobrepuserem (monstros agrupados), sem depender de timing/cooldown.
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void Launch(float damageAmount, LayerMask targetLayerMask, HashSet<EnemyController> sharedHitSet, float vineLifetime, float vineHitRadius)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         damage = damageAmount;
         enemyLayerMask = targetLayerMask;
         hitThisActivation = sharedHitSet;
@@ -57,7 +60,7 @@ public class Vine : MonoBehaviour
             // monstro ser acertado por 2 vinhas DIFERENTES na mesma ativação (ver Launch()).
             if (hitThisActivation != null && !hitThisActivation.Add(enemy)) continue;
 
-            HeroDamage.Direct(enemy, damage, CardAbility.Primary); // ativação do Druid: cartas, crítico, hit stop
+            HeroDamage.Direct(enemy, damage, CardAbility.Primary, from: cloneSource); // ativação do Druid: cartas, crítico, hit stop
         }
     }
 

@@ -8,5 +8,5 @@ public class CardRunStateReset : MonoBehaviour
     private void OnDisable() { GameEvents.OnDayStart -= HandleRunStart; GameEvents.OnRunEnded -= HandleRunEnded; }
     // Loja permanente: fora da run, os bônus comprados não valem (montados de novo no próximo SpawnHero).
     private static void HandleRunEnded(bool victory) => PermanentBonuses.Reset();
-    private static void HandleRunStart() => CardRunState.Reset();
+    private static void HandleRunStart() { CardRunState.Reset(); CloneSource.ResetCurrent(); } // clone: nenhuma fonte sobra de uma run para a outra
 }

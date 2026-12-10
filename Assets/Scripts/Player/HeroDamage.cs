@@ -15,6 +15,7 @@ public struct HeroHit
     public float hitWeight; // 1 = acerto inteiro; tick da chama do Mage = intervalo / ciclo
     public bool flameTick;  // tick da chama do Mage: conta por CICLO (OnFlameCycle), nunca como acerto inteiro
     public bool executed;   // Executioner's Mark aplicou o bônus (alvo abaixo do limite antes do golpe)
+    public CloneSource source; // nulo = herói; senão o clone que acertou (CloneSource.Current no momento do golpe)
 }
 
 public static class HeroDamage
@@ -55,10 +56,14 @@ public static class HeroDamage
     // flameTick: tick da chama do Mage (conta por ciclo, ver HitCardEffects).
     public static HeroHit Direct(EnemyController target, float baseDamage, CardAbility ability,
         float hitWeight = 1f, bool canCrit = true, bool juice = true, bool pierce = false,
-        bool raw = false, bool flameTick = false)
+        bool raw = false, bool flameTick = false, CloneSource from = null)
     {
-        var hit = new HeroHit { target = target, ability = ability, hitWeight = hitWeight, flameTick = flameTick };
+        // from: fonte guardada por um projétil no lançamento (nulo = a fonte ativa agora). Fica ativa o acerto inteiro
+        // (multiplicadores, cartas de acerto, ecos).
+        using var scope = CloneSource.Enter(from ?? CloneSource.Current);
+        var hit = new HeroHit { target = target, ability = ability, hitWeight = hitWeight, flameTick = flameTick, source = CloneSource.Current };
         if (target == null || target.IsDead || baseDamage <= 0f) return hit;
+        target.LastHitSource = hit.source; // abate credita energia ao clone (EnemyController)
 
         var cards = HeroController.Cards;
         var t = RunSettings.Current;
@@ -107,7 +112,7 @@ public static class HeroDamage
             nextPrimaryBonus = CardRunState.NextPrimaryBonus,
             bruteMass = hero != null && cards.Sum(CardAbility.None, CardStat.BruteMass) > 0f
                 ? BruteMassRules.DamageBonus(hero.RunStartMaxHealth, hero.EffectiveMaxHealth) : 0f,
-            avatar = CardRunState.AvatarScale > 1f,
+            avatar = (CloneSource.Current != null ? CloneSource.Current.AvatarScale : CardRunState.AvatarScale) > 1f, // Avatar do clone é dele
         };
     }
 

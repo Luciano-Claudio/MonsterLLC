@@ -90,9 +90,12 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     // duração real do tick (groundedTickInterval), pra não depender dele ser exatamente 1s;
     // o status Fire já recebe a taxa pronta, porque quem tica ele é o StatusEffectController
     // do próprio monstro, não este script (ver ApplyStatusEffect).
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void Launch(Vector2 dir, float impact, float damagePerSecond, float fireDamagePerSecond,
         float speed, float travelDistance, float impactRadius, float groundDuration, float groundTickInterval, float groundRadius, float burnDuration)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         direction = dir.normalized;
         impactDamage = impact;
         groundedDamagePerSecond = damagePerSecond;
@@ -197,7 +200,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         // (O dano no chão em UpdateGrounded usa enemiesInRange, que já deduplica por natureza
         // sendo HashSet — mas precisou de uma cópia própria por um motivo diferente, ver lá.)
         EnemyController.CollectDistinct(results, count, explosionTargets);
-        foreach (var enemy in explosionTargets) HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate); // catálogo de cartas: ponto único
+        foreach (var enemy in explosionTargets) HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate, from: cloneSource); // catálogo de cartas: ponto único
     }
 
     // Animation Event, no fim do clipe "Explosion" — vira a área persistente no chão (mesmo
@@ -213,6 +216,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     // ANTES de chamar isto, mesmo critério do fireball principal em Mage.AnimationUltimateLaunchEvent.
     public void LaunchGroundedOnly(float damagePerSecond, float fireDamagePerSecond, float groundDuration, float groundTickInterval, float groundRadius, float burnDuration)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         groundedDamagePerSecond = damagePerSecond;
         fireStatusDamagePerSecond = fireDamagePerSecond;
         groundedDuration = groundDuration;

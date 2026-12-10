@@ -67,10 +67,13 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         isChild = false; ignoreTarget = null; homingTarget = null;
     }
 
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void Launch(Vector2 dir, float reserve, float arrowSpeed, float arrowLifetime, float arrowKnockbackForce,
         float distanceBonusPercent = 0f, float bleedChance = 0f, float bleedPerSecond = 0f, float bleedDur = 0f,
         bool boomerang = false, bool infinitePierce = false)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         direction = dir.normalized;
         damageReserve = reserve;
         speed = arrowSpeed * ProjectileCards.SpeedFactor; // Windpiercer: +velocidade (e o alcance junto, mesmo tempo de vida)
@@ -148,14 +151,14 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         {
             // #30 "Enxame Perfurante" — dano cheio em TODO monstro no caminho, a reserva
             // nunca é consumida (nunca morre por perfuração — só por "lifetime"/bumerangue).
-            HeroDamage.Direct(enemy, effectiveReserve, CardAbility.Primary, pierce: true); // catálogo de cartas: ponto único
+            HeroDamage.Direct(enemy, effectiveReserve, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
             enemy.ApplyKnockback(direction, knockbackForce);
             RollBleed(enemy);
             return;
         }
 
         float damageDealt = Mathf.Min(effectiveReserve, enemy.stats.health);
-        HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true); // catálogo de cartas: ponto único
+        HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
         enemy.ApplyKnockback(direction, knockbackForce);
         RollBleed(enemy);
         SpawnCardChildren(enemy, damageDealt);

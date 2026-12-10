@@ -53,12 +53,14 @@ public class HitCardEffects : MonoBehaviour
         var t = RunSettings.Current;
         var hero = HeroController.Instance;
         if (hero == null) return;
+        // Clone (reflexo do herói): acerto do clone não mexe no estado próprio do herói (cura, Fever, Shift, contadores).
+        bool self = CloneSource.HitAffectsHeroSelf(hit.source);
 
         // Crimson Pact — cura fixa = nível da carta por acerto INTEIRO (decisão do usuário 2026-11-30; a % do texto
         // é "fake"). Tick da chama do Mage vale hitWeight (1/3): junta e cura quando completa 1 de vida, então
         // cada monstro na chama dá o nível inteiro por animação, igual a 1 golpe do Barbarian/Ranger.
         int lifesteal = HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal);
-        if (lifesteal > 0)
+        if (self && lifesteal > 0)
         {
             // A cada 10 golpes (pedido do usuário 2026-11-30).
             int batches = HealRules.Batches(ref CardRunState.LifestealCarry, hit.hitWeight, HealRules.LifestealHitsEvery);
@@ -69,7 +71,7 @@ public class HitCardEffects : MonoBehaviour
         if (hit.executed && hit.target != null) ExecuteRay(hit.target, t);
 
         // Critical Fever
-        if (hit.crit && S(CardStat.CriticalFever) > 0f)
+        if (self && hit.crit && S(CardStat.CriticalFever) > 0f)
         {
             CardRunState.FeverStacks = Mathf.Min(CardRunState.FeverStacks + 1, t.feverMaxStacks);
             CardRunState.FeverRemaining = t.feverDuration;
@@ -78,7 +80,7 @@ public class HitCardEffects : MonoBehaviour
         if (hit.ability == CardAbility.Primary)
         {
             // Relentless Casting — limite por segundo.
-            if (S(CardStat.RelentlessCasting) > 0f)
+            if (self && S(CardStat.RelentlessCasting) > 0f)
             {
                 float now = Time.time;
                 if (now - CardRunState.RelentlessCastingWindowStart >= 1f) { CardRunState.RelentlessCastingWindowStart = now; CardRunState.RelentlessCastingInWindow = 0f; }
@@ -86,10 +88,10 @@ public class HitCardEffects : MonoBehaviour
                 if (cut > 0f) { hero.ReduceShiftCooldown(cut); CardRunState.RelentlessCastingInWindow += cut; }
             }
 
-            if (!CardRunState.InEcho && hit.flameTick && hit.target != null)
+            if (self && !CardRunState.InEcho && hit.flameTick && hit.target != null)
                 cycleDamage[hit.target] = (cycleDamage.TryGetValue(hit.target, out float d) ? d : 0f) + hit.damage;
 
-            if (!CardRunState.InEcho && !hit.flameTick)
+            if (self && !CardRunState.InEcho && !hit.flameTick)
             {
                 // Crowd Breaker — o bônus fica guardado para o PRÓXIMO primário.
                 CardRunState.AttackTargets++;
@@ -111,8 +113,8 @@ public class HitCardEffects : MonoBehaviour
         float echo = S(CardStat.EchoFang);
         if (echo > 0f && hit.ability == CardAbility.Primary && !hit.flameTick)
         {
-            CardRunState.PrimaryHits++;
-            if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && hit.target != null && !hit.target.IsDead)
+            int hits = self ? ++CardRunState.PrimaryHits : ++hit.source.PrimaryHits; // clone conta os dele
+            if (hits % Mathf.Max(1, t.echoFangEvery) == 0 && hit.target != null && !hit.target.IsDead)
                 Echo(hit.target, hit.damage * echo, hit.ability, hit.hitWeight, t.vfxEchoSlash);
         }
 

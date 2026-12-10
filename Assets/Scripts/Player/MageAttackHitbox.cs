@@ -56,9 +56,12 @@ public class MageAttackHitbox : MonoBehaviour
     private float tickHitWeight = 1f;
     public float TickHitWeight { get => tickHitWeight; set => tickHitWeight = value; }
 
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+
     public void StartFire(System.Func<float> tickDamage, float actionSpeedMultiplier,
         System.Func<float> fireStatusDps = null, float fireStatusDuration = 0f)
     {
+        cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         if (fireActive) return;
         fireActive = true;
         forceIdleIn = -1f;
@@ -134,7 +137,7 @@ public class MageAttackHitbox : MonoBehaviour
         if (enemy == null || enemy.IsDead) return;
         // Tick repetido: sem shake/zoom (isDirectPlayerHit false, mesmo critério do pulse
         // do Rogue e das áreas "grounded") — só o filtro de juice muda, o dano não.
-        HeroDamage.Direct(enemy, rollTickDamage != null ? rollTickDamage() : 0f, CardAbility.Primary, tickHitWeight, juice: false, flameTick: true); // catálogo de cartas: ponto único
+        HeroDamage.Direct(enemy, rollTickDamage != null ? rollTickDamage() : 0f, CardAbility.Primary, tickHitWeight, juice: false, flameTick: true, from: cloneSource); // catálogo de cartas: ponto único
         if (fireStatusDps == null || enemy.IsDead) return;
         var status = enemy.GetComponent<StatusEffectController>();
         if (status != null) status.ApplyStatusEffect(StatusEffectType.Fire, fireStatusDuration, fireStatusDps());
