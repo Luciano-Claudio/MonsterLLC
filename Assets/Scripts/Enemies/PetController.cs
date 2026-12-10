@@ -59,9 +59,23 @@ public class PetController : MonoBehaviour
     public void InitClone(CloneSource source)
     {
         Source = source;
+        source.ShiftSinceLast = float.MaxValue; // nasce com o Shift pronto
         source.Body = this;
         source.IsAlive = () => this != null && !isDead;
         FollowHero();
+    }
+
+    // Shift ofensivo do clone (Fúria/Rugido) no ritmo do Shift do herói; o herói decide se vale (monstros em volta).
+    private void TryCloneShift()
+    {
+        if (isAttacking || Source.ShiftRemaining > 0f || ownerHero == null) return;
+        if (!CompanionRules.CloneShiftReady(Source.ShiftSinceLast, ownerHero.CloneShiftCooldown)) return;
+        if (ownerHero is not ICloneHero cloneHero) return;
+        bool used;
+        using (CloneSource.Enter(Source)) used = cloneHero.CloneShift(Source, this);
+        if (!used) return;
+        Source.ShiftSinceLast = 0f;
+        HeroStateCardEffects.CloneShiftUsed(transform.position, Source); // Spirit Link em volta do clone
     }
 
     // A cada quadro: tamanho do herói sem o Avatar dele (o clone tem o próprio), ritmo do primário e velocidade de animação.
@@ -250,6 +264,9 @@ public class PetController : MonoBehaviour
         {
             FollowHero();
             if (Source.LockoutRemaining > 0f) Source.LockoutRemaining -= Time.deltaTime;
+            if (Source.ShiftRemaining > 0f) Source.ShiftRemaining -= Time.deltaTime;
+            Source.ShiftSinceLast += Time.deltaTime;
+            TryCloneShift();
         }
         attackCooldown.Tick(Time.deltaTime);
         if (isAttacking) return; // golpe em andamento -- não se move nem re-escolhe alvo

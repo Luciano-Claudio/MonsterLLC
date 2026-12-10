@@ -48,6 +48,14 @@ public class CompanionRulesTests
     }
 
     [Test]
+    public void Clone_shift_waits_cooldown()
+    {
+        Assert.IsFalse(CompanionRules.CloneShiftReady(4f, 5f));
+        Assert.IsTrue(CompanionRules.CloneShiftReady(5f, 5f));
+        Assert.IsFalse(CompanionRules.CloneShiftReady(9f, 0f));
+    }
+
+    [Test]
     public void Clone_scale_ignores_hero_avatar()
     {
         Assert.AreEqual(1f, CompanionRules.CloneScale(4f, 4f, 1f), 1e-5f);

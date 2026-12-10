@@ -815,6 +815,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     public float PrimaryCooldownSeconds => attackCooldown != null ? attackCooldown.Duration : 1f;
     public float CloneActionSpeed => actionSpeedMultiplier;
     public float UltimateEnergyLockoutSeconds => ultimateEnergyLockoutDuration;
+    // Clone: o Shift dele volta no tempo de recarga do Shift do herói agora (com as cartas de recarga).
+    public float CloneShiftCooldown => secondaryAbilityCooldown != null ? secondaryAbilityCooldown.Duration : 0f;
 
     // Pros perks de velocidade de animação (ex.: Esquerda #18-20 do Barbarian) recomputarem o
     // valor sem precisar duplicar o SetFloat do Animator aqui — RefreshActionSpeedMultiplier()

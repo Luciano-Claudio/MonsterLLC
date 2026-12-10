@@ -355,7 +355,17 @@ public class Druid : HeroController, ICloneHero
         }
         SpawnUltimateGroundCrackAt(origin);
     }
-    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
+    // Rugido do clone Feral (puxa e atordoa em volta dele), mesma regra do Auto Play. A Coruja da Floresta não é ofensiva.
+    public bool CloneShift(CloneSource s, PetController clone)
+    {
+        if (!CompanionRules.UsesShift(barbarian: false, feral: s.Feral)) return false;
+        var (close, boss) = CountAround(clone.transform.position);
+        if (!AutoPlayRules.DruidWantsRoar(close, boss)) return false;
+        s.ShiftRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+        Sfx.Play(SoundId.DruidRoar);
+        RoarPullAndStun(clone.transform.position);
+        return true;
+    }
 
     public override float ClonePrimaryRange(CloneSource s, float cloneScale) =>
         AutoPlayRules.CapRange(AutoPlayRules.DruidPrimaryRange(s.Feral, cloneScale));
@@ -446,7 +456,8 @@ public class Druid : HeroController, ICloneHero
     // Ultimate (Cabeçada, Ground Crack, veneno das Folhas): carta de dano da Ultimate + Central, × bônus do Shift.
     private float UltimateBaseDamage => stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage) * ShiftDamageDealtMultiplier;
     // Carta de dano do Shift (como o Ranger): vale enquanto a Coruja (Floresta) ou o Rugido (Feral) estão ativos.
-    private float ShiftDamageDealtMultiplier => (isUsingSecondaryAbility || roarRemaining > 0f) ? Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
+    private float ShiftDamageDealtMultiplier => (CloneSource.Current != null ? CloneSource.Current.ShiftRemaining > 0f : isUsingSecondaryAbility || roarRemaining > 0f)
+        ? Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f; // clone: o Rugido dele
 
     // Pedido do usuário: o Rugido tem a nuvem + fantasmas do Shift do Barbarian (HeroActionFx).
     public bool RoarActive => roarRemaining > 0f;
@@ -601,9 +612,10 @@ public class Druid : HeroController, ICloneHero
     // (boss/mini boss não) e atordoa 1 s (boss/mini boss 0,5 s). Combina com a garra, que só acerta de perto.
     private static readonly List<EnemyController> roarTargets = new(64);
 
-    private void RoarPullAndStun()
+    private void RoarPullAndStun() => RoarPullAndStun(transform.position);
+
+    private void RoarPullAndStun(Vector2 center)
     {
-        Vector2 center = transform.position;
         CardEffectsUtil.Nearby(center, AbyssRules.RoarRadius, null, roarTargets);
         HeroStateCardEffects.PullAround(center, roarTargets);
         foreach (var enemy in roarTargets)

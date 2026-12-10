@@ -321,24 +321,36 @@ public class HeroStateCardEffects : MonoBehaviour
         // Spirit Link: energia e raios (clipe Shock dos status) EM CIMA dos monstros perto — como as vinhas do
         // Druid: cada monstro recebe no máximo 1 raio; bosses e mini-bosses primeiro, depois os mais próximos
         // (pedido do usuário, 2026-11-28). Stun curto, sem dano. Sem monstro perto, nenhum raio.
-        if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive)
-        {
-            hero.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
-            CardEffectsUtil.Nearby(hero.transform.position, t.spiritLinkMaxRadius, null, spiritTargets); // já vem do mais perto ao mais longe
-            int bolts = 0;
-            for (int pass = 0; pass < 2; pass++)
-                for (int i = 0; i < spiritTargets.Count && bolts < t.spiritLinkBolts; i++)
-                {
-                    var enemy = spiritTargets[i];
-                    bool priority = enemy.IsBoss || enemy.IsMiniBoss;
-                    if (priority != (pass == 0)) continue;
-                    Vector3 point = enemy.transform.position;
-                    EffectRain.StrikeAt(point);
-                    Sfx.Play(SoundId.SpiritLink); // sistema de som (limite de vozes segura a chuva)
-                    SpiritLinkLand(point);
-                    bolts++;
-                }
-        }
+        if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive) SpiritLinkAt(hero.transform.position, null);
+    }
+
+    // Clone (carta): o Shift ofensivo do clone solta o Spirit Link em volta dele, com a energia para o clone. Sem cura
+    // (Wellspring é do herói).
+    public static void CloneShiftUsed(Vector2 center, CloneSource source)
+    {
+        if (S(CardStat.SpiritLink) > 0f && GameplayGate.IsActive) SpiritLinkAt(center, source);
+    }
+
+    // Spirit Link a partir de `center`: energia para quem usou o Shift (null = herói) e raios nos monstros perto.
+    public static void SpiritLinkAt(Vector2 center, CloneSource source)
+    {
+        var t = RunSettings.Current;
+        if (source != null) source.AddEnergyPercent(t.spiritLinkEnergyPercent);
+        else if (HeroController.Instance != null) HeroController.Instance.AddUltimateEnergyPercent(t.spiritLinkEnergyPercent);
+        CardEffectsUtil.Nearby(center, t.spiritLinkMaxRadius, null, spiritTargets); // já vem do mais perto ao mais longe
+        int bolts = 0;
+        for (int pass = 0; pass < 2; pass++)
+            for (int i = 0; i < spiritTargets.Count && bolts < t.spiritLinkBolts; i++)
+            {
+                var enemy = spiritTargets[i];
+                bool priority = enemy.IsBoss || enemy.IsMiniBoss;
+                if (priority != (pass == 0)) continue;
+                Vector3 point = enemy.transform.position;
+                EffectRain.StrikeAt(point);
+                Sfx.Play(SoundId.SpiritLink); // sistema de som (limite de vozes segura a chuva)
+                SpiritLinkLand(point);
+                bolts++;
+            }
     }
 
     private static readonly List<EnemyController> spiritTargets = new();

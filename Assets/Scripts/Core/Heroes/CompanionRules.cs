@@ -23,6 +23,9 @@ public static class CompanionRules
     // Clone só usa o Shift que dá dano: Fúria do Barbarian e Rugido do Druid Feral (teleporte, camuflagem e cura não).
     public static bool UsesShift(bool barbarian, bool feral) => barbarian || feral;
 
+    // Shift do clone volta no mesmo tempo de recarga do Shift do herói (0 = sem Shift).
+    public static bool CloneShiftReady(float sinceLast, float cooldown) => cooldown > 0f && sinceLast >= cooldown;
+
     // Tamanho do clone: o do herói sem o Avatar do herói, vezes o Avatar do próprio clone.
     public static float CloneScale(float heroScale, float heroAvatar, float cloneAvatar) =>
         heroScale / Mathf.Max(0.0001f, heroAvatar) * cloneAvatar;

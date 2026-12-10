@@ -50,6 +50,22 @@ public abstract partial class HeroController
     protected virtual float AutoPlayPrimaryRange => 3f;
     // Clone (carta): para a esta distância do monstro para atacar — o mesmo alcance do Auto Play do herói.
     public virtual float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(AutoPlayPrimaryRange);
+
+    // Clone: monstros colados e chefe perto em volta de `center` (mesmos raios do Auto Play do herói).
+    private static readonly List<EnemyController> cloneScan = new(64);
+    protected static (int close, bool bossNear) CountAround(Vector2 center)
+    {
+        CardEffectsUtil.Nearby(center, AutoPlayRules.BossNearRadius, null, cloneScan);
+        int close = 0; bool boss = false;
+        float closeSqr = AutoPlayRules.CloseRadius * AutoPlayRules.CloseRadius;
+        foreach (var e in cloneScan)
+        {
+            if (e == null || e.IsDead) continue;
+            if (((Vector2)e.transform.position - center).sqrMagnitude <= closeSqr) close++;
+            if (e.IsBoss || e.IsMiniBoss) boss = true;
+        }
+        return (close, boss);
+    }
     // Cada herói diz quando o próprio Shift vale a pena (default: nunca).
     protected virtual bool AutoPlayWantsShift() => false;
     // Quando a Ultimate automática sai (default: grupo colado ou chefe perto). O Druid da Floresta sobrescreve (Folhas = tela toda).

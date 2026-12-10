@@ -490,7 +490,17 @@ public class Barbarian : HeroController, ICloneHero
         Sfx.Play(SoundId.BarbarianUltimate);
         FireUltimateFrom(clone.transform.position);
     }
-    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5
+    // Fúria do clone: mesma regra do Auto Play do herói (2+ monstros colados ou chefe perto), mesma duração.
+    public bool CloneShift(CloneSource s, PetController clone)
+    {
+        if (!CompanionRules.UsesShift(barbarian: true, feral: false)) return false;
+        var (close, boss) = CountAround(clone.transform.position);
+        if (!AutoPlayRules.BarbarianWantsFury(close, boss)) return false;
+        s.ShiftRemaining = secondaryAbilityDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+        Sfx.Play(SoundId.BarbarianShift);
+        HeroActionFx.Cloud(clone.transform.position);
+        return true;
+    }
 
     // Arma Desperta (carta 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
     // Sangue sangra (mesma % e duração do golpe do herói); Terremoto abre a Rachadura no pé do companheiro, na direção
@@ -724,8 +734,11 @@ public class Barbarian : HeroController, ICloneHero
     // de Direita #1-4 ("Dano do Shift"), que escrevem exatamente nele (ver RecomputePerkEffects).
     // Etapa 3 (revisão final): GetOwn — este multiplicador vai POR CIMA do golpe primário/Ultimate, que já
     // trazem o dano geral (Power Gauntlet/Ancestral Strength); com Get o geral entraria duas vezes.
+    // Fúria de quem golpeia: a do clone quando o golpe é dele (CloneSource.Current), senão a do herói.
+    private bool FuryActiveNow => CloneSource.Current != null ? CloneSource.Current.ShiftRemaining > 0f : secondaryAbilityRemaining > 0f;
+
     private float GetSecondaryAbilityDamageMultiplier() =>
-        secondaryAbilityRemaining > 0f ? secondaryAbilityDamageMultiplier * HeroController.Cards.GetOwn(CardAbility.Shift, CardStat.Damage) * HeroController.ShiftDamageMultiplier : 1f;
+        FuryActiveNow ? secondaryAbilityDamageMultiplier * HeroController.Cards.GetOwn(CardAbility.Shift, CardStat.Damage) * HeroController.ShiftDamageMultiplier : 1f;
 
     // Classifica AimDirection (congelada em isAttacking) num dos 4 quadrantes diagonais —
     // mesmo critério que o Blend Tree 2D do Animator usa pra escolher entre atk_ne/nw/se/sw.
