@@ -80,4 +80,36 @@ public class RunStatsTests
         Assert.AreEqual(0, RunStats.Bosses);
         Assert.AreEqual(0f, RunStats.BiggestHit);
     }
+
+    [Test]
+    public void Counters_TrackLevelChestsVendorsRerollsEscapes()
+    {
+        RunStats.SetLevel(3); RunStats.SetLevel(2);
+        RunStats.AddChest(); RunStats.AddChest();
+        RunStats.AddVendor();
+        RunStats.AddReroll();
+        RunStats.AddEscape();
+        Assert.AreEqual(3, RunStats.Level, "nível = o maior visto");
+        Assert.AreEqual(2, RunStats.Chests);
+        Assert.AreEqual(1, RunStats.Vendors);
+        Assert.AreEqual(1, RunStats.Rerolls);
+        Assert.AreEqual(1, RunStats.Escapes);
+        RunStats.Reset();
+        Assert.AreEqual(0, RunStats.Level + RunStats.Chests + RunStats.Vendors + RunStats.Rerolls + RunStats.Escapes);
+    }
+
+    [Test]
+    public void CardPicks_KeepFirstMinuteAndFinalLevel()
+    {
+        RunStats.AddCardPick("iron", 1, 30f);
+        RunStats.AddCardPick("fang", 1, 150f);
+        RunStats.AddCardPick("iron", 2, 400f);
+        Assert.AreEqual(2, RunStats.CardPicks.Count);
+        Assert.AreEqual("iron", RunStats.CardPicks[0].Id);
+        Assert.AreEqual(2, RunStats.CardPicks[0].Level);
+        Assert.AreEqual(0, RunStats.CardPicks[0].Minute);
+        Assert.AreEqual(2, RunStats.CardPicks[1].Minute);
+        RunStats.Reset();
+        Assert.AreEqual(0, RunStats.CardPicks.Count);
+    }
 }

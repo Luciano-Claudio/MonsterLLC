@@ -221,6 +221,7 @@ public class HeroCards : MonoBehaviour
     public bool Reroll()
     {
         if (!RerollAvailable || !RerollRules.Spend(ref rerollStock, ref freeReroll)) return false;
+        RunStats.AddReroll(); // resumo da run
         GameEvents.RerollsChanged(rerollStock);
         // Pedido do usuário: o reroll troca as 3 cartas por outras (até as garantidas do 1º level up).
         previousOffer.Clear();

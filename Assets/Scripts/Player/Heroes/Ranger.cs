@@ -317,7 +317,7 @@ public class Ranger : HeroController, ICloneHero
             secondaryAbilityHealTick.Tick(Time.deltaTime);
             if (secondaryAbilityHealTick.TryConsume())
             {
-                Heal(stats.maxHealth * (secondaryAbilityHealPercentPerTick + shiftExtraHealPercentPerTick));
+                using (StatSource.Push(StatSource.Skill(1))) Heal(stats.maxHealth * (secondaryAbilityHealPercentPerTick + shiftExtraHealPercentPerTick));
             }
 
             camouflageElapsed += Time.deltaTime;
@@ -361,6 +361,7 @@ public class Ranger : HeroController, ICloneHero
         // Barbarian/HeroController.UpdateHpRegen()).
         if (!isCamouflaged && outOfCombatRegenPercentPerSecond > 0f)
         {
+            using var regenSource = StatSource.Push(StatSource.Regen); // resumo da run
             float healed = Heal(stats.maxHealth * outOfCombatRegenPercentPerSecond / 100f * Time.deltaTime, showFloatingText: false);
             predatorRegenAccumulator += healed;
             predatorRegenElapsed += Time.deltaTime;

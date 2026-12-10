@@ -445,7 +445,7 @@ public class Mage : HeroController, ICloneHero
         // #11 "Chama Vital" — cura % do dano do golpe, aplicado no disparo (mesma granularidade
         // de Fôlego Arcano logo abaixo — não depende de quantos inimigos o hitbox realmente
         // acertou, é sobre a AÇÃO em si).
-        if (lifestealPercent > 0f) Heal(damage * lifestealPercent / 100f);
+        if (lifestealPercent > 0f) using (StatSource.Push(StatSource.Perk)) Heal(damage * lifestealPercent / 100f);
 
         // #26 "Fôlego Arcano" — ganho de Energia por hit, independente de abate.
         GainEnergyPercentOfMax(arcaneBreathEnergyPercent);

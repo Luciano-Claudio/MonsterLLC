@@ -42,6 +42,7 @@ public class Vendor : Interactable
         var cards = HeroCards.Instance;
         if (cards == null) return;
         used = true;
+        RunStats.AddVendor(); // resumo da run
         Sfx.Play(SoundId.Vendor); // sistema de som
         if (InteractionManager.Instance != null) InteractionManager.Instance.ClearAvailable(this);
         // Nenhum item possível (build completa): o vendedor deixa ouro (2026-12-10, usuário).

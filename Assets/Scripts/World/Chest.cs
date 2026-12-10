@@ -23,6 +23,7 @@ public class Chest : Interactable
     {
         if (opened) return;
         opened = true;
+        RunStats.AddChest(); // resumo da run
         Sfx.Play(SoundId.ChestOpen); // sistema de som
         Sfx.Play(SoundId.ChestReward);
 

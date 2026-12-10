@@ -241,6 +241,7 @@ public class Barbarian : HeroController, ICloneHero
             // feedback nenhum).
             if (shiftRegenPercentPerSecond > 0f)
             {
+                using var shiftSource = StatSource.Push(StatSource.Skill(1)); // resumo da run
                 float shiftHealed = Heal(EffectiveMaxHealth * shiftRegenPercentPerSecond / 100f * Time.deltaTime, showFloatingText: false);
                 shiftRegenTextAccumulator += shiftHealed;
             }
@@ -445,12 +446,12 @@ public class Barbarian : HeroController, ICloneHero
 
         // #22 "Sede de Sangue" (Direita) — cura % do dano causado como HP, só durante o Shift.
         if (self && secondaryAbilityRemaining > 0f && shiftLifestealPercent > 0f)
-            Heal(totalDamageDealt * shiftLifestealPercent / 100f);
+            using (StatSource.Push(StatSource.Skill(1))) Heal(totalDamageDealt * shiftLifestealPercent / 100f);
 
         // Pacote alpha 0.2: no Shift, 5% da vida máxima por inimigo atingido pelo golpe direto (até 5). A fenda
         // e o sangramento não passam por aqui, então nunca curam.
         if (self && secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
-            Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
+            using (StatSource.Push(StatSource.Skill(1))) Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
 
         if (groundCrackPrefab != null && !bloodlust) // etapa 4: Bloodlust não abre fenda
         {

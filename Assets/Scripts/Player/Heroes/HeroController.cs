@@ -207,7 +207,11 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     }
 
     // Meat do chão (2026-12-05): mesma cura com o brilho de Heal das cartas.
-    public void HealFromPickup(float amount) => HealFromCard(amount);
+    public void HealFromPickup(float amount)
+    {
+        using var statSource = StatSource.Push(StatSource.Pickup); // resumo da run
+        HealFromCard(amount);
+    }
 
     // Catálogo de cartas — tira tempo da recarga do Shift (Relentless Casting).
     public void ReduceShiftCooldown(float seconds) => secondaryAbilityCooldown?.ReduceTimeRemaining(seconds);
@@ -1565,6 +1569,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         {
             segundaChanceUsedToday = true;
             stats.health = 1f;
+            RunStats.AddEscape(); // resumo da run
         }
 
         // Renascimento do Mage (redesenhado 2026-11-13) — mesmo efeito do Segunda Chance acima,
@@ -1577,6 +1582,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         {
             exclusiveSecondChanceUsedToday = true;
             stats.health = 1f;
+            RunStats.AddEscape(); // resumo da run
         }
 
         // Catálogo de cartas — Last Ember: evita a morte 1x a cada N segundos de run e dá invulnerabilidade curta.
@@ -1585,6 +1591,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             && CardRunState.RunSeconds - CardRunState.LastEmberTime >= RunSettings.Current.lastEmberCooldown)
         {
             CardRunState.LastEmberTime = CardRunState.RunSeconds;
+            RunStats.AddEscape(); // resumo da run
             stats.health = EffectiveMaxHealth * Mathf.Min(1f, ember);
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
             Sfx.Play(SoundId.ExtraLife); // sistema de som
@@ -1597,6 +1604,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (PermanentBonuses.HasRevival && !CardRunState.RevivalUsed && HealthSystem.IsDead(stats.health))
         {
             CardRunState.RevivalUsed = true;
+            RunStats.AddEscape(); // resumo da run
             Sfx.Play(SoundId.ExtraLife); // sistema de som — Ressurreição
             stats.health = EffectiveMaxHealth * RevivalHealthPercent;
             CardRunState.EmberInvulnerableRemaining = RunSettings.Current.lastEmberInvulnerable;
@@ -1624,7 +1632,11 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Wrapper público só pro HeroProjectile (Cima #26 do Barbarian, "Renovação de Batalha") —
     // Heal() em si fica protected de propósito (só o próprio herói decide curar a si mesmo);
     // o projétil não é um HeroController, precisa deste ponto de entrada dedicado.
-    public void HealFromProjectile(float amount) => Heal(amount);
+    public void HealFromProjectile(float amount)
+    {
+        using var statSource = StatSource.Push(StatSource.Current ?? StatSource.Perk); // resumo: perk de cura por acerto da Ultimate
+        Heal(amount);
+    }
 
     // Centraliza toda cura de qualquer herói (Cleric.ApplyHealWave, regeneração do Ranger,
     // etc.) — clamp em maxHealth, GameEvents.HealthChanged e o Floating Combat Text de cura
@@ -1779,7 +1791,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             if (hpRegenTextElapsed >= hpRegenTextInterval)
             {
                 // Tick: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
-                Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed);
+                using (StatSource.Push(StatSource.Regen)) Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed);
                 hpRegenTextElapsed = 0f;
             }
         }
@@ -1791,6 +1803,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         flatRegenElapsed = 0f;
         // Everliving Heart (carta) sofre o debuff de cura do mapa; a Regeneração da loja não.
         int cardRegen = Mathf.Max(0, Cards.Level(CardAbility.None, CardStat.Regen));
+        using var regenSource = StatSource.Push(StatSource.Regen); // resumo da run
         float healed = Heal(flat - cardRegen + cardRegen * MapRun.Modifiers.healMultiplier, roundWhole: false);
         if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealSpark(this, healed); // Everliving Heart: Heal dos status 1 vez
     }

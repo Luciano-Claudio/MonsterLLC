@@ -52,6 +52,32 @@ public static class RunStats
         BiggestHit = 0f; BiggestHitSource = null;
         TakenTotal = 0; HitsTaken = 0; BiggestTaken = 0f; HealWasted = 0;
         Kills = 0; MiniBosses = 0; Bosses = 0;
+        Level = 0; Chests = 0; Vendors = 0; Rerolls = 0; Escapes = 0;
+        cardPicks.Clear();
+    }
+
+    // Contadores da run (aba Resumo/Build).
+    public static int Level { get; private set; }
+    public static int Chests { get; private set; }
+    public static int Vendors { get; private set; }
+    public static int Rerolls { get; private set; }
+    public static int Escapes { get; private set; } // Last Ember / Ressurreição / Segunda Chance salvaram da morte
+    public static void SetLevel(int level) { if (level > Level) Level = level; }
+    public static void AddChest() => Chests++;
+    public static void AddVendor() => Vendors++;
+    public static void AddReroll() => Rerolls++;
+    public static void AddEscape() => Escapes++;
+
+    // Cartas escolhidas na ordem: minuto em que entrou (1ª vez) e nível final.
+    public struct CardPick { public string Id; public int Level; public int Minute; }
+    private static readonly List<CardPick> cardPicks = new();
+    public static IReadOnlyList<CardPick> CardPicks => cardPicks;
+    public static void AddCardPick(string id, int levelAfter, float runSeconds)
+    {
+        if (string.IsNullOrEmpty(id)) return;
+        for (int i = 0; i < cardPicks.Count; i++)
+            if (cardPicks[i].Id == id) { var p = cardPicks[i]; p.Level = levelAfter; cardPicks[i] = p; return; }
+        cardPicks.Add(new CardPick { Id = id, Level = levelAfter, Minute = (int)(runSeconds / 60f) });
     }
 
     public static void AddDealt(string source, float amount, bool crit)

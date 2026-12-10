@@ -64,7 +64,7 @@ public class HitCardEffects : MonoBehaviour
         {
             // A cada 10 golpes (pedido do usuário 2026-11-30).
             int batches = HealRules.Batches(ref CardRunState.LifestealCarry, hit.hitWeight, HealRules.LifestealHitsEvery);
-            if (batches > 0) hero.HealFromCard(batches * lifesteal);
+            if (batches > 0) using (StatSource.Push(CardSources.For(CardStat.Lifesteal))) hero.HealFromCard(batches * lifesteal);
         }
 
         // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
@@ -203,7 +203,7 @@ public class HitCardEffects : MonoBehaviour
         // texto da carta é "fake").
         int killHeal = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
         // A cada 10 kills (pedido do usuário 2026-11-30).
-        if (killHeal > 0 && HealRules.Batches(ref CardRunState.KillHealCount, 1f, HealRules.KillHealEvery) > 0) hero.HealFromCard(killHeal); // Heal dos status 1 vez
+        if (killHeal > 0 && HealRules.Batches(ref CardRunState.KillHealCount, 1f, HealRules.KillHealEvery) > 0) using (StatSource.Push(CardSources.For(CardStat.KillHeal))) hero.HealFromCard(killHeal); // Heal dos status 1 vez
 
         // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
         // (não é cura: o brilho de cura de verdade é outro).
@@ -221,7 +221,7 @@ public class HitCardEffects : MonoBehaviour
         // Warrior's Feast
         if (isBoss && S(CardStat.WarriorsFeast) > 0f)
         {
-            hero.HealFromCard(max * t.warriorsHeal); // Heal dos status 1 vez
+            using (StatSource.Push(CardSources.For(CardStat.WarriorsFeast))) hero.HealFromCard(max * t.warriorsHeal); // Heal dos status 1 vez
             hero.AddShield(max * t.warriorsShield, t.warriorsDuration, CardSources.For(CardStat.WarriorsFeast));
         }
 

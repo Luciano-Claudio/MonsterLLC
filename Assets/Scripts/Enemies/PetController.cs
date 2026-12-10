@@ -458,7 +458,7 @@ public class PetController : MonoBehaviour
         }
         // Contador único da run: todos os pets enchem os mesmos 10 golpes (pedido do usuário).
         int heal = PetHitRules.VitalBondHeal(vitalLevel, ref CardRunState.VitalBondHits, hits);
-        if (heal > 0 && ownerHero != null) ownerHero.HealFromCard(heal);
+        if (heal > 0 && ownerHero != null) using (StatSource.Push(CardSources.For(CardStat.VitalBond))) ownerHero.HealFromCard(heal);
         if (hits > 0) HitLanded?.Invoke(this, hitTargets, finalDamage);
     }
 
