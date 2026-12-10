@@ -38,11 +38,13 @@ O que estamos montando é o **modo "fácil"**. Um sistema de dificuldades difere
 
 Consideramos três abordagens:
 
-1. **Trava contra rajada.** Uma regra limita quanto de vida o herói perde por segundo.
+1. **Proteção contra insta-kill.** Regras que impedem a horda de matar o herói num instante.
 2. **Curva de poder por tempo.** Monstros e bosses viram proporções do poder esperado do jogador em cada minuto, medidas em segundos (tempo para matar, % da vida perdida por segundo) e não em golpes.
 3. **As duas juntas.**
 
-**Escolhida: a 3.** A trava acaba com o insta-kill na hora e serve de rede de segurança mesmo se a conta da curva errar. A curva cuida da subida gradual, do 1º boss mais fraco e dos tiers altos com mais vida e menos dano.
+**Escolhida: a 3.** A proteção acaba com o insta-kill e serve de rede de segurança mesmo se a conta da curva errar. A curva cuida da subida gradual, do 1º boss mais fraco e dos tiers altos com mais vida e menos dano. A curva é a solução principal.
+
+A primeira versão da proteção era uma trava **invisível** (no máximo 25% da vida perdida por segundo) e foi descartada. Jogador que descobre uma trava escondida se sente enganado ("preferia nem saber"). Ela foi trocada pelo que o gênero usa e o jogador conhece: **piscada visível após o golpe** (Vampire Survivors, Terraria) e **proteção contra golpe único com a vida cheia** (Risk of Rain 2). Detalhes na seção 8.
 
 Medir em "golpes para matar / golpes que aguenta" foi descartado. No meio da horda o que mata é quantos golpes chegam por segundo, e o número de variáveis tornava essa métrica fácil de quebrar.
 
@@ -109,8 +111,10 @@ Valem para o perfil de loja **parcial**. Os perfis 0 e cheio são conferidos con
 | 4–5 | ≤ 0,7 s | ~8 s | ~10% |
 | 6–7 | ~0,8 s | ~11 s | ~15% |
 | 8 | ~1 s (1–3 golpes contando DoT) | ~14 s | ~20% |
-| 9 | ~1,5 s | ~17 s | ~25% (a trava) |
-| 10 | ~2 s | Divine God, ver seção 7 | ~25% (a trava) |
+| 9 | ~1,5 s | ~17 s | ~25% |
+| 10 | ~2 s | Divine God, ver seção 7 | ~25% |
+
+A coluna de % perdida por segundo já conta a piscada da seção 8: no cerco, chegam no máximo ~2,5 golpes por segundo.
 
 - **Build de vida:** leva ~2,2× mais tempo para matar e perde ~1/3 da vida por segundo em relação à de dano. Assim ela aguenta o cerco muito mais tempo, mas ainda vai caindo.
 - **Build de DoT:** chega no mesmo tempo total para matar que a de projétil, com parte do dano vindo depois.
@@ -125,14 +129,32 @@ Valem para o perfil de loja **parcial**. Os perfis 0 e cheio são conferidos con
 
 ## 7. Divine God (provisório, até o jogo estar balanceado)
 
-- **Qualquer golpe dele mata na hora.** Ignora a trava contra rajada, escudo, redução de dano, imunidades e a Última Brasa *(decisão minha, senão a Última Brasa salvaria uma vez)*.
+- **Qualquer golpe dele mata na hora.** Ignora a piscada, a proteção contra golpe único, escudo, redução de dano, imunidades e a Última Brasa *(decisão minha, senão a Última Brasa salvaria uma vez)*.
 - **Vida:** ~20 tiros do Ranger no nível máximo, com build de dano fechada e loja cheia. O "tiro" conta o dano médio já com crítico, num alvo, sem DoT *(decisão minha)*. Grande, mas sem parecer imortal.
 
-## 8. Trava contra rajada
+## 8. Proteção contra insta-kill (visível)
 
-- O herói nunca perde mais que **25% da vida máxima em 1 segundo** (janela deslizante). O que passar disso é ignorado.
-- Vale para todo dano (golpe, projétil, DoT, poça), exceto o Divine God.
-- O resumo da run continua contando o dano que **saiu da vida**. O que a trava cortou entra como "evitado", com fonte própria.
+Nada aqui é escondido. As duas regras seguem convenções do gênero que o jogador já conhece, e o jogo mostra quando elas agem.
+
+### 8.1 Piscada após o golpe
+
+- Quando um golpe, projétil ou contato tira vida do herói, ele **pisca por ~0,4 s**. Durante a piscada, outros golpes, projéteis e contatos não acertam.
+- O herói continua andando, atacando e usando o Shift normalmente durante a piscada.
+- DoT (queimadura, veneno etc.) e poças no chão **continuam** tirando vida durante a piscada e **não** a iniciam *(decisão minha: senão o DoT "consumiria" a proteção sem dar chance ao jogador)*.
+- Escudo que absorve o golpe inteiro, sem tirar vida, também não inicia a piscada *(decisão minha)*.
+- O valor de 0,4 s é o ponto de partida. A curva (seção 6) é calibrada contando com ele.
+- Uma carta ou upgrade da loja que aumente a piscada (como o Parm Aegis do Vampire Survivors) é uma boa ideia futura, mas fica fora deste trabalho.
+
+### 8.2 Proteção contra golpe único (como o Risk of Rain 2)
+
+- Se o herói está com a **vida cheia** (100%), um golpe sozinho não tira mais de **90% da vida máxima**. Ele sobrevive com 10%.
+- Só vale com a vida cheia. Com 99% ou menos, o golpe tira o que tirar.
+- **Ataques com vários projéteis passam por ela.** Cada projétil é um golpe separado: o primeiro pode ser cortado em 90%, e os outros tiram o resto. Para isso, os projéteis **do mesmo disparo** de um monstro ignoram a piscada que o próprio disparo iniciou *(decisão minha: sem isso, a piscada bloquearia o segundo projétil e a proteção nunca seria vencida, o contrário do que foi pedido)*.
+
+### 8.3 Exceções e resumo
+
+- O Divine God ignora as duas regras (seção 7).
+- O resumo da run continua contando o dano que **saiu da vida**. O que a proteção contra golpe único cortou e os golpes bloqueados pela piscada entram como "evitado", com fontes próprias ("Proteção de golpe único" e "Piscada") *(decisão minha)*.
 
 ## 9. Curas
 
@@ -163,13 +185,14 @@ Toda cura vira % da vida máxima. As cartas de gatilho viram **regeneração enq
 - Assets mudam pela API do Unity (SerializedObject), nunca editando YAML à mão.
 - Textos novos e alterados em EN + pt-BR, pelo fluxo de localização (UiStrings/cartas → planilha `Traducao/textos-ptbr.csv`). O usuário revisa o pt-BR.
 - Tooltips, popups e resumo leem números ao vivo, então devem sobreviver ao ×10 sem mudança.
-- Sem teste em jogo para validar o balanceamento: a validação é por **simulação numérica**. O modelo fica no código, testável no EditMode, e reproduz as tabelas da seção 6. Testes automáticos continuam cobrindo as regras (trava, teto de cura, regras de acúmulo, Divine God).
+- Sem teste em jogo para validar o balanceamento: a validação é por **simulação numérica**. O modelo fica no código, testável no EditMode, e reproduz as tabelas da seção 6. Testes automáticos continuam cobrindo as regras (piscada, proteção contra golpe único, teto de cura, regras de acúmulo, Divine God).
 
 ## 11. O que fica com o construtor
 
 - A lista completa de valores fixos para o ×10 (seção 4).
 - Os novos valores de vida por nível dos itens, a tabela de vida e dano por tier dos monstros, os fatores de boss e mini boss, e o buff exato do Druid, todos saídos da simulação dentro dos alvos da seção 6.
-- Onde exatamente aplicar a trava contra rajada e o teto de cura (`HeroController.TakeDamage` e `Heal*`).
+- Onde exatamente aplicar a piscada, a proteção contra golpe único e o teto de cura (`HeroController.TakeDamage` e `Heal*`), e como identificar "o mesmo disparo" de um monstro.
+- O visual da piscada (alternar a transparência do sprite é o padrão do gênero), sem conflitar com o flash de dano que já existe.
 - Se espalha a progressão das cartas ou só achata o crescimento dos monstros depois do tier 6 (seção 6.2), desde que cumpra as metas.
 
 ## 12. Fora do escopo
