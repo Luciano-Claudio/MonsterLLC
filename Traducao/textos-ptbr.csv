@@ -605,3 +605,85 @@ Content;card.item_meteor_call.title;Meteor Call;Chamado de Meteoros;
 Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of your damage and stunning them for 1s
 +{1} max HP";"A cada 8s, {0} meteoros caem nos inimigos mais próximos, causando 100% do seu dano e atordoando por 1s
 +{1} de HP máximo";
+Content;spec.druid_verdant_grace.name;Verdant Grace;Graça Verdejante;
+Content;spec.druid_verdant_grace.desc;"Fight in human form: vines, Owl and poisonous Leaves. Healing cards.";"Lute na forma humana: vinhas, Coruja e Folhas venenosas. Cartas de cura.";
+Content;spec.druid_primal_fury.name;Primal Fury;Fúria Primal;
+Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: claws, Roar and Headbutt. Tank and size cards.";"Vire o urso a run inteira: garras, Rugido e Cabeçada. Cartas de tanque e tamanho.";
+Content;card.badlands_druid_forest_primary.title;Badlands Thorns;Espinhos das Badlands;
+Content;card.badlands_druid_forest_primary.desc;"+50% Vine damage
+-40% Vine cooldown
++30% Vine size
++2 Vines";"+50% de dano da Vinha
+-40% de cooldown da Vinha
++30% de tamanho da Vinha
++2 Vinhas";
+Content;card.badlands_druid_forest_shift.title;Badlands Owl;Coruja das Badlands;
+Content;card.badlands_druid_forest_shift.desc;"-40% Owl cooldown
++30% Owl duration";"-40% de cooldown da Coruja
++30% de duração da Coruja";
+Content;card.badlands_druid_forest_ultimate.title;Badlands Leaves;Folhas das Badlands;
+Content;card.badlands_druid_forest_ultimate.desc;"+50% Leaves damage
+-40% Leaves energy cost";"+50% de dano das Folhas
+-40% de custo de energia das Folhas";
+Content;card.druid_forest_primary_cooldown.title;Rapid Growth;Crescimento Rápido;
+Content;card.druid_forest_primary_cooldown.desc;-{0} Vine Cooldown;-{0} de Cooldown da Vinha;
+Content;card.druid_forest_primary_area.title;Thick Roots;Raízes Grossas;
+Content;card.druid_forest_primary_area.desc;+{0} Vine Size;+{0} de Tamanho da Vinha;
+Content;card.druid_forest_primary_projectiles.title;Overgrowth;Mata Fechada;
+Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;+{0} Vinha;
+Content;card.druid_forest_shift_anim_speed.title;Long Flight;Voo Longo;
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration;+{0} de Duração da Coruja;
+Content;card.druid_forest_shift_cooldown.title;Restless Wings;Asas Inquietas;
+Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;-{0} de Cooldown da Coruja;
+Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;Folhas Ligeiras;
+Content;card.druid_forest_ultimate_anim_speed.desc;+{0} Leaves Animation Speed;+{0} de Velocidade da Animação das Folhas;
+Content;card.druid_forest_ultimate_cooldown.title;Nature's Patience;Paciência da Natureza;
+Content;card.druid_forest_ultimate_cooldown.desc;-{0} Leaves Energy Cost;-{0} de Custo de Energia das Folhas;
+Content;card.badlands_druid_feral_primary.title;Badlands Claws;Garras das Badlands;
+Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
+-40% Claw cooldown
++30% Size";"+50% de dano da Garra
+-40% de cooldown da Garra
++30% de Tamanho";
+Content;card.badlands_druid_feral_shift.title;Badlands Roar;Rugido das Badlands;
+Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
++30% Roar duration
++30% Size";"-40% de cooldown do Rugido
++30% de duração do Rugido
++30% de Tamanho";
+Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Estouro das Badlands;
+Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
+-40% Headbutt energy cost
++30% Size";"+50% de dano da Cabeçada
+-40% de custo de energia da Cabeçada
++30% de Tamanho";
+Content;card.druid_feral_primary_cooldown.title;Frenzy;Frenesi;
+Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;-{0} de Cooldown da Garra;
+Content;card.druid_feral_shift_anim_speed.title;Endless Roar;Rugido Sem Fim;
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Duration;+{0} de Duração do Rugido;
+Content;card.druid_feral_shift_cooldown.title;Short Temper;Pavio Curto;
+Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;-{0} de Cooldown do Rugido;
+Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;Urso em Disparada;
+Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;+{0} de Velocidade da Animação da Cabeçada;
+Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Paciência Selvagem;
+Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} de Custo de Energia da Cabeçada;
+Content;card.druid_feral_size.title;Great Bear;Grande Urso;
+Content;card.druid_feral_size.desc;+{0} Bear Size (body and claws);+{0} de Tamanho do Urso (corpo e garras);
+Content;shop.perm_druid_nature.title;Wild Growth;Crescimento Selvagem;
+Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Graça Verdejante: +1 vinha por nível (até +5). Fúria Primal: +5% de tamanho do urso por nível (até +25%).;
+Content;card.druid_feral_ultimate_duration.title;Aftershock;Tremor Residual;
+Content;card.druid_feral_ultimate_duration.desc;+{0} Ground Crack Duration;+{0} de Duração da Rachadura;
+Content;card.item_abyss.title;Abyss;Abismo;
+Content;card.item_abyss.desc;"Every 8s, pull nearby enemies to you (radius {0}). Bosses are not pulled / +{1} max HP";"A cada 8s, puxa os inimigos próximos até você (raio {0}). Chefes não são puxados / +{1} de vida máx.";
+Content;card.item_avatar.title;Avatar;Avatar;
+Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage) for {0}s / +{1} max HP";"A cada 30s, vira um gigante (4x o tamanho, +50% de dano) por {0}s / +{1} de vida máx.";
+Content;card.item_clone.title;Clone;Clone;
+Content;card.item_clone.desc;"Every {0}s, a smoke clone of you appears and fights on its own for 8s / +{1} max HP";"A cada {0}s, um clone de fumaça seu aparece e luta sozinho por 8s / +{1} de vida máx.";
+Content;card.item_flame_trail.title;Flame Trail;Rastro de Chamas;
+Content;card.item_flame_trail.desc;Walking leaves fire on the ground that burns enemies for {0} of your damage per second / +{1} max HP;"Andando, você deixa fogo no chão que queima os inimigos com {0} do seu dano por segundo / +{1} de vida máx.";
+Content;card.stat_brute_mass.title;Brute Mass;Massa Bruta;
+Content;card.stat_brute_mass.desc;Every 5% max HP above your starting HP gives +1% damage (up to +100%);Cada 5% de vida máx. acima da vida inicial dá +1% de dano (até +100%);
+Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arma Desperta;
+Content;card.barbarian_awakened_weapon.desc;"+{0} Awakened Weapon: your axe floats beside you and fights on its own (40% damage, same Bleed/Ground Crack)";"+{0} Arma Desperta: seu machado flutua ao seu lado e luta sozinho (40% do dano, mesmo Sangramento/Rachadura)";
+Content;card.druid_forest_sacred_grove.title;Sacred Grove;Bosque Sagrado;
+Content;card.druid_forest_sacred_grove.desc;"Standing still for 2s, {0} vines sprout on nearby enemies every 3s";"Parado por 2s, {0} vinhas brotam nos inimigos próximos a cada 3s";
