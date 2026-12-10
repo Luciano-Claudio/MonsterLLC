@@ -15,6 +15,7 @@ using UnityEngine.UI;
 // Confirmação (pedido do usuário, 2026-11-25 — clique de ataque caía na tela e escolhia sem querer):
 // clicar numa carta (ou 1/2/3) só abre o Panel_Confirm com a escolha no `confirmInfo`; a carta só é
 // aplicada no Yes (ou Enter). No fecha e volta pra escolha. Reroll e oferta nova fecham o painel.
+// 2026-12-10: com o ataque automático ligado não há confirmação — clicou, pegou (CardPickRules).
 public class CardScreenUI : MonoBehaviour
 {
     [Serializable]
@@ -113,11 +114,11 @@ public class CardScreenUI : MonoBehaviour
         if (index >= 0 && index < slots.Length && slots[index] != null) slots[index].Click();
     }
 
-    // Clique na carta: sem painel de confirmação na cena, escolhe direto (comportamento antigo).
+    // Clique na carta: sem painel de confirmação na cena, ou com ataque automático ligado, escolhe direto.
     private void OnSlotClicked(CardDefinition card)
     {
         if (card == null || owner == null || TutorGate.Blocking) return;
-        if (confirmPanel == null) { PlayPick(card); owner.Choose(card); return; }
+        if (confirmPanel == null || !CardPickRules.NeedsConfirm(HeroController.AutoAttackOn)) { PlayPick(card); owner.Choose(card); return; }
         pendingCard = card;
         if (confirmInfo != null)
         {
