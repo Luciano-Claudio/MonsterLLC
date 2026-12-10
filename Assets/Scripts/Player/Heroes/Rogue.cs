@@ -315,11 +315,10 @@ public class Rogue : HeroController, ICloneHero
         {
             // Ultimate do Bloodletter (tag UltProjectile): itens Leque (+1 bomba por nível, 15°) e
             // Estilhaçada (3 bombas menores na explosão).
-            int fanExtra = Mathf.RoundToInt(Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
             float shatter = UltimateCardRules.ShatterPercent(Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter));
-            float ultDamage = UltimateBaseDamage * bombDamageMultiplier;
-            float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
-            foreach (float offset in UltimateCardRules.FanOffsets(1 + fanExtra, UltimateCardRules.MageFanSpacing))
+            float ultDamage = UltBombDamage;
+            float ultRadius = bombExplosionRadius * UltBombAreaFactor;
+            foreach (float offset in UltimateCardRules.FanOffsets(UltBombCount, UltimateCardRules.MageFanSpacing))
             {
                 var ultBomb = SpawnBomb(origin, Quaternion.Euler(0f, 0f, offset) * aim, ultDamage, ultRadius, CardAbility.Ultimate, null, bombardier);
                 if (ultBomb != null) { ultBomb.SetShatter(shatter); if (detonateDistance > 0f) ultBomb.SetDetonateDistance(detonateDistance); }
@@ -328,16 +327,47 @@ public class Rogue : HeroController, ICloneHero
         }
 
         // Bombardier: leque como os martelos do Paladin, sem teto (cartas de projétil).
-        int count = RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.RogueExplosivesLevel); // loja: +1/nível
-        RogueRules.FanAngles(count, aim.y, fanAngles);
-        float damage = EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
-        float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+        RogueRules.FanAngles(PrimaryBombCount, aim.y, fanAngles);
+        float damage = PrimaryBombDamage;
+        float radius = RogueRules.BombPrimaryRadius * PrimaryBombAreaFactor;
         var volley = new Volley(); // 1 leva por clique: boss/mini boss leva só 1 explosão cheia, as outras 25%
         foreach (float angle in fanAngles)
         {
             var bomb = SpawnBomb(origin, Quaternion.Euler(0f, 0f, angle) * aim, damage, radius, CardAbility.Primary, volley, bombardier);
             if (bomb != null && detonateDistance > 0f) bomb.SetDetonateDistance(detonateDistance);
         }
+    }
+
+    // Contas das bombas, compartilhadas com o tooltip do HUD (feedback alpha 0.3).
+    // Bombardier: leque sem teto (cartas de projétil + loja: +1/nível).
+    private int PrimaryBombCount => RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.RogueExplosivesLevel);
+    private float PrimaryBombDamage => EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
+    private static float PrimaryBombAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area);
+    // Bloodletter: 1 bomba + Ultimate em Leque.
+    private static int UltBombCount => 1 + Mathf.RoundToInt(Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+    private float UltBombDamage => UltimateBaseDamage * bombDamageMultiplier;
+    private static float UltBombAreaFactor => Cards.Get(CardAbility.Ultimate, CardStat.Area);
+
+    // Slot do HUD: no Bombardier o 0 é a bomba e o 2 o pulso; no Bloodletter, o contrário.
+    public override void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        bool pulseSlot = isBombardier ? slot == 2 : slot == 0;
+        bool bombSlot = isBombardier ? slot == 0 : slot == 2;
+        if (pulseSlot)
+        {
+            PulseNumbers(asUltimate: isBombardier, out float area, out float dps, out float duration);
+            lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(dps)));
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(area)));
+            lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(duration, comma)));
+        }
+        else if (bombSlot)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(isBombardier ? PrimaryBombDamage : UltBombDamage)));
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(isBombardier ? PrimaryBombAreaFactor : UltBombAreaFactor)));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, (isBombardier ? PrimaryBombCount : UltBombCount).ToString()));
+        }
+        base.DescribeSkill(slot, lines);
     }
 
     private RogueBomb SpawnBomb(Vector2 origin, Vector2 direction, float damage, float radius, CardAbility ability, Volley volley, bool bombardier)
