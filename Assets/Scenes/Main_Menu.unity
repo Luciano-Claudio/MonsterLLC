@@ -17140,7 +17140,7 @@ GameObject:
   - component: {fileID: 280775728}
   - component: {fileID: 280775727}
   m_Layer: 5
-  m_Name: Area_Button
+  m_Name: Vines_Height_Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92677,7 +92677,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1775239591}
   m_OnClick:
     m_PersistentCalls:
