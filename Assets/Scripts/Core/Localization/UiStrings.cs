@@ -43,6 +43,9 @@ public static class UiStrings
     public static readonly LocString SummaryCardLine = new("ui.summary.card_line", "Lv {0} · minute {1}");
     public static readonly LocString SummaryEmpty = new("ui.summary.empty", "Nothing here this run");
     public static readonly LocString SummaryOther = new("ui.summary.other", "Other");
+    public static readonly LocString SummaryCarry = new("ui.summary.carry", "Carried the run");
+    public static readonly LocString SummaryBySource = new("ui.summary.by_source", "By source");
+    public static readonly LocString SummaryShopUpgrades = new("ui.summary.shop_upgrades", "Shop upgrades");
     public static readonly LocString SummaryBase = new("ui.summary.base", "Base");
     public static readonly LocString SummaryRegen = new("ui.summary.regen", "Regeneration");
     public static readonly LocString SummaryPickup = new("ui.summary.pickup", "Meat");

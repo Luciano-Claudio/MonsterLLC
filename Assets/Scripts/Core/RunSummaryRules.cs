@@ -17,4 +17,25 @@ public static class RunSummaryRules
 
     // 2026-12-04: "Total: XG" — gold coletado na run, no mesmo formato do indicador de gold.
     public static string GoldText(long gold) => LargeNumberFormatter.Format(gold) + "G";
+
+    // Resumo completo (feedback alpha 0.3): uma linha por fonte, maior primeiro, % somando 100 (maior resto)
+    // e barra relativa à maior (1 = a maior). Fontes com 0 não viram linha.
+    public struct Share { public string Id; public double Value; public int Percent; public float Bar; }
+
+    public static System.Collections.Generic.List<Share> Shares(System.Collections.Generic.IReadOnlyDictionary<string, double> values)
+    {
+        var positive = new System.Collections.Generic.Dictionary<string, double>();
+        foreach (var kv in values) if (kv.Value > 0) positive[kv.Key] = kv.Value;
+        var ranked = RunStatsRules.Ranked(positive);
+        var list = new System.Collections.Generic.List<double>();
+        foreach (var r in ranked) list.Add(r.Value);
+        var pct = RunStatsRules.Percents(list);
+        var rows = new System.Collections.Generic.List<Share>();
+        double top = ranked.Count > 0 ? ranked[0].Value : 0;
+        for (int i = 0; i < ranked.Count; i++)
+            rows.Add(new Share { Id = ranked[i].Key, Value = ranked[i].Value, Percent = pct[i], Bar = top > 0 ? (float)(ranked[i].Value / top) : 0f });
+        return rows;
+    }
+
+    public static double PerSecond(double total, float seconds) => seconds > 0f ? total / seconds : 0;
 }

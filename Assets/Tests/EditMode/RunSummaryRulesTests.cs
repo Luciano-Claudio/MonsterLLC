@@ -34,4 +34,32 @@ public class RunSummaryRulesTests
         RunGold.Reset();
         Assert.AreEqual(0, RunGold.Amount, "run nova começa do zero");
     }
+
+    // Resumo completo: linhas de uma aba (maior primeiro), % somando 100 e barra relativa à maior.
+    [Test]
+    public void Shares_are_ranked_sum_100_and_bar_relative_to_top()
+    {
+        var map = new System.Collections.Generic.Dictionary<string, double> { { "a", 10 }, { "b", 30 }, { "c", 10 } };
+        var rows = RunSummaryRules.Shares(map);
+        Assert.AreEqual(3, rows.Count);
+        Assert.AreEqual("b", rows[0].Id);
+        int sum = 0; foreach (var r in rows) sum += r.Percent;
+        Assert.AreEqual(100, sum);
+        Assert.AreEqual(1f, rows[0].Bar, 1e-4f);
+        Assert.AreEqual(1f / 3f, rows[1].Bar, 1e-4f);
+    }
+
+    [Test]
+    public void Shares_of_nothing_is_empty()
+    {
+        Assert.AreEqual(0, RunSummaryRules.Shares(new System.Collections.Generic.Dictionary<string, double>()).Count);
+        Assert.AreEqual(0, RunSummaryRules.Shares(new System.Collections.Generic.Dictionary<string, double> { { "a", 0 } }).Count, "zero não vira linha");
+    }
+
+    [Test]
+    public void Dps_is_zero_without_time()
+    {
+        Assert.AreEqual(0.0, RunSummaryRules.PerSecond(500, 0f), 1e-9);
+        Assert.AreEqual(5.0, RunSummaryRules.PerSecond(500, 100f), 1e-9);
+    }
 }
