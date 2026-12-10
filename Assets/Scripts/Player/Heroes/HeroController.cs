@@ -1445,6 +1445,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         isAttacking = false;
         actionIsPrimary = false;
         if (AttackWalkSwap.ClearsResolvingOnTrap(PrimaryKeepsRunningWhenTrapped)) isAttackResolving = false;
+        // Bug real (Mage, 2026-12-10): Shift no mesmo quadro do clique — o AttackTrigger ainda não tinha sido
+        // consumido, o Animator entrava no Shift e no quadro seguinte voltava pro ataque pelo Any State (o Shift
+        // nunca terminava e caía na rede de segurança). Todo herói usa "AttackTrigger" no primário.
+        if (animator != null) animator.ResetTrigger("AttackTrigger");
         OnPrimaryCutByShift();
     }
 

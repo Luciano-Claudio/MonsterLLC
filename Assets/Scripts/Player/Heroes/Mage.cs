@@ -366,6 +366,20 @@ public class Mage : HeroController, ICloneHero
         if (animator != null) animator.SetBool("AttackDurationOver", true);
     }
 
+    // Shift no meio da chama: o Shift religa isAttacking no mesmo quadro, então o StopFireIfActionCut abaixo
+    // nunca via o corte e o fogo seguia aceso o teleporte inteiro (bug real, 2026-12-10). Apaga na hora e
+    // fecha o ciclo aberto (cartas que contam ataques do primário).
+    protected override void OnPrimaryCutByShift()
+    {
+        flameAwaitingLoop = false;
+        if (attackHitbox != null && attackHitbox.IsFireActive)
+        {
+            HeroDamage.FlameCycle(continues: false);
+            attackHitbox.EndFire();
+        }
+        if (animator != null) animator.SetBool("AttackDurationOver", true);
+    }
+
     // Ação cortada por fora (Prisão, morte — o HeroController zera isAttacking) com o fogo
     // aceso: apaga, senão ele continuaria causando dano sem o Mage estar atacando.
     private void StopFireIfActionCut()
