@@ -7,6 +7,7 @@ public enum PermanentStat
     Damage, MaxHealth, Armor, Regen, MoveSpeed, Cooldown, UltimateCharge, UltimateCost, Magnet, Xp, Gold,
     Luck, Curse, Revival, Reroll, Size, Multishot, FlameArea,
     DruidNature, // Druid: Floresta +1 vinha/nível, Feral +5% de tamanho/nível (só a forma escolhida)
+    RogueExplosives, // Rogue: Bombardier +1 bomba/nível, Bloodletter +10% de área do pulso/nível
 }
 
 // 1 melhoria comprável no menu. buttonName = nome do botão no Stats_Painel (o código acha o botão por ele).

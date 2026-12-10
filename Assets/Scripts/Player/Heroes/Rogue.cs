@@ -168,7 +168,7 @@ public class Rogue : HeroController, ICloneHero
     {
         area = asUltimate
             ? RogueRules.PulseAreaFactor(true, 0)
-            : RogueRules.PulseAreaFactor(false, 0) * Cards.Get(CardAbility.Primary, CardStat.Area);
+            : RogueRules.PulseAreaFactor(false, PermanentBonuses.RogueExplosivesLevel) * Cards.Get(CardAbility.Primary, CardStat.Area); // loja: +10%/nível
         damage = asUltimate ? UltimateBaseDamage * RogueRules.UltPulseDamageMultiplier : EffectsBaseDamage;
         duration = asUltimate
             ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.PulseDuration)
@@ -303,7 +303,7 @@ public class Rogue : HeroController, ICloneHero
         }
 
         // Bombardier: leque como os martelos do Paladin, sem teto (cartas de projétil).
-        int count = RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), 0);
+        int count = RogueRules.BombCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.RogueExplosivesLevel); // loja: +1/nível
         RogueRules.FanAngles(count, aim.y, fanAngles);
         float damage = EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
         float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);

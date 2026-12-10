@@ -31,6 +31,8 @@ public static class PermanentBonuses
     public static bool HasRevival { get; private set; }
     // Druid — upgrade "Natureza" (Floresta: +1 vinha/nível; Feral: +5% de tamanho/nível) — DruidRules lê o nível.
     public static int DruidNatureLevel { get; private set; }
+    // Rogue — upgrade "Explosivos" (Bombardier: +1 bomba/nível; Bloodletter: +10% de área do pulso/nível) — RogueRules lê o nível.
+    public static int RogueExplosivesLevel { get; private set; }
 
     private static float goldFraction;
 
@@ -83,6 +85,7 @@ public static class PermanentBonuses
         StartRerolls = 1 + Mathf.RoundToInt(V(PermanentStat.Reroll) * L(PermanentStat.Reroll));
         LuckLevel = L(PermanentStat.Luck);
         DruidNatureLevel = L(PermanentStat.DruidNature);
+        RogueExplosivesLevel = L(PermanentStat.RogueExplosives);
         HasRevival = L(PermanentStat.Revival) > 0;
         goldFraction = 0f;
     }

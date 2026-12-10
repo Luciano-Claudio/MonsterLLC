@@ -96,4 +96,12 @@ public class PermanentBonusesTests
             new Dictionary<PermanentStat, float> { { PermanentStat.DruidNature, 1f } });
         Assert.AreEqual(3, PermanentBonuses.DruidNatureLevel);
     }
+
+    [Test]
+    public void Rogue_explosives_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.RogueExplosives, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.RogueExplosives, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.RogueExplosivesLevel);
+    }
 }
