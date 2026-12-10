@@ -4981,7 +4981,7 @@ TextureImporter:
         width: 8
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -4990,6 +4990,72 @@ TextureImporter:
       bones: []
       spriteID: 526c91ae6b1fe0f4a85ffa4a8ec3b20e
       internalID: 1017773573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_201
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 560
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41a315160b65f344fb335dd820db886b
+      internalID: -975912867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_202
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 608
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b7ae3061753e7a459691c64f4448c60
+      internalID: -693701317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_203
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 608
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0c9eb2f91d1cb4b84085ca293c43b5
+      internalID: 569963804
       vertices: []
       indices: 
       edges: []
@@ -5125,6 +5191,9 @@ TextureImporter:
       Icons_2: -832277753
       Icons_20: 791347309
       Icons_200: 1017773573
+      Icons_201: -975912867
+      Icons_202: -693701317
+      Icons_203: 569963804
       Icons_21: -1872876307
       Icons_22: 639710015
       Icons_23: 1787019264
