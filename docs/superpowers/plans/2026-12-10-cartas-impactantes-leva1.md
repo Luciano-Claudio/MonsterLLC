@@ -18,7 +18,7 @@ AttackTrigger DieTrigger ActionSpeedMultiplier`; estados `Summon Idle Move Attac
 
 - Tudo em pt-BR (comentários e conversa); descrição da carta no asset em EN com `{0}` (a tabela PT-BR o usuário reescreve).
 - `CardStat`: **só acrescentar no fim** do enum (valor serializado como número). Ordem: `AwakenedWeapon, CloneCall,
-  Avatar, AbyssPull, BruteMass, AbyssRoar, FlameTrail, SacredGrove`.
+  Avatar, AbyssPull, BruteMass, FlameTrail, SacredGrove` (AbyssRoar removido: o Rugido do Feral virou padrão).
 - `SpecTag.Melee = 512` (novo), em `barbarian_bloodlust`, `barbarian_earthquake` e `druid_primal_fury`.
 - Valores redondos por nível (números abaixo, copiados do spec).
 - Assets/prefabs/cenas pela API do Unity; antes de salvar prefab: `git diff`, backup, depois conferir.
@@ -110,7 +110,7 @@ AttackTrigger DieTrigger ActionSpeedMultiplier`; estados `Summon Idle Move Attac
 **Interfaces:**
 - Produces: `AbyssRules.Interval = 8f`, `StopDistance = 1.5f`, `PullSeconds = 0.3f`, `RoarRadius = 6f`,
   `Radius(int level) -> float` (4/5/6/7/8), `ShouldPull(bool isBoss, bool isMiniBoss) -> bool`,
-  `Destination(Vector2 enemy, Vector2 hero) -> Vector2`, `RoarStun(int level) -> float` (1/1,5/2),
+  `Destination(Vector2 enemy, Vector2 hero) -> Vector2`, `RoarStun = 1f`,
   `BossStun(float stun) -> float` (metade); `EnemyController.PullTo(Vector2 destination, float seconds)`.
 
 - [ ] **Step 1: teste que falha**
@@ -119,7 +119,7 @@ AttackTrigger DieTrigger ActionSpeedMultiplier`; estados `Summon Idle Move Attac
 [Test] public void Bosses_are_never_pulled() { Assert.IsFalse(AbyssRules.ShouldPull(true, false)); Assert.IsFalse(AbyssRules.ShouldPull(false, true)); Assert.IsTrue(AbyssRules.ShouldPull(false, false)); }
 [Test] public void Pulls_to_stop_distance() => Assert.AreEqual(new Vector2(1.5f, 0f), AbyssRules.Destination(new Vector2(6f, 0f), Vector2.zero));
 [Test] public void Already_close_stays() => Assert.AreEqual(new Vector2(1f, 0f), AbyssRules.Destination(new Vector2(1f, 0f), Vector2.zero));
-[Test] public void Roar_stun_by_level_and_half_on_boss() { Assert.AreEqual(1f, AbyssRules.RoarStun(1)); Assert.AreEqual(2f, AbyssRules.RoarStun(3)); Assert.AreEqual(1f, AbyssRules.BossStun(2f)); }
+[Test] public void Boss_stun_is_half() => Assert.AreEqual(1f, AbyssRules.BossStun(2f));
 ```
 - [ ] **Step 2:** filtro → não compila.
 - [ ] **Step 3:** implementar. `PullTo` move o `Rigidbody2D` (MovePosition) até `destination` em `seconds`, suspendendo a
@@ -129,22 +129,21 @@ AttackTrigger DieTrigger ActionSpeedMultiplier`; estados `Summon Idle Move Attac
 - [ ] **Step 4:** filtros verdes; somar `Melee` nos 3 assets de especialização pela API; criar o asset (EN: "Every 8s, pull nearby enemies to you (radius {0}). Bosses are not pulled").
 - [ ] **Step 5:** commit `feat(cartas): Abismo puxa os monstros + marcador Corpo a corpo`.
 
-### Task 4: Rugido do Abismo (Upgrade, Druid Feral)
+### Task 4: Rugido do Feral puxa e atordoa (padrão, sem carta)
 
 **Files:**
-- Modify: `Assets/Scripts/Player/Heroes/Druid.cs` (`StartRoar`), `CardText.cs`
-- Asset: `Assets/Settings/Cards/Upgrades/Druid/druid_feral_shift_abyss.asset` (duplicar `druid_feral_shift_cooldown`),
-  `stat = AbyssRoar`, `ability = Shift`, tag Tank, maxLevel 3, ícone provisório = o do `druid_feral_shift_cooldown`.
+- Modify: `Assets/Scripts/Core/Cards/AbyssRules.cs` (`RoarStun = 1f` constante; sem `RoarStun(int)`), `AbyssRulesTests.cs`,
+  `Assets/Scripts/Player/Heroes/Druid.cs` (`StartRoar`)
 
 **Interfaces:**
-- Consumes: `AbyssRules.RoarRadius`, `RoarStun`, `BossStun`, `ShouldPull`, `Destination`, `PullSeconds`; `EnemyController.PullTo`.
+- Consumes: `AbyssRules.RoarRadius`, `ShouldPull`, `Destination`, `PullSeconds`, `BossStun`; `EnemyController.PullTo`.
 
-- [ ] **Step 1: teste que falha** (`CardTextTests`): `Assert.AreEqual("1.5", CardText.CurrentValue(Card(CardStat.AbyssRoar, 1f), 2, Frost, Cinder));`
-- [ ] **Step 2:** filtro `CardTextTests` → falha (texto devolve percentual).
-- [ ] **Step 3:** `CardText`: AbyssRoar mostra `RoarStun(level)` com cultura invariante. Em `StartRoar`, se nível > 0:
-  monstros no raio 6 → `PullTo(Destination)` se `ShouldPull`, e `StatusEffectType.Stun` por `RoarStun` (boss: `BossStun`).
-- [ ] **Step 4:** filtro verde; criar o asset (EN: "Roar pulls nearby enemies to you and stuns them for {0}s").
-- [ ] **Step 5:** commit `feat(druid): Rugido do Abismo puxa e atordoa`.
+- [ ] **Step 1: teste que falha** (`AbyssRulesTests`): `Assert.AreEqual(1f, AbyssRules.RoarStun); Assert.AreEqual(0.5f, AbyssRules.BossStun(AbyssRules.RoarStun));`
+- [ ] **Step 2:** filtro → não compila.
+- [ ] **Step 3:** em `StartRoar` (sempre, sem carta): monstros no raio 6 → `PullTo(Destination)` se `ShouldPull`, e
+  `StatusEffectType.Stun` por `RoarStun` (boss/mini boss: `BossStun`).
+- [ ] **Step 4:** filtro verde.
+- [ ] **Step 5:** commit `feat(druid): Rugido do Feral puxa e atordoa por padrão`.
 
 ### Task 5: Rastro de Chamas (Item, DoT)
 
@@ -315,7 +314,7 @@ AttackTrigger DieTrigger ActionSpeedMultiplier`; estados `Summon Idle Move Attac
 - [ ] **Step 1:** `eval.sh 'return L10nContentSync.Run();'` → as 8 chaves `card.<id>.title/.desc` aparecem em EN; preencher pt-BR.
 - [ ] **Step 2:** suíte inteira: `bash .superpowers/tools/edittests.sh` → `failed=0`.
 - [ ] **Step 3:** Play a partir do Main_Menu (auto tick antes do Play): Barbarian Terremoto com Arma Desperta nv 4 + Abismo +
-  Massa Bruta + Avatar + Clone; Druid Feral com Rugido do Abismo; Druid Floresta com Bosque Sagrado + Clone; Mage Imolação
+  Massa Bruta + Avatar + Clone; Druid Feral com o Rugido (puxa e atordoa); Druid Floresta com Bosque Sagrado + Clone; Mage Imolação
   com Rastro de Chamas + Clone; Ranger com Clone. Conferir por screenshot: armas com fumaça, clone translúcido, Avatar
   dourado e 4×, poças de fogo, vinhas parado. Morrer e voltar ao menu: nada sobra (Review Focus 1).
 - [ ] **Step 4:** commit `feat(cartas): textos da 1ª leva` com os caminhos da tabela.

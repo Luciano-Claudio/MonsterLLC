@@ -105,6 +105,8 @@ public static class HeroDamage
             bloodFrenzy = CardRunState.BloodFrenzyRemaining > 0f,
             voidFury = VoidEventState.Active(VoidEvent.Fury),
             nextPrimaryBonus = CardRunState.NextPrimaryBonus,
+            bruteMass = hero != null && cards.Sum(CardAbility.None, CardStat.BruteMass) > 0f
+                ? BruteMassRules.DamageBonus(hero.RunStartMaxHealth, hero.EffectiveMaxHealth) : 0f,
         };
     }
 

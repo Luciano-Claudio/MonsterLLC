@@ -827,8 +827,13 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // de CentralPerkId/HasExclusiveSecondChance (default neutro, só quem precisar sobrescreve).
     protected virtual float RespawnHealthPercent => 1f;
 
+    // Massa Bruta (2026-12-10): vida máxima do prefab no nascimento — a base da carta. O Druid vira urso DEPOIS do
+    // Start, então aqui fica a vida humana (o urso conta como vida extra, como pede o spec).
+    public float RunStartMaxHealth { get; private set; }
+
     protected virtual void Start()
     {
+        RunStartMaxHealth = stats.maxHealth;
         // Achado real do usuário: perk de "+%HP máximo" só mexia no TETO (EffectiveMaxHealth) —
         // stats.health (vida ATUAL) é o valor fixo serializado no prefab, nunca sincronizado
         // com o novo máximo, então o jogador nascia com a vida de sempre e só "via" o bônus se

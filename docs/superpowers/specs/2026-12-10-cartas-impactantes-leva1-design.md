@@ -30,7 +30,7 @@ grandes" — e isso só existe pro Ranger.
 - Descartada — armas espelhando o golpe do Barbarian (opção B): bonito, mas não resolve "preciso estar colado".
   O usuário escolheu A (como pet).
 
-## A 1ª leva (8 cartas)
+## A 1ª leva (7 cartas + Rugido do Feral padrão)
 
 Valores redondos, por nível (regra do projeto). Os números são **chamadas minhas** — ajustar depois do teste com os amigos.
 Ícones provisórios até o usuário desenhar. Textos em EN + PT-BR (Content tables).
@@ -77,10 +77,12 @@ Valores redondos, por nível (regra do projeto). Os números são **chamadas min
 - Atributo (Stat), tag Tank. Dano +1% para cada 5% de vida máxima ACIMA da base do herói (teto +100%).
   Ex.: +200% de vida → +40% de dano. Transforma a vida enorme do Feral em ataque.
 
-### 6. Rugido do Abismo — Druid Feral
+### 6. Rugido do Abismo — padrão do Druid Feral (NÃO é carta)
 
-- Upgrade, `heroId = Druid`, tag Tank (só Feral). Níveis 1–3.
-- O Rugido (Shift) puxa os monstros num raio de 6 até perto do urso e atordoa **1/1,5/2 s**. Bosses: só atordoa, metade.
+- Decisão do usuário (2026-12-10): o Feral está muito mais fraco que os outros, então isso vira o comportamento
+  normal do Rugido (Shift) desde o começo da run.
+- O Rugido puxa os monstros num raio de 6 até perto do urso e atordoa **1 s**. Bosses e mini bosses: não são puxados,
+  atordoam metade (0,5 s).
 
 ### 7. Rastro de Chamas — DoT
 

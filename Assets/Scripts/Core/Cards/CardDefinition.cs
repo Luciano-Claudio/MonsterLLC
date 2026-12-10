@@ -26,7 +26,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // Item Chamado de Meteoros (2026-12-09):
     MeteorCall,
     // Druid Feral: duração da Rachadura da Ultimate (2026-12-09):
-    GroundCrackDuration }
+    GroundCrackDuration,
+    // Cartas impactantes, 1ª leva (docs/superpowers/specs/2026-12-10-cartas-impactantes-leva1-design.md):
+    AwakenedWeapon, CloneCall, Avatar, AbyssPull, BruteMass, FlameTrail, SacredGrove }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

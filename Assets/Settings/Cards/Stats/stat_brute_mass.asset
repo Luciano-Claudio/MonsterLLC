@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: stat_brute_mass
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: stat_brute_mass
+  kind: 2
+  title: Brute Mass
+  description: Every 5% max HP above your starting HP gives +1% damage (up to +100%)
+  icon: {fileID: 2013886293, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
+  ability: 0
+  stat: 86
+  valuePerLevel: 1
+  maxLevel: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: 
+  requiredTags: 16
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

@@ -33,6 +33,8 @@ public struct SelfInfo
     public bool voidFury;          // The Void: evento Fúria (+50%)
     public bool bloodFrenzy;       // buff ativo
     public float nextPrimaryBonus; // Relentless Momentum + Crowd Breaker pendentes (só no primário)
+    public float bruteMass;        // Massa Bruta: bônus já calculado (BruteMassRules)
+    public bool avatar;            // Avatar ativo (+50%)
 }
 
 public static class HeroDamageRules
@@ -68,6 +70,7 @@ public static class HeroDamageRules
         if (s.bloodFrenzy) m *= 1f + t.bloodFrenzyBonus;
         if (s.voidFury) m *= VoidFuryMultiplier;
         if (s.ability == CardAbility.Primary) m *= 1f + s.nextPrimaryBonus;
+        m *= 1f + s.bruteMass;
         return m;
     }
 
