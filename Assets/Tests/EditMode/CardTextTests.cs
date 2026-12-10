@@ -27,6 +27,10 @@ public class CardTextTests
 
     [Test] public void Additive_total_includes_base() => Assert.AreEqual("20%", CardText.CurrentValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 3, Frost, Cinder));
     [Test] public void Multiplicative_total_compounds() => Assert.AreEqual("56.3%", CardText.CurrentValue(Card(CardStat.Damage, 1.25f), 2, Frost, Cinder));
+    [Test] public void AutoUltimate_text_is_interval() => Assert.AreEqual("35", CardText.CurrentValue(Card(CardStat.AutoUltimate, 1f), 2, Frost, Cinder));
+    [Test] public void AutoUltimate_next_level_is_interval() => Assert.AreEqual("35", CardText.NextLevelValue(Card(CardStat.AutoUltimate, 1f), 1, Frost, Cinder));
+    [Test] public void Shatter_text_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.UltimateShatter, 1f), 2, Frost, Cinder));
+    [Test] public void Shatter_next_level_is_percent() => Assert.AreEqual("30%", CardText.NextLevelValue(Card(CardStat.UltimateShatter, 1f), 1, Frost, Cinder));
     [Test] public void Projectile_count_total() => Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.ProjectileCount, 1f, 1f), 2, Frost, Cinder));
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
     [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));

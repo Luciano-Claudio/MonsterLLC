@@ -29,7 +29,8 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     GroundCrackDuration,
     // Cartas impactantes, 1ª leva (docs/superpowers/specs/2026-12-10-cartas-impactantes-leva1-design.md):
     AwakenedWeapon, CloneCall, Avatar, AbyssPull, BruteMass, FlameTrail, // SacredGrove (88) removida em 2026-12-10
-    Lodestone } // Magnetita (2026-12-10) — reusa o 88 da SacredGrove (nenhum asset usava mais)
+    Lodestone, // Magnetita (2026-12-10) — reusa o 88 da SacredGrove (nenhum asset usava mais)
+    AutoUltimate, UltimateShatter } // cartas de Ultimate, 2ª leva (2026-12-10): 89, 90
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).
