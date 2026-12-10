@@ -62,6 +62,7 @@ public class PetController : MonoBehaviour
         source.ShiftSinceLast = float.MaxValue; // nasce com o Shift pronto
         source.Body = this;
         source.IsAlive = () => this != null && !isDead;
+        gameObject.AddComponent<CloneCardEffects>().Init(source, ownerHero); // cartas em volta do clone
         FollowHero();
     }
 

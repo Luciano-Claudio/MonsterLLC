@@ -15,7 +15,7 @@ public class HeroStateCardEffects : MonoBehaviour
     private float lastScale = -1f;
 
     // Cinder Halo: chamas orbitando (OrbitingEffects no herói); acerto por distância, sem collider.
-    private struct CinderTouch { public int flame; public EnemyController enemy; public float until; }
+    public struct CinderTouch { public int flame; public EnemyController enemy; public float until; } // público: o clone tem a lista dele
     private static readonly List<CinderTouch> cinderTouches = new();
     private static readonly Collider2D[] cinderBuffer = new Collider2D[32];
     private static readonly List<EnemyController> cinderHits = new();
@@ -134,16 +134,21 @@ public class HeroStateCardEffects : MonoBehaviour
         }
         if (orbit.Flames.Count != count) orbit.SetCount(count);
         if (count == 0) { cinderTouches.Clear(); return; }
+        CinderHaloBurn(orbit, cinderTouches, hero.EffectsBaseDamage * t.cinderBurnDamagePerSecondFactor);
+    }
 
+    // Incendeia quem toca uma chama de `orbit` (herói ou clone, cada um com a própria lista de toques).
+    public static void CinderHaloBurn(OrbitingEffects orbit, List<CinderTouch> touches, float dps)
+    {
+        var t = RunSettings.Current;
         float now = CardRunState.RunSeconds;
-        for (int i = cinderTouches.Count - 1; i >= 0; i--)
+        for (int i = touches.Count - 1; i >= 0; i--)
         {
-            if (cinderTouches[i].until > now && cinderTouches[i].enemy != null) continue;
-            cinderTouches[i] = cinderTouches[cinderTouches.Count - 1];
-            cinderTouches.RemoveAt(cinderTouches.Count - 1);
+            if (touches[i].until > now && touches[i].enemy != null) continue;
+            touches[i] = touches[touches.Count - 1];
+            touches.RemoveAt(touches.Count - 1);
         }
 
-        float dps = hero.EffectsBaseDamage * t.cinderBurnDamagePerSecondFactor;
         var flames = orbit.Flames;
         for (int f = 0; f < flames.Count; f++)
         {
@@ -154,11 +159,11 @@ public class HeroStateCardEffects : MonoBehaviour
             for (int k = 0; k < cinderHits.Count; k++)
             {
                 var enemy = cinderHits[k];
-                if (enemy == null || enemy.IsDead || CinderTouched(f, enemy)) continue;
+                if (enemy == null || enemy.IsDead || CinderTouched(touches, f, enemy)) continue;
                 var status = enemy.GetComponent<StatusEffectController>();
                 if (status == null) continue;
                 status.ApplyStatusEffect(StatusEffectType.Fire, t.cinderBurnDuration, dps);
-                cinderTouches.Add(new CinderTouch { flame = f, enemy = enemy, until = now + t.cinderReapplyInterval });
+                touches.Add(new CinderTouch { flame = f, enemy = enemy, until = now + t.cinderReapplyInterval });
             }
         }
     }
@@ -173,12 +178,18 @@ public class HeroStateCardEffects : MonoBehaviour
         if (count == 0) { CardRunState.MeteorTimer = 0f; return; }
         CardRunState.MeteorTimer += dt;
         if (CardRunState.MeteorTimer < MeteorRules.ItemInterval) return;
-        CardEffectsUtil.Nearby(hero.transform.position, MeteorRules.ItemTargetRange, null, meteorTargets);
-        if (meteorTargets.Count == 0) return;
-        CardRunState.MeteorTimer = 0f;
+        if (MeteorStrikes(hero.transform.position, count)) CardRunState.MeteorTimer = 0f;
+    }
+
+    // `count` meteoros nos monstros mais perto de `center` (herói ou clone). false = nenhum monstro perto (espera).
+    public static bool MeteorStrikes(Vector2 center, int count)
+    {
+        CardEffectsUtil.Nearby(center, MeteorRules.ItemTargetRange, null, meteorTargets);
+        if (meteorTargets.Count == 0) return false;
         float damage = DotCardEffects.PrimaryDamage();
         for (int i = 0; i < meteorTargets.Count && i < count; i++)
             MeteorStrike.Spawn(meteorTargets[i].transform.position, MeteorRules.ItemWarnSeconds, hitsHero: false, itemDamage: damage);
+        return true;
     }
 
     // Avatar: a cada AvatarRules.Cooldown, o herói vira gigante dourado por Duration(nível). O bloco "Escala" do
@@ -211,13 +222,18 @@ public class HeroStateCardEffects : MonoBehaviour
         if (radius <= 0f) { CardRunState.AbyssTimer = 0f; return; }
         CardRunState.AbyssTimer += dt;
         if (CardRunState.AbyssTimer < AbyssRules.Interval) return;
-        Vector2 center = hero.transform.position;
+        if (AbyssPullAt(hero.transform.position, radius)) CardRunState.AbyssTimer = 0f;
+    }
+
+    // Puxão do Abismo em volta de `center` (herói ou clone). false = ninguém no raio (espera).
+    public static bool AbyssPullAt(Vector2 center, float radius)
+    {
         CardEffectsUtil.Nearby(center, radius, null, abyssTargets);
-        if (abyssTargets.Count == 0) return;
-        CardRunState.AbyssTimer = 0f;
+        if (abyssTargets.Count == 0) return false;
         PullAround(center, abyssTargets);
         CardVfx.Play(RunSettings.Current != null ? RunSettings.Current.vfxShockwave : null, center);
         Sfx.Play(SoundId.CardBuffOn); // som provisório
+        return true;
     }
 
     // Rastro de Chamas: a cada FlameTrailRules.Spacing andado, uma poça de fogo atrás do herói.
@@ -230,10 +246,18 @@ public class HeroStateCardEffects : MonoBehaviour
         var prefab = RunSettings.Current != null ? RunSettings.Current.vfxFlameTrail : null;
         if (dps <= 0f || prefab == null || last == null) return;
         if (!FlameTrailRules.ShouldDrop(ref CardRunState.TrailDistance, Vector2.Distance(last.Value, now))) return;
-        var obj = HeroProjectilePool.Spawn(prefab, now, HeroController.HerosContainer);
+        DropFlamePatch(now, hero.EffectsBaseDamage * dps);
+    }
+
+    // Uma poça do Rastro de Chamas em `at` (herói ou clone).
+    public static void DropFlamePatch(Vector2 at, float damagePerSecond)
+    {
+        var prefab = RunSettings.Current != null ? RunSettings.Current.vfxFlameTrail : null;
+        if (prefab == null) return;
+        var obj = HeroProjectilePool.Spawn(prefab, at, HeroController.HerosContainer);
         obj.transform.localScale = Vector3.one * FlameTrailRules.PatchScale;
         var patch = obj.GetComponent<FlameTrailPatch>();
-        if (patch != null) patch.Launch(hero.EffectsBaseDamage * dps);
+        if (patch != null) patch.Launch(damagePerSecond);
     }
 
     // Também usado pelo Rugido do Feral.
@@ -244,10 +268,10 @@ public class HeroStateCardEffects : MonoBehaviour
                 enemy.PullTo(AbyssRules.Destination(enemy.transform.position, center), AbyssRules.PullSeconds);
     }
 
-    private static bool CinderTouched(int flame, EnemyController enemy)
+    private static bool CinderTouched(List<CinderTouch> touches, int flame, EnemyController enemy)
     {
-        for (int i = 0; i < cinderTouches.Count; i++)
-            if (cinderTouches[i].flame == flame && cinderTouches[i].enemy == enemy) return true;
+        for (int i = 0; i < touches.Count; i++)
+            if (touches[i].flame == flame && touches[i].enemy == enemy) return true;
         return false;
     }
 
@@ -267,45 +291,62 @@ public class HeroStateCardEffects : MonoBehaviour
         {
             CardRunState.AdrenalineRemaining = t.adrenalineDuration;
             CardRunState.AdrenalineCooldown = t.adrenalineCooldown;
-            // Onda de choque (efeitos das cartas, 2026-11-27): empurra e dá Stun nos monstros perto (boss: metade).
-            Vector2 center = hero.transform.position;
-            CardVfx.Play(t.vfxShockwave, center);
-            Sfx.Play(SoundId.ExplosionSmall); // sistema de som — onda de choque
-            Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — Adrenalina ligou
-            LightFlashPool.Flash(center, LightFlashPool.HotWhite, t.adrenalineShockRadius * 1.5f, 0.8f); // etapa 2: clarão
-            CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
-            for (int i = 0; i < nearby.Count; i++)
-            {
-                var enemy = nearby[i];
-                Vector2 away = (Vector2)enemy.transform.position - center;
-                enemy.ApplyKnockback(away.sqrMagnitude > 0.0001f ? away : Vector2.right, t.adrenalineKnockbackForce);
-                var status = enemy.GetComponent<StatusEffectController>();
-                if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, t.adrenalineStunDuration * (enemy.IsBoss ? 0.5f : 1f), 0f);
-            }
+            AdrenalineShock(hero.transform.position);
         }
 
         float thorns = S(CardStat.ThornSpikes);
         if (thorns > 0f && CardRunState.ThornCooldown <= 0f && t.thornProjectilePrefab != null)
         {
             CardRunState.ThornCooldown = t.thornCooldown;
-            Sfx.Play(SoundId.Thorns); // sistema de som
-            int level = Mathf.Max(1, Mathf.RoundToInt(thorns / Mathf.Max(0.0001f, t.thornDamagePerLevel)));
-            // Pedido do usuário (2026-11-27): 4/6/8/10/12 espinhos (níveis 1-5), espaçados por igual a partir do
-            // Norte — 4 = N/W/S/E, 8 = as 8 direções; 6/10/12 dividem o círculo por igual. Dano = 2%/4%/.../10%
-            // da vida máxima (valor da carta por nível).
-            int count = t.thornBaseCount + t.thornCountPerLevel * level;
-            float damage = max * thorns;
-            for (int i = 0; i < count; i++)
-            {
-                float angle = Mathf.PI * 0.5f + i * Mathf.PI * 2f / count;
-                var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-                var obj = HeroProjectilePool.Spawn(t.thornProjectilePrefab, hero.transform.position, HeroController.HerosContainer); // fila de projéteis
-                obj.transform.localScale *= t.thornScale; // escala do prefab (a fila volta pra ela) x ajuste do RunSettings
-                var p = obj.GetComponent<HeroProjectile>();
-                if (p == null) continue;
-                p.SetCountsAsHeroHit(false);
-                p.Launch(dir, damage, t.thornSpeed, t.thornRange, 0f);
-            }
+            FireThorns(hero.transform.position);
+        }
+    }
+
+    // Onda de choque da Adrenalina (efeitos das cartas, 2026-11-27) em volta de `center` (herói ou clone): empurra e
+    // dá Stun nos monstros perto (boss: metade).
+    public static void AdrenalineShock(Vector2 center)
+    {
+        var t = RunSettings.Current;
+        CardVfx.Play(t.vfxShockwave, center);
+        Sfx.Play(SoundId.ExplosionSmall); // sistema de som — onda de choque
+        Sfx.Play(SoundId.CardBuffOn); // sistema de som (lista B) — Adrenalina ligou
+        LightFlashPool.Flash(center, LightFlashPool.HotWhite, t.adrenalineShockRadius * 1.5f, 0.8f); // etapa 2: clarão
+        CardEffectsUtil.Nearby(center, t.adrenalineShockRadius, null, nearby);
+        for (int i = 0; i < nearby.Count; i++)
+        {
+            var enemy = nearby[i];
+            Vector2 away = (Vector2)enemy.transform.position - center;
+            enemy.ApplyKnockback(away.sqrMagnitude > 0.0001f ? away : Vector2.right, t.adrenalineKnockbackForce);
+            var status = enemy.GetComponent<StatusEffectController>();
+            if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, t.adrenalineStunDuration * (enemy.IsBoss ? 0.5f : 1f), 0f);
+        }
+    }
+
+    // Espinhos saindo de `center` (herói ou clone); dano = % da vida máxima do HERÓI.
+    public static void FireThorns(Vector2 center)
+    {
+        var t = RunSettings.Current;
+        float thorns = S(CardStat.ThornSpikes);
+        var hero = HeroController.Instance;
+        if (thorns <= 0f || t.thornProjectilePrefab == null || hero == null) return;
+        float max = hero.EffectiveMaxHealth;
+        Sfx.Play(SoundId.Thorns); // sistema de som
+        int level = Mathf.Max(1, Mathf.RoundToInt(thorns / Mathf.Max(0.0001f, t.thornDamagePerLevel)));
+        // Pedido do usuário (2026-11-27): 4/6/8/10/12 espinhos (níveis 1-5), espaçados por igual a partir do
+        // Norte — 4 = N/W/S/E, 8 = as 8 direções; 6/10/12 dividem o círculo por igual. Dano = 2%/4%/.../10%
+        // da vida máxima (valor da carta por nível).
+        int count = t.thornBaseCount + t.thornCountPerLevel * level;
+        float damage = max * thorns;
+        for (int i = 0; i < count; i++)
+        {
+            float angle = Mathf.PI * 0.5f + i * Mathf.PI * 2f / count;
+            var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            var obj = HeroProjectilePool.Spawn(t.thornProjectilePrefab, center, HeroController.HerosContainer); // fila de projéteis
+            obj.transform.localScale *= t.thornScale; // escala do prefab (a fila volta pra ela) x ajuste do RunSettings
+            var p = obj.GetComponent<HeroProjectile>();
+            if (p == null) continue;
+            p.SetCountsAsHeroHit(false);
+            p.Launch(dir, damage, t.thornSpeed, t.thornRange, 0f);
         }
     }
 
