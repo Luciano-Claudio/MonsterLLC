@@ -30,6 +30,8 @@ energia 0 e não coleta nada.
 - **Projéteis/tamanho:** mesmas contas do herói (quantidade de flechas e vinhas, tamanho do ataque, tamanho do corpo).
 - **Velocidade:** de movimento e de ataque (recarga do primário e velocidade da animação) iguais às do herói.
 
+- **Vida:** cartas que dão dano a partir da vida (máxima ou atual) usam a **vida do herói** (decisão do usuário).
+
 ### Efeitos de carta em volta do herói → em volta do clone
 
 Cinder Halo (chamas orbitando), Chamado de Meteoros, Abismo, Rastro de Chamas e Avatar acontecem também em volta do
