@@ -29,7 +29,7 @@ public class CompanionSummoner : MonoBehaviour
         UpdateClone();
     }
 
-    // Clone: a cada CloneCooldown(nível) s de jogo, 1 clone por CloneDuration s. Nasce com a forma atual do herói
+    // Clone: a cada CloneCooldown(nível) s de jogo, 1 clone por CloneDuration(nível) s. Nasce com a forma atual do herói
     // (Druid: urso ou humano) e fica com ela até sumir.
     private void UpdateClone()
     {
@@ -41,7 +41,7 @@ public class CompanionSummoner : MonoBehaviour
         if (prefab == null) return;
         cloneTimer = 0f;
         var clone = Spawn(prefab, Mathf.Abs(transform.localScale.x));
-        clone.Lifetime = CompanionRules.CloneDuration;
+        clone.Lifetime = CompanionRules.CloneDuration(HeroController.Cards.Level(CardAbility.None, CardStat.CloneCall));
         clone.RangedAttack += OnCloneRangedAttack;
     }
 

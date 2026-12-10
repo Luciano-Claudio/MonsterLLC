@@ -1,19 +1,20 @@
 using UnityEngine;
 
 // Companheiros da 1ª leva de cartas impactantes (docs/superpowers/specs/2026-12-10-cartas-impactantes-leva1-design.md):
-// Arma Desperta (Barbarian, 1 arma por nível até 4, 40% do golpe) e Clone (todos, 8 s, 100% do dano, espera 40→20 s).
+// Arma Desperta (Barbarian, 1 arma por nível até 4, 40% do golpe) e Clone (todos, reflexo do herói: dura 8→16 s, +2 s/nível; volta a cada 40→36 s, −1 s/nível — 2026-12-10).
 // Os 2 usam o PetController (IA de pet), sem as cartas de pet.
 public static class CompanionRules
 {
     public const float WeaponShare = 0.4f;
     public const int MaxWeapons = 4;
     public const float CloneShare = 1f;
-    public const float CloneDuration = 8f;
     public const float CloneAlpha = 0.6f;
 
     public static int WeaponCount(int level) => Mathf.Clamp(level, 0, MaxWeapons);
 
-    public static float CloneCooldown(int level) => level <= 0 ? 0f : 45f - 5f * Mathf.Min(level, 5);
+    public static float CloneCooldown(int level) => level <= 0 ? 0f : 41f - Mathf.Min(level, 5);
+
+    public static float CloneDuration(int level) => level <= 0 ? 0f : 6f + 2f * Mathf.Min(level, 5);
 
     // Alcance do clone de quem ataca de longe (para e dispara RangedAttack); 0 = golpe de contato.
     public static float CloneRange(string heroId) => heroId switch

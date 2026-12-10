@@ -15,9 +15,9 @@ MonoBehaviour:
   id: item_clone
   kind: 0
   title: Clone
-  description: Every {0}s, a smoke clone of you appears and fights on its own for
-    8s / +{1} max HP
   icon: {fileID: -1296955437, guid: af68189c4ba8721488d56e071db5c551, type: 3}
+  description: Every {0}s, a smoke clone of you appears for 8s (+2s per level) with
+    your attacks, cards and Ultimate / +{1} max HP
   ability: 0
   stat: 83
   valuePerLevel: 1

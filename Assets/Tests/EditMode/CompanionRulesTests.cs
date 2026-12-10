@@ -18,8 +18,19 @@ public class CompanionRulesTests
     public void Clone_cooldown_by_level()
     {
         Assert.AreEqual(40f, CompanionRules.CloneCooldown(1));
-        Assert.AreEqual(20f, CompanionRules.CloneCooldown(5));
+        Assert.AreEqual(36f, CompanionRules.CloneCooldown(5));
+        Assert.AreEqual(36f, CompanionRules.CloneCooldown(9));
         Assert.AreEqual(0f, CompanionRules.CloneCooldown(0));
+    }
+
+    [Test]
+    public void Clone_duration_by_level()
+    {
+        Assert.AreEqual(8f, CompanionRules.CloneDuration(1));
+        Assert.AreEqual(10f, CompanionRules.CloneDuration(2));
+        Assert.AreEqual(16f, CompanionRules.CloneDuration(5));
+        Assert.AreEqual(16f, CompanionRules.CloneDuration(9));
+        Assert.AreEqual(0f, CompanionRules.CloneDuration(0));
     }
 
     [Test]
