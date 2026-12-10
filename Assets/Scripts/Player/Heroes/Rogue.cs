@@ -264,8 +264,17 @@ public class Rogue : HeroController
 
         if (!bombIsPrimary)
         {
-            SpawnBomb(RawAimDirection, UltimateBaseDamage * bombDamageMultiplier,
-                bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area), CardAbility.Ultimate, null);
+            // Ultimate do Bloodletter (tag UltProjectile): itens Leque (+1 bomba por nível, 15°) e
+            // Estilhaçada (3 bombas menores na explosão).
+            int fanExtra = Mathf.RoundToInt(Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+            float shatter = UltimateCardRules.ShatterPercent(Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter));
+            float ultDamage = UltimateBaseDamage * bombDamageMultiplier;
+            float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
+            foreach (float offset in UltimateCardRules.FanOffsets(1 + fanExtra, UltimateCardRules.MageFanSpacing))
+            {
+                var ultBomb = SpawnBomb(Quaternion.Euler(0f, 0f, offset) * RawAimDirection, ultDamage, ultRadius, CardAbility.Ultimate, null);
+                if (ultBomb != null) ultBomb.SetShatter(shatter);
+            }
             return;
         }
 
@@ -279,12 +288,15 @@ public class Rogue : HeroController
             SpawnBomb(Quaternion.Euler(0f, 0f, angle) * RawAimDirection, damage, radius, CardAbility.Primary, volley);
     }
 
-    private void SpawnBomb(Vector2 direction, float damage, float radius, CardAbility ability, Volley volley)
+    private RogueBomb SpawnBomb(Vector2 direction, float damage, float radius, CardAbility ability, Volley volley)
     {
         var bombObj = Instantiate(bombPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var bomb = bombObj.GetComponent<RogueBomb>();
-        if (bomb != null) bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius,
+        if (bomb == null) return null;
+        bomb.SourcePrefab = bombPrefab; // filhas (divisão/ricochete/estilhaço) nascem do mesmo prefab
+        bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius,
             ability, applyPoison: !isBombardier, volley);
+        return bomb;
     }
 
     // Bloodletter: todo acerto envenena — 50% do dano do acerto por segundo, 3 s (mesma chamada

@@ -30,6 +30,19 @@ public class RogueBomb : MonoBehaviour
     private CardAbility ability = CardAbility.Ultimate; // Bloodletter: Ultimate; Bombardier: primário
     private bool poison;  // Bloodletter: a explosão envenena
     private Volley volley; // Bombardier: todas as bombas de um clique — boss só leva 1 explosão cheia
+
+    // Cartas de projétil (ProjectileCards) — só no primário do Bombardier (mesmos efeitos da faca do
+    // Ranger): ímã, velocidade/alcance, tamanho, teleguiado, Divisão e Ricochete. Filhas (divisão,
+    // ricochete, estilhaço) nunca geram filhas e contam na mesma Volley.
+    [System.NonSerialized] public GameObject SourcePrefab; // de onde nascem as filhas (o Rogue preenche)
+    private bool projectileCards;
+    private bool isChild;
+    private EnemyController ignoreTarget; // filha: passa por quem gerou ela
+    private EnemyController homingTarget;
+    private EnemyController contactTarget; // quem a bomba tocou (nulo = explodiu no alcance máximo)
+    // Ultimate Estilhaçada (item, bomba da Ultimate do Bloodletter): 3 bombas menores na explosão.
+    private float shatterPercent;
+    public void SetShatter(float percent) => shatterPercent = percent;
     private readonly List<EnemyController> explosionTargets = new();
 
     private Vector3 ExplosionCenter => transform.position + Vector3.up * explosionGizmoOffsetY;
@@ -51,6 +64,20 @@ public class RogueBomb : MonoBehaviour
         defaultMaxDistance = maxDistance;
         explosionRadius = bombExplosionRadius;
 
+        projectileCards = bombAbility == CardAbility.Primary;
+        if (projectileCards)
+        {
+            LodestoneMagnets.Add(transform); // Magnetita
+            speed *= ProjectileCards.SpeedFactor;              // Windpiercer
+            defaultMaxDistance *= ProjectileCards.SpeedFactor;
+            if (!isChild)
+            {
+                // Gravity Core: a bomba E a explosão crescem juntas (o clipe da explosão segue a escala).
+                transform.localScale *= ProjectileCards.SizeFactor;
+                explosionRadius *= ProjectileCards.SizeFactor;
+            }
+        }
+
         // Sprite de referência nasce apontando pra "cima" (N, +Y) — mesma técnica da
         // RangerArrow/EnemyProjectile/MageFireball.
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
@@ -64,6 +91,15 @@ public class RogueBomb : MonoBehaviour
 
         // position direto (espaço de mundo), não Translate — o Transform está rotacionado,
         // então os eixos locais giraram junto (mesmo motivo da RangerArrow/MageFireball).
+        if (projectileCards)
+        {
+            var steered = ProjectileCards.Steer(transform.position, direction, ref homingTarget, Time.deltaTime, volley); // Predator's Eye
+            if (steered != direction)
+            {
+                direction = steered;
+                transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
+            }
+        }
         float step = speed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
         distanceTraveled += step;
@@ -76,7 +112,9 @@ public class RogueBomb : MonoBehaviour
         // "Colide" = colide com um monstro — nunca dano de contato direto, só interrompe o
         // voo e detona a explosão.
         var enemy = other.GetComponent<EnemyController>();
-        if (enemy != null) Explode();
+        if (enemy == null || ReferenceEquals(enemy, ignoreTarget)) return;
+        contactTarget = enemy;
+        Explode();
     }
 
     private void Explode()
@@ -116,13 +154,56 @@ public class RogueBomb : MonoBehaviour
         var hits = Physics2D.OverlapCircleAll(ExplosionCenter, explosionRadius, enemyLayerMask);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(hits, hits.Length, explosionTargets);
+        EnemyController source = contactTarget;
         foreach (var enemy in explosionTargets)
         {
+            if (ReferenceEquals(enemy, ignoreTarget)) continue; // filha não acerta quem gerou ela
             float factor = volley == null ? 1f
                 : VolleyRules.HitFactor(volley.RegisterHit(enemy.GetInstanceID()), enemy.IsBoss || enemy.IsMiniBoss);
             HeroDamage.Direct(enemy, damage * factor, ability);
             if (poison) Rogue.ApplyBloodletterPoison(enemy, damage * factor);
+            if (source == null) source = enemy;
         }
+        if (!isChild && source != null) SpawnCardChildren(source);
+    }
+
+    // Filhas por carta — só quando a explosão acertou alguém.
+    private void SpawnCardChildren(EnemyController hit)
+    {
+        var t = RunSettings.Current;
+        if (projectileCards)
+        {
+            if (ProjectileCards.SplitChance > 0f && Random.value < ProjectileCards.SplitChance)
+            {
+                SpawnChild(ProjectileCards.Rotate(direction, 45f), t.shardDamagePercent, hit, 1f);
+                SpawnChild(ProjectileCards.Rotate(direction, -45f), t.shardDamagePercent, hit, 1f);
+            }
+            if (ProjectileCards.Ricochet)
+            {
+                var next = ProjectileCards.RicochetTarget(transform.position, hit);
+                if (next != null) SpawnChild(((Vector2)(next.transform.position - transform.position)).normalized, t.ricochetDamagePercent, hit, 1f);
+            }
+        }
+        if (shatterPercent > 0f)
+            foreach (float angle in UltimateCardRules.ShardAngles)
+                SpawnChild(ProjectileCards.Rotate(direction, angle), shatterPercent, hit, UltimateCardRules.ShardScale);
+    }
+
+    private void SpawnChild(Vector2 dir, float percent, EnemyController source, float scale)
+    {
+        if (SourcePrefab == null) return;
+        var obj = Instantiate(SourcePrefab, transform.position, Quaternion.identity, transform.parent);
+        obj.transform.localScale = transform.localScale * scale;
+        var child = obj.GetComponent<RogueBomb>();
+        if (child == null) return;
+        child.SourcePrefab = SourcePrefab;
+        child.isChild = true;
+        child.ignoreTarget = source;
+        float distance = scale < 1f ? defaultMaxDistance * 0.5f : defaultMaxDistance; // estilhaço: metade do alcance (como no Mage)
+        // speed/distância já trazem o SpeedFactor do pai — a filha não multiplica de novo.
+        bool cards = projectileCards;
+        child.Launch(dir, damage * percent, enemyLayerMask, speed, distance, explosionRadius * scale, ability, poison, volley);
+        if (cards) { child.speed = speed; child.defaultMaxDistance = distance; }
     }
 
     // Animation Event, no último frame do clipe de explosão (só chamado se um Animator
