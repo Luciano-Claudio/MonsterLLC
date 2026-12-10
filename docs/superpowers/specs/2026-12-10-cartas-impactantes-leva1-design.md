@@ -52,7 +52,13 @@ Valores redondos, por nível (regra do projeto). Os números são **chamadas min
 
 - Item geral. Aparece com a fumaça do Assassin (4 primeiros quadros do Smoke_Bomb_Appear).
 - Cópia translúcida do herói por **8 s**; espera **40/35/30/25/20 s** (nível 1–5). Mesmo dano do herói.
-- **Em aberto (do usuário):** como o clone ataca — ver "Pergunta" no fim.
+- **Decidido pelo usuário (opção B): o Clone é um pet temporário.** Anda e caça sozinho com a IA dos pets
+  (boss > menos vida perto > mais perto, coleira), usando as animações do próprio herói (idle/walk/attack, 4 direções).
+- Ataca com o primário do herói, no alcance dele: Barbarian e Druid Feral de perto (hitboxes do golpe);
+  Ranger (flecha), Mage (chama) e Druid Floresta (vinha) param a distância e atiram. Cada herói liga o próprio ataque
+  ao clone; heróis futuros fazem o mesmo quando forem ativados.
+- Some com a fumaça do Assassin (`Smoke_Bomb_Disappear`) ao fim dos 8 s. Monstros não miram nele (como os pets).
+- Cartas de pet não afetam o Clone (é "pet" só no comportamento).
 
 ### 3. Avatar — todos (ideia do usuário)
 
