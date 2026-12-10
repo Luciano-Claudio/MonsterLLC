@@ -393,8 +393,7 @@ public class Barbarian : HeroController, ICloneHero
         bool self = CloneSource.Current == null;
 
         // Catálogo de cartas: o crítico agora é sorteado no HeroDamage.Direct (por inimigo atingido).
-        float damage = stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
-            * HeroController.PrimaryDamageMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage) * HeroController.CentralDamageMultiplier;
+        float damage = PrimaryHitDamage();
 
         // 128 (não 16) — bug real reportado pelo usuário (2026-10-26): com muito monstro
         // aglomerado perto do player (vários já "parados" no próprio slot de ataque, viram
@@ -496,7 +495,7 @@ public class Barbarian : HeroController, ICloneHero
         if (!CompanionRules.UsesShift(barbarian: true, feral: false)) return false;
         var (close, boss) = CountAround(clone.transform.position);
         if (!AutoPlayRules.BarbarianWantsFury(close, boss)) return false;
-        s.ShiftRemaining = secondaryAbilityDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+        s.ShiftRemaining = FuryDuration();
         Sfx.Play(SoundId.BarbarianShift);
         HeroActionFx.Cloud(clone.transform.position);
         return true;
@@ -534,7 +533,7 @@ public class Barbarian : HeroController, ICloneHero
         var crack = crackObj.GetComponent<GroundCrack>();
         // "this" como dono — só o crack do golpe normal (não o do Eco do Impacto, ver
         // SpawnGroundCrackAt abaixo) acompanha Shift/HP perdido em tempo real.
-        if (crack != null) crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, groundCrackAreaMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardSizeFactor, this); // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
+        if (crack != null) crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, GroundCrackAreaFactor(), this); // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
 
         if (permanent) activePermanentCracks.Add(new GroundCrackTracker { Instance = crackObj, OriginPosition = position, LeaveGraceRemaining = groundCrackDuration });
         else Destroy(crackObj, groundCrackDuration);
@@ -614,8 +613,7 @@ public class Barbarian : HeroController, ICloneHero
         if (ultimateProjectilePrefab == null) return;
 
         // Catálogo de cartas: crítico por acerto de lâmina, no HeroDamage.Direct.
-        float reserve = stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
-            * ultimateDamageMultiplier * HeroController.UltimateDamageMultiplier * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage) * HeroController.CentralDamageMultiplier;
+        float reserve = UltimateBladeDamage();
 
         ultimateBleedDamagePerSecond = bloodlust ? reserve * bloodlustBleedPercentOfHit / 100f : 0f;
 
@@ -623,7 +621,7 @@ public class Barbarian : HeroController, ICloneHero
         bool isDoubledUse = self && ultimateEveryFifthUseDoubled && ultimateUseCount % 5 == 0;
         if (isDoubledUse) reserve *= 2f;
 
-        int bladeCount = ultimateProjectileCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount)); // etapa 4
+        int bladeCount = UltimateBladeCount(); // etapa 4
         FireUltimateVolley(origin, reserve, isDoubledUse ? bladeCount * 2 : bladeCount);
 
         // #27 "Fúria Repetida" — chance de uma 2ª rodada completa, automática, na mesma posição.
@@ -703,7 +701,7 @@ public class Barbarian : HeroController, ICloneHero
     {
         // Carta Swift Fury (etapas 1+2, decisão do usuário): além de acelerar a animação, a Fúria dura mais
         // na mesma proporção (+10% por nível).
-        secondaryAbilityRemaining = secondaryAbilityDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+        secondaryAbilityRemaining = FuryDuration();
         stats.moveSpeed = baseMoveSpeed * secondaryAbilitySpeedMultiplier;
         ApplyAbilityAnimSpeed(CardAbility.Shift); // etapas 1+2 — carta de velocidade da animação do Shift
         AnimatorTrigger("SecondaryAbilityTrigger");
@@ -769,7 +767,11 @@ public class Barbarian : HeroController, ICloneHero
     // passiveDamagePerStepBonus (#17-19) é ABSOLUTO — soma direto ao 0.25f base, não é um % dele
     // (GDD: "+5%/step ADICIONAL por rank", não "+5% do step base").
     // Etapa 3 — mesma fórmula do golpe primário (sem crítico), base do Blast Charm.
-    public override float EffectsBaseDamage => stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
+    public override float EffectsBaseDamage => PrimaryHitDamage();
+
+    // Dano de um golpe do primário (sem crítico e sem a Fúria Diagonal, que depende de quantos foram atingidos).
+    // Usado pelo golpe, pelo Blast Charm e pelo tooltip da skill.
+    private float PrimaryHitDamage() => stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
         * HeroController.PrimaryDamageMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage) * HeroController.CentralDamageMultiplier;
 
     private float GetPassiveDamageMultiplier() => 1f + GetPassiveDamageSteps() * (0.25f + passiveDamagePerStepBonus);
@@ -813,6 +815,31 @@ public class Barbarian : HeroController, ICloneHero
 
     public override bool ShiftFxActive => IsUsingSecondaryAbility; // nuvem + fantasmas no Shift
     public override float BaseScale => sizeMultiplier; // catálogo de cartas: escala dos perks, antes das cartas
+
+    // Contas compartilhadas entre a skill e o tooltip do HUD (feedback alpha 0.3).
+    private float GroundCrackAreaFactor() => groundCrackAreaMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardSizeFactor; // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
+    // Carta Swift Fury (etapas 1+2, decisão do usuário): além de acelerar a animação, a Fúria dura mais na mesma proporção.
+    private float FuryDuration() => secondaryAbilityDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed);
+    private float UltimateBladeDamage() => stats.damage * GetPassiveDamageMultiplier() * GetSecondaryAbilityDamageMultiplier()
+        * ultimateDamageMultiplier * HeroController.UltimateDamageMultiplier * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage) * HeroController.CentralDamageMultiplier;
+    private int UltimateBladeCount() => ultimateProjectileCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+
+    public override void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        if (slot == 0)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage())));
+            if (!bloodlust) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
+        }
+        else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(FuryDuration(), comma)));
+        else if (slot == 2)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(UltimateBladeDamage())));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, UltimateBladeCount().ToString()));
+        }
+        base.DescribeSkill(slot, lines);
+    }
 
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {

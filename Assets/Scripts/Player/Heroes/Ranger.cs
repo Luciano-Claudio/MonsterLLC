@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Ranger : HeroController, ICloneHero
@@ -446,8 +447,7 @@ public class Ranger : HeroController, ICloneHero
         float arrowBleedPerSecond = ArrowBleedPerSecond();
         float arrowScale = ArrowScale();
 
-        int totalArrows = arrowCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount)) // etapa 4
-            + PermanentBonuses.ExtraArrows; // loja permanente (Multishot)
+        int totalArrows = TotalArrows();
         Vector2[] offsets = ArrowFormation.GetOffsets(totalArrows, arrowLateralStep, arrowForwardStep);
         var volley = new Volley(); // 2026-12-10: boss só leva 1 flecha cheia por rajada; teleguiado espalha
         foreach (var offset in offsets)
@@ -471,6 +471,10 @@ public class Ranger : HeroController, ICloneHero
         stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f)
             * (1f + stealthBonus) * guaranteedCritMultiplier * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
             * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
+
+    // Flechas por rajada: base + cartas (etapa 4) + loja permanente (Multishot).
+    private int TotalArrows() => arrowCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount))
+        + PermanentBonuses.ExtraArrows;
 
     private float ArrowBleedPerSecond() => stats.damage * bleedDamageMultiplier * GetShiftDamageDealtMultiplier()
         * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage); // etapa 4: congela o Shift e as cartas de dano
@@ -550,9 +554,7 @@ public class Ranger : HeroController, ICloneHero
     {
         Vector2 dir = DirectionUtility.DirectionFromIndex(directionIndex);
         float shiftMultiplier = GetShiftDamageDealtMultiplier();
-        // Cima "Dano em voo" (#1-5) + Central entram aqui, mesma fórmula do Barbarian.
-        float flightDamage = stats.damage * ultimateDamageMultiplier * HeroController.UltimateDamageMultiplier
-            * HeroController.CentralDamageMultiplier * shiftMultiplier * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        float flightDamage = KnifeFlightDamage();
         // "Dano no chão" (pedido do usuário, 2026-11-11) nunca mais um número fixo
         // desconectado do personagem — sempre metade do dano em voo, piso 1 (mesma solução
         // do Ground Crack do Barbarian). #6-8 multiplicam ESSE valor por cima.
@@ -564,7 +566,7 @@ public class Ranger : HeroController, ICloneHero
         int fanExtra = Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
         if (fanExtra > 0)
         {
-            foreach (float offset in UltimateCardRules.FanOffsets((chuvaDeLaminasEnabled ? 2 : 1) + fanExtra, UltimateCardRules.RangerFanSpacing))
+            foreach (float offset in UltimateCardRules.FanOffsets(KnivesPerDirection(), UltimateCardRules.RangerFanSpacing))
                 LaunchKnife(origin, RotateDirection(dir, offset), flightDamage, groundedDamage, bleedDamagePerSecond);
             return;
         }
@@ -581,6 +583,30 @@ public class Ranger : HeroController, ICloneHero
         {
             LaunchKnife(origin, dir, flightDamage, groundedDamage, bleedDamagePerSecond);
         }
+    }
+
+    // Cima "Dano em voo" (#1-5) + Central entram aqui, mesma fórmula do Barbarian.
+    private float KnifeFlightDamage() => stats.damage * ultimateDamageMultiplier * HeroController.UltimateDamageMultiplier
+        * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier() * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+
+    // Facas por direção: 1 (2 com Chuva de Lâminas) + Ultimate em Leque.
+    private int KnivesPerDirection() => (chuvaDeLaminasEnabled ? 2 : 1) + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+
+    public override void DescribeSkill(int slot, List<SkillStatLine> lines)
+    {
+        bool comma = Loc.UsesDecimalComma;
+        if (slot == 0)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(ArrowReserve(0f, 1f))));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, TotalArrows().ToString()));
+        }
+        else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(CamouflageMaxDuration, comma)));
+        else if (slot == 2)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(KnifeFlightDamage())));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, (8 * KnivesPerDirection()).ToString()));
+        }
+        base.DescribeSkill(slot, lines);
     }
 
     private void LaunchKnife(Vector2 origin, Vector2 dir, float flightDamage, float groundedDamage, float bleedDamagePerSecond)
