@@ -99,11 +99,13 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     // o status Fire já recebe a taxa pronta, porque quem tica ele é o StatusEffectController
     // do próprio monstro, não este script (ver ApplyStatusEffect).
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+    private string statSource; // resumo da run: fonte deste lançamento
 
     public void Launch(Vector2 dir, float impact, float damagePerSecond, float fireDamagePerSecond,
         float speed, float travelDistance, float impactRadius, float groundDuration, float groundTickInterval, float groundRadius, float burnDuration)
     {
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
+        statSource = StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(2)); // resumo da run
         direction = dir.normalized;
         impactDamage = impact;
         groundedDamagePerSecond = damagePerSecond;
@@ -214,7 +216,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         foreach (var enemy in explosionTargets)
         {
             if (ReferenceEquals(enemy, ignoreTarget)) continue; // estilhaço não acerta quem gerou ele
-            HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate, from: cloneSource); // catálogo de cartas: ponto único
+            using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate, from: cloneSource); // catálogo de cartas: ponto único
         }
         if (shatterPercent > 0f && !isShard && shatterSource != null) SpawnShards();
     }
@@ -250,6 +252,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     public void LaunchGroundedOnly(float damagePerSecond, float fireDamagePerSecond, float groundDuration, float groundTickInterval, float groundRadius, float burnDuration)
     {
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
+        statSource = StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(2)); // resumo da run
         groundedDamagePerSecond = damagePerSecond;
         fireStatusDamagePerSecond = fireDamagePerSecond;
         groundedDuration = groundDuration;
@@ -324,7 +327,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
             // continua acertando normal, esse aqui é o rastro "elemental" propriamente dito.
             if (statusEffects != null && statusEffects.IsImmuneTo(StatusEffectType.Fire)) continue;
 
-            enemy.TakeDamage(groundedDamagePerTick, isDirectPlayerHit: false); // rastro/DoT, sem Game Feel — só o impacto direto (linha ~150) aciona
+            using (StatSource.Push(statSource)) enemy.TakeDamage(groundedDamagePerTick, isDirectPlayerHit: false); // rastro/DoT, sem Game Feel — só o impacto direto (linha ~150) aciona
             // Além do dano da área em si, quem está dentro no tick ganha o status Fire —
             // continua queimando por conta própria mesmo depois de sair da área.
             if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Fire, fireStatusDuration, fireStatusDamagePerSecond);

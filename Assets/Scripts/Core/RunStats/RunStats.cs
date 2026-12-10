@@ -56,7 +56,7 @@ public static class RunStats
 
     public static void AddDealt(string source, float amount, bool crit)
     {
-        if (amount <= 0f) return;
+        if (amount <= 0f || source == StatSource.Environment) return;
         string id = source ?? StatSource.Other;
         var t = Add(dealt, id, amount);
         if (crit) t.Crits++;

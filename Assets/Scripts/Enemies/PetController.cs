@@ -54,6 +54,7 @@ public class PetController : MonoBehaviour
     // Clone (carta, 2026-12-10): não nulo = este pet é o clone do herói — golpe, ritmo, velocidade, alcance e tamanho
     // são os do herói agora (ICloneHero), nunca os números do prefab.
     public CloneSource Source { get; private set; }
+    public string StatSourceId = StatSource.Pet; // resumo da run: Arma Desperta troca pela carta
     public Collider2D HitboxForFacing => GetHitboxForFacing();
 
     public void InitClone(CloneSource source)
@@ -419,6 +420,7 @@ public class PetController : MonoBehaviour
             return;
         }
 
+        using var statSource = StatSource.Push(StatSourceId); // resumo da run: tudo deste golpe é do pet
         if (attackRange > 0f)
         {
             if (attackTarget != null && !attackTarget.IsDead) RangedAttack?.Invoke(this, attackTarget);

@@ -10,6 +10,7 @@ public static class StatSource
     public const string Base = "base";
     public const string Regen = "regen";
     public const string Pickup = "pickup";
+    public const string Environment = "env"; // dano do mapa (chuva de meteoros): não é do herói, fora do resumo
 
     public static string Skill(int slot) => "skill:" + slot;
     // Botão → slot do HUD (0 primário, 1 Shift, 2 Ultimate). No Bombardier a bomba já é CardAbility.Primary

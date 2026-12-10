@@ -52,7 +52,8 @@ public class DotCardEffects : MonoBehaviour
         {
             CardVfx.Play(t.vfxDotExplosion, status.transform.position);
             Sfx.Play(SoundId.DotExplosion); // sistema de som
-            CardEffectsUtil.Explode(status.transform.position, t.dotExplosionRadius, PrimaryDamage() * explosion, status.GetComponent<EnemyController>());
+            using (StatSource.Push(CardSources.For(CardStat.DotExplosion))) // resumo da run
+                CardEffectsUtil.Explode(status.transform.position, t.dotExplosionRadius, PrimaryDamage() * explosion, status.GetComponent<EnemyController>());
         }
         if (cards.Sum(CardAbility.None, CardStat.AfflictionHarvest) > 0f && CardRunState.DotTicks % Mathf.Max(1, t.afflictionHarvestEvery) == 0
             && HeroController.Instance != null)
@@ -87,7 +88,8 @@ public class DotCardEffects : MonoBehaviour
         }
 
         if (killedByDot && cards.Sum(CardAbility.None, CardStat.DeathsEcho) > 0f)
-            CardEffectsUtil.Explode(position, t.deathsEchoRadius, PrimaryDamage() * t.deathsEchoPercent, dying);
+            using (StatSource.Push(CardSources.For(CardStat.DeathsEcho))) // resumo da run
+                CardEffectsUtil.Explode(position, t.deathsEchoRadius, PrimaryDamage() * t.deathsEchoPercent, dying);
     }
 
     // "Dano do primário" das explosões: o de um acerto do primário agora, com as cartas, sem crítico/Shift.

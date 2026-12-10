@@ -1144,6 +1144,6 @@ public class Ranger : HeroController, ICloneHero
         // ("reflete dano nele mesmo", sem número), escolhido pra doer de verdade sem ser um
         // insta-kill, consistente com o resto do kit.
         float reflectDamage = stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f) * HeroController.CentralDamageMultiplier;
-        enemy.TakeDamage(reflectDamage, isDirectPlayerHit: false);
+        using (StatSource.Push(StatSource.Perk)) enemy.TakeDamage(reflectDamage, isDirectPlayerHit: false);
     }
 }

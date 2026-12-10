@@ -115,19 +115,19 @@ public class HitCardEffects : MonoBehaviour
         {
             int hits = self ? ++CardRunState.PrimaryHits : ++hit.source.PrimaryHits; // clone conta os dele
             if (hits % Mathf.Max(1, t.echoFangEvery) == 0 && hit.target != null && !hit.target.IsDead)
-                Echo(hit.target, hit.damage * echo, hit.ability, hit.hitWeight, t.vfxEchoSlash);
+                Echo(CardStat.EchoFang, hit.target, hit.damage * echo, hit.ability, hit.hitWeight, t.vfxEchoSlash);
         }
 
         // Shattered Fortune
         float second = S(CardStat.CritSecondImpact);
         if (hit.crit && second > 0f && Random.value < second && hit.target != null && !hit.target.IsDead)
-            Echo(hit.target, hit.damage * t.critSecondImpactPercent, hit.ability, hit.hitWeight, t.vfxCritImpact);
+            Echo(CardStat.CritSecondImpact, hit.target, hit.damage * t.critSecondImpactPercent, hit.ability, hit.hitWeight, t.vfxCritImpact);
 
         // Overkill
         if (hit.killed && hit.overkill > 0f && S(CardStat.Overkill) > 0f && hit.target != null)
         {
             CardEffectsUtil.Nearby(hit.target.transform.position, t.overkillRange, hit.target, nearby);
-            if (nearby.Count > 0) Echo(nearby[0], hit.overkill * t.overkillPercent, hit.ability, 1f);
+            if (nearby.Count > 0) Echo(CardStat.Overkill, nearby[0], hit.overkill * t.overkillPercent, hit.ability, 1f);
         }
     }
 
@@ -154,7 +154,7 @@ public class HitCardEffects : MonoBehaviour
         if (echo > 0f)
         {
             CardRunState.PrimaryHits++;
-            if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && !top.IsDead) Echo(top, topDamage * echo, CardAbility.Primary, 1f, t.vfxEchoSlash);
+            if (CardRunState.PrimaryHits % Mathf.Max(1, t.echoFangEvery) == 0 && !top.IsDead) Echo(CardStat.EchoFang, top, topDamage * echo, CardAbility.Primary, 1f, t.vfxEchoSlash);
         }
     }
 
@@ -169,12 +169,13 @@ public class HitCardEffects : MonoBehaviour
     }
 
     // vfx: o efeito que mostra este golpe extra no alvo (Echo Fang = corte, Shattered Fortune = impacto).
-    private static void Echo(EnemyController target, float damage, CardAbility ability, float weight, GameObject vfx = null)
+    private static void Echo(CardStat stat, EnemyController target, float damage, CardAbility ability, float weight, GameObject vfx = null)
     {
         if (vfx != null && target != null) CardVfx.Play(vfx, target.transform.position);
         Sfx.Play(SoundId.CardExtraHit); // sistema de som (lista B) — golpe extra das cartas
         CardRunState.InEcho = true;
         // raw: o valor já vem de um acerto com todos os bônus — nunca reaplica multiplicadores.
+        using var statSource = StatSource.Push(CardSources.For(stat)); // resumo da run: o golpe extra é da carta
         try { HeroDamage.Direct(target, damage, ability, weight, canCrit: false, raw: true); }
         finally { CardRunState.InEcho = false; }
     }

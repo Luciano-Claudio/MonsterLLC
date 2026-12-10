@@ -65,6 +65,7 @@ public class CompanionSummoner : MonoBehaviour
         Vector3 pos = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle)) * spawnDistance;
         var obj = Instantiate(prefab, pos, Quaternion.identity, HeroController.HerosContainer);
         var pet = obj.GetComponent<PetController>();
+        pet.StatSourceId = CardSources.For(CardStat.AwakenedWeapon); // resumo da run
         pet.Initialize(transform, transform, size, 1f);
         pet.HitLanded += OnCompanionHit;
         Sfx.Play(SoundId.PetVanish); // "puf" da fumaça (provisório)

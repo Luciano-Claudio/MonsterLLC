@@ -151,9 +151,12 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
 
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
 
+    private string statSource; // resumo da run: fonte deste lançamento
+
     public void Launch(Vector2 dir, float reserve, float projectileSpeed, float projectileMaxDistance, float projectileKnockbackForce)
     {
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
+        statSource = StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(2)); // resumo da run
         direction = dir.normalized;
         damageReserve = reserve;
         speed = projectileSpeed;
@@ -203,6 +206,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
 
         if (Random.value >= groundCrackTrailChance) return;
 
+        using var crackSource = StatSource.Push(statSource); // a fenda guarda a fonte da lâmina
         var crackObj = Instantiate(groundCrackTrailPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
         if (crack != null) crack.Initialize(QuadrantDirection(direction), 1f, groundCrackTrailDamagePerSecond, groundCrackTrailTickInterval);
@@ -233,8 +237,8 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         if (ReferenceEquals(enemy, ignoreTarget)) return; // estilhaço: não acerta quem gerou ele
 
         float damageDealt = Mathf.Min(damageReserve, enemy.stats.health);
-        if (countsAsHeroHit) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
-        else enemy.TakeDamage(damageDealt, isDirectPlayerHit: false);
+        if (countsAsHeroHit) using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
+        else using (StatSource.Push(statSource)) enemy.TakeDamage(damageDealt, isDirectPlayerHit: false);
         enemy.ApplyKnockback(direction, knockbackForce);
 
         if (bleedDamagePerSecond > 0f)
@@ -281,7 +285,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         {
             var other = results[i].GetComponent<EnemyController>();
             if (other == null || other == hitEnemy) continue;
-            other.TakeDamage(explosionDamage);
+            using (StatSource.Push(statSource)) other.TakeDamage(explosionDamage);
         }
     }
 

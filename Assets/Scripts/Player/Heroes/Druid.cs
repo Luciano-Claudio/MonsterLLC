@@ -595,6 +595,7 @@ public class Druid : HeroController, ICloneHero
 
     private void SpawnUltimateGroundCrackAt(Vector2 origin)
     {
+        using var statSource = StatSource.Push(StatSource.Current ?? StatSource.Skill(2)); // resumo da run
         if (groundCrackPrefab == null) return;
         var crackObj = Instantiate(groundCrackPrefab, origin, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();

@@ -529,6 +529,7 @@ public class Barbarian : HeroController, ICloneHero
     // condicionais do golpe original — o eco é sempre "o crack normal", nunca turbinado 2x).
     private void SpawnGroundCrackAtWithDamage(Vector2 position, GroundCrack.Direction direction, float damagePerSecond, bool permanent)
     {
+        using var statSource = StatSource.Push(StatSource.Current ?? StatSource.Skill(0)); // resumo da run
         var crackObj = Instantiate(groundCrackPrefab, position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
         // "this" como dono — só o crack do golpe normal (não o do Eco do Impacto, ver
@@ -555,6 +556,7 @@ public class Barbarian : HeroController, ICloneHero
 
     private void SpawnGroundCrackAt(Vector2 position, GroundCrack.Direction direction, float sizeOverride, bool permanent)
     {
+        using var statSource = StatSource.Push(StatSource.Current ?? StatSource.Skill(0)); // resumo da run
         if (groundCrackPrefab == null) return;
 
         var crackObj = Instantiate(groundCrackPrefab, position, Quaternion.identity, HeroController.HerosContainer);
@@ -636,7 +638,7 @@ public class Barbarian : HeroController, ICloneHero
             int count = Physics2D.OverlapCircle(origin, ultimateLandingAreaRadius, ContactFilter2D.noFilter, results);
             var landingHits = new List<EnemyController>();
             EnemyController.CollectDistinct(results, count, landingHits);
-            foreach (var enemy in landingHits) enemy.TakeDamage(landingDamage);
+            using (StatSource.Push(StatSource.Skill(2))) foreach (var enemy in landingHits) enemy.TakeDamage(landingDamage);
         }
     }
 

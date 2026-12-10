@@ -73,8 +73,11 @@ public class GroundCrack : MonoBehaviour
     // areaMultiplier (default 1 — sem efeito em quem não passar) é INDEPENDENTE do
     // sizeMultiplier do Corpo (Esquerda #9-11) — Esquerda #15-17 ("Área do Ground Crack") escala
     // só a fenda, nunca o Barbarian. Os 2 se multiplicam juntos na escala final.
+    private string statSource; // resumo da run: quem abriu a fenda (capturado no Initialize)
+
     public void Initialize(Direction direction, float sizeMultiplier, float damagePerSecond, float tickInterval, float areaMultiplier = 1f, Barbarian liveBonusOwner = null)
     {
+        statSource = StatSource.Current;
         this.damagePerSecond = damagePerSecond;
         this.tickInterval = tickInterval;
         this.liveBonusOwner = liveBonusOwner;
@@ -218,7 +221,7 @@ public class GroundCrack : MonoBehaviour
             // (dano repetido/em área não deve tremer a tela, só o hit direto do jogador; ver
             // HitFeelController.HandleDamageTaken). Sem isso, o Ground Crack tiquando em vários
             // inimigos ao mesmo tempo deixava a câmera tremendo sem parar.
-            enemy.TakeDamage(damageThisTick, isDirectPlayerHit: false);
+            using (StatSource.Push(statSource)) enemy.TakeDamage(damageThisTick, isDirectPlayerHit: false);
         }
 
         foreach (var stale in staleScratch) overlapCount.Remove(stale);

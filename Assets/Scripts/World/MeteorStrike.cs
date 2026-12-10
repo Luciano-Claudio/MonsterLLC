@@ -105,7 +105,7 @@ public class MeteorStrike : MonoBehaviour
             var e = hits[i];
             bool big = e.IsBoss || e.IsMiniBoss;
             float damage = itemDamage > 0f ? itemDamage : MeteorRules.ShowerDamage(e.stats.maxHealth, big);
-            e.TakeDamage(damage, isDirectPlayerHit: false);
+            using (StatSource.Push(itemDamage > 0f ? CardSources.For(CardStat.MeteorCall) : StatSource.Environment)) e.TakeDamage(damage, isDirectPlayerHit: false); // resumo da run
             if (e.IsDead) continue;
             var status = e.GetComponent<StatusEffectController>();
             if (status != null) status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, MeteorRules.StunFor(big));

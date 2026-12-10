@@ -48,6 +48,14 @@ public class RunStatsTests
     }
 
     [Test]
+    public void EnvironmentDamage_IsNotCounted()
+    {
+        RunStats.AddDealt(StatSource.Environment, 50f, false);
+        Assert.IsFalse(RunStats.Dealt.ContainsKey(StatSource.Environment));
+        Assert.AreEqual(0.0, RunStats.BiggestHit, 0.001);
+    }
+
+    [Test]
     public void Taken_TracksHitsBiggestAndTopAttacker()
     {
         RunStats.AddTaken("enemy:Orc", 4f);

@@ -469,7 +469,7 @@ public class Mage : HeroController, ICloneHero
                 var results = Physics2D.OverlapCircleAll(transform.position, 3f);
                 var targets = new System.Collections.Generic.List<EnemyController>();
                 EnemyController.CollectDistinct(results, results.Length, targets);
-                foreach (var enemy in targets) enemy.TakeDamage(supernovaAccumulatedDamage, isDirectPlayerHit: false);
+                using (StatSource.Push(StatSource.Perk)) foreach (var enemy in targets) enemy.TakeDamage(supernovaAccumulatedDamage, isDirectPlayerHit: false);
                 supernovaAccumulatedDamage = 0f;
             }
             else
@@ -762,7 +762,7 @@ public class Mage : HeroController, ICloneHero
             var results = Physics2D.OverlapCircleAll(landingPosition, 1.5f);
             var targets = new System.Collections.Generic.List<EnemyController>();
             EnemyController.CollectDistinct(results, results.Length, targets);
-            foreach (var enemy in targets) enemy.TakeDamage(landingDamage, isDirectPlayerHit: false);
+            using (StatSource.Push(StatSource.Perk)) foreach (var enemy in targets) enemy.TakeDamage(landingDamage, isDirectPlayerHit: false);
         }
 
         // Preso (teia/gelo) durante o voo: o Animator está no Trapped e o teleport_end não toca —

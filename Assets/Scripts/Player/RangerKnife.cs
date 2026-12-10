@@ -86,10 +86,13 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
 
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
 
+    private string statSource; // resumo da run: fonte deste lançamento
+
     public void Launch(Vector2 dir, float flightDamage, float groundedDamage, float bleedPerSecond,
         float speed, float distance, float flightKnockback, float groundDuration, float groundTickInterval, float groundRadius, float groundKnockback, float bleedDur)
     {
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
+        statSource = StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(2)); // resumo da run
         direction = dir.normalized;
         flightDamageReserve = flightDamage;
         LodestoneMagnets.Add(transform); // Magnetita
@@ -176,7 +179,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         {
             if (ReferenceEquals(enemy, ignoreTarget)) return;
             float damageDealt = Mathf.Min(flightDamageReserve, enemy.stats.health);
-            HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
+            using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
             enemy.ApplyKnockback(direction, flightKnockbackForce);
             ApplyBleeding(enemy);
             SpawnCardChildren(enemy, damageDealt);
@@ -255,7 +258,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
 
         foreach (var enemy in groundedTickTargets)
         {
-            enemy.TakeDamage(groundedDamagePerTick, isDirectPlayerHit: false); // tick da faca fincada, sem Game Feel — só o hit de voo (linha ~101) aciona
+            using (StatSource.Push(statSource)) enemy.TakeDamage(groundedDamagePerTick, isDirectPlayerHit: false); // tick da faca fincada, sem Game Feel — só o hit de voo (linha ~101) aciona
             Vector2 away = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
             enemy.ApplyKnockback(away, groundedKnockbackForce);
             ApplyBleeding(enemy);
