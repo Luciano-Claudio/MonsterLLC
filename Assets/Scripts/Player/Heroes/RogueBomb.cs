@@ -27,6 +27,9 @@ public class RogueBomb : MonoBehaviour
     private float distanceTraveled;
     private bool exploded;
     private bool explosionHitFired;
+    private CardAbility ability = CardAbility.Ultimate; // Bloodletter: Ultimate; Bombardier: primário
+    private bool poison;  // Bloodletter: a explosão envenena
+    private Volley volley; // Bombardier: todas as bombas de um clique — boss só leva 1 explosão cheia
     private readonly List<EnemyController> explosionTargets = new();
 
     private Vector3 ExplosionCenter => transform.position + Vector3.up * explosionGizmoOffsetY;
@@ -35,8 +38,12 @@ public class RogueBomb : MonoBehaviour
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
     private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
 
-    public void Launch(Vector2 dir, float bombDamage, LayerMask layerMask, float bombSpeed, float maxDistance, float bombExplosionRadius)
+    public void Launch(Vector2 dir, float bombDamage, LayerMask layerMask, float bombSpeed, float maxDistance, float bombExplosionRadius,
+        CardAbility bombAbility, bool applyPoison, Volley bombVolley)
     {
+        ability = bombAbility;
+        poison = applyPoison;
+        volley = bombVolley;
         direction = dir.normalized;
         damage = bombDamage;
         enemyLayerMask = layerMask;
@@ -109,7 +116,13 @@ public class RogueBomb : MonoBehaviour
         var hits = Physics2D.OverlapCircleAll(ExplosionCenter, explosionRadius, enemyLayerMask);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(hits, hits.Length, explosionTargets);
-        foreach (var enemy in explosionTargets) enemy.TakeDamage(damage);
+        foreach (var enemy in explosionTargets)
+        {
+            float factor = volley == null ? 1f
+                : VolleyRules.HitFactor(volley.RegisterHit(enemy.GetInstanceID()), enemy.IsBoss || enemy.IsMiniBoss);
+            HeroDamage.Direct(enemy, damage * factor, ability);
+            if (poison) Rogue.ApplyBloodletterPoison(enemy, damage * factor);
+        }
     }
 
     // Animation Event, no último frame do clipe de explosão (só chamado se um Animator

@@ -189,7 +189,8 @@ public class Rogue : HeroController
             // CircleCollider2D/SpriteRenderer nativos da Unity), então só o multiplicador
             // precisa ser aplicado aqui, 1 único lugar.
             pulseArea.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
-            pulseArea.Activate(damage, pulseTickInterval);
+            pulseArea.Activate(damage, pulseTickInterval,
+                pulseIsUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !isBombardier);
         }
         isPulseActive = true;
         pulseElapsed = 0f;
@@ -264,7 +265,7 @@ public class Rogue : HeroController
         if (!bombIsPrimary)
         {
             SpawnBomb(RawAimDirection, UltimateBaseDamage * bombDamageMultiplier,
-                bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area));
+                bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area), CardAbility.Ultimate, null);
             return;
         }
 
@@ -273,15 +274,28 @@ public class Rogue : HeroController
         RogueRules.FanAngles(count, RawAimDirection.y, fanAngles);
         float damage = EffectsBaseDamage * RogueRules.BombPrimaryDamageMultiplier;
         float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+        var volley = new Volley(); // 1 leva por clique: boss/mini boss leva só 1 explosão cheia, as outras 25%
         foreach (float angle in fanAngles)
-            SpawnBomb(Quaternion.Euler(0f, 0f, angle) * RawAimDirection, damage, radius);
+            SpawnBomb(Quaternion.Euler(0f, 0f, angle) * RawAimDirection, damage, radius, CardAbility.Primary, volley);
     }
 
-    private void SpawnBomb(Vector2 direction, float damage, float radius)
+    private void SpawnBomb(Vector2 direction, float damage, float radius, CardAbility ability, Volley volley)
     {
         var bombObj = Instantiate(bombPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         var bomb = bombObj.GetComponent<RogueBomb>();
-        if (bomb != null) bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius);
+        if (bomb != null) bomb.Launch(direction, damage, enemyLayerMask, bombSpeed, bombMaxDistance, radius,
+            ability, applyPoison: !isBombardier, volley);
+    }
+
+    // Bloodletter: todo acerto envenena — 50% do dano do acerto por segundo, 3 s (mesma chamada
+    // do veneno da vinha do Druid).
+    public static void ApplyBloodletterPoison(EnemyController enemy, float hitDamage)
+    {
+        if (enemy == null || enemy.IsDead) return;
+        float dps = RogueRules.PoisonDps(hitDamage);
+        if (dps <= 0f) return;
+        var status = enemy.GetComponent<StatusEffectController>();
+        if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, RogueRules.PoisonSeconds, dps);
     }
 
     // Animation Event, no fim do clipe de lançar a bomba — a bomba já está viajando sozinha
