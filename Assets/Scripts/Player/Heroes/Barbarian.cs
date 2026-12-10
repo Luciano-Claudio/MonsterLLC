@@ -656,6 +656,7 @@ public class Barbarian : HeroController, ICloneHero
 
             projectile.Launch(dir, reserve, projectileSpeed, projectileMaxDistance, projectileKnockbackForce);
             projectile.SetOwner(this);
+            projectile.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
             if (ultimateExplosionRadius > 0f) projectile.SetExplosion(ultimateExplosionRadius, ultimateExplosionDamagePercent);
             if (ultimateHealPercentPerHit > 0f && CloneSource.Current == null) projectile.SetHealOnHit(ultimateHealPercentPerHit);
             if (bloodlust && ultimateBleedDamagePerSecond > 0f) projectile.SetBleed(ultimateBleedDamagePerSecond, bloodlustBleedDuration);

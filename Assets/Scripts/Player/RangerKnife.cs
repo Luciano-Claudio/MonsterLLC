@@ -52,6 +52,10 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
     private bool isChild;
     private EnemyController ignoreTarget; // filho: o inimigo que gerou a cópia não é acertado de novo em voo
     private EnemyController homingTarget;
+    // Ultimate Estilhaçada (carta, 2026-12-10): no 1º acerto em voo solta 3 facas menores (filhas: não se dividem de novo).
+    private float shatterPercent;
+    private bool shattered;
+    public void SetShatter(float percent) => shatterPercent = percent;
 
     private void Awake()
     {
@@ -76,6 +80,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         enemiesInRange.Clear(); groundedTickTargets.Clear();
         launchGroundedDamage = 0f; launchSpeed = 0f; launchDistance = 0f;
         isChild = false; ignoreTarget = null; homingTarget = null;
+        shatterPercent = 0f; shattered = false;
         if (circleCollider != null) circleCollider.radius = flightRadius;
     }
 
@@ -123,15 +128,16 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
     }
 
     // percent: a mesma fração do voo vale para o dano no chão e o sangramento da cópia.
-    private void SpawnChild(Vector2 dir, float reserve, float percent, EnemyController source)
+    private void SpawnChild(Vector2 dir, float reserve, float percent, EnemyController source, float scale = 1f)
     {
         var obj = HeroProjectilePool.SpawnLike(gameObject, transform.position, transform.parent);
-        obj.transform.localScale = transform.localScale; // mesma escala do pai (o clone antigo copiava)
+        obj.transform.localScale = transform.localScale * scale; // mesma escala do pai (estilhaço: menor)
         var child = obj.GetComponent<RangerKnife>();
         child.isChild = true;
         child.ignoreTarget = source;
         child.Launch(dir, reserve, launchGroundedDamage * percent, bleedDamagePerSecond * percent, launchSpeed, launchDistance, flightKnockbackForce,
             groundedDuration, groundedTickInterval, groundedRadius, groundedKnockbackForce, bleedDuration);
+        child.cloneSource = cloneSource; // cópia da faca do clone continua sendo do clone
     }
 
     private void ApplyBleeding(EnemyController enemy)
@@ -174,6 +180,12 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
             enemy.ApplyKnockback(direction, flightKnockbackForce);
             ApplyBleeding(enemy);
             SpawnCardChildren(enemy, damageDealt);
+            if (shatterPercent > 0f && !isChild && !shattered && damageDealt > 0f)
+            {
+                shattered = true;
+                foreach (float angle in UltimateCardRules.ShardAngles)
+                    SpawnChild(ProjectileCards.Rotate(direction, angle), damageDealt * shatterPercent, shatterPercent, enemy, UltimateCardRules.ShardScale);
+            }
 
             flightDamageReserve -= damageDealt;
             if (flightDamageReserve <= 0f) BecomeGrounded();

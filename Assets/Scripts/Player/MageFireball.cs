@@ -58,6 +58,13 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
     private readonly List<EnemyController> explosionTargets = new();
     private readonly List<EnemyController> groundedTickTargets = new();
 
+    // Ultimate Estilhaçada (carta, 2026-12-10): ao explodir num monstro, 3 bolas menores saem do ponto da
+    // explosão (−30°/0°/+30°) com `shatterPercent` do dano. Estilhaço nunca se divide e não acerta quem gerou ele.
+    private float shatterPercent;
+    private bool isShard;
+    private EnemyController shatterSource, ignoreTarget;
+    public void SetShatter(float percent) => shatterPercent = percent;
+
     private void Awake()
     {
         fireLight = FireLight.Attach(transform, 2f, 0.25f, LightFlashPool.Fire); // etapa 2: a bola de fogo ilumina
@@ -81,6 +88,7 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         direction = Vector2.zero; impactDamage = 0f; groundedDamagePerSecond = 0f; groundedDamagePerTick = 0f; fireStatusDamagePerSecond = 0f;
         distanceTraveled = 0f; explosionHitFired = false; groundedElapsed = 0f; groundedTick = null;
         enemiesInRange.Clear(); explosionTargets.Clear(); groundedTickTargets.Clear();
+        shatterPercent = 0f; isShard = false; shatterSource = null; ignoreTarget = null;
         if (circleCollider != null) circleCollider.radius = flightRadius;
     }
 
@@ -142,6 +150,9 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
 
         if (phase == Phase.Flying)
         {
+            var hit = other.GetComponent<EnemyController>();
+            if (hit != null && ReferenceEquals(hit, ignoreTarget)) return; // estilhaço: passa por quem gerou ele
+            shatterSource = hit;
             Explode();
         }
         else if (phase == Phase.Grounded)
@@ -200,7 +211,29 @@ public class MageFireball : MonoBehaviour, IPooledProjectile
         // (O dano no chão em UpdateGrounded usa enemiesInRange, que já deduplica por natureza
         // sendo HashSet — mas precisou de uma cópia própria por um motivo diferente, ver lá.)
         EnemyController.CollectDistinct(results, count, explosionTargets);
-        foreach (var enemy in explosionTargets) HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate, from: cloneSource); // catálogo de cartas: ponto único
+        foreach (var enemy in explosionTargets)
+        {
+            if (ReferenceEquals(enemy, ignoreTarget)) continue; // estilhaço não acerta quem gerou ele
+            HeroDamage.Direct(enemy, impactDamage, CardAbility.Ultimate, from: cloneSource); // catálogo de cartas: ponto único
+        }
+        if (shatterPercent > 0f && !isShard && shatterSource != null) SpawnShards();
+    }
+
+    private void SpawnShards()
+    {
+        float p = shatterPercent, s = UltimateCardRules.ShardScale;
+        foreach (float angle in UltimateCardRules.ShardAngles)
+        {
+            var obj = HeroProjectilePool.SpawnLike(gameObject, transform.position, transform.parent);
+            obj.transform.localScale = transform.localScale * s;
+            var shard = obj.GetComponent<MageFireball>();
+            if (shard == null) continue;
+            shard.Launch(Quaternion.Euler(0, 0, angle) * direction, impactDamage * p, groundedDamagePerSecond * p, fireStatusDamagePerSecond * p,
+                flightSpeed, maxTravelDistance * 0.5f, explosionRadius * s, groundedDuration, groundedTickInterval, groundedRadius * s, fireStatusDuration);
+            shard.cloneSource = cloneSource; // estilhaço do clone continua sendo do clone
+            shard.isShard = true;
+            shard.ignoreTarget = shatterSource;
+        }
     }
 
     // Animation Event, no fim do clipe "Explosion" — vira a área persistente no chão (mesmo

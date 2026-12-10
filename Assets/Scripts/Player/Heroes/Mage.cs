@@ -573,6 +573,7 @@ public class Mage : HeroController, ICloneHero
 
         fireball.Launch(direction, impactDamage, trailDamagePerTick, fireStatusDamagePerSecond,
             fireballFlightSpeed, fireballMaxTravelDistance, explosionRadius, fireballGroundedDuration, fireballGroundedTickInterval, groundedRadius, fireballFireStatusDuration);
+        fireball.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
 
         if (trackForTrail)
         {

@@ -588,8 +588,10 @@ public class Ranger : HeroController, ICloneHero
         var knifeObj = HeroProjectilePool.Spawn(knifePrefab, origin, HeroController.HerosContainer); // fila de projéteis
         float knifeScale = HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area) * HeroController.CardAttackSizeFactor; // etapa 4 + Colossus
         if (knifeScale != 1f) knifeObj.transform.localScale *= knifeScale;
-        knifeObj.GetComponent<RangerKnife>().Launch(dir, flightDamage, groundedDamage, bleedDamagePerSecond,
+        var knife = knifeObj.GetComponent<RangerKnife>();
+        knife.Launch(dir, flightDamage, groundedDamage, bleedDamagePerSecond,
             knifeFlightSpeed, knifeMaxDistance, knifeFlightKnockbackForce, knifeGroundedDuration, knifeGroundedTickInterval, knifeGroundedRadius, knifeGroundedKnockbackForce, knifeBleedDuration);
+        knife.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
     }
 
     private static Vector2 RotateDirection(Vector2 dir, float angleDeg)

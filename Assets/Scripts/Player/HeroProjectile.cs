@@ -101,6 +101,13 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         fragmentDamageDecayPercent = damageDecayPercent;
     }
 
+    // Ultimate Estilhaçada (carta, 2026-12-10): no 1º acerto solta 3 estilhaços menores (−30°/0°/+30°) com
+    // `shatterPercent` do dano daquele acerto. Estilhaço nunca se divide e não acerta quem gerou ele.
+    private float shatterPercent;
+    private bool isShard, shattered;
+    private EnemyController ignoreTarget;
+    public void SetShatter(float percent) => shatterPercent = percent;
+
     private readonly PixelTrail pixelTrail = PixelTrail.Arrow(); // rastro claro (etapa 4 do polimento)
 
     private GameObject prefabGroundCrackTrailPrefab; // valor do prefab (o campo é serializado e SetGroundCrackTrail troca)
@@ -124,6 +131,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         groundCrackTrailChance = 0f; groundCrackTrailDamagePerSecond = 0f;
         groundCrackTrailTickInterval = 0.5f; groundCrackTrailDuration = 3f; groundCrackTrailElapsed = 0f;
         fragmentOnHit = false; fragmentDepthRemaining = 0; fragmentDamageDecayPercent = 50f;
+        shatterPercent = 0f; isShard = false; shattered = false; ignoreTarget = null;
         lifetimeElapsed = 0f;
         isDestroying = false;
     }
@@ -222,6 +230,7 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
 
         var enemy = other.GetComponent<EnemyController>();
         if (enemy == null) return;
+        if (ReferenceEquals(enemy, ignoreTarget)) return; // estilhaço: não acerta quem gerou ele
 
         float damageDealt = Mathf.Min(damageReserve, enemy.stats.health);
         if (countsAsHeroHit) HeroDamage.Direct(enemy, damageDealt, CardAbility.Ultimate, pierce: true, from: cloneSource); // catálogo de cartas: ponto único
@@ -237,6 +246,12 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         if (explosionRadius > 0f) ApplyExplosion(enemy, damageDealt);
 
         damageReserve -= damageDealt;
+
+        if (shatterPercent > 0f && !isShard && !shattered && damageDealt > 0f)
+        {
+            shattered = true;
+            SpawnShards(enemy, damageDealt * shatterPercent);
+        }
 
         if (fragmentOnHit && fragmentDepthRemaining > 0)
         {
@@ -295,6 +310,22 @@ public class HeroProjectile : MonoBehaviour, IPooledProjectile
         projectile.SetHealOnHit(healPercentPerHit);
         projectile.SetGroundCrackTrail(groundCrackTrailPrefab, groundCrackTrailChance, groundCrackTrailDamagePerSecond, groundCrackTrailTickInterval, groundCrackTrailDuration);
         projectile.SetFragmentation(true, fragmentDepthRemaining - 1, fragmentDamageDecayPercent);
+    }
+
+    private void SpawnShards(EnemyController source, float reserve)
+    {
+        foreach (float angle in UltimateCardRules.ShardAngles)
+        {
+            var obj = HeroProjectilePool.SpawnLike(gameObject, transform.position, transform.parent);
+            obj.transform.localScale = transform.localScale * UltimateCardRules.ShardScale;
+            var shard = obj.GetComponent<HeroProjectile>();
+            shard.Launch(Quaternion.Euler(0, 0, angle) * direction, reserve, speed, maxDistance * 0.5f, knockbackForce);
+            shard.cloneSource = cloneSource; // estilhaço do clone continua sendo do clone
+            shard.SetOwner(owner);
+            shard.countsAsHeroHit = countsAsHeroHit;
+            shard.isShard = true;
+            shard.ignoreTarget = source;
+        }
     }
 
     // Mesmo critério de quadrante que Barbarian.GetHitboxForFacing() já usa — pra GroundCrack
