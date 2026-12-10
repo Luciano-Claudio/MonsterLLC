@@ -15,6 +15,7 @@ public class CompanionSummoner : MonoBehaviour
     [SerializeField] private float spawnDistance = 1.2f; // 🔢 distância do herói onde a arma aparece
 
     private readonly List<PetController> weapons = new();
+    private readonly List<PetController> clones = new();
     private HeroController hero;
     private float cloneTimer;
 
@@ -43,8 +44,18 @@ public class CompanionSummoner : MonoBehaviour
         cloneTimer = 0f;
         var clone = Spawn(prefab, Mathf.Abs(transform.localScale.x));
         clone.Lifetime = CompanionRules.CloneDuration(HeroController.Cards.Level(CardAbility.None, CardStat.CloneCall));
+        clones.RemoveAll(c => c == null);
+        clones.Add(clone);
         // Reflexo do herói: golpe/ritmo/tamanho do herói; energia própria começando em 0.
         clone.InitClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded });
+    }
+
+    // Morte do herói (2026-12-10, usuário): o clone some na hora (animação de sumir), não fica lutando sozinho.
+    public void DespawnClones()
+    {
+        foreach (var c in clones) if (c != null) c.Disappear();
+        clones.Clear();
+        cloneTimer = 0f;
     }
 
     private PetController Spawn(GameObject prefab, float size = 1f)

@@ -45,4 +45,14 @@ public class AvatarRulesTests
         Assert.AreEqual(0.5f, AvatarRules.DamageTakenFactor(1.2f), 1e-4f);
         Assert.AreEqual(1f, AvatarRules.DamageTakenFactor(1f), 1e-4f);
     }
+
+    // 2026-12-10 (usuário): morrer no Avatar encerra o efeito (tamanho normal) antes da animação de morte.
+    [Test]
+    public void EndAvatar_returns_to_normal_size_and_outside_the_avatar()
+    {
+        CardRunState.AvatarElapsed = 3f; CardRunState.AvatarScale = 4f;
+        CardRunState.EndAvatar();
+        Assert.AreEqual(-1f, CardRunState.AvatarElapsed);
+        Assert.AreEqual(1f, CardRunState.AvatarScale);
+    }
 }

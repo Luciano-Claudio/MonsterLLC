@@ -32,6 +32,9 @@ public static class CardRunState
     public static float AvatarTimer;   // Avatar: segundos desde o último (conta só fora do Avatar)
     public static float AvatarElapsed = -1f; // Avatar: segundos dentro do Avatar atual; -1 = fora
     public static float AvatarScale = 1f;    // Avatar: multiplicador de tamanho agora (1 fora)
+
+    // Morte do herói (2026-12-10, usuário): o Avatar acaba na hora (tamanho normal) e a animação de morte toca.
+    public static void EndAvatar() { AvatarElapsed = -1f; AvatarScale = 1f; }
     public static float AbyssTimer;          // Abismo: segundos desde o último puxão
     public static float TrailDistance;       // Rastro de Chamas: distância andada desde a última poça
     public static UnityEngine.Vector2? TrailLastPosition; // Rastro de Chamas: posição do herói no frame anterior

@@ -1730,6 +1730,11 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         isTrapped = false; // mesmo motivo — morrer preso não pode renascer incapaz de agir
         isUsingSecondaryAbility = false;
         IsPlayerUntargetable = false; // sem isso, morrer camuflado deixaria os monstros cegos pro respawn inteiro
+        // 2026-12-10 (usuário): morrer encerra o Avatar (tamanho normal, sem brilho) e some com o clone.
+        CardRunState.EndAvatar();
+        SetAvatarGlow(false);
+        var summoner = GetComponent<CompanionSummoner>();
+        if (summoner != null) summoner.DespawnClones();
         Velocity = Vector2.zero; // sem isso, o herói morto em movimento deixaria todo monstro prevendo um ponto fantasma até o respawn mexer de novo
         if (animator != null)
         {
@@ -1751,6 +1756,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // controller errado (sem estado "Die"), viraria no-op, e a troca de controller logo
         // em seguida resetaria o Trigger já "gasto" sem nunca tocar animação de morte nenhuma.
         OnHeroDeath();
+        transform.localScale = Vector3.one * BaseScale * CardSizeFactor; // Avatar acabou: tamanho normal (depois do Druid voltar a humano)
 
         // Todo trigger ainda armado (Attack/Ultimate/Shift/Pet disparados neste mesmo frame)
         // sai antes do DieTrigger — senão ele tira o herói do die no frame seguinte via AnyState
