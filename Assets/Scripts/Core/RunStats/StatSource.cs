@@ -1,0 +1,32 @@
+// Resumo final da run (feedback alpha 0.3): etiqueta de "quem causou" o dano/cura que está acontecendo
+// agora — mesmo padrão do DamageTextFlags.Crit. Quem causa dano/cura liga a etiqueta em volta da chamada
+// (using StatSource.Push(...)); o RunStats lê StatSource.Current nos pontos centrais. Sem etiqueta = Outros.
+public static class StatSource
+{
+    public const string Other = "other";
+    public const string Pet = "pet";
+    public const string Clone = "clone";
+    public const string Perk = "perk";
+    public const string Base = "base";
+    public const string Regen = "regen";
+    public const string Pickup = "pickup";
+
+    public static string Skill(int slot) => "skill:" + slot;
+    public static string Card(string cardId) => "card:" + cardId;
+    public static string Dot(StatusEffectType type) => "dot:" + type;
+    public static string Shop(string stat) => "shop:" + stat;
+    public static string Enemy(string name) => "enemy:" + name;
+
+    public static string Current { get; private set; }
+
+    public static Scope Push(string id) => new Scope(id);
+
+    public static void ResetCurrent() => Current = null;
+
+    public readonly struct Scope : System.IDisposable
+    {
+        private readonly string previous;
+        public Scope(string id) { previous = Current; Current = id; }
+        public void Dispose() => Current = previous;
+    }
+}

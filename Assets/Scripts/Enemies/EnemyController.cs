@@ -1448,7 +1448,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // Trophy Hunter: boss marcado toma mais de TODO dano (direto, área, DoT).
         if (isBoss && EnemyMarkDisplay.Has(this, EnemyMark.Trophy)) amount *= 1f + RunSettings.Current.trophyMarkDamageTaken;
 
+        float healthBeforeHit = stats.health;
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
+        RunStats.AddDealt(StatSource.Current, healthBeforeHit - stats.health, DamageTextFlags.Crit); // resumo da run: vida realmente tirada
         OnHealthChanged?.Invoke(stats.health, stats.maxHealth);
         // Dano que não é acerto direto (DoT, área, terremoto, explosão): cartas que reagem a qualquer dano.
         if (!HeroDamage.InDirectHit && amount > 0f && !HealthSystem.IsDead(stats.health)) OnDamagedByEffect?.Invoke(this);

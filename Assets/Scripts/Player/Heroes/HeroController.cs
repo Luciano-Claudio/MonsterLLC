@@ -1594,6 +1594,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
         // Mostra só o que realmente curou — evita "+50" quando faltava 3 de vida.
         float actualHealed = stats.health - healthBefore;
+        RunStats.AddHeal(StatSource.Current, actualHealed, amount - actualHealed); // resumo da run: cura por fonte + desperdiçada
         if (showFloatingText && actualHealed > 0f) GameEvents.HealReceived(GetFloatingTextSpawnPosition(), actualHealed);
         return actualHealed;
     }

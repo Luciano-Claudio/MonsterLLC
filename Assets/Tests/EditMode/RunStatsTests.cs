@@ -1,0 +1,75 @@
+using NUnit.Framework;
+
+public class RunStatsTests
+{
+    [SetUp] public void SetUp() { RunStats.Reset(); StatSource.ResetCurrent(); }
+    [TearDown] public void TearDown() { RunStats.Reset(); StatSource.ResetCurrent(); }
+
+    [Test]
+    public void Push_Nested_RestoresPrevious()
+    {
+        using (StatSource.Push("card:a"))
+        {
+            using (StatSource.Push("pet")) Assert.AreEqual("pet", StatSource.Current);
+            Assert.AreEqual("card:a", StatSource.Current);
+        }
+        Assert.IsNull(StatSource.Current);
+    }
+
+    [Test]
+    public void Push_Exception_RestoresPrevious()
+    {
+        try { using (StatSource.Push("card:a")) throw new System.Exception("x"); } catch { }
+        Assert.IsNull(StatSource.Current);
+    }
+
+    [Test]
+    public void AddDealt_AccumulatesHitsCritsBiggest()
+    {
+        RunStats.AddDealt("skill:0", 10f, crit: false);
+        RunStats.AddDealt("skill:0", 30f, crit: true);
+        var t = RunStats.Dealt["skill:0"];
+        Assert.AreEqual(40.0, t.Amount, 0.001);
+        Assert.AreEqual(2, t.Hits);
+        Assert.AreEqual(1, t.Crits);
+        Assert.AreEqual(30f, t.Biggest);
+        Assert.AreEqual(30f, RunStats.BiggestHit);
+        Assert.AreEqual("skill:0", RunStats.BiggestHitSource);
+    }
+
+    [Test]
+    public void NullSource_CountsAsOther()
+    {
+        RunStats.AddDealt(null, 5f, false);
+        RunStats.AddHeal(null, 3f, 1f);
+        Assert.AreEqual(5.0, RunStats.Dealt[StatSource.Other].Amount, 0.001);
+        Assert.AreEqual(3.0, RunStats.Healed[StatSource.Other].Amount, 0.001);
+        Assert.AreEqual(1.0, RunStats.HealWasted, 0.001);
+    }
+
+    [Test]
+    public void Taken_TracksHitsBiggestAndTopAttacker()
+    {
+        RunStats.AddTaken("enemy:Orc", 4f);
+        RunStats.AddTaken("enemy:Orc", 4f);
+        RunStats.AddTaken("enemy:Bat", 6f);
+        Assert.AreEqual(14.0, RunStats.TakenTotal, 0.001);
+        Assert.AreEqual(3, RunStats.HitsTaken);
+        Assert.AreEqual(6f, RunStats.BiggestTaken);
+        Assert.AreEqual("enemy:Orc", RunStats.TopAttacker);
+    }
+
+    [Test]
+    public void Reset_ClearsEverything()
+    {
+        RunStats.AddDealt("pet", 5f, false);
+        RunStats.AddAvoided("perk", 2f);
+        RunStats.AddKill(miniBoss: false, boss: true);
+        RunStats.Reset();
+        Assert.AreEqual(0, RunStats.Dealt.Count);
+        Assert.AreEqual(0, RunStats.Avoided.Count);
+        Assert.AreEqual(0, RunStats.Kills);
+        Assert.AreEqual(0, RunStats.Bosses);
+        Assert.AreEqual(0f, RunStats.BiggestHit);
+    }
+}
