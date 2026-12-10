@@ -4,6 +4,62 @@
 // muda de idioma pra idioma).
 public static class UiStrings
 {
+    // Resumo final da run (feedback alpha 0.3)
+    public static readonly LocString SummaryTabSummary = new("ui.summary.tab.summary", "Summary");
+    public static readonly LocString SummaryTabDamage = new("ui.summary.tab.damage", "Damage");
+    public static readonly LocString SummaryTabDefense = new("ui.summary.tab.defense", "Defense");
+    public static readonly LocString SummaryTabHealing = new("ui.summary.tab.healing", "Healing");
+    public static readonly LocString SummaryTabHealth = new("ui.summary.tab.health", "Health");
+    public static readonly LocString SummaryTabBuild = new("ui.summary.tab.build", "Build");
+    public static readonly LocString SummaryHero = new("ui.summary.hero", "Hero");
+    public static readonly LocString SummaryMap = new("ui.summary.map", "Map");
+    public static readonly LocString SummaryLevel = new("ui.summary.level", "Level");
+    public static readonly LocString SummaryTimeLabel = new("ui.summary.time_label", "Time");
+    public static readonly LocString SummaryGold = new("ui.summary.gold", "Gold earned");
+    public static readonly LocString SummaryKills = new("ui.summary.kills", "Monsters killed");
+    public static readonly LocString SummaryMiniBosses = new("ui.summary.mini_bosses", "Mini-bosses killed");
+    public static readonly LocString SummaryBossesKilled = new("ui.summary.bosses_killed", "Bosses killed");
+    public static readonly LocString SummaryTotalDamage = new("ui.summary.total_damage", "Total damage");
+    public static readonly LocString SummaryDps = new("ui.summary.dps", "Damage per second");
+    public static readonly LocString SummaryBiggestHit = new("ui.summary.biggest_hit", "Biggest hit");
+    public static readonly LocString SummaryCrits = new("ui.summary.crits", "Critical hits");
+    public static readonly LocString SummaryDamageTaken = new("ui.summary.damage_taken", "Damage taken");
+    public static readonly LocString SummaryHitsTaken = new("ui.summary.hits_taken", "Hits taken");
+    public static readonly LocString SummaryBiggestTaken = new("ui.summary.biggest_taken", "Biggest hit taken");
+    public static readonly LocString SummaryTopAttacker = new("ui.summary.top_attacker", "Hurt you the most");
+    public static readonly LocString SummaryAvoided = new("ui.summary.avoided", "Damage prevented");
+    public static readonly LocString SummaryHealed = new("ui.summary.healed", "Total healed");
+    public static readonly LocString SummaryWasted = new("ui.summary.wasted", "Wasted healing");
+    public static readonly LocString SummaryBaseHealth = new("ui.summary.base_health", "Base health");
+    public static readonly LocString SummaryFinalHealth = new("ui.summary.final_health", "Final max health");
+    public static readonly LocString SummaryEscapes = new("ui.summary.escapes", "Escaped death");
+    public static readonly LocString SummaryChests = new("ui.summary.chests", "Chests opened");
+    public static readonly LocString SummaryVendors = new("ui.summary.vendors", "Vendors visited");
+    public static readonly LocString SummaryRerolls = new("ui.summary.rerolls", "Rerolls used");
+    public static readonly LocString SummaryCardsPicked = new("ui.summary.cards_picked", "Cards picked");
+    public static readonly LocString SummaryItems = new("ui.summary.items", "Items");
+    public static readonly LocString SummaryUpgrades = new("ui.summary.upgrades", "Upgrades");
+    public static readonly LocString SummaryStats = new("ui.summary.stats", "Stats");
+    public static readonly LocString SummaryCardLine = new("ui.summary.card_line", "Lv {0} · minute {1}");
+    public static readonly LocString SummaryEmpty = new("ui.summary.empty", "Nothing here this run");
+    public static readonly LocString SummaryOther = new("ui.summary.other", "Other");
+    public static readonly LocString SummaryBase = new("ui.summary.base", "Base");
+    public static readonly LocString SummaryRegen = new("ui.summary.regen", "Regeneration");
+    public static readonly LocString SummaryPickup = new("ui.summary.pickup", "Meat");
+    public static readonly LocString SummaryPerks = new("ui.summary.perks", "Perks");
+    public static readonly LocString SummaryPet = new("ui.summary.pet", "Pet");
+    public static readonly LocString SummaryClone = new("ui.summary.clone", "Clone");
+    public static readonly LocString SummaryShop = new("ui.summary.shop", "Shop");
+    public static readonly LocString SummaryShopArmor = new("ui.summary.shop_armor", "Armor (shop)");
+    public static readonly LocString SummaryShopHealth = new("ui.summary.shop_health", "Health (shop)");
+    public static readonly LocString SummaryShopRevival = new("ui.summary.shop_revival", "Revival (shop)");
+    public static readonly LocString SummaryMeteors = new("ui.summary.meteors", "Meteor shower");
+    public static readonly LocString SummaryDotFire = new("ui.summary.dot.fire", "Burn");
+    public static readonly LocString SummaryDotBleeding = new("ui.summary.dot.bleeding", "Bleed");
+    public static readonly LocString SummaryDotPoison = new("ui.summary.dot.poison", "Poison");
+    public static readonly LocString SummaryDotShock = new("ui.summary.dot.shock", "Shock");
+    public static readonly LocString SummaryDotSickness = new("ui.summary.dot.sickness", "Sickness");
+    public static readonly LocString SummaryDotNature = new("ui.summary.dot.nature", "Nature");
     // Cartas
     // Tooltips das skills do HUD (feedback alpha 0.3).
     public static readonly LocString SkillDamage = new("ui.skill.damage", "Damage");

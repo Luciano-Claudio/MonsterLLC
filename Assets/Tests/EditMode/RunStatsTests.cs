@@ -112,4 +112,21 @@ public class RunStatsTests
         RunStats.Reset();
         Assert.AreEqual(0, RunStats.CardPicks.Count);
     }
+
+    private static string Name(string id) =>
+        StatSourceNames.Label(id, ls => ls.English, slot => "Skill" + slot, cardId => cardId == "iron" ? "Iron Plate" : null);
+
+    [Test]
+    public void Label_KnownAndUnknownIds()
+    {
+        Assert.AreEqual("Other", Name(StatSource.Other));
+        Assert.AreEqual("Other", Name(null));
+        Assert.AreEqual("Other", Name("weird:thing"));
+        Assert.AreEqual(UiStrings.SummaryRegen.English, Name(StatSource.Regen));
+        Assert.AreEqual("Skill1", Name(StatSource.Skill(1)));
+        Assert.AreEqual("Iron Plate", Name(StatSource.Card("iron")));
+        Assert.AreEqual("Other", Name(StatSource.Card("gone")), "carta sem título = Outros");
+        Assert.AreEqual(UiStrings.SummaryDotPoison.English, Name(StatSource.Dot(StatusEffectType.Poison)));
+        Assert.AreEqual("Goblin Sapper", Name(StatSource.Enemy("Goblin_Sapper")));
+    }
 }
