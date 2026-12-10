@@ -530,10 +530,24 @@ public class Mage : HeroController, ICloneHero
         float explosionRadius = fireballExplosionRadius * ultimateSizeMultiplier * ultimateAreaCard;
         float groundedRadius = fireballGroundedRadius * ultimateSizeMultiplier * ultimateAreaCard;
 
+        bool trindade = self && trindadeFlamejanteEnabled && ultimateUseCount % 3 == 0;
+
+        // Ultimate em Leque (carta, 2026-12-10): +1 bola por nível, 15° entre elas, todas com dano cheio. Na
+        // vez da Trindade, as 2 extras dela entram no mesmo leque. Só a bola do meio deixa a trilha.
+        int fanExtra = Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+        if (fanExtra > 0)
+        {
+            var offsets = UltimateCardRules.FanOffsets(1 + fanExtra + (trindade ? 2 : 0), UltimateCardRules.MageFanSpacing);
+            for (int i = 0; i < offsets.Length; i++)
+                SpawnUltimateFireball(origin, RotateDirection(aim, offsets[i]),
+                    impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: self && i == offsets.Length / 2);
+            return;
+        }
+
         // Cima #30 "Trindade Flamejante" — a cada 3 usos da Ultimate (nunca reseta por dia),
         // sai 1 projétil extra pra cada lado (ângulos próximos), TODOS com dano cheio (nenhuma
         // divisão entre eles — "full damage" na descrição do perk).
-        if (self && trindadeFlamejanteEnabled && ultimateUseCount % 3 == 0)
+        if (trindade)
         {
             SpawnUltimateFireball(origin, RotateDirection(aim, -TrindadeFlamejanteSpreadAngleDegrees),
                 impactDamage, trailDamagePerTick, fireStatusDamagePerSecond, explosionRadius, groundedRadius, trackForTrail: false);

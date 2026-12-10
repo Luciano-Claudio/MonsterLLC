@@ -560,6 +560,15 @@ public class Ranger : HeroController, ICloneHero
         float bleedDamagePerSecond = stats.damage * bleedDamageMultiplier * shiftMultiplier
             * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage); // etapa 4 — DOT segue o ataque inicial
 
+        // Ultimate em Leque (carta, 2026-12-10): +1 faca por direção por nível, 10° entre elas.
+        int fanExtra = Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+        if (fanExtra > 0)
+        {
+            foreach (float offset in UltimateCardRules.FanOffsets((chuvaDeLaminasEnabled ? 2 : 1) + fanExtra, UltimateCardRules.RangerFanSpacing))
+                LaunchKnife(origin, RotateDirection(dir, offset), flightDamage, groundedDamage, bleedDamagePerSecond);
+            return;
+        }
+
         if (chuvaDeLaminasEnabled)
         {
             // #30 "Chuva de Lâminas" — 2 facas por lançamento, pequeno desvio angular entre
