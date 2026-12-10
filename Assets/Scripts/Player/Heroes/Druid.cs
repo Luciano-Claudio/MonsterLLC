@@ -228,6 +228,7 @@ public class Druid : HeroController
 
         if (isHeadbuttCharging) UpdateHeadbuttCharge();
         UpdateRoar();
+        UpdateSacredGrove();
     }
 
     protected override void OnEnable()
@@ -336,6 +337,14 @@ public class Druid : HeroController
             Vector2.Distance(transform.position, a.transform.position)
                 .CompareTo(Vector2.Distance(transform.position, b.transform.position)));
 
+        // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
+        SpawnVinesOn(enemies, DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
+            PermanentBonuses.DruidNatureLevel, isFeral));
+    }
+
+    // Vinhas nos `count` primeiros alvos (já ordenados por distância). Usado pelo primário e pelo Bosque Sagrado.
+    private void SpawnVinesOn(List<EnemyController> enemies, int count)
+    {
         // Compartilhado entre TODAS as vinhas nascidas nesta ativação — cada vinha continua
         // podendo acertar mais de um monstro sozinha (GDD, se estiverem muito próximos), mas
         // nenhum monstro pode ser atingido por 2 vinhas DIFERENTES: sem isso, monstros
@@ -344,9 +353,7 @@ public class Druid : HeroController
         // depender de timing (2 vinhas podem disparar no mesmo frame).
         var hitThisActivation = new HashSet<EnemyController>();
 
-        // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
-        int count = Mathf.Min(DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
-            PermanentBonuses.DruidNatureLevel, isFeral), enemies.Count);
+        count = Mathf.Min(count, enemies.Count);
         float vineDamage = PrimaryHitDamage;
         if (count > 0) Sfx.Play(SoundId.DruidVine);
         for (int i = 0; i < count; i++)
@@ -513,6 +520,26 @@ public class Druid : HeroController
         roarRemaining = roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Roar (controller do urso)
         RoarPullAndStun();
+    }
+
+    // Bosque Sagrado (carta da Floresta, 2026-12-10): parado 2 s → vinhas a cada 3 s nos monstros mais perto.
+    private Vector2 groveLastPosition;
+    private float groveStill, groveSincePulse;
+    private readonly List<EnemyController> groveTargets = new(64);
+
+    private void UpdateSacredGrove()
+    {
+        int vines = SacredGroveRules.VinesPerPulse(Cards.Level(CardAbility.None, CardStat.SacredGrove));
+        Vector2 now = transform.position;
+        bool moved = (now - groveLastPosition).sqrMagnitude > 0.0001f;
+        groveLastPosition = now;
+        if (vines == 0 || isFeral || isOwlForm || moved) { groveStill = 0f; groveSincePulse = 0f; return; }
+        groveStill += Time.deltaTime;
+        if (!SacredGroveRules.ShouldPulse(groveStill, ref groveSincePulse, Time.deltaTime)) return;
+        CardEffectsUtil.Nearby(now, SacredGroveRules.Radius, null, groveTargets);
+        groveTargets.RemoveAll(e => e == null || e.IsDead);
+        groveTargets.Sort((a, b) => (now - (Vector2)a.transform.position).sqrMagnitude.CompareTo((now - (Vector2)b.transform.position).sqrMagnitude));
+        SpawnVinesOn(groveTargets, vines);
     }
 
     // 2026-12-10 (usuário): o Feral estava fraco — o Rugido sempre puxa os monstros num raio de 6 até perto do urso

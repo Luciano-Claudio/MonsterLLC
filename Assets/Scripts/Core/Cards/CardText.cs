@@ -16,6 +16,7 @@ public static class CardText
         if (d.stat == CardStat.Avatar) return $"{AvatarRules.Duration(currentLevel + 1):0}"; // segundos do próximo nível
         if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Radius(currentLevel + 1):0}"; // raio do próximo nível
         if (d.stat == CardStat.FlameTrail) return Percent(FlameTrailRules.Dps(currentLevel + 1));
+        if (d.stat == CardStat.SacredGrove) return $"{SacredGroveRules.VinesPerPulse(currentLevel + 1)}";
         if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}";
         return Percent(d.Multiplicative ? d.valuePerLevel - 1f : d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f));
     }
@@ -31,6 +32,7 @@ public static class CardText
         if (d.stat == CardStat.Avatar) return $"{AvatarRules.Duration(level):0}";
         if (d.stat == CardStat.AbyssPull) return $"{AbyssRules.Radius(level):0}";
         if (d.stat == CardStat.FlameTrail) return Percent(FlameTrailRules.Dps(level));
+        if (d.stat == CardStat.SacredGrove) return $"{SacredGroveRules.VinesPerPulse(level)}";
         if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";
         return Percent(d.Multiplicative ? Mathf.Pow(d.valuePerLevel, level) - 1f : d.baseValue + d.valuePerLevel * level);
     }
