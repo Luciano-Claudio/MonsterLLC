@@ -45,6 +45,7 @@ public class RoguePulseArea : MonoBehaviour
 
         gameObject.SetActive(true);
         if (triggerCollider != null) triggerCollider.enabled = true;
+        Sfx.Play(SoundId.RoguePulse); // sistema de som (provisório)
         if (animator != null) animator.Play("Cycle");
 
         // Pega de graça quem já está em cima no instante exato da ativação — ligar o collider

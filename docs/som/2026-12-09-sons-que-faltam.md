@@ -190,3 +190,12 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `DruidHeadbutt` | Cabeçada acerta | `16bit/Kick-Impact` (3) |
 | `DruidLeaves` | Folhas venenosas na tela (Ultimate da Floresta) | `ogg/magic_curse_01–03` |
 | `DruidTransform` | vira urso / volta a humano | `16bit/Spell-Spiral` |
+
+## Rogue (ativação, 2026-12-10) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `RoguePulse` | o pulso liga (primário do Bloodletter, Ultimate do Bombardier, pulso do clone) | `16bit/Arcane-Pulse` (3) |
+| `RogueBombThrow` | arremesso (1x por clique, mesmo com o leque de bombas) | `ogg/arrow_whoosh_01–02` |
+| `RogueBombExplode` | cada bomba explode (filhas e estilhaços também; limite de 3 vozes) | `16bit/Bitcrushed-Boom` (3) |
+| `RogueRoll` | Cambalhota (Shift) | `16bit/Dash-Start` (3) |

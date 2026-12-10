@@ -28,6 +28,8 @@ public enum SoundId
     PetVanish, PetBloodAttack,
     // Druid (ativação, 2026-12-09)
     DruidVine, DruidClaw, DruidOwl, DruidRoar, DruidHeadbutt, DruidLeaves, DruidTransform,
+    // Rogue (ativação, 2026-12-10)
+    RoguePulse, RogueBombThrow, RogueBombExplode, RogueRoll,
 }
 
 public enum SoundCategory { Sfx, Ui }

@@ -286,6 +286,7 @@ public class Rogue : HeroController, ICloneHero
     {
         if (bombPrefab == null) return;
         if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
+        Sfx.Play(SoundId.RogueBombThrow); // 1x por arremesso (provisório)
         if (!asPrimary)
         {
             // Ultimate do Bloodletter (tag UltProjectile): itens Leque (+1 bomba por nível, 15°) e
@@ -379,6 +380,7 @@ public class Rogue : HeroController, ICloneHero
             animator.SetFloat("RollAimY", pose.y);
         }
 
+        Sfx.Play(SoundId.RogueRoll); // sistema de som (provisório)
         AnimatorTrigger("RollTrigger");
     }
 
