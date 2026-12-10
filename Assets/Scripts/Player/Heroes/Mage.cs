@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Mage : HeroController
+public class Mage : HeroController, ICloneRangedAttack
 {
     // Ataque primário (GDD Seção 17.3) — GameObject filho, sempre girando pra acompanhar a
     // mira em tempo real (gira aqui no Update(), não dentro do próprio filho), dispara sua
@@ -294,6 +294,39 @@ public class Mage : HeroController
             immolation ? fireStatusDpsGetter : null, fireballFireStatusDuration);
         BeginFlameCycle(first: true);
         ApplyPrimaryCastPerks();
+    }
+
+    // Clone (carta): uma cópia da chama do primário na frente do clone, virada para o alvo, faz 1 ciclo
+    // (1 animação) e some. Mesmo dano por tick do Mage; não conta como ataque primário para as cartas.
+    public void CloneRangedAttack(PetController clone, EnemyController target) =>
+        CloneFlameBurst(clone.transform.position, ((Vector2)(target.transform.position - clone.transform.position)).normalized);
+
+    public void CloneFlameBurst(Vector2 origin, Vector2 dir)
+    {
+        if (attackHitbox == null || dir == Vector2.zero) return;
+        float scale = Mathf.Abs(transform.lossyScale.x);
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
+        var copy = Instantiate(attackHitbox, origin + dir * attackHitbox.transform.localPosition.y * scale,
+            Quaternion.Euler(0f, 0f, angle), HeroController.HerosContainer);
+        // A cópia herda o FireLight do original e ganha outro no Awake — fica só o novo (último).
+        var lights = copy.GetComponentsInChildren<FireLight>(true);
+        for (int i = 0; i < lights.Length - 1; i++) Destroy(lights[i].gameObject);
+        copy.transform.localScale = Vector3.one * scale * attackHitboxSizeMultiplier * HeroController.Cards.Get(CardAbility.Primary, CardStat.Area);
+        copy.TickHitWeight = 1f / PrimaryDuration.PiecesPerCycle;
+        copy.StartFire(RollFireTickDamage, ActionSpeedMultiplier, immolation ? PrimaryFireStatusDps : null, fireballFireStatusDuration);
+        float frame = FlameCycleSeconds / PrimaryDuration.CycleFrames;
+        float damageEnd = (PrimaryDuration.DamageStartFrame(true) + PrimaryDuration.DamageFrames(true, true)) * frame;
+        copy.BeginCycle(PrimaryDuration.DamageStartFrame(true) * frame, PrimaryDuration.DamageFrames(true, true) * frame);
+        StartCoroutine(EndCloneFlame(copy, damageEnd, PrimaryDuration.FireEndFrames * frame));
+    }
+
+    private System.Collections.IEnumerator EndCloneFlame(MageAttackHitbox copy, float damageEnd, float fireEnd)
+    {
+        yield return new WaitForSeconds(damageEnd);
+        if (copy == null) yield break;
+        copy.EndFire(fireEnd);
+        yield return new WaitForSeconds(fireEnd + 0.1f);
+        if (copy != null) Destroy(copy.gameObject);
     }
 
     // Parte de dano desta animação (fire_continuous) dividida em 3 pedaços — ver PrimaryDuration.

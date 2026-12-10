@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 4441572447827230338}
   - component: {fileID: 31999334496452101}
   - component: {fileID: 6513636692775414178}
+  - component: {fileID: 3113819056705380868}
   m_Layer: 8
   m_Name: Ranger
   m_TagString: Player
@@ -554,6 +555,22 @@ MonoBehaviour:
   - {fileID: 8717038223561627145}
   - {fileID: 5824405296889262351}
   - {fileID: 7385219714613666682}
+--- !u!114 &3113819056705380868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3145937769630261157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 7600000000000001, guid: eba831c0632add7499e1ad83f74c337c, type: 3}
+  clonePrefabFeral: {fileID: 0}
+  spawnDistance: 1.2
 --- !u!1 &4017600443309210336
 GameObject:
   m_ObjectHideFlags: 0

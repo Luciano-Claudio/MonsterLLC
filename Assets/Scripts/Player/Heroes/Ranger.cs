@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Ranger : HeroController
+public class Ranger : HeroController, ICloneRangedAttack
 {
     [SerializeField] private GameObject arrowPrefab;
     [SerializeField] private int arrowCount = 1; // 🔢 teto de 15, +1 por tier de arma — hook de Tier real chega na Sprint 33
@@ -437,12 +437,9 @@ public class Ranger : HeroController
         // 17.2 original foi revertido. Cada flecha agora carrega o dano CHEIO do golpe como
         // sua própria reserva de perfuração, não mais uma fração. Esquerda "Dano" (#1-5) +
         // #26 + Central entram todos aqui, mesma fórmula do Barbarian.
-        float reservePerArrow = stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f)
-            * (1f + stealthBonus) * guaranteedCritMultiplier * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
-            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
-        float arrowBleedPerSecond = stats.damage * bleedDamageMultiplier * GetShiftDamageDealtMultiplier()
-            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage); // etapa 4: congela o Shift e as cartas de dano
-        float arrowScale = HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardAttackSizeFactor * (1f + CardRunState.NextPrimaryArea); // etapa 4 + Colossus + Relentless Momentum
+        float reservePerArrow = ArrowReserve(stealthBonus, guaranteedCritMultiplier);
+        float arrowBleedPerSecond = ArrowBleedPerSecond();
+        float arrowScale = ArrowScale();
 
         int totalArrows = arrowCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount)) // etapa 4
             + PermanentBonuses.ExtraArrows; // loja permanente (Multishot)
@@ -460,6 +457,33 @@ public class Ranger : HeroController
                 boomerangArrowEnabled, infinitePierceEnabled);
         }
     }
+
+    // Dano/sangramento/tamanho de cada flecha do primário — o mesmo cálculo serve ao clone (FireCloneArrow).
+    private float ArrowReserve(float stealthBonus, float guaranteedCritMultiplier) =>
+        stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f)
+            * (1f + stealthBonus) * guaranteedCritMultiplier * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
+            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
+
+    private float ArrowBleedPerSecond() => stats.damage * bleedDamageMultiplier * GetShiftDamageDealtMultiplier()
+        * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage); // etapa 4: congela o Shift e as cartas de dano
+
+    private float ArrowScale() => HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardAttackSizeFactor
+        * (1f + CardRunState.NextPrimaryArea); // etapa 4 + Colossus + Relentless Momentum
+
+    // Clone (carta): 1 flecha com o mesmo dano do primário, sem os bônus de "primeiro disparo" da camuflagem.
+    public void FireCloneArrow(Vector2 origin, Vector2 dir)
+    {
+        Sfx.Play(SoundId.RangerShot);
+        var arrowObj = HeroProjectilePool.Spawn(arrowPrefab, origin, HeroController.HerosContainer);
+        float arrowScale = ArrowScale();
+        if (arrowScale != 1f) arrowObj.transform.localScale *= arrowScale;
+        arrowObj.GetComponent<RangerArrow>().Launch(dir, ArrowReserve(0f, 1f), arrowSpeed, arrowLifetime, arrowKnockbackForce,
+            distanceDamageBonusPercent, arrowBleedChancePercent, ArrowBleedPerSecond(), knifeBleedDuration,
+            boomerangArrowEnabled, infinitePierceEnabled);
+    }
+
+    public void CloneRangedAttack(PetController clone, EnemyController target) =>
+        FireCloneArrow(clone.transform.position, ((Vector2)(target.transform.position - clone.transform.position)).normalized);
 
     // Animation Event, no fim do clipe de ataque — só aqui o cooldown real começa a contar
     // (Seção 53 do GDD).

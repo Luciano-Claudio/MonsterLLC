@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Druid : HeroController
+public class Druid : HeroController, ICloneRangedAttack
 {
     // ---------- Ataque primário — vinhas (GDD Seção 17.4) ----------
     [Header("Ataque primário — vinhas")]
@@ -312,7 +312,22 @@ public class Druid : HeroController
         vineHitFired = true;
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário (as vinhas desta ativação)
 
-        var hits = Physics2D.OverlapCircleAll(transform.position, vineSearchRadius, enemyLayerMask);
+        var enemies = EnemiesNear(transform.position);
+
+        // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
+        SpawnVinesOn(enemies, DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
+            PermanentBonuses.DruidNatureLevel, isFeral));
+    }
+
+    // Clone (carta): o clone da forma Floresta solta as vinhas do primário nos monstros perto DELE.
+    public void CloneRangedAttack(PetController clone, EnemyController target) =>
+        SpawnVinesOn(EnemiesNear(clone.transform.position), DruidRules.VineCount(vineCount,
+            Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.DruidNatureLevel, false));
+
+    // Monstros vivos a até vineSearchRadius de `center`, do mais perto ao mais longe.
+    private List<EnemyController> EnemiesNear(Vector2 center)
+    {
+        var hits = Physics2D.OverlapCircleAll(center, vineSearchRadius, enemyLayerMask);
 
         // Não existe registro/enumerador de monstros no projeto (confirmado em EnemyController) —
         // busca própria. Cada EnemyController só entra 1x na lista, então "nunca repete um
@@ -334,12 +349,9 @@ public class Druid : HeroController
         }
 
         enemies.Sort((a, b) =>
-            Vector2.Distance(transform.position, a.transform.position)
-                .CompareTo(Vector2.Distance(transform.position, b.transform.position)));
-
-        // Ativação do Druid: + cartas de projétil + loja (Natureza, só na Floresta) — DruidRules.VineCount.
-        SpawnVinesOn(enemies, DruidRules.VineCount(vineCount, Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount),
-            PermanentBonuses.DruidNatureLevel, isFeral));
+            Vector2.Distance(center, a.transform.position)
+                .CompareTo(Vector2.Distance(center, b.transform.position)));
+        return enemies;
     }
 
     // Vinhas nos `count` primeiros alvos (já ordenados por distância). Usado pelo primário e pelo Bosque Sagrado.

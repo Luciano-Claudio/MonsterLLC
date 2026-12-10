@@ -23,6 +23,15 @@ public class CompanionRulesTests
     }
 
     [Test]
+    public void Clone_range_by_hero()
+    {
+        Assert.AreEqual(5f, CompanionRules.CloneRange("Ranger"));
+        Assert.AreEqual(2.5f, CompanionRules.CloneRange("Mage"));
+        Assert.AreEqual(6f, CompanionRules.CloneRange("DruidForest"));
+        Assert.AreEqual(0f, CompanionRules.CloneRange("Barbarian"));
+    }
+
+    [Test]
     public void Lifetime_ends_companion()
     {
         Assert.IsFalse(CompanionRules.Expired(lifetime: 0f, elapsed: 999f), "0 = para sempre");

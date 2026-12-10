@@ -79,6 +79,7 @@ GameObject:
   - component: {fileID: 6375903834917578240}
   - component: {fileID: 8048400557567247715}
   - component: {fileID: 243817099241737393}
+  - component: {fileID: 3885117482304146455}
   m_Layer: 8
   m_Name: Mage
   m_TagString: Player
@@ -391,6 +392,22 @@ MonoBehaviour:
   - {fileID: 3519522145444653551}
   - {fileID: 720630118097561592}
   - {fileID: 7030451572862307673}
+--- !u!114 &3885117482304146455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4385074858891067883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 7600000000000001, guid: 757bab81ee152644da4cfad30dd7c362, type: 3}
+  clonePrefabFeral: {fileID: 0}
+  spawnDistance: 1.2
 --- !u!1 &4817782963491996284
 GameObject:
   m_ObjectHideFlags: 0

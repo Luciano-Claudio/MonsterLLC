@@ -15,6 +15,15 @@ public static class CompanionRules
 
     public static float CloneCooldown(int level) => level <= 0 ? 0f : 45f - 5f * Mathf.Min(level, 5);
 
+    // Alcance do clone de quem ataca de longe (para e dispara RangedAttack); 0 = golpe de contato.
+    public static float CloneRange(string heroId) => heroId switch
+    {
+        "Ranger" => 5f,
+        "Mage" => 2.5f,
+        "DruidForest" => 6f,
+        _ => 0f,
+    };
+
     // Tempo de vida do companheiro: 0 = para sempre (pets normais e armas).
     public static bool Expired(float lifetime, float elapsed) => lifetime > 0f && elapsed >= lifetime;
 }
