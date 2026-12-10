@@ -366,6 +366,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // isUsingSecondaryAbility já usava pro Shift. Herói com fase "during" que libera isAttacking
     // no meio (ex.: Rogue) mantém isAttackResolving true até o fim de VERDADE, não até o meio.
     protected bool isAttackResolving;
+    // A ação em andamento (isAttacking) é o primário? O Shift só corta o primário (AttackWalkSwap.ShiftAllowed).
+    private bool actionIsPrimary;
     private bool wasAttackResolving; // detecta a transição true -> false no Update(), ver comentário lá
 
     // D9.1 (Atacar andando, Seção 1.1 da Deadline 9) — o herói anda durante o ataque primário.
@@ -1268,6 +1270,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (!(AttackWalkSwap.CanStartPrimary(isAttacking, isAttackResolving, isTrapped) && ShouldConsumeCooldownOnAttack() && (IsAttackCooldownBypassed() || attackCooldown.IsReady)))
             return false;
 
+        actionIsPrimary = true;
         isAttackResolving = true;
         PrimaryAttack();
         return true;
@@ -1303,6 +1306,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
         UltimateFromAuto = !AutoPlayRules.ReadsPlayerAim(source);
+        actionIsPrimary = false;
         UseUltimate();
         GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         stats.energy = 0f;
@@ -1317,6 +1321,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (isDead || isTrapped || isAttacking || IsUltimateActive || !CanUseUltimate()) return false;
         ApplyAim(AutoPlayUltimateAim());
         UltimateFromAuto = true;
+        actionIsPrimary = false;
         UseUltimate();
         GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         return true;
@@ -1336,10 +1341,12 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // a releitura forçada vira no-op silencioso e a habilidade acaba usando a mira
         // CONGELADA da ação anterior (podia estar longe da mira real, ex.: o "micro-teleport"
         // do Mage e a pose errada no teleport_end — causa raiz encontrada em produção).
-        if (isAttacking) return;
+        // Feedback alpha 0.3: o primário é cortado (ver CutPrimaryForShift); Ultimate/outras ações seguem travando.
+        if (!AttackWalkSwap.ShiftAllowed(isAttacking, actionIsPrimary)) return;
         // Só checa (IsReady), não consome mais aqui — o timer é armado depois, no Update(),
         // quando a habilidade termina de verdade (ver comentário lá e em AttackCooldown.Start()).
         if (!secondaryAbilityCooldown.IsReady) return;
+        if (isAttacking) CutPrimaryForShift();
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
         ShiftSource = source;
@@ -1348,6 +1355,19 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         OnShiftUsed?.Invoke(this); // catálogo de cartas
         UseSecondaryAbility();
     }
+
+    // Shift no meio do ataque básico: corta o primário do mesmo jeito que a Prisão corta (cada herói já trata
+    // isAttacking zerado por fora) — o cooldown do primário começa já, e a animação do Shift entra pelo Any State.
+    private void CutPrimaryForShift()
+    {
+        isAttacking = false;
+        actionIsPrimary = false;
+        if (AttackWalkSwap.ClearsResolvingOnTrap(PrimaryKeepsRunningWhenTrapped)) isAttackResolving = false;
+        OnPrimaryCutByShift();
+    }
+
+    // Herói com estado próprio no meio do primário (hitbox, fogo...) limpa aqui.
+    protected virtual void OnPrimaryCutByShift() { }
 
     // Chamado pelo sistema de Efeitos Nocivos quando uma Prisão (ex.: teia da Spider Queen,
     // via Efeito Ice — ver Update()) começa/termina no herói — GDD Seção 33. Interrompe

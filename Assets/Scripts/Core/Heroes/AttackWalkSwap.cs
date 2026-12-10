@@ -37,6 +37,10 @@ public static class AttackWalkSwap
     public static bool CanStartPrimary(bool isAttacking, bool isAttackResolving, bool trapped) =>
         !isAttacking && !isAttackResolving && !trapped;
 
+    // Feedback alpha 0.3 (2026-12-10, "o tp do Mage não sai durante o ataque básico"): o Shift corta o primário em
+    // qualquer herói; durante a Ultimate (ou outra ação) continua esperando.
+    public static bool ShiftAllowed(bool isAttacking, bool actionIsPrimary) => !isAttacking || actionIsPrimary;
+
     // Movimento do herói: andando (estado "Walk") ou num estado de ataque andável — e NUNCA
     // preso. Revisão final do D9.1: controller sem estado Trapped (urso do Druid, Paladin)
     // deixava o herói em "Walk" durante a Prisão e ele andava livre.

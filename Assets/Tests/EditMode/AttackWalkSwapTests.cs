@@ -157,4 +157,9 @@ public class AttackWalkSwapTests
     {
         Assert.AreEqual(0.4f, AttackWalkSwap.ContinueTime(0.4f, false), 0.0001f);
     }
+
+    // Feedback alpha 0.3 (2026-12-10): o Shift corta o ataque básico em qualquer herói; a Ultimate continua travando.
+    [Test] public void Shift_is_free_when_no_action_runs() => Assert.IsTrue(AttackWalkSwap.ShiftAllowed(isAttacking: false, actionIsPrimary: false));
+    [Test] public void Shift_cuts_the_primary() => Assert.IsTrue(AttackWalkSwap.ShiftAllowed(isAttacking: true, actionIsPrimary: true));
+    [Test] public void Shift_waits_for_the_ultimate() => Assert.IsFalse(AttackWalkSwap.ShiftAllowed(isAttacking: true, actionIsPrimary: false));
 }
