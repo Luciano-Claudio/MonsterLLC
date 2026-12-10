@@ -34,7 +34,7 @@ duas listas:
 
 | Herói | O que deveria brilhar (proposta) |
 |---|---|
-| Rogue | A explosão da bomba **já tem** clarão (`RogueBomb`). Falta só a luzinha do pavio no voo, se fizer sentido. |
+| Rogue | **Feito (2026-12-10):** clarão na explosão e luzinha do pavio no voo (`FireLight` raio 1,2, intensidade 0,2). |
 | Gunslinger | Clarão curto no cano a cada tiro e no impacto (`impactVfxPrefab`). |
 | Paladin | Martelo com luz quente fraca no voo; clarão `HotWhite` no impacto. |
 | Cleric | Projétil com luz clara; clarão suave nas curas. |
@@ -65,6 +65,7 @@ duas listas:
   - saída e chegada do dash do Assassin;
   - rachadura do Druid;
   - pouso do martelo do Paladin.
+  - **feito (2026-12-10):** saída da Cambalhota do Rogue.
 - **Rastro nos projéteis (`PixelTrail`):** hoje está em `HeroProjectile` (flecha), `MageFireball` e
   `MageTeleportProjectile`. Faltam:
 
@@ -74,7 +75,7 @@ duas listas:
   | `BloodMageProjectile` | vermelho-sangue, com gravidade leve (pinga) |
   | `ClericProjectile` | branco-dourado |
   | `PaladinHammer` | dourado |
-  | `RogueBomb` | fagulha do pavio (laranja, gravidade positiva) |
+  | `RogueBomb` | **feito (2026-12-10):** fagulha do pavio (laranja, caindo) |
   | Gunslinger | o tiro é instantâneo (impacto direto): talvez só um risco de 1 quadro, não rastro |
 
 ## Etapa 5 — Suco do combate
@@ -133,10 +134,9 @@ Ao criar as especializações de cada herói, conferir as tags que as cartas ped
 
 - **`UltProjectile`** (2026-12-10) — Ultimate que solta projétil. É ela que libera os itens **Ultimate em Leque** e
   **Ultimate Estilhaçada**. Hoje: Barbarian, Ranger e Mage (todas as especializações).
-  - **Rogue:** a Ultimate é a bomba (`RogueBomb`), então entra. **Detalhe pendente (usuário, 2026-12-10):** a
-    especialização **Bombardeiro** vai trocar a Ultimate pelo ataque primário. Decidir com o usuário, na hora de criar o
-    Rogue, se a bomba (agora no primário) e a nova Ultimate dessa especialização continuam com a tag, e ligar
-    Leque/Estilhaçada no lançador certo (`SetShatter` + `UltimateCardRules.FanOffsets`).
+  - **Rogue (resolvido, 2026-12-10):** só o **Bloodletter** tem `UltProjectile` (a Ultimate dele é a bomba, com
+    Leque e Estilhaçada ligados no `Rogue.LaunchBombs`). O **Bombardier** não: a bomba virou o primário (tag
+    `Projectile`, cartas de projétil) e a Ultimate dele é o pulso, que não solta projétil.
   - **Gunslinger:** a Ultimate é uma sequência de tiros hitscan (sem projétil voando), então **não** entra — a não ser
     que a Ultimate dele mude.
   - Assassin (forma sombria), Blood Mage (anel de choque), Cleric (Oração em área) e Paladin (espadas orbitando):

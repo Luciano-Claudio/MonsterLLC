@@ -381,6 +381,7 @@ public class Rogue : HeroController, ICloneHero
         }
 
         Sfx.Play(SoundId.RogueRoll); // sistema de som (provisório)
+        HeroActionFx.Cloud(transform.position); // polimento: poeira na saída da Cambalhota
         AnimatorTrigger("RollTrigger");
     }
 

@@ -50,7 +50,18 @@ public class RogueBomb : MonoBehaviour
 
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
-    private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+    private void Awake()
+    {
+        PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+        // Polimento (etapa 2): luzinha do pavio durante o voo — fraca e pequena (memória da tocha do Goblin:
+        // luz carregada forte vira borrão). A explosão já tem o clarão do pool.
+        fuseLight = FireLight.Attach(transform, 1.2f, 0.2f, LightFlashPool.Fire);
+        fuseLight.On = true;
+    }
+
+    private FireLight fuseLight;
+    // Polimento (etapa 4): fagulhas do pavio, laranja, caindo (gravidade positiva, como as brasas do Mage).
+    private readonly PixelTrail fuseSparks = new PixelTrail(new Color(1f, 0.6f, 0.2f), 0.04f, 0.3f, 3f);
 
     public void Launch(Vector2 dir, float bombDamage, LayerMask layerMask, float bombSpeed, float maxDistance, float bombExplosionRadius,
         CardAbility bombAbility, bool applyPoison, Volley bombVolley)
@@ -105,6 +116,7 @@ public class RogueBomb : MonoBehaviour
         float step = speed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
         distanceTraveled += step;
+        fuseSparks.Tick(transform.position, Time.deltaTime);
         if (distanceTraveled >= defaultMaxDistance) Explode();
     }
 
@@ -124,6 +136,7 @@ public class RogueBomb : MonoBehaviour
         if (exploded) return; // evita detonar 2x se Update() e OnTriggerEnter2D colidirem no mesmo frame
         exploded = true;
         explosionHitFired = false;
+        if (fuseLight != null) fuseLight.On = false; // explosão = clarão do pool
         // A rotação em ângulo livre só faz sentido durante o voo — a explosão tem orientação
         // fixa própria, não a de voo (mesmo critério do MageFireball).
         transform.rotation = Quaternion.identity;
