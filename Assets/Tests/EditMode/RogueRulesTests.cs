@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+
+// Ativação do Rogue (2026-12-10): Bloodletter (o Rogue de hoje + Poison) e Bombardier (bomba no primário, pulso na Ultimate).
+public class RogueRulesTests
+{
+    [Test]
+    public void Spec_ids()
+    {
+        Assert.AreEqual(true, RogueRules.BombardierFor("rogue_bombardier"));
+        Assert.AreEqual(false, RogueRules.BombardierFor("rogue_bloodletter"));
+        Assert.IsNull(RogueRules.BombardierFor("x"));
+    }
+
+    [Test]
+    public void Energy()
+    {
+        Assert.AreEqual(1f, RogueRules.EnergyMultiplier(true));
+        Assert.AreEqual(4f, RogueRules.EnergyMultiplier(false));
+    }
+
+    [Test]
+    public void Bomb_count()
+    {
+        Assert.AreEqual(1, RogueRules.BombCount(0f, 0));
+        Assert.AreEqual(14, RogueRules.BombCount(10f, 3));
+    }
+
+    [Test]
+    public void Fan_like_paladin_without_cap()
+    {
+        var r = new List<float>();
+        RogueRules.FanAngles(1, 1f, r); CollectionAssert.AreEqual(new[] { 0f }, r);
+        RogueRules.FanAngles(2, 1f, r); CollectionAssert.AreEqual(new[] { 0f, 15f }, r);
+        RogueRules.FanAngles(2, -1f, r); CollectionAssert.AreEqual(new[] { 0f, -15f }, r);
+        RogueRules.FanAngles(3, 1f, r); CollectionAssert.AreEqual(new[] { 0f, 15f, -15f }, r);
+        RogueRules.FanAngles(11, 1f, r); Assert.AreEqual(11, r.Count); Assert.Contains(75f, r);
+    }
+
+    [Test]
+    public void Pulse_area()
+    {
+        Assert.AreEqual(2f, RogueRules.PulseAreaFactor(true, 5));
+        Assert.AreEqual(1.3f, RogueRules.PulseAreaFactor(false, 3), 1e-5f);
+    }
+
+    [Test]
+    public void Poison()
+    {
+        Assert.AreEqual(5f, RogueRules.PoisonDps(10f));
+        Assert.AreEqual(0f, RogueRules.PoisonDps(0f));
+    }
+}
