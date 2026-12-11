@@ -230,7 +230,8 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
   | Barbarian | 40 | 600 | 1 | 1 | 40 |
   | Ranger | 30 | 300 | 1,2 | 2 | 50 |
   | Mage | 40 | 240 | 0,8 | 1 | 50 |
-  | Druid | 40 | 360 | 2 | 2 (vinhas) | 40 |
+  | Druid Floresta | 40 | 360 | 2 | 2 (vinhas) | 40 |
+  | Druid Feral | 40 | 360 | 2 | 1 + veneno 50%/s (3 s) | ~40 |
   | Rogue | 40 | 280 | 1 | 1 | 40 |
 
   Barbarian e Ranger saem do ×10 puro (30 e 40) para caber nos ±20%.
@@ -252,7 +253,9 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
 - Modificar: `Assets/Resources/MonsterScalingSettings.asset` (mesmas tabelas, via eval) e rodar o "Aplicar nos prefabs" (`Assets/Editor/MonsterScalingApplier.cs`) por eval.
 - Modificar: prefabs dos 12 heróis (`stats.damage`/`stats.maxHealth`): os 5 ativos pela tabela da Tarefa 6, os 7 inativos ×10.
 - Modificar (Druid): `vineCount` do prefab do Druid de 1 para **2**. `DruidRules.VineCount` passa a contar as cartas em dobro: `baseCount + 2 × RoundToInt(cardProjectiles) + loja`. A loja "Natureza" continua +1 por nível *(decisão do plano: o usuário só pediu ×2 nas cartas)*. Só o Druid muda; o ProjectileCount dos outros heróis (flechas do Ranger) continua igual. O texto da carta de vinha, quando o herói é o Druid, mostra +2 por nível (EN + pt-BR).
+- Modificar (Druid Feral, pedido do usuário 2026-12-10): o veneno deixa de depender do Rugido (Shift). **Todo** golpe do Feral (garra e cabeçada) envenena: 50% do dano do golpe por segundo, por 3 s. Assim o Feral, que não usa vinhas, chega a ~40 de dano por segundo (20 da garra + 20 do veneno). Em `DruidRules`, `RoarPoisonDps(hitDamage, roarActive)` vira `FeralPoisonDps(hitDamage)`, sem condição. Em `Druid.cs`, as linhas ~720 e ~985 param de passar `roar`. O texto do Rugido e da especialização Feral (EN + pt-BR) deixa de dizer que o veneno é só no Rugido.
 - Teste (Druid): atualizar `Assets/Tests/EditMode/DruidRulesTests.cs`:
+  - `FeralPoisonDps(10f) == 5f`; sai o teste "sem Rugido não envenena";
   - `VineCount(2, 0f, 0, false) == 2`;
   - `VineCount(2, 2f, 3, false) == 9` (2 + 4 + 3);
   - Feral continua sem vinhas da loja: `VineCount(2, 2f, 3, true) == 6`.
