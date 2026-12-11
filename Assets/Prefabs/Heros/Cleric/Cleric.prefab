@@ -542,6 +542,7 @@ GameObject:
   - component: {fileID: 6029075868098700213}
   - component: {fileID: 508695712441454965}
   - component: {fileID: -954174225308036004}
+  - component: {fileID: 1251555470952928943}
   m_Layer: 8
   m_Name: Cleric
   m_TagString: Player
@@ -824,6 +825,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.5}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
+--- !u!114 &1251555470952928943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6657694654762816894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 7600000000000001, guid: a163a702b00acc04c8b1ea52400e3a95, type: 3}
+  clonePrefabFeral: {fileID: 0}
+  spawnDistance: 1.2
 --- !u!1 &8512639936625217308
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,6 +32,16 @@ public static class CloneAnimatorBuilder
         Build(Load("Assets/Animation/Heros/Mage/Mage.controller"), "Clone_Mage", "idle_", "walk_", "attack_continuous_", "AnimationFireStartEvent",
             "ult_", "AnimationUltimateLaunchEvent");
         BuildRogue();
+        BuildCleric();
+        AssetDatabase.SaveAssets();
+    }
+
+    // Cleric (2026-12-11): 1 clone só — projéteis no golpe, Oração na ult (a especialização vem do herói).
+    [MenuItem("Tools/Cards/Build Cleric Clone Animator")]
+    public static void BuildCleric()
+    {
+        Build(Load("Assets/Animation/Heros/Cleric/Cleric.controller"), "Clone_Cleric", "idle_", "walk_", "attack_", "AnimationProjectileLaunchEvent",
+            "ult_", "AnimationPrayerCastEvent");
         AssetDatabase.SaveAssets();
     }
 

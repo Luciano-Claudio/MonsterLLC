@@ -59,6 +59,13 @@ public class AutoPlayRulesTests
         Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.05f, near: 0), "Druid não se cura: sem caso de vida crítica sozinho");
     }
 
+    // Cleric (2026-12-11): Reza (cura) quando a vida cai a 60% ou menos.
+    [Test] public void Cleric_heals_at_60_percent()
+    {
+        Assert.IsTrue(AutoPlayRules.ClericWantsHeal(0.6f));
+        Assert.IsFalse(AutoPlayRules.ClericWantsHeal(0.61f));
+    }
+
     [Test] public void Druid_roar_like_barbarian_fury()
     {
         Assert.IsTrue(AutoPlayRules.DruidWantsRoar(near: 2, bossNear: false));

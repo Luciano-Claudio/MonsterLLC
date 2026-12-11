@@ -47,6 +47,8 @@ public static class AutoPlayRules
     // Rugido = buff (redução de dano + veneno nos golpes), como a Fúria do Barbarian: quase sempre ligado.
     public static bool DruidWantsRoar(int near, bool bossNear) => BarbarianWantsFury(near, bossNear);
     public static bool DruidWantsLeaves(int onScreen, bool bossNear) => bossNear || onScreen >= DruidLeavesScreenCount;
+    // Cleric (2026-12-11): Reza = cura de 10% em 4 ondas; usa quando a vida cai a 60% ou menos.
+    public static bool ClericWantsHeal(float healthFraction) => healthFraction <= 0.6f; // 🔢
     // Floresta: vinhas nascem longe (até o teto do Auto Play). Feral: garra, cresce com o tamanho do urso.
     public static float DruidPrimaryRange(bool feral, float bodyScale) => feral ? DruidFeralBaseRange * bodyScale : MaxPrimaryRange;
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢

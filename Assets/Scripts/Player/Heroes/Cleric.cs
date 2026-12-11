@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Cleric : HeroController
+public class Cleric : HeroController, ICloneHero
 {
     // ---------- Ataque primário — Projétil Homing (GDD Seção 17.6) ----------
     [Header("Ataque primário — Projétil Homing")]
@@ -108,7 +108,7 @@ public class Cleric : HeroController
     // clique no vazio não gasta o cooldown do Cleric.
     protected override bool ShouldConsumeCooldownOnAttack()
     {
-        FindNearestEnemiesInRadius(ProjectileCount, pendingTargets);
+        FindNearestEnemiesInRadius(AttackRadiusCenter, ProjectileCount, pendingTargets);
         return pendingTargets.Count > 0;
     }
 
@@ -127,11 +127,11 @@ public class Cleric : HeroController
     // Os N monstros vivos mais próximos e distintos dentro do raio (N = projectileCount) —
     // mesmo critério de seleção das vinhas do Druid, adaptado pra 1 projétil por alvo em vez
     // de vários por alvo.
-    private void FindNearestEnemiesInRadius(int count, List<EnemyController> results)
+    private void FindNearestEnemiesInRadius(Vector2 center, int count, List<EnemyController> results)
     {
         results.Clear();
 
-        var hits = Physics2D.OverlapCircleAll(AttackRadiusCenter, AttackRadius, enemyLayerMask);
+        var hits = Physics2D.OverlapCircleAll(center, AttackRadius, enemyLayerMask);
         var candidates = new List<EnemyController>(hits.Length);
         foreach (var hit in hits)
         {
@@ -145,7 +145,7 @@ public class Cleric : HeroController
             candidates.Add(enemy);
         }
 
-        candidates.Sort((a, b) => DistanceSqrTo(a).CompareTo(DistanceSqrTo(b)));
+        candidates.Sort((a, b) => DistanceSqr(center, a).CompareTo(DistanceSqr(center, b)));
         for (int i = 0; i < candidates.Count && i < count; i++) results.Add(candidates[i]);
     }
 
@@ -157,8 +157,8 @@ public class Cleric : HeroController
     private float PrayerRadius => prayerRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
     private float PrayerDuration => prayerDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.PrayerDuration);
 
-    private float DistanceSqrTo(EnemyController enemy) =>
-        ((Vector2)enemy.transform.position - (Vector2)transform.position).sqrMagnitude;
+    private static float DistanceSqr(Vector2 center, EnemyController enemy) =>
+        ((Vector2)enemy.transform.position - center).sqrMagnitude;
 
     // Animation Event, no frame exato em que os projéteis são lançados — 1 por alvo em
     // pendingTargets (ver projectileCount).
@@ -169,16 +169,23 @@ public class Cleric : HeroController
 
         if (projectilePrefab == null || pendingTargets.Count == 0) { isAttacking = false; isAttackResolving = false; return; }
 
-        foreach (var target in pendingTargets)
+        LaunchProjectiles(transform.position, pendingTargets);
+        pendingTargets.Clear();
+    }
+
+    // 1 projétil por alvo, saindo de `origin` (herói ou clone — CloneSource.Current diz de quem é o acerto).
+    private void LaunchProjectiles(Vector2 origin, List<EnemyController> targets)
+    {
+        if (projectilePrefab == null) return;
+        foreach (var target in targets)
         {
             if (target == null) continue; // pode ter morrido entre o clique e o Animation Event
 
-            var projObj = Instantiate(projectilePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+            var projObj = Instantiate(projectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var proj = projObj.GetComponent<ClericProjectile>();
             if (proj != null) proj.Launch(target, stats.damage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
                 projectileMaxDistance, projectileKnockbackForce, isPenance, FireSeconds);
         }
-        pendingTargets.Clear();
     }
 
     // Animation Event, no fim do clipe de lançamento — os projéteis já estão voando sozinhos
@@ -213,7 +220,13 @@ public class Cleric : HeroController
     {
         if (prayerCastFired) return;
         prayerCastFired = true;
-        var hits = Physics2D.OverlapCircleAll(PrayerCenter, PrayerRadius, enemyLayerMask);
+        CastPrayerAt(PrayerCenter);
+    }
+
+    // A Oração em volta de `center` (herói ou clone).
+    private void CastPrayerAt(Vector2 center)
+    {
+        var hits = Physics2D.OverlapCircleAll(center, PrayerRadius, enemyLayerMask);
         float tick = stats.damage * prayerTickDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
         float duration = PrayerDuration;
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
@@ -288,6 +301,27 @@ public class Cleric : HeroController
         isAttacking = false;
         isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
     }
+
+    // ---------- Auto Play (2026-12-11) ----------
+    protected override float AutoPlayPrimaryRange => AttackRadius;
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.ClericWantsHeal(HealthFraction);
+
+    // ---------- Clone (carta): o clone atira os projéteis e faz a Oração em volta DELE; a Reza não é ofensiva ----------
+    private readonly List<EnemyController> cloneTargets = new List<EnemyController>();
+
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        Vector2 origin = clone.transform.position;
+        FindNearestEnemiesInRadius(origin, ProjectileCount, cloneTargets);
+        LaunchProjectiles(origin, cloneTargets);
+        cloneTargets.Clear();
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) => CastPrayerAt(clone.transform.position);
+
+    public bool CloneShift(CloneSource s, PetController clone) => false;
+
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(AttackRadius);
 
     protected override void OnDrawGizmosSelected()
     {
