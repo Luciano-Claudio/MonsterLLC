@@ -35,7 +35,7 @@ duas listas:
 | Herói | O que deveria brilhar (proposta) |
 |---|---|
 | Rogue | **Feito (2026-12-10):** clarão na explosão e luzinha do pavio no voo (`FireLight` raio 1,2, intensidade 0,2). |
-| Gunslinger | Clarão curto no cano a cada tiro e no impacto (`impactVfxPrefab`). |
+| Gunslinger | **Feito (2026-12-11):** clarão curto no cano a cada tiro/leque (`HotWhite` no Deadeye, `Fire` no Hellfire; raio 1,5); `FireLight` fraca (raio 1,5, 0,12) nas pocinhas do primário e do Shift — as da Ultimate ficam sem luz (~40 juntas pesariam no WebGL). |
 | Paladin | **Feito (2026-12-11):** martelo com `FireLight` quente fraca (raio 1,5, 0,12) no voo; clarão `HotWhite` no impacto; poeira (`HeroActionFx.Cloud`) no golpe de escudo. |
 | Cleric | **Feito (2026-12-11):** o projétil já tinha luz no prefab (filho "Light", Multiply amarelada); clarão suave `HotWhite` em cada onda da Reza. |
 | Blood Mage | Luz vermelha fraca no projétil, na onda de choque e no Blood Orb. Usar Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
@@ -76,7 +76,7 @@ duas listas:
   | `ClericProjectile` | **feito (2026-12-11):** branco-dourado, sem gravidade |
   | `PaladinHammer` | dourado |
   | `RogueBomb` | **feito (2026-12-10):** fagulha do pavio (laranja, caindo) |
-  | Gunslinger | o tiro é instantâneo (impacto direto): talvez só um risco de 1 quadro, não rastro |
+  | Gunslinger | **feito (2026-12-11):** o tiro virou bala rápida (`GunslingerBullet`) com risco/traçante — dourado no Deadeye, laranja no Hellfire |
 
 ## Etapa 5 — Suco do combate
 
@@ -137,8 +137,9 @@ Ao criar as especializações de cada herói, conferir as tags que as cartas ped
   - **Rogue (resolvido, 2026-12-10):** só o **Bloodletter** tem `UltProjectile` (a Ultimate dele é a bomba, com
     Leque e Estilhaçada ligados no `Rogue.LaunchBombs`). O **Bombardier** não: a bomba virou o primário (tag
     `Projectile`, cartas de projétil) e a Ultimate dele é o pulso, que não solta projétil.
-  - **Gunslinger:** a Ultimate é uma sequência de tiros hitscan (sem projétil voando), então **não** entra — a não ser
-    que a Ultimate dele mude.
+  - **Gunslinger (2026-12-11):** a Ultimate agora solta balas de verdade (`GunslingerBullet`), mas as especializações
+    ficaram só com `Projectile` (+`Dot` no Hellfire) — ligar `UltProjectile` (Leque/Estilhaçada na Ultimate) fica para
+    decidir depois; a do Hellfire já solta 8 leques por tiro.
   - Assassin (forma sombria), Blood Mage (anel de choque), Cleric (Oração em área) e Paladin (espadas orbitando):
     **não** entram pela Ultimate atual (conferido em 2026-12-10). Rever se alguma Ultimate mudar.
   - **Cleric (resolvido, 2026-12-11):** Penitência = `Dot|Heal|Projectile`, Bênção = `Heal|Projectile`. Cartas só da

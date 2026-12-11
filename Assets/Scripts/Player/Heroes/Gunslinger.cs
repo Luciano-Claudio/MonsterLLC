@@ -145,6 +145,14 @@ public class Gunslinger : HeroController, ICloneHero
     private const float ChargedShotScale = 2f;   // 🔢 tiro carregado do Deadeye
     private float AbilityDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
 
+    // Polimento (2026-12-11): som provisório + clarão curto no cano (1 por tiro/leque, não por balinha).
+    private const float MuzzleOffset = 0.5f; // 🔢 distância do cano a partir do centro do herói
+    private void MuzzleFx(Vector2 origin, Vector2 aim, SoundId sound)
+    {
+        Sfx.Play(sound);
+        LightFlashPool.Flash(origin + aim * MuzzleOffset, isDeadeye ? LightFlashPool.HotWhite : LightFlashPool.Fire, 1.5f, 0.5f);
+    }
+
     // Uma bala. Hellfire = Fogo + pocinha no fim; Deadeye = +10% de crítico. `from` = clone (nulo = herói).
     private void FireBullet(Vector2 origin, Vector2 dir, float damage, CardAbility ability, int pierce, bool forceCrit,
         float scale = 1f, CloneSource from = null, bool patch = true)
@@ -164,6 +172,7 @@ public class Gunslinger : HeroController, ICloneHero
     private void FirePrimaryVolley(Vector2 origin, Vector2 aim, CloneSource from = null)
     {
         float damage = AbilityDamage(CardAbility.Primary);
+        MuzzleFx(origin, aim, isDeadeye ? SoundId.GunslingerShot : SoundId.GunslingerFan);
         if (isDeadeye)
         {
             Vector2 dir = shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
@@ -305,6 +314,7 @@ public class Gunslinger : HeroController, ICloneHero
         float damage = AbilityDamage(CardAbility.Ultimate) * ultimateDamageMultiplier;
         if (!isDeadeye)
         {
+            MuzzleFx(origin, Vector2.zero, SoundId.GunslingerFan);
             float turn = 360f / GunslingerRules.HellfireUltDirections;
             float offset = shotIndex * turn * 0.5f; // cada volta gira meio passo: cobre os vãos da anterior
             for (int d = 0; d < GunslingerRules.HellfireUltDirections; d++)
@@ -314,6 +324,7 @@ public class Gunslinger : HeroController, ICloneHero
         var target = FindNearestLivingEnemy(origin);
         if (target == null) return; // sem monstro nenhum no raio — este tiro específico não sai
         Vector2 dir = ((Vector2)target.transform.position - origin).normalized;
+        MuzzleFx(origin, dir, SoundId.GunslingerShot);
         if (from == null) { currentUltimateDirection = dir; SetGunAimDirection(dir); }
         FireBullet(origin, dir, damage, CardAbility.Ultimate, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), true, 1f, from);
     }
@@ -337,6 +348,7 @@ public class Gunslinger : HeroController, ICloneHero
         Vector2 baseDirection = RawAimDirection;
 
         float damage = AbilityDamage(CardAbility.Shift) * shiftDamageMultiplier;
+        MuzzleFx(transform.position, baseDirection, isDeadeye ? SoundId.GunslingerChargedShot : SoundId.GunslingerFan);
         if (isDeadeye)
         {
             // Tiro carregado: 1 bala grande, 3x o dano, atravessa tudo em linha reta.

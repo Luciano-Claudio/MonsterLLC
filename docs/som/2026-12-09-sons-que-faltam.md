@@ -219,3 +219,12 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `PaladinBlades` | as espadas giratórias (Ultimate) surgem | `ogg/sword_draw_01–02` |
 | `PaladinBubbleUp` | a bolha da Divine Aegis surge | `16bit/Shield-Ring` (3) |
 | `PaladinBubbleBreak` | a bolha quebra | `16bit/Glass-Shield` (3) |
+
+## Gunslinger (ativação, 2026-12-11) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `GunslingerShot` | tiro do Deadeye (primário e cada tiro da Ultimate; 1x por tiro, clone também) | `16bit/Bright-Crack` (3) |
+| `GunslingerChargedShot` | o Tiro Carregado do Deadeye (Shift) | `16bit/Charge-Shot` (3) |
+| `GunslingerFan` | cada leque do Hellfire (primário, Shift e cada tiro da Ultimate; 1x por leque, não por balinha) | `16bit/Wide-Blast` (3) |
+| `GunslingerFirePatch` | pocinha de fogo nasce no chão (2 vozes, intervalo de 0,15 s) | `16bit/Dry-Firecracker` (3) |

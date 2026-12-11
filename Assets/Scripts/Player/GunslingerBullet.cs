@@ -173,6 +173,12 @@ public class GunslingerBullet : MonoBehaviour, IPooledProjectile
         if (prefab == null) return;
         var obj = HeroProjectilePool.Spawn(prefab, at, HeroController.HerosContainer);
         obj.transform.localScale = Vector3.one * patchScale;
+        Sfx.Play(SoundId.GunslingerFirePatch); // som provisório (o SoundLibrary limita vozes/intervalo)
+        // Luz fraca na pocinha (o prefab não tem). Pool reaproveita o objeto → anexa só 1 vez e liga/desliga a cada uso.
+        // Ultimate fica sem luz: o anel solta ~40 pocinhas juntas (40 Light2D pesam no WebGL).
+        var fl = obj.GetComponentInChildren<FireLight>(true);
+        if (fl == null) fl = FireLight.Attach(obj.transform, 1.5f, 0.12f, LightFlashPool.Fire);
+        fl.On = ability != CardAbility.Ultimate;
         var patch = obj.GetComponent<FlameTrailPatch>();
         if (patch != null) patch.Launch(GunslingerRules.FireDps(damage), patchSeconds);
     }

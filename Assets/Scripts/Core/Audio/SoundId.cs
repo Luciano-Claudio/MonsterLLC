@@ -34,6 +34,8 @@ public enum SoundId
     ClericBoltCast, ClericBoltHit, ClericPrayer, ClericHealWave,
     // Paladin (ativação, 2026-12-11)
     PaladinHammerThrow, PaladinHammerImpact, PaladinShieldBash, PaladinBlades, PaladinBubbleUp, PaladinBubbleBreak,
+    // Gunslinger (ativação, 2026-12-11)
+    GunslingerShot, GunslingerChargedShot, GunslingerFan, GunslingerFirePatch,
 }
 
 public enum SoundCategory { Sfx, Ui }
