@@ -33,7 +33,7 @@
 
 ---
 
-### Tarefa 1: Regras de proteção (piscada, golpe único, disparo)
+### Task 1: Regras de proteção (piscada, golpe único, disparo)
 
 **Arquivos:**
 - Criar: `Assets/Scripts/Core/Combat/HitProtectionRules.cs`
@@ -73,7 +73,7 @@
 - [ ] **Passo 4: Rodar e ver passar.** Mesmo comando. Esperado: 11/11 passam.
 - [ ] **Passo 5: Commit.** `feat(proteção): regras da piscada, golpe único e disparo` com os 3 arquivos e os `.meta`.
 
-### Tarefa 2: Disparo nos projéteis dos monstros
+### Task 2: Disparo nos projéteis dos monstros
 
 **Arquivos:**
 - Modificar: `Assets/Scripts/Enemies/EnemyProjectile.cs`, `RatPeopleThrowProjectile.cs` e `SpiderWebProjectile.cs`: guardam `HitVolley.Current` no lançamento e fazem `using (HitVolley.Push(volleyId))` em volta do `TakeDamage` no herói.
@@ -86,7 +86,7 @@
 - [ ] **Passo 2: Recompilar.** `bash .superpowers/tools/rc.sh`. Esperado: 0 erros.
 - [ ] **Passo 3: Commit.** `feat(proteção): projéteis do mesmo disparo levam o id do disparo`.
 
-### Tarefa 3: Herói — piscada, golpe único, Divine God
+### Task 3: Herói — piscada, golpe único, Divine God
 
 **Arquivos:**
 - Modificar: `Assets/Scripts/Player/Heroes/HeroController.cs` (`TakeDamage`, de ~1509 em diante; Update; visual).
@@ -125,7 +125,7 @@ O visual da piscada alterna o alpha dos `SpriteRenderer` do herói a ~15 Hz enqu
   Esperado: todas as checagens `OK` e 0 warnings.
 - [ ] **Passo 5: Commit.** `feat(proteção): piscada visível, golpe único e Divine God que mata em 1 golpe`.
 
-### Tarefa 4: Curas em % com teto
+### Task 4: Curas em % com teto
 
 **Arquivos:**
 - Modificar: `Assets/Scripts/Core/Combat/HealRules.cs`, reescrito.
@@ -158,7 +158,7 @@ O visual da piscada alterna o alpha dos `SpriteRenderer` do herói a ~15 Hz enqu
 - [ ] **Passo 5: Eval de assets.** Script em `.superpowers/tools/evals/heal-assets.cs` que grava os novos valores e descrições via SerializedObject. Conferir com `git diff` que só esses assets mudaram.
 - [ ] **Passo 6: Commit.** `feat(curas): curas em % da vida por segundo com teto de 8%`.
 
-### Tarefa 5: Regras de acúmulo
+### Task 5: Regras de acúmulo
 
 **Arquivos:**
 - Modificar: `Assets/Scripts/Core/Cards/CardBonuses.cs`, `HeroController.cs` (`DescribeMaxHealth`, redução no `TakeDamage`, `RecordSummedReduction`), `HeroDamageRules.cs` (`CritChance`), `HeroController.RollCritMultiplier`.
@@ -186,7 +186,7 @@ O visual da piscada alterna o alpha dos `SpriteRenderer` do herói a ~15 Hz enqu
 - [ ] **Passo 4: Rodar `CardRulesTests`, `HeroDamageRulesTests`, `RunSummaryRulesTests` e `RunStatsRulesTests`.** Esperado: tudo passa. Os testes antigos que fixavam soma, piso ou teto são atualizados para a regra nova, e cada um entra no ledger.
 - [ ] **Passo 5: Eval do Deadeye Lens** (valor e texto, se a descrição mostra o número) e commit `feat(acúmulo): vida multiplica no total, recarga/redução sobre o que sobra, crítico com teto`.
 
-### Tarefa 6: Modelo de simulação
+### Task 6: Modelo de simulação
 
 **Arquivos:**
 - Criar: `Assets/Scripts/Core/Balance/BalanceModel.cs` (Core.asmdef).
@@ -231,7 +231,7 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
   | Ranger | 30 | 300 | 1,2 | 2 | 50 |
   | Mage | 40 | 240 | 0,8 | 1 | 50 |
   | Druid Floresta | 40 | 360 | 2 | 2 (vinhas) | 40 |
-  | Druid Feral | 40 | 360 | 2 | 1 + veneno 50%/s (3 s) | ~40 |
+  | Druid Feral | 40 | 720 (urso = 2× a vida, `elkMaxHealthMultiplier`) | 2 | 1 + veneno 50%/s (3 s) | ~40 |
   | Rogue | 40 | 280 | 1 | 1 | 40 |
 
   Barbarian e Ranger saem do ×10 puro (30 e 40) para caber nos ±20%.
@@ -242,7 +242,7 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
   - mexer nas metas dentro das faixas da spec 6.3.
 - [ ] **Passo 5: Escrever as tabelas derivadas** em `docs/superpowers/specs/2026-12-10-balanceamento-x10-tabelas.md`, gerado por um teste `[Explicit]` que imprime em Markdown. Commit `feat(balanceamento): modelo de simulação e tabelas derivadas`.
 
-### Tarefa 7: Aplicar ×10 e as tabelas
+### Task 7: Aplicar ×10 e as tabelas
 
 **Arquivos:**
 - Modificar: `Assets/Scripts/Core/AI/MonsterScaling.cs`:
@@ -269,7 +269,7 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
 - [ ] **Passo 4: Suíte inteira.** `bash .superpowers/tools/edittests.sh`. Esperado: tudo verde, menos os 3 `BagTests` conhecidos.
 - [ ] **Passo 5: Commit.** `feat(balanceamento): ×10 e tabelas novas de monstros e heróis`.
 
-### Tarefa 8: Conferência em jogo
+### Task 8: Conferência em jogo
 
 **Arquivos:**
 - Criar: eval `.superpowers/tools/evals/balance-smoke.cs`.
