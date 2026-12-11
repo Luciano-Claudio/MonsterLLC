@@ -155,7 +155,7 @@ public class Gunslinger : HeroController, ICloneHero
 
     // Uma bala. Hellfire = Fogo + pocinha no fim; Deadeye = +10% de crítico. `from` = clone (nulo = herói).
     private void FireBullet(Vector2 origin, Vector2 dir, float damage, CardAbility ability, int pierce, bool forceCrit,
-        float scale = 1f, CloneSource from = null, bool patch = true)
+        float scale = 1f, CloneSource from = null, bool patch = true, float range = -1f)
     {
         if (bulletPrefab == null) return;
         var obj = HeroProjectilePool.Spawn(bulletPrefab, origin, HeroController.HerosContainer);
@@ -163,7 +163,7 @@ public class Gunslinger : HeroController, ICloneHero
         var bullet = obj.GetComponent<GunslingerBullet>();
         if (bullet == null) { HeroProjectilePool.Release(obj); return; }
         bool fire = !isDeadeye;
-        bullet.Launch(dir, damage, ability, BulletSpeed, BulletRange, pierce, forceCrit,
+        bullet.Launch(dir, damage, ability, BulletSpeed, range > 0f ? range : BulletRange, pierce, forceCrit,
             isDeadeye ? GunslingerRules.DeadeyeCritBonus : 0f, fire, fire && patch ? PatchSecondsNow : 0f,
             FlameTrailRules.PatchScaleAt(1) * PatchScaleFactor, from);
     }
@@ -323,10 +323,12 @@ public class Gunslinger : HeroController, ICloneHero
         }
         var target = FindNearestLivingEnemy(origin);
         if (target == null) return; // sem monstro nenhum no raio — este tiro específico não sai
-        Vector2 dir = ((Vector2)target.transform.position - origin).normalized;
+        Vector2 toTarget = (Vector2)target.transform.position - origin;
+        Vector2 dir = toTarget.normalized;
         MuzzleFx(origin, dir, SoundId.GunslingerShot);
         if (from == null) { currentUltimateDirection = dir; SetGunAimDirection(dir); }
-        FireBullet(origin, dir, damage, CardAbility.Ultimate, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), true, 1f, from);
+        FireBullet(origin, dir, damage, CardAbility.Ultimate, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), true, 1f, from,
+            range: GunslingerRules.UltimateBulletRange(BulletRange, toTarget.magnitude));
     }
 
     // ===================== Secundária (Shift) — rajada de pelotas + recuo =====================

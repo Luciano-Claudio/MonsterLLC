@@ -38,6 +38,9 @@ public static class GunslingerRules
 
     public static float Range(bool deadeye, float baseRange) => deadeye ? baseRange : baseRange * HellfireRangeFactor;
 
+    // Ultimate do Deadeye: o alvo vem de um raio maior que o alcance do rifle — a bala sempre vai até ele (+1 de folga).
+    public static float UltimateBulletRange(float bulletRange, float targetDistance) => Mathf.Max(bulletRange, targetDistance + 1f);
+
     public static float Cooldown(bool deadeye, float baseCooldown) => deadeye ? baseCooldown : baseCooldown * HellfireCooldownFactor;
 
     public static float FireDps(float hitDamage) => hitDamage * FireDpsFraction;

@@ -14,6 +14,8 @@ public class GunslingerRulesTests
     [Test] public void Hellfire_shorter_and_slower() { Assert.AreEqual(5f, GunslingerRules.Range(false, 10f), 1e-4f); Assert.AreEqual(10f, GunslingerRules.Range(true, 10f), 1e-4f); Assert.AreEqual(1.5f, GunslingerRules.Cooldown(false, 1f), 1e-4f); Assert.AreEqual(1f, GunslingerRules.Cooldown(true, 1f), 1e-4f); }
     [Test] public void Fire_dps() { Assert.AreEqual(6f, GunslingerRules.FireDps(12f), 1e-4f); }
     [Test] public void Only_hellfire_parent_bullets_leave_patch() { Assert.IsTrue(GunslingerRules.SpawnsPatch(false, false)); Assert.IsFalse(GunslingerRules.SpawnsPatch(false, true)); Assert.IsFalse(GunslingerRules.SpawnsPatch(true, false)); }
+    // Revisão final: a Ultimate do Deadeye busca alvo num raio maior que o alcance do rifle — a bala tem que chegar nele.
+    [Test] public void Deadeye_ult_bullet_reaches_target_beyond_rifle_range() { Assert.GreaterOrEqual(GunslingerRules.UltimateBulletRange(10f, 15f), 15f); Assert.AreEqual(10f, GunslingerRules.UltimateBulletRange(10f, 4f), 1e-4f); }
     [Test] public void Best_line_prefers_crowd_behind()
     {
         var e = new List<Vector2> { new(0, 3), new(4, 0), new(6, 0), new(8, 0) };
