@@ -138,6 +138,7 @@ public class AutoPlayRulesTests
     }
 
     // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
+    [Test] public void Paladin_bashes_when_surrounded() { Assert.IsTrue(AutoPlayRules.PaladinWantsBash(3)); Assert.IsFalse(AutoPlayRules.PaladinWantsBash(2)); }
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
     [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));
     // Shift com mira em andamento: quem apertou manda na mira até o fim (o Auto Play não mira por cima do Shift à mão).

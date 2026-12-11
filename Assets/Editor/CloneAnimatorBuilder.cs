@@ -33,6 +33,16 @@ public static class CloneAnimatorBuilder
             "ult_", "AnimationUltimateLaunchEvent");
         BuildRogue();
         BuildCleric();
+        BuildPaladin();
+        AssetDatabase.SaveAssets();
+    }
+
+    // Paladin (2026-12-11): martelos no golpe; na ult o clone lança 8 martelos em círculo (Paladin.CloneUltimate).
+    [MenuItem("Tools/Cards/Build Paladin Clone Animator")]
+    public static void BuildPaladin()
+    {
+        Build(Load("Assets/Animation/Heros/Paladin/Paladin.controller"), "Clone_Paladin", "idle_", "walk_", "attack_", "AnimationHammerThrowEvent",
+            "ultimate_", "AnimationUltimateBladesStartEvent");
         AssetDatabase.SaveAssets();
     }
 

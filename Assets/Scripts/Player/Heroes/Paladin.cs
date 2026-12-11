@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Paladin : HeroController
+public class Paladin : HeroController, ICloneHero
 {
     // ===================== Primário — martelo arremessado (GDD Seção 17.7) =====================
     [Header("Ataque primário — martelo (projétil reto, mira livre)")]
@@ -361,6 +361,31 @@ public class Paladin : HeroController
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("DomeEnd");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("DomeEnd");
     }
+
+    // ===================== Auto Play + clone (ativação 2026-12-11) =====================
+    protected override float AutoPlayPrimaryRange => hammerMaxRange;
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.PaladinWantsBash(autoScan.SurroundCount);
+
+    // Clone (carta): joga os martelos da posição dele mirando o alvo; na "ult", 8 martelos em círculo (as espadas são
+    // filhas do herói e não dá para copiá-las). A fonte do clone (CloneSource.Current) vai junto em cada martelo.
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        HeroDamage.BeginPrimaryAttack();
+        Vector2 origin = clone.transform.position;
+        Vector2 aim = target != null ? (Vector2)target.transform.position - origin : Vector2.down;
+        LaunchHammers(origin, aim, HammerCount);
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        Vector2 origin = clone.transform.position;
+        for (int i = 0; i < CloneUltimateHammers; i++) LaunchHammer(origin, RotateDegrees(Vector2.up, i * 360f / CloneUltimateHammers));
+    }
+    private const int CloneUltimateHammers = 8; // 🔢
+
+    public bool CloneShift(CloneSource s, PetController clone) => false; // golpe de escudo é do corpo do Paladin
+
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(hammerMaxRange);
 
     // Morte encerra a run: a bolha só some (antes reativava — regra da época em que a morte repetia o dia).
     protected override void OnHeroDeath()
