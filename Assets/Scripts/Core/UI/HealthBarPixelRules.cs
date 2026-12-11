@@ -21,6 +21,9 @@ public static class HealthBarPixelRules
     public static float HeadCenterPx(int visiblePx, int barWidthPx, int headWidthPx) =>
         -barWidthPx * 0.5f + visiblePx + headWidthPx * 0.5f;
 
+    // Barra filha do herói: quando ele cresce (cartas), divide a escala do prefab pra barra manter o tamanho.
+    public static Vector3 UndoGrowth(Vector3 prefabScale, float grow) => grow > 0f ? prefabScale / grow : prefabScale;
+
     public static float Snap(float value, float origin, float step) =>
         step > 0f ? origin + Mathf.Round((value - origin) / step) * step : value;
 }

@@ -50,4 +50,14 @@ public class HealthBarPixelRulesTests
         Assert.AreEqual(28f, HealthBarPixelRules.HeadCenterPx(visiblePx: 52, barWidthPx: 64, headWidthPx: 16), 1e-5f);
         Assert.AreEqual(-12f, HealthBarPixelRules.HeadCenterPx(12, 64, 16), 1e-5f);
     }
+
+    // 2026-12-11 (usuário): escala/posição do prefab mandam; só o herói que cresce (Colossus/Titan) divide a escala.
+    [Test]
+    public void Bar_keeps_prefab_scale_and_only_undoes_hero_growth()
+    {
+        var s = new UnityEngine.Vector3(0.05f, 0.05f, 0.05f);
+        Assert.AreEqual(s, HealthBarPixelRules.UndoGrowth(s, 1f));
+        Assert.AreEqual(0.025f, HealthBarPixelRules.UndoGrowth(s, 2f).x, 1e-6f);
+        Assert.AreEqual(s, HealthBarPixelRules.UndoGrowth(s, 0f)); // escala inválida: não mexe
+    }
 }

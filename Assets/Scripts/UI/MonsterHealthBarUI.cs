@@ -24,6 +24,7 @@ public class MonsterHealthBarUI : MonoBehaviour
     [SerializeField] private SpriteRenderer barRenderer;
     [SerializeField] private SpriteRenderer headRenderer;
     private Sprite barFull;
+    private Vector3 prefabScale = Vector3.one;
     private bool SpriteMode => barRenderer != null;
 
     [Header("Posicionamento")]
@@ -43,6 +44,7 @@ public class MonsterHealthBarUI : MonoBehaviour
 
     private void Awake()
     {
+        prefabScale = transform.localScale;
         if (SpriteMode) ApplyThemeToSprites();
         else
         {
@@ -83,6 +85,14 @@ public class MonsterHealthBarUI : MonoBehaviour
     private void LateUpdate()
     {
         if (follow == null) return;
+        // 2026-12-11 (usuário): na barra comum (sprite) a posição e a escala do PREFAB mandam — ela é filha do
+        // monstro/herói e vai junto sozinha. Só o herói que cresce com cartas desfaz o crescimento na escala.
+        if (SpriteMode)
+        {
+            if (hero != null && heroBaseScale.y != 0f)
+                transform.localScale = HealthBarPixelRules.UndoGrowth(prefabScale, follow.localScale.y / heroBaseScale.y);
+            return;
+        }
         // Herói cresce com cartas (Colossus/Titan): os pés descem junto, mas a barra mantém o tamanho.
         float grow = hero != null && heroBaseScale.y != 0f ? follow.localScale.y / heroBaseScale.y : 1f;
         Vector3 pos = follow.position + worldOffset * grow;
