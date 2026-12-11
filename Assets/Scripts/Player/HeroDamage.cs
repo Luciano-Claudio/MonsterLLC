@@ -56,8 +56,9 @@ public static class HeroDamage
     // flameTick: tick da chama do Mage (conta por ciclo, ver HitCardEffects).
     public static HeroHit Direct(EnemyController target, float baseDamage, CardAbility ability,
         float hitWeight = 1f, bool canCrit = true, bool juice = true, bool pierce = false,
-        bool raw = false, bool flameTick = false, CloneSource from = null)
+        bool raw = false, bool flameTick = false, CloneSource from = null, float critBonus = 0f, bool forceCrit = false)
     {
+        // critBonus/forceCrit (Gunslinger Deadeye, 2026-12-11): +chance de crítico da spec / Ultimate sempre crítica.
         // from: fonte guardada por um projétil no lançamento (nulo = a fonte ativa agora). Fica ativa o acerto inteiro
         // (multiplicadores, cartas de acerto, ecos).
         using var scope = CloneSource.Enter(from ?? CloneSource.Current);
@@ -78,7 +79,7 @@ public static class HeroDamage
                 damage += HeroDamageRules.SovereignBonus(target.stats.maxHealth, cards.Sum(CardAbility.None, CardStat.BossHealthPercentDamage), hitWeight);
         }
 
-        if (canCrit && Random.value < HeroDamageRules.CritChance(cards.Sum(CardAbility.None, CardStat.CritChance), t))
+        if (canCrit && (forceCrit || Random.value < HeroDamageRules.CritChance(cards.Sum(CardAbility.None, CardStat.CritChance), t, critBonus)))
         {
             hit.crit = true;
             damage *= HeroDamageRules.CritMultiplier(cards.Sum(CardAbility.None, CardStat.CritDamage));

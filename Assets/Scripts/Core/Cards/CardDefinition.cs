@@ -35,7 +35,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     FireDuration, PrayerDuration, // Cleric (2026-12-11): + segundos de Fogo da Penance (92), duração da Oração (93)
     // Paladin (2026-12-11): tamanho da bolha da Aegis (94), + segundos de Stun (95), empurrão do golpe de escudo (96),
     // velocidade de giro (97) e duração (98) das espadas da Ultimate
-    BubbleSize, StunDuration, Knockback, OrbitSpeed, UltimateDuration }
+    BubbleSize, StunDuration, Knockback, OrbitSpeed, UltimateDuration,
+    // Gunslinger (2026-12-11): alcance da bala (99), monstros atravessados no Deadeye (100), duração da pocinha do Hellfire (101)
+    Range, Pierce, PatchDuration }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

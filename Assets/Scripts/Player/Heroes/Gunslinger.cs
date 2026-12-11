@@ -25,6 +25,10 @@ public class Gunslinger : HeroController
     [SerializeField] private float hitscanMaxRange = 10f; // 🔢 ajustável
     [SerializeField] private GameObject impactVfxPrefab; // Projectile_Impact — instanciado a cada tiro
     [SerializeField] private float impactVfxDuration = 0.5f; // 🔢 ajustável
+    // Ativação (2026-12-11): a bala virou projétil pequeno e muito rápido (GunslingerBullet) — casa com as cartas de
+    // projétil. hitscanMaxRange continua sendo o alcance base da bala (o Hellfire usa a metade).
+    [SerializeField] private GameObject bulletPrefab; // Gunslinger_Bullet
+    [SerializeField] private float bulletSpeed = 60f; // 🔢 quase instantâneo, mas visível por 1–2 quadros
 
     // Quantos tiros o primário dispara por ativação — agora é só um contador de repetições do
     // loop de Attack_Shoot (ver AnimationShotFireEvent), não mais uma seleção de clipe bakeado
@@ -126,6 +130,54 @@ public class Gunslinger : HeroController
     {
         if (spec == null) return;
         isDeadeye = GunslingerRules.DeadeyeFor(spec.id) ?? isDeadeye;
+        SetPrimaryCooldownMultiplier(GunslingerRules.Cooldown(isDeadeye, 1f)); // Hellfire: recarga ×1,5
+    }
+
+    // ===================== Balas (Deadeye e Hellfire) =====================
+    private float BulletRange => GunslingerRules.Range(isDeadeye, hitscanMaxRange * Cards.GetOwn(CardAbility.Primary, CardStat.Range));
+    private float BulletSpeed => bulletSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
+    private int PrimaryVolleys => GunslingerRules.Volleys(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBulletLevel);
+    private static int ShopBulletLevel => 0; // loja "Balas" (Task 5)
+    private float PatchSecondsNow => GunslingerRules.PatchSeconds + Cards.Sum(CardAbility.Primary, CardStat.PatchDuration);
+    private const float PatchScaleFactor = 0.5f; // 🔢 pocinha = metade da poça do Rastro de Chamas (são 5 por leque)
+    private const float ChargedShotScale = 2f;   // 🔢 tiro carregado do Deadeye
+    private float AbilityDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
+
+    // Uma bala. Hellfire = Fogo + pocinha no fim; Deadeye = +10% de crítico. `from` = clone (nulo = herói).
+    private void FireBullet(Vector2 origin, Vector2 dir, float damage, CardAbility ability, int pierce, bool forceCrit,
+        float scale = 1f, CloneSource from = null, bool patch = true)
+    {
+        if (bulletPrefab == null) return;
+        var obj = HeroProjectilePool.Spawn(bulletPrefab, origin, HeroController.HerosContainer);
+        if (scale != 1f) obj.transform.localScale *= scale;
+        var bullet = obj.GetComponent<GunslingerBullet>();
+        if (bullet == null) { HeroProjectilePool.Release(obj); return; }
+        bool fire = !isDeadeye;
+        bullet.Launch(dir, damage, ability, BulletSpeed, BulletRange, pierce, forceCrit,
+            isDeadeye ? GunslingerRules.DeadeyeCritBonus : 0f, fire, fire && patch ? PatchSecondsNow : 0f,
+            FlameTrailRules.PatchScaleAt(1) * PatchScaleFactor, from);
+    }
+
+    // Uma repetição da rajada do primário: Deadeye = 1 bala que atravessa; Hellfire = leque de 5 balinhas (1,5x no total).
+    private void FirePrimaryVolley(Vector2 origin, Vector2 aim, CloneSource from = null)
+    {
+        float damage = AbilityDamage(CardAbility.Primary);
+        if (isDeadeye)
+        {
+            Vector2 dir = shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
+            FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from);
+            return;
+        }
+        FireFan(origin, aim, GunslingerRules.PelletDamage(damage), CardAbility.Primary, from);
+    }
+
+    // centerPatchOnly (Ultimate): só a balinha do meio deixa pocinha — 8 leques × 5 × 5 tiros davam 200 poças juntas.
+    private void FireFan(Vector2 origin, Vector2 aim, float pelletDamage, CardAbility ability, CloneSource from, bool centerPatchOnly = false)
+    {
+        int middle = GunslingerRules.FanPellets / 2;
+        for (int i = 0; i < GunslingerRules.FanPellets; i++)
+            FireBullet(origin, RotateDegrees(aim, GunslingerRules.FanAngle(i, GunslingerRules.FanPellets, GunslingerRules.FanSpreadDegrees)),
+                pelletDamage, ability, 0, false, 1f, from, !centerPatchOnly || i == middle);
     }
 
     protected override void Awake()
@@ -187,19 +239,12 @@ public class Gunslinger : HeroController
         activeAction = ActiveAction.Primary;
         primaryWalkAllowed = true;
         shotsFiredThisAction = 0;
-        shotsRequiredThisAction = shotCount;
+        shotsRequiredThisAction = PrimaryVolleys; // +1 projétil = +1 bala (Deadeye) / +1 leque inteiro (Hellfire)
         lastShotFireFrame = -1;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
 
         SetGunAimDirection(RawAimDirection);
         AnimatorTrigger("AttackTrigger"); // AnyState -> Attack_Start (compartilhado com Ultimate/Shift)
-    }
-
-    // Direção de CADA tiro da rajada — desvio aleatório independente, em torno da mira travada
-    // no início da ação. Com 1 tiro só, sempre reto.
-    private Vector2 GetBurstShotDirection()
-    {
-        if (shotCount <= 1) return RawAimDirection;
-        return RotateDegrees(RawAimDirection, RandomShotDeviation());
     }
 
     // ===================== Ultimate =====================
@@ -211,10 +256,10 @@ public class Gunslinger : HeroController
         activeAction = ActiveAction.Ultimate;
         primaryWalkAllowed = false;
         shotsFiredThisAction = 0;
-        shotsRequiredThisAction = ultimateHitCount;
+        shotsRequiredThisAction = UltimateShots;
         lastShotFireFrame = -1;
 
-        var firstTarget = FindNearestLivingEnemy();
+        var firstTarget = FindNearestLivingEnemy(transform.position);
         currentUltimateDirection = firstTarget != null
             ? ((Vector2)firstTarget.transform.position - (Vector2)transform.position).normalized
             : RawAimDirection; // sem monstro nenhum no raio — cai pra mira atual, mesmo assim toca a sequência
@@ -227,9 +272,9 @@ public class Gunslinger : HeroController
     // lista fixa no início), pra sempre perseguir o mais próximo NO MOMENTO; naturalmente pode
     // repetir o mesmo alvo várias vezes se ele continuar sendo o mais próximo e ainda não tiver
     // morrido.
-    private EnemyController FindNearestLivingEnemy()
+    private EnemyController FindNearestLivingEnemy(Vector2 origin)
     {
-        var hits = Physics2D.OverlapCircleAll(transform.position, ultimateSearchRadius, enemyLayerMask);
+        var hits = Physics2D.OverlapCircleAll(origin, ultimateSearchRadius, enemyLayerMask);
         EnemyController nearest = null;
         float nearestSqrDistance = float.MaxValue;
         foreach (var hit in hits)
@@ -237,7 +282,7 @@ public class Gunslinger : HeroController
             var enemy = hit.GetComponent<EnemyController>();
             if (enemy == null || HealthSystem.IsDead(enemy.stats.health)) continue;
 
-            float sqrDistance = ((Vector2)enemy.transform.position - (Vector2)transform.position).sqrMagnitude;
+            float sqrDistance = ((Vector2)enemy.transform.position - origin).sqrMagnitude;
             if (sqrDistance < nearestSqrDistance)
             {
                 nearestSqrDistance = sqrDistance;
@@ -247,21 +292,26 @@ public class Gunslinger : HeroController
         return nearest;
     }
 
-    private void FireUltimateHomingShot()
+    private int UltimateShots => GunslingerRules.UltimateShots(Cards.Level(CardAbility.Ultimate, CardStat.ProjectileCount));
+
+    // Um tiro da Ultimate saindo de `origin` (herói ou clone). Deadeye: bala no monstro mais perto, sempre crítica
+    // (o alvo é reavaliado a cada tiro). Hellfire: um leque em cada uma das 8 direções, com Fogo.
+    private void FireUltimateShot(Vector2 origin, CloneSource from = null)
     {
-        var target = FindNearestLivingEnemy();
-        if (target == null) return; // sem monstro nenhum no raio — este tiro específico não acerta nada
-
-        currentUltimateDirection = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
-        SetGunAimDirection(currentUltimateDirection); // Attack_End vai terminar nesta direção, se for o último tiro
-
-        target.TakeDamage(stats.damage * ultimateDamageMultiplier);
-
-        if (impactVfxPrefab != null)
+        float damage = AbilityDamage(CardAbility.Ultimate) * ultimateDamageMultiplier;
+        if (!isDeadeye)
         {
-            var vfx = Instantiate(impactVfxPrefab, target.transform.position, Quaternion.identity, HeroController.HerosContainer);
-            Destroy(vfx, impactVfxDuration);
+            float turn = 360f / GunslingerRules.HellfireUltDirections;
+            float offset = shotsFiredThisAction * turn * 0.5f; // cada volta gira meio passo: cobre os vãos da anterior
+            for (int d = 0; d < GunslingerRules.HellfireUltDirections; d++)
+                FireFan(origin, RotateDegrees(Vector2.right, offset + d * turn), GunslingerRules.PelletDamage(damage), CardAbility.Ultimate, from, true);
+            return;
         }
+        var target = FindNearestLivingEnemy(origin);
+        if (target == null) return; // sem monstro nenhum no raio — este tiro específico não sai
+        Vector2 dir = ((Vector2)target.transform.position - origin).normalized;
+        if (from == null) { currentUltimateDirection = dir; SetGunAimDirection(dir); }
+        FireBullet(origin, dir, damage, CardAbility.Ultimate, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), true, 1f, from);
     }
 
     // ===================== Secundária (Shift) — rajada de pelotas + recuo =====================
@@ -282,15 +332,25 @@ public class Gunslinger : HeroController
     {
         Vector2 baseDirection = RawAimDirection;
 
-        for (int i = 0; i < shiftPelletCount; i++)
+        float damage = AbilityDamage(CardAbility.Shift) * shiftDamageMultiplier;
+        if (isDeadeye)
         {
-            Vector2 dir = shiftPelletCount <= 1 ? baseDirection : RotateDegrees(baseDirection, RandomShotDeviation());
-            FireHitscanShot(dir, stats.damage * shiftDamageMultiplier);
+            // Tiro carregado: 1 bala grande, 3x o dano, atravessa tudo em linha reta.
+            FireBullet(transform.position, baseDirection, damage * GunslingerRules.ChargedShotMultiplier, CardAbility.Shift, -1, false, ChargedShotScale);
+        }
+        else
+        {
+            int pellets = shiftPelletCount + Mathf.RoundToInt(Cards.Sum(CardAbility.Shift, CardStat.ProjectileCount));
+            for (int i = 0; i < pellets; i++)
+            {
+                Vector2 dir = pellets <= 1 ? baseDirection : RotateDegrees(baseDirection, RandomShotDeviation());
+                FireBullet(transform.position, dir, damage, CardAbility.Shift, 0, false);
+            }
         }
 
         // Impulso pra trás — velocidade real (não um Impulse único, que seria zerado no próximo
         // frame por base.Update()); ver UpdateRecoil em Update().
-        recoilVelocity = -baseDirection * shiftRecoilSpeed;
+        recoilVelocity = -baseDirection * shiftRecoilSpeed * Cards.GetOwn(CardAbility.Shift, CardStat.Knockback);
         recoilRemaining = shiftRecoilDuration;
     }
 
@@ -308,13 +368,13 @@ public class Gunslinger : HeroController
         switch (activeAction)
         {
             case ActiveAction.Primary:
-                FireHitscanShot(GetBurstShotDirection(), stats.damage);
+                FirePrimaryVolley(transform.position, RawAimDirection);
                 shotsFiredThisAction++;
                 if (shotsFiredThisAction >= shotsRequiredThisAction) AnimatorTrigger("AttackEndTrigger");
                 break;
 
             case ActiveAction.Ultimate:
-                FireUltimateHomingShot();
+                FireUltimateShot(transform.position);
                 shotsFiredThisAction++;
                 if (shotsFiredThisAction >= shotsRequiredThisAction) AnimatorTrigger("AttackEndTrigger");
                 break;
@@ -333,63 +393,6 @@ public class Gunslinger : HeroController
         isAttackResolving = false; // só tem efeito real se activeAction era Primary — nos outros já estava false (Seção 53 do GDD)
         if (activeAction == ActiveAction.Shift) isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
         activeAction = ActiveAction.None;
-    }
-
-    private static readonly RaycastHit2D[] HitscanBuffer = new RaycastHit2D[8];
-    private static readonly ContactFilter2D HitscanFilter = new ContactFilter2D
-    {
-        useTriggers = true, // essencial — ContactFilter2D novo nasce com isso false, e o
-                             // collider "trigger genérico maior" de todo EnemyController
-                             // (ver EnemyController.cs, CollectDistinct) só é detectado se isso
-                             // estiver true (Physics2D.queriesHitTriggers global é só o default
-                             // do Raycast de 1 resultado só — ContactFilter2D tem o PRÓPRIO flag,
-                             // sobrescreve o global, e nasce false)
-        useLayerMask = true,
-    };
-
-    // ===================== Hitscan compartilhado (Primário + Shift) =====================
-
-    // Raycast único, sem perfuração — para no primeiro MONSTRO DE VERDADE ou no fim da linha.
-    // Sem knockback em nenhum dos dois casos. A Ultimate NÃO usa mais isso — sempre acerta via
-    // FireUltimateHomingShot (sem raycast, sem chance de errar).
-    //
-    // Usa RaycastAll (via ContactFilter2D + buffer) em vez do Raycast de 1 resultado só: todo
-    // monstro tem, no MESMO layer "Enemy", os próprios AttackHitbox_N/S/E/W/NE/etc. — hitboxes
-    // Untagged do ATAQUE do monstro, sem EnemyController nenhum. Os resultados já vêm ordenados
-    // por distância — o primeiro collider marcado "Enemy" é o alvo de verdade.
-    private void FireHitscanShot(Vector2 direction, float damage)
-    {
-        Vector2 origin = transform.position;
-        ContactFilter2D filter = HitscanFilter;
-        filter.SetLayerMask(enemyLayerMask);
-        int count = Physics2D.Raycast(origin, direction, filter, HitscanBuffer, hitscanMaxRange);
-
-        EnemyController enemy = null;
-        Vector2 hitPoint = Vector2.zero;
-        for (int i = 0; i < count; i++)
-        {
-            if (!HitscanBuffer[i].collider.CompareTag("Enemy")) continue;
-            enemy = HitscanBuffer[i].collider.GetComponent<EnemyController>();
-            hitPoint = HitscanBuffer[i].point;
-            break;
-        }
-
-        Vector3 impactPoint;
-        if (enemy != null)
-        {
-            enemy.TakeDamage(damage);
-            impactPoint = hitPoint;
-        }
-        else
-        {
-            impactPoint = origin + direction.normalized * hitscanMaxRange;
-        }
-
-        if (impactVfxPrefab != null)
-        {
-            var vfx = Instantiate(impactVfxPrefab, impactPoint, Quaternion.identity, HeroController.HerosContainer);
-            Destroy(vfx, impactVfxDuration);
-        }
     }
 
     // Desvio angular aleatório, independente por tiro. Magnitude sorteada entre
