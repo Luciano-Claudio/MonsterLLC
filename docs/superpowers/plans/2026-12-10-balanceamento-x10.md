@@ -223,17 +223,19 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
   - `Divine_god_is_20_ranger_shots`.
   - `Today_anchor_barbarian_t8`: com as bases atuais (÷10), as regras antigas e sem loja, a build de dano do Barbarian no tier 8 dá ~896 de DPS / ~1.932 de vida (±10%). Isso confere que o modelo reproduz a tabela da spec 6.2 antes de servir para derivar alguma coisa.
 - [ ] **Passo 2: Rodar e ver falhar.**
-- [ ] **Passo 3: Implementar.** Bases ×10 com o buff do Druid (decisão do plano para cumprir os ±20%):
+- [ ] **Passo 3: Implementar.** Bases ×10, aprovadas pelo usuário em 2026-12-10:
 
   | Herói | Dano | Vida | Recarga | Multiplicador de tiro | DPS base |
   |---|---|---|---|---|---|
   | Barbarian | 40 | 600 | 1 | 1 | 40 |
   | Ranger | 30 | 300 | 1,2 | 2 | 50 |
   | Mage | 40 | 240 | 0,8 | 1 | 50 |
-  | Druid | 90 | 360 | 2 | 1 | 45 |
+  | Druid | 40 | 360 | 2 | 2 (vinhas) | 40 |
   | Rogue | 40 | 280 | 1 | 1 | 40 |
 
-  Barbarian e Ranger também saem do ×10 puro (30 e 40), para caber nos ±20%.
+  Barbarian e Ranger saem do ×10 puro (30 e 40) para caber nos ±20%.
+
+  **Druid:** o dano sobe só para 40, em vez de 90. O buff vem das vinhas. O ataque dele hoje é quase de alvo único, e com mais vinhas fica "em área", como o dos outros heróis. Ele começa com **2 vinhas** e cada nível de carta de vinha (ProjectileCount do primário) dá **+2 vinhas** (Tarefa 7).
 - [ ] **Passo 4: Rodar e ver passar.** Se `Shop_profiles_order` falhar, os ajustes permitidos são estes, e cada um entra no ledger como Ruling:
   - mexer no `healthPerLevel` dos itens (spec 5, recalibrar);
   - mexer nas metas dentro das faixas da spec 6.3.
@@ -249,11 +251,16 @@ Os multiplicadores da build fechada saem das cartas reais. O modelo recebe os n�
   - `FinalBossHealth` ← `DivineGodHealth()`.
 - Modificar: `Assets/Resources/MonsterScalingSettings.asset` (mesmas tabelas, via eval) e rodar o "Aplicar nos prefabs" (`Assets/Editor/MonsterScalingApplier.cs`) por eval.
 - Modificar: prefabs dos 12 heróis (`stats.damage`/`stats.maxHealth`): os 5 ativos pela tabela da Tarefa 6, os 7 inativos ×10.
+- Modificar (Druid): `vineCount` do prefab do Druid de 1 para **2**. `DruidRules.VineCount` passa a contar as cartas em dobro: `baseCount + 2 × RoundToInt(cardProjectiles) + loja`. A loja "Natureza" continua +1 por nível *(decisão do plano: o usuário só pediu ×2 nas cartas)*. Só o Druid muda; o ProjectileCount dos outros heróis (flechas do Ranger) continua igual. O texto da carta de vinha, quando o herói é o Druid, mostra +2 por nível (EN + pt-BR).
+- Teste (Druid): atualizar `Assets/Tests/EditMode/DruidRulesTests.cs`:
+  - `VineCount(2, 0f, 0, false) == 2`;
+  - `VineCount(2, 2f, 3, false) == 9` (2 + 4 + 3);
+  - Feral continua sem vinhas da loja: `VineCount(2, 2f, 3, true) == 6`.
 - Modificar: valores fixos de dano ou vida (spec 4). Levantar com grep por campos `damage`/`Damage`/`health`/`Health`/`shield` não percentuais em `RunSettings.asset`, cartas (`Assets/Settings/Cards/**`), upgrades da loja e prefabs de poças e projéteis de herói. Gravar a lista no ledger antes de mudar. Exemplos: espinhos, dano fixo de cartas, poças de monstro (o Applier já escala os "por segundo" pela diferença de tabela — não multiplicar de novo).
 - Modificar: `healthPerLevel` dos itens, com os valores que saíram da Tarefa 6.
 - Teste: `Assets/Tests/EditMode/MonsterScalingTests.cs` (atualizar os valores esperados) e um novo `HeroBaseStatsTests` que carrega os 5 prefabs ativos e confere dano e vida da tabela.
 
-- [ ] **Passo 1: Atualizar `MonsterScalingTests` para as tabelas novas e escrever `HeroBaseStatsTests`.** Rodar e ver falhar.
+- [ ] **Passo 1: Atualizar `MonsterScalingTests` e `DruidRulesTests` para as regras novas e escrever `HeroBaseStatsTests`** (inclui o `vineCount` 2 do Druid). Rodar e ver falhar.
 - [ ] **Passo 2: Mudar o código e rodar os evals de assets.** Um eval por grupo: heróis, settings + Applier, valores fixos, itens. Conferir `git diff --stat` depois de cada um.
 - [ ] **Passo 3: Rodar os testes da Tarefa 7 e ver passar.**
 - [ ] **Passo 4: Suíte inteira.** `bash .superpowers/tools/edittests.sh`. Esperado: tudo verde, menos os 3 `BagTests` conhecidos.
