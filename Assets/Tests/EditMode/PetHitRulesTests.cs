@@ -13,30 +13,15 @@ public class PetHitRulesTests
     }
 
     [Test]
-    public void Sem_carta_sem_mordida_nem_cura()
-    {
-        Assert.AreEqual(0f, PetHitRules.BiteDps(10f, 0f));
-        float c = 0f;
-        Assert.AreEqual(0, PetHitRules.VitalBondHeal(0, ref c, 50));
-        Assert.AreEqual(0f, c, "sem carta não conta golpe");
-    }
+    public void Sem_carta_sem_mordida() => Assert.AreEqual(0f, PetHitRules.BiteDps(10f, 0f));
 
+    // Balanceamento ×10 (spec 9): Vital Bond virou "golpe de pet ativa a regeneração por 3 s" (HealRules.Window).
     [Test]
-    public void Cura_a_cada_10_golpes_vale_o_nivel()
+    public void Golpe_de_pet_ativa_a_janela_so_com_carta()
     {
-        float c = 0f;
-        Assert.AreEqual(0, PetHitRules.VitalBondHeal(3, ref c, 9));
-        Assert.AreEqual(3, PetHitRules.VitalBondHeal(3, ref c, 1), "10º golpe cura o nível (3)");
-        Assert.AreEqual(0f, c, 1e-4f);
-        Assert.AreEqual(10, PetHitRules.VitalBondHeal(5, ref c, 20), "20 golpes de uma vez = 2 curas");
-    }
-
-    [Test]
-    public void Varios_pets_somam_no_mesmo_contador()
-    {
-        float c = 0f;
-        PetHitRules.VitalBondHeal(1, ref c, 5); // Fênix 1
-        Assert.AreEqual(1, PetHitRules.VitalBondHeal(1, ref c, 5), "Fênix 2 completa os 10");
+        Assert.IsFalse(PetHitRules.TriggersVitalBond(0, 5));
+        Assert.IsFalse(PetHitRules.TriggersVitalBond(3, 0));
+        Assert.IsTrue(PetHitRules.TriggersVitalBond(3, 1));
     }
 
     // Fúria Compartilhada (×1,5 por 5 s) e Fênix Vingativa usam o mesmo bônus temporário: antes o mais novo apagava o

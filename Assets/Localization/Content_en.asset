@@ -79,7 +79,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890117
-    m_Localized: 'Every 10 hits, heal {0} of your max HP
+    m_Localized: 'Hitting an enemy: regenerate {0} of your max HP per second for
+      3s
 
       +{1} max HP'
     m_Metadata:
@@ -122,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 913084417
-    m_Localized: 'Regenerate {0} of your max HP every 10s
+    m_Localized: 'Regenerate {0} of your max HP per second
 
       +{1} max HP'
     m_Metadata:
@@ -251,7 +252,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861635
-    m_Localized: 'Every 10 kills, heal {0} of your max HP
+    m_Localized: 'Killing an enemy: regenerate {0} of your max HP per second for
+      3s
 
       +{1} max HP'
     m_Metadata:
@@ -1045,7 +1047,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325569
-    m_Localized: Regenerate 5% / 15% / 25% of your max HP every 10s (by level)
+    m_Localized: Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level)
     m_Metadata:
       m_Items: []
   - m_Id: 1177325570
@@ -1165,8 +1167,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176641
-    m_Localized: 'Every 10 hits from your pets (all pets add up), heal {0} of your
-      max HP
+    m_Localized: 'Your pets hitting an enemy: regenerate {0} of your max HP per second
+      for 3s
 
       +{1} max HP'
     m_Metadata:

@@ -12,7 +12,7 @@ public static class PermanentBonuses
     public static float DamageFactor { get; private set; } = 1f;
     public static float MaxHealthFactor { get; private set; } = 1f;
     public static float ArmorAdd { get; private set; }
-    public static int RegenLevel { get; private set; } // Regeneração: cura fixa por tick (HealRules.ShopRegenPerTick)
+    public static int RegenLevel { get; private set; } // Regeneração: nível da loja → %/s (HealRules.ShopRegenPercent)
     public static float MoveSpeedFactor { get; private set; } = 1f;
     public static float CooldownFactor { get; private set; } = 1f;
     public static float UltimateChargeFactor { get; private set; } = 1f;

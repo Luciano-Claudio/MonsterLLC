@@ -242,7 +242,7 @@ public class Barbarian : HeroController, ICloneHero
             if (shiftRegenPercentPerSecond > 0f)
             {
                 using var shiftSource = StatSource.Push(StatSource.Skill(1)); // resumo da run
-                float shiftHealed = Heal(EffectiveMaxHealth * shiftRegenPercentPerSecond / 100f * Time.deltaTime, showFloatingText: false);
+                float shiftHealed = HealContinuous(EffectiveMaxHealth * shiftRegenPercentPerSecond / 100f * Time.deltaTime); // teto de 8%/s (balanceamento ×10)
                 shiftRegenTextAccumulator += shiftHealed;
             }
 

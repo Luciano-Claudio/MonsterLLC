@@ -15,7 +15,7 @@ MonoBehaviour:
   id: perm_regeneration
   buttonName: Life_Regen_Button
   title: Regeneration
-  description: Regenerate 5% / 15% / 25% of your max HP every 10s (by level)
+  description: Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level)
   icon: {fileID: -535371263, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   stat: 3
   maxLevel: 3

@@ -214,7 +214,7 @@ public class XpGemPool : MonoBehaviour
                 break;
             case LootKind.StatItem: GameEvents.StatItemCollected(); break;
             case LootKind.RerollDice: GameEvents.RerollDiceCollected(); break;
-            case LootKind.Meat: HeroController.Instance?.HealFromPickup(RunSettings.Current.meatHeal); break;
+            case LootKind.Meat: if (HeroController.Instance != null) HeroController.Instance.HealFromPickup(HealRules.MeatHeal(HeroController.Instance.EffectiveMaxHealth)); break; // 10% da vida máxima (spec 9)
             case LootKind.Magnet: Sfx.Play(SoundId.StatItem); Instance?.CollectAll(); break;
             case LootKind.Freeze: Sfx.Play(SoundId.Frost); FreezeAllEnemies(RunSettings.Current.freezeSeconds); break;
         }

@@ -1811,47 +1811,71 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             statusGoldIndicator.SetActive(shouldShow);
     }
 
-    // Recuperação/Metabolismo Acelerado/Fôlego Eterno (World Perks) — % do HP MÁXIMO efetivo
-    // por segundo, em TICKS (não mais contínuo) — pedido do usuário (2026-11-13): regen
-    // contínuo (curando todo frame) tava forte demais na prática, mesmo com a %/segundo
-    // "parecendo" baixa, porque nunca para nem 1 frame. Agora só cura 1x a cada
-    // hpRegenTextInterval segundos, de uma vez (a % acumulada daquele intervalo todo) — igual
-    // valor médio por minuto, mas em degraus visíveis, nunca escondendo dano sofrido ENTRE os
-    // ticks. Heal() já cuida do clamp/evento/Floating Text.
+    // Balanceamento ×10 (spec 9): curas contínuas em % da vida máxima por segundo, curadas TODO quadro (sem texto)
+    // e mostradas num texto só a cada hpRegenTextInterval. Fontes: Regeneração da loja, Everliving Heart, Reaper's
+    // Feast / Crimson Pact / Vital Bond (enquanto a janela de 3 s está aberta) e os World Perks antigos de regen.
+    // Cartas sofrem o debuff de cura do mapa; a loja não. Tudo passa pelo teto de HealContinuous.
     [SerializeField] private float hpRegenTextInterval = 2f;
     private float hpRegenTextElapsed;
-
-    // Cura fixa por tick (decisão do usuário 2026-11-30): Everliving Heart = nível, Regeneração da loja = 1/3/5
-    // (HealRules). O texto da carta/loja mostra uma % "fake". Os World Perks antigos continuam em %.
-    private int RegenFlatPerTick => HealRules.RegenPerTick(Cards.Level(CardAbility.None, CardStat.Regen), PermanentBonuses.RegenLevel);
-
-    // Everliving Heart + Regeneração da loja: relógio próprio de HealRules.FlatRegenInterval (10 s, pedido do
-    // usuário 2026-11-30); os World Perks antigos (%) continuam no tick de hpRegenTextInterval.
-    private float flatRegenElapsed;
+    private float hpRegenTextAccumulator;
 
     private void UpdateHpRegen()
     {
-        if (HpRegenPercentPerSecond > 0f)
-        {
-            hpRegenTextElapsed += Time.deltaTime;
-            if (hpRegenTextElapsed >= hpRegenTextInterval)
-            {
-                // Tick: cura de verdade — inteira, pra cima, mínimo 1 (HealRules, via Heal).
-                using (StatSource.Push(StatSource.Regen)) Heal(EffectiveMaxHealth * HpRegenPercentPerSecond / 100f * hpRegenTextElapsed);
-                hpRegenTextElapsed = 0f;
-            }
-        }
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
+        CardRunState.ReaperWindow = HealRules.Window(CardRunState.ReaperWindow, false, dt);
+        CardRunState.CrimsonWindow = HealRules.Window(CardRunState.CrimsonWindow, false, dt);
+        CardRunState.VitalWindow = HealRules.Window(CardRunState.VitalWindow, false, dt);
 
-        int flat = RegenFlatPerTick;
-        if (flat <= 0) { flatRegenElapsed = 0f; return; }
-        flatRegenElapsed += Time.deltaTime;
-        if (flatRegenElapsed < HealRules.FlatRegenInterval) return;
-        flatRegenElapsed = 0f;
-        // Everliving Heart (carta) sofre o debuff de cura do mapa; a Regeneração da loja não.
-        int cardRegen = Mathf.Max(0, Cards.Level(CardAbility.None, CardStat.Regen));
-        using var regenSource = StatSource.Push(StatSource.Regen); // resumo da run
-        float healed = Heal(flat - cardRegen + cardRegen * MapRun.Modifiers.healMultiplier, roundWhole: false);
-        if (Cards.Sum(CardAbility.None, CardStat.Regen) > 0f) CardVfx.HealSpark(this, healed); // Everliving Heart: Heal dos status 1 vez
+        float max = EffectiveMaxHealth;
+        float map = MapRun.Modifiers.healMultiplier;
+        float healed = 0f;
+        float regen = HealRules.ShopRegenPercent(PermanentBonuses.RegenLevel)
+            + HealRules.RegenPercent(Cards.Level(CardAbility.None, CardStat.Regen)) * map
+            + HpRegenPercentPerSecond / 100f;
+        if (regen > 0f) using (StatSource.Push(StatSource.Regen)) healed += HealContinuous(max * regen * dt);
+        healed += WindowRegen(CardRunState.ReaperWindow, CardStat.KillHeal, max * map * dt);
+        healed += WindowRegen(CardRunState.CrimsonWindow, CardStat.Lifesteal, max * map * dt);
+        healed += WindowRegen(CardRunState.VitalWindow, CardStat.VitalBond, max * map * dt);
+
+        hpRegenTextAccumulator += healed;
+        hpRegenTextElapsed += dt;
+        if (hpRegenTextElapsed < hpRegenTextInterval) return;
+        hpRegenTextElapsed = 0f;
+        if (hpRegenTextAccumulator >= 1f)
+        {
+            GameEvents.HealReceived(GetFloatingTextSpawnPosition(), hpRegenTextAccumulator);
+            CardVfx.HealSpark(this, hpRegenTextAccumulator); // Heal dos status 1 vez por texto
+        }
+        hpRegenTextAccumulator = 0f;
+    }
+
+    private float WindowRegen(float window, CardStat stat, float maxTimesDt)
+    {
+        if (window <= 0f) return 0f;
+        int level = Cards.Level(CardAbility.None, stat);
+        if (level <= 0) return 0f;
+        using (StatSource.Push(CardSources.For(stat))) return HealContinuous(maxTimesDt * HealRules.RegenPercent(level));
+    }
+
+    // Teto das curas contínuas (spec 9): no máximo 8% da vida máxima por segundo somando TODAS as fontes contínuas
+    // (inclusive as de perk dos heróis, como a regeneração do Shift do Barbarian e a do Ranger). Orçamento por quadro;
+    // o que passar vai como "desperdiçada" no resumo. Sem texto (quem chama decide).
+    private int continuousBudgetFrame = -1;
+    private float continuousBudget;
+
+    protected float HealContinuous(float amount)
+    {
+        if (amount <= 0f) return 0f;
+        if (continuousBudgetFrame != Time.frameCount)
+        {
+            continuousBudgetFrame = Time.frameCount;
+            continuousBudget = HealRules.ContinuousCapPerSecond * EffectiveMaxHealth * Time.deltaTime;
+        }
+        float allowed = Mathf.Min(amount, continuousBudget);
+        continuousBudget -= allowed;
+        if (amount > allowed) RunStats.AddHeal(StatSource.Current, 0f, amount - allowed);
+        return allowed > 0f ? Heal(allowed, showFloatingText: false) : 0f;
     }
 
     // Etapa 3 — dano base dos efeitos de item (Blast Charm): o do ataque primário com os bônus de

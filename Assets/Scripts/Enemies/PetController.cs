@@ -439,7 +439,7 @@ public class PetController : MonoBehaviour
         EnemyController.CollectDistinct(results, count, hitTargets);
         // Metade do dano do herói (PetHitRules.HitDamage); sem herói (não acontece em jogo), cai no valor do prefab.
         float finalDamage = HitDamageNow;
-        // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital cura o herói a cada 10 golpes.
+        // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital ativa a regeneração do herói por 3 s.
         float searing = petCardsApply ? HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite) : 0f;
         int vitalLevel = petCardsApply ? HeroController.Cards.Level(CardAbility.None, CardStat.VitalBond) : 0;
         int hits = 0;
@@ -457,8 +457,7 @@ public class PetController : MonoBehaviour
             }
         }
         // Contador único da run: todos os pets enchem os mesmos 10 golpes (pedido do usuário).
-        int heal = PetHitRules.VitalBondHeal(vitalLevel, ref CardRunState.VitalBondHits, hits);
-        if (heal > 0 && ownerHero != null) using (StatSource.Push(CardSources.For(CardStat.VitalBond))) ownerHero.HealFromCard(heal);
+        if (PetHitRules.TriggersVitalBond(vitalLevel, hits)) CardRunState.VitalWindow = HealRules.TriggerWindow; // regenera por 3 s (HeroController.UpdateHpRegen)
         if (hits > 0) HitLanded?.Invoke(this, hitTargets, finalDamage);
     }
 

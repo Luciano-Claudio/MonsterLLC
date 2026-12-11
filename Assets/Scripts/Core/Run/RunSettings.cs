@@ -68,11 +68,10 @@ public class RunSettings : ScriptableObject
     public GameObject rerollDicePrefab;
     [Range(0f, 1f)] public float diceChanceCommon = 0.002f; // 🔢 0,2% (pedido do usuário 2026-11-30: caía demais com a horda)
     [Range(0f, 1f)] public float diceChanceBoss = 0.05f; // 🔢
-    [Tooltip("Meat (2026-12-05): ao coletar, cura meatHeal de vida.")]
+    // Meat: cura 10% da vida máxima (HealRules.MeatPercent, balanceamento ×10).
     public GameObject meatPrefab;
     [Range(0f, 1f)] public float meatChanceCommon = 0.05f; // 🔢 5% em monstro comum (era 1% — amigos 2026-12-07)
     [Range(0f, 1f)] public float meatChanceBoss = 0.05f; // 🔢 5% em mini boss/boss
-    public float meatHeal = 4f; // 🔢
     [Tooltip("Pacote alpha 0.2 — Ímã: ao coletar, puxa todo o loot do chão. Sai de qualquer monstro.")]
     public GameObject magnetPrefab;
     [Range(0f, 1f)] public float magnetDropChance = 0.0005f; // 🔢 0,05%

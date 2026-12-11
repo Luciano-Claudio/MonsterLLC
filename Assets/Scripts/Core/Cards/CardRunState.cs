@@ -40,9 +40,10 @@ public static class CardRunState
     public static float TrailDistance;       // Rastro de Chamas: distância andada desde a última poça
     public static UnityEngine.Vector2? TrailLastPosition; // Rastro de Chamas: posição do herói no frame anterior
     public static float ThornCooldown;
-    public static float LifestealCarry;  // Crimson Pact: golpes contados (tick da chama do Mage = 1/3) até 10
-    public static float KillHealCount;   // Reaper's Feast: kills contados até 10
-    public static float VitalBondHits;   // Vínculo Vital: golpes de TODOS os pets até 10
+    // Balanceamento ×10 (spec 9): janelas de regeneração (s restantes) — matar/acertar renova pra 3 s, não acumula.
+    public static float ReaperWindow;    // Reaper's Feast: matar
+    public static float CrimsonWindow;   // Crimson Pact: acertar
+    public static float VitalWindow;     // Vital Bond: pet acertar
     public static float RelentlessCastingWindowStart;
     public static float RelentlessCastingInWindow;
     public static bool InEcho;            // guarda de reentrada (Echo Fang, Shattered Fortune, Overkill)
@@ -67,7 +68,7 @@ public static class CardRunState
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f; MeteorTimer = 0f;
         AvatarTimer = 0f; AvatarElapsed = -1f; AvatarScale = 1f; AbyssTimer = 0f; AutoUltimateElapsed = 0f; TrailDistance = 0f; TrailLastPosition = null;
-        LifestealCarry = 0f; KillHealCount = 0f; VitalBondHits = 0f;
+        ReaperWindow = 0f; CrimsonWindow = 0f; VitalWindow = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
         RunSeconds = 0f; EmberInvulnerableRemaining = 0f; ExtraReduction = 0f; RelentlessArmed = false;

@@ -69,8 +69,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890117
-    m_Localized: "A cada 10 acertos, voc\xEA recupera {0} do HP m\xE1ximo\n+{1} de
-      HP m\xE1ximo"
+    m_Localized: "Acertar um inimigo: regenera {0} do HP m\xE1ximo por segundo por
+      3s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 908890118
@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 913084417
-    m_Localized: "Recupera {0} do HP m\xE1ximo a cada 10s\n+{1} de HP m\xE1ximo"
+    m_Localized: "Regenera {0} do HP m\xE1ximo por segundo\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 917278720
@@ -211,8 +211,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861635
-    m_Localized: "A cada 10 abates, voc\xEA recupera {0} do HP m\xE1ximo\n+{1} de
-      HP m\xE1ximo"
+    m_Localized: "Matar um inimigo: regenera {0} do HP m\xE1ximo por segundo por
+      3s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 929861636
@@ -996,7 +996,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325569
-    m_Localized: "Regenera 5% / 15% / 25% do seu HP m\xE1ximo a cada 10s (por n\xEDvel)"
+    m_Localized: "Regenera 0,5% / 0,8% / 1,2% do seu HP m\xE1ximo por segundo (por
+      n\xEDvel)"
     m_Metadata:
       m_Items: []
   - m_Id: 1177325570
@@ -1136,8 +1137,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176641
-    m_Localized: "A cada 10 acertos dos seus pets (todos somam), voc\xEA recupera
-      {0} do HP m\xE1ximo\n+{1} de HP m\xE1ximo"
+    m_Localized: "Seus pets acertarem um inimigo: regenera {0} do HP m\xE1ximo por
+      segundo por 3s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 445468575043584

@@ -362,7 +362,7 @@ public class Ranger : HeroController, ICloneHero
         if (!isCamouflaged && outOfCombatRegenPercentPerSecond > 0f)
         {
             using var regenSource = StatSource.Push(StatSource.Regen); // resumo da run
-            float healed = Heal(stats.maxHealth * outOfCombatRegenPercentPerSecond / 100f * Time.deltaTime, showFloatingText: false);
+            float healed = HealContinuous(stats.maxHealth * outOfCombatRegenPercentPerSecond / 100f * Time.deltaTime); // teto de 8%/s (balanceamento ×10)
             predatorRegenAccumulator += healed;
             predatorRegenElapsed += Time.deltaTime;
             if (predatorRegenElapsed >= 1f)

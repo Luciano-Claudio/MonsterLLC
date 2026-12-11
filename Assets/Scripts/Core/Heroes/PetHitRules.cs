@@ -20,15 +20,9 @@ public static class PetHitRules
 
     public static float BiteDps(float hitDamage, float searing) => hitDamage * searing;
 
-    // Vínculo Vital (pedido do usuário 2026-12-08): a cada 10 golpes de pet — contador ÚNICO da run, então mais
-    // pets enchem mais rápido — cura = nível da carta (mesma regra do Crimson Pact; a % do texto é "fake").
-    public const int VitalBondHitsEvery = 10;
-
-    public static int VitalBondHeal(int level, ref float counter, int hits)
-    {
-        if (level <= 0 || hits <= 0) return 0;
-        return HealRules.Batches(ref counter, hits, VitalBondHitsEvery) * level;
-    }
+    // Vínculo Vital — balanceamento ×10 (spec 9): golpe de pet ativa a regeneração do herói por 3 s
+    // (HealRules.Window, taxa HealRules.RegenPercent(nível)); mais golpes só renovam a janela.
+    public static bool TriggersVitalBond(int level, int hits) => level > 0 && hits > 0;
 
     // Com 1 acúmulo só, aplicar troca o DoT ativo: a mordida (fraca) nunca pode apagar o Fogo/
     // Sangramento mais forte que o próprio herói já pôs no monstro. Mesma força só renova.

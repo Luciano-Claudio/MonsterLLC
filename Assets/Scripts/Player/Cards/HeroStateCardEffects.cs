@@ -378,7 +378,7 @@ public class HeroStateCardEffects : MonoBehaviour
     private static void HandleShiftUsed(HeroController hero)
     {
         var t = RunSettings.Current;
-        float heal = S(CardStat.ShiftHeal);
+        float heal = HealRules.ChalicePercent(HeroController.Cards.Level(CardAbility.None, CardStat.ShiftHeal)); // tabela 5/8/12/16/20% (spec 9)
         if (heal > 0f && CardRunState.WellspringCooldown <= 0f)
         {
             using (StatSource.Push(CardSources.For(CardStat.ShiftHeal))) hero.HealFromCard(hero.EffectiveMaxHealth * heal); // Heal dos status 1 vez (pedido do usuário 2026-11-30)

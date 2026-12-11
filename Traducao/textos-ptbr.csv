@@ -308,8 +308,8 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} max HP";"Seu herói fica {0} maior, e a área de todos os seus ataques também
 +{1} de HP máximo";
 Content;card.item_crimson_pact.title;Crimson Pact;Pacto Carmesim;
-Content;card.item_crimson_pact.desc;"Every 10 hits, heal {0} of your max HP
-+{1} max HP";"A cada 10 acertos, você recupera {0} do HP máximo
+Content;card.item_crimson_pact.desc;"Hitting an enemy: regenerate {0} of your max HP per second for 3s
++{1} max HP";"Acertar um inimigo: regenera {0} do HP máximo por segundo por 3s
 +{1} de HP máximo";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Diadema Amaldiçoado;
 Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance to critically hit
@@ -324,8 +324,8 @@ Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of it
 +{1} max HP";"A cada 4 acertos do ataque primário, o golpe se repete no mesmo inimigo com {0} do dano
 +{1} de HP máximo";
 Content;card.item_everliving_heart.title;Everliving Heart;Coração Eterno;
-Content;card.item_everliving_heart.desc;"Regenerate {0} of your max HP every 10s
-+{1} max HP";"Recupera {0} do HP máximo a cada 10s
+Content;card.item_everliving_heart.desc;"Regenerate {0} of your max HP per second
++{1} max HP";"Regenera {0} do HP máximo por segundo
 +{1} de HP máximo";
 Content;card.item_executioners_mark.title;Executioner's Mark;Marca do Carrasco;
 Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to enemies below 30% HP
@@ -372,8 +372,8 @@ Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
 +{1} max HP";"Críticos causam +{0} de dano
 +{1} de HP máximo";
 Content;card.item_reapers_feast.title;Reaper's Feast;Banquete do Ceifador;
-Content;card.item_reapers_feast.desc;"Every 10 kills, heal {0} of your max HP
-+{1} max HP";"A cada 10 abates, você recupera {0} do HP máximo
+Content;card.item_reapers_feast.desc;"Killing an enemy: regenerate {0} of your max HP per second for 3s
++{1} max HP";"Matar um inimigo: regenera {0} do HP máximo por segundo por 3s
 +{1} de HP máximo";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Fortuna Estilhaçada;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage
@@ -576,7 +576,7 @@ Content;shop.perm_move_speed.desc;Increases your movement speed by 5% per level 
 Content;shop.perm_multishot.title;Multishot;Multishot;
 Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per level (up to +5).;Seu ataque primário dispara 1 flecha a mais por nível (até +5).;
 Content;shop.perm_regeneration.title;Regeneration;Regeneração;
-Content;shop.perm_regeneration.desc;Regenerate 5% / 15% / 25% of your max HP every 10s (by level);Regenera 5% / 15% / 25% do seu HP máximo a cada 10s (por nível);
+Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);"Regenera 0,5% / 0,8% / 1,2% do seu HP máximo por segundo (por nível)";
 Content;shop.perm_reroll.title;Reroll;Reroll;
 Content;shop.perm_reroll.desc;Start each run with 1 more reroll per level (up to 6 rerolls).;Comece cada partida com 1 reroll a mais por nível (até 6).;
 Content;shop.perm_revival.title;Revival;Renascer;
@@ -604,8 +604,8 @@ Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time 
 +{1} max HP";"Os golpes do seu pet aplicam o dano contínuo dele por 3s (Fênix: Fogo; Urso e Elemental de Sangue: Sangramento), causando {0} do golpe por segundo
 +{1} de HP máximo";
 Content;card.item_vital_bond.title;Vital Bond;Vínculo Vital;
-Content;card.item_vital_bond.desc;"Every 10 hits from your pets (all pets add up), heal {0} of your max HP
-+{1} max HP";"A cada 10 acertos dos seus pets (todos somam), você recupera {0} do HP máximo
+Content;card.item_vital_bond.desc;"Your pets hitting an enemy: regenerate {0} of your max HP per second for 3s
++{1} max HP";"Seus pets acertarem um inimigo: regenera {0} do HP máximo por segundo por 3s
 +{1} de HP máximo";
 Content;card.stat_pack.title;Pack;Matilha;
 Content;card.stat_pack.desc;"Gain 1 extra pet now and 1 more every 4 minutes, up to 4 pets";"+1 pet a cada 4 min, até 4 pets. Começa já com 1 pet a mais";

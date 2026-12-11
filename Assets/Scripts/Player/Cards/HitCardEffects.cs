@@ -56,16 +56,9 @@ public class HitCardEffects : MonoBehaviour
         // Clone (reflexo do herói): acerto do clone não mexe no estado próprio do herói (cura, Fever, Shift, contadores).
         bool self = CloneSource.HitAffectsHeroSelf(hit.source);
 
-        // Crimson Pact — cura fixa = nível da carta por acerto INTEIRO (decisão do usuário 2026-11-30; a % do texto
-        // é "fake"). Tick da chama do Mage vale hitWeight (1/3): junta e cura quando completa 1 de vida, então
-        // cada monstro na chama dá o nível inteiro por animação, igual a 1 golpe do Barbarian/Ranger.
-        int lifesteal = HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal);
-        if (self && lifesteal > 0)
-        {
-            // A cada 10 golpes (pedido do usuário 2026-11-30).
-            int batches = HealRules.Batches(ref CardRunState.LifestealCarry, hit.hitWeight, HealRules.LifestealHitsEvery);
-            if (batches > 0) using (StatSource.Push(CardSources.For(CardStat.Lifesteal))) hero.HealFromCard(batches * lifesteal);
-        }
+        // Crimson Pact — balanceamento ×10 (spec 9): acertar ativa a regeneração por 3 s (HeroController.UpdateHpRegen);
+        // acertar mais só renova a janela.
+        if (self && HeroController.Cards.Level(CardAbility.None, CardStat.Lifesteal) > 0) CardRunState.CrimsonWindow = HealRules.TriggerWindow;
 
         // Executioner's Mark — raio divino no alvo executado (no máximo 1 por monstro a cada executeVfxInterval).
         if (hit.executed && hit.target != null) ExecuteRay(hit.target, t);
@@ -199,11 +192,9 @@ public class HitCardEffects : MonoBehaviour
 
         float max = hero.EffectiveMaxHealth;
 
-        // Reaper's Feast — cura fixa = nível da carta por kill, sem teto (decisão do usuário 2026-11-30; a % do
-        // texto da carta é "fake").
-        int killHeal = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
-        // A cada 10 kills (pedido do usuário 2026-11-30).
-        if (killHeal > 0 && HealRules.Batches(ref CardRunState.KillHealCount, 1f, HealRules.KillHealEvery) > 0) using (StatSource.Push(CardSources.For(CardStat.KillHeal))) hero.HealFromCard(killHeal); // Heal dos status 1 vez
+        // Reaper's Feast — balanceamento ×10 (spec 9): matar ativa a regeneração por 3 s (HeroController.UpdateHpRegen);
+        // 1 golpe matando 10 monstros só renova a janela.
+        if (HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal) > 0) CardRunState.ReaperWindow = HealRules.TriggerWindow;
 
         // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
         // (não é cura: o brilho de cura de verdade é outro).

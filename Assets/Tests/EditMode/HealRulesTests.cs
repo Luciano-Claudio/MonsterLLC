@@ -24,49 +24,59 @@ public class HealRulesTests
     }
 }
 
-// Curas fixas (decisão do usuário 2026-11-30): o texto da carta mostra uma % "fake", a cura é um inteiro por nível.
-public class FlatHealRulesTests
+// Balanceamento ×10 (spec 9): curas em % da vida máxima por segundo; cartas de gatilho = regeneração enquanto a
+// janela de 3 s está aberta (renova, não acumula); teto de 8%/s nas curas contínuas.
+public class PercentHealRulesTests
 {
     [Test]
-    public void Shop_regeneration_heals_1_3_5_per_tick()
+    public void Everliving_level5_is_2_percent()
     {
-        Assert.AreEqual(0, HealRules.ShopRegenPerTick(0));
-        Assert.AreEqual(1, HealRules.ShopRegenPerTick(1));
-        Assert.AreEqual(3, HealRules.ShopRegenPerTick(2));
-        Assert.AreEqual(5, HealRules.ShopRegenPerTick(3));
-        Assert.AreEqual(5, HealRules.ShopRegenPerTick(4));
+        Assert.AreEqual(0.005f, HealRules.RegenPercent(1), 1e-6f);
+        Assert.AreEqual(0.02f, HealRules.RegenPercent(5), 1e-6f);
+        Assert.AreEqual(0f, HealRules.RegenPercent(0), 1e-6f);
     }
 
     [Test]
-    public void Everliving_heart_level_plus_shop_per_tick()
+    public void Shop_regen_by_level()
     {
-        Assert.AreEqual(0, HealRules.RegenPerTick(0, 0));
-        Assert.AreEqual(1, HealRules.RegenPerTick(1, 0));
-        Assert.AreEqual(5, HealRules.RegenPerTick(5, 0));
-        Assert.AreEqual(8, HealRules.RegenPerTick(3, 3));
-    }
-    // Pedido do usuário (2026-11-30): Reaper's Feast a cada 10 kills, Crimson Pact a cada 10 golpes.
-    [Test]
-    public void Batch_completes_every_ten()
-    {
-        float counter = 0f; int total = 0;
-        for (int i = 0; i < 9; i++) total += HealRules.Batches(ref counter, 1f, HealRules.KillHealEvery);
-        Assert.AreEqual(0, total, "9 kills: nada");
-        total += HealRules.Batches(ref counter, 1f, HealRules.KillHealEvery);
-        Assert.AreEqual(1, total, "10º kill: cura");
-        Assert.AreEqual(0f, counter, 1e-4f);
+        Assert.AreEqual(0.005f, HealRules.ShopRegenPercent(1), 1e-6f);
+        Assert.AreEqual(0.008f, HealRules.ShopRegenPercent(2), 1e-6f);
+        Assert.AreEqual(0.012f, HealRules.ShopRegenPercent(3), 1e-6f);
     }
 
     [Test]
-    public void Mage_flame_ticks_count_as_a_third_of_a_hit()
+    public void Reaper_window_renews_not_stacks()
     {
-        float counter = 0f; int total = 0;
-        for (int i = 0; i < 29; i++) total += HealRules.Batches(ref counter, 1f / 3f, HealRules.LifestealHitsEvery);
-        Assert.AreEqual(0, total, "29 ticks (< 10 golpes): nada");
-        total += HealRules.Batches(ref counter, 1f / 3f, HealRules.LifestealHitsEvery);
-        Assert.AreEqual(1, total, "30 ticks = 10 golpes: cura");
+        float w = 0f;
+        for (int i = 0; i < 10; i++) w = HealRules.Window(w, true, 0f);
+        Assert.AreEqual(3f, w, 1e-6f);
     }
 
     [Test]
-    public void Regen_ticks_every_ten_seconds() => Assert.AreEqual(10f, HealRules.FlatRegenInterval);
+    public void Window_expires_after_3s()
+    {
+        float w = HealRules.Window(0f, true, 0f);
+        w = HealRules.Window(w, false, 2.9f);
+        Assert.Greater(w, 0f);
+        w = HealRules.Window(w, false, 0.2f);
+        Assert.AreEqual(0f, w, 1e-6f);
+    }
+
+    [Test]
+    public void Continuous_heal_is_capped_at_8_percent() =>
+        Assert.AreEqual(0.08f, HealRules.ContinuousPercentPerSecond(5, 3, 5, true, 5, true, 5, true, 0f), 1e-6f);
+
+    [Test]
+    public void Inactive_trigger_cards_add_nothing() =>
+        Assert.AreEqual(0.02f, HealRules.ContinuousPercentPerSecond(5, 0, 5, false, 5, false, 5, false, 0f), 1e-6f);
+
+    [Test]
+    public void Other_percent_enters_the_cap() =>
+        Assert.AreEqual(0.08f, HealRules.ContinuousPercentPerSecond(5, 0, 0, false, 0, false, 0, false, 0.07f), 1e-6f);
+
+    [Test]
+    public void Chalice_level3_is_12_percent() => Assert.AreEqual(0.12f, HealRules.ChalicePercent(3), 1e-6f);
+
+    [Test]
+    public void Meat_heals_10_percent_of_max() => Assert.AreEqual(100f, HealRules.MeatHeal(1000f), 1e-4f);
 }
