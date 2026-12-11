@@ -52,7 +52,7 @@ public static class AutoPlayRules
     // Floresta: vinhas nascem longe (até o teto do Auto Play). Feral: garra, cresce com o tamanho do urso.
     public static float DruidPrimaryRange(bool feral, float bodyScale) => feral ? DruidFeralBaseRange * bodyScale : MaxPrimaryRange;
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
-    // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) quando cercado.
+    // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) com 3+ monstros dentro do alcance do golpe.
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
 
     // Direção pra longe do centro do grupo; grupo em cima do herói = usa a direção reserva (ex.: andar).

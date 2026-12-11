@@ -370,7 +370,36 @@ public class Paladin : HeroController, ICloneHero
 
     // ===================== Auto Play + clone (ativação 2026-12-11) =====================
     protected override float AutoPlayPrimaryRange => hammerMaxRange;
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.PaladinWantsBash(autoScan.SurroundCount);
+    // Golpe automático (2026-12-11): conta quem o golpe ACERTARIA (as 4 áreas do escudo, alcance real ~4,5) em vez do
+    // raio de 2 do "cercado" — assim ele espera o grupo entrar no alcance. Recontado só 10x/s (ScanInterval).
+    protected override bool AutoPlayWantsShift()
+    {
+        bashReachTimer -= Time.deltaTime;
+        if (bashReachTimer <= 0f) { bashReachTimer = AutoPlayRules.ScanInterval; bashReachCount = CountInBashReach(); }
+        return AutoPlayRules.PaladinWantsBash(bashReachCount);
+    }
+
+    private float bashReachTimer;
+    private int bashReachCount;
+    private readonly HashSet<EnemyController> bashReach = new();
+
+    private int CountInBashReach()
+    {
+        bashReach.Clear();
+        AddBashReach(shieldBashHitboxN);
+        AddBashReach(shieldBashHitboxS);
+        AddBashReach(shieldBashHitboxE);
+        AddBashReach(shieldBashHitboxW);
+        return bashReach.Count;
+    }
+
+    private void AddBashReach(Collider2D hitbox)
+    {
+        if (hitbox == null) return;
+        int count = hitbox.Overlap(ContactFilter2D.noFilter, OverlapBuffer);
+        EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
+        foreach (var e in hitTargets) if (!e.IsDead) bashReach.Add(e);
+    }
 
     // Clone (carta): joga os martelos da posição dele mirando o alvo; na "ult", 8 martelos em círculo (as espadas são
     // filhas do herói e não dá para copiá-las). A fonte do clone (CloneSource.Current) vai junto em cada martelo.
