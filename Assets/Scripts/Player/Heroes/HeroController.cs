@@ -1381,17 +1381,26 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Checa ANTES de gastar energia — sem isso, um herói que recusa a Ultimate por dentro
         // (ex.: Coruja do Druid, isAttacking de qualquer herói) ainda perdia a energia toda,
         // já que UseUltimate() é void e o "return" cedo dele é invisível pra quem chamou.
-        if (!CanUseUltimate()) return;
+        bool byClone = UsesUltimateClone; // Ultimate por clone (2026-12-11): o herói não para nem entra na animação
+        if (!(byClone ? CanCastUltimateClone() : CanUseUltimate())) return;
         if (!UltimateEnergyReady) return; // etapas 1+2 — carta de energia da Ultimate (dentro de UltimateEnergyReady)
-        // Releitura forçada antes de congelar — o Input System processa este clique ANTES
-        // do Update() deste frame, então sem isso a mira congelaria com o valor do frame
-        // ANTERIOR (podendo estar bem perto do herói se o mouse só chegou na posição final
-        // no exato frame do clique), não com a posição real do mouse agora.
-        if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
-        else ApplyAim(autoAim);
-        UltimateFromAuto = !AutoPlayRules.ReadsPlayerAim(source);
-        actionIsPrimary = false;
-        UseUltimate();
+        if (byClone && !CastUltimateClone(auto: !AutoPlayRules.ReadsPlayerAim(source)))
+        {
+            if (!CanUseUltimate()) return; // clone não nasceu: caminho antigo, com a trava antiga
+            byClone = false;
+        }
+        if (!byClone)
+        {
+            // Releitura forçada antes de congelar — o Input System processa este clique ANTES
+            // do Update() deste frame, então sem isso a mira congelaria com o valor do frame
+            // ANTERIOR (podendo estar bem perto do herói se o mouse só chegou na posição final
+            // no exato frame do clique), não com a posição real do mouse agora.
+            if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
+            else ApplyAim(autoAim);
+            UltimateFromAuto = !AutoPlayRules.ReadsPlayerAim(source);
+            actionIsPrimary = false;
+            UseUltimate();
+        }
         GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
         stats.energy = 0f;
         GameEvents.EnergyChanged(stats.energy, stats.maxEnergy);
@@ -1402,7 +1411,13 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // nunca cancela uma Ultimate com duração (Alce). Mira = a do Auto Play. false = não saiu agora (tenta depois).
     public bool TryFreeUltimate()
     {
-        if (isDead || isTrapped || isAttacking || IsUltimateActive || !CanUseUltimate()) return false;
+        if (isDead || isTrapped || IsUltimateActive) return false;
+        if (UsesUltimateClone && CanCastUltimateClone() && CastUltimateClone(auto: true))
+        {
+            GameEvents.UltimateUsed(); // Fúria Compartilhada (pets)
+            return true;
+        }
+        if (isAttacking || !CanUseUltimate()) return false;
         ApplyAim(AutoPlayUltimateAim());
         UltimateFromAuto = true;
         actionIsPrimary = false;

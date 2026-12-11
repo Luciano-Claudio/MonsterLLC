@@ -204,6 +204,8 @@ public abstract partial class HeroController
         bool wantsShift = AutoShiftOn && !wantsUlt && !isUsingSecondaryAbility && secondaryAbilityCooldown.IsReady && AutoPlayWantsShift();
         if (!wantsUlt && !wantsShift) return;
 
+        // Ultimate por clone (2026-12-11): sai na hora, sem esperar o golpe atual (o herói não para).
+        if (wantsUlt && UsesUltimateClone) { TryUseUltimate(AbilitySource.Auto, AutoPlayUltimateAim()); return; }
         if (isAttacking) { autoAbilityPending = true; return; } // espera o golpe atual acabar
 
         if (wantsUlt) { TryUseUltimate(AbilitySource.Auto, AutoPlayUltimateAim()); return; }
