@@ -108,7 +108,7 @@ public class Cleric : HeroController
     // clique no vazio não gasta o cooldown do Cleric.
     protected override bool ShouldConsumeCooldownOnAttack()
     {
-        FindNearestEnemiesInRadius(projectileCount, pendingTargets);
+        FindNearestEnemiesInRadius(ProjectileCount, pendingTargets);
         return pendingTargets.Count > 0;
     }
 
@@ -130,7 +130,7 @@ public class Cleric : HeroController
     {
         results.Clear();
 
-        var hits = Physics2D.OverlapCircleAll(AttackRadiusCenter, attackRadius, enemyLayerMask);
+        var hits = Physics2D.OverlapCircleAll(AttackRadiusCenter, AttackRadius, enemyLayerMask);
         var candidates = new List<EnemyController>(hits.Length);
         foreach (var hit in hits)
         {
@@ -147,6 +147,14 @@ public class Cleric : HeroController
         candidates.Sort((a, b) => DistanceSqrTo(a).CompareTo(DistanceSqrTo(b)));
         for (int i = 0; i < candidates.Count && i < count; i++) results.Add(candidates[i]);
     }
+
+    // Cartas (2026-12-11): +1 projétil (cartas + item Fé da loja), alcance de mira = Área do primário.
+    private int ProjectileCount => ClericRules.ProjectileCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), 0)
+        + (projectileCount - 1);
+    private float AttackRadius => attackRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+    private float FireSeconds => ClericRules.FireSeconds + Cards.Sum(CardAbility.Primary, CardStat.FireDuration);
+    private float PrayerRadius => prayerRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
+    private float PrayerDuration => prayerDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.PrayerDuration);
 
     private float DistanceSqrTo(EnemyController enemy) =>
         ((Vector2)enemy.transform.position - (Vector2)transform.position).sqrMagnitude;
@@ -166,7 +174,8 @@ public class Cleric : HeroController
 
             var projObj = Instantiate(projectilePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
             var proj = projObj.GetComponent<ClericProjectile>();
-            if (proj != null) proj.Launch(target, stats.damage, enemyLayerMask, projectileSpeed, projectileMaxDistance, projectileKnockbackForce);
+            if (proj != null) proj.Launch(target, stats.damage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
+                projectileMaxDistance, projectileKnockbackForce, isPenance, FireSeconds);
         }
         pendingTargets.Clear();
     }
@@ -202,7 +211,9 @@ public class Cleric : HeroController
     {
         if (prayerCastFired) return;
         prayerCastFired = true;
-        var hits = Physics2D.OverlapCircleAll(PrayerCenter, prayerRadius, enemyLayerMask);
+        var hits = Physics2D.OverlapCircleAll(PrayerCenter, PrayerRadius, enemyLayerMask);
+        float tick = stats.damage * prayerTickDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        float duration = PrayerDuration;
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         // Sem isso, um monstro com 2 Collider2D reaplicava WordOfPain 2x no mesmo cast (não
         // dobra dano por tick, mas reinicia a duração à toa e desperdiça trabalho).
@@ -212,7 +223,10 @@ public class Cleric : HeroController
             if (HealthSystem.IsDead(enemy.stats.health)) continue;
 
             var statusEffects = enemy.GetComponent<StatusEffectController>();
-            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.WordOfPain, prayerDuration, stats.damage * prayerTickDamageMultiplier);
+            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.WordOfPain, duration, tick);
+            // Penance: o tick do WordOfPain roda dentro do StatusEffectController, então o Fogo entra no cast e cobre
+            // a Oração inteira + os segundos normais do Fogo (50% do dano por tick por segundo).
+            if (isPenance) ClericProjectile.ApplyFire(enemy, tick, duration + FireSeconds);
         }
     }
 

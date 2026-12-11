@@ -10,8 +10,10 @@ using UnityEngine;
 // animação de impacto (orientação fixa, mesmo padrão do RogueBomb/MageFireball) antes de
 // sumir de verdade.
 // speed/maxDistance/knockbackForce NÃO são serializados aqui de propósito — são valores de
-// upgrade, decididos pelo Cleric (controlador) e recebidos em Launch(). Upgrades futuros só
-// editam o Cleric.cs, nunca este prefab.
+// upgrade, decididos pelo Cleric (controlador) e recebidos em Launch().
+// Ativação do Cleric (2026-12-11): acerto por HeroDamage.Direct (crítico, cartas de dano); Penance põe Fogo;
+// cartas de projétil (tamanho, velocidade, Predator's Eye depois que perde o alvo, Divisão, Ricochete, Magnetita)
+// como a RangerKnife — filhas não geram filhas.
 public class ClericProjectile : MonoBehaviour
 {
     [SerializeField] private Animator animator; // opcional — só se houver clipe de impacto dedicado (ver Impact())
@@ -22,24 +24,50 @@ public class ClericProjectile : MonoBehaviour
     private float speed;
     private float maxDistance;
     private float knockbackForce;
-    private LayerMask enemyLayerMask;
     private float distanceTraveled;
     private bool isHoming = true;
     private bool impacted;
+
+    private bool fire;
+    private float fireSeconds;
+    private bool isChild;
+    private EnemyController ignoreTarget; // filha: o inimigo que gerou a cópia não é acertado de novo
+    private EnemyController steerTarget;  // Predator's Eye, depois que o homing próprio acabou
+    private float launchSpeed, launchDistance;
+    private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
+    private string statSource;       // resumo da run: fonte deste lançamento
+
+    public float DamageReserve => damageReserve;
+    public bool Fire => fire;
 
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
     private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
 
-    public void Launch(EnemyController target, float reserve, LayerMask layerMask, float projectileSpeed, float projectileMaxDistance, float projectileKnockbackForce)
+    public void Launch(EnemyController target, float reserve, float projectileSpeed, float projectileMaxDistance,
+        float projectileKnockbackForce, bool applyFire, float applyFireSeconds)
     {
         homingTarget = target;
+        isHoming = target != null;
+        Vector2 dir = target != null ? ((Vector2)target.transform.position - (Vector2)transform.position).normalized : Vector2.up;
+        Begin(dir, reserve, projectileSpeed, projectileMaxDistance, projectileKnockbackForce, applyFire, applyFireSeconds);
+    }
+
+    private void Begin(Vector2 dir, float reserve, float projectileSpeed, float projectileMaxDistance,
+        float projectileKnockbackForce, bool applyFire, float applyFireSeconds)
+    {
+        cloneSource ??= CloneSource.Current;
+        statSource ??= StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(0));
+        direction = dir;
         damageReserve = reserve;
-        enemyLayerMask = layerMask;
-        speed = projectileSpeed;
-        maxDistance = projectileMaxDistance;
+        launchSpeed = projectileSpeed; launchDistance = projectileMaxDistance;
+        speed = projectileSpeed * ProjectileCards.SpeedFactor;              // Windpiercer
+        maxDistance = projectileMaxDistance * ProjectileCards.SpeedFactor;
+        if (!isChild) transform.localScale *= ProjectileCards.SizeFactor;  // Gravity Core
         knockbackForce = projectileKnockbackForce;
-        direction = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
+        fire = applyFire;
+        fireSeconds = applyFireSeconds;
+        LodestoneMagnets.Add(transform); // Magnetita
         ApplyRotation();
     }
 
@@ -56,6 +84,11 @@ public class ClericProjectile : MonoBehaviour
         {
             direction = ((Vector2)homingTarget.transform.position - (Vector2)transform.position).normalized;
             ApplyRotation();
+        }
+        else
+        {
+            var steered = ProjectileCards.Steer(transform.position, direction, ref steerTarget, Time.deltaTime); // Predator's Eye
+            if (steered != direction) { direction = steered; ApplyRotation(); }
         }
 
         float step = speed * Time.deltaTime;
@@ -76,17 +109,59 @@ public class ClericProjectile : MonoBehaviour
         if (impacted) return;
 
         var enemy = other.GetComponent<EnemyController>();
-        if (enemy == null) return;
+        if (enemy == null || enemy.IsDead) return;
+        if (ReferenceEquals(enemy, ignoreTarget)) return;
 
         float damageDealt = Mathf.Min(damageReserve, enemy.stats.health);
-        enemy.TakeDamage(damageDealt);
+        using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true, from: cloneSource);
         enemy.ApplyKnockback(direction, knockbackForce);
+        if (fire) ApplyFire(enemy, damageDealt, fireSeconds);
+        SpawnCardChildren(enemy, damageDealt);
 
         damageReserve -= damageDealt;
         if (damageReserve <= 0f) { Impact(); return; }
 
         isHoming = false; // reserva sobrando — para de perseguir, segue reto (GDD)
         if (enemy == homingTarget) homingTarget = null;
+    }
+
+    // Penance: 50% do dano do acerto por segundo (ClericRules.FireDps). Usado também pela Oração (Cleric.cs).
+    public static void ApplyFire(EnemyController enemy, float hitDamage, float seconds)
+    {
+        if (enemy == null || enemy.IsDead || seconds <= 0f) return;
+        float dps = ClericRules.FireDps(hitDamage);
+        if (dps <= 0f) return;
+        var status = enemy.GetComponent<StatusEffectController>();
+        if (status != null) status.ApplyStatusEffect(StatusEffectType.Fire, seconds, dps);
+    }
+
+    private void SpawnCardChildren(EnemyController hit, float damageDealt)
+    {
+        if (isChild || damageDealt <= 0f) return;
+        var t = RunSettings.Current;
+        if (ProjectileCards.SplitChance > 0f && Random.value < ProjectileCards.SplitChance)
+        {
+            SpawnChild(ProjectileCards.Rotate(direction, 45f), damageDealt * t.shardDamagePercent, hit);
+            SpawnChild(ProjectileCards.Rotate(direction, -45f), damageDealt * t.shardDamagePercent, hit);
+        }
+        if (ProjectileCards.Ricochet)
+        {
+            var next = ProjectileCards.RicochetTarget(transform.position, hit);
+            if (next != null) SpawnChild(((Vector2)(next.transform.position - transform.position)).normalized, damageDealt * t.ricochetDamagePercent, hit);
+        }
+    }
+
+    private void SpawnChild(Vector2 dir, float reserve, EnemyController source)
+    {
+        var obj = Instantiate(gameObject, transform.position, Quaternion.identity, transform.parent);
+        obj.transform.localScale = transform.localScale; // mesma escala do pai
+        var child = obj.GetComponent<ClericProjectile>();
+        child.isChild = true;
+        child.ignoreTarget = source;
+        child.isHoming = false;
+        child.cloneSource = cloneSource; // cópia do projétil do clone continua sendo do clone
+        child.statSource = statSource;
+        child.Begin(dir.normalized, reserve, launchSpeed, launchDistance, knockbackForce, fire, fireSeconds);
     }
 
     // Esgotou a reserva num hit OU alcançou maxDistance sem acertar ninguém — os 2 únicos
