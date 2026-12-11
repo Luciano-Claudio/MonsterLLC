@@ -49,4 +49,16 @@ public class LargeNumberFormatterTests
 
     // Feedback alpha 0.3 (2026-12-10): "fonte ou cor diferente quando o dano critar" — crítico ganha "!".
     [Test] public void Crit_label_has_exclamation() => Assert.AreEqual(LargeNumberFormatter.Format(1200f) + "!", LargeNumberFormatter.FormatCrit(1200f));
+
+    // Pedido do usuário (2026-12-11): a vida atual nunca passa da máxima no texto ("36/35" com vida quebrada).
+    [Test]
+    public void HealthBar_current_never_shows_above_max()
+    {
+        Assert.AreEqual("35/35", LargeNumberFormatter.FormatHealthBar(35.4, 35.4));
+        Assert.AreEqual("35/35", LargeNumberFormatter.FormatHealthBar(35.2, 35.4));
+        Assert.AreEqual("36/36", LargeNumberFormatter.FormatHealthBar(35.6, 35.6));
+        Assert.AreEqual("20/35", LargeNumberFormatter.FormatHealthBar(19.3, 35.4));
+        Assert.AreEqual("1/35", LargeNumberFormatter.FormatHealthBar(0.2, 35.4));
+        Assert.AreEqual("1.2k/1.2k", LargeNumberFormatter.FormatHealthBar(1250, 1200));
+    }
 }

@@ -12,6 +12,23 @@ public static class LargeNumberFormatter
         return value < 1000 ? System.Math.Ceiling(value).ToString("0", CultureInfo.InvariantCulture) : Format(value);
     }
 
+    // Texto "atual/máxima" da barra do herói (2026-12-11, usuário): a atual nunca aparece acima da máxima.
+    // FormatHealth arredonda pra cima (vivo nunca mostra 0) e Format arredonda pro mais próximo — com vida
+    // quebrada isso dava "36/35". Cheia mostra exatamente a máxima; abaixo de 1000 a atual é limitada pela máxima.
+    public static string FormatHealthBar(double current, double max)
+    {
+        string maxText = Format(max);
+        if (current >= max) return maxText + "/" + maxText;
+        string currentText = FormatHealth(current);
+        if (current > 0 && current < 1000 && max < 1000)
+        {
+            double shownMax = double.Parse(maxText, CultureInfo.InvariantCulture);
+            double shownCurrent = System.Math.Max(1, System.Math.Min(System.Math.Ceiling(current), shownMax));
+            currentText = shownCurrent.ToString("0", CultureInfo.InvariantCulture);
+        }
+        return currentText + "/" + maxText;
+    }
+
     // Cura no texto flutuante: aceita meio ponto ("+0.5", "+2.5") — cura das cartas/Meat pela metade nos mapas
     // Dreadwood em diante (2026-12-05). Sem casa decimal quando é inteiro.
     public static string FormatHeal(double value) =>
