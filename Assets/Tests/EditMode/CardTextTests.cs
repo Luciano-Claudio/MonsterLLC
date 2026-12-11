@@ -32,6 +32,7 @@ public class CardTextTests
     [Test] public void Shatter_text_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.UltimateShatter, 1f), 2, Frost, Cinder));
     [Test] public void Shatter_next_level_is_percent() => Assert.AreEqual("30%", CardText.NextLevelValue(Card(CardStat.UltimateShatter, 1f), 1, Frost, Cinder));
     [Test] public void Projectile_count_total() => Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.ProjectileCount, 1f, 1f), 2, Frost, Cinder));
+    [Test] public void Fire_duration_is_seconds() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FireDuration, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FireDuration, 1f), 3, Frost, Cinder)); }
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
     [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));
     [Test] public void Meteor_call_total_is_meteor_count() => Assert.AreEqual("4", CardText.CurrentValue(Card(CardStat.MeteorCall, 1f), 3, Frost, Cinder));

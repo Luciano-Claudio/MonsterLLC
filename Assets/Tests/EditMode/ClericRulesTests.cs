@@ -25,7 +25,7 @@ public class ClericRulesTests
     public void Regen()
     {
         Assert.AreEqual(0.01f, ClericRules.RegenPercent(true, 0), 1e-6f);
-        Assert.AreEqual(0.025f, ClericRules.RegenPercent(true, 3), 1e-6f);
+        Assert.AreEqual(0.022f, ClericRules.RegenPercent(true, 3), 1e-6f); // 1% + tabela de regeneração (1,2% no nível 3)
         Assert.AreEqual(0f, ClericRules.RegenPercent(false, 3));
     }
 

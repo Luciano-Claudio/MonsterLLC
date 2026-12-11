@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: cleric_regen
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: cleric_regen
+  kind: 1
+  title: Blessed Aura
+  description: Regenerate {0} of your max HP per second
+  icon: {fileID: -4319964538140293128, guid: 45345afaee9d3ab499ef9c5a43fa24a1, type: 3}
+  ability: 2
+  stat: 8
+  valuePerLevel: 0.005
+  maxLevel: 5
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Cleric
+  requiredTags: 64
+  excludedTags: 1
+  heal: 1
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

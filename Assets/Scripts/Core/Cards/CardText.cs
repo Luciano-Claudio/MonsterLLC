@@ -10,6 +10,7 @@ public static class CardText
     public static string NextLevelValue(CardDefinition d, int currentLevel, float[] frostByLevel, float cinderFactor)
     {
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
+        if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel:0}"; // Cleric Penance: +1 s de Fogo
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(currentLevel + 1, frostByLevel)); // chance do próximo nível (tabela)
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor); // queimadura das chamas
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(currentLevel + 1)}"; // meteoros do próximo nível
@@ -31,6 +32,7 @@ public static class CardText
     {
         level = Mathf.Max(1, level);
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel * level:0}";
+        if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel * level:0}";
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(level, frostByLevel));
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor);
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(level)}";

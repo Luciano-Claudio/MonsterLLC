@@ -120,6 +120,7 @@ public class Cleric : HeroController
         isAttacking = true;
         actionElapsed = 0f;
         projectileLaunchFired = false;
+        ApplyAbilityAnimSpeed(CardAbility.Primary); // volta pro valor base (a Oração/Reza podem ter acelerado)
         AnimatorTrigger("AttackTrigger");
     }
 
@@ -198,6 +199,7 @@ public class Cleric : HeroController
         isAttacking = true;
         actionElapsed = 0f;
         prayerCastFired = false;
+        ApplyAbilityAnimSpeed(CardAbility.Ultimate);
         AnimatorTrigger("PrayerTrigger");
     }
 
@@ -257,12 +259,13 @@ public class Cleric : HeroController
             animator.SetFloat("PrayDirY", prayDirection.y);
         }
 
+        ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "+Velocidade da Reza"
         AnimatorTrigger("HealTrigger");
 
         // Toca o efeito visual dedicado (filho ClericShiftEffect) — ele mesmo chama
         // ApplyHealWave() 4x via Animation Event no próprio clipe (ver Seção "Habilidade
         // Secundária" acima). Timeline independente do corpo do Cleric (shift_ne/nw/se/sw).
-        if (shiftEffect != null) shiftEffect.Play();
+        if (shiftEffect != null) shiftEffect.Play(AbilityAnimSpeedFactor(CardAbility.Shift));
     }
 
     // Chamado pelo ClericShiftEffect (Animation Event no clipe dele, 4x por ativação) — cada

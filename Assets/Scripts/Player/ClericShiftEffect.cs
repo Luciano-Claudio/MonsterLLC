@@ -19,9 +19,12 @@ public class ClericShiftEffect : MonoBehaviour
     // Chamado pelo Cleric em UseSecondaryAbility() — Play() direto pelo nome força reiniciar
     // do frame 0 mesmo se já estiver tocando (clipe único, sem Trigger: o controller não tem
     // nenhum parâmetro).
-    public void Play()
+    // speed: carta "+Velocidade da Reza" (2026-12-11) — as 4 ondas saem antes, junto com o corpo.
+    public void Play(float speed = 1f)
     {
-        if (effectAnimator != null) effectAnimator.Play("HealStatusCleric", 0, 0f);
+        if (effectAnimator == null) return;
+        effectAnimator.speed = speed;
+        effectAnimator.Play("HealStatusCleric", 0, 0f);
     }
 
     // Animation Event, 1x por onda de cura (4x por clipe, ver comentário da classe).
