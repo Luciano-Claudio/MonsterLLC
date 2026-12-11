@@ -32,7 +32,10 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     Lodestone, // Magnetita (2026-12-10) — reusa o 88 da SacredGrove (nenhum asset usava mais)
     AutoUltimate, UltimateShatter, // cartas de Ultimate, 2ª leva (2026-12-10): 89, 90
     PulseDuration, // Rogue: duração do pulso (primário do Bloodletter, Ultimate do Bombardier) — 91
-    FireDuration, PrayerDuration } // Cleric (2026-12-11): + segundos de Fogo da Penance (92), duração da Oração (93)
+    FireDuration, PrayerDuration, // Cleric (2026-12-11): + segundos de Fogo da Penance (92), duração da Oração (93)
+    // Paladin (2026-12-11): tamanho da bolha da Aegis (94), + segundos de Stun (95), empurrão do golpe de escudo (96),
+    // velocidade de giro (97) e duração (98) das espadas da Ultimate
+    BubbleSize, StunDuration, Knockback, OrbitSpeed, UltimateDuration }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

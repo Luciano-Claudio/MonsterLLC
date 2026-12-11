@@ -210,7 +210,7 @@ MonoBehaviour:
   stats:
     health: 500
     maxHealth: 500
-    damage: 30
+    damage: 40
     critChance: 0.1
     moveSpeed: 5
     attackSpeed: 1
@@ -255,8 +255,6 @@ MonoBehaviour:
   maxShieldBashDuration: 2
   shieldFrontAnimator: {fileID: 7100000000000133}
   shieldBackAnimator: {fileID: 7100000000000123}
-  shieldMaxHealth: 200
-  shieldRecoverInterval: 30
   shieldBlockedTextColor: {r: 0.537, g: 0.812, b: 0.941, a: 1}
 --- !u!114 &7100000000000008
 MonoBehaviour:

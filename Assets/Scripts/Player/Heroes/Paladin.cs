@@ -53,12 +53,13 @@ public class Paladin : HeroController
     private float shieldBashElapsed;
     private bool shieldBashHitFired;
 
-    // ===================== Passiva — shield periódico com vida própria =====================
-    [Header("Passiva — shield periódico")]
+    // ===================== Divine Aegis — bolha periódica com vida própria =====================
+    // Ativação (2026-12-11): a antiga passiva de todo Paladin virou a especialização Divine Aegis. Bolha = 1/4 da vida
+    // ATUAL quando surge (PaladinRules.BubbleHealth), a cada 30 s. O Judgment não tem bolha.
+    [Header("Divine Aegis — bolha periódica")]
     [SerializeField] private Animator shieldFrontAnimator; // DomeStart/DomeCycle/DomeEnd/None — na frente (ShieldDome)
     [SerializeField] private Animator shieldBackAnimator;   // DomeStart/DomeCycle/DomeEnd/None — atrás (ShieldBase), mesmos nomes de estado, Controller próprio
-    [SerializeField] private float shieldMaxHealth = 200f; // 🔢 ajustável (×10 2026-12-10)
-    [SerializeField] private float shieldRecoverInterval = 30f; // 🔢 GDD: "a cada 30s, ajustável"
+    private static float shieldRecoverInterval => PaladinRules.BubbleInterval;
     // Cor do FloatingCombatText quando o hit é absorvido pelo shield — azul bebê, pra
     // diferenciar visualmente de "machucou de verdade" (cor normal do dano).
     [SerializeField] private Color shieldBlockedTextColor = new Color(0.537f, 0.812f, 0.941f);
@@ -86,12 +87,28 @@ public class Paladin : HeroController
     protected override void Awake()
     {
         base.Awake();
-        // Correção: o Paladin NÃO nasce com o shield ativo — espera o 1º intervalo completo
-        // (shieldRecoverInterval, 30s) antes de receber a passiva pela primeira vez, igual a
-        // qualquer recarga normal depois que o shield quebra (ver Update() abaixo).
+        ResetBubble();
+    }
+
+    private bool isAegis = true;
+    public bool IsAegis => isAegis;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec == null) return;
+        isAegis = PaladinRules.AegisFor(spec.id) ?? isAegis;
+        ResetBubble();
+    }
+
+    // O Paladin NÃO nasce com a bolha — espera o 1º intervalo completo (30 s), igual a qualquer recarga depois que
+    // ela quebra. Trocar de spec volta a esse estado (domain reload OFF: nada do run anterior fica preso).
+    private void ResetBubble()
+    {
         shieldActive = false;
         shieldCurrentHealth = 0f;
         shieldCooldownRemaining = shieldRecoverInterval;
+        if (shieldFrontAnimator != null) shieldFrontAnimator.Play("None");
+        if (shieldBackAnimator != null) shieldBackAnimator.Play("None");
     }
 
     protected override void Update()
@@ -120,7 +137,7 @@ public class Paladin : HeroController
             }
         }
 
-        if (!shieldActive && shieldCooldownRemaining > 0f)
+        if (isAegis && !shieldActive && shieldCooldownRemaining > 0f)
         {
             shieldCooldownRemaining -= Time.deltaTime;
             if (shieldCooldownRemaining <= 0f) ActivateShield();
@@ -299,23 +316,31 @@ public class Paladin : HeroController
     private void ActivateShield()
     {
         shieldActive = true;
-        shieldCurrentHealth = shieldMaxHealth;
+        shieldCurrentHealth = PaladinRules.BubbleHealth(stats.health, EffectiveMaxHealth, Cards.Level(CardAbility.Shift, CardStat.BubbleSize));
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("DomeStart");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("DomeStart");
     }
 
     private void BreakShield()
     {
+        HideBubble();
+        shieldCooldownRemaining = shieldRecoverInterval;
+        // Shield Battery (atributo, tag Shield): bolha quebrou → +20% da energia máxima da Ultimate.
+        if (Cards.Sum(CardAbility.None, CardStat.ShieldBattery) > 0f)
+            using (StatSource.Push(CardSources.For(CardStat.ShieldBattery))) AddUltimateEnergyPercent(PaladinRules.BatteryEnergyPercent);
+    }
+
+    private void HideBubble()
+    {
         shieldActive = false;
         shieldCurrentHealth = 0f;
-        shieldCooldownRemaining = shieldRecoverInterval;
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("DomeEnd");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("DomeEnd");
     }
 
-    // Seção 0, item 9 — morte reativa o shield na hora, descartando cooldown pendente.
+    // Morte encerra a run: a bolha só some (antes reativava — regra da época em que a morte repetia o dia).
     protected override void OnHeroDeath()
     {
-        ActivateShield();
+        if (shieldActive) HideBubble();
     }
 }

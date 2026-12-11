@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: paladin_divine_aegis
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: paladin_divine_aegis
+  heroId: Paladin
+  slot: 0
+  displayName: Divine Aegis
+  description: Every 30 seconds you gain a bubble worth 1/4 of your current HP that
+    absorbs damage.
+  icon: {fileID: -4319964538140293128, guid: 83f916ef8fd82de4a8d277152d67469d, type: 3}
+  tags: 48
+  skillNames:
+  - Hammer Throw
+  - Shield Bash
+  - Orbiting Blades
+  skillDescriptions:
+  - Throws a hammer that explodes on impact.
+  - 'Bashes all around with the shield: pushes enemies back and stuns them. Immune
+    to damage during the bash.'
+  - Summons swords that orbit around you, hitting every enemy they touch.
