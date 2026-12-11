@@ -1050,4 +1050,16 @@ public class CardRulesTests
         CardRules.RollOfferExcluding(OfferSource.Vendor, 7, pool, owned, "", SpecTag.None, 3, new System.Random(5), Rules, previous, result);
         Assert.AreEqual("i5", Ids(result));
     }
+
+    // Cleric (2026-12-11): tags da Penance contêm as da Benediction — carta só da Benediction exclui Dot.
+    [Test]
+    public void Excluded_tags_block_penance()
+    {
+        var pen = SpecTag.Dot | SpecTag.Heal | SpecTag.Projectile;
+        var ben = SpecTag.Heal | SpecTag.Projectile;
+        Assert.IsTrue(CardRules.TagsAllow(SpecTag.Heal, SpecTag.Dot, ben));
+        Assert.IsFalse(CardRules.TagsAllow(SpecTag.Heal, SpecTag.Dot, pen));
+        Assert.IsTrue(CardRules.TagsAllow(SpecTag.None, SpecTag.None, pen));
+        Assert.IsFalse(CardRules.TagsAllow(SpecTag.Dot, SpecTag.None, ben));
+    }
 }

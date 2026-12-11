@@ -71,6 +71,8 @@ public class CardDefinition : ScriptableObject
     public string heroId = "";
     // Etapa 4 — tags que a especialização precisa ter (basta UMA). None = aparece para todos.
     public SpecTag requiredTags = SpecTag.None;
+    // Cleric (2026-12-11): a especialização NÃO pode ter nenhuma destas (ex.: carta só da Benediction exclui Dot).
+    public SpecTag excludedTags = SpecTag.None;
     [Tooltip("Carta de cura (pedido do usuário 2026-11-30): com 1 cura na mão, uma cura NOVA só entra na oferta com RunSettings.newHealCardChancePercent. A que ele já tem sobe normal.")]
     public bool heal;
     [Tooltip("Pré-requisito: só aparece com a carta deste id no nível requiresCardLevel (ex.: Collector's Instinct pede Magnetic Pull 10). Vazio = sem pré-requisito.")]

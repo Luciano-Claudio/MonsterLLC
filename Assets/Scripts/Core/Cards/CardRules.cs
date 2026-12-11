@@ -371,12 +371,17 @@ public static class CardRules
         {
             var card = pool[i];
             if (card == null || card.exclusiveMap != map) continue;
-            if (card.requiredTags != SpecTag.None && (card.requiredTags & heroTags) == 0) continue; // Druid: mega de cada forma
+            if (!TagsAllow(card.requiredTags, card.excludedTags, heroTags)) continue; // Druid: mega de cada forma
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
             if (LevelOf(owned, card) >= card.maxLevel) continue;
             into.Add(i);
         }
     }
+
+    // Etapa 4: a especialização precisa ter UMA das requiredTags (None = todas) e NENHUMA das excludedTags
+    // (Cleric 2026-12-11: as tags da Penance contêm as da Benediction — carta só da Benediction exclui Dot).
+    public static bool TagsAllow(SpecTag required, SpecTag excluded, SpecTag heroTags) =>
+        (required == SpecTag.None || (required & heroTags) != 0) && (excluded & heroTags) == 0;
 
     // A escolha do começo do mapa não tem reroll (no Badlands só existem as 3 cartas do herói).
     public static bool AllowsReroll(OfferSource source) => source != OfferSource.MapStart;
@@ -394,7 +399,7 @@ public static class CardRules
             if (!string.IsNullOrEmpty(card.exclusiveMap)) continue; // carta mega: só na escolha do começo do mapa
             if ((kindMask & KindBit(card.kind)) == 0) continue;
             if (!string.IsNullOrEmpty(card.heroId) && card.heroId != heroId) continue;
-            if (card.requiredTags != SpecTag.None && (card.requiredTags & heroTags) == 0) continue; // etapa 4
+            if (!TagsAllow(card.requiredTags, card.excludedTags, heroTags)) continue; // etapa 4
             int level = LevelOf(owned, card);
             if (level >= card.maxLevel) continue;
             if ((caps & Caps.ItemsFull) != 0 && card.kind == CardKind.Item && level == 0) continue; // 7º item não cabe
