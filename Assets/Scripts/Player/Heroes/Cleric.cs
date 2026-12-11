@@ -169,6 +169,7 @@ public class Cleric : HeroController, ICloneHero
 
         if (projectilePrefab == null || pendingTargets.Count == 0) { isAttacking = false; isAttackResolving = false; return; }
 
+        Sfx.Play(SoundId.ClericBoltCast);
         LaunchProjectiles(transform.position, pendingTargets);
         pendingTargets.Clear();
     }
@@ -226,6 +227,7 @@ public class Cleric : HeroController, ICloneHero
     // A Oração em volta de `center` (herói ou clone).
     private void CastPrayerAt(Vector2 center)
     {
+        Sfx.Play(SoundId.ClericPrayer);
         var hits = Physics2D.OverlapCircleAll(center, PrayerRadius, enemyLayerMask);
         float tick = stats.damage * prayerTickDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
         float duration = PrayerDuration;
@@ -287,6 +289,8 @@ public class Cleric : HeroController, ICloneHero
     public void ApplyHealWave()
     {
         using (StatSource.Push(StatSource.Skill(1))) Heal(ClericRules.HealWave(EffectiveMaxHealth));
+        Sfx.Play(SoundId.ClericHealWave);
+        LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f); // polimento: clarão suave na cura
 
         var statusEffects = GetComponent<StatusEffectController>();
         if (statusEffects != null) statusEffects.FlashStatus(StatusEffectType.Heal, healFlashDuration);
@@ -313,6 +317,7 @@ public class Cleric : HeroController, ICloneHero
     {
         Vector2 origin = clone.transform.position;
         FindNearestEnemiesInRadius(origin, ProjectileCount, cloneTargets);
+        if (cloneTargets.Count > 0) Sfx.Play(SoundId.ClericBoltCast);
         LaunchProjectiles(origin, cloneTargets);
         cloneTargets.Clear();
     }

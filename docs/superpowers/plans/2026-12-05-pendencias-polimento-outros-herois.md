@@ -37,7 +37,7 @@ duas listas:
 | Rogue | **Feito (2026-12-10):** clarão na explosão e luzinha do pavio no voo (`FireLight` raio 1,2, intensidade 0,2). |
 | Gunslinger | Clarão curto no cano a cada tiro e no impacto (`impactVfxPrefab`). |
 | Paladin | Martelo com luz quente fraca no voo; clarão `HotWhite` no impacto. |
-| Cleric | Projétil com luz clara; clarão suave nas curas. |
+| Cleric | **Feito (2026-12-11):** o projétil já tinha luz no prefab (filho "Light", Multiply amarelada); clarão suave `HotWhite` em cada onda da Reza. |
 | Blood Mage | Luz vermelha fraca no projétil, na onda de choque e no Blood Orb. Usar Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
 | Druid | Luz verde fraca na rachadura do chão e nas vinhas. |
 | Assassin | Nada, por ser um herói "das sombras". No máximo, o lampejo do dash. |
@@ -73,7 +73,7 @@ duas listas:
   |---|---|
   | `AssassinDashProjectile` / `AssassinThousandBladesProjectile` | cinza-azulado |
   | `BloodMageProjectile` | vermelho-sangue, com gravidade leve (pinga) |
-  | `ClericProjectile` | branco-dourado |
+  | `ClericProjectile` | **feito (2026-12-11):** branco-dourado, sem gravidade |
   | `PaladinHammer` | dourado |
   | `RogueBomb` | **feito (2026-12-10):** fagulha do pavio (laranja, caindo) |
   | Gunslinger | o tiro é instantâneo (impacto direto): talvez só um risco de 1 quadro, não rastro |
@@ -141,3 +141,5 @@ Ao criar as especializações de cada herói, conferir as tags que as cartas ped
     que a Ultimate dele mude.
   - Assassin (forma sombria), Blood Mage (anel de choque), Cleric (Oração em área) e Paladin (espadas orbitando):
     **não** entram pela Ultimate atual (conferido em 2026-12-10). Rever se alguma Ultimate mudar.
+  - **Cleric (resolvido, 2026-12-11):** Penitência = `Dot|Heal|Projectile`, Bênção = `Heal|Projectile`. Cartas só da
+    Bênção usam `excludedTags = Dot` (as tags da Bênção estão contidas nas da Penitência).

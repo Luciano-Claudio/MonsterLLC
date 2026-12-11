@@ -199,3 +199,12 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `RogueBombThrow` | arremesso (1x por clique, mesmo com o leque de bombas) | `ogg/arrow_whoosh_01–02` |
 | `RogueBombExplode` | cada bomba explode (filhas e estilhaços também; limite de 3 vozes) | `16bit/Bitcrushed-Boom` (3) |
 | `RogueRoll` | Cambalhota (Shift) | `16bit/Dash-Start` (3) |
+
+## Cleric (ativação, 2026-12-11) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `ClericBoltCast` | lança o Raio Sagrado (1x por disparo, mesmo com vários projéteis; clone também) | `16bit/Prism-Bell` (3) |
+| `ClericBoltHit` | cada Raio Sagrado acerta um monstro | `16bit/Light-Punch` (3) |
+| `ClericPrayer` | a Oração (Ultimate) dispara (1 voz, intervalo de 0,5 s) | `16bit/Distant-Choir` (3) |
+| `ClericHealWave` | cada uma das 4 ondas da Reza (Shift) | `ogg/magic_heal_01–03` |

@@ -44,6 +44,10 @@ public class ClericProjectile : MonoBehaviour
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
     private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
 
+    // A luz do voo já vem do prefab (filho "Light", Multiply amarelada) — nada de FireLight extra aqui.
+    // Polimento (etapa 4): rastro branco-dourado, sem gravidade (luz, não brasa).
+    private readonly PixelTrail holyTrail = new PixelTrail(new Color(1f, 0.95f, 0.7f, 0.9f), 0.02f, 0.2f, 0f);
+
     public void Launch(EnemyController target, float reserve, float projectileSpeed, float projectileMaxDistance,
         float projectileKnockbackForce, bool applyFire, float applyFireSeconds)
     {
@@ -94,6 +98,7 @@ public class ClericProjectile : MonoBehaviour
         float step = speed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
         distanceTraveled += step;
+        holyTrail.Tick(transform.position, Time.deltaTime);
         if (distanceTraveled >= maxDistance) Impact();
     }
 
@@ -115,6 +120,7 @@ public class ClericProjectile : MonoBehaviour
         float damageDealt = Mathf.Min(damageReserve, enemy.stats.health);
         using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true, from: cloneSource);
         enemy.ApplyKnockback(direction, knockbackForce);
+        Sfx.Play(SoundId.ClericBoltHit);
         if (fire) ApplyFire(enemy, damageDealt, fireSeconds);
         SpawnCardChildren(enemy, damageDealt);
 

@@ -30,6 +30,8 @@ public enum SoundId
     DruidVine, DruidClaw, DruidOwl, DruidRoar, DruidHeadbutt, DruidLeaves, DruidTransform,
     // Rogue (ativação, 2026-12-10)
     RoguePulse, RogueBombThrow, RogueBombExplode, RogueRoll,
+    // Cleric (ativação, 2026-12-11)
+    ClericBoltCast, ClericBoltHit, ClericPrayer, ClericHealWave,
 }
 
 public enum SoundCategory { Sfx, Ui }
