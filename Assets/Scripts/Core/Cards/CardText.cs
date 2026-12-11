@@ -44,12 +44,17 @@ public static class CardText
         if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";
         if (IsRegenTable(d.stat)) return Percent(HealRules.RegenPercent(level));
         if (d.stat == CardStat.ShiftHeal) return Percent(HealRules.ChalicePercent(level));
-        return Percent(d.Multiplicative ? Mathf.Pow(d.valuePerLevel, level) - 1f : d.baseValue + d.valuePerLevel * level);
+        if (d.Multiplicative) return Percent(Mathf.Pow(d.valuePerLevel, level) - 1f);
+        // Balanceamento ×10 (spec 5): recarga/redução valem sobre o que sobra; vida multiplica sobre o total.
+        if (d.stat == CardStat.Cooldown || d.stat == CardStat.DamageTaken || d.stat == CardStat.PetCooldown)
+            return Percent(1f - (1f - d.baseValue) * Mathf.Pow(Mathf.Max(0f, 1f - d.valuePerLevel), level));
+        if (d.stat == CardStat.MaxHealth) return Percent((1f + d.baseValue) * Mathf.Pow(1f + d.valuePerLevel, level) - 1f);
+        return Percent(d.baseValue + d.valuePerLevel * level);
     }
 
     // descriptionTemplate: a descrição já traduzida (Loc.CardDescription); null = a do asset (inglês).
     public static string Owned(CardDefinition d, int level, float[] frostByLevel, float cinderFactor, string descriptionTemplate = null) =>
-        string.Format(descriptionTemplate ?? d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(d.healthPerLevel * Mathf.Max(1, level)));
+        string.Format(descriptionTemplate ?? d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(Mathf.Pow(1f + d.healthPerLevel, Mathf.Max(1, level)) - 1f));
 
     public static string LevelText(int level, int maxLevel, System.Func<LocString, string> tr = null) => string.Format(UiStrings.CardLevelOf.In(tr), level, maxLevel);
 

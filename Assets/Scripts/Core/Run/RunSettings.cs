@@ -136,8 +136,7 @@ public class RunSettings : ScriptableObject
     public GameObject vendorPrefab;
 
     [Header("Efeitos de itens e Stats (etapa 3)")]
-    [Tooltip("Teto da redução de dano somada (perks + Iron Plate + Iron Will), em %.")]
-    public float damageReductionCapPercent = 75f; // 🔢
+    // Redução de dano: sem teto desde o balanceamento ×10 — cada redução vale sobre o que sobra (HeroDamageRules.ReductionFactor).
     [Tooltip("Blast Charm: raio da explosão (unidades).")]
     public float blastRadius = 1.5f; // 🔢
     [Tooltip("Blast Charm: dano da explosão em % do dano do ataque primário do herói.")]

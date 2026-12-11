@@ -25,6 +25,18 @@ public class HeroDamageRulesTests
         Assert.AreEqual(0.15f, HeroDamageRules.CritChance(0.10f, t), 1e-5f);
     }
 
+    // Balanceamento ×10 (spec 5): chance de crítico com teto de 100%; redução de dano sobre o que sobra, sem teto.
+    [Test]
+    public void Crit_chance_caps_at_100() => Assert.AreEqual(1f, HeroDamageRules.CritChance(1.2f, t), 1e-5f);
+
+    [Test]
+    public void Reduction_multiplies_remainder()
+    {
+        Assert.AreEqual(0.25f, HeroDamageRules.ReductionFactor(new[] { 0.5f, 0.5f }), 1e-5f);
+        Assert.AreEqual(1f, HeroDamageRules.ReductionFactor(new float[0]), 1e-5f);
+        Assert.AreEqual(0f, HeroDamageRules.ReductionFactor(new[] { 1.5f }), 1e-5f);
+    }
+
     [Test]
     public void Crit_multiplier_is_2_plus_razor_crown()
     {

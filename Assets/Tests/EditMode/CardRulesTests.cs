@@ -93,13 +93,71 @@ public class CardRulesTests
         Assert.AreEqual(1.24f, bonuses.Get(CardAbility.None, CardStat.MoveSpeed), 1e-4f);
     }
 
+    // Balanceamento ×10 (spec 5): recarga vale sobre o que sobra, por nível, sem piso.
     [Test]
-    public void Cooldown_has_a_floor()
+    public void Cooldown_has_no_floor()
     {
-        var pool = new List<CardDefinition> { Card("cd", CardAbility.Shift, CardStat.Cooldown, 0.10f, maxLevel: 20) };
+        var pool = new List<CardDefinition> { Card("cd", CardAbility.Shift, CardStat.Cooldown, 0.50f, maxLevel: 20) };
         var bonuses = new CardBonuses();
         bonuses.Recompute(pool, new Dictionary<string, int> { { "cd", 10 } });
-        Assert.AreEqual(0.2f, bonuses.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f);
+        Assert.AreEqual(Mathf.Pow(0.5f, 10), bonuses.Get(CardAbility.Shift, CardStat.Cooldown), 1e-6f);
+    }
+
+    [Test]
+    public void Cooldown_cards_multiply_remainder()
+    {
+        var pool = new List<CardDefinition> { Card("a", CardAbility.Shift, CardStat.Cooldown, 0.15f), Card("b", CardAbility.Shift, CardStat.Cooldown, 0.15f) };
+        var b = Bonuses(pool, new Dictionary<string, int> { { "a", 1 }, { "b", 1 } });
+        Assert.AreEqual(0.7225f, b.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f);
+        b = Bonuses(pool, new Dictionary<string, int> { { "a", 2 } });
+        Assert.AreEqual(0.7225f, b.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f, "2 níveis da mesma carta = mesma conta");
+    }
+
+    // Balanceamento ×10 (spec 5): cada "+X% de vida" vale sobre a vida total (multiplica), por nível.
+    [Test]
+    public void Health_items_multiply_on_total()
+    {
+        var pool = new List<CardDefinition> { Card("a", CardAbility.None, CardStat.MaxHealth, 0.10f), Card("b", CardAbility.None, CardStat.MaxHealth, 0.10f) };
+        pool[0].kind = CardKind.Item; pool[1].kind = CardKind.Item;
+        var b = Bonuses(pool, new Dictionary<string, int> { { "a", 1 }, { "b", 1 } });
+        Assert.AreEqual(1.21f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f);
+    }
+
+    [Test]
+    public void Health_example_from_user()
+    {
+        var pool = new List<CardDefinition> { Card("i10", CardAbility.None, CardStat.MaxHealth, 0.10f), Card("i20", CardAbility.None, CardStat.MaxHealth, 0.20f) };
+        pool[0].kind = CardKind.Item; pool[1].kind = CardKind.Item;
+        Assert.AreEqual(880f, 800f * Bonuses(pool, new Dictionary<string, int> { { "i10", 1 } }).Get(CardAbility.None, CardStat.MaxHealth), 0.01f);
+        Assert.AreEqual(1056f, 800f * Bonuses(pool, new Dictionary<string, int> { { "i10", 1 }, { "i20", 1 } }).Get(CardAbility.None, CardStat.MaxHealth), 0.01f);
+    }
+
+    [Test]
+    public void Item_health_per_level_multiplies()
+    {
+        var pool = new List<CardDefinition> { Card("dmg", CardAbility.None, CardStat.MoveSpeed, 0.05f) };
+        pool[0].kind = CardKind.Item; pool[0].healthPerLevel = 0.10f;
+        var b = Bonuses(pool, new Dictionary<string, int> { { "dmg", 2 } });
+        Assert.AreEqual(1.21f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f);
+    }
+
+    [Test]
+    public void Health_factors_multiply_to_the_card_health()
+    {
+        var pool = new List<CardDefinition> { Card("i10", CardAbility.None, CardStat.MaxHealth, 0.10f), Card("hp_up", CardAbility.None, CardStat.MaxHealth, 1.2f) };
+        pool[0].kind = CardKind.Item;
+        var b = Bonuses(pool, new Dictionary<string, int> { { "i10", 2 }, { "hp_up", 1 } });
+        float product = 1f;
+        foreach (var (_, f) in b.HealthFactors) product *= f;
+        Assert.AreEqual(b.Get(CardAbility.None, CardStat.MaxHealth), product, 1e-4f);
+    }
+
+    [Test]
+    public void Reduction_cards_multiply_remainder()
+    {
+        var pool = new List<CardDefinition> { Card("r", CardAbility.None, CardStat.DamageTaken, 0.50f) };
+        var b = Bonuses(pool, new Dictionary<string, int> { { "r", 2 } });
+        Assert.AreEqual(0.25f, b.Remainder(CardAbility.None, CardStat.DamageTaken), 1e-4f);
     }
 
     // 2026-12-04: carta nova de recarga do ataque primário, 1 por herói da alpha (mesmo molde da do Shift).
@@ -109,10 +167,8 @@ public class CardRulesTests
         var pool = new List<CardDefinition> { Card("pcd", CardAbility.Primary, CardStat.Cooldown, 0.10f, maxLevel: 10) };
         var bonuses = new CardBonuses();
         bonuses.Recompute(pool, new Dictionary<string, int> { { "pcd", 3 } });
-        Assert.AreEqual(0.7f, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f);
+        Assert.AreEqual(0.729f, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f); // 0,9³ (sobre o que sobra)
         Assert.AreEqual(1f, bonuses.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f, "não mexe no Shift");
-        bonuses.Recompute(pool, new Dictionary<string, int> { { "pcd", 10 } });
-        Assert.AreEqual(CardBonuses.CooldownFloor, bonuses.Get(CardAbility.Primary, CardStat.Cooldown), 1e-4f, "piso de 20%");
     }
 
     [Test]
@@ -186,13 +242,11 @@ public class CardRulesTests
     }
 
     [Test]
-    public void General_cooldown_combines_with_floor()
+    public void General_cooldown_combines_over_the_remainder()
     {
         var pool = new List<CardDefinition> { Card("s", CardAbility.Shift, CardStat.Cooldown, 0.10f), Card("g", CardAbility.None, CardStat.Cooldown, 0.15f) };
         var b = Bonuses(pool, new Dictionary<string, int> { { "s", 2 }, { "g", 1 } });
-        Assert.AreEqual(0.8f * 0.85f, b.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f);
-        b = Bonuses(pool, new Dictionary<string, int> { { "s", 5 }, { "g", 3 } });
-        Assert.GreaterOrEqual(b.Get(CardAbility.Shift, CardStat.Cooldown), 0.2f - 1e-5f);
+        Assert.AreEqual(0.81f * 0.85f, b.Get(CardAbility.Shift, CardStat.Cooldown), 1e-4f); // 0,9² × 0,85 (balanceamento ×10)
     }
 
     [Test]
@@ -201,7 +255,7 @@ public class CardRulesTests
         var item = Card("i", CardAbility.None, CardStat.MoveSpeed, 0.08f);
         item.kind = CardKind.Item; item.healthPerLevel = 0.10f;
         var b = Bonuses(new List<CardDefinition> { item }, new Dictionary<string, int> { { "i", 3 } });
-        Assert.AreEqual(1.3f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f);
+        Assert.AreEqual(1.331f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f); // 1,1³: vida multiplica (balanceamento ×10)
         Assert.AreEqual(1.24f, b.Get(CardAbility.None, CardStat.MoveSpeed), 1e-4f);
     }
 
@@ -524,8 +578,8 @@ public class CardRulesTests
         var hp = Kind("hp", CardKind.Upgrade, 10); hp.stat = CardStat.MaxHealth; hp.valuePerLevel = 1.2f;
         var pool = new List<CardDefinition> { item, vit, hp };
         var b = Bonuses(pool, new Dictionary<string, int> { { "it", 2 }, { "vit", 1 }, { "hp", 2 } });
-        // itens e Vitality somam (1 + 0,20 + 0,25); o upgrade multiplica (×1,2²)
-        Assert.AreEqual(1.45f * 1.44f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f);
+        // balanceamento ×10: tudo multiplica — item 1,1², Vitality 1,25, upgrade 1,2²
+        Assert.AreEqual(1.21f * 1.25f * 1.44f, b.Get(CardAbility.None, CardStat.MaxHealth), 1e-4f);
         Assert.IsTrue(hp.Multiplicative);
         Assert.IsFalse(vit.Multiplicative);
     }

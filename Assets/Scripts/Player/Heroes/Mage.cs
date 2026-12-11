@@ -862,7 +862,7 @@ public class Mage : HeroController, ICloneHero
     private float PetSize => petSizeMultiplier * (1f + HeroController.Cards.Sum(CardAbility.None, CardStat.PetSize)) * (1f + PetBond * 0.5f);
     private float PetActionSpeed => petActionSpeedMultiplier * (1f + HeroController.Cards.Sum(CardAbility.None, CardStat.PetAttackSpeed)) * (1f + PetBond * 0.5f);
     private float PetCooldown => petCooldownReductionMultiplier
-        * Mathf.Max(CardBonuses.CooldownFloor, 1f - HeroController.Cards.Sum(CardAbility.None, CardStat.PetCooldown));
+        * HeroController.Cards.Remainder(CardAbility.None, CardStat.PetCooldown); // sobre o que sobra (balanceamento ×10)
 
     protected override void OnCardsChanged()
     {

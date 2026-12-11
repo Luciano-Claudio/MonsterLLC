@@ -40,7 +40,15 @@ public struct SelfInfo
 public static class HeroDamageRules
 {
     public static float CritChance(float cardCritChance, RunSettings t)
-        => (t != null ? t.baseCritChancePercent / 100f : 0.05f) + cardCritChance;
+        => Mathf.Min(1f, (t != null ? t.baseCritChancePercent / 100f : 0.05f) + cardCritChance); // teto de 100% (balanceamento ×10)
+
+    // Balanceamento ×10 (spec 5): cada redução vale sobre o que sobra — Π (1 − parte), sem teto.
+    public static float ReductionFactor(System.Collections.Generic.IReadOnlyList<float> parts)
+    {
+        float f = 1f;
+        if (parts != null) foreach (var p in parts) f *= Mathf.Clamp01(1f - p);
+        return f;
+    }
 
     public static float CritMultiplier(float cardCritDamage) => 2f + cardCritDamage;
 

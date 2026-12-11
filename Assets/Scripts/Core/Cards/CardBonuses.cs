@@ -2,19 +2,23 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Etapas 1+2 (spec 6.4) — bônus agregados das cartas que o jogador tem, por (habilidade, atributo).
-// Dano: multiplica (valuePerLevel^nível de cada carta). Cooldown: 1 - soma, com piso de 0,2. O resto:
-// 1 + soma. Get() devolve sempre um multiplicador pronto pra aplicar em cima do valor base.
+// Get() devolve sempre um multiplicador pronto pra aplicar em cima do valor base.
+// Balanceamento ×10 (docs/superpowers/specs/2026-12-10-balanceamento-x10-design.md, seção 5), por NÍVEL:
+// - Dano: multiplica (valuePerLevel^nível).
+// - Vida: cada "+X%" vale sobre a vida total — (1 + X)^nível, inclusive a vida dos itens (healthPerLevel).
+// - Recarga e redução de dano: cada "−X%" vale sobre o que sobra — (1 − X)^nível, sem piso nem teto.
+// - O resto (área, tamanho, velocidade...): 1 + soma, como sempre.
 public class CardBonuses
 {
-    public const float CooldownFloor = 0.2f;
-
     private static readonly int AbilityCount = System.Enum.GetValues(typeof(CardAbility)).Length;
     private static readonly int StatCount = System.Enum.GetValues(typeof(CardStat)).Length;
 
     private readonly float[] damageMultiplier = new float[AbilityCount];
     private float healthMultiplier = 1f; // etapa 4 — upgrade geral de vida (multiplica a soma dos itens/Stats)
     private readonly float[] additive = new float[AbilityCount * StatCount];
-    private readonly int[] levels = new int[AbilityCount * StatCount]; // níveis somados — curas fixas por nível (HealRules)
+    private readonly int[] levels = new int[AbilityCount * StatCount]; // níveis somados — curas por nível (HealRules)
+    private readonly float[] remainder = new float[AbilityCount * StatCount]; // Π (1 − X)^nível — recarga, redução
+    private float healthGrowth = 1f; // Π (1 + X)^nível das cartas de vida aditivas e da vida dos itens
     // Resumo final da run: a parte de cada carta em cada aditivo (as partes somam o Sum).
     private readonly Dictionary<int, List<(string cardId, float value)>> contributions = new();
     private static readonly List<(string cardId, float value)> NoContributions = new();
@@ -29,6 +33,8 @@ public class CardBonuses
         healthMultiplier = 1f;
         System.Array.Clear(additive, 0, additive.Length);
         System.Array.Clear(levels, 0, levels.Length);
+        for (int i = 0; i < remainder.Length; i++) remainder[i] = 1f;
+        healthGrowth = 1f;
         contributions.Clear();
         healthFactors.Clear();
     }
@@ -45,7 +51,8 @@ public class CardBonuses
             if (card.HasBonuses)
             {
                 AddBonuses(card, level);
-                if (card.healthPerLevel != 0f) AddAdditive(card.id, (int)CardAbility.None * StatCount + (int)CardStat.MaxHealth, card.healthPerLevel * level);
+                AddItemHealth(card, level);
+                FlushHealthFactor(card.id);
                 continue;
             }
             int a = (int)card.ability;
@@ -57,9 +64,45 @@ public class CardBonuses
                 healthFactors.Add((card.id, factor));
             }
             else if (card.Multiplicative) damageMultiplier[a] *= Mathf.Pow(card.valuePerLevel, level);
-            else AddAdditive(card.id, a * StatCount + (int)card.stat, card.baseValue + card.valuePerLevel * level);
-            if (card.healthPerLevel != 0f) AddAdditive(card.id, (int)CardAbility.None * StatCount + (int)CardStat.MaxHealth, card.healthPerLevel * level);
+            else
+            {
+                AddAdditive(card.id, a * StatCount + (int)card.stat, card.baseValue + card.valuePerLevel * level);
+                Stack(a * StatCount + (int)card.stat, card.baseValue, 1);
+                Stack(a * StatCount + (int)card.stat, card.valuePerLevel, level);
+            }
+            AddItemHealth(card, level);
+            FlushHealthFactor(card.id);
         }
+    }
+
+    private static readonly int MaxHealthIndex = (int)CardAbility.None * StatCount + (int)CardStat.MaxHealth;
+    private float pendingHealthFactor = 1f;
+
+    private static bool IsRemainderStat(CardStat s) => s == CardStat.Cooldown || s == CardStat.DamageTaken || s == CardStat.PetCooldown;
+
+    // Acumula 1 valor por nível no produto certo do atributo (vida cresce, recarga/redução encolhem).
+    private void Stack(int index, float value, int level)
+    {
+        if (value == 0f || level <= 0) return;
+        int stat = index % StatCount;
+        if (index == MaxHealthIndex) pendingHealthFactor *= Mathf.Pow(1f + value, level);
+        else if (IsRemainderStat((CardStat)stat)) remainder[index] *= Mathf.Pow(Mathf.Max(0f, 1f - value), level);
+    }
+
+    private void AddItemHealth(CardDefinition card, int level)
+    {
+        if (card.healthPerLevel == 0f) return;
+        AddAdditive(card.id, MaxHealthIndex, card.healthPerLevel * level);
+        Stack(MaxHealthIndex, card.healthPerLevel, level);
+    }
+
+    // Resumo final da run: o fator de vida de cada carta (o produto de todos = a vida das cartas).
+    private void FlushHealthFactor(string cardId)
+    {
+        if (Mathf.Approximately(pendingHealthFactor, 1f)) { pendingHealthFactor = 1f; return; }
+        healthGrowth *= pendingHealthFactor;
+        healthFactors.Add((cardId, pendingHealthFactor));
+        pendingHealthFactor = 1f;
     }
 
     // Carta mega (vários bônus): dano multiplica (value^nível); o resto soma value*nível.
@@ -70,7 +113,7 @@ public class CardBonuses
             int a = (int)b.ability, i = a * StatCount + (int)b.stat;
             levels[i] += level;
             if (b.stat == CardStat.Damage) damageMultiplier[a] *= Mathf.Pow(b.value, level);
-            else AddAdditive(card.id, i, b.value * level);
+            else { AddAdditive(card.id, i, b.value * level); Stack(i, b.value, level); }
         }
     }
 
@@ -102,9 +145,9 @@ public class CardBonuses
             // HeroController.SetPrimaryCooldownMultiplier aplica (a loja permanente do primário entra lá).
             float permanent = ability == CardAbility.Ultimate ? PermanentBonuses.UltimateCostFactor
                 : ability == CardAbility.Shift ? PermanentBonuses.CooldownFactor : 1f;
-            return Mathf.Max(CooldownFloor, (1f - sum) * (1f - general) * permanent);
+            return remainder[a * StatCount + (int)stat] * (withGeneral ? remainder[n * StatCount + (int)stat] : 1f) * permanent;
         }
-        if (stat == CardStat.MaxHealth && ability == CardAbility.None) return (1f + sum) * healthMultiplier * PermanentBonuses.MaxHealthFactor;
+        if (stat == CardStat.MaxHealth && ability == CardAbility.None) return healthGrowth * healthMultiplier * PermanentBonuses.MaxHealthFactor;
         float value = (1f + sum) * (1f + general);
         if (ability == CardAbility.None)
         {
@@ -122,10 +165,13 @@ public class CardBonuses
     {
         if (stat == CardStat.Damage) return damageMultiplier[(int)ability];
         float sum = Sum(ability, stat);
-        return stat == CardStat.Cooldown ? Mathf.Max(CooldownFloor, 1f - sum) : 1f + sum;
+        return stat == CardStat.Cooldown ? remainder[(int)ability * StatCount + (int)stat] : 1f + sum;
     }
 
     // Soma crua dos aditivos (sem o 1+): redução de dano, regeneração, espinhos, chance de explosão.
+    // Π (1 − X)^nível das cartas deste (habilidade, atributo): recarga, redução de dano, recarga dos pets.
+    public float Remainder(CardAbility ability, CardStat stat) => remainder[(int)ability * StatCount + (int)stat];
+
     public float Sum(CardAbility ability, CardStat stat) => additive[(int)ability * StatCount + (int)stat];
 
     // Nível somado das cartas deste (habilidade, atributo) — curas fixas: o valor real é o nível, a % do

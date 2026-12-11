@@ -253,7 +253,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         var sources = new List<string>();
         var factors = new List<float>();
         sources.Add(StatSource.Perk); factors.Add(MaxHealthMultiplier * CentralHealthMultiplier);
-        sources.Add(null); factors.Add(1f + Cards.Sum(CardAbility.None, CardStat.MaxHealth)); // cartas aditivas
+        // Balanceamento ×10: toda carta de vida multiplica (HealthFactors = 1 fator por carta, inclusive a vida dos itens).
         foreach (var (cardId, factor) in Cards.HealthFactors) { sources.Add(StatSource.Card(cardId)); factors.Add(factor); }
         sources.Add(StatSource.Shop("maxhealth")); factors.Add(PermanentBonuses.MaxHealthFactor);
         sources.Add(StatSource.Skill(1)); factors.Add(1f + GetConditionalMaxHealthBonusPercent() / 100f);
@@ -262,12 +262,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         for (int i = 0; i < parts.Length; i++)
         {
             if (Mathf.Abs(parts[i]) < 0.0001f) continue;
-            if (sources[i] != null) { into.Add((sources[i], parts[i])); continue; }
-            var additive = Cards.Contributions(CardAbility.None, CardStat.MaxHealth);
-            var weights = new List<float>();
-            foreach (var (_, value) in additive) weights.Add(value);
-            var split = RunStatsRules.SplitProportional(parts[i], weights);
-            for (int k = 0; k < split.Length; k++) into.Add((StatSource.Card(additive[k].cardId), split[k]));
+            into.Add((sources[i], parts[i]));
         }
     }
 
@@ -1543,12 +1538,16 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // (ex.: Fúria Protetora do Barbarian, só durante o Shift) se acumula com a de Mundo,
         // nunca substitui — por isso os 2 "if" separados, não um só somado antes do clamp.
         // Etapa 3: Iron Plate/Iron Will (cartas DamageTaken) somam com a de Mundo, com teto (RunSettings).
-        float reduction = DamageReductionPercent / 100f + Cards.Sum(CardAbility.None, CardStat.DamageTaken) + CardRunState.ExtraReduction
-            + PermanentBonuses.ArmorAdd; // loja permanente (Armor)
-        if (reduction > 0f)
+        // Balanceamento ×10 (spec 5): cada redução vale sobre o que sobra, sem teto (antes: soma com teto de 75%).
+        reductionParts.Clear();
+        reductionParts.Add(DamageReductionPercent / 100f);
+        foreach (var (_, value) in HeroStateCardEffects.ExtraReductionParts) reductionParts.Add(value);
+        reductionParts.Add(PermanentBonuses.ArmorAdd); // loja permanente (Armor)
+        float reductionFactor = HeroDamageRules.ReductionFactor(reductionParts) * Cards.Remainder(CardAbility.None, CardStat.DamageTaken);
+        if (reductionFactor < 1f)
         {
             float before = amount;
-            amount *= 1f - Mathf.Min(Mathf.Clamp01(reduction), RunSettings.Current.damageReductionCapPercent / 100f);
+            amount *= reductionFactor;
             RecordSummedReduction(before - amount);
         }
         float conditionalReduction = GetConditionalDamageReductionPercent();
@@ -1884,6 +1883,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     // Resumo da run: a redução somada (Mundo + cartas DamageTaken + cartas de estado + loja) divide o evitado
     // na proporção de cada parte (RunStatsRules.SplitProportional).
+    private static readonly List<float> reductionParts = new();
     private static readonly List<string> reductionSources = new();
     private static readonly List<float> reductionWeights = new();
     private void RecordSummedReduction(float avoided)

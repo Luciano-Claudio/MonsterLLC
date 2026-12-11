@@ -45,7 +45,7 @@ public class CardTextTests
     [Test] public void Clone_text_is_cooldown() => Assert.AreEqual("40", CardText.CurrentValue(Card(CardStat.CloneCall, 1f), 1, Frost, Cinder));
     [Test] public void Clone_next_level_is_cooldown() => Assert.AreEqual("39", CardText.NextLevelValue(Card(CardStat.CloneCall, 1f), 1, Frost, Cinder));
     [Test] public void Meteor_call_next_level_is_meteor_count() => Assert.AreEqual("2", CardText.NextLevelValue(Card(CardStat.MeteorCall, 1f), 0, Frost, Cinder));
-    [Test] public void Cooldown_total_is_sum() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.Cooldown, 0.1f, kind: CardKind.Upgrade), 3, Frost, Cinder));
+    [Test] public void Cooldown_total_is_over_the_remainder() => Assert.AreEqual("27.1%", CardText.CurrentValue(Card(CardStat.Cooldown, 0.1f, kind: CardKind.Upgrade), 3, Frost, Cinder));
 
     [Test]
     public void Next_level_value_is_unchanged()
@@ -60,7 +60,7 @@ public class CardTextTests
     public void Owned_description_fills_total_value_and_total_health()
     {
         var c = Card(CardStat.Thorns, 0.1f, description: "+{0} Thorns, +{1} Health", health: 0.05f);
-        Assert.AreEqual("+30% Thorns, +15% Health", CardText.Owned(c, 3, Frost, Cinder));
+        Assert.AreEqual("+30% Thorns, +15.8% Health", CardText.Owned(c, 3, Frost, Cinder)); // 1,05³ (vida multiplica)
     }
 
     [Test] public void Level_text() => Assert.AreEqual("Lv 3/5", CardText.LevelText(3, 5));
