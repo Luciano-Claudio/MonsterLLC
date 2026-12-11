@@ -506,6 +506,10 @@ public class Mage : HeroController, ICloneHero
     // energia — não precisa mais desse "return" aqui dentro, virado tarde demais pra impedir
     // o gasto.
     protected override bool CanUseUltimate() => !isAttacking;
+    // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Bola de fogo = mirada.
+    protected override bool UltimateByClone => true;
+    protected override bool UltimateCloneIsArea => false;
+    protected override void OnUltimateCloneCast() => ultimateUseCount++;
 
     protected override void UseUltimate()
     {

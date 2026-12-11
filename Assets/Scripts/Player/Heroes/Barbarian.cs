@@ -580,6 +580,9 @@ public class Barbarian : HeroController, ICloneHero
     // energia — não precisa mais desse "return" aqui dentro, virado tarde demais pra impedir
     // o gasto.
     protected override bool CanUseUltimate() => !isAttacking;
+    // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para.
+    protected override bool UltimateByClone => true;
+    protected override void OnUltimateCloneCast() => ultimateUseCount++;
 
     // #18-20 "Instinto de Poder"/"Sede de Poder"/"Fome de Destruição" — multiplicador de ganho
     // de energia só da Ultimate, já era um ponto de override pronto (Sprint 22, Rogue).

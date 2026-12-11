@@ -201,6 +201,9 @@ public class Cleric : HeroController, ICloneHero
     // ===================== ULTIMATE — ORAÇÃO =====================
 
     protected override bool CanUseUltimate() => !isAttacking;
+    // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Oração em área no lugar do clone.
+    protected override bool UltimateByClone => true;
+    protected override float UltimateCloneAreaRadius => PrayerRadius;
 
     protected override void UseUltimate()
     {

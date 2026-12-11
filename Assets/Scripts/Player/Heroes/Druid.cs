@@ -438,6 +438,9 @@ public class Druid : HeroController, ICloneHero
     // isUsingSecondaryAbility só bloqueia na Coruja (Floresta) — o buff do Rugido (Feral) dura
     // 5s com isUsingSecondaryAbility ligado e não pode travar a Cabeçada.
     protected override bool CanUseUltimate() => !isAttacking && !isTransformImmune && !(isUsingSecondaryAbility && !isElkForm);
+    // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Coruja e troca de forma continuam travando.
+    protected override bool UltimateByClone => true;
+    protected override bool CanCastUltimateClone() => !isTransformImmune && !(isUsingSecondaryAbility && !isElkForm);
 
     // D9.1 — Feral (urso): Cabeçada + Ground Crack. Floresta (humano): Leaves_Spell (Dr5).
     // A transformação em urso NÃO é mais a Ultimate (virou a variante Feral, permanente).

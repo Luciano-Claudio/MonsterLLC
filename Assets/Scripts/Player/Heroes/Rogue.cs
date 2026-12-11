@@ -247,6 +247,9 @@ public class Rogue : HeroController, ICloneHero
 
     // Sem isso, dava pra disparar a bomba no meio do Pulso ou da Cambalhota. Bombardier: o
     // pulso É a Ultimate — apertar de novo com ele ativo não reinicia nem cancela.
+    // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Bombardeiro: o pulso acompanha o herói, fica como antes.
+    protected override bool UltimateByClone => !isBombardier;
+    protected override bool UltimateCloneIsArea => false; // bomba do Sangramento = mirada
     protected override bool CanUseUltimate() => !isAttacking
         && !(isBombardier && (isPulseActive || attackEndPending));
 
