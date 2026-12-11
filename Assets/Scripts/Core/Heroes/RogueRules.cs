@@ -51,5 +51,15 @@ public static class RogueRules
     public static float PulseAreaFactor(bool asUltimate, int permanentLevel) =>
         asUltimate ? 2f : 1f + 0.1f * Mathf.Max(0, permanentLevel);
 
+    // 2026-12-11 (usuário): pulso "extremamente mais rápido" — 10 ticks por segundo, cada um com metade do
+    // dano do tick antigo (que era 1 por segundo). Dano por segundo do pulso = 5× o de antes.
+    public const float PulseTickInterval = 0.1f;
+    public const float PulseTickDamageFraction = 0.5f;
+    public static float PulseTickDamage(float oldTickDamage) => oldTickDamage * PulseTickDamageFraction;
+    public static float PulseDps(float oldTickDamage) => PulseTickDamage(oldTickDamage) / PulseTickInterval;
+
+    // 2026-12-11 (usuário): bomba e explosão maiores (sprite e raio juntos) — Bombardier 2×, Bloodletter 4×.
+    public static float BombSizeFactor(bool bombardier) => bombardier ? 2f : 4f;
+
     public static float PoisonDps(float hitDamage) => hitDamage > 0f ? hitDamage * PoisonPercentOfHit / 100f : 0f;
 }

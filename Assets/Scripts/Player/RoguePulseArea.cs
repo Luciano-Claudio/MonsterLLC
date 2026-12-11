@@ -25,6 +25,7 @@ public class RoguePulseArea : MonoBehaviour
     private float damagePerTick;
     private CardAbility ability = CardAbility.Primary; // Bloodletter: primário; Bombardier: Ultimate
     private bool poison; // Bloodletter: cada tick envenena (RogueRules.PoisonDps)
+    private float poisonDamage;
     public CloneSource Source; // nulo = herói; cópia presa no clone = o clone (acerto/abate dele)
     private readonly PerTargetTickTracker tickTracker = new PerTargetTickTracker(1f);
     private float nextPruneTime;
@@ -35,9 +36,12 @@ public class RoguePulseArea : MonoBehaviour
     // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
     private static readonly Collider2D[] OverlapBuffer = new Collider2D[128];
 
-    public void Activate(float damagePerSecond, float tickInterval, CardAbility pulseAbility, bool applyPoison)
+    // poisonHitDamage: dano de referência do veneno do Bloodletter (o tick antigo, 1/s) — o veneno não mudou com
+    // os ticks mais rápidos (2026-12-11).
+    public void Activate(float damagePerSecond, float tickInterval, CardAbility pulseAbility, bool applyPoison, float poisonHitDamage)
     {
         damagePerTick = damagePerSecond * tickInterval;
+        poisonDamage = poisonHitDamage;
         ability = pulseAbility;
         poison = applyPoison;
         tickTracker.SetInterval(tickInterval);
@@ -91,7 +95,7 @@ public class RoguePulseArea : MonoBehaviour
             if (!tickTracker.TryHit(enemy.GetInstanceID(), now)) continue;
             // Área pulsante, sem Game Feel (juice false) — mesmo critério do rastro do MageFireball.
             HeroDamage.Direct(enemy, damagePerTick, ability, juice: false, from: Source);
-            if (poison) Rogue.ApplyBloodletterPoison(enemy, damagePerTick);
+            if (poison) Rogue.ApplyBloodletterPoison(enemy, poisonDamage);
         }
 
         if (now >= nextPruneTime)

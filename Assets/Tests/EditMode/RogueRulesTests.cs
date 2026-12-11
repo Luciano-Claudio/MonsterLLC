@@ -59,4 +59,21 @@ public class RogueRulesTests
         Assert.AreEqual(10f, RogueRules.AutoBombDistance(14f, 10f));
         Assert.AreEqual(RogueRules.AutoBombMinDistance, RogueRules.AutoBombDistance(0.2f, 10f));
     }
+
+    // 2026-12-11 (usuário): pulso com 10 ticks por segundo, cada um com metade do dano do tick antigo (1/s).
+    [Test]
+    public void Pulse_ticks_ten_times_a_second_with_half_damage()
+    {
+        Assert.AreEqual(0.1f, RogueRules.PulseTickInterval, 1e-6f);
+        Assert.AreEqual(50f, RogueRules.PulseTickDamage(100f), 1e-4f);
+        Assert.AreEqual(500f, RogueRules.PulseDps(100f), 1e-3f); // 10 ticks × 50
+    }
+
+    // 2026-12-11 (usuário): bomba e explosão maiores — Bombardier 2×, Bloodletter 4×.
+    [Test]
+    public void Bomb_size_by_spec()
+    {
+        Assert.AreEqual(2f, RogueRules.BombSizeFactor(true));
+        Assert.AreEqual(4f, RogueRules.BombSizeFactor(false));
+    }
 }

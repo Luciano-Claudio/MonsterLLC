@@ -16,7 +16,7 @@ public class Rogue : HeroController, ICloneHero
     [SerializeField] private LayerMask enemyLayerMask; // configurar no Inspector = layer dos monstros (mesmo padrão do Druid) — usado pela Ultimate (bomba), não mais pelo pulso (RoguePulseArea filtra por tag "Enemy")
     [SerializeField] private RoguePulseArea pulseArea; // filho fixo, já no prefab — raio/forma do trigger configurados nele
     [SerializeField] private float pulseDuration = 3f; // 🔢 ajustável — quanto tempo o Cycle do filho fica ativo
-    [SerializeField] private float pulseTickInterval = 1f; // 🔢 ajustável — cadência do dano por segundo
+    // Cadência do tick: RogueRules.PulseTickInterval (10/s, 2026-12-11) — o antigo pulseTickInterval (1 s) saiu.
     // Upgrade futuro — RoguePulseArea tem um CircleCollider2D DE VERDADE (não um OverlapCircleAll
     // manual, como o anel do Blood Mage), então a própria Unity já escala o trigger real E o
     // visual (SpriteRenderer) sozinha a partir de transform.localScale — não precisa de nenhuma
@@ -203,8 +203,8 @@ public class Rogue : HeroController, ICloneHero
             // precisa ser aplicado aqui, 1 único lugar.
             pulseArea.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
             pulseArea.Source = null;
-            pulseArea.Activate(damage, pulseTickInterval,
-                pulseIsUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !isBombardier);
+            pulseArea.Activate(RogueRules.PulseDps(damage), RogueRules.PulseTickInterval,
+                pulseIsUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !isBombardier, poisonHitDamage: damage);
         }
         isPulseActive = true;
         pulseElapsed = 0f;
@@ -357,7 +357,7 @@ public class Rogue : HeroController, ICloneHero
         if (pulseSlot)
         {
             PulseNumbers(asUltimate: isBombardier, out float area, out float dps, out float duration);
-            lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(dps)));
+            lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(RogueRules.PulseDps(dps))));
             lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(area)));
             lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(duration, comma)));
         }
@@ -373,6 +373,9 @@ public class Rogue : HeroController, ICloneHero
     private RogueBomb SpawnBomb(Vector2 origin, Vector2 direction, float damage, float radius, CardAbility ability, Volley volley, bool bombardier)
     {
         var bombObj = Instantiate(bombPrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+        float size = RogueRules.BombSizeFactor(bombardier); // bomba e explosão maiores (2026-12-11)
+        bombObj.transform.localScale *= size;
+        radius *= size;
         var bomb = bombObj.GetComponent<RogueBomb>();
         if (bomb == null) return null;
         bomb.SourcePrefab = bombPrefab; // filhas (divisão/ricochete/estilhaço) nascem do mesmo prefab
@@ -542,10 +545,11 @@ public class Rogue : HeroController, ICloneHero
     {
         if (isBombardier)
         {
-            float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area) * ProjectileCards.SizeFactor;
+            float radius = RogueRules.BombPrimaryRadius * Cards.Get(CardAbility.Primary, CardStat.Area) * ProjectileCards.SizeFactor
+                * RogueRules.BombSizeFactor(true);
             return AutoPlayRules.BestClusterIndex(positions, transform.position, AutoPlayRules.CapRange(AutoPlayPrimaryRange), radius);
         }
-        float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
+        float ultRadius = bombExplosionRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area) * RogueRules.BombSizeFactor(false);
         return AutoPlayRules.BestClusterIndex(positions, transform.position, AutoPlayRules.CapRange(bombMaxDistance), ultRadius);
     }
 
@@ -606,7 +610,8 @@ public class Rogue : HeroController, ICloneHero
         obj.transform.localScale = Vector3.one * (pulseSizeMultiplier * area);
         var copy = obj.GetComponent<RoguePulseArea>();
         copy.Source = CloneSource.Current; // acerto (e abate) é do clone
-        copy.Activate(damage, pulseTickInterval, asUltimate ? CardAbility.Ultimate : CardAbility.Primary, applyPoison: !bombardier);
+        copy.Activate(RogueRules.PulseDps(damage), RogueRules.PulseTickInterval, asUltimate ? CardAbility.Ultimate : CardAbility.Primary,
+            applyPoison: !bombardier, poisonHitDamage: damage);
         Destroy(obj, duration);
     }
 
