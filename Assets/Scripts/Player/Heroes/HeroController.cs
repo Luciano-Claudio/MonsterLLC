@@ -1085,7 +1085,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Exceção D9.1: estados de walkableAttackStates (e os gêmeos "_Walk") — ver campo.
         bool attackMoveAllowed = allowMoveDuringPrimaryAttack && !isTrapped && CanWalkDuringCurrentAction
             && UpdateAttackWalkState(wantsToMove);
-        bool canMove = AttackWalkSwap.CanMove(wantsToMove, AnimatorStateCheck.IsInState(animator, "Walk"), attackMoveAllowed, isTrapped);
+        // Animação de dano não trava mais o movimento (pedido do usuário 2026-12-11): o corpo segue na animação
+        // de dano e desliza junto (sem gêmeo "_Walk").
+        bool inDamageState = animator != null && (isReactingToDamage || AnimatorStateCheck.IsInState(animator, "Damage"));
+        bool canMove = AttackWalkSwap.CanMove(wantsToMove, AnimatorStateCheck.IsInState(animator, "Walk"), attackMoveAllowed, isTrapped, inDamageState);
         IsAttackWalking = canMove && attackMoveAllowed;
         float moveSpeed = attackMoveAllowed ? EffectiveMoveSpeed * moveSpeedMultiplierDuringPrimaryAttack : EffectiveMoveSpeed;
         // D9.4 — andando contra a horda, empurra os monstros da frente e anda mais devagar.
@@ -1649,8 +1652,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // já vai morrer.
         if (HealthSystem.IsDead(stats.health)) { OnDeath(); return; }
         // isTrapped: sem Trapped -> Damage no grafo, um DamageTrigger disparado preso ficaria armado e só
-        // dispararia (fora de hora) quando o Trapped terminasse. DoT/aura (indireto): só pisca, não trava.
-        switch (HeroHitReactionRules.For(isDirectPlayerHit, isAttacking, isTrapped, isReactingToDamage))
+        // dispararia (fora de hora) quando o Trapped terminasse. DoT/aura também toca a animação (2026-12-11);
+        // o herói anda durante ela.
+        switch (HeroHitReactionRules.For(isAttacking, isTrapped, isReactingToDamage))
         {
             case HeroHitReaction.Flash: TriggerDamageFlash(); break;
             case HeroHitReaction.Accelerate: AccelerateDamageReaction(); break;

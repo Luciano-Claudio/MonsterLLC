@@ -1,13 +1,13 @@
-// Reação visual do herói a um dano (feedback alpha 0.3, 2026-12-10: "com queimadura, a cada tick eu fico
-// stunado uns milissegundos"). Dano indireto (DoT, aura de totem) só pisca vermelho: sem animação de dano,
-// sem travar o movimento. Golpe direto segue como antes.
+// Reação visual do herói a um dano. Histórico: feedback alpha 0.3 (2026-12-10) tirou a animação de dano do
+// DoT porque cada tick travava o movimento; em 2026-12-11 o usuário pediu a animação de volta para o DoT e o
+// herói passou a andar durante a animação de dano (AttackWalkSwap.CanMove) — então todo dano reage igual.
 public enum HeroHitReaction { Flash, Start, Accelerate }
 
 public static class HeroHitReactionRules
 {
-    public static HeroHitReaction For(bool direct, bool attacking, bool trapped, bool reacting)
+    public static HeroHitReaction For(bool attacking, bool trapped, bool reacting)
     {
-        if (!direct || attacking || trapped) return HeroHitReaction.Flash;
+        if (attacking || trapped) return HeroHitReaction.Flash;
         return reacting ? HeroHitReaction.Accelerate : HeroHitReaction.Start;
     }
 }

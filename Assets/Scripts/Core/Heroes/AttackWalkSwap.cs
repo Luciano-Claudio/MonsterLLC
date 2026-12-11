@@ -44,8 +44,9 @@ public static class AttackWalkSwap
     // Movimento do herói: andando (estado "Walk") ou num estado de ataque andável — e NUNCA
     // preso. Revisão final do D9.1: controller sem estado Trapped (urso do Druid, Paladin)
     // deixava o herói em "Walk" durante a Prisão e ele andava livre.
-    public static bool CanMove(bool wantsToMove, bool inWalkState, bool attackMoveAllowed, bool trapped) =>
-        wantsToMove && !trapped && (inWalkState || attackMoveAllowed);
+    // inDamageState: o herói anda durante a animação de dano (pedido do usuário 2026-12-11).
+    public static bool CanMove(bool wantsToMove, bool inWalkState, bool attackMoveAllowed, bool trapped, bool inDamageState = false) =>
+        wantsToMove && !trapped && (inWalkState || attackMoveAllowed || inDamageState);
 
     // Prisão encerra o primário (isAttackResolving false) — exceto quando ele continua rodando
     // sozinho, sem o herói: o pulso do Rogue segue ativo durante a Prisão, e zerar aqui reabria

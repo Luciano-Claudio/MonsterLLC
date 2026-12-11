@@ -162,4 +162,17 @@ public class AttackWalkSwapTests
     [Test] public void Shift_is_free_when_no_action_runs() => Assert.IsTrue(AttackWalkSwap.ShiftAllowed(isAttacking: false, actionIsPrimary: false));
     [Test] public void Shift_cuts_the_primary() => Assert.IsTrue(AttackWalkSwap.ShiftAllowed(isAttacking: true, actionIsPrimary: true));
     [Test] public void Shift_waits_for_the_ultimate() => Assert.IsFalse(AttackWalkSwap.ShiftAllowed(isAttacking: true, actionIsPrimary: false));
+
+    // Pedido do usuário (2026-12-11): o herói anda durante a animação de dano (travar era "tiltante").
+    [Test]
+    public void Can_move_during_damage_animation()
+    {
+        Assert.IsTrue(AttackWalkSwap.CanMove(wantsToMove: true, inWalkState: false, attackMoveAllowed: false, trapped: false, inDamageState: true));
+    }
+
+    [Test]
+    public void Trap_still_blocks_movement_during_damage_animation()
+    {
+        Assert.IsFalse(AttackWalkSwap.CanMove(wantsToMove: true, inWalkState: false, attackMoveAllowed: false, trapped: true, inDamageState: true));
+    }
 }
