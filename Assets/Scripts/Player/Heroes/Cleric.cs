@@ -39,8 +39,7 @@ public class Cleric : HeroController
     // Decisão do usuário: o tick da Oração é SEMPRE metade do dano normal do Cleric, não um
     // valor próprio — ex.: Cleric com 100 de dano aplica 50 por tick. Por isso parte direto de
     // stats.damage, não de um campo fixo tipo prayerTickDamage; e NÃO leva o multiplicador da
-    // passiva (ClericDamageMultiplier) — esse só vale pro hit do projétil (ver comentário da
-    // passiva abaixo).
+    // passiva 2× (removida em 2026-12-11, "mt roubada").
     [SerializeField] private float prayerTickDamageMultiplier = 0.5f; // 🔢 ajustável — fração do dano normal aplicada por tick
 
     [Header("Debug — só pra visualização em Editor, não afeta gameplay")]
@@ -53,23 +52,27 @@ public class Cleric : HeroController
     private Vector3 PrayerCenter => transform.position + Vector3.up * prayerGizmoOffsetY;
 
     // ---------- Habilidade Secundária (Shift) — Reza / Cura Ativa (GDD Seção 16/17.6) ----------
-    // Correção do usuário: a cura total vem em 4 ONDAS (1/4 cada), disparadas pelos 4
+    // Correção do usuário: a cura total vem em 4 ONDAS (2,5% da vida máxima cada = 10% no total,
+    // ClericRules.HealWave — 2026-12-11), disparadas pelos 4
     // Animation Events do próprio clipe do ClericShiftEffect (filho dedicado, efeito visual
     // próprio) — não mais 1 evento único no corpo do Cleric. Cada onda também pisca o status
     // "Heal" (StatusEffectController.FlashStatus) por cima de qualquer Efeito Nocivo ativo.
     [Header("Habilidade Secundária (Shift) — Cura Ativa")]
-    [SerializeField] private float healPercentOfMaxHealth = 0.25f; // 🔢 GDD: "% da própria Vida Máxima" — TOTAL das 4 ondas somadas
     [SerializeField] private float healFlashDuration = 0.5f; // 🔢 quanto tempo o ícone "Heal" fica por cima do Efeito Nocivo ativo, por onda
     [SerializeField] private ClericShiftEffect shiftEffect; // filho dedicado — Animator próprio, clipe HealStatusCleric
 
-    // ---------- Passiva (GDD Seção 17.6) ----------
-    // "Monstros sofrem 2× de dano do Cleric" — aplicado só no hit do projétil (Primário).
-    // NÃO se aplica ao tick da Oração (ver prayerTickDamageMultiplier acima) — decisão
-    // explícita do usuário, o tick tem a própria regra fixa (metade do dano normal), que já
-    // substitui qualquer multiplicador daqui. Não precisa de hook na base — nenhum outro
-    // herói tem esse conceito, e o dano do Cleric só é aplicado dentro desta classe e do
-    // ClericProjectile.
-    private const float ClericDamageMultiplier = 2f;
+    // ---------- Especializações (2026-12-11) ----------
+    // Penance: projétil e Oração põem Fogo. Benediction: regeneração passiva (HeroRegenPercentPerSecond).
+    private bool isPenance;
+    public bool IsPenance => isPenance;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec != null) isPenance = ClericRules.PenanceFor(spec.id) ?? isPenance;
+    }
+
+    protected override float HeroRegenPercentPerSecond =>
+        ClericRules.RegenPercent(!isPenance, Cards.Level(CardAbility.Shift, CardStat.Regen));
 
     protected override void Update()
     {
@@ -161,7 +164,7 @@ public class Cleric : HeroController
 
             var projObj = Instantiate(projectilePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
             var proj = projObj.GetComponent<ClericProjectile>();
-            if (proj != null) proj.Launch(target, stats.damage * ClericDamageMultiplier, enemyLayerMask, projectileSpeed, projectileMaxDistance, projectileKnockbackForce);
+            if (proj != null) proj.Launch(target, stats.damage, enemyLayerMask, projectileSpeed, projectileMaxDistance, projectileKnockbackForce);
         }
         pendingTargets.Clear();
     }
@@ -244,12 +247,11 @@ public class Cleric : HeroController
     }
 
     // Chamado pelo ClericShiftEffect (Animation Event no clipe dele, 4x por ativação) — cada
-    // onda cura 1/4 do total (healPercentOfMaxHealth é a soma das 4) e pisca o status
+    // onda cura 2,5% da vida máxima (ClericRules.HealWave) e pisca o status
     // "Heal" por cima de qualquer Efeito Nocivo ativo, que volta sozinho ao normal depois.
     public void ApplyHealWave()
     {
-        float healAmount = stats.maxHealth * healPercentOfMaxHealth * 0.25f;
-        Heal(healAmount);
+        using (StatSource.Push(StatSource.Skill(1))) Heal(ClericRules.HealWave(EffectiveMaxHealth));
 
         var statusEffects = GetComponent<StatusEffectController>();
         if (statusEffects != null) statusEffects.FlashStatus(StatusEffectType.Heal, healFlashDuration);

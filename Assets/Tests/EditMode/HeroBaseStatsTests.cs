@@ -13,7 +13,7 @@ public class HeroBaseStatsTests
     // Inativos: só ×10.
     [TestCase("Assassin/Assassin", 50f, 280f)]
     [TestCase("Blood_Mage/BloodMage", 40f, 260f)]
-    [TestCase("Cleric/Cleric", 30f, 320f)]
+    [TestCase("Cleric/Cleric", 40f, 320f)]
     [TestCase("Gunslinger/Gunslinger", 40f, 300f)]
     [TestCase("Paladin/Paladin", 30f, 500f)]
     public void Hero_prefab_has_x10_base_stats(string path, float damage, float maxHealth)

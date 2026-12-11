@@ -1822,6 +1822,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     private float hpRegenTextElapsed;
     private float hpRegenTextAccumulator;
 
+    // Regeneração própria do herói (fração da vida máxima por segundo), somada à da loja/cartas — mesmo teto e mesmo
+    // texto a cada 2 s. Ex.: Benediction do Cleric (2026-12-11). Default: nada.
+    protected virtual float HeroRegenPercentPerSecond => 0f;
+
     private void UpdateHpRegen()
     {
         float dt = Time.deltaTime;
@@ -1835,7 +1839,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         float healed = 0f;
         float regen = HealRules.ShopRegenPercent(PermanentBonuses.RegenLevel)
             + HealRules.RegenPercent(Cards.Level(CardAbility.None, CardStat.Regen)) * map
-            + HpRegenPercentPerSecond / 100f;
+            + HpRegenPercentPerSecond / 100f
+            + HeroRegenPercentPerSecond;
         if (regen > 0f) using (StatSource.Push(StatSource.Regen)) healed += HealContinuous(max * regen * dt);
         healed += WindowRegen(CardRunState.ReaperWindow, CardStat.KillHeal, max * map * dt);
         healed += WindowRegen(CardRunState.CrimsonWindow, CardStat.Lifesteal, max * map * dt);

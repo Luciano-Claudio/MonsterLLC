@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: cleric_penance
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: cleric_penance
+  heroId: Cleric
+  slot: 0
+  displayName: Penance
+  description: Your spells set enemies on fire.
+  icon: {fileID: -924598941573296639, guid: 8386bda35671b794fa9a7632bc805e60, type: 3}
+  tags: 67
+  skillNames:
+  - Holy Bolt
+  - Pray
+  - Prayer
+  skillDescriptions:
+  - Fires homing bolts at the nearest enemies. Every hit sets them on fire.
+  - Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.
+  - 'Curses the enemies around you: they are paralyzed and take damage over time,
+    and catch fire. Can be cast while walking.'

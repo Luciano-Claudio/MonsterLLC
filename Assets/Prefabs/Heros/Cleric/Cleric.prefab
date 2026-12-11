@@ -730,7 +730,7 @@ MonoBehaviour:
   stats:
     health: 320
     maxHealth: 320
-    damage: 30
+    damage: 40
     critChance: 0.1
     moveSpeed: 5
     attackSpeed: 1
@@ -762,13 +762,12 @@ MonoBehaviour:
   projectileKnockbackForce: 2
   maxActionDuration: 3
   prayerRadius: 13
-  prayerDuration: 3
+  prayerDuration: 4
   prayerTickDamageMultiplier: 0.5
   showAttackRadiusGizmo: 0
   attackRadiusGizmoOffsetY: 0
   showPrayerGizmo: 0
   prayerGizmoOffsetY: 0
-  healPercentOfMaxHealth: 0.25
   healFlashDuration: 0.5
   shiftEffect: {fileID: 1752762934881092776}
 --- !u!114 &508695712441454965

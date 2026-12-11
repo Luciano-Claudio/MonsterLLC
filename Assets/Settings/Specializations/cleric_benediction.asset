@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: cleric_benediction
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: cleric_benediction
+  heroId: Cleric
+  slot: 1
+  displayName: Benediction
+  description: You slowly heal over time.
+  icon: {fileID: -4319964538140293128, guid: 45345afaee9d3ab499ef9c5a43fa24a1, type: 3}
+  tags: 66
+  skillNames:
+  - Holy Bolt
+  - Pray
+  - Prayer
+  skillDescriptions:
+  - Fires homing bolts at the nearest enemies.
+  - Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.
+  - 'Curses the enemies around you: they are paralyzed and take damage over time.
+    Can be cast while walking.'
