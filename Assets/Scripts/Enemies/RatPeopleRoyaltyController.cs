@@ -45,6 +45,7 @@ public class RatPeopleRoyaltyController : EnemyController
     protected override void Awake()
     {
         base.Awake();
+        LimitHitboxesToPlayer(attackHitboxNE, attackHitboxNW, attackHitboxSE, attackHitboxSW); // lag (2026-12-11)
         meleeCooldown = new AttackCooldown(meleeCooldownDuration);
         throwCooldown = new AttackCooldown(throwCooldownDuration);
     }

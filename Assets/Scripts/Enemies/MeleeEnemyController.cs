@@ -75,6 +75,7 @@ public class MeleeEnemyController : EnemyController
     protected override void Awake()
     {
         base.Awake();
+        LimitHitboxesToPlayer(attackHitboxNE, attackHitboxNW, attackHitboxSE, attackHitboxSW); // lag (2026-12-11)
         flankAI = new PatrolAI(minFlankIdleDuration, maxFlankIdleDuration, minFlankWalkDuration, maxFlankWalkDuration);
     }
 

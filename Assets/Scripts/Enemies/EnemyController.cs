@@ -233,8 +233,6 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     [SerializeField] private float leadTimeMax = 1.5f; // 🔢 segundos de antecipação máxima, ajustável
     [SerializeField] private float crowdCheckRadius = 2.5f; // 🔢 raio pra contar "vizinho" perto de um ângulo candidato
     private static readonly float[] ApproachAngleOffsetsDeg = { 0f, 60f, -60f, 120f, -120f };
-    private readonly Collider2D[] crowdOverlapBuffer = new Collider2D[16];
-    private readonly List<EnemyController> crowdResultsBuffer = new List<EnemyController>(16);
     private float committedApproachAngleDeg;
     private bool approachAngleCommitted;
     private float nextApproachReevalTime;
@@ -344,15 +342,22 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         }
     }
 
-    private int CountNeighbors(Vector2 point)
+    // Lag (2026-12-11): lê a grade compartilhada (EnemyCrowdGrid) em vez de um OverlapCircle por consulta.
+    private int CountNeighbors(Vector2 point) => EnemyCrowdGrid.CountNeighbors(this, point, crowdCheckRadius);
+
+    protected virtual void OnEnable() => EnemyCrowdGrid.Register(this);
+
+    // Lag (2026-12-11): os 4 triggers de ataque ficam sempre ligados e só são testados contra o herói
+    // (IsTouching) — sem isto geravam contato com props, chão e projéteis o tempo todo (física: 6–21 ms
+    // com 300 monstros). Mantém só a layer Player.
+    protected static void LimitHitboxesToPlayer(params Collider2D[] hitboxes)
     {
-        int hitCount = Physics2D.OverlapCircle(point, crowdCheckRadius, EnemyOnlyFilter, crowdOverlapBuffer);
-        CollectDistinct(crowdOverlapBuffer, hitCount, crowdResultsBuffer);
-        int count = 0;
-        for (int i = 0; i < crowdResultsBuffer.Count; i++)
-            if (crowdResultsBuffer[i] != this) count++;
-        return count;
+        int player = LayerMask.NameToLayer("Player");
+        if (player < 0) return;
+        LayerMask others = ~(1 << player);
+        foreach (var h in hitboxes) if (h != null) h.excludeLayers = others;
     }
+    protected virtual void OnDisable() => EnemyCrowdGrid.Unregister(this);
 
     // A* Pathfinding Project: GetNearest(position) ignora walkability por padrão (NNConstraint
     // None) — por isso o check explícito de node.Walkable aqui, não só node != null. A
@@ -392,23 +397,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private Vector2 ComputePackPull()
     {
-        int hitCount = Physics2D.OverlapCircle(transform.position, packCohesionRadius, EnemyOnlyFilter, crowdOverlapBuffer);
-        CollectDistinct(crowdOverlapBuffer, hitCount, crowdResultsBuffer);
-
-        Vector2 centroid = Vector2.zero;
-        int sameSpeciesCount = 0;
-        int mySpecies = SpeciesId;
-        for (int i = 0; i < crowdResultsBuffer.Count; i++)
-        {
-            var other = crowdResultsBuffer[i];
-            if (other == this) continue;
-            if (other.SpeciesId != mySpecies) continue;
-            centroid += (Vector2)other.transform.position;
-            sameSpeciesCount++;
-        }
-
-        if (sameSpeciesCount == 0) return Vector2.zero;
-        centroid /= sameSpeciesCount;
+        // Lag (2026-12-11): grade compartilhada em vez de OverlapCircle (e sem o teto de 16 colliders de antes).
+        if (!EnemyCrowdGrid.SpeciesCentroid(this, packCohesionRadius, out var centroid)) return Vector2.zero;
 
         Vector2 towardPack = centroid - (Vector2)transform.position;
         if (towardPack.sqrMagnitude < 0.0001f) return Vector2.zero;
@@ -424,7 +414,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // D9.3: lido 1x por monstro (na 1ª consulta, depois do Instantiate já ter dado o nome) e
     // guardado como número — antes, cada leitura de go.name criava uma string nova.
     private int speciesId;
-    private int SpeciesId
+    internal int SpeciesId
     {
         get
         {

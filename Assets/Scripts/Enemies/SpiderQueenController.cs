@@ -47,6 +47,7 @@ public class SpiderQueenController : EnemyController
     protected override void Awake()
     {
         base.Awake();
+        LimitHitboxesToPlayer(attackHitboxNE, attackHitboxNW, attackHitboxSE, attackHitboxSW); // lag (2026-12-11)
         biteCooldown = new AttackCooldown(biteCooldownDuration);
         webCooldown = new AttackCooldown(webCooldownDuration);
     }
