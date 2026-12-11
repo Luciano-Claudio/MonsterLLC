@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: gunslinger_shift_damage
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: gunslinger_shift_damage
+  kind: 1
+  title: Scorching Blast
+  description: +{0} Blast Recoil Damage
+  icon: {fileID: -4319964538140293128, guid: 203e2dc91b0a1194e89cc89b03555470, type: 3}
+  ability: 2
+  stat: 0
+  valuePerLevel: 1.2
+  maxLevel: 5
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Gunslinger
+  requiredTags: 1
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 
