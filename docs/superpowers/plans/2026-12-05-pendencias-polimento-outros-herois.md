@@ -36,7 +36,7 @@ duas listas:
 |---|---|
 | Rogue | **Feito (2026-12-10):** clarão na explosão e luzinha do pavio no voo (`FireLight` raio 1,2, intensidade 0,2). |
 | Gunslinger | Clarão curto no cano a cada tiro e no impacto (`impactVfxPrefab`). |
-| Paladin | Martelo com luz quente fraca no voo; clarão `HotWhite` no impacto. |
+| Paladin | **Feito (2026-12-11):** martelo com `FireLight` quente fraca (raio 1,5, 0,12) no voo; clarão `HotWhite` no impacto; poeira (`HeroActionFx.Cloud`) no golpe de escudo. |
 | Cleric | **Feito (2026-12-11):** o projétil já tinha luz no prefab (filho "Light", Multiply amarelada); clarão suave `HotWhite` em cada onda da Reza. |
 | Blood Mage | Luz vermelha fraca no projétil, na onda de choque e no Blood Orb. Usar Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
 | Druid | Luz verde fraca na rachadura do chão e nas vinhas. |

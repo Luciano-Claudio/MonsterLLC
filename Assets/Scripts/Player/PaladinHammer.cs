@@ -39,7 +39,13 @@ public class PaladinHammer : MonoBehaviour
 
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
-    private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+    private FireLight warmLight; // polimento (etapa 2): luz quente fraca no voo
+
+    private void Awake()
+    {
+        PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+        warmLight = FireLight.Attach(transform, 1.5f, 0.12f, LightFlashPool.Fire);
+    }
 
     // Ativação do Paladin (2026-12-11): acerto e explosão pelo HeroDamage.Direct (cartas, crítico, resumo, hit stop);
     // stun > 0 (Judgment) atordoa todo monstro acertado.
@@ -53,6 +59,7 @@ public class PaladinHammer : MonoBehaviour
         maxRange = projectileMaxRange;
         explosionRadius = projectileExplosionRadius;
         stunSeconds = stun;
+        if (warmLight != null) warmLight.On = true;
         cloneSource = CloneSource.Current; // Clone: acerto deste martelo é de quem lançou
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
@@ -94,6 +101,9 @@ public class PaladinHammer : MonoBehaviour
     {
         if (impacted) return;
         impacted = true;
+        if (warmLight != null) warmLight.On = false;
+        Sfx.Play(SoundId.PaladinHammerImpact); // som provisório
+        LightFlashPool.Flash(ExplosionCenter, LightFlashPool.HotWhite, explosionRadius * 1.5f, 0.6f); // clarão no impacto
         impactElapsed = 0f;
         // Explosão tem orientação fixa própria, não a de voo (mesmo critério do RogueBomb/MageFireball).
         transform.rotation = Quaternion.identity;

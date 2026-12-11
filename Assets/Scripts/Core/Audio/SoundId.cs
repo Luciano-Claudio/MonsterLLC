@@ -32,6 +32,8 @@ public enum SoundId
     RoguePulse, RogueBombThrow, RogueBombExplode, RogueRoll,
     // Cleric (ativação, 2026-12-11)
     ClericBoltCast, ClericBoltHit, ClericPrayer, ClericHealWave,
+    // Paladin (ativação, 2026-12-11)
+    PaladinHammerThrow, PaladinHammerImpact, PaladinShieldBash, PaladinBlades, PaladinBubbleUp, PaladinBubbleBreak,
 }
 
 public enum SoundCategory { Sfx, Ui }

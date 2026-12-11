@@ -208,3 +208,14 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `ClericBoltHit` | cada Raio Sagrado acerta um monstro | `16bit/Light-Punch` (3) |
 | `ClericPrayer` | a Oração (Ultimate) dispara (1 voz, intervalo de 0,5 s) | `16bit/Distant-Choir` (3) |
 | `ClericHealWave` | cada uma das 4 ondas da Reza (Shift) | `ogg/magic_heal_01–03` |
+
+## Paladin (ativação, 2026-12-11) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `PaladinHammerThrow` | arremessa o(s) martelo(s) (1x por arremesso) | `16bit/Fast-Whoosh-variant2–3` |
+| `PaladinHammerImpact` | cada martelo explode | `16bit/Heavy-Landing-Texture` (3) |
+| `PaladinShieldBash` | o golpe de escudo (Shift) acerta em volta | `ogg/shield_bash_01–02` |
+| `PaladinBlades` | as espadas giratórias (Ultimate) surgem | `ogg/sword_draw_01–02` |
+| `PaladinBubbleUp` | a bolha da Divine Aegis surge | `16bit/Shield-Ring` (3) |
+| `PaladinBubbleBreak` | a bolha quebra | `16bit/Glass-Shield` (3) |

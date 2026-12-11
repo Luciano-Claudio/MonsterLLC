@@ -148,6 +148,7 @@ public class Paladin : HeroController, ICloneHero
         hammerThrowFired = true;
 
         HeroDamage.BeginPrimaryAttack();
+        Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
         LaunchHammers(transform.position, RawAimDirection, HammerCount);
     }
 
@@ -246,6 +247,7 @@ public class Paladin : HeroController, ICloneHero
     {
         if (!ultimateBladesPending) return; // já saíram (pose cortada por outra ação, ver ReleasePendingBlades)
         ultimateBladesPending = false;
+        Sfx.Play(SoundId.PaladinBlades); // som provisório
         if (orbitingBlades != null)
             orbitingBlades.Activate(ultimateDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.UltimateDuration),
                 stats.damage * ultimateDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage),
@@ -281,6 +283,8 @@ public class Paladin : HeroController, ICloneHero
     {
         if (shieldBashHitFired) return;
         shieldBashHitFired = true;
+        Sfx.Play(SoundId.PaladinShieldBash); // som provisório
+        HeroActionFx.Cloud(transform.position); // poeira do golpe (polimento)
 
         float damage = stats.damage * shieldBashDamageMultiplier;
         ApplyShieldBashHit(shieldBashHitboxN, damage);
@@ -340,6 +344,7 @@ public class Paladin : HeroController, ICloneHero
     private void ActivateShield()
     {
         shieldActive = true;
+        Sfx.Play(SoundId.PaladinBubbleUp); // som provisório
         shieldCurrentHealth = PaladinRules.BubbleHealth(stats.health, EffectiveMaxHealth, Cards.Level(CardAbility.Shift, CardStat.BubbleSize));
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("DomeStart");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("DomeStart");
@@ -348,6 +353,7 @@ public class Paladin : HeroController, ICloneHero
     private void BreakShield()
     {
         HideBubble();
+        Sfx.Play(SoundId.PaladinBubbleBreak); // som provisório
         shieldCooldownRemaining = shieldRecoverInterval;
         // Shield Battery (atributo, tag Shield): bolha quebrou → +20% da energia máxima da Ultimate.
         if (Cards.Sum(CardAbility.None, CardStat.ShieldBattery) > 0f)
