@@ -41,7 +41,7 @@ public class DivineGodController : EnemyController
         base.Awake();
 
         var contactDamage = GetComponent<EnemyContactDamage>();
-        if (contactDamage != null) contactDamage.Initialize(stats.attackDamage, contactDamageCooldown);
+        if (contactDamage != null) contactDamage.Initialize(stats.attackDamage, contactDamageCooldown, divine: true); // contato também mata (spec 7)
     }
 
     protected override void Move(float deltaTime)
@@ -74,7 +74,7 @@ public class DivineGodController : EnemyController
         if (!meleeHitbox.IsTouching(heroCollider)) return;
 
         var hero = PlayerHero;
-        if (hero != null) using (StatSource.Push(StatSourceId)) hero.TakeDamage(stats.attackDamage);
+        if (hero != null) using (StatSource.Push(StatSourceId)) using (DivineStrike.Push()) hero.TakeDamage(stats.attackDamage); // mata em 1 golpe (balanceamento ×10, spec 7)
     }
 
     // Animation Event, 1x por loop do clipe de cast — dispara raysPerCast vezes em sequência

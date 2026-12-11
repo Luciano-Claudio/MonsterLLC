@@ -988,6 +988,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         wasAttackResolving = isAttackResolving;
 
         UpdateDamageFlash();
+        if (BlinkRemaining > 0f) BlinkRemaining = Mathf.Max(0f, BlinkRemaining - Time.deltaTime);
         UpdateResumeGraceBlink();
         UpdateGoldStatus();
         if (!isDead) UpdateHpRegen();
@@ -1514,12 +1515,22 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // duplicado — o EasyTransition não suporta duas transições concorrentes).
         if (isDead) return;
         string attacker = StatSource.Current ?? StatSource.Other; // resumo da run: quem bateu (enemy:<prefab>)
-        if (IsDamageImmune) { RunStats.AddAvoided(DamageImmunitySource, amount); return; }
         if (ResumeGrace.HeroImmune) return; // volta de pausa forçada (cartas/chefe): 2 s pra se situar — não conta no resumo
+        // Balanceamento ×10 (spec 7): golpe do Divine God mata na hora — antes de imunidade, piscada, redução,
+        // escudo, golpe único, Última Brasa e Ressurreição.
+        if (DivineStrike.Active) { DieFromDivineStrike(attacker); return; }
+        if (IsDamageImmune) { RunStats.AddAvoided(DamageImmunitySource, amount); return; }
         if (CardRunState.EmberInvulnerableRemaining > 0f) // catálogo de cartas — Last Ember
         {
             RunStats.AddAvoided(CardRunState.RevivalUsed && Cards.Sum(CardAbility.None, CardStat.CheatDeath) <= 0f
                 ? StatSource.Shop("revival") : CardSources.For(CardStat.CheatDeath), amount);
+            return;
+        }
+
+        // Balanceamento ×10 (spec 8.1): piscada visível — golpe direto durante a piscada não acerta (DoT/poça passa).
+        if (HitProtectionRules.Blocks(isDirectPlayerHit, BlinkRemaining, HitVolley.Current, blinkVolleyId))
+        {
+            RunStats.AddAvoided(StatSource.Blink, amount);
             return;
         }
 
@@ -1562,12 +1573,24 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             amount -= absorbed;
             RunStats.AddAvoided(shieldSource, absorbed);
         }
+        // Balanceamento ×10 (spec 8.2): com a vida cheia, um golpe direto sozinho tira no máximo 90% da vida máxima.
+        if (isDirectPlayerHit)
+        {
+            float capped = HitProtectionRules.CapOneShot(amount, stats.health, EffectiveMaxHealth);
+            if (capped < amount) { RunStats.AddAvoided(StatSource.OneShotGuard, amount - capped); amount = capped; }
+        }
         RunStats.AddTaken(attacker, Mathf.Min(amount, stats.health)); // resumo: só o que de fato saiu da vida
         // Daqui pra baixo o golpe já foi contado: reações ao dano (espinhos, cartas de "ao levar dano") não são do
         // atacante — sem fonte, cada uma usa a própria (ou cai na regra padrão do HeroDamage).
         using var reactionSource = StatSource.Push(null);
 
+        float healthBeforeHit = stats.health;
         stats.health = HealthSystem.ApplyDamage(stats.health, amount);
+        if (HitProtectionRules.StartsBlink(isDirectPlayerHit, healthBeforeHit - stats.health))
+        {
+            BlinkRemaining = HitProtectionRules.BlinkSeconds;
+            blinkVolleyId = HitVolley.Current;
+        }
 
         // Segunda Chance (World Perk, Seção 8, item 30) — 1x por dia, sobrevive com 1 HP a um
         // hit que mataria. Checado AQUI (depois do ApplyDamage, antes do IsDead abaixo) pra
@@ -1634,6 +1657,22 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             case HeroHitReaction.Accelerate: AccelerateDamageReaction(); break;
             default: StartDamageReaction(); break;
         }
+    }
+
+    // Balanceamento ×10 (spec 7 + 8): piscada após o golpe direto e morte pelo Divine God.
+    public float BlinkRemaining { get; private set; }
+    private int blinkVolleyId;
+
+    private void DieFromDivineStrike(string attacker)
+    {
+        LastDamageTaken = stats.health;
+        RunStats.AddTaken(attacker, stats.health);
+        float lost = stats.health;
+        stats.health = 0f;
+        BlinkRemaining = 0f;
+        GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
+        GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), lost, isPlayer: true, isDirectPlayerHit: true);
+        OnDeath();
     }
 
     // Wrapper público só pro HeroProjectile (Cima #26 do Barbarian, "Renovação de Batalha") —
@@ -1873,16 +1912,21 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Pisca enquanto dura a proteção da volta de pausa (ResumeGrace) — só o alfa, pra não brigar
     // com a cor do flash de dano.
     private const float ResumeBlinkPeriod = 0.2f; // 🔢
+    private const float HitBlinkPeriod = 0.1f;    // 🔢 piscada após o golpe (~10 Hz)
     private bool resumeBlinking;
 
     private void UpdateResumeGraceBlink()
     {
         if (spriteRenderer == null) return;
-        bool blink = ResumeGrace.HeroImmune && Instance == this;
+        // Balanceamento ×10 (spec 8.1): a piscada após o golpe usa o mesmo pisca-pisca, mais rápido.
+        bool grace = ResumeGrace.HeroImmune;
+        bool blink = (grace || BlinkRemaining > 0f) && Instance == this;
         if (!blink && !resumeBlinking) return;
         resumeBlinking = blink;
+        float remaining = grace ? ResumeGrace.HeroImmuneRemaining : BlinkRemaining;
+        float period = grace ? ResumeBlinkPeriod : HitBlinkPeriod;
         var c = spriteRenderer.color;
-        c.a = blink && Mathf.Repeat(ResumeGrace.HeroImmuneRemaining, ResumeBlinkPeriod) < ResumeBlinkPeriod * 0.5f ? 0.35f : spriteOriginalColor.a;
+        c.a = blink && Mathf.Repeat(remaining, period) < period * 0.5f ? 0.35f : spriteOriginalColor.a;
         spriteRenderer.color = c;
     }
 

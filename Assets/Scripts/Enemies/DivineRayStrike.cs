@@ -28,7 +28,7 @@ public class DivineRayStrike : MonoBehaviour
             if (heroCollider != null && hitbox.IsTouching(heroCollider))
             {
                 var hero = player.GetComponent<HeroController>();
-                if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
+                if (hero != null) using (StatSource.Push(AttackerSource)) using (DivineStrike.Push()) hero.TakeDamage(damage); // raio do Divine God mata em 1 golpe (balanceamento ×10, spec 7)
             }
         }
 

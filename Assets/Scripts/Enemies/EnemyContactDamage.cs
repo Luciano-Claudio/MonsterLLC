@@ -12,8 +12,11 @@ public class EnemyContactDamage : MonoBehaviour
 
     private void Awake() => owner = GetComponentInParent<EnemyController>();
 
-    public void Initialize(float contactDamage, float cooldownDuration)
+    private bool divine; // Divine God: contato mata em 1 golpe (balanceamento ×10, spec 7)
+
+    public void Initialize(float contactDamage, float cooldownDuration, bool divine = false)
     {
+        this.divine = divine;
         damage = contactDamage;
         cooldown = new AttackCooldown(cooldownDuration);
     }
@@ -40,6 +43,11 @@ public class EnemyContactDamage : MonoBehaviour
         if (!cooldown.TryConsume()) return;
 
         var hero = other.GetComponent<HeroController>();
-        if (hero != null) using (StatSource.Push(owner != null ? owner.StatSourceId : null)) hero.TakeDamage(damage);
+        if (hero == null) return;
+        using (StatSource.Push(owner != null ? owner.StatSourceId : null))
+        {
+            if (divine) using (DivineStrike.Push()) hero.TakeDamage(damage);
+            else hero.TakeDamage(damage);
+        }
     }
 }

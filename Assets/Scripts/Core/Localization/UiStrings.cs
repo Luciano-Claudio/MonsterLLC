@@ -49,6 +49,8 @@ public static class UiStrings
     public static readonly LocString SummaryBase = new("ui.summary.base", "Base");
     public static readonly LocString SummaryRegen = new("ui.summary.regen", "Regeneration");
     public static readonly LocString SummaryPickup = new("ui.summary.pickup", "Meat");
+    public static readonly LocString SummaryBlink = new("ui.summary.blink", "Blink");
+    public static readonly LocString SummaryOneShotGuard = new("ui.summary.oneshot", "One-shot guard");
     public static readonly LocString SummaryPerks = new("ui.summary.perks", "Perks");
     public static readonly LocString SummaryPet = new("ui.summary.pet", "Pet");
     public static readonly LocString SummaryClone = new("ui.summary.clone", "Clone");

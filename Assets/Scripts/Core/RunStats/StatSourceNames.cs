@@ -17,6 +17,8 @@ public static class StatSourceNames
             case StatSource.Regen: return ui(UiStrings.SummaryRegen);
             case StatSource.Pickup: return ui(UiStrings.SummaryPickup);
             case StatSource.Environment: return ui(UiStrings.SummaryMeteors);
+            case StatSource.Blink: return ui(UiStrings.SummaryBlink);
+            case StatSource.OneShotGuard: return ui(UiStrings.SummaryOneShotGuard);
         }
         int colon = id.IndexOf(':');
         if (colon <= 0) return other;

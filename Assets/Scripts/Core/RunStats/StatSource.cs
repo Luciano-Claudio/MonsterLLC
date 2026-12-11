@@ -10,6 +10,8 @@ public static class StatSource
     public const string Base = "base";
     public const string Regen = "regen";
     public const string Pickup = "pickup";
+    public const string Blink = "blink";        // balanceamento ×10: golpe bloqueado pela piscada (evitado)
+    public const string OneShotGuard = "oneshot"; // balanceamento ×10: corte da proteção contra golpe único (evitado)
     public const string Environment = "env"; // dano do mapa (chuva de meteoros): não é do herói, fora do resumo
 
     public static string Skill(int slot) => "skill:" + slot;

@@ -24,6 +24,14 @@ public class HitProtectionRulesTests
     [Test] public void Full_health_check_tolerates_float_noise() => Assert.AreEqual(900f, HitProtectionRules.CapOneShot(5000f, 999.9995f, 1000f), 0.01f);
 
     [Test]
+    public void Divine_strike_scope()
+    {
+        Assert.IsFalse(DivineStrike.Active);
+        using (DivineStrike.Push()) Assert.IsTrue(DivineStrike.Active);
+        Assert.IsFalse(DivineStrike.Active);
+    }
+
+    [Test]
     public void Volley_ids_are_unique_and_scoped()
     {
         int a = HitVolley.NewId(), b = HitVolley.NewId();
