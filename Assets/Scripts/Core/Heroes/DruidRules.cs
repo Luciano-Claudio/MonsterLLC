@@ -25,6 +25,12 @@ public static class DruidRules
     // Carta de duração da Rachadura (Feral, pedido do usuário 2026-12-09): +10%/nível.
     public static float GroundCrackSeconds(float baseSeconds, float cardFactor) => baseSeconds * cardFactor;
 
+    // 2026-12-11 (usuário): o Rugido cura 3% da vida máxima por inimigo atordoado, até 5 (máx. 15% por Rugido).
+    public const float RoarHealPercentPerEnemy = 0.03f; // 🔢
+    public const int RoarHealMaxEnemies = 5;            // 🔢
+    public static float RoarHeal(float maxHealth, int stunned) =>
+        maxHealth * RoarHealPercentPerEnemy * UnityEngine.Mathf.Clamp(stunned, 0, RoarHealMaxEnemies);
+
     // 2026-12-10 (usuário): todo golpe do Feral (garra e cabeçada) envenena — antes era só no Rugido.
     public const float FeralPoisonPercentOfHit = 50f; // 🔢
     public const float FeralPoisonSeconds = 3f;       // 🔢

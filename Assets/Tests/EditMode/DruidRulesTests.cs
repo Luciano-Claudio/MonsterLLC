@@ -83,4 +83,9 @@ public class DruidRulesTests
         Assert.AreEqual(0f, DruidRules.VinePoisonDps(0f));
         Assert.AreEqual(3f, DruidRules.VinePoisonSeconds);
     }
+
+    // 2026-12-11 (usuário): o Rugido cura 3% da vida máxima por inimigo atordoado, até 5 (15%).
+    [Test] public void Roar_heals_three_percent_per_stunned_enemy() => Assert.AreEqual(43.2f, DruidRules.RoarHeal(720f, 2), 0.001f);
+    [Test] public void Roar_heal_stops_at_five_enemies() => Assert.AreEqual(108f, DruidRules.RoarHeal(720f, 12), 0.001f);
+    [Test] public void Roar_with_no_one_stunned_heals_nothing() => Assert.AreEqual(0f, DruidRules.RoarHeal(720f, 0), 0.001f);
 }

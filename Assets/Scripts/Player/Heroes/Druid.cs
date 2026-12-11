@@ -616,17 +616,21 @@ public class Druid : HeroController, ICloneHero
         actionElapsed = 0f;
         roarRemaining = RoarDuration(); // carta de duração do Shift
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Roar (controller do urso)
-        RoarPullAndStun();
+        int stunned = RoarPullAndStun();
+        // 2026-12-11 (usuário): cura por inimigo atordoado (só o herói; o Rugido do clone não cura).
+        if (stunned > 0) using (StatSource.Push(StatSource.Skill(1))) Heal(DruidRules.RoarHeal(EffectiveMaxHealth, stunned));
     }
 
     // 2026-12-10 (usuário): o Feral estava fraco — o Rugido sempre puxa os monstros num raio de 6 até perto do urso
     // (boss/mini boss não) e atordoa 1 s (boss/mini boss 0,5 s). Combina com a garra, que só acerta de perto.
     private static readonly List<EnemyController> roarTargets = new(64);
 
-    private void RoarPullAndStun() => RoarPullAndStun(transform.position);
+    private int RoarPullAndStun() => RoarPullAndStun(transform.position);
 
-    private void RoarPullAndStun(Vector2 center)
+    // Devolve quantos inimigos atordoou (boss/mini boss contam 1).
+    private int RoarPullAndStun(Vector2 center)
     {
+        int stunned = 0;
         // Endless Roar: o mesmo +10% por nível que alonga o Rugido aumenta o raio do puxão.
         CardEffectsUtil.Nearby(center, AbyssRules.RoarRadiusFor(Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)), null, roarTargets);
         HeroStateCardEffects.PullAround(center, roarTargets);
@@ -637,7 +641,9 @@ public class Druid : HeroController, ICloneHero
             if (status == null) continue;
             bool big = enemy.IsBoss || enemy.IsMiniBoss;
             status.ApplyStatusEffect(StatusEffectType.Stun, big ? AbyssRules.BossStun(AbyssRules.RoarStun) : AbyssRules.RoarStun, 0f);
+            stunned++;
         }
+        return stunned;
     }
 
     // Animation Event, último frame do roar_* — libera o urso; a redução de dano segue até
