@@ -175,11 +175,13 @@ public abstract partial class HeroController
     // olha pra onde anda) e o mouse/analógico de mira são ignorados.
     private bool TryAutoAim()
     {
-        if (isUsingSecondaryAbility && ShiftSource == AbilitySource.Auto && ShiftUsesAim)
+        var shiftOwner = AutoPlayRules.ShiftAimOwner(isUsingSecondaryAbility, ShiftUsesAim, ShiftSource);
+        if (shiftOwner == AbilitySource.Auto)
         {
             if (shiftAutoAim.sqrMagnitude > 0.0001f) ApplyAim(shiftAutoAim); // trava: nunca o mouse
             return true;
         }
+        if (shiftOwner == AbilitySource.Player) return false; // Shift à mão: mouse manda, a IA não mira por cima
         if (!AutoAttackOn) return false;
         Vector2 pos = transform.position;
         Vector2 desired;

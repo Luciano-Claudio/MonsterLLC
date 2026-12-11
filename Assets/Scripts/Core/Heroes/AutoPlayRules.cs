@@ -67,6 +67,12 @@ public static class AutoPlayRules
     // sempre lê (mesmo com Auto Play ligado).
     public static bool ReadsPlayerAim(AbilitySource source) => source == AbilitySource.Player;
 
+    // Durante um Shift que usa mira, quem o disparou é dono da mira até o fim: Shift automático nunca lê o
+    // mouse; Shift apertado à mão nunca é sobrescrito pela mira do Auto Play (bug: teleporte do Mage ia pro
+    // monstro mais perto em vez do mouse). null = sem Shift com mira em andamento (mira normal).
+    public static AbilitySource? ShiftAimOwner(bool usingShift, bool shiftUsesAim, AbilitySource source)
+        => usingShift && shiftUsesAim ? source : (AbilitySource?)null;
+
     // Teleporte automático do Mage: testa TeleportSamples pontos no alcance e escolhe o com MENOS monstros
     // em volta; empate = o mais LONGE do monstro mais próximo; ainda empatado = o mais alinhado com a
     // direção preferida (fuga do grupo).

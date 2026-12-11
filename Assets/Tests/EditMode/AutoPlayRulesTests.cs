@@ -140,6 +140,16 @@ public class AutoPlayRulesTests
     // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
     [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));
+    // Shift com mira em andamento: quem apertou manda na mira até o fim (o Auto Play não mira por cima do Shift à mão).
+    [Test] public void Manual_shift_keeps_the_player_aim_even_with_auto_play() =>
+        Assert.AreEqual(AbilitySource.Player, AutoPlayRules.ShiftAimOwner(true, true, AbilitySource.Player));
+    [Test] public void Auto_shift_keeps_the_auto_aim() =>
+        Assert.AreEqual(AbilitySource.Auto, AutoPlayRules.ShiftAimOwner(true, true, AbilitySource.Auto));
+    [Test] public void No_shift_or_shift_without_aim_has_no_owner()
+    {
+        Assert.IsNull(AutoPlayRules.ShiftAimOwner(false, true, AbilitySource.Player));
+        Assert.IsNull(AutoPlayRules.ShiftAimOwner(true, false, AbilitySource.Player));
+    }
 
     // Auto Play sempre começa ligado ao abrir o jogo (o toggle só vale pra sessão atual).
     [Test] public void Auto_toggles_are_session_only()
