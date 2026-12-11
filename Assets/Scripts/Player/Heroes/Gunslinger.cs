@@ -155,7 +155,7 @@ public class Gunslinger : HeroController, ICloneHero
 
     // Uma bala. Hellfire = Fogo + pocinha no fim; Deadeye = +10% de crítico. `from` = clone (nulo = herói).
     private void FireBullet(Vector2 origin, Vector2 dir, float damage, CardAbility ability, int pierce, bool forceCrit,
-        float scale = 1f, CloneSource from = null, bool patch = true, float range = -1f)
+        float scale = 1f, CloneSource from = null, bool patch = true, float range = -1f, EnemyController lockOn = null)
     {
         if (bulletPrefab == null) return;
         var obj = HeroProjectilePool.Spawn(bulletPrefab, origin, HeroController.HerosContainer);
@@ -166,6 +166,7 @@ public class Gunslinger : HeroController, ICloneHero
         bullet.Launch(dir, damage, ability, BulletSpeed, range > 0f ? range : BulletRange, pierce, forceCrit,
             isDeadeye ? GunslingerRules.DeadeyeCritBonus : 0f, fire, fire && patch ? PatchSecondsNow : 0f,
             FlameTrailRules.PatchScaleAt(1) * PatchScaleFactor, from);
+        if (lockOn != null) bullet.LockOn(lockOn);
     }
 
     // Uma repetição da rajada do primário: Deadeye = 1 bala que atravessa; Hellfire = leque de 5 balinhas (1,5x no total).
@@ -175,11 +176,30 @@ public class Gunslinger : HeroController, ICloneHero
         MuzzleFx(origin, aim, isDeadeye ? SoundId.GunslingerShot : SoundId.GunslingerFan);
         if (isDeadeye)
         {
-            Vector2 dir = shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
-            FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from);
+            // Mira assistida: monstro no cone da mira → bala travada nele (nunca erra). Sem monstro → reta, com o desvio da rajada.
+            var target = AimAssistTarget(origin, aim);
+            Vector2 dir = target != null ? ((Vector2)target.transform.position - origin).normalized
+                : shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
+            FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from, lockOn: target);
             return;
         }
         FireFan(origin, aim, GunslingerRules.PelletDamage(damage), CardAbility.Primary, from);
+    }
+
+    private static readonly Collider2D[] AssistHits = new Collider2D[128];
+    private readonly List<EnemyController> assistEnemies = new();
+    private readonly List<Vector2> assistPositions = new();
+    private EnemyController AimAssistTarget(Vector2 origin, Vector2 aim)
+    {
+        float range = BulletRange;
+        var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = enemyLayerMask };
+        int n = Physics2D.OverlapCircle(origin, range, filter, AssistHits);
+        assistEnemies.Clear(); assistPositions.Clear();
+        EnemyController.CollectDistinct(AssistHits, n, assistEnemies);
+        for (int i = assistEnemies.Count - 1; i >= 0; i--) if (assistEnemies[i] == null || assistEnemies[i].IsDead) assistEnemies.RemoveAt(i);
+        foreach (var e in assistEnemies) assistPositions.Add(e.transform.position);
+        int pick = GunslingerRules.AimAssistTarget(origin, aim, assistPositions, range, GunslingerRules.AimAssistHalfAngle);
+        return pick >= 0 ? assistEnemies[pick] : null;
     }
 
     // centerPatchOnly (Ultimate): só a balinha do meio deixa pocinha — 8 leques × 5 × 5 tiros davam 200 poças juntas.

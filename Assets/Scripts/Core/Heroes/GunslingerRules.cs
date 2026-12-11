@@ -48,6 +48,25 @@ public static class GunslingerRules
     // Filhas (Prisma/Ricochete) nunca deixam pocinha — senão o número de objetos explode com muitas cartas.
     public static bool SpawnsPatch(bool deadeye, bool isChild) => !deadeye && !isChild;
 
+    public const float AimAssistHalfAngle = 30f; // 🔢 cone da mira assistida do Deadeye (para cada lado)
+    // O monstro dentro do alcance com o menor ângulo até a mira (empate: o mais perto); −1 = nenhum no cone.
+    public static int AimAssistTarget(Vector2 origin, Vector2 aim, IReadOnlyList<Vector2> enemies, float range, float halfAngle)
+    {
+        if (aim.sqrMagnitude <= 0f) return -1;
+        int best = -1;
+        float bestAngle = halfAngle, bestDist = float.MaxValue, rangeSqr = range * range;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            Vector2 to = enemies[i] - origin;
+            float dist = to.sqrMagnitude;
+            if (dist > rangeSqr || dist <= 0f) continue;
+            float angle = Vector2.Angle(aim, to);
+            if (angle > halfAngle) continue;
+            if (best < 0 || angle < bestAngle - 0.01f || (Mathf.Abs(angle - bestAngle) <= 0.01f && dist < bestDist)) { best = i; bestAngle = angle; bestDist = dist; }
+        }
+        return best;
+    }
+
     // Auto Play do Deadeye: o inimigo cuja linha herói→inimigo tem mais inimigos perto dela (aproveita a perfuração).
     public static int BestLineTarget(Vector2 hero, IReadOnlyList<Vector2> enemies, float range, float width)
     {

@@ -16,6 +16,18 @@ public class GunslingerRulesTests
     [Test] public void Only_hellfire_parent_bullets_leave_patch() { Assert.IsTrue(GunslingerRules.SpawnsPatch(false, false)); Assert.IsFalse(GunslingerRules.SpawnsPatch(false, true)); Assert.IsFalse(GunslingerRules.SpawnsPatch(true, false)); }
     // Revisão final: a Ultimate do Deadeye busca alvo num raio maior que o alcance do rifle — a bala tem que chegar nele.
     [Test] public void Deadeye_ult_bullet_reaches_target_beyond_rifle_range() { Assert.GreaterOrEqual(GunslingerRules.UltimateBulletRange(10f, 15f), 15f); Assert.AreEqual(10f, GunslingerRules.UltimateBulletRange(10f, 4f), 1e-4f); }
+    // Usuário (2026-12-11): Deadeye nunca erra se houver monstro para onde mirou; sem monstro no cone, pode errar.
+    [Test] public void Aim_assist_picks_enemy_closest_to_aim_line()
+    {
+        var e = new List<Vector2> { new(3, 2), new(5, 0.5f), new(-4, 0) };
+        Assert.AreEqual(1, GunslingerRules.AimAssistTarget(Vector2.zero, Vector2.right, e, 10f, GunslingerRules.AimAssistHalfAngle));
+    }
+    [Test] public void Aim_assist_ignores_out_of_range_and_outside_cone()
+    {
+        var e = new List<Vector2> { new(20, 0), new(0, 5), new(-4, 0) };
+        Assert.AreEqual(-1, GunslingerRules.AimAssistTarget(Vector2.zero, Vector2.right, e, 10f, GunslingerRules.AimAssistHalfAngle));
+        Assert.AreEqual(0, GunslingerRules.AimAssistTarget(Vector2.zero, Vector2.right, new List<Vector2> { new(4, 2) }, 10f, GunslingerRules.AimAssistHalfAngle));
+    }
     [Test] public void Best_line_prefers_crowd_behind()
     {
         var e = new List<Vector2> { new(0, 3), new(4, 0), new(6, 0), new(8, 0) };

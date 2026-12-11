@@ -23,6 +23,7 @@ public class GunslingerBullet : MonoBehaviour, IPooledProjectile
     private CloneSource cloneSource;
     private string statSource;
     private EnemyController steerTarget;
+    private EnemyController lockTarget; // mira assistida do Deadeye: persegue este até acertar
     private float launchSpeed, launchDistance;
     private readonly HashSet<EnemyController> alreadyHit = new();
 
@@ -35,7 +36,7 @@ public class GunslingerBullet : MonoBehaviour, IPooledProjectile
 
     public void ResetForReuse()
     {
-        distanceTraveled = 0f; isChild = false; done = false; steerTarget = null;
+        distanceTraveled = 0f; isChild = false; done = false; steerTarget = null; lockTarget = null;
         cloneSource = null; statSource = null; alreadyHit.Clear();
     }
 
@@ -66,6 +67,16 @@ public class GunslingerBullet : MonoBehaviour, IPooledProjectile
         ApplyRotation();
     }
 
+    // Mira assistida (Deadeye, usuário 2026-12-11): a bala vira para o alvo a cada quadro até acertá-lo — nunca erra se
+    // havia monstro para onde mirou. Depois do acerto segue reta (perfuração). Alcance estica até o alvo se precisar.
+    public void LockOn(EnemyController target)
+    {
+        lockTarget = target;
+        if (target == null) return;
+        float need = (((Vector2)target.transform.position - (Vector2)transform.position).magnitude + 1f) * ProjectileCards.SpeedFactor;
+        if (maxDistance < need) maxDistance = need;
+    }
+
     private void EnsureTracer()
     {
         if (tracer == null) return;
@@ -85,6 +96,15 @@ public class GunslingerBullet : MonoBehaviour, IPooledProjectile
 
         var steered = ProjectileCards.Steer(transform.position, direction, ref steerTarget, Time.deltaTime); // Olho do Predador
         if (steered != direction) { direction = steered; ApplyRotation(); }
+        if (lockTarget != null)
+        {
+            if (lockTarget.IsDead || alreadyHit.Contains(lockTarget)) lockTarget = null;
+            else
+            {
+                Vector2 to = (Vector2)lockTarget.transform.position - (Vector2)transform.position;
+                if (to.sqrMagnitude > 0.0001f) { direction = to.normalized; ApplyRotation(); }
+            }
+        }
 
         float step = Mathf.Min(speed * Time.deltaTime, maxDistance - distanceTraveled);
         if (step <= 0f) { Finish(transform.position); return; }
