@@ -12,6 +12,15 @@ public static class HealthBarPixelRules
     public static int PixelMultiplier(float designWorldScale) =>
         Mathf.Max(1, Mathf.RoundToInt(designWorldScale / ReferenceWorldPerPixel));
 
+    // Barra em SpriteRenderer (lag, 2026-12-11): quantos pixels da sprite ficam visíveis a partir da esquerda.
+    // Arredonda pra cima: qualquer vida > 0 mostra ao menos 1 pixel de preenchimento.
+    public static int VisiblePixels(float fill, int contentLeftPx, int contentWidthPx) =>
+        contentLeftPx + Mathf.Clamp(Mathf.CeilToInt(Mathf.Clamp01(fill) * contentWidthPx - 0.0001f), 0, contentWidthPx);
+
+    // Centro da ponta (em pixels, relativo ao centro da barra): a borda esquerda dela cai na borda do preenchimento.
+    public static float HeadCenterPx(int visiblePx, int barWidthPx, int headWidthPx) =>
+        -barWidthPx * 0.5f + visiblePx + headWidthPx * 0.5f;
+
     public static float Snap(float value, float origin, float step) =>
         step > 0f ? origin + Mathf.Round((value - origin) / step) * step : value;
 }

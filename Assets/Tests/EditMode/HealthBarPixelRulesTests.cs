@@ -31,4 +31,23 @@ public class HealthBarPixelRulesTests
         Assert.AreEqual(10.5f, HealthBarPixelRules.Snap(value: 10.6f, origin: 0.5f, step: 0.5f), 1e-5f);
         Assert.AreEqual(1f, HealthBarPixelRules.Snap(1.2f, 0f, 0.5f), 1e-5f);
     }
+
+    // Lag (2026-12-11): barra comum virou SpriteRenderer — o preenchimento corta a sprite em pixels inteiros.
+    [Test]
+    public void Crop_keeps_margin_and_rounds_up_so_any_health_shows()
+    {
+        Assert.AreEqual(52, HealthBarPixelRules.VisiblePixels(1f, contentLeftPx: 12, contentWidthPx: 40));
+        Assert.AreEqual(32, HealthBarPixelRules.VisiblePixels(0.5f, 12, 40));
+        Assert.AreEqual(13, HealthBarPixelRules.VisiblePixels(0.001f, 12, 40));
+        Assert.AreEqual(12, HealthBarPixelRules.VisiblePixels(0f, 12, 40));
+        Assert.AreEqual(52, HealthBarPixelRules.VisiblePixels(3f, 12, 40));
+    }
+
+    [Test]
+    public void Head_sits_on_the_fill_edge()
+    {
+        // barra de 64 px centrada: borda esquerda em -32; ponta de 16 px com o conteúdo colado à esquerda.
+        Assert.AreEqual(28f, HealthBarPixelRules.HeadCenterPx(visiblePx: 52, barWidthPx: 64, headWidthPx: 16), 1e-5f);
+        Assert.AreEqual(-12f, HealthBarPixelRules.HeadCenterPx(12, 64, 16), 1e-5f);
+    }
 }

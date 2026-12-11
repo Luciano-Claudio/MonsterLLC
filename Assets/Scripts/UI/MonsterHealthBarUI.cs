@@ -17,6 +17,15 @@ public class MonsterHealthBarUI : MonoBehaviour
     [SerializeField] private Image healthBar;
     [SerializeField] private RectTransform headBar;
 
+    // Lag (2026-12-11): a barra comum virou 3 SpriteRenderers (sem Canvas — 300 Canvas world-space custavam ~8 ms
+    // por frame). Com barRenderer preenchido, usa este modo; a barra de boss (BossHealthBar) continua em Image.
+    [Header("Modo sprite (barra comum)")]
+    [SerializeField] private SpriteRenderer backgroundRenderer;
+    [SerializeField] private SpriteRenderer barRenderer;
+    [SerializeField] private SpriteRenderer headRenderer;
+    private Sprite barFull;
+    private bool SpriteMode => barRenderer != null;
+
     [Header("Posicionamento")]
     [Tooltip("Offset acima do pivô do monstro onde a barra fica (world space).")]
     [SerializeField] private Vector3 worldOffset = new Vector3(0f, 1.2f, 0f);
@@ -34,8 +43,12 @@ public class MonsterHealthBarUI : MonoBehaviour
 
     private void Awake()
     {
-        visibility = gameObject.AddComponent<CanvasGroup>();
-        UITheme.Apply(gameObject); // nasce durante o jogo: já entra no tema escolhido
+        if (SpriteMode) ApplyThemeToSprites();
+        else
+        {
+            visibility = gameObject.AddComponent<CanvasGroup>();
+            UITheme.Apply(gameObject); // nasce durante o jogo: já entra no tema escolhido
+        }
 
         // Esperado como filho (direto ou aninhado) do GameObject raiz do monstro — acha o
         // EnemyController sozinho, sem precisar arrastar manualmente em cada um dos prefabs.
@@ -101,10 +114,75 @@ public class MonsterHealthBarUI : MonoBehaviour
     private void UpdateHealth(float current, float max)
     {
         bool isDead = current <= 0f;
+        float fillAmount = max > 0f ? Mathf.Clamp01(current / max) : 0f;
+        if (SpriteMode) { UpdateSprites(!isDead, fillAmount); return; }
+
         visibility.alpha = isDead ? 0f : 1f;
         if (isDead) return;
-
-        float fillAmount = max > 0f ? Mathf.Clamp01(current / max) : 0f;
         HealthBarVisuals.Apply(healthBar, headBar, fillAmount, healthBarContentLeftFraction, healthBarContentRightFraction);
+    }
+
+    // ---------- Modo sprite ----------
+    private void ApplyThemeToSprites()
+    {
+        var catalog = UITheme.Catalog;
+        string theme = UITheme.Current;
+        if (catalog != null)
+        {
+            if (backgroundRenderer != null) backgroundRenderer.sprite = catalog.Swap(backgroundRenderer.sprite, theme);
+            barRenderer.sprite = catalog.Swap(barRenderer.sprite, theme);
+            if (headRenderer != null) headRenderer.sprite = catalog.Swap(headRenderer.sprite, theme);
+        }
+        barFull = barRenderer.sprite;
+    }
+
+    private void UpdateSprites(bool visible, float fill)
+    {
+        if (backgroundRenderer != null) backgroundRenderer.enabled = visible;
+        barRenderer.enabled = visible;
+        if (headRenderer != null) headRenderer.enabled = visible;
+        if (!visible || barFull == null) return;
+
+        int width = Mathf.RoundToInt(barFull.rect.width);
+        int left = Mathf.RoundToInt(healthBarContentLeftFraction * width);
+        int content = Mathf.RoundToInt(healthBarContentRightFraction * width) - left;
+        int px = HealthBarPixelRules.VisiblePixels(fill, left, content);
+        barRenderer.sprite = CroppedBar(barFull, px);
+
+        if (headRenderer != null && headRenderer.sprite != null)
+        {
+            float ppu = barFull.pixelsPerUnit;
+            var head = headRenderer.transform;
+            float x = HealthBarPixelRules.HeadCenterPx(px, width, Mathf.RoundToInt(headRenderer.sprite.rect.width)) / ppu;
+            head.localPosition = new Vector3(x, head.localPosition.y, head.localPosition.z);
+        }
+    }
+
+    // A barra cortada em pixels inteiros (como o fillAmount da Image), uma sprite por largura — criadas sob
+    // demanda e reaproveitadas por todos os monstros (mesma textura = continuam no mesmo lote de desenho).
+    private static readonly System.Collections.Generic.Dictionary<Sprite, Sprite[]> crops = new();
+
+    private static Sprite CroppedBar(Sprite full, int px)
+    {
+        int width = Mathf.RoundToInt(full.rect.width);
+        px = Mathf.Clamp(px, 1, width);
+        if (px == width) return full;
+        if (!crops.TryGetValue(full, out var list)) crops[full] = list = new Sprite[width];
+        var s = list[px];
+        if (s != null) return s;
+        Rect r = full.rect;
+        // Mesmo pivô em pixels da sprite inteira: a borda esquerda não sai do lugar quando a largura muda.
+        var pivot = new Vector2(full.pivot.x / px, full.pivot.y / r.height);
+        s = Sprite.Create(full.texture, new Rect(r.x, r.y, px, r.height), pivot, full.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        s.name = full.name + "_crop" + px;
+        return list[px] = s;
+    }
+
+    // Domain reload OFF: as sprites cortadas não passam de um Play para o outro.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCrops()
+    {
+        foreach (var list in crops.Values) foreach (var s in list) if (s != null) Destroy(s);
+        crops.Clear();
     }
 }
