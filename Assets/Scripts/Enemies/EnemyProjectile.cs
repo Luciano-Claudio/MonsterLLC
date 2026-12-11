@@ -105,11 +105,14 @@ public class EnemyProjectile : MonoBehaviour
     // bem antes de alcançar o player, mesmo mirado certinho — bug real reportado: o projétil
     // caía extremamente próximo do player, sem acertar. Aqui só ESTENDE o lifetime quando
     // necessário (nunca encurta), então nenhum prefab já calibrado perde alcance.
+    private int volleyId; // HitVolley (0 = sem disparo)
+
     public void Launch(Vector2 dir, float dmg, float minTravelDistance = 0f, bool firedByBoss = false)
     {
         direction = dir.normalized;
         damage = dmg;
         this.firedByBoss = firedByBoss;
+        volleyId = HitVolley.Current; // balanceamento ×10 (spec 8.2): projéteis do mesmo disparo levam o mesmo id
 
         const float travelMargin = 1f; // 🔢 cobre o raio do próprio player + folga de movimento residual
         float requiredLifetime = (minTravelDistance + travelMargin) / Mathf.Max(speed, 0.01f);
@@ -158,7 +161,7 @@ public class EnemyProjectile : MonoBehaviour
             {
                 if (hero != null)
                 {
-                    using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
+                    using (StatSource.Push(AttackerSource)) using (HitVolley.Push(volleyId)) hero.TakeDamage(damage);
                     if (appliesStatusEffect) ApplyStatus(hero);
                 }
             }
@@ -254,7 +257,7 @@ public class EnemyProjectile : MonoBehaviour
         // pivô) — a distância entre os 2 PIVÔS passava do explosionRadius com frequência,
         // mesmo com os colliders de verdade se tocando. Nunca re-valida um toque já provado.
 
-        using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
+        using (StatSource.Push(AttackerSource)) using (HitVolley.Push(volleyId)) hero.TakeDamage(damage);
         if (appliesStatusEffect) ApplyStatus(hero);
     }
 
@@ -314,7 +317,7 @@ public class EnemyProjectile : MonoBehaviour
         groundedTick.Tick(Time.deltaTime);
         if (!groundedTick.TryConsume()) return;
 
-        using (StatSource.Push(AttackerSource)) heroInGroundedArea.TakeDamage(groundedDamagePerSecond * groundedTickInterval);
+        using (StatSource.Push(AttackerSource)) heroInGroundedArea.TakeDamage(groundedDamagePerSecond * groundedTickInterval, isDirectPlayerHit: false); // poça: atravessa a piscada (spec 8.1)
         if (appliesStatusEffect) ApplyStatus(heroInGroundedArea);
     }
 

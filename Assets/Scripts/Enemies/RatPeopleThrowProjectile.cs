@@ -30,10 +30,13 @@ public class RatPeopleThrowProjectile : MonoBehaviour
         DangerVisuals.Apply(gameObject, trail: true); // pacote alpha 0.2
     }
 
+    private int volleyId; // HitVolley (balanceamento ×10, spec 8.2); 0 = sem disparo
+
     public void Launch(Vector2 dir, float dmg)
     {
         direction = dir.normalized;
         damage = dmg;
+        volleyId = HitVolley.Current;
 
         // Sprite de referência nasce apontando pra "cima" (N, +Y) — mesma técnica de todo
         // projétil do projeto (EnemyProjectile/RangerArrow/etc.).
@@ -58,7 +61,7 @@ public class RatPeopleThrowProjectile : MonoBehaviour
         if (!other.CompareTag("Player")) return;
 
         var hero = other.GetComponent<HeroController>();
-        if (hero != null) using (StatSource.Push(AttackerSource)) hero.TakeDamage(damage);
+        if (hero != null) using (StatSource.Push(AttackerSource)) using (HitVolley.Push(volleyId)) hero.TakeDamage(damage);
         Impact();
     }
 
