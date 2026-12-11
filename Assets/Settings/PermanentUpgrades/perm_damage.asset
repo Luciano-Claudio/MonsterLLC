@@ -15,9 +15,9 @@ MonoBehaviour:
   id: perm_damage
   buttonName: Damage_Button
   title: Damage
-  description: Increases all damage you deal by 10% per level (up to +50%).
+  description: Increases all damage you deal by 20% per level (up to +100%).
   icon: {fileID: -1503044177, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   stat: 0
   maxLevel: 5
-  valuePerLevel: 0.1
+  valuePerLevel: 0.2
   prices: 32000000640000002c010000f4010000e8030000

@@ -61,8 +61,11 @@ public static class BalanceModel
     // metade do tempo cheio no alvo) + Hunger.
     private static float DotItems => 2f * (1f + 0.5f * 6f * 1.4f * 1.25f * 0.5f);
 
-    // Loja permanente (valores reais): dano +10%/nv (5), vida +10%/nv (3), armadura 2%/nv (5), regeneração 0,5/0,8/1,2%/s.
-    // Parcial = cerca de metade dos níveis.
+    // Loja permanente NA ÉPOCA EM QUE AS TABELAS DOS MONSTROS FORAM DERIVADAS: dano +10%/nv (5), vida +10%/nv (3),
+    // armadura 2%/nv (5), regeneração 0,5/0,8/1,2%/s. Parcial = cerca de metade dos níveis.
+    // CONGELADO DE PROPÓSITO (2026-12-11): a loja real virou dano +20%/nv (5) e vida +20%/nv (5) — buff só pro
+    // jogador (feedback: Barbarian com loja cheia morria no minuto 16). Atualizar estes valores e rodar o
+    // MonsterScalingApplier de novo subiria os monstros junto e anularia o buff.
     private static float ShopDamage(ShopProfile p) => p == ShopProfile.Full ? 1.5f : p == ShopProfile.Partial ? 1.3f : 1f;
     private static float ShopHealth(ShopProfile p) => p == ShopProfile.Full ? 1.3f : p == ShopProfile.Partial ? 1.2f : 1f;
     private static float ShopArmor(ShopProfile p) => p == ShopProfile.Full ? 0.10f : p == ShopProfile.Partial ? 0.04f : 0f;
