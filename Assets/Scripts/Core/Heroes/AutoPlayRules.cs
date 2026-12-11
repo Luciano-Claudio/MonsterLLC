@@ -54,6 +54,7 @@ public static class AutoPlayRules
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
     // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) com 3+ monstros dentro do alcance do golpe.
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
+    public static bool GunslingerWantsShift(int near) => near >= 3; // 🔢 o recuo tira o herói do meio
 
     // Direção pra longe do centro do grupo; grupo em cima do herói = usa a direção reserva (ex.: andar).
     public static Vector2 EscapeDirection(Vector2 heroPosition, Vector2 crowdCenter, Vector2 fallback)

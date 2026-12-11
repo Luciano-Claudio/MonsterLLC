@@ -27,6 +27,13 @@ public class HeroDamageRulesTests
 
     // Balanceamento ×10 (spec 5): chance de crítico com teto de 100%; redução de dano sobre o que sobra, sem teto.
     [Test]
+    public void Crit_chance_with_spec_bonus()
+    {
+        Assert.AreEqual(0.15f, HeroDamageRules.CritChance(0f, null, 0.10f), 1e-5f);
+        Assert.AreEqual(1f, HeroDamageRules.CritChance(0.95f, null, 0.10f), 1e-5f);
+    }
+
+    [Test]
     public void Crit_chance_caps_at_100() => Assert.AreEqual(1f, HeroDamageRules.CritChance(1.2f, t), 1e-5f);
 
     [Test]

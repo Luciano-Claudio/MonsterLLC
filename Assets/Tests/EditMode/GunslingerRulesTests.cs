@@ -1,0 +1,23 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+
+// Ativação do Gunslinger (2026-12-11): Deadeye (rifle, perfura, crítico) e Hellfire (leque de fogo, pocinha).
+public class GunslingerRulesTests
+{
+    [Test] public void Spec_ids() { Assert.AreEqual(true, GunslingerRules.DeadeyeFor("gunslinger_deadeye")); Assert.AreEqual(false, GunslingerRules.DeadeyeFor("gunslinger_hellfire")); Assert.IsNull(GunslingerRules.DeadeyeFor("x")); }
+    [Test] public void Fan_sums_one_and_half_bullets() { Assert.AreEqual(12f, GunslingerRules.PelletDamage(40f), 1e-4f); Assert.AreEqual(60f, GunslingerRules.PelletDamage(40f) * GunslingerRules.FanPellets, 1e-4f); }
+    [Test] public void Fan_angles() { Assert.AreEqual(-20f, GunslingerRules.FanAngle(0, 5, 40f), 1e-4f); Assert.AreEqual(0f, GunslingerRules.FanAngle(2, 5, 40f), 1e-4f); Assert.AreEqual(20f, GunslingerRules.FanAngle(4, 5, 40f), 1e-4f); Assert.AreEqual(0f, GunslingerRules.FanAngle(0, 1, 40f), 1e-4f); }
+    [Test] public void Volleys() { Assert.AreEqual(1, GunslingerRules.Volleys(0f, 0)); Assert.AreEqual(9, GunslingerRules.Volleys(3f, 5)); }
+    [Test] public void Ultimate_shots() { Assert.AreEqual(5, GunslingerRules.UltimateShots(0)); Assert.AreEqual(8, GunslingerRules.UltimateShots(1)); Assert.AreEqual(12, GunslingerRules.UltimateShots(2)); Assert.AreEqual(12, GunslingerRules.UltimateShots(4)); }
+    [Test] public void Pierce() { Assert.AreEqual(3, GunslingerRules.DeadeyePierce(0f)); Assert.AreEqual(5, GunslingerRules.DeadeyePierce(2f)); }
+    [Test] public void Hellfire_shorter_and_slower() { Assert.AreEqual(5f, GunslingerRules.Range(false, 10f), 1e-4f); Assert.AreEqual(10f, GunslingerRules.Range(true, 10f), 1e-4f); Assert.AreEqual(1.5f, GunslingerRules.Cooldown(false, 1f), 1e-4f); Assert.AreEqual(1f, GunslingerRules.Cooldown(true, 1f), 1e-4f); }
+    [Test] public void Fire_dps() { Assert.AreEqual(6f, GunslingerRules.FireDps(12f), 1e-4f); }
+    [Test] public void Only_hellfire_parent_bullets_leave_patch() { Assert.IsTrue(GunslingerRules.SpawnsPatch(false, false)); Assert.IsFalse(GunslingerRules.SpawnsPatch(false, true)); Assert.IsFalse(GunslingerRules.SpawnsPatch(true, false)); }
+    [Test] public void Best_line_prefers_crowd_behind()
+    {
+        var e = new List<Vector2> { new(0, 3), new(4, 0), new(6, 0), new(8, 0) };
+        Assert.AreEqual(1, GunslingerRules.BestLineTarget(Vector2.zero, e, 10f, 0.5f));
+        Assert.AreEqual(-1, GunslingerRules.BestLineTarget(Vector2.zero, new List<Vector2> { new(20, 0) }, 10f, 0.5f));
+    }
+}

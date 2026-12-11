@@ -42,6 +42,9 @@ public static class HeroDamageRules
     public static float CritChance(float cardCritChance, RunSettings t)
         => Mathf.Min(1f, (t != null ? t.baseCritChancePercent / 100f : 0.05f) + cardCritChance); // teto de 100% (balanceamento ×10)
 
+    // Gunslinger Deadeye (2026-12-11): bônus de crítico da especialização, somado antes do teto.
+    public static float CritChance(float cardCritChance, RunSettings t, float bonus) => CritChance(cardCritChance + bonus, t);
+
     // Balanceamento ×10 (spec 5): cada redução vale sobre o que sobra — Π (1 − parte), sem teto.
     public static float ReductionFactor(System.Collections.Generic.IReadOnlyList<float> parts)
     {
