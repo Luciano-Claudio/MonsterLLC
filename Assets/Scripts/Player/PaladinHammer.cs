@@ -27,6 +27,8 @@ public class PaladinHammer : MonoBehaviour
     private float speed;
     private float maxRange;
     private float explosionRadius;
+    private float stunSeconds;       // Judgment: Stun em todo acerto (0 = sem Stun)
+    private CloneSource cloneSource; // nulo = herói; martelo do clone = o clone
     private LayerMask enemyLayerMask;
     private float distanceTraveled;
     private bool impacted;
@@ -39,7 +41,10 @@ public class PaladinHammer : MonoBehaviour
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
     private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
 
-    public void Launch(Vector2 launchDirection, float damage, LayerMask layerMask, float projectileSpeed, float projectileMaxRange, float projectileExplosionRadius)
+    // Ativação do Paladin (2026-12-11): acerto e explosão pelo HeroDamage.Direct (cartas, crítico, resumo, hit stop);
+    // stun > 0 (Judgment) atordoa todo monstro acertado.
+    public void Launch(Vector2 launchDirection, float damage, LayerMask layerMask, float projectileSpeed, float projectileMaxRange, float projectileExplosionRadius,
+        float stun = 0f)
     {
         direction = launchDirection.normalized;
         hitDamage = damage;
@@ -47,6 +52,8 @@ public class PaladinHammer : MonoBehaviour
         speed = projectileSpeed;
         maxRange = projectileMaxRange;
         explosionRadius = projectileExplosionRadius;
+        stunSeconds = stun;
+        cloneSource = CloneSource.Current; // Clone: acerto deste martelo é de quem lançou
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
@@ -77,7 +84,7 @@ public class PaladinHammer : MonoBehaviour
         if (enemy == null) return;
 
         // Dano direto, único — só o monstro realmente tocado pelo martelo em voo.
-        enemy.TakeDamage(hitDamage);
+        Hit(enemy, hitDamage);
         Impact();
     }
 
@@ -102,7 +109,15 @@ public class PaladinHammer : MonoBehaviour
         var hits = Physics2D.OverlapCircleAll(ExplosionCenter, explosionRadius, enemyLayerMask);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(hits, hits.Length, explosionTargets);
-        foreach (var enemy in explosionTargets) enemy.TakeDamage(explosionDamage);
+        foreach (var enemy in explosionTargets) Hit(enemy, explosionDamage);
+    }
+
+    private void Hit(EnemyController enemy, float damage)
+    {
+        if (enemy == null || enemy.IsDead) return;
+        HeroDamage.Direct(enemy, damage, CardAbility.Primary, from: cloneSource);
+        if (stunSeconds > 0f && enemy.TryGetComponent<StatusEffectController>(out var status))
+            status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, stunSeconds);
     }
 
     private void OnDrawGizmosSelected()

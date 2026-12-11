@@ -35,6 +35,7 @@ public class PaladinOrbitingBlades : MonoBehaviour
     private float damagePerHit;
     private int bladeCount;
     private float orbitSpeedDegreesPerSecond;
+    private float stunSeconds; // Judgment: Stun em todo acerto (0 = sem Stun)
     private readonly System.Collections.Generic.List<PaladinOrbitingBlade> activeBlades = new();
     private int pendingEndCount;
 
@@ -52,8 +53,9 @@ public class PaladinOrbitingBlades : MonoBehaviour
     }
 
     // bladeCount/orbitSpeed vêm do Paladin.cs a cada chamada — ver comentário no topo do arquivo.
-    public void Activate(float duration, float damage, int activeBladeCount, float speedDegreesPerSecond)
+    public void Activate(float duration, float damage, int activeBladeCount, float speedDegreesPerSecond, float stun = 0f)
     {
+        stunSeconds = stun;
         remainingDuration = duration;
         damagePerHit = damage;
         bladeCount = activeBladeCount;
@@ -122,7 +124,10 @@ public class PaladinOrbitingBlades : MonoBehaviour
         if (!other.CompareTag("Enemy")) return;
         var enemy = other.GetComponent<EnemyController>();
         if (enemy == null) return;
-        enemy.TakeDamage(damagePerHit);
+        // Ativação do Paladin (2026-12-11): acerto pelo HeroDamage.Direct (cartas, crítico, resumo); Judgment atordoa.
+        HeroDamage.Direct(enemy, damagePerHit, CardAbility.Ultimate);
+        if (stunSeconds > 0f && enemy.TryGetComponent<StatusEffectController>(out var status))
+            status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, stunSeconds);
         // Sem knockback — Seção 0, item 4.
     }
 }

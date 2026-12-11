@@ -35,6 +35,8 @@ public static class PermanentBonuses
     public static int RogueExplosivesLevel { get; private set; }
     // Cleric — upgrade "Fé": +1 projétil/nível nas 2 specs (ClericRules.ProjectileCount).
     public static int ClericFaithLevel { get; private set; }
+    // Paladin — upgrade "Martelos": +1 martelo/nível nas 2 specs (PaladinRules.HammerCount).
+    public static int PaladinHammerLevel { get; private set; }
 
     private static float goldFraction;
 
@@ -89,6 +91,7 @@ public static class PermanentBonuses
         DruidNatureLevel = L(PermanentStat.DruidNature);
         RogueExplosivesLevel = L(PermanentStat.RogueExplosives);
         ClericFaithLevel = L(PermanentStat.ClericFaith);
+        PaladinHammerLevel = L(PermanentStat.PaladinHammers);
         HasRevival = L(PermanentStat.Revival) > 0;
         goldFraction = 0f;
     }

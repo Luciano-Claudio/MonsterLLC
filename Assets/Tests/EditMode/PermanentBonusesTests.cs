@@ -98,6 +98,14 @@ public class PermanentBonusesTests
     }
 
     [Test]
+    public void Paladin_hammer_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.PaladinHammers, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.PaladinHammers, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.PaladinHammerLevel);
+    }
+
+    [Test]
     public void Druid_nature_level()
     {
         PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },

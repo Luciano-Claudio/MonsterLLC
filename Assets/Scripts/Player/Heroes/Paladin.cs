@@ -14,13 +14,10 @@ public class Paladin : HeroController
     [SerializeField] private float hammerSpeed = 12f; // 🔢 ajustável
     [SerializeField] private float hammerMaxRange = 10f; // 🔢 ajustável
     [SerializeField] private float hammerExplosionRadius = 2f; // 🔢 ajustável
-    // Upgrade futuro — até 5 martelos por lançamento, cada um com dano cheio (sem dividir a
-    // reserva entre eles, mesmo critério dos 8 projéteis da Ultimate do Barbarian). A partir
-    // de 2, os martelos extras abrem em leque: pares completos ficam simétricos (±15°, ±30°),
-    // e a contagem ÍMPAR de extras (2 e 4) resolve o último pra cima ou pra baixo conforme o
-    // quadrante da mira (Y da mira >= 0 → pra cima, como NE; < 0 → pra baixo, como SE).
-    // Ver GetHammerAngles().
-    [SerializeField] private int hammerCount = 1; // 🔢 upgradable — 1 a 5 (ver OnValidate)
+    // Quantidade de martelos = HammerCount (cartas + loja), cada um com dano cheio (sem dividir a reserva, mesmo
+    // critério dos 8 projéteis da Ultimate do Barbarian). A partir de 2, os extras abrem em leque: pares completos
+    // simétricos (±15°, ±30°...), e a contagem par resolve o último pra cima ou pra baixo conforme o quadrante da mira
+    // (Y da mira >= 0 → pra cima, como NE; < 0 → pra baixo, como SE). Ver GetHammerAngles().
     private readonly List<float> hammerAngles = new();
 
     // Mesma rede de segurança do Barbarian — Animation Event de fim de ação nunca disparar
@@ -37,7 +34,6 @@ public class Paladin : HeroController
     // Mesmo motivo do martelo — bladeCount/orbitSpeed são valores de upgrade, controlados
     // aqui e repassados pro PaladinOrbitingBlades em cada Activate(). O componente nas
     // espadas só guarda wiring (os 8 slots), nada de balanceamento.
-    [SerializeField] private int bladeCount = 2; // 🔢 upgradable no futuro — só 2, 4 ou 8 (nunca ímpar, ver OnValidate)
     [SerializeField] private float orbitSpeedDegreesPerSecond = 360f; // 🔢 ajustável
 
     // ===================== Secundária (Shift) — shield bash =====================
@@ -72,17 +68,6 @@ public class Paladin : HeroController
     // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
     private static readonly Collider2D[] OverlapBuffer = new Collider2D[128];
 
-#if UNITY_EDITOR
-    private void OnValidate()
-    {
-        // GDD: nunca número ímpar — sempre 2, 4 ou 8.
-        if (bladeCount >= 8) bladeCount = 8;
-        else if (bladeCount >= 4) bladeCount = 4;
-        else bladeCount = 2;
-
-        hammerCount = Mathf.Clamp(hammerCount, 1, 5);
-    }
-#endif
 
     protected override void Awake()
     {
@@ -134,6 +119,7 @@ public class Paladin : HeroController
             {
                 Debug.LogWarning("[Paladin] Animation Event de fim do shield bash nunca chegou — forçando fim (verifique o Animator Controller).");
                 isUsingSecondaryAbility = false;
+                isAttacking = false;
             }
         }
 
@@ -148,6 +134,7 @@ public class Paladin : HeroController
 
     protected override void PrimaryAttack()
     {
+        ReleasePendingBlades();
         isAttacking = true;
         actionElapsed = 0f;
         hammerThrowFired = false;
@@ -160,18 +147,32 @@ public class Paladin : HeroController
         if (hammerThrowFired) return;
         hammerThrowFired = true;
 
-        if (hammerProjectilePrefab == null) return;
+        HeroDamage.BeginPrimaryAttack();
+        LaunchHammers(transform.position, RawAimDirection, HammerCount);
+    }
 
-        GetHammerAngles(hammerCount, RawAimDirection, hammerAngles);
-        foreach (float angle in hammerAngles)
-        {
-            Vector2 dir = RotateDegrees(RawAimDirection, angle);
-            var obj = Instantiate(hammerProjectilePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
-            var hammer = obj.GetComponent<PaladinHammer>();
-            // Dano cheio por martelo, sem dividir reserva — mesmo critério dos 8 projéteis da
-            // Ultimate do Barbarian (mais martelos = mais dano total, não o mesmo dano mais fraco).
-            if (hammer != null) hammer.Launch(dir, stats.damage, enemyLayerMask, hammerSpeed, hammerMaxRange, hammerExplosionRadius);
-        }
+    // Ativação (2026-12-11): quantidade = 1 + cartas "+1 Martelo" + loja "Martelos"; velocidade/área pelas cartas;
+    // Judgment atordoa em todo acerto.
+    private int HammerCount => PaladinRules.HammerCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.PaladinHammerLevel);
+    private float HammerSpeed => hammerSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
+    private float HammerRadius => hammerExplosionRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+    private float AttackStun => isAegis ? 0f : PaladinRules.JudgmentStun(Cards.Sum(CardAbility.Primary, CardStat.StunDuration));
+
+    private void LaunchHammers(Vector2 origin, Vector2 aim, int count)
+    {
+        if (hammerProjectilePrefab == null) return;
+        if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
+        GetHammerAngles(count, aim, hammerAngles);
+        foreach (float angle in hammerAngles) LaunchHammer(origin, RotateDegrees(aim, angle));
+    }
+
+    private void LaunchHammer(Vector2 origin, Vector2 dir)
+    {
+        var obj = Instantiate(hammerProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+        // Dano cheio por martelo, sem dividir reserva — mesmo critério dos 8 projéteis da
+        // Ultimate do Barbarian (mais martelos = mais dano total, não o mesmo dano mais fraco).
+        if (obj.TryGetComponent<PaladinHammer>(out var hammer))
+            hammer.Launch(dir, stats.damage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, AttackStun);
     }
 
     // Leque de ângulos a partir da direção da mira. 1 = só 0° (reto). A partir de 2, abre em
@@ -224,25 +225,47 @@ public class Paladin : HeroController
         // enquanto as espadas (PaladinOrbitingBlades, independente deste trigger) orbitam.
         // As espadas só surgem no Animation Event (ver AnimationUltimateBladesStartEvent),
         // não no clique do botão.
+        ultimateBladesPending = true;
         AnimatorTrigger("UltimateTrigger");
     }
+
+    // Ativação (2026-12-11): o ataque (Any State) pode cortar a pose antes do Animation Event das espadas — aí elas
+    // saem na hora, em vez de se perderem. Chamado antes de qualquer ação que troca a animação.
+    private bool ultimateBladesPending;
+    private void ReleasePendingBlades()
+    {
+        if (ultimateBladesPending) AnimationUltimateBladesStartEvent();
+    }
+
+    // A Ultimate não entra no meio do martelo nem do golpe de escudo (cortaria a animação e o fim dela nunca
+    // chegaria). Continua sem clone (exceção da "Ultimate por clone").
+    protected override bool CanUseUltimate() => !isAttacking;
 
     // Animation Event, no meio do clipe de pose da Ultimate — é aqui que as espadas começam a surgir.
     public void AnimationUltimateBladesStartEvent()
     {
+        if (!ultimateBladesPending) return; // já saíram (pose cortada por outra ação, ver ReleasePendingBlades)
+        ultimateBladesPending = false;
         if (orbitingBlades != null)
-            orbitingBlades.Activate(ultimateDuration, stats.damage * ultimateDamageMultiplier, bladeCount, orbitSpeedDegreesPerSecond);
+            orbitingBlades.Activate(ultimateDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.UltimateDuration),
+                stats.damage * ultimateDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage),
+                PaladinRules.BladeCount(Cards.Level(CardAbility.Ultimate, CardStat.ProjectileCount)), // 2 → 4 → 8, nunca ímpar
+                orbitSpeedDegreesPerSecond * Cards.GetOwn(CardAbility.Ultimate, CardStat.OrbitSpeed), AttackStun);
     }
 
     // Animation Event, no fim do clipe de pose da Ultimate.
     public void AnimationUltimateEndEvent() { }
 
-    // Sem override de CanUseUltimate()/IsUltimateActive()/CancelUltimate() — Seção 0, item 5.
 
     // ===================== Secundária (Shift) — shield bash =====================
 
     protected override void UseSecondaryAbility()
     {
+        ReleasePendingBlades();
+        // Como Mage/Rogue/Cleric: bloqueia o primário (e a Ultimate) durante o golpe — sem isso o ataque automático
+        // entrava pelo Any State, cortava o golpe e o fim dele nunca chegava (rede de segurança).
+        isAttacking = true;
+        actionElapsed = 0f;
         shieldBashElapsed = 0f;
         shieldBashHitFired = false;
         AnimatorTrigger("SecondaryAbilityTrigger");
@@ -275,13 +298,13 @@ public class Paladin : HeroController
         EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
         foreach (var enemy in hitTargets)
         {
-            enemy.TakeDamage(damage);
+            HeroDamage.Direct(enemy, damage, CardAbility.Shift); // ativação: cartas, crítico, resumo
             Vector2 direction = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
-            enemy.ApplyKnockback(direction, shieldBashKnockbackForce);
+            enemy.ApplyKnockback(direction, shieldBashKnockbackForce * Cards.GetOwn(CardAbility.Shift, CardStat.Knockback));
             // D9.1: quem leva o shield bash fica stunado — mesma paralisia da Oração do Cleric
             // (EnemyController consulta StatusEffectController.IsIncapacitated).
             var statusEffects = enemy.GetComponent<StatusEffectController>();
-            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Stun, shieldBashStunDuration, 0f);
+            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Stun, shieldBashStunDuration + Cards.Sum(CardAbility.Shift, CardStat.StunDuration), 0f);
         }
     }
 
@@ -289,6 +312,7 @@ public class Paladin : HeroController
     public void AnimationShieldBashEndEvent()
     {
         isUsingSecondaryAbility = false;
+        isAttacking = false;
     }
 
     // ===================== Passiva — shield periódico =====================
