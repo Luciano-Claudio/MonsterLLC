@@ -46,6 +46,16 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Gunslinger (2026-12-11): rajada no golpe (1 repetição do Attack_Shoot = 1 tiro); a Ultimate do clone dispara os
+    // tiros em sequência pelo código (Gunslinger.CloneUltimate) — o clipe de tiro serve de pose.
+    [MenuItem("Tools/Cards/Build Gunslinger Clone Animator")]
+    public static void BuildGunslinger()
+    {
+        Build(Load("Assets/Animation/Heros/Gunslinger/Gunslinger.controller"), "Clone_Gunslinger", "idle_", "walk_", "attack_shoot_", "AnimationShotFireEvent",
+            "attack_shoot_", "AnimationShotFireEvent");
+        AssetDatabase.SaveAssets();
+    }
+
     // Cleric (2026-12-11): 1 clone só — projéteis no golpe, Oração na ult (a especialização vem do herói).
     [MenuItem("Tools/Cards/Build Cleric Clone Animator")]
     public static void BuildCleric()

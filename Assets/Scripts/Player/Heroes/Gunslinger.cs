@@ -1,6 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Gunslinger : HeroController
+public class Gunslinger : HeroController, ICloneHero
 {
     // Rework (2026-10-30) — Primário, Ultimate e Shift agora compartilham a MESMA sequência de
     // 3 estados no Animator (Attack_Start -> Attack_Shoot (loop) -> Attack_End, cada um um Blend
@@ -296,13 +298,15 @@ public class Gunslinger : HeroController
 
     // Um tiro da Ultimate saindo de `origin` (herói ou clone). Deadeye: bala no monstro mais perto, sempre crítica
     // (o alvo é reavaliado a cada tiro). Hellfire: um leque em cada uma das 8 direções, com Fogo.
-    private void FireUltimateShot(Vector2 origin, CloneSource from = null)
+    private void FireUltimateShot(Vector2 origin, CloneSource from = null) => FireUltimateShot(origin, shotsFiredThisAction, from);
+
+    private void FireUltimateShot(Vector2 origin, int shotIndex, CloneSource from)
     {
         float damage = AbilityDamage(CardAbility.Ultimate) * ultimateDamageMultiplier;
         if (!isDeadeye)
         {
             float turn = 360f / GunslingerRules.HellfireUltDirections;
-            float offset = shotsFiredThisAction * turn * 0.5f; // cada volta gira meio passo: cobre os vãos da anterior
+            float offset = shotIndex * turn * 0.5f; // cada volta gira meio passo: cobre os vãos da anterior
             for (int d = 0; d < GunslingerRules.HellfireUltDirections; d++)
                 FireFan(origin, RotateDegrees(Vector2.right, offset + d * turn), GunslingerRules.PelletDamage(damage), CardAbility.Ultimate, from, true);
             return;
@@ -412,4 +416,43 @@ public class Gunslinger : HeroController
         float sin = Mathf.Sin(rad);
         return new Vector2(v.x * cos - v.y * sin, v.x * sin + v.y * cos);
     }
+
+    // ===================== Auto Play + clone + Ultimate por clone (2026-12-11) =====================
+    // Ultimate por clone: um clone parado faz a Ultimate e o herói continua andando/atirando.
+    protected override bool UltimateByClone => true;
+    protected override bool UltimateCloneIsArea => !isDeadeye; // Hellfire gira em volta (área); Deadeye mira
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(BulletRange);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(BulletRange);
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.GunslingerWantsShift(autoScan.SurroundCount);
+
+    // Deadeye: mira no monstro com mais monstros atrás em linha (aproveita a perfuração). Hellfire: o mais perto.
+    protected override int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions) =>
+        isDeadeye ? GunslingerRules.BestLineTarget(transform.position, positions, BulletRange, 0.5f) : -1;
+
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (target == null) return;
+        Vector2 origin = clone.transform.position;
+        Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
+        for (int i = 0; i < PrimaryVolleys; i++) FirePrimaryVolley(origin, aim, s);
+    }
+
+    // A Ultimate inteira sai do clone: os tiros em sequência (como a do herói), da posição em que ele está.
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) =>
+        StartCoroutine(CloneUltimateShots(s, clone));
+
+    private IEnumerator CloneUltimateShots(CloneSource s, PetController clone)
+    {
+        Vector2 origin = clone.transform.position;
+        int shots = UltimateShots;
+        for (int i = 0; i < shots; i++)
+        {
+            if (clone != null) origin = clone.transform.position;
+            FireUltimateShot(origin, i, s);
+            yield return new WaitForSeconds(CloneUltShotInterval);
+        }
+    }
+    private const float CloneUltShotInterval = 0.12f; // 🔢 ritmo dos tiros da Ultimate do clone
+
+    public bool CloneShift(CloneSource s, PetController clone) => false;
 }
