@@ -448,7 +448,7 @@ public class Barbarian : HeroController, ICloneHero
         if (self && secondaryAbilityRemaining > 0f && shiftLifestealPercent > 0f)
             using (StatSource.Push(StatSource.Skill(1))) Heal(totalDamageDealt * shiftLifestealPercent / 100f);
 
-        // Pacote alpha 0.2: no Shift, 5% da vida máxima por inimigo atingido pelo golpe direto (até 5). A fenda
+        // No Shift, 3% da vida máxima por inimigo atingido pelo golpe direto (até 3 — ShiftHealRules). A fenda
         // e o sangramento não passam por aqui, então nunca curam.
         if (self && secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
             using (StatSource.Push(StatSource.Skill(1))) Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
