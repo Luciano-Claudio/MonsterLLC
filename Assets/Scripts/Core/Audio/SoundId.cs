@@ -37,3 +37,9 @@ public enum SoundId
 }
 
 public enum SoundCategory { Sfx, Ui }
+
+// Lag (2026-12-11): quantidade de SoundId calculada uma vez — Enum.GetValues cria um array novo a cada chamada.
+public static class SoundIds
+{
+    public static readonly int Count = System.Enum.GetValues(typeof(SoundId)).Length;
+}

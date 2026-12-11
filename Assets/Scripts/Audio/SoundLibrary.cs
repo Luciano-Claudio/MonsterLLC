@@ -55,14 +55,14 @@ public class SoundLibrary : ScriptableObject
 
     public SoundEntry Get(SoundId id)
     {
-        if (byId == null || byId.Length != System.Enum.GetValues(typeof(SoundId)).Length) BuildIndex();
+        if (byId == null || byId.Length != SoundIds.Count) BuildIndex(); // lag: sem Enum.GetValues por chamada
         int i = (int)id;
         return i >= 0 && i < byId.Length ? byId[i] : null;
     }
 
     private void BuildIndex()
     {
-        byId = new SoundEntry[System.Enum.GetValues(typeof(SoundId)).Length];
+        byId = new SoundEntry[SoundIds.Count];
         foreach (var e in entries)
             if (e != null && (int)e.id >= 0 && (int)e.id < byId.Length) byId[(int)e.id] = e;
     }
