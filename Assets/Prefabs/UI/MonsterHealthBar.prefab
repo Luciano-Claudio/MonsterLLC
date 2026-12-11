@@ -122,7 +122,7 @@ RectTransform:
   m_GameObject: {fileID: 2339109107464966788}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
+  m_LocalScale: {x: 0.08, y: 0.08, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8608674337614707769}
@@ -130,7 +130,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 960, y: 540}
+  m_AnchoredPosition: {x: 0, y: 1.2}
   m_SizeDelta: {x: 48, y: 16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5488135797754820988
@@ -152,7 +152,7 @@ MonoBehaviour:
   barRenderer: {fileID: 7420833812872873075}
   headRenderer: {fileID: 1720607593571686161}
   worldOffset: {x: 0, y: 1.2, z: 0}
-  usePlacedPosition: 0
+  usePlacedPosition: 1
   healthBarContentLeftFraction: 0.1875
   healthBarContentRightFraction: 0.8125
 --- !u!1 &5834489176432253642
