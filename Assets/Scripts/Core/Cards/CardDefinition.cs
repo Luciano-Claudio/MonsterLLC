@@ -61,6 +61,8 @@ public class CardDefinition : ScriptableObject
     [Tooltip("Dano: multiplicador por nível (1,25 = +25% por nível, multiplicando). Os outros: soma por nível (0,15 = +15%; no cooldown, -10% por 0,10).")]
     public float valuePerLevel = 0.1f; // 🔢
     public int maxLevel = 5; // 🔢
+    [Tooltip("Peso extra de aparição (1 = normal; 1,1 = +10%). Multiplica o peso de prioridade dos upgrades.")]
+    public float offerWeight = 1f; // 🔢
     [Tooltip("Somado UMA vez quando a carta tem nível >= 1 (ex.: Blast Charm 5% + 5%/nível = 10% no nível 1).")]
     public float baseValue = 0f; // 🔢
     [Tooltip("Itens (etapa 3): vida máxima por nível, em fração da vida base (0,10 = +10% por nível).")]

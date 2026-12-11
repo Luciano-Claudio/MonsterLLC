@@ -715,6 +715,22 @@ public class CardRulesTests
         Assert.IsFalse(CardRules.IsPriorityUpgrade(ult));
     }
 
+    // 2026-12-11 (usuário): carta pode ter um peso extra de aparição (vinha do Druid = +10%), em cima da prioridade.
+    [Test]
+    public void Offer_weight_multiplies_the_priority_weight()
+    {
+        var vine = Kind("v", CardKind.Upgrade); vine.ability = CardAbility.Primary; vine.stat = CardStat.ProjectileCount; vine.offerWeight = 1.1f;
+        var mag = Kind("m", CardKind.Upgrade); mag.stat = CardStat.Magnet;
+        Assert.AreEqual(2.75f, CardRules.UpgradeWeight(vine, 2.5f), 0.0001f);
+        Assert.AreEqual(1f, CardRules.UpgradeWeight(mag, 2.5f), 0.0001f);
+    }
+
+    [Test]
+    public void Offer_weight_defaults_to_one()
+    {
+        Assert.AreEqual(1f, Kind("x", CardKind.Upgrade).offerWeight, 0.0001f);
+    }
+
     // Loja permanente — Stat Item (cai de boss): 3 itens (40%), 3 upgrades (40%) ou 3 atributos (20%).
     private List<CardDefinition> MixedPool(int items, int upgrades, int stats)
     {

@@ -255,16 +255,22 @@ public static class CardRules
         return rules.priorityUpgradeWeightEarly + (rules.priorityUpgradeWeightLate - rules.priorityUpgradeWeightEarly) * t;
     }
 
+    // Peso de um upgrade no sorteio: prioridade (primário / dano / vida gerais) × peso extra da carta (offerWeight).
+    public static float UpgradeWeight(CardDefinition c, float priorityWeight) =>
+        (IsPriorityUpgrade(c) && priorityWeight > 1f ? priorityWeight : 1f) * UnityEngine.Mathf.Max(0f, c.offerWeight);
+
     private static CardDefinition TakeUpgrade(IReadOnlyList<CardDefinition> pool, List<int> from, float priorityWeight, System.Random rng)
     {
-        if (priorityWeight <= 1f) return TakeOne(pool, from, rng);
+        bool anyExtra = false;
+        for (int i = 0; i < from.Count; i++) if (!UnityEngine.Mathf.Approximately(pool[from[i]].offerWeight, 1f)) { anyExtra = true; break; }
+        if (priorityWeight <= 1f && !anyExtra) return TakeOne(pool, from, rng);
         double total = 0;
-        for (int i = 0; i < from.Count; i++) total += IsPriorityUpgrade(pool[from[i]]) ? priorityWeight : 1f;
+        for (int i = 0; i < from.Count; i++) total += UpgradeWeight(pool[from[i]], priorityWeight);
         double roll = rng.NextDouble() * total;
         int pick = from.Count - 1;
         for (int i = 0; i < from.Count; i++)
         {
-            roll -= IsPriorityUpgrade(pool[from[i]]) ? priorityWeight : 1f;
+            roll -= UpgradeWeight(pool[from[i]], priorityWeight);
             if (roll < 0) { pick = i; break; }
         }
         var card = pool[from[pick]];
