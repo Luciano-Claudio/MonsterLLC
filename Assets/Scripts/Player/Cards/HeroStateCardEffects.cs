@@ -362,12 +362,14 @@ public class HeroStateCardEffects : MonoBehaviour
         // da vida máxima (valor da carta por nível).
         int count = t.thornBaseCount + t.thornCountPerLevel * level;
         float damage = max * thorns;
+        // 2026-12-11 (usuário): o espinho cresce junto com o herói (escala base × cartas/loja/Avatar de tamanho).
+        float thornScale = ThornRules.Scale(t.thornScale, hero.BaseScale * HeroController.CardSizeFactor);
         for (int i = 0; i < count; i++)
         {
             float angle = Mathf.PI * 0.5f + i * Mathf.PI * 2f / count;
             var dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             var obj = HeroProjectilePool.Spawn(t.thornProjectilePrefab, center, HeroController.HerosContainer); // fila de projéteis
-            obj.transform.localScale *= t.thornScale; // escala do prefab (a fila volta pra ela) x ajuste do RunSettings
+            obj.transform.localScale *= thornScale; // escala do prefab (a fila volta pra ela) x RunSettings x corpo do herói
             var p = obj.GetComponent<HeroProjectile>();
             if (p == null) continue;
             p.SetCountsAsHeroHit(false);
