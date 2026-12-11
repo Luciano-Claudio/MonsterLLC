@@ -79,4 +79,16 @@ public class PercentHealRulesTests
 
     [Test]
     public void Meat_heals_10_percent_of_max() => Assert.AreEqual(100f, HealRules.MeatHeal(1000f), 1e-4f);
+
+    // 2026-12-11 (usuário): Banquete do Ceifador cura NA HORA ao matar (2/3/4/5/6%), no máximo 1x por segundo —
+    // diferente do Pacto Carmesim (regeneração ao acertar).
+    [Test]
+    public void Reaper_heals_instantly_once_per_second()
+    {
+        Assert.AreEqual(0.02f, HealRules.ReaperPercent(1), 1e-6f);
+        Assert.AreEqual(0.06f, HealRules.ReaperPercent(5), 1e-6f);
+        Assert.AreEqual(1f, HealRules.ReaperCooldown, 1e-6f);
+        Assert.IsTrue(HealRules.ReaperReady(0f));
+        Assert.IsFalse(HealRules.ReaperReady(0.3f));
+    }
 }

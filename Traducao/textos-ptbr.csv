@@ -288,9 +288,12 @@ UI Text;ui.summary.shop_upgrades;Shop upgrades;Melhorias da loja;
 UI Text;ui.summary.blink;Blink;Piscada;
 UI Text;ui.summary.oneshot;One-shot guard;Proteção de golpe único;
 UI Text;txt.blood_mage;Blood Mage;Mago de Sangue;
+UI Text;ui.summary.slot.primary;Primary;Primário;
+UI Text;ui.summary.slot.survival;Survival;Sobrevivência;
+UI Text;ui.summary.slot.ultimate;Ultimate;Ultimate;
 Content;card.item_affliction_heart.title;Affliction Heart;Coração da Aflição;
-Content;card.item_affliction_heart.desc;"Every 8 damage-over-time ticks (Bleed, Burn, Poison), an explosion around the enemy deals {0} of your primary attack damage
-+{1} max HP";"A cada 8 ticks de sangramento, queimadura ou veneno, o inimigo explode e causa {0} do dano do seu ataque primário em volta
+Content;card.item_affliction_heart.desc;"Every 8 damage-over-time ticks (Bleed, Burn, Poison), counting all enemies together, the enemy hit by the 8th tick explodes and deals {0} of your primary attack damage around it
++{1} max HP";"A cada 8 ticks de sangramento, queimadura ou veneno, somando todos os inimigos, o inimigo do 8º tick explode e causa {0} do dano do seu ataque primário em volta
 +{1} de HP máximo";
 Content;card.item_ashen_hourglass.title;Ashen Hourglass;Ampulheta de Cinzas;
 Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Burn, Poison) last {0} longer
@@ -373,8 +376,8 @@ Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
 +{1} max HP";"Críticos causam +{0} de dano
 +{1} de HP máximo";
 Content;card.item_reapers_feast.title;Reaper's Feast;Banquete do Ceifador;
-Content;card.item_reapers_feast.desc;"Killing an enemy: regenerate {0} of your max HP per second for 3s
-+{1} max HP";"Matar um inimigo: regenera {0} do HP máximo por segundo por 3s
+Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of your max HP (at most once per second)
++{1} max HP";"Matar um inimigo: cura {0} do HP máximo na hora (no máximo 1x por segundo)
 +{1} de HP máximo";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Fortuna Estilhaçada;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage

@@ -96,7 +96,7 @@ public class CardScreenUI : MonoBehaviour
         if (root != null) root.SetActive(false);
     }
 
-    // Teclas 1/2/3 (e as do teclado numérico) escolhem a carta da esquerda para a direita.
+    // Teclas 1/2/3 (e as do teclado numérico) escolhem a carta da esquerda para a direita; R rerola.
     private void Update()
     {
         if (!IsVisible || PauseMenuUI.IsOpen || TutorGate.Blocking) return; // tutor na frente: teclas são dele
@@ -107,6 +107,9 @@ public class CardScreenUI : MonoBehaviour
         if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) PressSlot(0);
         else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) PressSlot(1);
         else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) PressSlot(2);
+        // R = reroll (2026-12-11, pedido de jogador) — mesmo botão da tela, só quando ele está visível e ativo.
+        else if (!IsConfirming && kb.rKey.wasPressedThisFrame && rerollButton != null
+            && rerollButton.gameObject.activeInHierarchy && rerollButton.interactable) OnRerollClicked();
     }
 
     public void PressSlot(int index)

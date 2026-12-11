@@ -22,6 +22,7 @@ public static class CardText
         if (d.stat == CardStat.AwakenedWeapon) return "1"; // +1 arma por nível
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(currentLevel + 1):0}"; // espera do próximo nível
         if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}";
+        if (d.stat == CardStat.KillHeal) return Percent(HealRules.ReaperPercent(currentLevel + 1)); // cura na hora (2026-12-11)
         if (IsRegenTable(d.stat)) return Percent(HealRules.RegenPercent(currentLevel + 1)); // %/s do próximo nível (tabela)
         if (d.stat == CardStat.ShiftHeal) return Percent(HealRules.ChalicePercent(currentLevel + 1));
         return Percent(d.Multiplicative ? d.valuePerLevel - 1f : d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f));
@@ -44,6 +45,7 @@ public static class CardText
         if (d.stat == CardStat.AwakenedWeapon) return $"{CompanionRules.WeaponCount(level)}";
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(level):0}";
         if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";
+        if (d.stat == CardStat.KillHeal) return Percent(HealRules.ReaperPercent(level));
         if (IsRegenTable(d.stat)) return Percent(HealRules.RegenPercent(level));
         if (d.stat == CardStat.ShiftHeal) return Percent(HealRules.ChalicePercent(level));
         if (d.Multiplicative) return Percent(Mathf.Pow(d.valuePerLevel, level) - 1f);
@@ -62,7 +64,7 @@ public static class CardText
 
     // Balanceamento ×10 (spec 9): curas com tabela por nível 0,5/0,8/1,2/1,6/2 %/s.
     private static bool IsRegenTable(CardStat s) =>
-        s == CardStat.Regen || s == CardStat.KillHeal || s == CardStat.Lifesteal || s == CardStat.VitalBond;
+        s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;
 
     private static string Percent(float fraction) =>
         (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";

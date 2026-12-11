@@ -50,6 +50,10 @@ public static class UiStrings
     public static readonly LocString SummaryRegen = new("ui.summary.regen", "Regeneration");
     public static readonly LocString SummaryPickup = new("ui.summary.pickup", "Meat");
     public static readonly LocString SummaryBlink = new("ui.summary.blink", "Blink");
+    // Botão da habilidade no resumo final: "Salto (Ultimate)" (2026-12-11).
+    public static readonly LocString SummarySlotPrimary = new("ui.summary.slot.primary", "Primary");
+    public static readonly LocString SummarySlotSurvival = new("ui.summary.slot.survival", "Survival");
+    public static readonly LocString SummarySlotUltimate = new("ui.summary.slot.ultimate", "Ultimate");
     public static readonly LocString SummaryOneShotGuard = new("ui.summary.oneshot", "One-shot guard");
     public static readonly LocString SummaryPerks = new("ui.summary.perks", "Perks");
     public static readonly LocString SummaryPet = new("ui.summary.pet", "Pet");

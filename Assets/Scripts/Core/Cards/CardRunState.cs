@@ -41,7 +41,7 @@ public static class CardRunState
     public static UnityEngine.Vector2? TrailLastPosition; // Rastro de Chamas: posição do herói no frame anterior
     public static float ThornCooldown;
     // Balanceamento ×10 (spec 9): janelas de regeneração (s restantes) — matar/acertar renova pra 3 s, não acumula.
-    public static float ReaperWindow;    // Reaper's Feast: matar
+    public static float ReaperCooldown;  // Reaper's Feast: cura na hora ao matar, 1x por segundo (2026-12-11)
     public static float CrimsonWindow;   // Crimson Pact: acertar
     public static float VitalWindow;     // Vital Bond: pet acertar
     public static float RelentlessCastingWindowStart;
@@ -68,7 +68,7 @@ public static class CardRunState
         AdrenalineRemaining = 0f; AdrenalineCooldown = 0f;
         WellspringCooldown = 0f; ThornCooldown = 0f; MeteorTimer = 0f;
         AvatarTimer = 0f; AvatarElapsed = -1f; AvatarScale = 1f; AbyssTimer = 0f; AutoUltimateElapsed = 0f; TrailDistance = 0f; TrailLastPosition = null;
-        ReaperWindow = 0f; CrimsonWindow = 0f; VitalWindow = 0f;
+        ReaperCooldown = 0f; CrimsonWindow = 0f; VitalWindow = 0f;
         RelentlessCastingWindowStart = 0f; RelentlessCastingInWindow = 0f;
         InEcho = false;
         RunSeconds = 0f; EmberInvulnerableRemaining = 0f; ExtraReduction = 0f; RelentlessArmed = false;

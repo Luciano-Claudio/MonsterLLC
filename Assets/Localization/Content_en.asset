@@ -23,8 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695808
-    m_Localized: 'Every 8 damage-over-time ticks (Bleed, Burn, Poison), an explosion
-      around the enemy deals {0} of your primary attack damage
+    m_Localized: 'Every 8 damage-over-time ticks (Bleed, Burn, Poison), counting
+      all enemies together, the enemy hit by the 8th tick explodes and deals {0}
+      of your primary attack damage around it
 
       +{1} max HP'
     m_Metadata:
@@ -252,8 +253,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861635
-    m_Localized: 'Killing an enemy: regenerate {0} of your max HP per second for
-      3s
+    m_Localized: 'Killing an enemy: instantly heal {0} of your max HP (at most once
+      per second)
 
       +{1} max HP'
     m_Metadata:

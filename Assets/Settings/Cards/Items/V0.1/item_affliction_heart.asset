@@ -15,8 +15,9 @@ MonoBehaviour:
   id: item_affliction_heart
   kind: 0
   title: Affliction Heart
-  description: 'Every 8 damage-over-time ticks (Bleed, Burn, Poison), an explosion
-    around the enemy deals {0} of your primary attack damage
+  description: 'Every 8 damage-over-time ticks (Bleed, Burn, Poison), counting all
+    enemies together, the enemy hit by the 8th tick explodes and deals {0} of your
+    primary attack damage around it
 
     +{1} max HP'
   icon: {fileID: -314464219953212849, guid: af68189c4ba8721488d56e071db5c551, type: 3}
@@ -24,10 +25,12 @@ MonoBehaviour:
   stat: 29
   valuePerLevel: 0.3
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 1
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

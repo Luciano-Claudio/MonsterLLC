@@ -192,9 +192,14 @@ public class HitCardEffects : MonoBehaviour
 
         float max = hero.EffectiveMaxHealth;
 
-        // Reaper's Feast — balanceamento ×10 (spec 9): matar ativa a regeneração por 3 s (HeroController.UpdateHpRegen);
-        // 1 golpe matando 10 monstros só renova a janela.
-        if (HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal) > 0) CardRunState.ReaperWindow = HealRules.TriggerWindow;
+        // Reaper's Feast (2026-12-11, usuário): matar cura NA HORA uma % da vida máxima, no máximo 1x por segundo
+        // (1 golpe matando 10 monstros cura 1 vez só). O Crimson Pact continua sendo regeneração ao acertar.
+        int reaper = HeroController.Cards.Level(CardAbility.None, CardStat.KillHeal);
+        if (reaper > 0 && HealRules.ReaperReady(CardRunState.ReaperCooldown))
+        {
+            CardRunState.ReaperCooldown = HealRules.ReaperCooldown;
+            using (StatSource.Push(CardSources.For(CardStat.KillHeal))) hero.HealFromCard(max * HealRules.ReaperPercent(reaper));
+        }
 
         // Survivor's Legacy — boss morto enche parte da Ultimate na hora; flash Heal azul no Status do herói
         // (não é cura: o brilho de cura de verdade é outro).

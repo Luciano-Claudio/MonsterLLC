@@ -23,9 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695808
-    m_Localized: "A cada 8 ticks de sangramento, queimadura ou veneno, o inimigo
-      explode e causa {0} do dano do seu ataque prim\xE1rio em volta\n+{1} de HP
-      m\xE1ximo"
+    m_Localized: "A cada 8 ticks de sangramento, queimadura ou veneno, somando todos
+      os inimigos, o inimigo do 8\xBA tick explode e causa {0} do dano do seu ataque
+      prim\xE1rio em volta\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 904695809
@@ -211,8 +211,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861635
-    m_Localized: "Matar um inimigo: regenera {0} do HP m\xE1ximo por segundo por
-      3s\n+{1} de HP m\xE1ximo"
+    m_Localized: "Matar um inimigo: cura {0} do HP m\xE1ximo na hora (no m\xE1ximo
+      1x por segundo)\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 929861636

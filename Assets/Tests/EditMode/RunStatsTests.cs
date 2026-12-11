@@ -123,10 +123,20 @@ public class RunStatsTests
         Assert.AreEqual("Other", Name(null));
         Assert.AreEqual("Other", Name("weird:thing"));
         Assert.AreEqual(UiStrings.SummaryRegen.English, Name(StatSource.Regen));
-        Assert.AreEqual("Skill1", Name(StatSource.Skill(1)));
+        Assert.AreEqual("Skill1 (Survival)", Name(StatSource.Skill(1)));
         Assert.AreEqual("Iron Plate", Name(StatSource.Card("iron")));
         Assert.AreEqual("Other", Name(StatSource.Card("gone")), "carta sem título = Outros");
         Assert.AreEqual(UiStrings.SummaryDotPoison.English, Name(StatSource.Dot(StatusEffectType.Poison)));
         Assert.AreEqual("Goblin Sapper", Name(StatSource.Enemy("Goblin_Sapper")));
+    }
+
+    // 2026-12-11 (usuário): o resumo diz de qual botão é a habilidade — "Salto (Ultimate)", "Golpe Rachador (Primary)".
+    [Test]
+    public void Label_skill_names_its_slot()
+    {
+        Assert.AreEqual("Skill0 (Primary)", Name(StatSource.Skill(0)));
+        Assert.AreEqual("Skill2 (Ultimate)", Name(StatSource.Skill(2)));
+        Assert.AreEqual("Ultimate", StatSourceNames.Label(StatSource.Skill(2), ls => ls.English, slot => "Ultimate", null),
+            "nome genérico igual ao do botão não repete");
     }
 }

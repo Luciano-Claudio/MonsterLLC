@@ -26,7 +26,11 @@ public static class StatSourceNames
         switch (kind)
         {
             case "skill":
-                return int.TryParse(arg, out int slot) && skillTitle != null ? skillTitle(slot) ?? other : other;
+                if (!int.TryParse(arg, out int slot) || skillTitle == null) return other;
+                string skill = skillTitle(slot);
+                if (string.IsNullOrEmpty(skill)) return other;
+                string button = ui(slot == 0 ? UiStrings.SummarySlotPrimary : slot == 1 ? UiStrings.SummarySlotSurvival : UiStrings.SummarySlotUltimate);
+                return skill == button ? skill : skill + " (" + button + ")";
             case "card":
                 string title = cardTitle?.Invoke(arg);
                 return string.IsNullOrEmpty(title) ? other : title;

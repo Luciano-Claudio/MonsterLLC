@@ -16,6 +16,11 @@ public static class HealRules
     public const float TriggerWindow = 3f;            // 🔢 s de regeneração após matar/acertar
     public const float ContinuousCapPerSecond = 0.08f; // 🔢
     public const float MeatPercent = 0.10f;            // 🔢 carne no chão
+    // Reaper's Feast (2026-12-11, usuário): cura NA HORA ao matar, no máximo 1x por segundo (fora do teto contínuo).
+    private static readonly float[] ReaperTable = { 0f, 0.02f, 0.03f, 0.04f, 0.05f, 0.06f };      // 🔢 % por abate
+    public const float ReaperCooldown = 1f;            // 🔢 s
+    public static float ReaperPercent(int level) => At(ReaperTable, level);
+    public static bool ReaperReady(float cooldownRemaining) => cooldownRemaining <= 0f;
 
     public static float Whole(float amount) => amount > 0f ? Mathf.Max(1f, Mathf.Ceil(amount - 0.001f)) : 0f;
 

@@ -1527,10 +1527,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
         // Balanceamento ×10 (spec 8.1): piscada visível — golpe direto durante a piscada não acerta (DoT/poça passa).
         if (HitProtectionRules.Blocks(isDirectPlayerHit, BlinkRemaining, HitVolley.Current, blinkVolleyId))
-        {
-            RunStats.AddAvoided(StatSource.Blink, amount);
-            return;
-        }
+            return; // 2026-12-11 (usuário): a piscada não conta mais como "dano evitado" no resumo
 
         // Catálogo de cartas — Dangerous Bargain: +15% de dano recebido.
         if (Cards.Sum(CardAbility.None, CardStat.DangerousBargain) > 0f) amount *= 1f + RunSettings.Current.dangerousDamageTaken;
@@ -1830,7 +1827,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     {
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
-        CardRunState.ReaperWindow = HealRules.Window(CardRunState.ReaperWindow, false, dt);
+        CardRunState.ReaperCooldown = Mathf.Max(0f, CardRunState.ReaperCooldown - dt);
         CardRunState.CrimsonWindow = HealRules.Window(CardRunState.CrimsonWindow, false, dt);
         CardRunState.VitalWindow = HealRules.Window(CardRunState.VitalWindow, false, dt);
 
@@ -1842,7 +1839,6 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
             + HpRegenPercentPerSecond / 100f
             + HeroRegenPercentPerSecond;
         if (regen > 0f) using (StatSource.Push(StatSource.Regen)) healed += HealContinuous(max * regen * dt);
-        healed += WindowRegen(CardRunState.ReaperWindow, CardStat.KillHeal, max * map * dt);
         healed += WindowRegen(CardRunState.CrimsonWindow, CardStat.Lifesteal, max * map * dt);
         healed += WindowRegen(CardRunState.VitalWindow, CardStat.VitalBond, max * map * dt);
 
