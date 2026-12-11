@@ -497,7 +497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804675
-    m_Localized: Quando um escudo quebra, ele vira energia da Ultimate
+    m_Localized: Quando sua bolha quebra, ganha 20% de energia da Ultimate
     m_Metadata:
       m_Items: []
   - m_Id: 971804676
@@ -2316,6 +2316,192 @@ MonoBehaviour:
   - m_Id: 1584363119349774
     m_Localized: "Invoca espadas que giram em volta de voc\xEA, acertando e atordoando
       todo inimigo que tocam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069846
+    m_Localized: Chuva de Martelos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069847
+    m_Localized: +{0} Martelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069840
+    m_Localized: "Arremesso R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069841
+    m_Localized: -{0} de Cooldown do Arremesso de Martelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069842
+    m_Localized: Impacto Pesado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069843
+    m_Localized: "+{0} de Tamanho da Explos\xE3o do Martelo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069844
+    m_Localized: Martelo Veloz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069845
+    m_Localized: +{0} de Velocidade do Martelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069824
+    m_Localized: Treino de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069825
+    m_Localized: -{0} de Cooldown do Golpe de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069826
+    m_Localized: Escudo Pesado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069827
+    m_Localized: "+{0} de Empurr\xE3o do Golpe de Escudo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069828
+    m_Localized: Golpe Atordoante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069829
+    m_Localized: +{0}s de Atordoamento do Golpe de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069836
+    m_Localized: Coro de Espadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069837
+    m_Localized: "Dobra as Espadas Girat\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069834
+    m_Localized: "A\xE7o Rodopiante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069835
+    m_Localized: "+{0} de Velocidade das Espadas Girat\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069832
+    m_Localized: Espadas Duradouras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069833
+    m_Localized: "+{0} de Dura\xE7\xE3o das Espadas Girat\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069830
+    m_Localized: Espadas Afiadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069831
+    m_Localized: "+{0} de Dano das Espadas Girat\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069850
+    m_Localized: "Hino da \xC9gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069851
+    m_Localized: -{0} de Custo de Energia da Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069852
+    m_Localized: Hino do Veredito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069853
+    m_Localized: -{0} de Custo de Energia da Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069838
+    m_Localized: "\xC9gide Maior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069839
+    m_Localized: +{0} de Tamanho da Bolha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069848
+    m_Localized: Veredito Pesado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069849
+    m_Localized: +{0}s de Atordoamento dos seus ataques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059251515392
+    m_Localized: Martelo das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875520
+    m_Localized: '+50% de dano do Arremesso de Martelo
+
+      -40% de cooldown do
+      Arremesso de Martelo
+
+      +2 Martelos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875521
+    m_Localized: Baluarte das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875522
+    m_Localized: '-40% de cooldown do Golpe de Escudo
+
+      +1s de atordoamento
+      do Golpe de Escudo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875523
+    m_Localized: Espadas das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875524
+    m_Localized: "+50% de dano das Espadas Girat\xF3rias\n-40% de custo de energia
+      da Ultimate\n+30% de dura\xE7\xE3o das Espadas Girat\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875525
+    m_Localized: Veredito das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875526
+    m_Localized: '+50% de dano do Arremesso de Martelo
+
+      -40% de cooldown do
+      Arremesso de Martelo
+
+      +1s de atordoamento dos seus ataques'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875527
+    m_Localized: "Repreens\xE3o das Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875528
+    m_Localized: '-40% de cooldown do Golpe de Escudo
+
+      +1s de atordoamento
+      do Golpe de Escudo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875529
+    m_Localized: Tribunal das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875530
+    m_Localized: "+50% de dano das Espadas Girat\xF3rias\n-40% de custo de energia
+      da Ultimate\n+30% de velocidade das Espadas Girat\xF3rias"
     m_Metadata:
       m_Items: []
   references:

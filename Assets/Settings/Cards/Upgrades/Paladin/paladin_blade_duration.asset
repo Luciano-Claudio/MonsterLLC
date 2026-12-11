@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: paladin_blade_duration
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: paladin_blade_duration
+  kind: 1
+  title: Lasting Blades
+  description: +{0} Orbiting Blades Duration
+  icon: {fileID: -924598941573296639, guid: e5ea44c833932a34db288870c0fc8439, type: 3}
+  ability: 3
+  stat: 98
+  valuePerLevel: 0.1
+  maxLevel: 10
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Paladin
+  requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

@@ -460,7 +460,7 @@ Content;card.stat_ricochet_fate.desc;"Your arrows and knives bounce once to anot
 Content;card.stat_scars_of_battle.title;Scars of Battle;Cicatrizes de Batalha;
 Content;card.stat_scars_of_battle.desc;Each time an enemy hits you: +3% damage reduction for 4s. Stacks up to 5 times;Cada vez que um inimigo te acerta: +3% de redução de dano por 4s. Acumula até 5 vezes;
 Content;card.stat_shield_battery.title;Shield Battery;Bateria de Escudo;
-Content;card.stat_shield_battery.desc;"When a shield breaks, it turns into Ultimate energy";"Quando um escudo quebra, ele vira energia da Ultimate";
+Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Quando sua bolha quebra, ganha 20% de energia da Ultimate";
 Content;card.stat_spirit_link.title;Spirit Link;Elo Espiritual;
 Content;card.stat_spirit_link.desc;"Using Shift gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";"Usar o Shift dá 10% de energia da Ultimate e chama raios em até 8 inimigos próximos (bosses primeiro), que ficam atordoados por um instante";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Legado do Sobrevivente;
@@ -987,3 +987,65 @@ Content;skill.paladin_judgment.1.name;Shield Bash;Golpe de Escudo;
 Content;skill.paladin_judgment.1.desc;Bashes all around with the shield: pushes enemies back and stuns them. Immune to damage during the bash.;Golpeia em volta com o escudo: empurra os inimigos e os atordoa. Fica imune a dano durante o golpe.;
 Content;skill.paladin_judgment.2.name;Orbiting Blades;Espadas Giratórias;
 Content;skill.paladin_judgment.2.desc;"Summons swords that orbit around you, hitting and stunning every enemy they touch.";"Invoca espadas que giram em volta de você, acertando e atordoando todo inimigo que tocam.";
+Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Martelo das Badlands;
+Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
+-40% Hammer Throw cooldown
++2 Hammers";"+50% de dano do Arremesso de Martelo
+-40% de cooldown do Arremesso de Martelo
++2 Martelos";
+Content;card.badlands_paladin_aegis_shift.title;Badlands Bulwark;Baluarte das Badlands;
+Content;card.badlands_paladin_aegis_shift.desc;"-40% Shield Bash cooldown
++1s Shield Bash stun";"-40% de cooldown do Golpe de Escudo
++1s de atordoamento do Golpe de Escudo";
+Content;card.badlands_paladin_aegis_ultimate.title;Badlands Blades;Espadas das Badlands;
+Content;card.badlands_paladin_aegis_ultimate.desc;"+50% Orbiting Blades damage
+-40% Ultimate energy cost
++30% Orbiting Blades duration";"+50% de dano das Espadas Giratórias
+-40% de custo de energia da Ultimate
++30% de duração das Espadas Giratórias";
+Content;card.badlands_paladin_judgment_primary.title;Badlands Verdict;Veredito das Badlands;
+Content;card.badlands_paladin_judgment_primary.desc;"+50% Hammer Throw damage
+-40% Hammer Throw cooldown
++1s Stun from your attacks";"+50% de dano do Arremesso de Martelo
+-40% de cooldown do Arremesso de Martelo
++1s de atordoamento dos seus ataques";
+Content;card.badlands_paladin_judgment_shift.title;Badlands Rebuke;Repreensão das Badlands;
+Content;card.badlands_paladin_judgment_shift.desc;"-40% Shield Bash cooldown
++1s Shield Bash stun";"-40% de cooldown do Golpe de Escudo
++1s de atordoamento do Golpe de Escudo";
+Content;card.badlands_paladin_judgment_ultimate.title;Badlands Tribunal;Tribunal das Badlands;
+Content;card.badlands_paladin_judgment_ultimate.desc;"+50% Orbiting Blades damage
+-40% Ultimate energy cost
++30% Orbiting Blades speed";"+50% de dano das Espadas Giratórias
+-40% de custo de energia da Ultimate
++30% de velocidade das Espadas Giratórias";
+Content;card.paladin_bash_cooldown.title;Shield Drill;Treino de Escudo;
+Content;card.paladin_bash_cooldown.desc;-{0} Shield Bash Cooldown;-{0} de Cooldown do Golpe de Escudo;
+Content;card.paladin_bash_knockback.title;Heavy Shield;Escudo Pesado;
+Content;card.paladin_bash_knockback.desc;+{0} Shield Bash Knockback;+{0} de Empurrão do Golpe de Escudo;
+Content;card.paladin_bash_stun.title;Ringing Blow;Golpe Atordoante;
+Content;card.paladin_bash_stun.desc;+{0}s Shield Bash Stun;+{0}s de Atordoamento do Golpe de Escudo;
+Content;card.paladin_blade_damage.title;Sharpened Blades;Espadas Afiadas;
+Content;card.paladin_blade_damage.desc;+{0} Orbiting Blades Damage;+{0} de Dano das Espadas Giratórias;
+Content;card.paladin_blade_duration.title;Lasting Blades;Espadas Duradouras;
+Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;+{0} de Duração das Espadas Giratórias;
+Content;card.paladin_blade_speed.title;Whirling Steel;Aço Rodopiante;
+Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;+{0} de Velocidade das Espadas Giratórias;
+Content;card.paladin_blades.title;Blade Choir;Coro de Espadas;
+Content;card.paladin_blades.desc;Double the Orbiting Blades;Dobra as Espadas Giratórias;
+Content;card.paladin_bubble_size.title;Greater Aegis;Égide Maior;
+Content;card.paladin_bubble_size.desc;+{0} Bubble Size;+{0} de Tamanho da Bolha;
+Content;card.paladin_cooldown.title;Quick Throw;Arremesso Rápido;
+Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;-{0} de Cooldown do Arremesso de Martelo;
+Content;card.paladin_hammer_area.title;Heavy Impact;Impacto Pesado;
+Content;card.paladin_hammer_area.desc;+{0} Hammer Explosion Size;+{0} de Tamanho da Explosão do Martelo;
+Content;card.paladin_hammer_speed.title;Swift Hammer;Martelo Veloz;
+Content;card.paladin_hammer_speed.desc;+{0} Hammer Speed;+{0} de Velocidade do Martelo;
+Content;card.paladin_hammers.title;Hammer Storm;Chuva de Martelos;
+Content;card.paladin_hammers.desc;+{0} Hammer;+{0} Martelo;
+Content;card.paladin_judgment_stun.title;Heavy Verdict;Veredito Pesado;
+Content;card.paladin_judgment_stun.desc;+{0}s Stun from your attacks;+{0}s de Atordoamento dos seus ataques;
+Content;card.paladin_ult_cost_aegis.title;Aegis Hymn;Hino da Égide;
+Content;card.paladin_ult_cost_aegis.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
+Content;card.paladin_ult_cost_judgment.title;Verdict Hymn;Hino do Veredito;
+Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;

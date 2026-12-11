@@ -555,7 +555,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804675
-    m_Localized: When a shield breaks, it turns into Ultimate energy
+    m_Localized: When your bubble breaks, gain 20% Ultimate energy
     m_Metadata:
       m_Items: []
   - m_Id: 971804676
@@ -2417,6 +2417,198 @@ MonoBehaviour:
   - m_Id: 1584363119349774
     m_Localized: Summons swords that orbit around you, hitting and stunning every
       enemy they touch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059251515392
+    m_Localized: Badlands Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875520
+    m_Localized: '+50% Hammer Throw damage
+
+      -40% Hammer Throw cooldown
+
+      +2
+      Hammers'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875521
+    m_Localized: Badlands Bulwark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875522
+    m_Localized: '-40% Shield Bash cooldown
+
+      +1s Shield Bash stun'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875523
+    m_Localized: Badlands Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875524
+    m_Localized: '+50% Orbiting Blades damage
+
+      -40% Ultimate energy cost
+
+      +30%
+      Orbiting Blades duration'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875525
+    m_Localized: Badlands Verdict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875526
+    m_Localized: '+50% Hammer Throw damage
+
+      -40% Hammer Throw cooldown
+
+      +1s
+      Stun from your attacks'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875527
+    m_Localized: Badlands Rebuke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875528
+    m_Localized: '-40% Shield Bash cooldown
+
+      +1s Shield Bash stun'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875529
+    m_Localized: Badlands Tribunal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875530
+    m_Localized: '+50% Orbiting Blades damage
+
+      -40% Ultimate energy cost
+
+      +30%
+      Orbiting Blades speed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069824
+    m_Localized: Shield Drill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069825
+    m_Localized: -{0} Shield Bash Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069826
+    m_Localized: Heavy Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069827
+    m_Localized: +{0} Shield Bash Knockback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069828
+    m_Localized: Ringing Blow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069829
+    m_Localized: +{0}s Shield Bash Stun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069830
+    m_Localized: Sharpened Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069831
+    m_Localized: +{0} Orbiting Blades Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069832
+    m_Localized: Lasting Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069833
+    m_Localized: +{0} Orbiting Blades Duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069834
+    m_Localized: Whirling Steel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069835
+    m_Localized: +{0} Orbiting Blades Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069836
+    m_Localized: Blade Choir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069837
+    m_Localized: Double the Orbiting Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069838
+    m_Localized: Greater Aegis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069839
+    m_Localized: +{0} Bubble Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069840
+    m_Localized: Quick Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069841
+    m_Localized: -{0} Hammer Throw Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069842
+    m_Localized: Heavy Impact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069843
+    m_Localized: +{0} Hammer Explosion Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069844
+    m_Localized: Swift Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069845
+    m_Localized: +{0} Hammer Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069846
+    m_Localized: Hammer Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069847
+    m_Localized: +{0} Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069848
+    m_Localized: Heavy Verdict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069849
+    m_Localized: +{0}s Stun from your attacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069850
+    m_Localized: Aegis Hymn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069851
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069852
+    m_Localized: Verdict Hymn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069853
+    m_Localized: -{0} Ultimate Energy Cost
     m_Metadata:
       m_Items: []
   references:

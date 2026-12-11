@@ -15,13 +15,20 @@ MonoBehaviour:
   id: stat_shield_battery
   kind: 2
   title: Shield Battery
-  description: When a shield breaks, it turns into Ultimate energy
+  description: When your bubble breaks, gain 20% Ultimate energy
   icon: {fileID: 1660003425, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 60
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 32
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 
