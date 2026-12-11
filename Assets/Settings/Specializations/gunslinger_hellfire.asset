@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: gunslinger_hellfire
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: gunslinger_hellfire
+  heroId: Gunslinger
+  slot: 1
+  displayName: Hellfire
+  description: Shoot a fan of burning pellets at close range that sets the ground
+    on fire.
+  icon: {fileID: -4319964538140293128, guid: 203e2dc91b0a1194e89cc89b03555470, type: 3}
+  tags: 3
+  skillNames:
+  - Hellfire Spread
+  - Blast Recoil
+  - Ring of Fire
+  skillDescriptions:
+  - Fires a fan of burning pellets at close range. Where they land, the ground catches
+    fire.
+  - Fires a burst of burning pellets and knocks you back.
+  - Spins around firing burning fans in every direction.

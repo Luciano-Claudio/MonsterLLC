@@ -117,6 +117,17 @@ public class Gunslinger : HeroController
     }
 #endif
 
+    // Ativação (2026-12-11): Deadeye = rifle (bala que atravessa, crítico); Hellfire = escopeta de fogo (leque).
+    // Só ApplySpecialization muda isto (domain reload OFF: a spec de um run não vaza para o próximo).
+    private bool isDeadeye = true;
+    public bool IsDeadeye => isDeadeye;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec == null) return;
+        isDeadeye = GunslingerRules.DeadeyeFor(spec.id) ?? isDeadeye;
+    }
+
     protected override void Awake()
     {
         base.Awake();

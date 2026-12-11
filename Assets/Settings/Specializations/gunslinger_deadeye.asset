@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: gunslinger_deadeye
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: gunslinger_deadeye
+  heroId: Gunslinger
+  slot: 0
+  displayName: Deadeye
+  description: Your bullets pierce through enemies and crit more often.
+  icon: {fileID: -7008412969330441016, guid: 3922e90d20cda49409987af8834ebae2, type: 3}
+  tags: 2
+  skillNames:
+  - Piercing Shot
+  - Charged Shot
+  - Dead Eye
+  skillDescriptions:
+  - Fires fast bullets that pierce through enemies.
+  - Fires one huge shot that pierces everything in a line and knocks you back.
+  - Fires shots that never miss the nearest enemy. Every shot is a critical hit.

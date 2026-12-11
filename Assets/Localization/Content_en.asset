@@ -1119,8 +1119,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: 'Passive: all monsters drop double loot. Fires bursts of hitscan
-      shots, and the Ultimate homes in on the nearest enemy.'
+    m_Localized: 'Passive: all monsters drop double loot. Fires fast bullets: a piercing
+      rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes
+      a barrage of shots.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -2617,6 +2618,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1587387304808448
     m_Localized: +1 Hammer per level (up to +5).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412821364736
+    m_Localized: Deadeye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919168
+    m_Localized: Your bullets pierce through enemies and crit more often.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919169
+    m_Localized: Piercing Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919170
+    m_Localized: Fires fast bullets that pierce through enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919171
+    m_Localized: Charged Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919172
+    m_Localized: Fires one huge shot that pierces everything in a line and knocks
+      you back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919173
+    m_Localized: Dead Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919174
+    m_Localized: Fires shots that never miss the nearest enemy. Every shot is a critical
+      hit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919175
+    m_Localized: Hellfire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919176
+    m_Localized: Shoot a fan of burning pellets at close range that sets the ground
+      on fire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919177
+    m_Localized: Hellfire Spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919178
+    m_Localized: Fires a fan of burning pellets at close range. Where they land,
+      the ground catches fire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919179
+    m_Localized: Blast Recoil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919180
+    m_Localized: Fires a burst of burning pellets and knocks you back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919181
+    m_Localized: Ring of Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919182
+    m_Localized: Spins around firing burning fans in every direction.
     m_Metadata:
       m_Items: []
   references:
