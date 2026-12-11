@@ -150,7 +150,7 @@ public class Cleric : HeroController
     }
 
     // Cartas (2026-12-11): +1 projétil (cartas + item Fé da loja), alcance de mira = Área do primário.
-    private int ProjectileCount => ClericRules.ProjectileCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), 0)
+    private int ProjectileCount => ClericRules.ProjectileCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.ClericFaithLevel)
         + (projectileCount - 1);
     private float AttackRadius => attackRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
     private float FireSeconds => ClericRules.FireSeconds + Cards.Sum(CardAbility.Primary, CardStat.FireDuration);

@@ -90,6 +90,14 @@ public class PermanentBonusesTests
     }
 
     [Test]
+    public void Cleric_faith_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.ClericFaith, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.ClericFaith, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.ClericFaithLevel);
+    }
+
+    [Test]
     public void Druid_nature_level()
     {
         PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },

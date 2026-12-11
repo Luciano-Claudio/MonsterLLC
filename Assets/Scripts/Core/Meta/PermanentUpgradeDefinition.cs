@@ -8,6 +8,7 @@ public enum PermanentStat
     Luck, Curse, Revival, Reroll, Size, Multishot, FlameArea,
     DruidNature, // Druid: Floresta +1 vinha/nível, Feral +5% de tamanho/nível (só a forma escolhida)
     RogueExplosives, // Rogue: Bombardier +1 bomba/nível, Bloodletter +10% de área do pulso/nível
+    ClericFaith, // Cleric: +1 projétil/nível nas 2 specs (Fé, 2026-12-11)
 }
 
 // 1 melhoria comprável no menu. buttonName = nome do botão no Stats_Painel (o código acha o botão por ele).

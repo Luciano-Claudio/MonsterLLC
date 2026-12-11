@@ -116,7 +116,23 @@ MonoBehaviour:
   - heroKey: Cleric
     heroImage: {fileID: 7637615438592495110, guid: e7f51652705960f45ad2595922cbc7ee, type: 3}
     confirmIcon: {fileID: -799207053, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
-    upgrades: []
+    upgrades:
+    - {fileID: 11400000, guid: 812586d5c00cd8142971d81bc3e13c48, type: 2}
+    - {fileID: 11400000, guid: 12b13ac7a05546747bfcfe228c4ac474, type: 2}
+    - {fileID: 11400000, guid: e07d853d9e2fb67468c1e8b3593d657c, type: 2}
+    - {fileID: 11400000, guid: 99975ae3e7c75254d9495b90ecdb88af, type: 2}
+    - {fileID: 11400000, guid: 0566a0cab3117414ca4d4cb299c2a351, type: 2}
+    - {fileID: 11400000, guid: f1fe79a4d511a2a49af5a2c7915f9cf7, type: 2}
+    - {fileID: 11400000, guid: 1fe723c4d4fcf5d4486f84fe42572f8f, type: 2}
+    - {fileID: 11400000, guid: dcb5ca3abc217f94ebb79af25504ca8c, type: 2}
+    - {fileID: 11400000, guid: 242414e4eb38db24fa864addbfa51389, type: 2}
+    - {fileID: 11400000, guid: f680537cda2174445a8cce725440cb1d, type: 2}
+    - {fileID: 11400000, guid: acf9dfa0c526586419a6c4000ee105ea, type: 2}
+    - {fileID: 11400000, guid: 0f4834ccc9a2c3947a10795ebdeac5a8, type: 2}
+    - {fileID: 11400000, guid: 874e03261b8a57e49843d2a70d3b89c5, type: 2}
+    - {fileID: 11400000, guid: e5df8870f6cf2dd4ba0f986448a0ef4f, type: 2}
+    - {fileID: 11400000, guid: b1b57868bc110164a801f09d7b4d70a5, type: 2}
+    - {fileID: 11400000, guid: 99c24f9142364b847aa3bec36f0c7847, type: 2}
   - heroKey: Paladin
     heroImage: {fileID: -8717662422559749900, guid: f691a623528cbbc43880566b799edd78, type: 3}
     confirmIcon: {fileID: -1437927119, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
