@@ -177,7 +177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 921473027
-    m_Localized: 'Your arrows and knives are {0} bigger, making them easier to land
+    m_Localized: 'Your projectiles are {0} bigger, making them easier to land
 
       +{1}
       max HP'
@@ -221,8 +221,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667331
-    m_Localized: 'Your arrows and knives chase the nearest enemy (+1 search range
-      per level). After a kill, they chase another one
+    m_Localized: 'Your projectiles chase the nearest enemy (+1 search range per level).
+      After a kill, they chase another one
 
       +{1} max HP'
     m_Metadata:
@@ -275,8 +275,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861639
-    m_Localized: 'Arrow and knife hits have {0} chance to split into 2 side shards,
-      each with 40% of the damage
+    m_Localized: 'Projectile hits have {0} chance to split into 2 side shards, each
+      with 40% of the damage
 
       +{1} max HP'
     m_Metadata:
@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250245
-    m_Localized: 'Your arrows and knives fly {0} faster and reach {0} farther
+    m_Localized: 'Your projectiles fly {0} faster and reach {0} farther
 
       +{1}
       max HP'
@@ -537,8 +537,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610375
-    m_Localized: Your arrows and knives bounce once to another nearby enemy, dealing
-      60% damage
+    m_Localized: Your projectiles bounce once to another nearby enemy, dealing 60%
+      damage
     m_Metadata:
       m_Items: []
   - m_Id: 971804672
@@ -1590,7 +1590,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: Your arrows, knives and vines pull nearby enemies toward them like
+    m_Localized: Your projectiles and vines pull nearby enemies toward them like
       a magnet (radius and strength grow each level). Bosses are not pulled / +{1}
       max HP
     m_Metadata:

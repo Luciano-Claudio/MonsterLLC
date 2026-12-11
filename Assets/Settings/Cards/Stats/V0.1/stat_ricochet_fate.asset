@@ -15,14 +15,21 @@ MonoBehaviour:
   id: stat_ricochet_fate
   kind: 2
   title: Ricochet Fate
-  description: Your arrows and knives bounce once to another nearby enemy, dealing
-    60% damage
+  description: Your projectiles bounce once to another nearby enemy, dealing 60%
+    damage
   icon: {fileID: 146269847, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 63
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 6
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

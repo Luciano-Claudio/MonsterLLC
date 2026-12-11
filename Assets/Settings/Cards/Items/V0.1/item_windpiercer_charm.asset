@@ -15,19 +15,21 @@ MonoBehaviour:
   id: item_windpiercer_charm
   kind: 0
   title: Windpiercer Charm
-  description: 'Your arrows and knives fly {0} faster and reach {0} farther
+  description: 'Your projectiles fly {0} faster and reach {0} farther
 
-    +{1}
-    max HP'
+    +{1} max
+    HP'
   icon: {fileID: -1869467323, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
   stat: 38
   valuePerLevel: 0.1
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 2
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

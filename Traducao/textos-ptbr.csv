@@ -348,8 +348,8 @@ Content;card.item_gravebound_plate.desc;"+{0} damage reduction for each enemy cl
 +{1} max HP";"+{0} de redução de dano para cada inimigo perto de você (até 10 inimigos)
 +{1} de HP máximo";
 Content;card.item_gravity_core.title;Gravity Core;Núcleo Gravitacional;
-Content;card.item_gravity_core.desc;"Your arrows and knives are {0} bigger, making them easier to land
-+{1} max HP";"Suas flechas e facas ficam {0} maiores e acertam com mais facilidade
+Content;card.item_gravity_core.desc;"Your projectiles are {0} bigger, making them easier to land
++{1} max HP";"Seus projéteis ficam {0} maiores e acertam com mais facilidade
 +{1} de HP máximo";
 Content;card.item_last_ember.title;Last Ember;Última Brasa;
 Content;card.item_last_ember.desc;"Once every 2 minutes, a killing blow leaves you alive with {0} of your max HP and 2s of invulnerability
@@ -364,8 +364,8 @@ Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time
 +{1} max HP";"Quando um inimigo morre com sangramento, queimadura ou veneno, tem {0} de chance de passar o efeito para até 2 inimigos próximos
 +{1} de HP máximo";
 Content;card.item_predators_eye.title;Predator's Eye;Olho do Predador;
-Content;card.item_predators_eye.desc;"Your arrows and knives chase the nearest enemy (+1 search range per level). After a kill, they chase another one
-+{1} max HP";"Suas flechas e facas perseguem o inimigo mais próximo (+1 de alcance de busca por nível). Se matarem, vão atrás do próximo
+Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
++{1} max HP";"Seus projéteis perseguem o inimigo mais próximo (+1 de alcance de busca por nível). Se matarem, vão atrás do próximo
 +{1} de HP máximo";
 Content;card.item_primal_bond.title;Primal Bond;Vínculo Primal;
 Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and +5% size
@@ -384,8 +384,8 @@ Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strik
 +{1} max HP";"Críticos têm {0} de chance de acertar o inimigo de novo com 50% do dano crítico
 +{1} de HP máximo";
 Content;card.item_shattered_prism.title;Shattered Prism;Prisma Estilhaçado;
-Content;card.item_shattered_prism.desc;"Arrow and knife hits have {0} chance to split into 2 side shards, each with 40% of the damage
-+{1} max HP";"Ao acertar, flechas e facas têm {0} de chance de se partir em 2 estilhaços laterais, cada um com 40% do dano
+Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
++{1} max HP";"Ao acertar, projéteis têm {0} de chance de se partir em 2 estilhaços laterais, cada um com 40% do dano
 +{1} de HP máximo";
 Content;card.item_soul_furnace.title;Soul Furnace;Fornalha de Almas;
 Content;card.item_soul_furnace.desc;"Kills give {0} more Ultimate energy
@@ -408,8 +408,8 @@ Content;card.item_wellspring_chalice.desc;"Using Shift heals {0} of your max HP 
 +{1} max HP";"Usar o Shift recupera {0} do HP máximo (uma vez a cada 10s)
 +{1} de HP máximo";
 Content;card.item_windpiercer_charm.title;Windpiercer Charm;Amuleto Corta-Vento;
-Content;card.item_windpiercer_charm.desc;"Your arrows and knives fly {0} faster and reach {0} farther
-+{1} max HP";"Suas flechas e facas voam {0} mais rápido e vão {0} mais longe
+Content;card.item_windpiercer_charm.desc;"Your projectiles fly {0} faster and reach {0} farther
++{1} max HP";"Seus projéteis voam {0} mais rápido e vão {0} mais longe
 +{1} de HP máximo";
 Content;card.item_withering_eye.title;Withering Eye;Olho Definhador;
 Content;card.item_withering_eye.desc;"Direct attacks deal +{0} damage to enemies suffering a damage-over-time effect (Bleed, Burn, Poison)
@@ -456,7 +456,7 @@ Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your S
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Impulso Incansável;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area";"Depois de 2s andando sem parar, seu próximo ataque primário causa +50% de dano com +30% de área";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Destino do Ricochete;
-Content;card.stat_ricochet_fate.desc;"Your arrows and knives bounce once to another nearby enemy, dealing 60% damage";"Suas flechas e facas ricocheteiam uma vez em outro inimigo próximo, causando 60% do dano";
+Content;card.stat_ricochet_fate.desc;"Your projectiles bounce once to another nearby enemy, dealing 60% damage";"Seus projéteis ricocheteiam uma vez em outro inimigo próximo, causando 60% do dano";
 Content;card.stat_scars_of_battle.title;Scars of Battle;Cicatrizes de Batalha;
 Content;card.stat_scars_of_battle.desc;Each time an enemy hits you: +3% damage reduction for 4s. Stacks up to 5 times;Cada vez que um inimigo te acerta: +3% de redução de dano por 4s. Acumula até 5 vezes;
 Content;card.stat_shield_battery.title;Shield Battery;Bateria de Escudo;
@@ -760,7 +760,7 @@ Content;card.stat_brute_mass.desc;Every 5% max HP above your starting HP gives +
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arma Desperta;
 Content;card.barbarian_awakened_weapon.desc;"+{0} Awakened Weapon: your sword floats beside you and fights on its own (40% damage, same Bleed/Ground Crack)";"+{0} Arma Desperta: sua espada flutua ao seu lado e luta sozinha (40% do dano, mesmo Sangramento/Rachadura)";
 Content;card.item_lodestone.title;Lodestone;Magnetita;
-Content;card.item_lodestone.desc;"Your arrows, knives and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled / +{1} max HP";"Suas flechas, facas e vinhas puxam os inimigos próximos como um ímã (o raio e a força crescem a cada nível). Chefes não são puxados / +{1} de vida máx.";
+Content;card.item_lodestone.desc;Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled / +{1} max HP;Seus projéteis e vinhas puxam os inimigos próximos como um ímã (o raio e a força crescem a cada nível). Chefes não são puxados / +{1} de vida máx.;
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ultimate Automática;
 Content;card.item_auto_ultimate.desc;Casts your Ultimate for free every {0}s / +{1} max HP;Solta a Ultimate de graça a cada {0}s / +{1} de vida máx.;
 Content;card.item_ultimate_fan.title;Ultimate Fan;Ultimate em Leque;

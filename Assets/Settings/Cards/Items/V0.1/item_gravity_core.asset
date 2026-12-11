@@ -15,7 +15,7 @@ MonoBehaviour:
   id: item_gravity_core
   kind: 0
   title: Gravity Core
-  description: 'Your arrows and knives are {0} bigger, making them easier to land
+  description: 'Your projectiles are {0} bigger, making them easier to land
 
     +{1}
     max HP'
@@ -24,10 +24,12 @@ MonoBehaviour:
   stat: 37
   valuePerLevel: 0.15
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 2
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
