@@ -60,4 +60,14 @@ public class HealthBarPixelRulesTests
         Assert.AreEqual(0.025f, HealthBarPixelRules.UndoGrowth(s, 2f).x, 1e-6f);
         Assert.AreEqual(s, HealthBarPixelRules.UndoGrowth(s, 0f)); // escala inválida: não mexe
     }
+
+    // Pedido do usuário (2026-12-11): boss, herói ou monstro morreu = a barra fica inativa (some de vez).
+    [Test]
+    public void Bar_stays_active_only_while_alive()
+    {
+        Assert.IsTrue(HealthBarPixelRules.StaysActive(1f));
+        Assert.IsTrue(HealthBarPixelRules.StaysActive(0.01f));
+        Assert.IsFalse(HealthBarPixelRules.StaysActive(0f));
+        Assert.IsFalse(HealthBarPixelRules.StaysActive(-5f));
+    }
 }

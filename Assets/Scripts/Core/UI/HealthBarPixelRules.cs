@@ -24,6 +24,9 @@ public static class HealthBarPixelRules
     // Barra filha do herói: quando ele cresce (cartas), divide a escala do prefab pra barra manter o tamanho.
     public static Vector3 UndoGrowth(Vector3 prefabScale, float grow) => grow > 0f ? prefabScale / grow : prefabScale;
 
+    // 2026-12-11 (usuário): boss, herói ou monstro morreu = a barra fica inativa (some de vez).
+    public static bool StaysActive(float currentHealth) => !HealthSystem.IsDead(currentHealth);
+
     public static float Snap(float value, float origin, float step) =>
         step > 0f ? origin + Mathf.Round((value - origin) / step) * step : value;
 }

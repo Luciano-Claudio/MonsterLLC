@@ -67,7 +67,8 @@ public class MonsterHealthBarUI : MonoBehaviour
         if (hero != null) { GameEvents.OnHealthChanged += UpdateHealth; return; }
         if (enemy == null) return;
         enemy.OnHealthChanged += UpdateHealth;
-        UpdateHealth(enemy.stats.health, enemy.stats.maxHealth);
+        // Desativar durante a ativação do pai dá erro no Unity: aqui só desenha quem está vivo.
+        if (HealthBarPixelRules.StaysActive(enemy.stats.health)) UpdateHealth(enemy.stats.health, enemy.stats.maxHealth);
     }
 
     // Herói: o máximo REAL (loja/cartas) só existe depois do Start dele — mesmo cuidado do PlayerHealthBarUI.
@@ -123,12 +124,13 @@ public class MonsterHealthBarUI : MonoBehaviour
 
     private void UpdateHealth(float current, float max)
     {
-        bool isDead = current <= 0f;
+        // 2026-12-11 (usuário): morreu (boss, herói ou monstro) = a barra fica inativa de vez. Seguro: o monstro é
+        // destruído no fim da morte e o herói renasce como objeto novo, então ninguém precisa religar a barra.
+        if (!HealthBarPixelRules.StaysActive(current)) { gameObject.SetActive(false); return; }
         float fillAmount = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-        if (SpriteMode) { UpdateSprites(!isDead, fillAmount); return; }
+        if (SpriteMode) { UpdateSprites(true, fillAmount); return; }
 
-        visibility.alpha = isDead ? 0f : 1f;
-        if (isDead) return;
+        visibility.alpha = 1f;
         HealthBarVisuals.Apply(healthBar, headBar, fillAmount, healthBarContentLeftFraction, healthBarContentRightFraction);
     }
 
