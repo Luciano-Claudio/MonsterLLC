@@ -137,7 +137,7 @@ public class Gunslinger : HeroController
     private float BulletRange => GunslingerRules.Range(isDeadeye, hitscanMaxRange * Cards.GetOwn(CardAbility.Primary, CardStat.Range));
     private float BulletSpeed => bulletSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
     private int PrimaryVolleys => GunslingerRules.Volleys(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBulletLevel);
-    private static int ShopBulletLevel => 0; // loja "Balas" (Task 5)
+    private static int ShopBulletLevel => PermanentBonuses.GunslingerBulletLevel; // loja "Balas"
     private float PatchSecondsNow => GunslingerRules.PatchSeconds + Cards.Sum(CardAbility.Primary, CardStat.PatchDuration);
     private const float PatchScaleFactor = 0.5f; // 🔢 pocinha = metade da poça do Rastro de Chamas (são 5 por leque)
     private const float ChargedShotScale = 2f;   // 🔢 tiro carregado do Deadeye

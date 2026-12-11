@@ -106,6 +106,14 @@ public class PermanentBonusesTests
     }
 
     [Test]
+    public void Gunslinger_bullet_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.GunslingerBullets, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.GunslingerBullets, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.GunslingerBulletLevel);
+    }
+
+    [Test]
     public void Druid_nature_level()
     {
         PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },
