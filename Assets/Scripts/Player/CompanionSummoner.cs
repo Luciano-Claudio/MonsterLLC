@@ -51,6 +51,28 @@ public class CompanionSummoner : MonoBehaviour
         clone.InitClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded });
     }
 
+    // Ultimate por clone (2026-12-11): clone parado que faz a Ultimate do herói e some. Mesmo prefab do clone da carta
+    // (Druid urso = clonePrefabFeral). false = sem prefab (o herói faz a Ultimate do jeito antigo).
+    public bool SpawnUltimateClone(Vector2 position, Vector2 aim, EnemyController target)
+    {
+        if (hero == null) return false;
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier)) && clonePrefabFeral != null;
+        var prefab = feral ? clonePrefabFeral : clonePrefab;
+        if (prefab == null) return false;
+        var obj = Instantiate(prefab, position, Quaternion.identity, HeroController.HerosContainer);
+        var pet = obj.GetComponent<PetController>();
+        if (pet == null) { Destroy(obj); return false; }
+        pet.StatSourceId = StatSource.Skill(2); // resumo da run: é a Ultimate do herói
+        pet.Initialize(transform, transform, Mathf.Abs(transform.localScale.x), 1f);
+        pet.InitUltimateClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded }, aim, target, hero.UltimateAnimSpeed);
+        Sfx.Play(SoundId.PetVanish); // "puf" da fumaça (provisório)
+        clones.RemoveAll(c => c == null);
+        clones.Add(pet);
+        return true;
+    }
+
+    public bool HasUltimateClonePrefab => clonePrefab != null;
+
     // Morte do herói (2026-12-10, usuário): o clone some na hora (animação de sumir), não fica lutando sozinho.
     public void DespawnClones()
     {

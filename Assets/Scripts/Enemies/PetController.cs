@@ -57,6 +57,41 @@ public class PetController : MonoBehaviour
     public string StatSourceId = StatSource.Pet; // resumo da run: Arma Desperta troca pela carta
     public Collider2D HitboxForFacing => GetHitboxForFacing();
 
+    // Ultimate por clone (2026-12-11, docs/superpowers/specs/2026-12-11-ultimate-por-clone-design.md): clone parado que
+    // nasce, faz a Ultimate do herói UMA vez e some. Sem IA, sem cartas do clone, e o acerto é do herói (sem
+    // CloneSource.Enter): conta como Ultimate no resumo, energia e abates vão para o herói.
+    public bool IsUltimateClone => ultimateOnly;
+    private bool ultimateOnly, ultimateTriggered;
+    private float ultimateElapsed;
+
+    public void InitUltimateClone(CloneSource source, Vector2 aim, EnemyController target, float animSpeed)
+    {
+        Source = source;
+        source.Body = this;
+        source.IsAlive = () => this != null && !isDead;
+        ultimateOnly = true;
+        attackTarget = target;
+        if (aim.sqrMagnitude > 0.0001f) facing = aim.normalized;
+        if (animator != null)
+        {
+            animator.SetFloat("DirX", facing.x);
+            animator.SetFloat("DirY", facing.y);
+            if (hasActionSpeedMultiplierParam) animator.SetFloat("ActionSpeedMultiplier", animSpeed);
+        }
+    }
+
+    // Espera a fumaça de aparecer (Summon) acabar, toca a Ultimate 1 vez; some no fim dela ou no Timeout.
+    private void TickUltimateClone()
+    {
+        ultimateElapsed += Time.deltaTime;
+        if (ultimateElapsed > UltimateCloneRules.Timeout) { Disappear(); return; }
+        if (ultimateTriggered || animator == null || AnimatorStateCheck.IsInState(animator, "Summon")) return;
+        ultimateTriggered = true;
+        isAttacking = true;
+        attackHitFired = false;
+        animator.SetTrigger("UltimateTrigger");
+    }
+
     public void InitClone(CloneSource source)
     {
         Source = source;
@@ -260,6 +295,8 @@ public class PetController : MonoBehaviour
             temporaryDamageBonusRemaining -= Time.deltaTime;
             if (temporaryDamageBonusRemaining <= 0f) temporaryDamageBonusMultiplier = 1f;
         }
+
+        if (ultimateOnly) { TickUltimateClone(); return; }
 
         lifeElapsed += Time.deltaTime;
         if (CompanionRules.Expired(Lifetime, lifeElapsed)) { Disappear(); return; }
@@ -467,6 +504,12 @@ public class PetController : MonoBehaviour
     {
         if (attackHitFired || Source == null) return;
         attackHitFired = true;
+        if (ultimateOnly)
+        {
+            // Ultimate do herói saindo do clone: fonte nula = acerto do herói (resumo "skill:2", energia, abates).
+            if (ownerHero is ICloneHero ultHero) ultHero.CloneUltimate(Source, this, attackTarget != null && !attackTarget.IsDead ? attackTarget : null);
+            return;
+        }
         Source.Energy = 0f;
         if (ownerHero != null) Source.LockoutRemaining = ownerHero.UltimateEnergyLockoutSeconds;
         if (ownerHero is ICloneHero cloneHero)
@@ -476,6 +519,7 @@ public class PetController : MonoBehaviour
     // Animation Event, fim do clipe de ataque.
     public void AnimationAttackEndEvent()
     {
+        if (ultimateOnly) { Disappear(); return; } // Ultimate por clone: acabou a Ultimate, some
         isAttacking = false;
         // Clone: como no herói, a recarga do primário só começa a contar quando o golpe termina (senão a animação
         // "comia" a recarga e o clone atacava bem mais rápido que o herói).

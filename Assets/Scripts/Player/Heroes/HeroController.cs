@@ -835,6 +835,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // (ActionSpeedMultiplier) pros estados Attack/Attack_Walk/Shift/Ultimate; cada ação ajusta o
     // valor dela no instante em que começa. O Primário nunca tem carta de velocidade (decisão do
     // usuário: ele já anda atacando) — volta pro valor base.
+    // Ultimate por clone (2026-12-11): velocidade da animação da Ultimate, aplicada no clone.
+    public float UltimateAnimSpeed => AbilityAnimSpeedFactor(CardAbility.Ultimate);
+
     public static float AbilityAnimSpeedFactor(CardAbility ability)
         => ability == CardAbility.Shift || ability == CardAbility.Ultimate ? Cards.Get(ability, CardStat.AnimSpeed) : 1f;
 

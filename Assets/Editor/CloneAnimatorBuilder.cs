@@ -116,6 +116,8 @@ public static class CloneAnimatorBuilder
         if (ultPrefix != null)
         {
             var ult = sm.AddState("Ultimate"); ult.motion = Tree(ctrl, "ult_", clips);
+            // Ultimate por clone (2026-12-11): a carta de velocidade da Ultimate acelera o clone também.
+            ult.speedParameterActive = true; ult.speedParameter = "ActionSpeedMultiplier";
             Exit(ult, idle);
             var u = sm.AddAnyStateTransition(ult); u.duration = 0f; u.AddCondition(AnimatorConditionMode.If, 0, "UltimateTrigger");
         }
