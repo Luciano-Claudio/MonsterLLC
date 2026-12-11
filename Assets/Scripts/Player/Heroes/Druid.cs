@@ -6,7 +6,7 @@ public class Druid : HeroController, ICloneHero
     // ---------- Ataque primário — vinhas (GDD Seção 17.4) ----------
     [Header("Ataque primário — vinhas")]
     [SerializeField] private GameObject vinePrefab;
-    [SerializeField] private int vineCount = 2; // 🔢 (×10 2026-12-10: começa com 2) teto 15, +1 por tier de arma — mesmo padrão placeholder do arrowCount do Ranger (Sprint 17/18), hook de Tier real ainda não existe
+    [SerializeField] private int vineCount = 1; // 🔢 teto 15, +1 por tier de arma — mesmo padrão placeholder do arrowCount do Ranger (Sprint 17/18), hook de Tier real ainda não existe
     [SerializeField] private float vineSearchRadius = 15f; // 🔢 ajustável
     [SerializeField] private LayerMask enemyLayerMask; // configurar no Inspector = layer dos monstros
     // Controlador decide TUDO sobre a vinha e repassa pro prefab em cada Launch() — ver

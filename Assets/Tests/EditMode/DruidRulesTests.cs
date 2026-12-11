@@ -6,20 +6,20 @@ public class DruidRulesTests
     [Test]
     public void Vines_base_only()
     {
-        Assert.AreEqual(2, DruidRules.VineCount(baseCount: 2, cardProjectiles: 0f, permanentLevel: 0, feral: false));
+        Assert.AreEqual(1, DruidRules.VineCount(baseCount: 1, cardProjectiles: 0f, permanentLevel: 0, feral: false));
     }
 
     [Test]
-    public void Vines_add_two_per_card_level_and_one_per_shop_level_in_forest()
+    public void Vines_add_one_per_card_level_and_one_per_shop_level_in_forest()
     {
-        // Balanceamento ×10 (2026-12-10): cada nível de carta de vinha dá +2 vinhas; a loja continua +1.
-        Assert.AreEqual(9, DruidRules.VineCount(2, 2f, 3, feral: false));
+        // 2026-12-11 (usuário): +2 por carta deixou o Druid roubado — volta a +1 por carta (o veneno já ajuda).
+        Assert.AreEqual(6, DruidRules.VineCount(1, 2f, 3, feral: false));
     }
 
     [Test]
     public void Shop_level_gives_no_vines_in_feral()
     {
-        Assert.AreEqual(6, DruidRules.VineCount(2, 2f, 3, feral: true));
+        Assert.AreEqual(3, DruidRules.VineCount(1, 2f, 3, feral: true));
     }
 
     [Test]

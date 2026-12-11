@@ -52,9 +52,9 @@ public class HeroBaseStatsTests
     }
 
     [Test]
-    public void Druid_starts_with_two_vines()
+    public void Druid_starts_with_one_vine()
     {
-        Assert.AreEqual(2, HeroObject("Druid/Druid").FindProperty("vineCount").intValue);
+        Assert.AreEqual(1, HeroObject("Druid/Druid").FindProperty("vineCount").intValue);
     }
 
     // O HeroController mora no Assembly-CSharp (fora do alcance deste asmdef): acha o componente pelo campo.

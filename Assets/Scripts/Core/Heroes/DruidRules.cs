@@ -8,11 +8,8 @@ public static class DruidRules
     public const float SizePerLevel = 0.05f; // 🔢
 
     // Vinhas por ataque: base + cartas (ProjectileCount, arredondado) + loja (só na Floresta).
-    // Balanceamento ×10 (2026-12-10): o ataque do Druid é quase alvo único, então cada nível de carta de
-    // vinha vale 2 vinhas (o prefab começa com 2). A loja "Natureza" continua +1 por nível.
-    public const int CardVinesPerLevel = 2;
     public static int VineCount(int baseCount, float cardProjectiles, int permanentLevel, bool feral) =>
-        baseCount + CardVinesPerLevel * UnityEngine.Mathf.RoundToInt(cardProjectiles) + (feral ? 0 : UnityEngine.Mathf.Max(0, permanentLevel));
+        baseCount + UnityEngine.Mathf.RoundToInt(cardProjectiles) + (feral ? 0 : UnityEngine.Mathf.Max(0, permanentLevel));
 
     // Escala do urso: base × cartas de tamanho × loja (só no Feral). Os fatores multiplicam, nenhum sobrescreve.
     public static float ElkScale(float baseScale, float cardSizeFactor, int permanentLevel, bool feral) =>
