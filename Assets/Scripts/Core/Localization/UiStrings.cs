@@ -88,7 +88,7 @@ public static class UiStrings
     public static readonly LocString KindUpgrade = new("txt.upgrade", "Upgrade");
 
     // HUD
-    public static readonly LocString XpLevel = new("ui.xp.level", "Lv {0}");
+    public static readonly LocString XpLevel = new("ui.xp.level", "LVL: {0}");
     public static readonly LocString XpMax = new("ui.xp.max", "MAX");
     public static readonly LocString ToggleOn = new("ui.toggle.on", "On");
     public static readonly LocString ToggleOff = new("ui.toggle.off", "Off");
