@@ -193,6 +193,8 @@ public class ControlsSettingsUI : MonoBehaviour
             .WithControlsExcluding("<Gamepad>/rightStick")
             .WithControlsExcluding("<Gamepad>/rightStick/*")
             .OnMatchWaitForAnother(0.05f);
+        // Setinhas são fixas no movimento (ControlRules.LockedKeys): apertar uma durante a captura é ignorado.
+        foreach (var locked in ControlRules.LockedKeys) op.WithControlsExcluding(locked);
         if (keyboard) op.WithControlsHavingToMatchPath("<Keyboard>").WithControlsHavingToMatchPath("<Mouse>");
         else op.WithControlsHavingToMatchPath("<Gamepad>");
 

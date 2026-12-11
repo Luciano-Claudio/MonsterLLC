@@ -61,4 +61,18 @@ public class ControlRulesTests
         var dir = TwinStickAim.Resolve(new Vector2(0.5f, 0.5f), Vector2.zero, 0.25f, Vector2.left);
         Assert.AreEqual(1f, dir.magnitude, 1e-4f);
     }
+
+    // Setinhas (2026-12-11, pedido do usuário): sempre movem o herói, junto com o WASD; não podem ir para outra ação.
+    [Test]
+    public void Arrow_keys_are_locked()
+    {
+        Assert.IsTrue(ControlRules.IsLockedKey("<Keyboard>/upArrow"));
+        Assert.IsTrue(ControlRules.IsLockedKey("<Keyboard>/leftArrow"));
+        Assert.IsTrue(ControlRules.IsLockedKey("<Keyboard>/downArrow"));
+        Assert.IsTrue(ControlRules.IsLockedKey("<Keyboard>/rightArrow"));
+        Assert.IsFalse(ControlRules.IsLockedKey("<Keyboard>/w"));
+        Assert.IsFalse(ControlRules.IsLockedKey("<Gamepad>/dpad/up"));
+        Assert.IsFalse(ControlRules.IsLockedKey(null));
+        Assert.AreEqual(4, ControlRules.LockedKeys.Count);
+    }
 }

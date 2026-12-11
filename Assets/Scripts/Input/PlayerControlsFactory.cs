@@ -46,6 +46,20 @@ public static class PlayerControlsFactory
         asset.RemoveAllBindingOverrides();
         string json = SavedJson;
         if (!string.IsNullOrEmpty(json)) asset.LoadBindingOverridesFromJson(json);
+        DropLockedOverrides(asset);
+    }
+
+    // Setinhas (2026-12-11): fixas no movimento. Save antigo que tenha posto uma setinha em outra ação (ou em
+    // outra parte do movimento) volta para a tecla padrão daquela linha.
+    private static void DropLockedOverrides(InputActionAsset asset)
+    {
+        foreach (var action in asset)
+        {
+            var bindings = action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+                if (!string.IsNullOrEmpty(bindings[i].overridePath) && ControlRules.IsLockedKey(bindings[i].overridePath))
+                    action.RemoveBindingOverride(i);
+        }
     }
 
     private static void ApplyAll()

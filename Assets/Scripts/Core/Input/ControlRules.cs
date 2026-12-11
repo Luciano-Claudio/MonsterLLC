@@ -32,6 +32,20 @@ public static class ControlRules
         new ControlRow { row = "Menu", action = "Pause", gamepadRebindable = true },
     };
 
+    // Setinhas (2026-12-11, pedido do usuário): fixas no movimento (composite "Arrows" do Move, junto com o WASD).
+    // Não aparecem na aba Controls, não podem ser escolhidas para nenhuma ação e override salvo com elas é descartado.
+    public static readonly IReadOnlyList<string> LockedKeys = new List<string>
+    {
+        "<Keyboard>/upArrow", "<Keyboard>/downArrow", "<Keyboard>/leftArrow", "<Keyboard>/rightArrow",
+    };
+
+    public static bool IsLockedKey(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return false;
+        foreach (var k in LockedKeys) if (string.Equals(k, path, System.StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
+    }
+
     public static ControlRow Find(string row)
     {
         foreach (var r in Rows) if (r.row == row) return r;
