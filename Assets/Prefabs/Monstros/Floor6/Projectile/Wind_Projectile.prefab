@@ -130,14 +130,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26ecd083fd543ffb0c563ba5c8696a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  AttackerSource: 
   speed: 5
-  damage: 24
+  damage: 768
   lifetime: 4
   impactMode: 1
   appliesStatusEffect: 0
   statusEffectType: 0
   statusEffectDuration: 5
-  statusEffectDamagePerSecond: 11.7
+  statusEffectDamagePerSecond: 375
   explodesOnImpact: 1
   explosionRadius: 2.5
   spawnsMonsterOnImpact: 0
@@ -146,7 +147,7 @@ MonoBehaviour:
   groundedRadius: 1.2
   groundedDuration: 4
   groundedTickInterval: 1
-  groundedDamagePerSecond: 11.7
+  groundedDamagePerSecond: 375
   showExplosionGizmo: 1
 --- !u!58 &-7633637692003129378
 CircleCollider2D:

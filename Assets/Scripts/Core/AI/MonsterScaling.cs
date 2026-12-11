@@ -10,12 +10,14 @@ public static class MonsterScaling
 {
     // Índice = tier (0 sem uso). Padrões = tabela aprovada; o MonsterScalingSettings (Resources)
     // substitui em runtime/no Editor via SetTables (os testes usam os padrões).
-    public static float[] TierHealth { get; private set; } = { 0, 6.9f, 10.35f, 15.53f, 23.29f, 34.93f, 52.4f, 78.6f, 117.89f, 176.84f, 265.26f };
-    public static float[] TierDamage { get; private set; } = { 0, 2.3f, 3.45f, 5.17f, 7.76f, 11.64f, 17.47f, 26.2f, 39.3f, 58.95f, 88.42f };
+    // Balanceamento ×10 (2026-12-10, docs/superpowers/specs/2026-12-10-balanceamento-x10-tabelas.md): tabelas do
+    // BalanceModel arredondadas (o teste Tables_follow_the_balance_model confere a 10%). Já ×10.
+    public static float[] TierHealth { get; private set; } = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
+    public static float[] TierDamage { get; private set; } = { 0, 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
     public static int[] TierXp { get; private set; } = { 0, 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
-    private static readonly float[] DefaultHealth = { 0, 6.9f, 10.35f, 15.53f, 23.29f, 34.93f, 52.4f, 78.6f, 117.89f, 176.84f, 265.26f };
-    private static readonly float[] DefaultDamage = { 0, 2.3f, 3.45f, 5.17f, 7.76f, 11.64f, 17.47f, 26.2f, 39.3f, 58.95f, 88.42f };
+    private static readonly float[] DefaultHealth = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
+    private static readonly float[] DefaultDamage = { 0, 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
     private static readonly int[] DefaultXp = { 0, 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
     // Só aceita tabelas com exatamente os 10 tiers (+ índice 0); fora disso avisa e mantém a atual.
@@ -34,14 +36,14 @@ public static class MonsterScaling
         TierXp = (int[])DefaultXp.Clone();
     }
 
-    // Etapas 1+2 (spec 5.4) — boss = múltiplo do melee típico do tier dele; o Divine God tem mais vida.
-    // 2026-12-05 (pedido do usuário): o ×5 de 12-04 virou ×2 (20→40, 30→60, 4→8).
-    public const float BossHealthFactor = 40f;
+    // Balanceamento ×10 (spec 6.3): vida do boss = DPS esperado × tempo alvo pra matar (5 s no 1º boss, subindo até
+    // ~17 s no tier 9) — o 1º boss ficou ~7× mais fraco que antes. Divine God = ~20 tiros do Ranger no máximo (spec 7).
+    private static readonly float[] BossHealthByTier = { 0, 390f, 1200f, 3800f, 19000f, 44000f, 95000f, 120000f, 180000f, 220000f, 220000f };
+    public const float FinalBossHealth = 210000f;
     public const float BossDamageFactor = 2f;
-    public const float FinalBossHealthFactor = 60f;
 
     public static float TargetBossHealth(int tier, bool finalBoss, float ratioToTierBossAverage)
-        => TierHealth[ClampTier(tier)] * (finalBoss ? FinalBossHealthFactor : BossHealthFactor) * ratioToTierBossAverage;
+        => (finalBoss ? FinalBossHealth : BossHealthByTier[ClampTier(tier)]) * ratioToTierBossAverage;
 
     public static float TargetBossDamage(int tier, float ratioToTierBossAverage)
         => TierDamage[ClampTier(tier)] * BossDamageFactor * ratioToTierBossAverage;
@@ -76,7 +78,7 @@ public static class MonsterScaling
         return xp;
     }
 
-    // Velocidade média do tier: sobe um pouco por tier (pedido do usuário, 2026-11-21), de 2,5 no
-    // T1 a 4 no T10. Cada monstro mantém a proporção dele (os rápidos continuam rápidos).
-    public static float TierSpeed(int tier) => 2.5f + (ClampTier(tier) - 1) * (1.5f / 9f);
+    // Velocidade média do tier: balanceamento ×10 (spec 6.3) — +20% no tier 10 em relação ao tier 1, linear (2,5 → 3).
+    // Cada monstro mantém a proporção dele (os rápidos continuam rápidos).
+    public static float TierSpeed(int tier) => BalanceModel.TierSpeed(ClampTier(tier));
 }

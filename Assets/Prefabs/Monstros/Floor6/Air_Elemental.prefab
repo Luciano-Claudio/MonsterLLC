@@ -166,12 +166,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedEnemyController
   stats:
-    health: 36
-    maxHealth: 36
-    moveSpeed: 3.33
+    health: 4699
+    maxHealth: 4699
+    moveSpeed: 2.78
     observationRadius: 6
     attackRadius: 5
-    attackDamage: 24
+    attackDamage: 768
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

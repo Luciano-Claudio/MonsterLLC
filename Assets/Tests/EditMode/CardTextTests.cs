@@ -31,6 +31,20 @@ public class CardTextTests
     [Test] public void AutoUltimate_next_level_is_interval() => Assert.AreEqual("35", CardText.NextLevelValue(Card(CardStat.AutoUltimate, 1f), 1, Frost, Cinder));
     [Test] public void Shatter_text_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.UltimateShatter, 1f), 2, Frost, Cinder));
     [Test] public void Shatter_next_level_is_percent() => Assert.AreEqual("30%", CardText.NextLevelValue(Card(CardStat.UltimateShatter, 1f), 1, Frost, Cinder));
+    // Balanceamento ×10 (2026-12-10): a carta de vinha do Druid vale 2 vinhas por nível (DruidRules.CardVinesPerLevel).
+    private CardDefinition DruidVineCard()
+    {
+        var c = Card(CardStat.ProjectileCount, 1f);
+        c.heroId = "Druid"; c.ability = CardAbility.Primary;
+        return c;
+    }
+    [Test] public void Druid_vine_card_next_level_shows_two() => Assert.AreEqual("2", CardText.NextLevelValue(DruidVineCard(), 1, Frost, Cinder));
+    [Test] public void Druid_vine_card_total_counts_two_per_level() => Assert.AreEqual("6", CardText.CurrentValue(DruidVineCard(), 3, Frost, Cinder));
+    [Test] public void Ranger_arrow_card_still_one_per_level()
+    {
+        var c = Card(CardStat.ProjectileCount, 1f); c.heroId = "Ranger"; c.ability = CardAbility.Primary;
+        Assert.AreEqual("3", CardText.CurrentValue(c, 3, Frost, Cinder));
+    }
     [Test] public void Projectile_count_total() => Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.ProjectileCount, 1f, 1f), 2, Frost, Cinder));
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
     [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));

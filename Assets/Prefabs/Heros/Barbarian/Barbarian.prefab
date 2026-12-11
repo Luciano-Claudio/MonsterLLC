@@ -661,9 +661,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Barbarian
   stats:
-    health: 60
-    maxHealth: 60
-    damage: 3
+    health: 600
+    maxHealth: 600
+    damage: 40
     critChance: 0.1
     moveSpeed: 5
     attackSpeed: 1
@@ -691,7 +691,7 @@ MonoBehaviour:
   attackHitboxSW: {fileID: 9218440592649366789}
   groundCrackPrefab: {fileID: 6680281268108630338, guid: 697febb6f8e46a6478c0bb4da116481c, type: 3}
   groundCrackDuration: 5
-  groundCrackDamagePerSecond: 1
+  groundCrackDamagePerSecond: 10
   groundCrackTickInterval: 1
   knockbackForce: 0
   groundCrackAreaMultiplier: 1

@@ -467,12 +467,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MotherSlimeController
   stats:
-    health: 254
-    maxHealth: 254
+    health: 360
+    maxHealth: 360
     moveSpeed: 2
     observationRadius: 6
     attackRadius: 1.3
-    attackDamage: 4
+    attackDamage: 31
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

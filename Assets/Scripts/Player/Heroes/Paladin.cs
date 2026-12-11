@@ -57,7 +57,7 @@ public class Paladin : HeroController
     [Header("Passiva — shield periódico")]
     [SerializeField] private Animator shieldFrontAnimator; // DomeStart/DomeCycle/DomeEnd/None — na frente (ShieldDome)
     [SerializeField] private Animator shieldBackAnimator;   // DomeStart/DomeCycle/DomeEnd/None — atrás (ShieldBase), mesmos nomes de estado, Controller próprio
-    [SerializeField] private float shieldMaxHealth = 20f; // 🔢 ajustável
+    [SerializeField] private float shieldMaxHealth = 200f; // 🔢 ajustável (×10 2026-12-10)
     [SerializeField] private float shieldRecoverInterval = 30f; // 🔢 GDD: "a cada 30s, ajustável"
     // Cor do FloatingCombatText quando o hit é absorvido pelo shield — azul bebê, pra
     // diferenciar visualmente de "machucou de verdade" (cor normal do dano).

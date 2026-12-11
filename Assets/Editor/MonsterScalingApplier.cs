@@ -129,10 +129,9 @@ public static class MonsterScalingApplier
         return report.ToString();
     }
 
-    // Etapas 1+2 (spec 5.4): o T1 fica como está; do T2 em diante cada tier vale 1,5x o anterior.
-    // (Até 2026-11-22 a escala começava no T3; os campos "por segundo" do T2 estavam no nível do T1,
-    // por isso o appliedTierDamage do T2 no asset foi acertado uma vez para o valor do T1.)
-    public const int FirstScaledTier = 2;
+    // Balanceamento ×10 (2026-12-10): todos os tiers, inclusive o T1, seguem as tabelas derivadas
+    // do BalanceModel. (Antes o T1 era a âncora ajustada à mão e a escala começava no T2.)
+    public const int FirstScaledTier = 1;
 
     // Bosses da ordem da run (RunSettings): alvo = múltiplo do melee do tier (MonsterScaling.TargetBoss*),
     // cada um mantendo a proporção dele entre os bosses do mesmo tier. Velocidade não muda (o enrage

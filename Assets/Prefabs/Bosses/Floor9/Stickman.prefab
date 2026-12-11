@@ -406,12 +406,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StickmanController
   stats:
-    health: 7074
-    maxHealth: 7074
+    health: 220000
+    maxHealth: 220000
     moveSpeed: 3
     observationRadius: 6
     attackRadius: 1
-    attackDamage: 113
+    attackDamage: 2298
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

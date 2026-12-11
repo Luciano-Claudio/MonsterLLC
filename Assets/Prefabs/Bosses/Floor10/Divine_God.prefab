@@ -454,12 +454,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivineGodController
   stats:
-    health: 15916
-    maxHealth: 15916
+    health: 210000
+    maxHealth: 210000
     moveSpeed: 3
     observationRadius: 6
     attackRadius: 8
-    attackDamage: 177
+    attackDamage: 2400
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

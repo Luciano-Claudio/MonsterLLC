@@ -20,11 +20,15 @@ public static class CardText
         if (d.stat == CardStat.UltimateShatter) return Percent(UltimateCardRules.ShatterPercent(currentLevel + 1));
         if (d.stat == CardStat.AwakenedWeapon) return "1"; // +1 arma por nível
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(currentLevel + 1):0}"; // espera do próximo nível
-        if (d.stat == CardStat.ProjectileCount) return $"{d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f):0}";
+        if (d.stat == CardStat.ProjectileCount) return $"{(d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f)) * ProjectilesPerCount(d):0}";
         if (IsRegenTable(d.stat)) return Percent(HealRules.RegenPercent(currentLevel + 1)); // %/s do próximo nível (tabela)
         if (d.stat == CardStat.ShiftHeal) return Percent(HealRules.ChalicePercent(currentLevel + 1));
         return Percent(d.Multiplicative ? d.valuePerLevel - 1f : d.valuePerLevel + (currentLevel == 0 ? d.baseValue : 0f));
     }
+
+    // A carta de vinha do Druid (Primário) vale DruidRules.CardVinesPerLevel vinhas por ponto; as outras, 1.
+    private static int ProjectilesPerCount(CardDefinition d) =>
+        d.heroId == "Druid" && d.ability == CardAbility.Primary ? DruidRules.CardVinesPerLevel : 1;
 
     // Total no nível atual — mesma conta do CardBonuses (soma: base + valor×nível; dano: valor^nível).
     public static string CurrentValue(CardDefinition d, int level, float[] frostByLevel, float cinderFactor)
@@ -41,7 +45,7 @@ public static class CardText
         if (d.stat == CardStat.UltimateShatter) return Percent(UltimateCardRules.ShatterPercent(level));
         if (d.stat == CardStat.AwakenedWeapon) return $"{CompanionRules.WeaponCount(level)}";
         if (d.stat == CardStat.CloneCall) return $"{CompanionRules.CloneCooldown(level):0}";
-        if (d.stat == CardStat.ProjectileCount) return $"{d.baseValue + d.valuePerLevel * level:0}";
+        if (d.stat == CardStat.ProjectileCount) return $"{(d.baseValue + d.valuePerLevel * level) * ProjectilesPerCount(d):0}";
         if (IsRegenTable(d.stat)) return Percent(HealRules.RegenPercent(level));
         if (d.stat == CardStat.ShiftHeal) return Percent(HealRules.ChalicePercent(level));
         if (d.Multiplicative) return Percent(Mathf.Pow(d.valuePerLevel, level) - 1f);

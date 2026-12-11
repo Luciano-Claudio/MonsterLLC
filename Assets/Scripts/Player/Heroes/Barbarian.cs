@@ -16,7 +16,7 @@ public class Barbarian : HeroController, ICloneHero
     [SerializeField] private Collider2D attackHitboxSW;
     [SerializeField] private GameObject groundCrackPrefab;
     [SerializeField] private float groundCrackDuration = 3f; // 🔢 ajustável
-    [SerializeField] private float groundCrackDamagePerSecond = 5f; // 🔢 ajustável — perks de Esquerda mexem aqui, nunca no prefab
+    [SerializeField] private float groundCrackDamagePerSecond = 10f; // 🔢 ajustável (×10 2026-12-10) — perks de Esquerda mexem aqui, nunca no prefab
     [SerializeField] private float groundCrackTickInterval = 0.5f; // 🔢 ajustável
     [SerializeField] private float knockbackForce = 4f; // 🔢 ajustável
 

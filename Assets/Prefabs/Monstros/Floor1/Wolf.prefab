@@ -717,12 +717,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeEnemyController
   stats:
-    health: 10
-    maxHealth: 10
-    moveSpeed: 3
+    health: 57
+    maxHealth: 57
+    moveSpeed: 3.16
     observationRadius: 6
     attackRadius: 1.3
-    attackDamage: 3
+    attackDamage: 22
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

@@ -166,12 +166,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrcShamanController
   stats:
-    health: 10
-    maxHealth: 10
-    moveSpeed: 1.96
+    health: 249
+    maxHealth: 249
+    moveSpeed: 1.81
     observationRadius: 6
     attackRadius: 5
-    attackDamage: 6
+    attackDamage: 80
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

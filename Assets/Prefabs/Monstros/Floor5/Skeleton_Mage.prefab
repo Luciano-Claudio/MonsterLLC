@@ -441,12 +441,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundCasterEnemyController
   stats:
-    health: 25
-    maxHealth: 25
-    moveSpeed: 3
+    health: 2725
+    maxHealth: 2725
+    moveSpeed: 2.58
     observationRadius: 6
     attackRadius: 5
-    attackDamage: 14
+    attackDamage: 339
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20

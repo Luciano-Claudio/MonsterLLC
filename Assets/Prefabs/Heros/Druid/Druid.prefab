@@ -207,9 +207,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Druid
   stats:
-    health: 36
-    maxHealth: 36
-    damage: 3
+    health: 360
+    maxHealth: 360
+    damage: 40
     critChance: 0.1
     moveSpeed: 5
     attackSpeed: 0.5
@@ -232,7 +232,7 @@ MonoBehaviour:
   hpRegenTextInterval: 2
   showPickupRadiusGizmo: 0
   vinePrefab: {fileID: 3357894662126226428, guid: 426548f72525c1944bbd91558d85032d, type: 3}
-  vineCount: 1
+  vineCount: 2
   vineSearchRadius: 15
   enemyLayerMask:
     serializedVersion: 2

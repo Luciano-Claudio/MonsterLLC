@@ -6,19 +6,20 @@ public class DruidRulesTests
     [Test]
     public void Vines_base_only()
     {
-        Assert.AreEqual(1, DruidRules.VineCount(baseCount: 1, cardProjectiles: 0f, permanentLevel: 0, feral: false));
+        Assert.AreEqual(2, DruidRules.VineCount(baseCount: 2, cardProjectiles: 0f, permanentLevel: 0, feral: false));
     }
 
     [Test]
-    public void Vines_add_cards_and_shop_in_forest()
+    public void Vines_add_two_per_card_level_and_one_per_shop_level_in_forest()
     {
-        Assert.AreEqual(6, DruidRules.VineCount(1, 2f, 3, feral: false));
+        // Balanceamento ×10 (2026-12-10): cada nível de carta de vinha dá +2 vinhas; a loja continua +1.
+        Assert.AreEqual(9, DruidRules.VineCount(2, 2f, 3, feral: false));
     }
 
     [Test]
     public void Shop_level_gives_no_vines_in_feral()
     {
-        Assert.AreEqual(3, DruidRules.VineCount(1, 2f, 3, feral: true));
+        Assert.AreEqual(6, DruidRules.VineCount(2, 2f, 3, feral: true));
     }
 
     [Test]
@@ -46,19 +47,13 @@ public class DruidRulesTests
         Assert.AreEqual(false, DruidRules.FeralFor("druid_verdant_grace"));
         Assert.IsNull(DruidRules.FeralFor("x"));
     }
-    // Pedido do usuário (2026-12-09): golpes do Feral durante o Rugido envenenam — igual ao Bloodlust do
-    // Barbarian (50% do dano do golpe por segundo, 3 s).
+    // Pedido do usuário (2026-12-10): todo golpe do Feral (garra e cabeçada) envenena, não só no Rugido —
+    // 50% do dano do golpe por segundo, 3 s.
     [Test]
-    public void Roar_hits_poison_half_the_hit_per_second()
+    public void Every_feral_hit_poisons_half_the_hit_per_second()
     {
-        Assert.AreEqual(5f, DruidRules.RoarPoisonDps(hitDamage: 10f, roarActive: true), 0.001f);
-        Assert.AreEqual(3f, DruidRules.RoarPoisonSeconds, 0.001f);
-    }
-
-    [Test]
-    public void No_poison_without_roar()
-    {
-        Assert.AreEqual(0f, DruidRules.RoarPoisonDps(10f, roarActive: false), 0.001f);
+        Assert.AreEqual(5f, DruidRules.FeralPoisonDps(hitDamage: 10f), 0.001f);
+        Assert.AreEqual(3f, DruidRules.FeralPoisonSeconds, 0.001f);
     }
 
     [Test]

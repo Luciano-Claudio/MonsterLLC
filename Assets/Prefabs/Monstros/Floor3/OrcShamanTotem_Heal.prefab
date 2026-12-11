@@ -128,12 +128,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92e73c113be1923a9fb20649b2182d31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrcShamanTotem
+  AttackerSource: 
   kind: 0
   radius: 4
   tickInterval: 1
   activeDuration: 5
-  healPerTick: 2
-  damagePerTick: 6
+  healPerTick: 49.8
+  damagePerTick: 80
   iceStunDuration: 2
   areaIndicator: {fileID: 1055884291584614255}
   showAreaGizmo: 1

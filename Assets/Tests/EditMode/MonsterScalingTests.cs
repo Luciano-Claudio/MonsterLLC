@@ -10,20 +10,20 @@ public class MonsterScalingTests
     [Test]
     public void TargetHealth_ByKind()
     {
-        Assert.AreEqual(34.93f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1f), 1e-3f);
-        Assert.AreEqual(34.93f * 0.7f, MonsterScaling.TargetHealth(5, MonsterKind.Ranged, 1f), 1e-3f);
-        Assert.AreEqual(34.93f * 8f, MonsterScaling.TargetHealth(5, MonsterKind.MiniBoss, 1f), 1e-3f); // 2026-12-05: ×4 → ×8 (vida ×2; o ×5 de 12-04 foi desfeito)
-        Assert.AreEqual(52.395f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1.5f), 1e-3f);
+        Assert.AreEqual(3800f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1f), 1e-3f);
+        Assert.AreEqual(3800f * 0.7f, MonsterScaling.TargetHealth(5, MonsterKind.Ranged, 1f), 1e-2f);
+        Assert.AreEqual(3800f * 8f, MonsterScaling.TargetHealth(5, MonsterKind.MiniBoss, 1f), 1e-2f); // 2026-12-05: ×4 → ×8
+        Assert.AreEqual(5700f, MonsterScaling.TargetHealth(5, MonsterKind.Melee, 1.5f), 1e-2f);
     }
 
     // Pacote alpha 0.2: mini boss "bem nerfado" — dano igual ao melee do tier (era 1,5×).
     [Test]
     public void TargetDamage_MiniBossIgualAoMelee() =>
-        Assert.AreEqual(5.17f, MonsterScaling.TargetDamage(3, MonsterKind.MiniBoss, 1f), 1e-3f);
+        Assert.AreEqual(67f, MonsterScaling.TargetDamage(3, MonsterKind.MiniBoss, 1f), 1e-3f);
 
     [Test]
     public void TargetDamage_T9Ranged() =>
-        Assert.AreEqual(58.95f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-3f);
+        Assert.AreEqual(1200f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-2f);
 
     [Test]
     public void XpForKill()
@@ -40,26 +40,29 @@ public class MonsterScalingTests
     public void TierSpeed_Range()
     {
         Assert.AreEqual(2.5f, MonsterScaling.TierSpeed(1), 1e-3f);
-        Assert.AreEqual(4f, MonsterScaling.TierSpeed(10), 1e-3f);
+        Assert.AreEqual(3f, MonsterScaling.TierSpeed(10), 1e-3f); // balanceamento ×10: +20% no tier 10
         for (int t = 2; t <= 10; t++) Assert.Greater(MonsterScaling.TierSpeed(t), MonsterScaling.TierSpeed(t - 1));
     }
 
-    // Etapas 1+2 — 1,5x por tier a partir da média real do T1 (spec 5.4; ruling da Task 2).
+    // Balanceamento ×10 (spec 6): tabelas = BalanceModel arredondado (dentro de 10%).
     [Test]
-    public void Tables_grow_1_5x_per_tier()
+    public void Tables_follow_the_balance_model()
     {
-        Assert.AreEqual(10.35f, MonsterScaling.TierHealth[2], 0.01f);
-        Assert.AreEqual(265.26f, MonsterScaling.TierHealth[10], 0.01f);
-        Assert.AreEqual(58.95f, MonsterScaling.TierDamage[9], 0.01f);
+        var (hp, dmg) = BalanceModel.DeriveTierTables();
+        var boss = BalanceModel.DeriveBossHealth();
+        for (int t = 1; t <= 10; t++)
+        {
+            Assert.AreEqual(hp[t], MonsterScaling.TierHealth[t], hp[t] * 0.1f, "vida T" + t);
+            Assert.AreEqual(dmg[t], MonsterScaling.TierDamage[t], dmg[t] * 0.1f, "dano T" + t);
+            if (t < 10) Assert.AreEqual(boss[t], MonsterScaling.TargetBossHealth(t, false, 1f), boss[t] * 0.1f, "boss T" + t);
+        }
+        Assert.AreEqual(BalanceModel.DivineGodHealth(), MonsterScaling.TargetBossHealth(10, true, 1f), BalanceModel.DivineGodHealth() * 0.1f);
     }
 
-    // Boss = 20x vida / 2x dano do melee do tier; Divine God 30x vida (spec 5.4).
-    // 2026-12-05 (pedido do usuário): o ×5 de 12-04 virou ×2 → bosses 40x; Divine God 60x.
     [Test]
-    public void Boss_targets_are_multiples_of_tier_melee()
-    {
-        Assert.AreEqual(276f, MonsterScaling.TargetBossHealth(1, false, 1f), 0.02f);
-        Assert.AreEqual(15915.6f, MonsterScaling.TargetBossHealth(10, true, 1f), 1f);
-        Assert.AreEqual(10.34f, MonsterScaling.TargetBossDamage(3, 1f), 0.01f);
-    }
+    public void Boss_damage_is_twice_tier_melee() => Assert.AreEqual(134f, MonsterScaling.TargetBossDamage(3, 1f), 0.01f);
+
+    [Test]
+    public void First_boss_is_ten_times_the_tier_melee() =>
+        Assert.AreEqual(10f, MonsterScaling.TargetBossHealth(1, false, 1f) / MonsterScaling.TierHealth[1], 0.5f);
 }

@@ -6,7 +6,7 @@ public class Druid : HeroController, ICloneHero
     // ---------- Ataque primário — vinhas (GDD Seção 17.4) ----------
     [Header("Ataque primário — vinhas")]
     [SerializeField] private GameObject vinePrefab;
-    [SerializeField] private int vineCount = 1; // 🔢 teto 15, +1 por tier de arma — mesmo padrão placeholder do arrowCount do Ranger (Sprint 17/18), hook de Tier real ainda não existe
+    [SerializeField] private int vineCount = 2; // 🔢 (×10 2026-12-10: começa com 2) teto 15, +1 por tier de arma — mesmo padrão placeholder do arrowCount do Ranger (Sprint 17/18), hook de Tier real ainda não existe
     [SerializeField] private float vineSearchRadius = 15f; // 🔢 ajustável
     [SerializeField] private LayerMask enemyLayerMask; // configurar no Inspector = layer dos monstros
     // Controlador decide TUDO sobre a vinha e repassa pro prefab em cada Launch() — ver
@@ -324,7 +324,7 @@ public class Druid : HeroController, ICloneHero
         if (s.Feral)
         {
             var hitbox = clone.HitboxForFacing;
-            if (hitbox != null) { Sfx.Play(SoundId.DruidClaw); ApplyClawHits(hitbox, clone.Facing, s.ShiftRemaining > 0f); }
+            if (hitbox != null) { Sfx.Play(SoundId.DruidClaw); ApplyClawHits(hitbox, clone.Facing); }
             return;
         }
         SpawnVinesOn(EnemiesNear(clone.transform.position), VineCountFor(false));
@@ -348,7 +348,7 @@ public class Druid : HeroController, ICloneHero
             var results = new Collider2D[128];
             int count = Physics2D.OverlapCircle(origin + clone.Facing * radius, radius, ContactFilter2D.noFilter, results);
             EnemyController.CollectDistinct(results, count, elkHeadbuttTargets);
-            ApplyHeadbuttHits(origin, s.ShiftRemaining > 0f);
+            ApplyHeadbuttHits(origin);
         }
         SpawnUltimateGroundCrackAt(origin);
     }
@@ -524,12 +524,12 @@ public class Druid : HeroController, ICloneHero
         Physics2D.SyncTransforms(); // o Overlap logo abaixo precisa do collider já no tamanho novo
     }
 
-    // Pedido do usuário (2026-12-09): golpes do Feral durante o Rugido deixam o monstro em Poison (DoT).
-    private static void ApplyRoarPoison(EnemyController enemy, float dps)
+    // Pedido do usuário (2026-12-10): todo golpe do Feral (garra e cabeçada) deixa o monstro em Poison (DoT).
+    private static void ApplyFeralPoison(EnemyController enemy, float dps)
     {
         if (dps <= 0f || enemy == null || enemy.IsDead) return;
         var status = enemy.GetComponent<StatusEffectController>();
-        if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.RoarPoisonSeconds, dps);
+        if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.FeralPoisonSeconds, dps);
     }
 
     // ---------- Floresta: Leaves_Spell ----------
@@ -702,12 +702,12 @@ public class Druid : HeroController, ICloneHero
 
         Collider2D hitbox = GetElkClawHitboxForFacing();
         if (hitbox == null) return;
-        ApplyClawHits(hitbox, AimDirection, roarRemaining > 0f);
+        ApplyClawHits(hitbox, AimDirection);
     }
 
-    // Aplicação da garra (herói ou clone Feral — CloneSource.Current diz quem): mesmo dano, Direct, veneno do Rugido e
-    // knockback. `roar` = o Rugido de quem golpeou está ativo.
-    private void ApplyClawHits(Collider2D hitbox, Vector2 aim, bool roar)
+    // Aplicação da garra (herói ou clone Feral — CloneSource.Current diz quem): mesmo dano, Direct, veneno e
+    // knockback.
+    private void ApplyClawHits(Collider2D hitbox, Vector2 aim)
     {
         // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
         // perto do player, deixando o resto fora do hit sem erro nenhum (bug real, 2026-10-26).
@@ -717,11 +717,11 @@ public class Druid : HeroController, ICloneHero
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);
         float clawDamage = PrimaryHitDamage; // stats.damage já é o do Alce (AnimationElkTransformInEndEvent)
-        float clawPoisonDps = DruidRules.RoarPoisonDps(clawDamage, roar); // golpe no Rugido envenena
+        float clawPoisonDps = DruidRules.FeralPoisonDps(clawDamage); // todo golpe do Feral envenena (2026-12-10)
         foreach (var enemy in elkClawTargets)
         {
             HeroDamage.Direct(enemy, clawDamage, CardAbility.Primary);
-            ApplyRoarPoison(enemy, clawPoisonDps);
+            ApplyFeralPoison(enemy, clawPoisonDps);
             enemy.ApplyKnockback(aim, elkKnockbackForce);
         }
     }
@@ -972,17 +972,17 @@ public class Druid : HeroController, ICloneHero
         var results = new Collider2D[128];
         int count = elkHeadbuttHitbox.Overlap(ContactFilter2D.noFilter, results);
         EnemyController.CollectDistinct(results, count, elkHeadbuttTargets);
-        ApplyHeadbuttHits(transform.position, roarRemaining > 0f);
+        ApplyHeadbuttHits(transform.position);
     }
 
-    // Dano, veneno do Rugido, atordoamento e empurrão da Cabeçada nos elkHeadbuttTargets (herói ou clone Feral).
-    private void ApplyHeadbuttHits(Vector2 from, bool roar)
+    // Dano, veneno, atordoamento e empurrão da Cabeçada nos elkHeadbuttTargets (herói ou clone Feral).
+    private void ApplyHeadbuttHits(Vector2 from)
     {
         foreach (var enemy in elkHeadbuttTargets)
         {
             float headbuttDamage = HeadbuttDamage; // stats.damage já é o do Alce
             HeroDamage.Direct(enemy, headbuttDamage, CardAbility.Ultimate);
-            ApplyRoarPoison(enemy, DruidRules.RoarPoisonDps(headbuttDamage, roar));
+            ApplyFeralPoison(enemy, DruidRules.FeralPoisonDps(headbuttDamage));
             // D9.1: quem leva a Cabeçada (Ultimate do Feral) fica stunado — mesma paralisia da
             // Oração do Cleric (EnemyController consulta StatusEffectController.IsIncapacitated).
             var statusEffects = enemy.GetComponent<StatusEffectController>();

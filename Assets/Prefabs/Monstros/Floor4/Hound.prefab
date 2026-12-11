@@ -826,12 +826,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PossessableMeleeEnemyController
   stats:
-    health: 21
-    maxHealth: 21
-    moveSpeed: 4.38
+    health: 1424
+    maxHealth: 1424
+    moveSpeed: 3.89
     observationRadius: 6
     attackRadius: 1
-    attackDamage: 7
+    attackDamage: 153
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20
@@ -907,8 +907,8 @@ MonoBehaviour:
   maxFlankWalkDuration: 2
   flankArcDegrees: 60
   approachSpreadRadius: 2
-  possessedMaxHealth: 28.3
-  possessedAttackDamage: 10.5
+  possessedMaxHealth: 1919
+  possessedAttackDamage: 229.5
   attackHitboxPossessedNE: {fileID: 5667658234174486563}
   attackHitboxPossessedNW: {fileID: 833811320620718951}
   attackHitboxPossessedSE: {fileID: 5534052477306564717}
