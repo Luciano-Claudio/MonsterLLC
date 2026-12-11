@@ -741,6 +741,8 @@ MonoBehaviour:
   moveSpeedMultiplierDuringPrimaryAttack: 1
   walkableAttackStates:
   - Attack
+  - Prayer
+  - Heal
   damageSpeedStepPerHit: 0.5
   maxDamageSpeedMultiplier: 3
   damageReactionDuration: 0.5

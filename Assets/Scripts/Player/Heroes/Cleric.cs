@@ -25,6 +25,8 @@ public class Cleric : HeroController
     // chamada via pendingTargets já vazio e encerrava o ataque no meio da animação.
     private bool projectileLaunchFired;
     private readonly List<EnemyController> prayerTargets = new List<EnemyController>();
+    // Mesma trava, para a Oração andando (Prayer <-> Prayer_Walk no mesmo normalizedTime, 2026-12-11).
+    private bool prayerCastFired;
 
     // Rede de segurança genérica — mesmo padrão do resto do elenco.
     [SerializeField] private float maxActionDuration = 3f; // 🔢 ajustável
@@ -186,6 +188,7 @@ public class Cleric : HeroController
     {
         isAttacking = true;
         actionElapsed = 0f;
+        prayerCastFired = false;
         AnimatorTrigger("PrayerTrigger");
     }
 
@@ -197,6 +200,8 @@ public class Cleric : HeroController
     // alvo.
     public void AnimationPrayerCastEvent()
     {
+        if (prayerCastFired) return;
+        prayerCastFired = true;
         var hits = Physics2D.OverlapCircleAll(PrayerCenter, prayerRadius, enemyLayerMask);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         // Sem isso, um monstro com 2 Collider2D reaplicava WordOfPain 2x no mesmo cast (não
