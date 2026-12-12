@@ -29,11 +29,11 @@ public class PetController : MonoBehaviour
     [SerializeField] private float attackCooldownDuration = 1f; // 🔢
     [Tooltip("Mordida Ardente (carta): DoT que o golpe aplica. Fênix = Fire; Urso e Elemental de Sangue = Bleeding.")]
     [SerializeField] private StatusEffectType biteEffect = StatusEffectType.Fire;
-    [Tooltip("Só reserva: o dano de verdade é metade do dano do herói (PetHitRules.HitDamage).")]
+    [Tooltip("Só reserva: o dano de verdade é o dano do herói × heroDamageShare (PetHitRules.HitDamage).")]
     [SerializeField] private float damage = 2f; // 🔢
 
     [Header("Companheiro (cartas 2026-12-10: Arma Desperta, Clone)")]
-    [Tooltip("Fatia do dano do herói por golpe. Pets normais 0,5; Arma Desperta 0,4; Clone 1.")]
+    [Tooltip("Fatia do dano do herói por golpe. Pets normais 1 (desde 2026-12-12); Arma Desperta 0,4; Clone 1.")]
     [SerializeField] private float heroDamageShare = PetHitRules.HeroDamageShare;
     [Tooltip("Desligado = cartas de pet (Mordida Ardente, Vínculo Vital, Fúria Compartilhada) não valem para este.")]
     [SerializeField] private bool petCardsApply = true;
@@ -475,7 +475,7 @@ public class PetController : MonoBehaviour
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, hitTargets);
-        // Metade do dano do herói (PetHitRules.HitDamage); sem herói (não acontece em jogo), cai no valor do prefab.
+        // Dano do herói × heroDamageShare (PetHitRules.HitDamage — pets 100% desde 2026-12-12); sem herói (não acontece em jogo), cai no valor do prefab.
         float finalDamage = HitDamageNow;
         // Cartas de pet (2026-12-08): Mordida Ardente aplica o DoT do pet; Vínculo Vital ativa a regeneração do herói por 3 s.
         float searing = petCardsApply ? HeroController.Cards.Sum(CardAbility.None, CardStat.SearingBite) : 0f;
