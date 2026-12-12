@@ -122,6 +122,14 @@ public class PermanentBonusesTests
     }
 
     [Test]
+    public void Blood_mage_projectile_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.BloodMageProjectiles, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.BloodMageProjectiles, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.BloodMageProjectileLevel);
+    }
+
+    [Test]
     public void Druid_nature_level()
     {
         PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },

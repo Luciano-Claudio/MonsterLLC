@@ -40,6 +40,8 @@ public static class PermanentBonuses
     public static int GunslingerBulletLevel { get; private set; }
     // Assassin — upgrade "Lâminas": +1 lâmina/nível nas 2 specs (AssassinRules.Blades, sem teto).
     public static int AssassinBladeLevel { get; private set; }
+    // Blood Mage — upgrade "Sangue": +1 projétil/nível nas 2 specs (BloodMageRules.Projectiles, teto 5).
+    public static int BloodMageProjectileLevel { get; private set; }
 
     private static float goldFraction;
 
@@ -97,6 +99,7 @@ public static class PermanentBonuses
         PaladinHammerLevel = L(PermanentStat.PaladinHammers);
         GunslingerBulletLevel = L(PermanentStat.GunslingerBullets);
         AssassinBladeLevel = L(PermanentStat.AssassinBlades);
+        BloodMageProjectileLevel = L(PermanentStat.BloodMageProjectiles);
         HasRevival = L(PermanentStat.Revival) > 0;
         goldFraction = 0f;
     }

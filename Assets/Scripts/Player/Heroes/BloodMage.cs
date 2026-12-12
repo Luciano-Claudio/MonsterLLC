@@ -230,7 +230,7 @@ public class BloodMage : HeroController
     // Ativação (2026-12-12): dano pelas cartas, como os outros heróis.
     private float AbilityDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
     private int ProjectileCountNow => BloodMageRules.Projectiles(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopProjectileLevel);
-    private static int ShopProjectileLevel => 0; // loja "Sangue" (Task 7)
+    private static int ShopProjectileLevel => PermanentBonuses.BloodMageProjectileLevel; // loja "Sangue"
     private float ProjectileRange => projectileMaxDistance * Cards.GetOwn(CardAbility.Primary, CardStat.Range);
 
     // Leque de ângulos a partir da direção base — idêntico ao GetHammerAngles do Paladin. 1 =
