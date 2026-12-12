@@ -89,6 +89,18 @@ public class Assassin : HeroController
     [Header("Habilidade Secundária (Shift) — Teleporte")]
     [SerializeField] private float teleportMaxRange = 5f; // 🔢 ajustável — teto, não "sempre pula o máximo"
 
+    // Ativação (2026-12-12): Executor = estocada que atravessa, vítimas, execução, golpe pelas costas;
+    // Sombra = círculo que deixa sombras-isca, teleporte com sombra explosiva.
+    // Só ApplySpecialization muda isto (domain reload OFF: a spec de um run não vaza para o próximo).
+    private bool isExecutor = true;
+    public bool IsExecutor => isExecutor;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec == null) return;
+        isExecutor = AssassinRules.ExecutorFor(spec.id) ?? isExecutor;
+    }
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
