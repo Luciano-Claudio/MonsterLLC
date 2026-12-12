@@ -66,7 +66,7 @@ public static class CardText
 
     // Balanceamento ×10 (spec 9): curas com tabela por nível 0,5/0,8/1,2/1,6/2 %/s.
     private static bool IsPlainNumber(CardStat s) =>
-        s == CardStat.BleedDuration || s == CardStat.SummonDuration || s == CardStat.SummonCount;
+        s == CardStat.BleedDuration || s == CardStat.SummonDuration || s == CardStat.SummonCount || s == CardStat.UltRings;
 
     private static bool IsRegenTable(CardStat s) =>
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;

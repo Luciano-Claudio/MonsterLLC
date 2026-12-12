@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Ativação do Blood Mage (2026-12-12, docs/superpowers/specs/2026-12-12-blood-mage-ativacao-design.md).
@@ -52,6 +53,29 @@ public static class BloodMageRules
 
     public static int Projectiles(float cardCount, int shopLevel) =>
         Mathf.Clamp(1 + Mathf.RoundToInt(cardCount) + shopLevel, 1, MaxProjectiles);
+
+    // Ultimate em grupos (usuário, 2026-12-12): 1 anel + 1 por nível da carta "Mais Espinhos".
+    public static int UltRings(float cardLevels) => 1 + Mathf.Max(0, Mathf.RoundToInt(cardLevels));
+
+    // Monstro em cujos pés nasce o próximo anel: o que tem mais vizinhos (raio do anel) ainda FORA da área dos anéis
+    // já lançados nesta Ultimate. Sem ninguém fora dessa área, pode repetir o lugar (o maior grupo de todos). -1 = sem monstro.
+    public static int RingTarget(IReadOnlyList<Vector2> positions, IReadOnlyList<Vector2> used, float radius)
+    {
+        float r2 = radius * radius;
+        bool Covered(Vector2 p) { for (int u = 0; u < used.Count; u++) if ((used[u] - p).sqrMagnitude <= r2) return true; return false; }
+        bool anyFree = false;
+        for (int i = 0; i < positions.Count && !anyFree; i++) if (!Covered(positions[i])) anyFree = true;
+        int best = -1, bestCount = -1;
+        for (int i = 0; i < positions.Count; i++)
+        {
+            if (anyFree && Covered(positions[i])) continue;
+            int count = 0;
+            for (int j = 0; j < positions.Count; j++)
+                if ((positions[j] - positions[i]).sqrMagnitude <= r2 && (!anyFree || !Covered(positions[j]))) count++;
+            if (count > bestCount) { best = i; bestCount = count; }
+        }
+        return best;
+    }
 
     public static Vector2[] RingPoints(Vector2 center, int count, float radius)
     {

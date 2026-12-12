@@ -63,9 +63,11 @@ public class PetController : MonoBehaviour
     public bool IsUltimateClone => ultimateOnly;
     private bool ultimateOnly, ultimateTriggered;
     private float ultimateElapsed;
+    private int ultimateCastsLeft = 1; // Blood Mage (2026-12-12): repete a Ultimate N vezes, 1 anel por vez
 
-    public void InitUltimateClone(CloneSource source, Vector2 aim, EnemyController target, float animSpeed)
+    public void InitUltimateClone(CloneSource source, Vector2 aim, EnemyController target, float animSpeed, int casts = 1)
     {
+        ultimateCastsLeft = Mathf.Max(1, casts);
         Source = source;
         source.Body = this;
         source.IsAlive = () => this != null && !isDead;
@@ -508,6 +510,7 @@ public class PetController : MonoBehaviour
         if (ultimateOnly)
         {
             // Ultimate do herói saindo do clone: fonte nula = acerto do herói (resumo "skill:2", energia, abates).
+            ultimateCastsLeft--;
             if (ownerHero is ICloneHero ultHero) ultHero.CloneUltimate(Source, this, attackTarget != null && !attackTarget.IsDead ? attackTarget : null);
             return;
         }
@@ -520,7 +523,14 @@ public class PetController : MonoBehaviour
     // Animation Event, fim do clipe de ataque.
     public void AnimationAttackEndEvent()
     {
-        if (ultimateOnly) { Disappear(); return; } // Ultimate por clone: acabou a Ultimate, some
+        if (ultimateOnly)
+        {
+            // Ultimate por clone: acabou a Ultimate, some — a não ser que ainda tenha repetições (o Tick toca de novo).
+            // As repetições contam no evento do anel (trava attackHitFired); o fim pode chegar 2x ao reiniciar o clipe.
+            if (!ultimateTriggered || !attackHitFired) return;
+            if (ultimateCastsLeft > 0) { ultimateTriggered = false; ultimateElapsed = 0f; isAttacking = false; return; }
+            Disappear(); return;
+        }
         isAttacking = false;
         // Clone: como no herói, a recarga do primário só começa a contar quando o golpe termina (senão a animação
         // "comia" a recarga e o clone atacava bem mais rápido que o herói).

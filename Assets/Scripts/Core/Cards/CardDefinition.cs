@@ -47,7 +47,8 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // dano dos Elementais temporários; megas do Badlands 120–125: sem custo abaixo de 50%, sugar espalha sangramento, anel cura
     // por monstro sangrando, projétil que mata invoca, Shift invoca 2, temporário explode ao sumir
     HealthCost, BleedDamage, BleedDuration, DrainHeal, SummonDuration, SummonCount, SummonDamage,
-    FreeCastBelowHalf, DrainSpreadBleed, UltBleedHeal, KillSummon, ShiftExtraSummon, SummonBurst }
+    FreeCastBelowHalf, DrainSpreadBleed, UltBleedHeal, KillSummon, ShiftExtraSummon, SummonBurst,
+    UltRings }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

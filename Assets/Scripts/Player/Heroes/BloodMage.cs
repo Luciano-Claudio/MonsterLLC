@@ -389,18 +389,24 @@ public class BloodMage : HeroController, ICloneHero
     // Sacrifício: suga TODOS os monstros na tela. Cura pouco de quem não sangra e muito de quem sangra; no máximo 20 orbs,
     // com a cura total repartida entre elas.
     private readonly List<EnemyController> drainBleeding = new();
-    private void MassDrain()
+    // Monstros vivos na tela visível (Shift do Sacrifício e alvo dos anéis da Ultimate).
+    private void CollectOnScreen(List<EnemyController> into)
     {
         WorldSpawnUtility.GetViewExtents(out Vector2 viewCenter, out float halfW, out float halfH);
         AutoPlayRules.SetView(halfW, halfH);
-        extractTargets.Clear();
+        into.Clear();
         foreach (var hit in Physics2D.OverlapCircleAll(viewCenter, AutoPlayRules.ScanRadius, enemyLayerMask))
         {
             var enemy = hit.GetComponent<EnemyController>();
-            if (enemy == null || extractTargets.Contains(enemy) || HealthSystem.IsDead(enemy.stats.health)) continue;
+            if (enemy == null || into.Contains(enemy) || HealthSystem.IsDead(enemy.stats.health)) continue;
             if (!AutoPlayRules.OnScreen((Vector2)enemy.transform.position - viewCenter)) continue;
-            extractTargets.Add(enemy);
+            into.Add(enemy);
         }
+    }
+
+    private void MassDrain()
+    {
+        CollectOnScreen(extractTargets);
         Vector2 me = transform.position;
         extractTargets.Sort((a, b) => ((Vector2)a.transform.position - me).sqrMagnitude.CompareTo(((Vector2)b.transform.position - me).sqrMagnitude));
 
@@ -621,12 +627,36 @@ public class BloodMage : HeroController, ICloneHero
         }
     }
 
+    // Ultimate em grupos (usuário, 2026-12-12): o anel nasce nos pés do maior grupo da tela; cada repetição do clone
+    // (carta Mais Espinhos) procura outro grupo fora da área dos anéis anteriores. Temporários do Invocador só no 1º anel.
+    // O clone da carta Clone (não é o da Ultimate) solta todos os anéis de uma vez.
+    public override int UltimateCloneCasts => BloodMageRules.UltRings(Cards.Sum(CardAbility.Ultimate, CardStat.UltRings));
+    private readonly Dictionary<PetController, List<Vector2>> ultRingCenters = new Dictionary<PetController, List<Vector2>>();
+    private readonly List<Vector2> ringPositions = new List<Vector2>(128);
+    private float RingRadius => shockwaveStage3Size * 0.5f * shockwaveSizeMultiplier * Cards.GetOwn(CardAbility.Ultimate, CardStat.Area);
+
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
     {
         if (clone == null) return;
-        Vector2 at = clone.transform.position;
-        SpawnShockwave(at, s);
-        if (!isSacrifice) SummonUltimatePack(at);
+        var stale = new List<PetController>();
+        foreach (var k in ultRingCenters.Keys) if (k == null || k.IsGone) stale.Add(k);
+        foreach (var k in stale) ultRingCenters.Remove(k);
+        List<Vector2> used;
+        if (!clone.IsUltimateClone) used = new List<Vector2>();
+        else if (!ultRingCenters.TryGetValue(clone, out used)) { used = new List<Vector2>(); ultRingCenters[clone] = used; }
+        int rings = clone.IsUltimateClone ? 1 : UltimateCloneCasts;
+        CollectOnScreen(extractTargets);
+        ringPositions.Clear();
+        foreach (var e in extractTargets) ringPositions.Add(e.transform.position);
+        for (int k = 0; k < rings; k++)
+        {
+            int i = BloodMageRules.RingTarget(ringPositions, used, RingRadius);
+            Vector2 at = i >= 0 ? ringPositions[i] : (Vector2)clone.transform.position;
+            bool first = used.Count == 0;
+            used.Add(at);
+            SpawnShockwave(at, s);
+            if (!isSacrifice && first) SummonUltimatePack(at);
+        }
     }
 
     public bool CloneShift(CloneSource s, PetController clone) => false;

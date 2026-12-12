@@ -64,7 +64,7 @@ public class CompanionSummoner : MonoBehaviour
         if (pet == null) { Destroy(obj); return false; }
         pet.StatSourceId = StatSource.Skill(2); // resumo da run: é a Ultimate do herói
         pet.Initialize(transform, transform, Mathf.Abs(transform.localScale.x), 1f);
-        pet.InitUltimateClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded }, aim, target, hero.UltimateAnimSpeed);
+        pet.InitUltimateClone(new CloneSource { Feral = feral, EnergyMax = hero.UltimateEnergyNeeded }, aim, target, hero.UltimateAnimSpeed, hero.UltimateCloneCasts);
         Sfx.Play(SoundId.PetVanish); // "puf" da fumaça (provisório)
         clones.RemoveAll(c => c == null);
         clones.Add(pet);

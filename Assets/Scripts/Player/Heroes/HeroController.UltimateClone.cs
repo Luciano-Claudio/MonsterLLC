@@ -8,6 +8,8 @@ using UnityEngine;
 public abstract partial class HeroController
 {
     protected virtual bool UltimateByClone => false;
+    // Quantas vezes o clone da Ultimate repete a animação (1 efeito por repetição) antes de sumir. Blood Mage: anéis.
+    public virtual int UltimateCloneCasts => 1;
     // Área (Oração, facas, lâminas, Folhas/Cabeçada): com Auto, nasce no maior grupo. Mirada (bola de fogo, bomba): ao
     // lado do herói, no mouse ou no monstro mais perto.
     protected virtual bool UltimateCloneIsArea => true;
