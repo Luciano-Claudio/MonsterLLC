@@ -180,9 +180,7 @@ public class AssassinDashProjectile : MonoBehaviour
     {
         bool elite = enemy.IsBoss || enemy.IsMiniBoss;
         HeroDamage.Direct(enemy, damage * (elite ? eliteMultiplier : 1f), ability, pierce: true, forceCrit: forceCrit);
-        if (!enemy.IsDead && enemy.stats.maxHealth > 0f
-            && AssassinRules.ShouldExecute(enemy.stats.health / enemy.stats.maxHealth, elite, executeThreshold))
-            HeroDamage.Direct(enemy, enemy.stats.health, ability, canCrit: false, juice: false, raw: true); // execução
+        if (owner != null) owner.TryExecute(enemy, ability, executeThreshold);
         if (!enemy.IsDead) enemy.ApplyKnockback(direction, knockbackForce);
         SpawnCardChildren(enemy);
     }

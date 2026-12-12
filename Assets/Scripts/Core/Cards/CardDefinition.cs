@@ -39,7 +39,10 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // Gunslinger (2026-12-11): alcance da bala (99), monstros atravessados no Deadeye (100), duração da pocinha do Hellfire (101)
     Range, Pierce, PatchDuration,
     // Assassin (2026-12-12): limite de execução, dano em boss/mini boss, sombras (duração, quantidade, lentidão) — 102–106
-    ExecuteThreshold, EliteDamage, ShadowDuration, ShadowCount, Slow }
+    ExecuteThreshold, EliteDamage, ShadowDuration, ShadowCount, Slow,
+    // Assassin, megas do Badlands (2026-12-12) — 107–112: executa mini boss (limite), carga extra do teleporte,
+    // execução na Ultimate estende a forma, sombra solta golpe ao sumir, sombras extras no teleporte, sombras explodem no fim da Ultimate
+    MiniBossExecute, ShiftCharges, UltExecuteExtend, ShadowBlade, ShiftShadows, UltShadowBurst }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

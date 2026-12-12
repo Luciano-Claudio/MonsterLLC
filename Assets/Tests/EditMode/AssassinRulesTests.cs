@@ -17,5 +17,6 @@ public class AssassinRulesTests
     }
     [Test] public void Backstab_lands_behind() { var b = AssassinRules.BackstabPoint(Vector2.zero, new Vector2(5, 0), 0.8f); Assert.AreEqual(5.8f, b.x, 1e-4f); Assert.AreEqual(0f, b.y, 1e-4f); }
     [Test] public void Mini_boss_sees_only_when_flag() { Assert.IsTrue(AssassinRules.HiddenFrom(true, false, true, false)); Assert.IsFalse(AssassinRules.HiddenFrom(true, false, true, true)); Assert.IsFalse(AssassinRules.HiddenFrom(true, true, false, false)); Assert.IsTrue(AssassinRules.HiddenFrom(true, false, false, true)); Assert.IsFalse(AssassinRules.HiddenFrom(false, false, false, true)); }
+    [Test] public void Ult_extension_capped_at_10s() { Assert.AreEqual(1f, AssassinRules.UltExtension(0f, 1f), 1e-4f); Assert.AreEqual(0.5f, AssassinRules.UltExtension(9.5f, 1f), 1e-4f); Assert.AreEqual(0f, AssassinRules.UltExtension(10f, 1f), 1e-4f); Assert.AreEqual(0f, AssassinRules.UltExtension(3f, 0f), 1e-4f); }
     [Test] public void Shadow_cap() { Assert.AreEqual(0, AssassinRules.ShadowsToRemove(7, 5, 12)); Assert.AreEqual(3, AssassinRules.ShadowsToRemove(10, 5, 12)); }
 }

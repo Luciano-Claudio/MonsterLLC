@@ -25,6 +25,10 @@ public static class AssassinRules
     public const float ExplosionRadius = 2f;           // 🔢
     public const float UltStrikeFraction = 0.5f;       // 🔢 golpe das sombras na Ultimate
     public const float UltStrikeInterval = 1f;         // 🔢
+    public const float MaxUltExtension = 10f; // 🔢 mega da Ultimate do Executor: no máximo +10 s por Ultimate
+    // Quanto a forma sombria ganha por uma execução, sem passar do teto somado da Ultimate atual.
+    public static float UltExtension(float alreadyExtended, float perExecution) =>
+        Mathf.Clamp(Mathf.Min(perExecution, MaxUltExtension - alreadyExtended), 0f, perExecution);
 
     public static bool? ExecutorFor(string specId) =>
         specId == ExecutorId ? true : specId == ShadowId ? false : (bool?)null;
