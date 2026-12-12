@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Assassin : HeroController
+public class Assassin : HeroController, ICloneHero
 {
     // ===================== Primário — Deadly Dash (GDD Seção 17.9) =====================
     // Redesenho a pedido do usuário: NÃO é mais um dash de verdade (sem translação contínua
@@ -614,4 +614,77 @@ public class Assassin : HeroController
     }
 
     // Sem override de CancelSecondaryAbility — não cancelável (GDD).
+
+    // ===================== Auto Play + clone (2026-12-12) =====================
+    // A Ultimate é a forma sombria do próprio herói — sem Ultimate por clone (exceção, como o Paladin).
+    protected override bool UltimateByClone => false;
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(BladeReach);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(BladeReach);
+
+    // Executor: boss/mini boss no alcance primeiro; senão o mais ferido (empate → o mais perto). Sombra: o mais perto.
+    private readonly List<float> autoHealth = new();
+    protected override int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions)
+    {
+        if (!isExecutor) return -1;
+        var enemies = AutoScanEnemies;
+        Vector2 origin = transform.position;
+        float range = BladeReach, rangeSqr = range * range, bestElite = float.MaxValue;
+        int elite = -1;
+        autoHealth.Clear();
+        for (int i = 0; i < positions.Count && i < enemies.Count; i++)
+        {
+            var e = enemies[i];
+            autoHealth.Add(e != null && e.stats.maxHealth > 0f ? e.stats.health / e.stats.maxHealth : 1f);
+            if (e == null || !(e.IsBoss || e.IsMiniBoss)) continue;
+            float d = (positions[i] - origin).sqrMagnitude;
+            if (d <= rangeSqr && d < bestElite) { bestElite = d; elite = i; }
+        }
+        if (elite >= 0) return elite;
+        var order = AssassinRules.VictimOrder(origin, positions, autoHealth, range);
+        return order.Count > 0 ? order[0] : -1;
+    }
+
+    // Executor: teleporta quando o alvo dá pra executar (ou é mini boss) e está no alcance do teleporte.
+    // Sombra: cercado → teleporta para longe e deixa a sombra explosiva.
+    protected override bool AutoPlayWantsShift()
+    {
+        if (!isExecutor) return AutoPlayRules.AssassinShadowWantsShift(autoScan.SurroundCount);
+        var t = autoScan.Target;
+        if (t == null || t.IsDead || t.stats.maxHealth <= 0f) return false;
+        float maxRange = teleportMaxRange * Cards.GetOwn(CardAbility.Shift, CardStat.Range);
+        if (((Vector2)t.transform.position - (Vector2)transform.position).sqrMagnitude > maxRange * maxRange) return false;
+        return t.IsMiniBoss || AssassinRules.ShouldExecute(t.stats.health / t.stats.maxHealth, t.IsBoss, ExecuteThresholdNow);
+    }
+
+    protected override Vector2 AutoPlayShiftAim()
+    {
+        Vector2 pos = transform.position;
+        if (isExecutor) return autoScan.Target != null ? (Vector2)autoScan.Target.transform.position - pos : base.AutoPlayShiftAim();
+        Vector2 away = pos - autoScan.SurroundCenter;
+        return away.sqrMagnitude > 0.0001f ? away.normalized * teleportMaxRange : base.AutoPlayShiftAim();
+    }
+
+    // Clone: uma leva de lâminas só de ida, da posição do clone (sem invisibilidade, sem isca, sem sombra).
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (target == null || dashProjectilePrefab == null) return;
+        HeroDamage.BeginPrimaryAttack();
+        Vector2 origin = clone.transform.position;
+        Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
+        float damage = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Primary, CardStat.Damage);
+        GetFanAngles(BladeCount, dashFanAngleStep, cloneAngles);
+        foreach (float angle in cloneAngles)
+        {
+            var obj = Instantiate(dashProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+            var p = obj.GetComponent<AssassinDashProjectile>();
+            if (p == null) { Destroy(obj); continue; }
+            p.Launch(this, RotateDegrees(aim, angle), damage, BladeSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
+            p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, EliteMultiplier, child: true);
+            p.SetCloneSource(s);
+        }
+    }
+    private readonly List<float> cloneAngles = new();
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // a Ultimate é do herói
+    public bool CloneShift(CloneSource s, PetController clone) => false;
 }

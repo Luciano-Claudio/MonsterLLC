@@ -39,6 +39,8 @@ public class AssassinDashProjectile : MonoBehaviour
     private EnemyController steerTarget; // Olho do Predador
     private float executeThreshold, eliteMultiplier;
     private bool isChild;
+    private CloneSource cloneFrom; // clone (carta): dano conta como do clone
+    public void SetCloneSource(CloneSource s) => cloneFrom = s;
     private readonly HashSet<EnemyController> thrustHit = new();
     private static readonly RaycastHit2D[] CastBuffer = new RaycastHit2D[32];
     private static readonly HitDistance HitOrder = new();
@@ -179,7 +181,7 @@ public class AssassinDashProjectile : MonoBehaviour
     private void ThrustHit(EnemyController enemy)
     {
         bool elite = enemy.IsBoss || enemy.IsMiniBoss;
-        HeroDamage.Direct(enemy, damage * (elite ? eliteMultiplier : 1f), ability, pierce: true, forceCrit: forceCrit);
+        HeroDamage.Direct(enemy, damage * (elite ? eliteMultiplier : 1f), ability, pierce: true, from: cloneFrom, forceCrit: forceCrit);
         if (owner != null) owner.TryExecute(enemy, ability, executeThreshold);
         if (!enemy.IsDead) enemy.ApplyKnockback(direction, knockbackForce);
         SpawnCardChildren(enemy);

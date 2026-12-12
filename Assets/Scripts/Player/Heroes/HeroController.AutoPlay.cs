@@ -35,6 +35,8 @@ public abstract partial class HeroController
     private readonly List<EnemyController> autoScanAlive = new List<EnemyController>(128); // paralela a autoScanPositions
     // Posições dos monstros vivos da última varredura (teleporte do Mage escolhe o lado vazio).
     protected IReadOnlyList<Vector2> AutoScanPositions => autoScanPositions;
+    // Os monstros dessas posições, no mesmo índice (Assassin Executor escolhe pela vida).
+    protected IReadOnlyList<EnemyController> AutoScanEnemies => autoScanAlive;
 
     // Trava de segurança: quem disparou o Shift em andamento. Shift automático fica com a mira presa no
     // vetor da IA (shiftAutoAim) até acabar — o mouse nunca influencia a trajetória dele.
