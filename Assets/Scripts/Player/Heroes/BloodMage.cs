@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BloodMage : HeroController
+public class BloodMage : HeroController, ICloneHero
 {
     // ===================== Primário — projétil reto com reserva de dano (GDD Seção 17.10/13) =====================
     [Header("Ataque primário — projétil reto com perfuração (leque igual ao martelo do Paladin)")]
@@ -292,11 +292,17 @@ public class BloodMage : HeroController
     {
         if (shockwaveSpawnFired) return;
         shockwaveSpawnFired = true;
+        SpawnShockwave(transform.position, null);
+        if (!isSacrifice) SummonUltimatePack(transform.position);
+    }
 
+    // O anel (herói ou clone da Ultimate). source = clone que soltou (nulo = herói).
+    private void SpawnShockwave(Vector2 at, CloneSource source)
+    {
         if (shockwavePrefab == null) return;
 
         float damagePerStage = AbilityDamage(CardAbility.Ultimate) * shockwaveDamageMultiplier;
-        var wave = Instantiate(shockwavePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+        var wave = Instantiate(shockwavePrefab, at, Quaternion.identity, HeroController.HerosContainer);
         // Escala o GameObject — BloodMageShockwave já lê transform.localScale sozinho pra
         // calcular o raio real (dano) e o gizmo, então os 3 tamanhos base passam sem
         // pré-multiplicar (1 único lugar aplicando o multiplicador, não 2 desalinháveis).
@@ -305,8 +311,7 @@ public class BloodMage : HeroController
         if (isSacrifice && Cards.Sum(CardAbility.Ultimate, CardStat.UltBleedHeal) > 0f)
             wave.OnBleedingHit = _ => Heal(EffectiveMaxHealth * 0.01f, showFloatingText: false);
         wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask,
-            BleedFractionNow, BleedSecondsNow);
-        if (!isSacrifice) SummonUltimatePack(transform.position);
+            BleedFractionNow, BleedSecondsNow, source);
     }
 
     // Animation Event, no fim do clipe de Ultimate (o anel já está rodando sozinho, GameObject
@@ -578,4 +583,46 @@ public class BloodMage : HeroController
     }
 
     // OnHeroDeath: só limpa os temporários (o fixo segue a regra do Mage — RespawnHeroFresh chama PetController.DestroyAll()).
+
+    // ===================== Auto Play + clone + Ultimate por clone (2026-12-12) =====================
+    // Ultimate por clone: um clone parado solta o anel (sem o salto); no Invocador os Elementais nascem em volta dele.
+    protected override bool UltimateByClone => true;
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(ProjectileRange);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(ProjectileRange);
+
+    protected override bool AutoPlayWantsShift()
+    {
+        if (!isSacrifice) return AutoPlayRules.BloodSummonerWantsShift(autoScan.HasTarget && autoScan.NearestSqr <= extractSearchRadius * extractSearchRadius);
+        int bleeding = 0;
+        foreach (var e in AutoScanOnScreen) if (BloodMageBleed.IsBleeding(e)) bleeding++;
+        return AutoPlayRules.BloodSacrificeWantsShift(stats.health / Mathf.Max(1f, EffectiveMaxHealth), bleeding);
+    }
+
+    // Golpe do clone: uma leva de projéteis da posição dele (sem custo de vida; sangra no Sacrifício).
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (target == null || projectilePrefab == null) return;
+        Vector2 origin = clone.transform.position;
+        Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
+        float damage = AbilityDamage(CardAbility.Primary);
+        GetFanAngles(ProjectileCountNow, aim, projectileAngles);
+        foreach (float angle in projectileAngles)
+        {
+            var obj = Instantiate(projectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+            var projectile = obj.GetComponent<BloodMageProjectile>();
+            if (projectile != null)
+                projectile.Launch(RotateDegrees(aim, angle), damage, damage * damageReserveMultiplier, enemyLayerMask, projectileSpeed, ProjectileRange,
+                    CardAbility.Primary, BleedFractionNow, BleedSecondsNow, s);
+        }
+    }
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (clone == null) return;
+        Vector2 at = clone.transform.position;
+        SpawnShockwave(at, s);
+        if (!isSacrifice) SummonUltimatePack(at);
+    }
+
+    public bool CloneShift(CloneSource s, PetController clone) => false;
 }

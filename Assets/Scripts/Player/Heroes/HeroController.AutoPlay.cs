@@ -34,6 +34,7 @@ public abstract partial class HeroController
     private readonly List<EnemyController> autoScanEnemies = new List<EnemyController>(128);
     private readonly List<Vector2> autoScanPositions = new List<Vector2>(128);
     private readonly List<EnemyController> autoScanAlive = new List<EnemyController>(128); // paralela a autoScanPositions
+    protected IReadOnlyList<EnemyController> AutoScanOnScreen => autoScanAlive; // monstros vivos na tela (Blood Mage: quantos sangram)
     // Posições dos monstros vivos da última varredura (teleporte do Mage escolhe o lado vazio).
     protected IReadOnlyList<Vector2> AutoScanPositions => autoScanPositions;
     // Os monstros dessas posições, no mesmo índice (Assassin Executor escolhe pela vida).

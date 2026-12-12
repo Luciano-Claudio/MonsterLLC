@@ -66,6 +66,15 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Blood Mage (2026-12-12): golpe = projéteis; ult = pose de sugar (sem o salto — o clone solta o anel parado).
+    [MenuItem("Tools/Cards/Build Blood Mage Clone Animator")]
+    public static void BuildBloodMage()
+    {
+        Build(Load("Assets/Animation/Heros/Blood_Mage/BloodMage.controller"), "Clone_BloodMage", "idle_", "walk_", "attack_", "AnimationProjectileLaunchEvent",
+            "shift_", "AnimationExtractBloodEvent");
+        AssetDatabase.SaveAssets();
+    }
+
     // Cleric (2026-12-11): 1 clone só — projéteis no golpe, Oração na ult (a especialização vem do herói).
     [MenuItem("Tools/Cards/Build Cleric Clone Animator")]
     public static void BuildCleric()
