@@ -311,6 +311,7 @@ public class Assassin : HeroController, ICloneHero
         Vector2 at = enemy.transform.position;
         HeroDamage.Direct(enemy, enemy.stats.health, ability, canCrit: false, juice: false, raw: true);
         LightFlashPool.Flash(at, LightFlashPool.HotWhite, 1.5f, 0.5f); // execução: clarão curto, sem luz forte
+        CardVfx.Play(RunSettings.Current.vfxExecuteRay, at); // raio da execução (mesmo efeito do Executioner's Mark)
         Sfx.Play(SoundId.AssassinExecute);
         if (isStealthActive && enemy.IsDead)
         {
@@ -601,7 +602,11 @@ public class Assassin : HeroController, ICloneHero
         Vector2 dir = to / need;
         float allowed = TeleportUtility.ResolveDistance(origin, dir, need, need, transform);
         if (allowed < need - 0.05f) return false; // não coube (obstáculo) → teleporte normal
+        AssassinShadow.Smoke(origin, 10); // some numa fumaça roxa...
         transform.position = dest;
+        AssassinShadow.Smoke(dest, 10);   // ...e surge atrás do monstro
+        CardVfx.Play(RunSettings.Current.vfxEchoSlash, target.transform.position); // o corte nas costas
+        LightFlashPool.Flash(target.transform.position, LightFlashPool.HotWhite, 1f, 0.4f);
 
         bool elite = target.IsBoss || target.IsMiniBoss;
         float dmg = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage) * (elite ? EliteMultiplier : 1f);

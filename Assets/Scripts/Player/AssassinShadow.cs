@@ -26,6 +26,17 @@ public class AssassinShadow : MonoBehaviour
     private LayerMask enemyMask;
     private readonly HashSet<EnemyController> frozen = new();
 
+    // Visual (2026-12-12, usuário: "nada mostra a sombra, a explosão nem o golpe"): sombra roxa que surge numa
+    // fumaça, a explosiva pisca em vermelho cada vez mais rápido e cresce até explodir (explosão de carta +
+    // estilhaços de fogo). Sem luz forte (feedback_additive_lights_wash_out).
+    public static readonly Color ShadowColor = new(0.45f, 0.28f, 0.8f, 0.85f);
+    public static readonly Color SmokeColor = new(0.35f, 0.2f, 0.6f, 1f);
+    private static readonly Color FuseColor = new(1f, 0.25f, 0.2f, 0.95f);
+    private const float FuseGrow = 0.3f; // 🔢 a explosiva cresce até +30%
+    private SpriteRenderer sr;
+    private float age, totalSeconds;
+    private Vector3 baseScale;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { alive.Clear(); UltStrikes = false; UltStrikeDamage = 0f; }
 
@@ -42,6 +53,10 @@ public class AssassinShadow : MonoBehaviour
         s.timeLeft = seconds; s.explodeDamage = explodeDamage; s.explodeRadius = explodeRadius;
         s.ability = ability; s.enemyMask = enemyMask; s.freezes = freezes; s.bladeOnVanish = bladeOnVanish;
         s.strikeTimer = AssassinRules.UltStrikeInterval;
+        s.age = 0f; s.totalSeconds = seconds; s.baseScale = obj.transform.localScale;
+        s.sr = obj.GetComponent<SpriteRenderer>();
+        s.ApplyLook();
+        Smoke(at, 12);
         alive.Add(s);
         Sfx.Play(SoundId.AssassinShadowSpawn);
         HeroDecoys.Register(obj.transform, commonsOnly: true);
@@ -60,6 +75,8 @@ public class AssassinShadow : MonoBehaviour
     {
         if (!GameplayGate.IsActive) return;
         timeLeft -= Time.deltaTime;
+        age += Time.deltaTime;
+        ApplyLook();
 
         if (UltStrikes)
         {
@@ -67,7 +84,12 @@ public class AssassinShadow : MonoBehaviour
             if (strikeTimer <= 0f)
             {
                 strikeTimer = AssassinRules.UltStrikeInterval;
-                foreach (var e in EnemiesWithin(TouchRadius)) HeroDamage.Direct(e, UltStrikeDamage, CardAbility.Ultimate);
+                bool slashed = false;
+                foreach (var e in EnemiesWithin(TouchRadius))
+                {
+                    HeroDamage.Direct(e, UltStrikeDamage, CardAbility.Ultimate);
+                    if (!slashed) { CardVfx.Play(RunSettings.Current.vfxEchoSlash, e.transform.position); slashed = true; } // 1 corte por sombra
+                }
             }
         }
         if (freezes)
@@ -109,16 +131,45 @@ public class AssassinShadow : MonoBehaviour
                 float d = ((Vector2)e.transform.position - (Vector2)transform.position).sqrMagnitude;
                 if (d < bestSqr) { bestSqr = d; best = e; }
             }
-            if (best != null) HeroDamage.Direct(best, bladeOnVanish, CardAbility.Primary);
+            if (best != null)
+            {
+                HeroDamage.Direct(best, bladeOnVanish, CardAbility.Primary);
+                CardVfx.Play(RunSettings.Current.vfxEchoSlash, best.transform.position);
+            }
         }
         if (explodeDamage > 0f)
         {
             foreach (var e in EnemiesWithin(explodeRadius)) HeroDamage.Direct(e, explodeDamage, ability);
-            LightFlashPool.Flash(transform.position, LightFlashPool.Fire, explodeRadius, 0.6f);
-            HeroActionFx.Cloud(transform.position);
+            Vector2 p = transform.position;
+            LightFlashPool.Flash(p, LightFlashPool.Fire, explodeRadius, 0.6f);
+            CardVfx.Play(RunSettings.Current.vfxDotExplosion, p);
+            PixelBurstPool.Burst(p, 24, Vector2.up, 360f, 4f * Mathf.Max(1f, explodeRadius / AssassinRules.ExplosionRadius), 0f, 0.45f,
+                LightFlashPool.Fire, front: true, sizePx: 2);
+            HeroActionFx.Cloud(p);
             Sfx.Play(SoundId.AssassinShadowExplode);
         }
+        else Smoke(transform.position, 8); // some numa fumaça roxa
         Vanish();
+    }
+
+    public static void Smoke(Vector2 at, int count) =>
+        PixelBurstPool.Burst(at, count, Vector2.up, 360f, 2.5f, 0f, 0.4f, SmokeColor, front: true, sizePx: 2);
+
+    private void ApplyLook()
+    {
+        if (sr == null) return;
+        bool explosive = explodeDamage > 0f;
+        float fade = AssassinRules.ShadowFade(age, explosive ? 1f : timeLeft); // a explosiva não some antes de explodir
+        Color c = ShadowColor;
+        if (explosive)
+        {
+            float period = AssassinRules.FusePeriod(timeLeft, totalSeconds);
+            if (Mathf.Repeat(timeLeft, period) < period * 0.5f) c = FuseColor;
+            float grow = 1f + FuseGrow * (1f - Mathf.Clamp01(totalSeconds > 0f ? timeLeft / totalSeconds : 0f));
+            transform.localScale = baseScale * grow;
+        }
+        c.a *= fade;
+        sr.color = c;
     }
 
     private void Vanish()

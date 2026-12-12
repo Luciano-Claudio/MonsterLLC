@@ -68,5 +68,16 @@ public static class AssassinRules
     public static bool HiddenFrom(bool untargetable, bool isBoss, bool isMiniBoss, bool miniBossSees) =>
         untargetable && !isBoss && !(isMiniBoss && miniBossSees);
 
+    // Visual da sombra (2026-12-12, pedido do usuário: "nada mostra a sombra/explosão/golpe"):
+    // sombra explosiva pisca em vermelho cada vez mais rápido (0,4 s → 0,08 s por piscada) até explodir.
+    public const float FuseSlowPeriod = 0.4f, FuseFastPeriod = 0.08f;
+    public static float FusePeriod(float timeLeft, float total) =>
+        Mathf.Lerp(FuseFastPeriod, FuseSlowPeriod, total > 0f ? Mathf.Clamp01(timeLeft / total) : 0f);
+
+    // Sombra surge em 0,15 s e some em 0,3 s (0 = invisível, 1 = cheia).
+    public const float ShadowFadeIn = 0.15f, ShadowFadeOut = 0.3f;
+    public static float ShadowFade(float age, float timeLeft) =>
+        Mathf.Clamp01(Mathf.Min(age / ShadowFadeIn, timeLeft / ShadowFadeOut));
+
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }
