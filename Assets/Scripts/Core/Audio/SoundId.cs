@@ -38,6 +38,8 @@ public enum SoundId
     GunslingerShot, GunslingerChargedShot, GunslingerFan, GunslingerFirePatch,
     // Assassin (ativação, 2026-12-12)
     AssassinThrust, AssassinExecute, AssassinBackstab, AssassinShadowSpawn, AssassinShadowExplode,
+    // Blood Mage (ativação, 2026-12-12)
+    BloodBolt, BloodCost, BloodDrain, BloodOrbArrive, BloodSummon,
 }
 
 public enum SoundCategory { Sfx, Ui }

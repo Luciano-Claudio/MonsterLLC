@@ -238,3 +238,13 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `AssassinBackstab` | Golpe pelas Costas do Executor (Shift) | `16bit/Parry` (3) |
 | `AssassinShadowSpawn` | nasce uma sombra da Sombra (volume baixo, intervalo de 0,15 s) | `16bit/Specter-Rise` (3) |
 | `AssassinShadowExplode` | sombra explosiva estoura | `16bit/Vacuum-Collapse` (3) |
+
+## Blood Mage (ativação, 2026-12-12) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `BloodBolt` | disparo do ataque básico (1x por leva de projéteis) | `16bit/Ion-Needle` (3) |
+| `BloodCost` | Sacrifício paga vida pelo disparo (no máximo 1x a cada 0,15 s) | `16bit/Curse-Applied` (3) |
+| `BloodDrain` | começa o Shift (dreno) nas duas especializações | `16bit/Dark-Ritual` (3) |
+| `BloodOrbArrive` | orbe de sangue chega no herói e cura (várias juntas = intervalo de 0,1 s) | `16bit/Heart-Pickup` (3) |
+| `BloodSummon` | nasce um Elemental temporário do Invocador (Shift, Ultimate, mega) | `16bit/Minor-Ritual` (3) |

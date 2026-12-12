@@ -1452,6 +1452,66 @@ MonoBehaviour:
     minInterval: 0.1
     important: 0
     startOffset: 0
+  - id: 124
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 3c4eba406e115764e90a4db6b7abafbd, type: 3}
+    - {fileID: 8300000, guid: ab586db2b4e0a444eb79e9e401b3010b, type: 3}
+    - {fileID: 8300000, guid: 0d7a5f654fbf4c747b7c33baa93027b6, type: 3}
+    volume: 0.25
+    pitchJitter: 0.08
+    maxVoices: 2
+    minInterval: 0.08
+    important: 0
+    startOffset: 0
+  - id: 125
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: bc8845b7d11f2594f91398d10186756e, type: 3}
+    - {fileID: 8300000, guid: d26f68eda0bd57f4ca5a3abe49894146, type: 3}
+    - {fileID: 8300000, guid: 7e252cc87bf734e4cb31ff35d4492f8b, type: 3}
+    volume: 0.2
+    pitchJitter: 0.05
+    maxVoices: 1
+    minInterval: 0.15
+    important: 0
+    startOffset: 0
+  - id: 126
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: f9d0aad098909da4f955ef8648f8c3ad, type: 3}
+    - {fileID: 8300000, guid: 9b037b7ff94c8fc4a9c0b6ff096b0239, type: 3}
+    - {fileID: 8300000, guid: 037859c715e824843bdb1421efecec41, type: 3}
+    volume: 0.35
+    pitchJitter: 0.05
+    maxVoices: 1
+    minInterval: 0.2
+    important: 0
+    startOffset: 0
+  - id: 127
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: b38dc5facd3913c41a1183648801b7b3, type: 3}
+    - {fileID: 8300000, guid: d4de579bfd8b71c4cab263d577ffb3d9, type: 3}
+    - {fileID: 8300000, guid: bb25edd38b539b44983b413d362971e6, type: 3}
+    volume: 0.2
+    pitchJitter: 0.1
+    maxVoices: 2
+    minInterval: 0.1
+    important: 0
+    startOffset: 0
+  - id: 128
+    category: 0
+    clips:
+    - {fileID: 8300000, guid: 136d26e9a35f54247a4b1367c5b1fbcd, type: 3}
+    - {fileID: 8300000, guid: e0931f3991accba49b2d984b84de28cd, type: 3}
+    - {fileID: 8300000, guid: da5ca86f27ce36d45bd34cbc6d9e0031, type: 3}
+    volume: 0.25
+    pitchJitter: 0.1
+    maxVoices: 2
+    minInterval: 0.15
+    important: 0
+    startOffset: 0
   menu: {fileID: 8300000, guid: 5a1385081815cc04eaf5fa13e64ccf40, type: 3}
   run1: {fileID: 8300000, guid: b40bada8b620b474da3b23eb4b596717, type: 3}
   run2: {fileID: 8300000, guid: 13cd42796ea5bb149828abe6ac50afa2, type: 3}

@@ -185,6 +185,7 @@ public class BloodMage : HeroController, ICloneHero
         projectileLaunchFired = true;
 
         if (projectilePrefab == null) return;
+        Sfx.Play(SoundId.BloodBolt);
 
         float damage = AbilityDamage(CardAbility.Primary);
         float reserve = damage * damageReserveMultiplier;
@@ -221,6 +222,7 @@ public class BloodMage : HeroController, ICloneHero
         float cost = BloodPriceNow;
         if (cost <= 0f) return;
         LoseHealthDirect(cost);
+        Sfx.Play(SoundId.BloodCost);
         PixelBurstPool.Burst((Vector2)transform.position + Vector2.up * 0.6f, 6, Vector2.up, 120f, 2.5f, 9f, 0.5f, BloodDropColor, front: true, sizePx: 1);
     }
 
@@ -351,6 +353,7 @@ public class BloodMage : HeroController, ICloneHero
     {
         if (extractHitFired) return;
         extractHitFired = true;
+        Sfx.Play(SoundId.BloodDrain);
 
         if (isSacrifice) { MassDrain(); return; }
         FindNearestLivingEnemies(extractTargetCount, extractTargets);
@@ -486,6 +489,7 @@ public class BloodMage : HeroController, ICloneHero
     private void OnBloodOrbArrived(float healAmount)
     {
         Heal(healAmount);
+        Sfx.Play(SoundId.BloodOrbArrive); // várias orbes juntas = minInterval do SoundLibrary segura
 
         if (isAttacking || consumeCooldownRemaining > 0f) return;
 
@@ -554,6 +558,7 @@ public class BloodMage : HeroController, ICloneHero
     private void SummonTemporary(Vector2 at, float seconds)
     {
         if (petSummoner == null) return;
+        Sfx.Play(SoundId.BloodSummon);
         petSummoner.SpawnTemporary(transform, at, TempSize, PetActionSpeed, TempDamage, PetCooldown, 1f, seconds);
     }
 

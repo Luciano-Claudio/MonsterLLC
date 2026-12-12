@@ -38,7 +38,7 @@ duas listas:
 | Gunslinger | **Feito (2026-12-11):** clarão curto no cano a cada tiro/leque (`HotWhite` no Deadeye, `Fire` no Hellfire; raio 1,5); `FireLight` fraca (raio 1,5, 0,12) nas pocinhas do primário e do Shift — as da Ultimate ficam sem luz (~40 juntas pesariam no WebGL). |
 | Paladin | **Feito (2026-12-11):** martelo com `FireLight` quente fraca (raio 1,5, 0,12) no voo; clarão `HotWhite` no impacto; poeira (`HeroActionFx.Cloud`) no golpe de escudo. |
 | Cleric | **Feito (2026-12-11):** o projétil já tinha luz no prefab (filho "Light", Multiply amarelada); clarão suave `HotWhite` em cada onda da Reza. |
-| Blood Mage | Luz vermelha fraca no projétil, na onda de choque e no Blood Orb. Usar Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
+| Blood Mage | **Feito (2026-12-12), sem luz forte:** custo de vida do Sacrifício = gotinhas de sangue saindo do herói; sangramento = clipe `Bleeding` dos status; Elemental temporário fica meio transparente no último segundo. Se um dia pedir luz: vermelha fraca, Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
 | Druid | Luz verde fraca na rachadura do chão e nas vinhas. |
 | Assassin | **Feito (2026-12-12):** nada de luz forte (herói "das sombras"). Execução = clarão curto `HotWhite` (raio 1,5, 0,5); sombra explosiva = clarão `Fire` + nuvem (`HeroActionFx.Cloud`). Dash continua sem luz. |
 
