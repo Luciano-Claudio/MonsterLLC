@@ -591,7 +591,7 @@ Content;shop.perm_ultimate_charge.title;Ultimate Charge;Carga da Ultimate;
 Content;shop.perm_ultimate_charge.desc;You gain 10% more Ultimate energy per level (up to +30%).;+10% de energia da Ultimate por nível (até +30%).;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Custo da Ultimate;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;A Ultimate gasta 5% menos energia por nível (até 15%).;
-Content;hero.Assassin.story;"Dashes through enemies while briefly invisible and teleports short distances. Ultimate: an unstoppable, damage-immune blade storm.";Atravessa os inimigos enquanto fica invisível por um instante e se teleporta em distâncias curtas. Ultimate: uma tempestade de lâminas que ninguém segura e que é imune a dano.;
+Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Ataca das sombras com lâminas que vão e voltam e teleportes curtos. Ultimate: fica invisível, mas bosses e mini bosses ainda o enxergam.";
 Content;hero.Barbarian.story;"Passive: deals up to 3x damage the lower health drops. Ground slams burn the floor over time, and the Ultimate fires projectiles in every direction.";"Passiva: quanto menos vida, mais dano, até 3x. Os golpes no chão deixam o solo queimando, e a Ultimate dispara projéteis para todos os lados.";
 Content;hero.BloodMage.story;"Commands a Blood Elemental pet, resummoned every day. Drains blood from nearby enemies to heal, and the Ultimate unleashes an expanding shockwave.";"Comanda um pet Elemental de Sangue, que volta todo dia. Drena o sangue dos inimigos por perto para se curar, e a Ultimate libera uma onda de choque que vai se espalhando.";
 Content;hero.Cleric.story;"Fires homing bolts of light at nearby enemies. Prays to heal in quick waves, and the Prayer Ultimate curses the surrounding area.";"Lança projéteis de luz teleguiados nos inimigos próximos. Reza para se curar em ondas rápidas, e a Ultimate Oração amaldiçoa a área em volta.";
@@ -1129,3 +1129,93 @@ Content;card.gunslinger_ult_shots.title;Bullet Storm;Chuva de Balas;
 Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);Mais tiros na Ultimate (5 > 8 > 12);
 Content;shop.perm_gunslinger_bullets.title;Bullets;Balas;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 Bala por nível, até +5 (Hellfire: +1 leque).";
+Content;spec.assassin_executor.name;Executor;Executor;
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, hunt the most wounded and execute the weak.";"Suas lâminas atravessam os inimigos em linha, caçam os mais feridos e executam os fracos.";
+Content;skill.assassin_executor.0.name;Executing Thrust;Estocada Executora;
+Content;skill.assassin_executor.0.desc;Thrusts blades straight through enemies. Extra blades hunt the most wounded. Weak enemies are executed.;Crava lâminas em linha reta através dos inimigos. Lâminas extras caçam os mais feridos. Inimigos fracos são executados.;
+Content;skill.assassin_executor.1.name;Backstab;Golpe pelas Costas;
+Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Teleporta para trás do inimigo mirado e golpeia. Se matar, a recarga zera.";
+Content;skill.assassin_executor.2.name;Shadow Form;Forma Sombria;
+Content;skill.assassin_executor.2.desc;Turns invisible and attacks without cooldown. Every hit is critical. Bosses and mini bosses still see you.;Fica invisível e ataca sem recarga. Todo golpe é crítico. Bosses e mini bosses ainda te enxergam.;
+Content;spec.assassin_shadow.name;Shadow;Sombra;
+Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";"Suas lâminas deixam sombras que atraem a horda, e seu teleporte deixa uma que explode.";
+Content;skill.assassin_shadow.0.name;Shadow Circle;Círculo de Sombras;
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde.";"Lança lâminas ao seu redor. Onde cada uma para, uma sombra atrai a horda.";
+Content;skill.assassin_shadow.1.name;Exploding Shadow;Sombra Explosiva;
+Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;Teleporta e deixa para trás uma sombra que explode.;
+Content;skill.assassin_shadow.2.name;Shadow Form;Forma Sombria;
+Content;skill.assassin_shadow.2.desc;Turns invisible and attacks without cooldown. Your shadows strike nearby enemies. Bosses and mini bosses still see you.;Fica invisível e ataca sem recarga. Suas sombras golpeiam os inimigos por perto. Bosses e mini bosses ainda te enxergam.;
+Content;card.assassin_backstab_damage.title;Twist the Knife;Torcer a Faca;
+Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} de Dano do Golpe pelas Costas;
+Content;card.assassin_blades.title;Extra Blade;Lâmina Extra;
+Content;card.assassin_blades.desc;+{0} Blade;+{0} Lâmina;
+Content;card.assassin_cooldown.title;Swift Hands;Mãos Ligeiras;
+Content;card.assassin_cooldown.desc;-{0} Primary Cooldown;-{0} de Cooldown do Primário;
+Content;card.assassin_crit.title;Weak Spot;Ponto Fraco;
+Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} de Chance de Crítico;
+Content;card.assassin_elite_damage.title;Giant Slayer;Mata-Gigantes;
+Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} de dano em bosses e mini bosses;
+Content;card.assassin_execute_threshold.title;Mercy Kill;Golpe de Misericórdia;
+Content;card.assassin_execute_threshold.desc;Executes monsters under +{0} more health;Executa monstros com até +{0} a mais de vida;
+Content;card.assassin_explosion_area.title;Wide Blast;Explosão Ampla;
+Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} de Área da Sombra Explosiva;
+Content;card.assassin_explosion_damage.title;Volatile Shade;Sombra Volátil;
+Content;card.assassin_explosion_damage.desc;+{0} Exploding Shadow Damage;+{0} de Dano da Sombra Explosiva;
+Content;card.assassin_pierce.title;Through and Through;De Lado a Lado;
+Content;card.assassin_pierce.desc;+{0} enemy pierced per thrust;+{0} inimigo atravessado por estocada;
+Content;card.assassin_primary_damage.title;Sharpened Edge;Fio Afiado;
+Content;card.assassin_primary_damage.desc;+{0} Primary Damage;+{0} de Dano do Primário;
+Content;card.assassin_range.title;Long Reach;Alcance Longo;
+Content;card.assassin_range.desc;+{0} Blade Range;+{0} de Alcance da Lâmina;
+Content;card.assassin_shadow_count.title;Twin Shades;Sombras Gêmeas;
+Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} Sombra por lâmina;
+Content;card.assassin_shadow_duration.title;Lingering Shade;Sombra Persistente;
+Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;+{0}s de duração da Sombra;
+Content;card.assassin_shadow_slow.title;Cold Shade;Sombra Gélida;
+Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;Sombras congelam por um instante os monstros que as tocam;
+Content;card.assassin_shift_cooldown.title;Quick Step;Passo Rápido;
+Content;card.assassin_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.assassin_teleport_range.title;Far Step;Passo Distante;
+Content;card.assassin_teleport_range.desc;+{0} Teleport Range;+{0} de Alcance do Teleporte;
+Content;card.assassin_ult_cost_executor.title;Patient Killer;Matador Paciente;
+Content;card.assassin_ult_cost_executor.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
+Content;card.assassin_ult_cost_shadow.title;Darkness Within;Escuridão Interior;
+Content;card.assassin_ult_cost_shadow.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
+Content;card.assassin_ult_damage.title;Night Terror;Terror Noturno;
+Content;card.assassin_ult_damage.desc;+{0} Ultimate Damage;+{0} de Dano da Ultimate;
+Content;card.assassin_ult_duration.title;Deep Shadows;Sombras Profundas;
+Content;card.assassin_ult_duration.desc;+{0}s Shadow Form duration;+{0}s de duração da Forma Sombria;
+Content;card.badlands_assassin_executor_primary.title;Badlands Guillotine;Guilhotina das Badlands;
+Content;card.badlands_assassin_executor_primary.desc;"+50% Primary damage
+-40% Primary cooldown
+Mini bosses under 10% health are executed";"+50% de dano do Primário
+-40% de cooldown do Primário
+Mini bosses com menos de 10% de vida são executados";
+Content;card.badlands_assassin_executor_shift.title;Badlands Ambush;Emboscada das Badlands;
+Content;card.badlands_assassin_executor_shift.desc;"+50% Backstab damage
+Teleport has 2 charges";"+50% de dano do Golpe pelas Costas
+Teleporte com 2 cargas";
+Content;card.badlands_assassin_executor_ultimate.title;Badlands Reaper;Ceifador das Badlands;
+Content;card.badlands_assassin_executor_ultimate.desc;"+50% Ultimate damage
+-40% Ultimate energy cost
+Each execution in Shadow Form adds +1s to it";"+50% de dano da Ultimate
+-40% de custo de energia da Ultimate
+Cada execução na Forma Sombria soma +1s a ela";
+Content;card.badlands_assassin_shadow_primary.title;Badlands Phantom;Fantasma das Badlands;
+Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
+-40% Primary cooldown
+When a Shadow fades, it strikes the nearest monster";"+50% de dano do Primário
+-40% de cooldown do Primário
+Quando uma Sombra some, ela golpeia o monstro mais perto";
+Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Iscas das Badlands;
+Content;card.badlands_assassin_shadow_shift.desc;"-40% Shift cooldown
+The teleport leaves 3 Exploding Shadows";"-40% de cooldown do Shift
+O teleporte deixa 3 Sombras Explosivas";
+Content;card.badlands_assassin_shadow_ultimate.title;Badlands Eclipse;Eclipse das Badlands;
+Content;card.badlands_assassin_shadow_ultimate.desc;"+50% Ultimate damage
+-40% Ultimate energy cost
+Shadows explode when Shadow Form ends";"+50% de dano da Ultimate
+-40% de custo de energia da Ultimate
+As Sombras explodem quando a Forma Sombria acaba";
+Content;shop.perm_assassin_blades.title;Blades;Lâminas;
+Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level.;Seu ataque lança 1 lâmina a mais por nível.;

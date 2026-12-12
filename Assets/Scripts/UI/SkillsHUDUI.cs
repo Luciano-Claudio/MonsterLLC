@@ -24,6 +24,10 @@ public class SkillsHUDUI : MonoBehaviour
     [SerializeField] private Image primaryIcon;
     [SerializeField] private Image shiftIcon;
     [SerializeField] private Image ultimateIcon;
+    // 2026-12-12 (usuário: "na Ultimate do Assassin aparece a bomba do Rogue"): o "Ussage" da Ultimate (aparece
+    // enquanto ela está ativa) tem o PRÓPRIO Hability_Icon, que ninguém trocava — ficava no padrão da cena (bomba
+    // do Rogue). Vazio = procura Ussage/Hability_Icon ao lado do ultimateIcon.
+    [SerializeField] private Image ultimateInUseIcon;
 
     [Header("Botões (ligados ao herói na hora que ele spawna)")]
     [SerializeField] private Button primaryButton;
@@ -93,12 +97,20 @@ public class SkillsHUDUI : MonoBehaviour
 
             if (primaryIcon != null) primaryIcon.sprite = set.primary;
             if (shiftIcon != null) shiftIcon.sprite = set.shift;
-            if (ultimateIcon != null) ultimateIcon.sprite = set.ultimate;
+            SetUltimateSprite(set.ultimate);
             defaultPrimaryIcon = set.primary;
             defaultShiftIcon = set.shift;
             defaultUltimateIcon = set.ultimate;
             return;
         }
+    }
+
+    private void SetUltimateSprite(Sprite sprite)
+    {
+        if (ultimateIcon != null) ultimateIcon.sprite = sprite;
+        if (ultimateInUseIcon == null && ultimateIcon != null && ultimateIcon.transform.parent != null)
+            ultimateInUseIcon = ultimateIcon.transform.parent.Find("Ussage/Hability_Icon")?.GetComponent<Image>();
+        if (ultimateInUseIcon != null) ultimateInUseIcon.sprite = sprite;
     }
 
     // slot: 0 = Primary_Attack, 1 = Shift, 2 = Ultimate (ver GameEvents.ActionIconOverrideChanged). icon
@@ -114,7 +126,7 @@ public class SkillsHUDUI : MonoBehaviour
                 if (shiftIcon != null) shiftIcon.sprite = icon != null ? icon : defaultShiftIcon;
                 break;
             case 2:
-                if (ultimateIcon != null) ultimateIcon.sprite = icon != null ? icon : defaultUltimateIcon;
+                SetUltimateSprite(icon != null ? icon : defaultUltimateIcon);
                 break;
         }
     }

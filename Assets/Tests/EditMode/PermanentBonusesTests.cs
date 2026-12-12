@@ -114,6 +114,14 @@ public class PermanentBonusesTests
     }
 
     [Test]
+    public void Assassin_blade_level()
+    {
+        PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.AssassinBlades, 3 } },
+            new Dictionary<PermanentStat, float> { { PermanentStat.AssassinBlades, 1f } });
+        Assert.AreEqual(3, PermanentBonuses.AssassinBladeLevel);
+    }
+
+    [Test]
     public void Druid_nature_level()
     {
         PermanentBonuses.BuildFrom(new Dictionary<PermanentStat, int> { { PermanentStat.DruidNature, 3 } },

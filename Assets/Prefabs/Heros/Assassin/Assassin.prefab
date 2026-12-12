@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7400000000000007}
   - component: {fileID: 7400000000000008}
   - component: {fileID: 6784846387163197395}
+  - component: {fileID: 7255936473438691226}
   m_Layer: 8
   m_Name: Assassin
   m_TagString: Player
@@ -241,6 +242,7 @@ MonoBehaviour:
   stealthAttackIcon: {fileID: 8251029957949415804, guid: b173a8b3a6b2660428731b74fab78c14, type: 3}
   stealthShiftIcon: {fileID: -119294674, guid: 1c97804d5ea8f1b46ac9784493ac66bc, type: 3}
   teleportMaxRange: 5
+  shadowPrefab: {fileID: 5558883540010313633, guid: a04592222c3c04641ae122ed16088008, type: 3}
 --- !u!114 &7400000000000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +295,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.5}
   m_Size: {x: 1, y: 1.5}
   m_Direction: 0
+--- !u!114 &7255936473438691226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7400000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 7600000000000001, guid: 4a51b0e64caf0b049a47aa4b3f231af4, type: 3}
+  clonePrefabFeral: {fileID: 0}
+  spawnDistance: 1.2
 --- !u!1 &7400000000000009
 GameObject:
   m_ObjectHideFlags: 0

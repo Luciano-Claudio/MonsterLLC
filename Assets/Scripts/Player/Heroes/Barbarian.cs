@@ -699,7 +699,7 @@ public class Barbarian : HeroController, ICloneHero
     // ultimate/movimento continuam funcionando normalmente durante o buff. Não cancelável
     // (sem override de CancelSecondaryAbility) — roda até secondaryAbilityDuration acabar.
     // Auto Play — golpe corpo a corpo (hitboxes de raio 1,5 a ~1,4 do centro); Fúria sempre que tiver 2+ monstros perto ou chefe.
-    protected override float AutoPlayPrimaryRange => 3f; // 🔢
+    protected override float AutoPlayPrimaryRange => 3f * Mathf.Abs(transform.localScale.x); // 🔢 hitboxes crescem com o corpo (tamanho)
     protected override bool ShiftUsesAim => false; // Fúria é buff, sem mira
     protected override bool AutoPlayWantsShift() => AutoPlayRules.BarbarianWantsFury(autoScan.CloseCount, autoScan.BossNear);
 

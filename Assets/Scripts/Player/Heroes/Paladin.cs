@@ -369,7 +369,7 @@ public class Paladin : HeroController, ICloneHero
     }
 
     // ===================== Auto Play + clone (ativação 2026-12-11) =====================
-    protected override float AutoPlayPrimaryRange => hammerMaxRange;
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(hammerMaxRange + HammerRadius); // explosão no fim do voo
     // Golpe automático (2026-12-11): conta quem o golpe ACERTARIA (as 4 áreas do escudo, alcance real ~4,5) em vez do
     // raio de 2 do "cercado" — assim ele espera o grupo entrar no alcance. Recontado só 10x/s (ScanInterval).
     protected override bool AutoPlayWantsShift()
@@ -420,7 +420,7 @@ public class Paladin : HeroController, ICloneHero
 
     public bool CloneShift(CloneSource s, PetController clone) => false; // golpe de escudo é do corpo do Paladin
 
-    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(hammerMaxRange);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(hammerMaxRange + HammerRadius);
 
     // Morte encerra a run: a bolha só some (antes reativava — regra da época em que a morte repetia o dia).
     protected override void OnHeroDeath()

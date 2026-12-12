@@ -20,8 +20,25 @@ public class AutoPlayRulesTests
         Assert.IsFalse(AutoPlayRules.InRange(9.1f, 3f));
     }
 
-    [Test] public void Ranged_hero_range_is_capped_to_the_screen() => Assert.AreEqual(10f, AutoPlayRules.CapRange(20f));
+    // 2026-12-12 (usuário): o limite é a tela visível (meia largura), não 10 fixo.
+    [Test] public void Range_is_capped_to_the_visible_screen()
+    {
+        AutoPlayRules.SetView(20f, 11.25f);
+        Assert.AreEqual(20f, AutoPlayRules.CapRange(30f));
+        Assert.AreEqual(15f, AutoPlayRules.CapRange(15f));
+        AutoPlayRules.SetView(10f, 5f);
+        Assert.AreEqual(10f, AutoPlayRules.CapRange(15f));
+        AutoPlayRules.SetView(AutoPlayRules.DefaultViewHalfWidth, AutoPlayRules.DefaultViewHalfHeight);
+    }
     [Test] public void Short_range_is_kept() => Assert.AreEqual(3f, AutoPlayRules.CapRange(3f));
+    [Test] public void Sees_only_what_is_on_screen()
+    {
+        AutoPlayRules.SetView(20f, 11.25f);
+        Assert.IsTrue(AutoPlayRules.OnScreen(new Vector2(19f, 0f)));
+        Assert.IsFalse(AutoPlayRules.OnScreen(new Vector2(0f, 12f)));
+        Assert.AreEqual(Mathf.Sqrt(20f * 20f + 11.25f * 11.25f), AutoPlayRules.ScanRadius, 1e-3f);
+        AutoPlayRules.SetView(AutoPlayRules.DefaultViewHalfWidth, AutoPlayRules.DefaultViewHalfHeight);
+    }
 
     [Test] public void Ultimate_waits_for_a_crowd()
     {
@@ -82,8 +99,10 @@ public class AutoPlayRulesTests
 
     [Test] public void Druid_primary_range_per_form()
     {
-        Assert.AreEqual(AutoPlayRules.MaxPrimaryRange, AutoPlayRules.DruidPrimaryRange(feral: false, bodyScale: 1f), 0.001f);
-        Assert.AreEqual(3.9f, AutoPlayRules.DruidPrimaryRange(feral: true, bodyScale: 1.3f), 0.001f);
+        AutoPlayRules.SetView(20f, 11.25f);
+        Assert.AreEqual(15f, AutoPlayRules.DruidPrimaryRange(feral: false, bodyScale: 1f, clawArea: 1f, vineRadius: 15f), 0.001f);
+        Assert.AreEqual(3.9f, AutoPlayRules.DruidPrimaryRange(feral: true, bodyScale: 1.3f, clawArea: 1f, vineRadius: 15f), 0.001f);
+        Assert.AreEqual(4.5f, AutoPlayRules.DruidPrimaryRange(feral: true, bodyScale: 1f, clawArea: 1.5f, vineRadius: 15f), 0.001f); // carta de área
     }
 
     [Test] public void Mage_teleports_when_surrounded()
@@ -138,6 +157,7 @@ public class AutoPlayRulesTests
     }
 
     // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
+    [Test] public void Assassin_shadow_teleports_when_crowded() { Assert.IsTrue(AutoPlayRules.AssassinShadowWantsShift(3)); Assert.IsFalse(AutoPlayRules.AssassinShadowWantsShift(2)); }
     [Test] public void Gunslinger_recoils_when_crowded() { Assert.IsTrue(AutoPlayRules.GunslingerWantsShift(3)); Assert.IsFalse(AutoPlayRules.GunslingerWantsShift(2)); }
     [Test] public void Paladin_bashes_when_surrounded() { Assert.IsTrue(AutoPlayRules.PaladinWantsBash(3)); Assert.IsFalse(AutoPlayRules.PaladinWantsBash(2)); }
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
@@ -260,6 +280,8 @@ public class AutoPlayRulesTests
         Assert.AreEqual(4.5f, AutoPlayRules.MagePrimaryRange(1f, 1f, 1f), 1e-4f);
         Assert.AreEqual(6.75f, AutoPlayRules.MagePrimaryRange(1f, 1.5f, 1f), 1e-4f);
         Assert.AreEqual(9f, AutoPlayRules.MagePrimaryRange(1f, 1f, 2f), 1e-4f);
-        Assert.AreEqual(AutoPlayRules.MaxPrimaryRange, AutoPlayRules.MagePrimaryRange(2f, 2f, 1f), 1e-4f);
+        AutoPlayRules.SetView(10f, 5f);
+        Assert.AreEqual(10f, AutoPlayRules.MagePrimaryRange(2f, 2f, 1f), 1e-4f);
+        AutoPlayRules.SetView(AutoPlayRules.DefaultViewHalfWidth, AutoPlayRules.DefaultViewHalfHeight);
     }
 }

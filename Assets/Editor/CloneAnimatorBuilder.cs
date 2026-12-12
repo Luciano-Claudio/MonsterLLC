@@ -56,6 +56,16 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Assassin (2026-12-12): o ataque do herói só existe em e/n/s/w (attack_start_*) — cada diagonal do clone usa o lado
+    // mais perto; o evento do fim do "Start" solta as lâminas (Assassin.CloneAttack). Sem Ultimate no clone.
+    [MenuItem("Tools/Cards/Build Assassin Clone Animator")]
+    public static void BuildAssassin()
+    {
+        Build(Load("Assets/Animation/Heros/Assassin/Assassin.controller"), "Clone_Assassin", "idle_", "walk_", "attack_start_", "AnimationDashStartEndEvent",
+            attackDirMap: new Dictionary<string, string> { { "ne", "e" }, { "se", "s" }, { "sw", "w" }, { "nw", "n" } });
+        AssetDatabase.SaveAssets();
+    }
+
     // Cleric (2026-12-11): 1 clone só — projéteis no golpe, Oração na ult (a especialização vem do herói).
     [MenuItem("Tools/Cards/Build Cleric Clone Animator")]
     public static void BuildCleric()
@@ -79,7 +89,7 @@ public static class CloneAnimatorBuilder
     private static RuntimeAnimatorController Load(string path) => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(path);
 
     public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent,
-        string ultPrefix = null, string ultEvent = null)
+        string ultPrefix = null, string ultEvent = null, Dictionary<string, string> attackDirMap = null)
     {
         if (!AssetDatabase.IsValidFolder("Assets/Animation/Cards")) AssetDatabase.CreateFolder("Assets/Animation", "Cards");
         if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder("Assets/Animation/Cards", "Clones");
@@ -94,7 +104,8 @@ public static class CloneAnimatorBuilder
         {
             clips["idle_" + d] = SaveCopy(source[idlePrefix + d], folder + "/idle_" + d + ".anim", null, true);
             clips["move_" + d] = SaveCopy(source[walkPrefix + d], folder + "/move_" + d + ".anim", null, true);
-            clips["attack_" + d] = SaveCopy(source[attackPrefix + d], folder + "/attack_" + d + ".anim", hitEvent, false);
+            string attackDir = attackDirMap != null ? attackDirMap[d] : d;
+            clips["attack_" + d] = SaveCopy(source[attackPrefix + attackDir], folder + "/attack_" + d + ".anim", hitEvent, false);
             if (ultPrefix != null)
                 clips["ult_" + d] = SaveCopy(source[ultPrefix + d], folder + "/ult_" + d + ".anim", ultEvent, false, "AnimationCloneUltimateEvent");
         }

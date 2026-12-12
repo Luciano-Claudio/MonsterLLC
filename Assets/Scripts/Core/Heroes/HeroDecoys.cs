@@ -9,6 +9,8 @@ using UnityEngine;
 public static class HeroDecoys
 {
     private static readonly List<Transform> decoys = new List<Transform>();
+    // Assassin Sombra (2026-12-12): sombras-isca só atraem monstro comum — boss e mini boss ignoram.
+    private static readonly HashSet<Transform> commonsOnlyDecoys = new HashSet<Transform>();
 
     // Incrementa a cada Register — útil pra quem quiser reagir a "nasceu isca nova".
     public static int Version { get; private set; }
@@ -18,23 +20,24 @@ public static class HeroDecoys
         get { PruneDestroyed(); return decoys.Count; }
     }
 
-    public static void Register(Transform decoy)
+    public static void Register(Transform decoy, bool commonsOnly = false)
     {
         if (decoy == null || decoys.Contains(decoy)) return;
         decoys.Add(decoy);
+        if (commonsOnly) commonsOnlyDecoys.Add(decoy);
         Version++;
     }
 
-    public static void Unregister(Transform decoy) => decoys.Remove(decoy);
+    public static void Unregister(Transform decoy) { decoys.Remove(decoy); commonsOnlyDecoys.Remove(decoy); }
 
     // Troca de andar / reset de run / morte do herói.
-    public static void Clear() => decoys.Clear();
+    public static void Clear() { decoys.Clear(); commonsOnlyDecoys.Clear(); }
 
     public static bool IsActive(Transform decoy) => decoy != null && decoys.Contains(decoy);
 
     // Isca viva mais perto de `from`; null sem nenhuma. Poucas iscas (1 por projétil do
     // ataque), então varredura linear sem alocar.
-    public static Transform PickNearest(Vector2 from)
+    public static Transform PickNearest(Vector2 from, bool isBossOrMini = false)
     {
         Transform best = null;
         float bestSqr = float.MaxValue;
@@ -42,6 +45,7 @@ public static class HeroDecoys
         {
             var decoy = decoys[i];
             if (decoy == null) { decoys.RemoveAt(i); continue; } // destruída sem Unregister
+            if (isBossOrMini && commonsOnlyDecoys.Contains(decoy)) continue;
             float sqr = ((Vector2)decoy.position - from).sqrMagnitude;
             if (sqr < bestSqr) { bestSqr = sqr; best = decoy; }
         }

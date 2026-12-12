@@ -551,6 +551,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // tipo camuflagem/stealth: enquanto true, EnemyController trata o player como
     // inexistente (GDD Seção 16/17 — Ranger, e futuramente Druid/Assassin, reaproveitam).
     public static bool IsPlayerUntargetable;
+    // 2026-12-12 (Assassin): com o herói invisível, o mini boss também enxerga (o boss sempre enxerga).
+    // Só o Assassin liga — Druid (Coruja) e Ranger (camuflagem) continuam cegando o mini boss.
+    public static bool MiniBossSeesUntargetable;
 
     // GDD Deadline 8.1, Seção 4 — "target é global e independente de hit": com isto ligado,
     // todo o mundo persegue o herói (ver EnemyController.UpdatePatrol). D9.4 (decisão do
@@ -1998,6 +2001,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         isTrapped = false; // mesmo motivo — morrer preso não pode renascer incapaz de agir
         isUsingSecondaryAbility = false;
         IsPlayerUntargetable = false; // sem isso, morrer camuflado deixaria os monstros cegos pro respawn inteiro
+        MiniBossSeesUntargetable = false;
         // 2026-12-10 (usuário): morrer encerra o Avatar (tamanho normal, sem brilho) e some com o clone.
         CardRunState.EndAvatar();
         SetAvatarGlow(false);

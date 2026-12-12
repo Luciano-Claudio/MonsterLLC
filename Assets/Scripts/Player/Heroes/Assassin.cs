@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Assassin : HeroController
+public class Assassin : HeroController, ICloneHero
 {
     // ===================== Primário — Deadly Dash (GDD Seção 17.9) =====================
     // Redesenho a pedido do usuário: NÃO é mais um dash de verdade (sem translação contínua
@@ -73,11 +73,11 @@ public class Assassin : HeroController
     [SerializeField] private Sprite stealthShiftIcon;  // slot 1 (Shift) — Ult_Shitt.png
     private RuntimeAnimatorController humanController;
     private bool isStealthActive; // só true na fase "during" (depois de entrar, antes de sair)
-    // Imune a dano nas 2 transições E na forma sombria INTEIRA (decisão do usuário, diferente
-    // do Alce do Druid) — isTransformImmune cobre só as transições, isStealthActive cobre o
-    // during, ver IsDamageImmune.
+    // Imune a dano só nas 2 transições (isTransformImmune). A forma sombria em si deixou de ser
+    // imune em 2026-12-12 (usuário): só invisível, e boss/mini boss enxergam — ver IsDamageImmune.
     private bool isTransformImmune;
     private float stealthElapsed;
+    private float stealthExtended; // mega da Ultimate do Executor: quanto já estendeu nesta Ultimate
     // Trava de segurança (pedido do usuário) — StealthTransformOutTrigger é AnyState no
     // controller sombrio: disparar ele com um Attack (Thousand Blades) ou Shift (teleporte)
     // em andamento arrancava o Animator do meio da ação (projétil ainda viajando, ou
@@ -90,6 +90,21 @@ public class Assassin : HeroController
     [Header("Habilidade Secundária (Shift) — Teleporte")]
     [SerializeField] private float teleportMaxRange = 5f; // 🔢 ajustável — teto, não "sempre pula o máximo"
 
+    // Sombra (2026-12-12): sombra do Assassin parada no chão (isca de monstro comum / explosão do teleporte).
+    [SerializeField] private GameObject shadowPrefab; // Assassin_Shadow (AssassinShadow)
+
+    // Ativação (2026-12-12): Executor = estocada que atravessa, vítimas, execução, golpe pelas costas;
+    // Sombra = círculo que deixa sombras-isca, teleporte com sombra explosiva.
+    // Só ApplySpecialization muda isto (domain reload OFF: a spec de um run não vaza para o próximo).
+    private bool isExecutor = true;
+    public bool IsExecutor => isExecutor;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec == null) return;
+        isExecutor = AssassinRules.ExecutorFor(spec.id) ?? isExecutor;
+    }
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -101,6 +116,7 @@ public class Assassin : HeroController
     {
         base.Awake();
         humanController = animator != null ? animator.runtimeAnimatorController : null;
+        AssassinShadow.ClearAll(); // herói novo (início de run): nenhuma sombra da run anterior
         bodySpriteRenderer = GetComponent<SpriteRenderer>();
     }
 
@@ -119,10 +135,18 @@ public class Assassin : HeroController
             }
         }
 
+        // Golpe pelas costas matou: a base acabou de armar a recarga do Shift neste quadro (base.Update) → zera.
+        if (backstabResetPending && !isUsingSecondaryAbility)
+        {
+            backstabResetPending = false;
+            ReduceShiftCooldown(float.MaxValue);
+        }
+        UpdateBonusCharge();
+
         if (isStealthActive)
         {
             stealthElapsed += Time.deltaTime;
-            if (stealthElapsed >= stealthDuration) stealthEndPending = true;
+            if (stealthElapsed >= stealthDuration + Cards.Sum(CardAbility.Ultimate, CardStat.UltimateDuration)) stealthEndPending = true;
         }
 
         // Só sai da forma sombria de verdade quando a ação atual (Attack/Thousand Blades ou
@@ -165,6 +189,7 @@ public class Assassin : HeroController
         isAttacking = true;
         actionElapsed = 0f;
         isThousandBladesVariant = isStealthActive;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
         // Ângulo livre exato do mouse, não mais travado nas 8 direções — o projétil já
         // rotaciona o próprio sprite pra acompanhar qualquer ângulo (mesmo critério do
         // MageFireball/RangerArrow/PaladinHammer/Blood Mage). A pose do CORPO continua
@@ -188,25 +213,137 @@ public class Assassin : HeroController
         GameObject prefab = isThousandBladesVariant ? thousandBladesProjectilePrefab : dashProjectilePrefab;
         if (prefab == null) return;
 
-        float damage = isThousandBladesVariant ? stats.damage * thousandBladesDamageMultiplier : stats.damage;
+        // 2026-12-12: dano pelas cartas; a Thousand Blades é o dano da Ultimate (cartas de dano da Ultimate valem nela).
+        CardAbility ability = isThousandBladesVariant ? CardAbility.Ultimate : CardAbility.Primary;
+        float damage = stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage)
+            * (isThousandBladesVariant ? thousandBladesDamageMultiplier : 1f);
         float radius = isThousandBladesVariant ? thousandBladesHitRadius : dashHitRadius;
 
         activeDashProjectiles.Clear();
         dashVolleyHitTargets.Clear(); // nova leva — dedup compartilhado zera aqui
-        GetFanAngles(dashProjectileCount, dashFanAngleStep, dashAngles);
-        foreach (float angle in dashAngles)
+        int blades = BladeCount;
+        float speed = BladeSpeed;
+        // Anéis de 5 (Sombra): o anel de fora anda mais rápido no mesmo clipe "Start" = vai mais longe.
+        AssassinRules.ShadowBladeLayout(blades, dashFanAngleStep, BladeReach, radius, dashAngles, dashReaches);
+        // Executor: a 1ª lâmina vai na mira; cada extra caça o monstro mais ferido no alcance (sem repetir).
+        // Sem vítima sobrando, a extra sai no ângulo do leque de hoje.
+        var victims = isExecutor && blades > 1 ? FindVictims(transform.position, speed * DashStartClipSeconds) : null;
+        int victimIndex = 0;
+        if (isExecutor) Sfx.Play(SoundId.AssassinThrust);
+        for (int i = 0; i < dashAngles.Count; i++)
         {
-            Vector2 dir = RotateDegrees(dashDirection, angle);
+            EnemyController victim = null;
+            Vector2 dir;
+            if (isExecutor)
+            {
+                if (i > 0 && victims != null && victimIndex < victims.Count) victim = victims[victimIndex++];
+                dir = i == 0 ? dashDirection
+                    : victim != null ? ((Vector2)(victim.transform.position - transform.position)).normalized
+                    : RotateDegrees(dashDirection, dashAngles[i]);
+            }
+            else dir = RotateDegrees(dashDirection, dashAngles[i]);
+
             var obj = Instantiate(prefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
             var projectile = obj.GetComponent<AssassinDashProjectile>();
             // Dano CHEIO por projétil, sem dividir entre eles — mesmo critério do martelo do
             // Paladin/leque do Blood Mage.
             if (projectile != null)
             {
-                projectile.Launch(this, dir, damage, dashProjectileSpeed, dashKnockbackForce, radius, enemyLayerMask);
+                float ringSpeed = isExecutor ? speed : speed * dashReaches[i] / Mathf.Max(0.01f, BladeReach);
+                // Executor: extras a 50% no primário e na Thousand Blades da Ultimate (usuário, 2026-12-12).
+                float bladeDamage = damage * AssassinRules.BladeDamageFactor(isExecutor, i);
+                projectile.Launch(this, dir, bladeDamage, ringSpeed, dashKnockbackForce, radius, enemyLayerMask, ability,
+                    alwaysCrit: isExecutor && isThousandBladesVariant); // Executor: Ultimate sempre crítica
+                if (isExecutor)
+                    projectile.ConfigureThrust(ExecutorPierce, victim, ExecuteThresholdNow, EliteMultiplier);
                 activeDashProjectiles.Add(projectile);
             }
         }
+    }
+
+    // ===================== Lâminas e Executor (2026-12-12) =====================
+    private const float DashStartClipSeconds = 0.25f; // duração do clipe "Start" da lâmina (Dash e ThousandBlades)
+    private readonly List<float> dashReaches = new();
+    private int BladeCount => AssassinRules.Blades(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBladeLevel);
+    private static int ShopBladeLevel => PermanentBonuses.AssassinBladeLevel; // loja "Lâminas"
+    // Alcance = velocidade × duração fixa do "Start" → carta de Alcance entra aqui, junto da velocidade
+    private float BladeSpeed => dashProjectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed)
+        * Cards.GetOwn(CardAbility.Primary, CardStat.Range)
+        * (isExecutor ? AssassinRules.ExecutorRangeFactor : AssassinRules.ShadowRangeFactor);
+    private float BladeReach => BladeSpeed * DashStartClipSeconds;
+    private int ExecutorPierce => AssassinRules.ExecutorBasePierce + Mathf.RoundToInt(Cards.Sum(CardAbility.Primary, CardStat.Pierce));
+    private float ExecuteThresholdNow => AssassinRules.Threshold(isStealthActive, Cards.Sum(CardAbility.Primary, CardStat.ExecuteThreshold));
+    private float EliteMultiplier => AssassinRules.EliteDamageMultiplier * Cards.GetOwn(CardAbility.Primary, CardStat.EliteDamage);
+
+    private static readonly Collider2D[] ScanHits = new Collider2D[128];
+    private readonly List<EnemyController> scanEnemies = new();
+    private readonly List<Vector2> scanPositions = new();
+    private readonly List<float> scanHealth = new();
+
+    // Monstros vivos a até `range` de `origin` (sem repetir collider) — preenche scanEnemies/Positions/Health.
+    private void ScanEnemies(Vector2 origin, float range)
+    {
+        var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = enemyLayerMask };
+        int n = Physics2D.OverlapCircle(origin, range, filter, ScanHits);
+        EnemyController.CollectDistinct(ScanHits, n, scanEnemies);
+        scanEnemies.RemoveAll(e => e == null || e.IsDead);
+        scanPositions.Clear(); scanHealth.Clear();
+        foreach (var e in scanEnemies)
+        {
+            scanPositions.Add(e.transform.position);
+            scanHealth.Add(e.stats.maxHealth > 0f ? e.stats.health / e.stats.maxHealth : 1f);
+        }
+    }
+
+    private List<EnemyController> FindVictims(Vector2 origin, float range)
+    {
+        ScanEnemies(origin, range);
+        var result = new List<EnemyController>();
+        foreach (int i in AssassinRules.VictimOrder(origin, scanPositions, scanHealth, range)) result.Add(scanEnemies[i]);
+        return result;
+    }
+
+    // Execução (Executor): monstro comum abaixo do limite morre. Mega do Badlands: mini boss abaixo de 10% também.
+    // Mega da Ultimate: cada execução na forma sombria soma +1 s a ela.
+    public void TryExecute(EnemyController enemy, CardAbility ability, float threshold)
+    {
+        if (!isExecutor) return; // só o Executor executa (o clone da Sombra também usa estocada)
+        if (enemy == null || enemy.IsDead || enemy.stats.maxHealth <= 0f) return;
+        float fraction = enemy.stats.health / enemy.stats.maxHealth;
+        bool execute = AssassinRules.ShouldExecute(fraction, enemy.IsBoss || enemy.IsMiniBoss, threshold)
+            || (enemy.IsMiniBoss && !enemy.IsBoss && fraction > 0f && fraction < Cards.Sum(CardAbility.Primary, CardStat.MiniBossExecute));
+        if (!execute) return;
+        Vector2 at = enemy.transform.position;
+        HeroDamage.Direct(enemy, enemy.stats.health, ability, canCrit: false, juice: false, raw: true);
+        LightFlashPool.Flash(at, LightFlashPool.HotWhite, 1.5f, 0.5f); // execução: clarão curto, sem luz forte
+        CardVfx.Play(RunSettings.Current.vfxEchoSlash, at); // corte da execução (mesmo efeito do Echo Fang, pedido do usuário)
+        Sfx.Play(SoundId.AssassinExecute);
+        if (isStealthActive && enemy.IsDead)
+        {
+            float extra = AssassinRules.UltExtension(stealthExtended, Cards.Sum(CardAbility.Ultimate, CardStat.UltExecuteExtend));
+            stealthExtended += extra; stealthElapsed -= extra;
+        }
+    }
+
+    // Sombra: uma sombra-isca onde cada lâmina parou (+ extras da carta), por 2 s (+ carta).
+    private const float ExtraShadowSpread = 0.6f; // 🔢
+    private const float ExplosiveShadowSpread = 1.5f; // 🔢 mega do Shift da Sombra
+    private float BladeDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
+    private float ExplosionDamage => AssassinRules.ExplosionMultiplier * BladeDamage(CardAbility.Shift);
+    private float ExplosionRadiusNow => AssassinRules.ExplosionRadius * Cards.GetOwn(CardAbility.Shift, CardStat.Area);
+    public void OnBladeStopped(Vector2 at)
+    {
+        if (isExecutor) return;
+        float seconds = AssassinRules.ShadowSeconds + Cards.Sum(CardAbility.Primary, CardStat.ShadowDuration);
+        bool freezes = Cards.Sum(CardAbility.Primary, CardStat.Slow) > 0f;
+        float bladeOnVanish = Cards.Sum(CardAbility.Primary, CardStat.ShadowBlade) > 0f ? BladeDamage(CardAbility.Primary) : 0f;
+        float pop = AssassinRules.ShadowPopDamage(BladeDamage(CardAbility.Primary));
+        float popRadius = AssassinRules.ShadowPopRadius * Cards.GetOwn(CardAbility.Primary, CardStat.Area);
+        AssassinShadow.Spawn(shadowPrefab, at, seconds, 0f, 0f, CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish, pop, popRadius);
+        int extra = Mathf.RoundToInt(Cards.Sum(CardAbility.Primary, CardStat.ShadowCount));
+        for (int i = 0; i < extra; i++)
+            AssassinShadow.Spawn(shadowPrefab, at + Random.insideUnitCircle.normalized * ExtraShadowSpread, seconds, 0f, 0f,
+                CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish, pop, popRadius);
     }
 
     // Leque SIMÉTRICO centrado no mouse — DIFERENTE de propósito do GetHammerAngles do
@@ -272,6 +409,9 @@ public class Assassin : HeroController
     // ===================== Ultimate — forma sombria =====================
 
     protected override bool CanUseUltimate() => !isAttacking;
+    // Fim da forma sombria pendente: não emenda ataque novo. Sem isso, com ataque automático um Thousand
+    // Blades começava em base.Update antes da checagem de fim e a forma nunca acabava (bug antigo, 2026-12-12).
+    protected override bool ShouldConsumeCooldownOnAttack() => !stealthEndPending;
 
     protected override void UseUltimate()
     {
@@ -305,8 +445,16 @@ public class Assassin : HeroController
         isStealthActive = true;
         isAttacking = false;
         stealthElapsed = 0f;
+        stealthExtended = 0f;
         // Mesmo campo estático já usado pela Coruja do Druid / camuflagem do Ranger.
         IsPlayerUntargetable = true;
+        MiniBossSeesUntargetable = true; // 2026-12-12 (usuário): boss e mini boss enxergam o Assassin invisível
+        if (!isExecutor)
+        {
+            AssassinShadow.UltStrikes = true; // Sombra: as sombras golpeiam quem encosta durante a forma sombria
+            AssassinShadow.UltStrikeDamage = AssassinRules.UltStrikeFraction * stats.damage * CentralDamageMultiplier
+                * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        }
         GameEvents.ActionIconOverrideChanged(0, stealthAttackIcon);
         GameEvents.ActionIconOverrideChanged(1, stealthShiftIcon);
     }
@@ -323,6 +471,10 @@ public class Assassin : HeroController
     {
         isStealthActive = false;
         IsPlayerUntargetable = false;
+        MiniBossSeesUntargetable = false;
+        AssassinShadow.UltStrikes = false;
+        if (!isExecutor && Cards.Sum(CardAbility.Ultimate, CardStat.UltShadowBurst) > 0f)
+            AssassinShadow.ExplodeAll(ExplosionDamage, ExplosionRadiusNow, CardAbility.Ultimate); // mega do Badlands
         ClearStealthIcons();
         isAttacking = true; // bloqueia de novo durante o clipe de voltar ao normal
         isTransformImmune = true;
@@ -343,11 +495,11 @@ public class Assassin : HeroController
         isAttacking = false;
     }
 
-    // Imune a dano nas 2 transições (isTransformImmune), na forma sombria INTEIRA
-    // (isStealthActive, decisão do usuário), durante a duração inteira do teleporte
+    // Imune a dano nas 2 transições (isTransformImmune), durante a duração inteira do teleporte
     // (isUsingSecondaryAbility) e enquanto invisível no dash/Thousand Blades (isDashInvisible,
     // decisão do usuário — narrativamente ele "não está ali" até o projétil voltar).
-    protected override bool IsDamageImmune => isTransformImmune || isStealthActive || isUsingSecondaryAbility || isDashInvisible;
+    // 2026-12-12 (usuário): a forma sombria NÃO é mais imune — só invisível (boss e mini boss enxergam e batem).
+    protected override bool IsDamageImmune => isTransformImmune || isUsingSecondaryAbility || isDashInvisible;
 
     // Mesma exceção do Alce do Druid — morrer durante o stealth não pode deixar
     // IsPlayerUntargetable travado em true pra sempre (cegaria os monstros pro respawn inteiro).
@@ -357,8 +509,10 @@ public class Assassin : HeroController
         {
             isStealthActive = false;
             IsPlayerUntargetable = false;
+            MiniBossSeesUntargetable = false;
             ClearStealthIcons();
         }
+        AssassinShadow.ClearAll();
         stealthEndPending = false; // sem isso, o respawn (isAttacking volta a false) dispararia um EndStealthForm() póstumo
         ForceEndAction();
     }
@@ -402,9 +556,72 @@ public class Assassin : HeroController
     // teto (teleportMaxRange), não sempre o máximo — decisão do usuário.
     public void AnimationTeleportDisappearEvent()
     {
+        float maxRange = teleportMaxRange * Cards.GetOwn(CardAbility.Shift, CardStat.Range);
+        if (isExecutor && TryBackstab(maxRange)) return;
+        if (!isExecutor) // Sombra: fica uma sombra no ponto de saída que explode (mega do Badlands: +2 em volta)
+        {
+            int count = 1 + Mathf.RoundToInt(Cards.Sum(CardAbility.Shift, CardStat.ShiftShadows));
+            for (int i = 0; i < count; i++)
+                AssassinShadow.Spawn(shadowPrefab, (Vector2)transform.position + (i == 0 ? Vector2.zero : Random.insideUnitCircle.normalized * ExplosiveShadowSpread),
+                    AssassinRules.ExplosionDelay, ExplosionDamage, ExplosionRadiusNow, CardAbility.Shift, enemyLayerMask);
+        }
         // Atravessa obstáculos, mas nunca pousa dentro de um (regra do usuário, 2026-11-27 — TeleportUtility).
-        float distance = TeleportUtility.ResolveDistance(transform.position, RawAimDirection, RawAimDistance, teleportMaxRange, transform);
+        float distance = TeleportUtility.ResolveDistance(transform.position, RawAimDirection, RawAimDistance, maxRange, transform);
         transform.position += (Vector3)(RawAimDirection * distance);
+    }
+
+    // Mega do Shift do Executor: 1 carga extra do teleporte. Gastou a carga → a recarga zera na hora; a carga
+    // volta quando uma recarga normal termina.
+    private bool bonusChargeReady = true, waitingNaturalCooldown, wasTeleporting;
+    private void UpdateBonusCharge()
+    {
+        bool hasMega = isExecutor && Cards.Sum(CardAbility.Shift, CardStat.ShiftCharges) > 0f;
+        bool teleportEnded = wasTeleporting && !isUsingSecondaryAbility;
+        wasTeleporting = isUsingSecondaryAbility;
+        if (!hasMega) return;
+        if (teleportEnded)
+        {
+            if (bonusChargeReady && !IsSecondaryAbilityCooldownReady) { bonusChargeReady = false; ReduceShiftCooldown(float.MaxValue); }
+            else if (!IsSecondaryAbilityCooldownReady) waitingNaturalCooldown = true;
+        }
+        if (waitingNaturalCooldown && IsSecondaryAbilityCooldownReady) { waitingNaturalCooldown = false; bonusChargeReady = true; }
+    }
+
+    // Executor (2026-12-12): monstro perto do ponto mirado → surge atrás dele e golpeia (com execução).
+    // Matou → a recarga do teleporte zera (no quadro em que a base arma a recarga, ver Update).
+    private bool backstabResetPending;
+    private bool TryBackstab(float maxRange)
+    {
+        Vector2 origin = transform.position;
+        Vector2 aimPoint = origin + RawAimDirection * Mathf.Min(RawAimDistance, maxRange);
+        ScanEnemies(aimPoint, AssassinRules.BackstabRadius);
+        EnemyController target = null; float best = float.MaxValue;
+        for (int i = 0; i < scanEnemies.Count; i++)
+        {
+            float d = (scanPositions[i] - aimPoint).sqrMagnitude;
+            if (d < best) { best = d; target = scanEnemies[i]; }
+        }
+        if (target == null) return false;
+        Vector2 dest = AssassinRules.BackstabPoint(origin, target.transform.position, AssassinRules.BackstabBehind);
+        Vector2 to = dest - origin;
+        float need = to.magnitude;
+        if (need <= 0.01f) return false;
+        Vector2 dir = to / need;
+        float allowed = TeleportUtility.ResolveDistance(origin, dir, need, need, transform);
+        if (allowed < need - 0.05f) return false; // não coube (obstáculo) → teleporte normal
+        AssassinShadow.Smoke(origin, 10); // some numa fumaça roxa...
+        transform.position = dest;
+        AssassinShadow.Smoke(dest, 10);   // ...e surge atrás do monstro
+        CardVfx.Play(RunSettings.Current.vfxEchoSlash, target.transform.position); // o corte nas costas
+        LightFlashPool.Flash(target.transform.position, LightFlashPool.HotWhite, 1f, 0.4f);
+
+        bool elite = target.IsBoss || target.IsMiniBoss;
+        float dmg = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage) * (elite ? EliteMultiplier : 1f);
+        HeroDamage.Direct(target, dmg, CardAbility.Shift);
+        Sfx.Play(SoundId.AssassinBackstab);
+        TryExecute(target, CardAbility.Shift, ExecuteThresholdNow);
+        if (target.IsDead) backstabResetPending = true;
+        return true;
     }
 
     // Animation Event, no fim do clipe "appear".
@@ -415,4 +632,81 @@ public class Assassin : HeroController
     }
 
     // Sem override de CancelSecondaryAbility — não cancelável (GDD).
+
+    // ===================== Auto Play + clone (2026-12-12) =====================
+    // A Ultimate é a forma sombria do próprio herói — sem Ultimate por clone (exceção, como o Paladin).
+    protected override bool UltimateByClone => false;
+    // Até onde a lâmina acerta de verdade (voo + raio 3; Sombra: anel de fora) — cresce com lâminas, alcance e velocidade.
+    private float AttackReach => AssassinRules.AttackReach(isExecutor, BladeCount, BladeReach, dashHitRadius);
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(AttackReach);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(AttackReach);
+
+    // Executor: boss/mini boss no alcance primeiro; senão o mais ferido (empate → o mais perto). Sombra: o mais perto.
+    private readonly List<float> autoHealth = new();
+    protected override int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions)
+    {
+        if (!isExecutor) return -1;
+        var enemies = AutoScanEnemies;
+        Vector2 origin = transform.position;
+        float range = BladeReach, rangeSqr = range * range, bestElite = float.MaxValue;
+        int elite = -1;
+        autoHealth.Clear();
+        for (int i = 0; i < positions.Count && i < enemies.Count; i++)
+        {
+            var e = enemies[i];
+            autoHealth.Add(e != null && e.stats.maxHealth > 0f ? e.stats.health / e.stats.maxHealth : 1f);
+            if (e == null || !(e.IsBoss || e.IsMiniBoss)) continue;
+            float d = (positions[i] - origin).sqrMagnitude;
+            if (d <= rangeSqr && d < bestElite) { bestElite = d; elite = i; }
+        }
+        if (elite >= 0) return elite;
+        var order = AssassinRules.VictimOrder(origin, positions, autoHealth, range);
+        return order.Count > 0 ? order[0] : -1;
+    }
+
+    // Executor: teleporta quando o alvo dá pra executar (ou é mini boss) e está no alcance do teleporte.
+    // Sombra: cercado → teleporta para longe e deixa a sombra explosiva.
+    protected override bool AutoPlayWantsShift()
+    {
+        if (!isExecutor) return AutoPlayRules.AssassinShadowWantsShift(autoScan.SurroundCount);
+        var t = autoScan.Target;
+        if (t == null || t.IsDead || t.stats.maxHealth <= 0f) return false;
+        float maxRange = teleportMaxRange * Cards.GetOwn(CardAbility.Shift, CardStat.Range);
+        if (((Vector2)t.transform.position - (Vector2)transform.position).sqrMagnitude > maxRange * maxRange) return false;
+        return t.IsMiniBoss || AssassinRules.ShouldExecute(t.stats.health / t.stats.maxHealth, t.IsBoss, ExecuteThresholdNow);
+    }
+
+    protected override Vector2 AutoPlayShiftAim()
+    {
+        Vector2 pos = transform.position;
+        if (isExecutor) return autoScan.Target != null ? (Vector2)autoScan.Target.transform.position - pos : base.AutoPlayShiftAim();
+        Vector2 away = pos - autoScan.SurroundCenter;
+        return away.sqrMagnitude > 0.0001f ? away.normalized * teleportMaxRange : base.AutoPlayShiftAim();
+    }
+
+    // Clone: uma leva de lâminas só de ida, da posição do clone (sem invisibilidade, sem isca, sem sombra).
+    public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (target == null || dashProjectilePrefab == null) return;
+        HeroDamage.BeginPrimaryAttack();
+        Vector2 origin = clone.transform.position;
+        Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
+        float damage = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Primary, CardStat.Damage);
+        AssassinRules.ShadowBladeLayout(BladeCount, dashFanAngleStep, BladeReach, dashHitRadius, cloneAngles, cloneReaches);
+        for (int i = 0; i < cloneAngles.Count; i++)
+        {
+            float angle = cloneAngles[i];
+            float cloneSpeed = BladeSpeed * cloneReaches[i] / Mathf.Max(0.01f, BladeReach);
+            var obj = Instantiate(dashProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+            var p = obj.GetComponent<AssassinDashProjectile>();
+            if (p == null) { Destroy(obj); continue; }
+            p.Launch(this, RotateDegrees(aim, angle), damage * AssassinRules.BladeDamageFactor(isExecutor, i), cloneSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
+            p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, isExecutor ? EliteMultiplier : 1f, child: true);
+            p.SetCloneSource(s);
+        }
+    }
+    private readonly List<float> cloneAngles = new(), cloneReaches = new();
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // a Ultimate é do herói
+    public bool CloneShift(CloneSource s, PetController clone) => false;
 }

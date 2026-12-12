@@ -365,7 +365,7 @@ public class Druid : HeroController, ICloneHero
     }
 
     public override float ClonePrimaryRange(CloneSource s, float cloneScale) =>
-        AutoPlayRules.CapRange(AutoPlayRules.DruidPrimaryRange(s.Feral, cloneScale));
+        AutoPlayRules.DruidPrimaryRange(s.Feral, cloneScale, ClawAreaFactor, vineSearchRadius);
 
     // Monstros vivos a até vineSearchRadius de `center`, do mais perto ao mais longe.
     private List<EnemyController> EnemiesNear(Vector2 center)
@@ -467,7 +467,7 @@ public class Druid : HeroController, ICloneHero
     public static readonly Color NatureLight = new(0.45f, 1f, 0.5f);
 
     // ---------- Auto Play (2026-12-09): regras por forma (AutoPlayRules) ----------
-    protected override float AutoPlayPrimaryRange => AutoPlayRules.DruidPrimaryRange(isFeral, transform.localScale.x);
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.DruidPrimaryRange(isFeral, Mathf.Abs(transform.localScale.x), ClawAreaFactor, vineSearchRadius);
     protected override bool AutoPlayWantsShift() => isFeral
         ? AutoPlayRules.DruidWantsRoar(autoScan.CloseCount, autoScan.BossNear)
         : AutoPlayRules.DruidWantsOwl(HealthFraction, autoScan.CloseCount);

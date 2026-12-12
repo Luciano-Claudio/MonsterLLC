@@ -757,7 +757,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // qualquer monstro (não só boss) recupera automaticamente se o aggro global já estava
         // ativo ANTES da invisibilidade começar — senão, continua precisando de um gatilho real
         // (proximidade/hit) como qualquer outro monstro dormente, via UpdatePatrol() abaixo.
-        bool isPlayerUntargetable = HeroController.IsPlayerUntargetable && !isBoss;
+        // 2026-12-12 (Assassin): mini boss também enxerga quando o herói liga MiniBossSeesUntargetable (só o Assassin).
+        bool isPlayerUntargetable = AssassinRules.HiddenFrom(HeroController.IsPlayerUntargetable, isBoss, IsMiniBoss, HeroController.MiniBossSeesUntargetable);
         if (isPlayerUntargetable) isInCombat = false;
         else if (wasPlayerUntargetable && HeroController.GlobalAggroActive && CanAutoDetectPlayer) ForceImmediateAggro();
         wasPlayerUntargetable = isPlayerUntargetable;
@@ -793,23 +794,24 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             if (toCard.sqrMagnitude > 0.0001f)
             {
                 SetMoving(true);
-                MoveInDirection(ApplyPackCohesion(toCard.normalized));
+                MoveInDirection(ApplyPackCohesion(toCard.normalized), CurrentWalkState);
                 UpdateStuckEscape(decisionDeltaTime);
                 return;
             }
         }
 
+        // 2026-12-12: hoje só as sombras do Assassin Sombra são iscas (só monstro comum); a lâmina deixou de ser.
         // D9.1 (Assassin, decisão do usuário): com projéteis do Assassin no ar, o monstro em combate
         // (boss também) persegue o projétil MAIS PERTO DELE — recalculado a cada decisão — e não
         // ataca; quando o projétil volta (HeroDecoys.Unregister), cai no fluxo normal abaixo e
         // volta a perseguir o herói. Golpe já em andamento termina antes (return acima).
         if (isInCombat && HeroDecoys.Count > 0)
         {
-            var decoy = HeroDecoys.PickNearest(transform.position);
+            var decoy = HeroDecoys.PickNearest(transform.position, isBoss || IsMiniBoss);
             if (decoy != null)
             {
                 SetMoving(true);
-                MoveInDirection(ApplyPackCohesion(((Vector2)decoy.position - (Vector2)transform.position).normalized));
+                MoveInDirection(ApplyPackCohesion(((Vector2)decoy.position - (Vector2)transform.position).normalized), CurrentWalkState);
                 UpdateStuckEscape(decisionDeltaTime);
                 return;
             }
@@ -970,6 +972,10 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // Animator já entrou de fato no estado de Walk, não só a intenção foi marcada) só
     // reconheceria o nome padrão "Walk", travando o monstro na pose andando sem nunca se
     // mover de verdade.
+    // Estado de andar do Animator agora (iscas e carta do céu usam): com o nome errado o monstro nunca "pode andar"
+    // e fica parado — o Goblin Sapper armado anda em "Walk_Bomb" (bug do usuário, 2026-12-12: parado com sombras).
+    protected virtual string CurrentWalkState => "Walk";
+
     protected void MoveInDirection(Vector2 direction, string walkStateName = "Walk")
     {
         SetMoveDirection(direction);

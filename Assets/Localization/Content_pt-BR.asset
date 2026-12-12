@@ -1043,9 +1043,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434432
-    m_Localized: "Atravessa os inimigos enquanto fica invis\xEDvel por um instante
-      e se teleporta em dist\xE2ncias curtas. Ultimate: uma tempestade de l\xE2minas
-      que ningu\xE9m segura e que \xE9 imune a dano."
+    m_Localized: "Ataca das sombras com l\xE2minas que v\xE3o e voltam e teleportes
+      curtos. Ultimate: fica invis\xEDvel, mas bosses e mini bosses ainda o enxergam."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
@@ -2773,6 +2772,305 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1659065359699968
     m_Localized: "+1 Bala por n\xEDvel, at\xE9 +5 (Hellfire: +1 leque)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584229601280
+    m_Localized: Executor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544320
+    m_Localized: "Suas l\xE2minas atravessam os inimigos em linha, ca\xE7am os mais
+      feridos e executam os fracos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544327
+    m_Localized: Sombra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544328
+    m_Localized: "Suas l\xE2minas deixam sombras que atraem a horda, e seu teleporte
+      deixa uma que explode."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544321
+    m_Localized: Estocada Executora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544322
+    m_Localized: "Crava l\xE2minas em linha reta atrav\xE9s dos inimigos. L\xE2minas
+      extras ca\xE7am os mais feridos. Inimigos fracos s\xE3o executados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544323
+    m_Localized: Golpe pelas Costas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544324
+    m_Localized: "Teleporta para tr\xE1s do inimigo mirado e golpeia. Se matar, a
+      recarga zera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544325
+    m_Localized: Forma Sombria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544326
+    m_Localized: "Fica invis\xEDvel e ataca sem recarga. Todo golpe \xE9 cr\xEDtico.
+      Bosses e mini bosses ainda te enxergam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544329
+    m_Localized: "C\xEDrculo de Sombras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544330
+    m_Localized: "Lan\xE7a l\xE2minas ao seu redor. Onde cada uma para, uma sombra
+      atrai a horda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544331
+    m_Localized: Sombra Explosiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544332
+    m_Localized: "Teleporta e deixa para tr\xE1s uma sombra que explode."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544333
+    m_Localized: Forma Sombria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544334
+    m_Localized: "Fica invis\xEDvel e ataca sem recarga. Suas sombras golpeiam os
+      inimigos por perto. Bosses e mini bosses ainda te enxergam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689089
+    m_Localized: "L\xE2mina Extra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689090
+    m_Localized: "+{0} L\xE2mina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689091
+    m_Localized: "M\xE3os Ligeiras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689092
+    m_Localized: "-{0} de Cooldown do Prim\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689093
+    m_Localized: Ponto Fraco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689094
+    m_Localized: "+{0} de Chance de Cr\xEDtico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689107
+    m_Localized: Alcance Longo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689108
+    m_Localized: "+{0} de Alcance da L\xE2mina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883394
+    m_Localized: "Passo R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883395
+    m_Localized: -{0} de Cooldown do Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883396
+    m_Localized: Passo Distante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883397
+    m_Localized: +{0} de Alcance do Teleporte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883404
+    m_Localized: Sombras Profundas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883405
+    m_Localized: "+{0}s de dura\xE7\xE3o da Forma Sombria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689105
+    m_Localized: Fio Afiado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689106
+    m_Localized: "+{0} de Dano do Prim\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883402
+    m_Localized: Terror Noturno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883403
+    m_Localized: +{0} de Dano da Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883398
+    m_Localized: Matador Paciente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883399
+    m_Localized: -{0} de Custo de Energia da Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883400
+    m_Localized: "Escurid\xE3o Interior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883401
+    m_Localized: -{0} de Custo de Energia da Ultimate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689097
+    m_Localized: "Golpe de Miseric\xF3rdia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689098
+    m_Localized: "Executa monstros com at\xE9 +{0} a mais de vida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689103
+    m_Localized: De Lado a Lado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689104
+    m_Localized: +{0} inimigo atravessado por estocada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689095
+    m_Localized: Mata-Gigantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689096
+    m_Localized: +{0} de dano em bosses e mini bosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054156328960
+    m_Localized: Torcer a Faca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689088
+    m_Localized: +{0} de Dano do Golpe pelas Costas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689111
+    m_Localized: Sombra Persistente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689112
+    m_Localized: "+{0}s de dura\xE7\xE3o da Sombra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689101
+    m_Localized: "Sombra Vol\xE1til"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689102
+    m_Localized: +{0} de Dano da Sombra Explosiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689099
+    m_Localized: "Explos\xE3o Ampla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689100
+    m_Localized: "+{0} de \xC1rea da Sombra Explosiva"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883392
+    m_Localized: "Sombra G\xE9lida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883393
+    m_Localized: Sombras congelam por um instante os monstros que as tocam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689109
+    m_Localized: "Sombras G\xEAmeas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689110
+    m_Localized: "+{0} Sombra por l\xE2mina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883406
+    m_Localized: Guilhotina das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883407
+    m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nMini
+      bosses com menos de 10% de vida s\xE3o executados"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883408
+    m_Localized: Emboscada das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883409
+    m_Localized: '+50% de dano do Golpe pelas Costas
+
+      Teleporte com 2 cargas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883410
+    m_Localized: Ceifador das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883411
+    m_Localized: "+50% de dano da Ultimate\n-40% de custo de energia da Ultimate\nCada
+      execu\xE7\xE3o na Forma Sombria soma +1s a ela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883412
+    m_Localized: Fantasma das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883413
+    m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nQuando
+      uma Sombra some, ela golpeia o monstro mais perto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883414
+    m_Localized: Iscas das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883415
+    m_Localized: '-40% de cooldown do Shift
+
+      O teleporte deixa 3 Sombras Explosivas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883416
+    m_Localized: Eclipse das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883417
+    m_Localized: '+50% de dano da Ultimate
+
+      -40% de custo de energia da Ultimate
+
+      As
+      Sombras explodem quando a Forma Sombria acaba'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533822230528
+    m_Localized: "L\xE2minas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533859979264
+    m_Localized: "Seu ataque lan\xE7a 1 l\xE2mina a mais por n\xEDvel."
     m_Metadata:
       m_Items: []
   references:

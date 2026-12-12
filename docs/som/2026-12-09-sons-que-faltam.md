@@ -228,3 +228,13 @@ Ficaram de fora: `SummaryTick` (o resumo da run mostra os números de uma vez, n
 | `GunslingerChargedShot` | o Tiro Carregado do Deadeye (Shift) | `16bit/Charge-Shot` (3) |
 | `GunslingerFan` | cada leque do Hellfire (primário, Shift e cada tiro da Ultimate; 1x por leque, não por balinha) | `16bit/Wide-Blast` (3) |
 | `GunslingerFirePatch` | pocinha de fogo nasce no chão (2 vozes, intervalo de 0,15 s) | `16bit/Dry-Firecracker` (3) |
+
+## Assassin (ativação, 2026-12-12) — provisórios
+
+| Som | Quando toca | Arquivo (biblioteca) |
+|---|---|---|
+| `AssassinThrust` | estocada do Executor (1x por leva de lâminas) | `16bit/Side-Zip` (3) |
+| `AssassinExecute` | execução (monstro com pouca vida morre na hora) | `16bit/K-O-Impact` (3) |
+| `AssassinBackstab` | Golpe pelas Costas do Executor (Shift) | `16bit/Parry` (3) |
+| `AssassinShadowSpawn` | nasce uma sombra da Sombra (volume baixo, intervalo de 0,15 s) | `16bit/Specter-Rise` (3) |
+| `AssassinShadowExplode` | sombra explosiva estoura | `16bit/Vacuum-Collapse` (3) |

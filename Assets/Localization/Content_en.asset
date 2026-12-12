@@ -1094,8 +1094,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434432
-    m_Localized: 'Dashes through enemies while briefly invisible and teleports short
-      distances. Ultimate: an unstoppable, damage-immune blade storm.'
+    m_Localized: 'Strikes from the shadows with returning blades and short teleports.
+      Ultimate: turns invisible, but bosses and mini bosses still see through it.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
@@ -2888,6 +2888,317 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1659065359699968
     m_Localized: '+1 Bullet per level, up to +5 (Hellfire: +1 fan).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584229601280
+    m_Localized: Executor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544320
+    m_Localized: Your blades thrust straight through enemies, hunt the most wounded
+      and execute the weak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544321
+    m_Localized: Executing Thrust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544322
+    m_Localized: Thrusts blades straight through enemies. Extra blades hunt the most
+      wounded. Weak enemies are executed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544323
+    m_Localized: Backstab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544324
+    m_Localized: Teleports behind the enemy you aim at and strikes. A kill resets
+      the cooldown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544325
+    m_Localized: Shadow Form
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544326
+    m_Localized: Turns invisible and attacks without cooldown. Every hit is critical.
+      Bosses and mini bosses still see you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544327
+    m_Localized: Shadow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544328
+    m_Localized: Your blades leave shadows that lure the horde, and your teleport
+      leaves one that explodes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544329
+    m_Localized: Shadow Circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544330
+    m_Localized: Throws blades around you. Where each one stops, a shadow lures the
+      horde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544331
+    m_Localized: Exploding Shadow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544332
+    m_Localized: Teleports and leaves a shadow behind that explodes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544333
+    m_Localized: Shadow Form
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544334
+    m_Localized: Turns invisible and attacks without cooldown. Your shadows strike
+      nearby enemies. Bosses and mini bosses still see you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054156328960
+    m_Localized: Twist the Knife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689088
+    m_Localized: +{0} Backstab Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689089
+    m_Localized: Extra Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689090
+    m_Localized: +{0} Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689091
+    m_Localized: Swift Hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689092
+    m_Localized: -{0} Primary Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689093
+    m_Localized: Weak Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689094
+    m_Localized: +{0} Critical Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689095
+    m_Localized: Giant Slayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689096
+    m_Localized: +{0} damage to bosses and mini bosses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689097
+    m_Localized: Mercy Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689098
+    m_Localized: Executes monsters under +{0} more health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689099
+    m_Localized: Wide Blast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689100
+    m_Localized: +{0} Exploding Shadow Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689101
+    m_Localized: Volatile Shade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689102
+    m_Localized: +{0} Exploding Shadow Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689103
+    m_Localized: Through and Through
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689104
+    m_Localized: +{0} enemy pierced per thrust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689105
+    m_Localized: Sharpened Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689106
+    m_Localized: +{0} Primary Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689107
+    m_Localized: Long Reach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689108
+    m_Localized: +{0} Blade Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689109
+    m_Localized: Twin Shades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689110
+    m_Localized: +{0} Shadow per blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689111
+    m_Localized: Lingering Shade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689112
+    m_Localized: +{0}s Shadow duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883392
+    m_Localized: Cold Shade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883393
+    m_Localized: Shadows briefly freeze monsters that touch them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883394
+    m_Localized: Quick Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883395
+    m_Localized: -{0} Shift Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883396
+    m_Localized: Far Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883397
+    m_Localized: +{0} Teleport Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883398
+    m_Localized: Patient Killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883399
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883400
+    m_Localized: Darkness Within
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883401
+    m_Localized: -{0} Ultimate Energy Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883402
+    m_Localized: Night Terror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883403
+    m_Localized: +{0} Ultimate Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883404
+    m_Localized: Deep Shadows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883405
+    m_Localized: +{0}s Shadow Form duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883406
+    m_Localized: Badlands Guillotine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883407
+    m_Localized: '+50% Primary damage
+
+      -40% Primary cooldown
+
+      Mini bosses
+      under 10% health are executed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883408
+    m_Localized: Badlands Ambush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883409
+    m_Localized: '+50% Backstab damage
+
+      Teleport has 2 charges'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883410
+    m_Localized: Badlands Reaper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883411
+    m_Localized: '+50% Ultimate damage
+
+      -40% Ultimate energy cost
+
+      Each
+      execution in Shadow Form adds +1s to it'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883412
+    m_Localized: Badlands Phantom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883413
+    m_Localized: '+50% Primary damage
+
+      -40% Primary cooldown
+
+      When a
+      Shadow fades, it strikes the nearest monster'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883414
+    m_Localized: Badlands Decoys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883415
+    m_Localized: '-40% Shift cooldown
+
+      The teleport leaves 3 Exploding Shadows'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883416
+    m_Localized: Badlands Eclipse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883417
+    m_Localized: '+50% Ultimate damage
+
+      -40% Ultimate energy cost
+
+      Shadows
+      explode when Shadow Form ends'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533822230528
+    m_Localized: Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533859979264
+    m_Localized: Your attack throws 1 more blade per level.
     m_Metadata:
       m_Items: []
   references:
