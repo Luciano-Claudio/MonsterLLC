@@ -16,7 +16,11 @@ public static class AssassinRules
     public const float ShadowRangeFactor = 0.75f;      // 🔢 círculo da Sombra mais curto
     public const float ExecuteThreshold = 0.15f;       // 🔢 vida abaixo disso → executa
     public const float UltExecuteThreshold = 0.30f;    // 🔢 na forma sombria
-    public const float EliteDamageMultiplier = 2f;     // 🔢 boss e mini boss: dano dobrado em vez de execução
+    // 🔢 boss e mini boss: dano extra em vez de execução. Era 2× — usuário viu 800 num boss sem cartas
+    // (2026-12-12): na Ultimate empilhava Thousand Blades ×2 · elite ×2 · crítico forçado ×2 = ×8.
+    public const float EliteDamageMultiplier = 1.5f;
+    // Crítico forçado da Ultimate do Executor vale só em monstro comum; boss e mini boss usam a chance normal.
+    public static bool ForceCrit(bool ultAlwaysCrit, bool bossOrMini) => ultAlwaysCrit && !bossOrMini;
     public const float BackstabRadius = 1.5f;          // 🔢 monstro perto do ponto mirado
     public const float BackstabBehind = 0.8f;          // 🔢 distância atrás dele
     public const float ShadowSeconds = 2f;             // 🔢

@@ -21,4 +21,6 @@ public class AssassinRulesTests
     [Test] public void Shadow_cap() { Assert.AreEqual(0, AssassinRules.ShadowsToRemove(7, 5, 12)); Assert.AreEqual(3, AssassinRules.ShadowsToRemove(10, 5, 12)); }
     [Test] public void Fuse_blinks_faster_near_explosion() { Assert.AreEqual(0.4f, AssassinRules.FusePeriod(2f, 2f), 1e-4f); Assert.AreEqual(0.08f, AssassinRules.FusePeriod(0f, 2f), 1e-4f); Assert.Less(AssassinRules.FusePeriod(0.5f, 2f), AssassinRules.FusePeriod(1.5f, 2f)); }
     [Test] public void Shadow_fades_in_and_out() { Assert.AreEqual(0f, AssassinRules.ShadowFade(0f, 2f), 1e-4f); Assert.AreEqual(1f, AssassinRules.ShadowFade(0.5f, 1f), 1e-4f); Assert.AreEqual(0.5f, AssassinRules.ShadowFade(1f, 0.15f), 1e-4f); Assert.AreEqual(0f, AssassinRules.ShadowFade(1f, 0f), 1e-4f); }
+    [Test] public void Boss_bonus_is_1_5x() => Assert.AreEqual(1.5f, AssassinRules.EliteDamageMultiplier, 1e-4f);
+    [Test] public void Ult_forced_crit_only_on_commons() { Assert.IsTrue(AssassinRules.ForceCrit(true, false)); Assert.IsFalse(AssassinRules.ForceCrit(true, true)); Assert.IsFalse(AssassinRules.ForceCrit(false, false)); }
 }

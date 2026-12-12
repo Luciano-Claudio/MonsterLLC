@@ -181,7 +181,8 @@ public class AssassinDashProjectile : MonoBehaviour
     private void ThrustHit(EnemyController enemy)
     {
         bool elite = enemy.IsBoss || enemy.IsMiniBoss;
-        HeroDamage.Direct(enemy, damage * (elite ? eliteMultiplier : 1f), ability, pierce: true, from: cloneFrom, forceCrit: forceCrit);
+        HeroDamage.Direct(enemy, damage * (elite ? eliteMultiplier : 1f), ability, pierce: true, from: cloneFrom,
+            forceCrit: AssassinRules.ForceCrit(forceCrit, elite));
         if (owner != null) owner.TryExecute(enemy, ability, executeThreshold);
         if (!enemy.IsDead) enemy.ApplyKnockback(direction, knockbackForce);
         SpawnCardChildren(enemy);
