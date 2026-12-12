@@ -1,0 +1,21 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+
+// Ativação do Assassin (2026-12-12): Executor (estocada, vítimas, execução, golpe pelas costas) e Sombra (sombras-isca).
+public class AssassinRulesTests
+{
+    [Test] public void Spec_ids() { Assert.AreEqual(true, AssassinRules.ExecutorFor("assassin_executor")); Assert.AreEqual(false, AssassinRules.ExecutorFor("assassin_shadow")); Assert.IsNull(AssassinRules.ExecutorFor("x")); }
+    [Test] public void Blades_capped_at_five() { Assert.AreEqual(1, AssassinRules.Blades(0f, 0)); Assert.AreEqual(4, AssassinRules.Blades(1f, 2)); Assert.AreEqual(5, AssassinRules.Blades(4f, 4)); }
+    [Test] public void Threshold() { Assert.AreEqual(0.15f, AssassinRules.Threshold(false, 0f), 1e-4f); Assert.AreEqual(0.25f, AssassinRules.Threshold(false, 0.10f), 1e-4f); Assert.AreEqual(0.30f, AssassinRules.Threshold(true, 0f), 1e-4f); }
+    [Test] public void Execute_only_common_below_threshold() { Assert.IsTrue(AssassinRules.ShouldExecute(0.10f, false, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0.20f, false, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0.05f, true, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0f, false, 0.15f)); }
+    [Test] public void Victims_most_wounded_first_in_range()
+    {
+        var p = new List<Vector2> { new(2, 0), new(3, 0), new(30, 0), new(1, 0) };
+        var h = new List<float> { 0.9f, 0.2f, 0.01f, 0.2f };
+        CollectionAssert.AreEqual(new[] { 3, 1, 0 }, AssassinRules.VictimOrder(Vector2.zero, p, h, 10f));
+    }
+    [Test] public void Backstab_lands_behind() { var b = AssassinRules.BackstabPoint(Vector2.zero, new Vector2(5, 0), 0.8f); Assert.AreEqual(5.8f, b.x, 1e-4f); Assert.AreEqual(0f, b.y, 1e-4f); }
+    [Test] public void Mini_boss_sees_only_when_flag() { Assert.IsTrue(AssassinRules.HiddenFrom(true, false, true, false)); Assert.IsFalse(AssassinRules.HiddenFrom(true, false, true, true)); Assert.IsFalse(AssassinRules.HiddenFrom(true, true, false, false)); Assert.IsTrue(AssassinRules.HiddenFrom(true, false, false, true)); Assert.IsFalse(AssassinRules.HiddenFrom(false, false, false, true)); }
+    [Test] public void Shadow_cap() { Assert.AreEqual(0, AssassinRules.ShadowsToRemove(7, 5, 12)); Assert.AreEqual(3, AssassinRules.ShadowsToRemove(10, 5, 12)); }
+}

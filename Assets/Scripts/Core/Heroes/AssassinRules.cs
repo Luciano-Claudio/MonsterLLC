@@ -1,0 +1,68 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// Ativação do Assassin (2026-12-12, docs/superpowers/specs/2026-12-12-assassin-ativacao-design.md).
+// Executor = estocada reta que atravessa, lâminas extras caçam o mais ferido, execução, golpe pelas costas.
+// Sombra = círculo de lâminas que deixa sombras-isca (só monstro comum), teleporte com sombra explosiva.
+public static class AssassinRules
+{
+    public const string ExecutorId = "assassin_executor";
+    public const string ShadowId = "assassin_shadow";
+
+    public const int ExecutorBasePierce = 3;           // 🔢 monstros atravessados pela estocada
+    public const int MaxBlades = 5;                    // 5 lâminas quase fecham o círculo (75° em 75°)
+    public const int MaxShadows = 12;                  // 🔢 sombras vivas ao mesmo tempo
+    public const float ExecutorRangeFactor = 2f;       // 🔢 estocada = o dobro do alcance
+    public const float ShadowRangeFactor = 0.75f;      // 🔢 círculo da Sombra mais curto
+    public const float ExecuteThreshold = 0.15f;       // 🔢 vida abaixo disso → executa
+    public const float UltExecuteThreshold = 0.30f;    // 🔢 na forma sombria
+    public const float EliteDamageMultiplier = 2f;     // 🔢 boss e mini boss: dano dobrado em vez de execução
+    public const float BackstabRadius = 1.5f;          // 🔢 monstro perto do ponto mirado
+    public const float BackstabBehind = 0.8f;          // 🔢 distância atrás dele
+    public const float ShadowSeconds = 2f;             // 🔢
+    public const float ExplosionDelay = 2f;            // 🔢
+    public const float ExplosionMultiplier = 2f;       // 🔢 × dano do ataque
+    public const float ExplosionRadius = 2f;           // 🔢
+    public const float UltStrikeFraction = 0.5f;       // 🔢 golpe das sombras na Ultimate
+    public const float UltStrikeInterval = 1f;         // 🔢
+
+    public static bool? ExecutorFor(string specId) =>
+        specId == ExecutorId ? true : specId == ShadowId ? false : (bool?)null;
+
+    // Base 1 + cartas + loja, teto 5.
+    public static int Blades(float cardBlades, int shopLevel) =>
+        Mathf.Clamp(1 + Mathf.RoundToInt(cardBlades) + Mathf.Max(0, shopLevel), 1, MaxBlades);
+
+    public static float Threshold(bool ultimate, float cardBonus) => (ultimate ? UltExecuteThreshold : ExecuteThreshold) + cardBonus;
+
+    // Só monstro comum vivo abaixo do limite; boss e mini boss nunca (tomam dano dobrado).
+    public static bool ShouldExecute(float healthFractionAfterHit, bool bossOrMini, float threshold) =>
+        !bossOrMini && healthFractionAfterHit > 0f && healthFractionAfterHit < threshold;
+
+    // Índices dentro do alcance, do mais ferido (menor fração de vida) ao menos ferido; empate = mais perto.
+    public static List<int> VictimOrder(Vector2 origin, IReadOnlyList<Vector2> positions, IReadOnlyList<float> healthFractions, float range)
+    {
+        var result = new List<int>();
+        float rangeSqr = range * range;
+        for (int i = 0; i < positions.Count; i++)
+            if ((positions[i] - origin).sqrMagnitude <= rangeSqr) result.Add(i);
+        result.Sort((a, b) =>
+        {
+            int byHealth = healthFractions[a].CompareTo(healthFractions[b]);
+            return byHealth != 0 ? byHealth : (positions[a] - origin).sqrMagnitude.CompareTo((positions[b] - origin).sqrMagnitude);
+        });
+        return result;
+    }
+
+    public static Vector2 BackstabPoint(Vector2 hero, Vector2 enemy, float behind)
+    {
+        Vector2 away = enemy - hero;
+        return enemy + (away.sqrMagnitude > 0f ? away.normalized : Vector2.up) * behind;
+    }
+
+    // Monstro perde o herói invisível? Boss sempre enxerga; mini boss enxerga quando o herói liga o flag (só o Assassin).
+    public static bool HiddenFrom(bool untargetable, bool isBoss, bool isMiniBoss, bool miniBossSees) =>
+        untargetable && !isBoss && !(isMiniBoss && miniBossSees);
+
+    public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
+}
