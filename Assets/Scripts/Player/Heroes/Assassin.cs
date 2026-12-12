@@ -130,6 +130,13 @@ public class Assassin : HeroController
             }
         }
 
+        // Golpe pelas costas matou: a base acabou de armar a recarga do Shift neste quadro (base.Update) → zera.
+        if (backstabResetPending && !isUsingSecondaryAbility)
+        {
+            backstabResetPending = false;
+            ReduceShiftCooldown(float.MaxValue);
+        }
+
         if (isStealthActive)
         {
             stealthElapsed += Time.deltaTime;
@@ -208,20 +215,78 @@ public class Assassin : HeroController
 
         activeDashProjectiles.Clear();
         dashVolleyHitTargets.Clear(); // nova leva — dedup compartilhado zera aqui
-        GetFanAngles(dashProjectileCount, dashFanAngleStep, dashAngles);
-        foreach (float angle in dashAngles)
+        int blades = BladeCount;
+        GetFanAngles(blades, dashFanAngleStep, dashAngles);
+        float speed = BladeSpeed;
+        // Executor: a 1ª lâmina vai na mira; cada extra caça o monstro mais ferido no alcance (sem repetir).
+        // Sem vítima sobrando, a extra sai no ângulo do leque de hoje.
+        var victims = isExecutor && blades > 1 ? FindVictims(transform.position, speed * DashStartClipSeconds) : null;
+        int victimIndex = 0;
+        for (int i = 0; i < dashAngles.Count; i++)
         {
-            Vector2 dir = RotateDegrees(dashDirection, angle);
+            EnemyController victim = null;
+            Vector2 dir;
+            if (isExecutor)
+            {
+                if (i > 0 && victims != null && victimIndex < victims.Count) victim = victims[victimIndex++];
+                dir = i == 0 ? dashDirection
+                    : victim != null ? ((Vector2)(victim.transform.position - transform.position)).normalized
+                    : RotateDegrees(dashDirection, dashAngles[i]);
+            }
+            else dir = RotateDegrees(dashDirection, dashAngles[i]);
+
             var obj = Instantiate(prefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
             var projectile = obj.GetComponent<AssassinDashProjectile>();
             // Dano CHEIO por projétil, sem dividir entre eles — mesmo critério do martelo do
             // Paladin/leque do Blood Mage.
             if (projectile != null)
             {
-                projectile.Launch(this, dir, damage, dashProjectileSpeed, dashKnockbackForce, radius, enemyLayerMask, ability);
+                projectile.Launch(this, dir, damage, speed, dashKnockbackForce, radius, enemyLayerMask, ability,
+                    alwaysCrit: isExecutor && isThousandBladesVariant); // Executor: Ultimate sempre crítica
+                if (isExecutor)
+                    projectile.ConfigureThrust(ExecutorPierce, victim, ExecuteThresholdNow, EliteMultiplier);
                 activeDashProjectiles.Add(projectile);
             }
         }
+    }
+
+    // ===================== Lâminas e Executor (2026-12-12) =====================
+    private const float DashStartClipSeconds = 0.25f; // duração do clipe "Start" da lâmina (Dash e ThousandBlades)
+    private int BladeCount => AssassinRules.Blades(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBladeLevel);
+    private static int ShopBladeLevel => 0; // loja "Lâminas" — liga na Task 7 (PermanentBonuses.AssassinBladeLevel)
+    private float BladeSpeed => dashProjectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed)
+        * (isExecutor ? AssassinRules.ExecutorRangeFactor : AssassinRules.ShadowRangeFactor);
+    private float BladeReach => BladeSpeed * DashStartClipSeconds;
+    private int ExecutorPierce => AssassinRules.ExecutorBasePierce + Mathf.RoundToInt(Cards.Sum(CardAbility.Primary, CardStat.Pierce));
+    private float ExecuteThresholdNow => AssassinRules.Threshold(isStealthActive, Cards.Sum(CardAbility.Primary, CardStat.ExecuteThreshold));
+    private float EliteMultiplier => AssassinRules.EliteDamageMultiplier * Cards.GetOwn(CardAbility.Primary, CardStat.EliteDamage);
+
+    private static readonly Collider2D[] ScanHits = new Collider2D[128];
+    private readonly List<EnemyController> scanEnemies = new();
+    private readonly List<Vector2> scanPositions = new();
+    private readonly List<float> scanHealth = new();
+
+    // Monstros vivos a até `range` de `origin` (sem repetir collider) — preenche scanEnemies/Positions/Health.
+    private void ScanEnemies(Vector2 origin, float range)
+    {
+        var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = enemyLayerMask };
+        int n = Physics2D.OverlapCircle(origin, range, filter, ScanHits);
+        EnemyController.CollectDistinct(ScanHits, n, scanEnemies);
+        scanEnemies.RemoveAll(e => e == null || e.IsDead);
+        scanPositions.Clear(); scanHealth.Clear();
+        foreach (var e in scanEnemies)
+        {
+            scanPositions.Add(e.transform.position);
+            scanHealth.Add(e.stats.maxHealth > 0f ? e.stats.health / e.stats.maxHealth : 1f);
+        }
+    }
+
+    private List<EnemyController> FindVictims(Vector2 origin, float range)
+    {
+        ScanEnemies(origin, range);
+        var result = new List<EnemyController>();
+        foreach (int i in AssassinRules.VictimOrder(origin, scanPositions, scanHealth, range)) result.Add(scanEnemies[i]);
+        return result;
     }
 
     // Leque SIMÉTRICO centrado no mouse — DIFERENTE de propósito do GetHammerAngles do
@@ -420,9 +485,45 @@ public class Assassin : HeroController
     // teto (teleportMaxRange), não sempre o máximo — decisão do usuário.
     public void AnimationTeleportDisappearEvent()
     {
+        float maxRange = teleportMaxRange * Cards.GetOwn(CardAbility.Shift, CardStat.Range);
+        if (isExecutor && TryBackstab(maxRange)) return;
         // Atravessa obstáculos, mas nunca pousa dentro de um (regra do usuário, 2026-11-27 — TeleportUtility).
-        float distance = TeleportUtility.ResolveDistance(transform.position, RawAimDirection, RawAimDistance, teleportMaxRange, transform);
+        float distance = TeleportUtility.ResolveDistance(transform.position, RawAimDirection, RawAimDistance, maxRange, transform);
         transform.position += (Vector3)(RawAimDirection * distance);
+    }
+
+    // Executor (2026-12-12): monstro perto do ponto mirado → surge atrás dele e golpeia (com execução).
+    // Matou → a recarga do teleporte zera (no quadro em que a base arma a recarga, ver Update).
+    private bool backstabResetPending;
+    private bool TryBackstab(float maxRange)
+    {
+        Vector2 origin = transform.position;
+        Vector2 aimPoint = origin + RawAimDirection * Mathf.Min(RawAimDistance, maxRange);
+        ScanEnemies(aimPoint, AssassinRules.BackstabRadius);
+        EnemyController target = null; float best = float.MaxValue;
+        for (int i = 0; i < scanEnemies.Count; i++)
+        {
+            float d = (scanPositions[i] - aimPoint).sqrMagnitude;
+            if (d < best) { best = d; target = scanEnemies[i]; }
+        }
+        if (target == null) return false;
+        Vector2 dest = AssassinRules.BackstabPoint(origin, target.transform.position, AssassinRules.BackstabBehind);
+        Vector2 to = dest - origin;
+        float need = to.magnitude;
+        if (need <= 0.01f) return false;
+        Vector2 dir = to / need;
+        float allowed = TeleportUtility.ResolveDistance(origin, dir, need, need, transform);
+        if (allowed < need - 0.05f) return false; // não coube (obstáculo) → teleporte normal
+        transform.position = dest;
+
+        bool elite = target.IsBoss || target.IsMiniBoss;
+        float dmg = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage) * (elite ? EliteMultiplier : 1f);
+        HeroDamage.Direct(target, dmg, CardAbility.Shift);
+        if (!target.IsDead && target.stats.maxHealth > 0f
+            && AssassinRules.ShouldExecute(target.stats.health / target.stats.maxHealth, elite, ExecuteThresholdNow))
+            HeroDamage.Direct(target, target.stats.health, CardAbility.Shift, canCrit: false, juice: false, raw: true);
+        if (target.IsDead) backstabResetPending = true;
+        return true;
     }
 
     // Animation Event, no fim do clipe "appear".
