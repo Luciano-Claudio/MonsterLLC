@@ -302,6 +302,7 @@ public class Assassin : HeroController, ICloneHero
     // Mega da Ultimate: cada execução na forma sombria soma +1 s a ela.
     public void TryExecute(EnemyController enemy, CardAbility ability, float threshold)
     {
+        if (!isExecutor) return; // só o Executor executa (o clone da Sombra também usa estocada)
         if (enemy == null || enemy.IsDead || enemy.stats.maxHealth <= 0f) return;
         float fraction = enemy.stats.health / enemy.stats.maxHealth;
         bool execute = AssassinRules.ShouldExecute(fraction, enemy.IsBoss || enemy.IsMiniBoss, threshold)
@@ -684,7 +685,7 @@ public class Assassin : HeroController, ICloneHero
             var p = obj.GetComponent<AssassinDashProjectile>();
             if (p == null) { Destroy(obj); continue; }
             p.Launch(this, RotateDegrees(aim, angle), damage, BladeSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
-            p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, EliteMultiplier, child: true);
+            p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, isExecutor ? EliteMultiplier : 1f, child: true);
             p.SetCloneSource(s);
         }
     }
