@@ -5104,7 +5104,7 @@ MonoBehaviour:
     primary: {fileID: -7008412969330441016, guid: 33ad8bde533e2a147aedf35fc71b36f7, type: 3}
     shift: {fileID: -4319964538140293128, guid: 86e262eafa9a9f743b7b495adaf1992c, type: 3}
     ultimate: {fileID: -924598941573296639, guid: c42d0a369f0ff5147a7e97f163f45fa9, type: 3}
-  - heroName: Blood_Mage
+  - heroName: BloodMage
     primary: {fileID: -7008412969330441016, guid: 1396460002ba1914fac4462942acac50, type: 3}
     shift: {fileID: -4319964538140293128, guid: 35ee102607a88bc4d9dfe1fae6e38d89, type: 3}
     ultimate: {fileID: -924598941573296639, guid: 539b87c66df3e1245b3497323afe9cc5, type: 3}
@@ -5139,6 +5139,7 @@ MonoBehaviour:
   primaryIcon: {fileID: 1631639035}
   shiftIcon: {fileID: 908687173}
   ultimateIcon: {fileID: 349851098}
+  ultimateInUseIcon: {fileID: 0}
   primaryButton: {fileID: 1385074774}
   shiftButton: {fileID: 935208338}
   ultimateButton: {fileID: 683736767}
