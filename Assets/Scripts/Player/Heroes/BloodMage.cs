@@ -543,8 +543,9 @@ public class BloodMage : HeroController, ICloneHero
 
     // Animation Event, no meio do clipe de invocação — 1 pet por invocação (PetSummoner sorteia o
     // ponto livre).
-    public void AnimationSummonPetEvent()
+    public void AnimationSummonPetEvent(AnimationEvent e = null)
     {
+        if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree (nasciam 4 Elementais) — igual ao Mage
         if (petSummoner == null) return;
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed, PetDamage, PetCooldown, 1f);
     }
