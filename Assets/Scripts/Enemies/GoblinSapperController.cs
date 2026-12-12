@@ -96,6 +96,8 @@ public class GoblinSapperController : EnemyController
         if (wandering) MoveInDirection(toWanderTarget.normalized);
     }
 
+    protected override string CurrentWalkState => phase == SapperPhase.Armed ? "Walk_Bomb" : "Walk";
+
     private void PlantBomb()
     {
         if (bombPrefab != null)

@@ -794,7 +794,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             if (toCard.sqrMagnitude > 0.0001f)
             {
                 SetMoving(true);
-                MoveInDirection(ApplyPackCohesion(toCard.normalized));
+                MoveInDirection(ApplyPackCohesion(toCard.normalized), CurrentWalkState);
                 UpdateStuckEscape(decisionDeltaTime);
                 return;
             }
@@ -811,7 +811,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             if (decoy != null)
             {
                 SetMoving(true);
-                MoveInDirection(ApplyPackCohesion(((Vector2)decoy.position - (Vector2)transform.position).normalized));
+                MoveInDirection(ApplyPackCohesion(((Vector2)decoy.position - (Vector2)transform.position).normalized), CurrentWalkState);
                 UpdateStuckEscape(decisionDeltaTime);
                 return;
             }
@@ -972,6 +972,10 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     // Animator já entrou de fato no estado de Walk, não só a intenção foi marcada) só
     // reconheceria o nome padrão "Walk", travando o monstro na pose andando sem nunca se
     // mover de verdade.
+    // Estado de andar do Animator agora (iscas e carta do céu usam): com o nome errado o monstro nunca "pode andar"
+    // e fica parado — o Goblin Sapper armado anda em "Walk_Bomb" (bug do usuário, 2026-12-12: parado com sombras).
+    protected virtual string CurrentWalkState => "Walk";
+
     protected void MoveInDirection(Vector2 direction, string walkStateName = "Walk")
     {
         SetMoveDirection(direction);
