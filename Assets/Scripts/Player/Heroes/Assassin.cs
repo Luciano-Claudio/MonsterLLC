@@ -259,7 +259,7 @@ public class Assassin : HeroController
     // ===================== Lâminas e Executor (2026-12-12) =====================
     private const float DashStartClipSeconds = 0.25f; // duração do clipe "Start" da lâmina (Dash e ThousandBlades)
     private int BladeCount => AssassinRules.Blades(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBladeLevel);
-    private static int ShopBladeLevel => 0; // loja "Lâminas" — liga na Task 7 (PermanentBonuses.AssassinBladeLevel)
+    private static int ShopBladeLevel => PermanentBonuses.AssassinBladeLevel; // loja "Lâminas"
     // Alcance = velocidade × duração fixa do "Start" → carta de Alcance entra aqui, junto da velocidade
     private float BladeSpeed => dashProjectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed)
         * Cards.GetOwn(CardAbility.Primary, CardStat.Range)

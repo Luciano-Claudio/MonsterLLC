@@ -38,6 +38,8 @@ public static class PermanentBonuses
     // Paladin — upgrade "Martelos": +1 martelo/nível nas 2 specs (PaladinRules.HammerCount).
     public static int PaladinHammerLevel { get; private set; }
     public static int GunslingerBulletLevel { get; private set; }
+    // Assassin — upgrade "Lâminas": +1 lâmina/nível nas 2 specs (AssassinRules.Blades, teto 5).
+    public static int AssassinBladeLevel { get; private set; }
 
     private static float goldFraction;
 
@@ -94,6 +96,7 @@ public static class PermanentBonuses
         ClericFaithLevel = L(PermanentStat.ClericFaith);
         PaladinHammerLevel = L(PermanentStat.PaladinHammers);
         GunslingerBulletLevel = L(PermanentStat.GunslingerBullets);
+        AssassinBladeLevel = L(PermanentStat.AssassinBlades);
         HasRevival = L(PermanentStat.Revival) > 0;
         goldFraction = 0f;
     }
