@@ -71,6 +71,9 @@ public static class AutoPlayRules
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
     public static bool GunslingerWantsShift(int near) => near >= 3; // 🔢 o recuo tira o herói do meio
     public static bool AssassinShadowWantsShift(int near) => near >= 3; // 🔢 cercado → teleporta e deixa a sombra explosiva
+    // Blood Mage (2026-12-12): Sacrifício suga com vida baixa e a horda sangrando; Invocador suga sempre que dá (cria Elemental).
+    public static bool BloodSacrificeWantsShift(float healthFraction, int bleedingOnScreen) => healthFraction < 0.6f && bleedingOnScreen >= 3; // 🔢
+    public static bool BloodSummonerWantsShift(bool enemyInRange) => enemyInRange;
 
     // Direção pra longe do centro do grupo; grupo em cima do herói = usa a direção reserva (ex.: andar).
     public static Vector2 EscapeDirection(Vector2 heroPosition, Vector2 crowdCenter, Vector2 fallback)

@@ -158,6 +158,8 @@ public class AutoPlayRulesTests
 
     // Trava de segurança (Shift e Ultimate): habilidade automática nunca lê o mouse; apertada pelo jogador sempre lê.
     [Test] public void Assassin_shadow_teleports_when_crowded() { Assert.IsTrue(AutoPlayRules.AssassinShadowWantsShift(3)); Assert.IsFalse(AutoPlayRules.AssassinShadowWantsShift(2)); }
+    [Test] public void Blood_sacrifice_drains_when_low_and_bleeding() { Assert.IsTrue(AutoPlayRules.BloodSacrificeWantsShift(0.5f, 3)); Assert.IsFalse(AutoPlayRules.BloodSacrificeWantsShift(0.7f, 5)); Assert.IsFalse(AutoPlayRules.BloodSacrificeWantsShift(0.5f, 2)); }
+    [Test] public void Blood_summoner_drains_with_enemy_in_range() { Assert.IsTrue(AutoPlayRules.BloodSummonerWantsShift(true)); Assert.IsFalse(AutoPlayRules.BloodSummonerWantsShift(false)); }
     [Test] public void Gunslinger_recoils_when_crowded() { Assert.IsTrue(AutoPlayRules.GunslingerWantsShift(3)); Assert.IsFalse(AutoPlayRules.GunslingerWantsShift(2)); }
     [Test] public void Paladin_bashes_when_surrounded() { Assert.IsTrue(AutoPlayRules.PaladinWantsBash(3)); Assert.IsFalse(AutoPlayRules.PaladinWantsBash(2)); }
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
