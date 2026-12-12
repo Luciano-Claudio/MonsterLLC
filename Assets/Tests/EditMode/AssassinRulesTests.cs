@@ -6,7 +6,17 @@ using UnityEngine;
 public class AssassinRulesTests
 {
     [Test] public void Spec_ids() { Assert.AreEqual(true, AssassinRules.ExecutorFor("assassin_executor")); Assert.AreEqual(false, AssassinRules.ExecutorFor("assassin_shadow")); Assert.IsNull(AssassinRules.ExecutorFor("x")); }
-    [Test] public void Blades_capped_at_five() { Assert.AreEqual(1, AssassinRules.Blades(0f, 0)); Assert.AreEqual(4, AssassinRules.Blades(1f, 2)); Assert.AreEqual(5, AssassinRules.Blades(4f, 4)); }
+    [Test] public void Blades_have_no_cap() { Assert.AreEqual(1, AssassinRules.Blades(0f, 0)); Assert.AreEqual(4, AssassinRules.Blades(1f, 2)); Assert.AreEqual(10, AssassinRules.Blades(4f, 5)); }
+    // Sombra (2026-12-12, usuário): 5 lâminas fecham o círculo; a 6ª em diante abre outro anel, 2 raios de acerto mais longe, também de 75° em 75°.
+    [Test] public void Shadow_rings_of_five()
+    {
+        var a = new List<float>(); var r = new List<float>();
+        AssassinRules.ShadowBladeLayout(7, 75f, 2.5f, 3f, a, r);
+        CollectionAssert.AreEqual(new[] { -150f, -75f, 0f, 75f, 150f, -37.5f, 37.5f }, a);
+        CollectionAssert.AreEqual(new[] { 2.5f, 2.5f, 2.5f, 2.5f, 2.5f, 8.5f, 8.5f }, r);
+        AssassinRules.ShadowBladeLayout(11, 75f, 2.5f, 3f, a, r);
+        Assert.AreEqual(11, a.Count); Assert.AreEqual(14.5f, r[10], 1e-4f); Assert.AreEqual(0f, a[10], 1e-4f);
+    }
     [Test] public void Threshold() { Assert.AreEqual(0.15f, AssassinRules.Threshold(false, 0f), 1e-4f); Assert.AreEqual(0.25f, AssassinRules.Threshold(false, 0.10f), 1e-4f); Assert.AreEqual(0.30f, AssassinRules.Threshold(true, 0f), 1e-4f); }
     [Test] public void Execute_only_common_below_threshold() { Assert.IsTrue(AssassinRules.ShouldExecute(0.10f, false, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0.20f, false, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0.05f, true, 0.15f)); Assert.IsFalse(AssassinRules.ShouldExecute(0f, false, 0.15f)); }
     [Test] public void Victims_most_wounded_first_in_range()

@@ -222,8 +222,9 @@ public class Assassin : HeroController, ICloneHero
         activeDashProjectiles.Clear();
         dashVolleyHitTargets.Clear(); // nova leva — dedup compartilhado zera aqui
         int blades = BladeCount;
-        GetFanAngles(blades, dashFanAngleStep, dashAngles);
         float speed = BladeSpeed;
+        // Anéis de 5 (Sombra): o anel de fora anda mais rápido no mesmo clipe "Start" = vai mais longe.
+        AssassinRules.ShadowBladeLayout(blades, dashFanAngleStep, BladeReach, radius, dashAngles, dashReaches);
         // Executor: a 1ª lâmina vai na mira; cada extra caça o monstro mais ferido no alcance (sem repetir).
         // Sem vítima sobrando, a extra sai no ângulo do leque de hoje.
         var victims = isExecutor && blades > 1 ? FindVictims(transform.position, speed * DashStartClipSeconds) : null;
@@ -248,7 +249,8 @@ public class Assassin : HeroController, ICloneHero
             // Paladin/leque do Blood Mage.
             if (projectile != null)
             {
-                projectile.Launch(this, dir, damage, speed, dashKnockbackForce, radius, enemyLayerMask, ability,
+                float ringSpeed = isExecutor ? speed : speed * dashReaches[i] / Mathf.Max(0.01f, BladeReach);
+                projectile.Launch(this, dir, damage, ringSpeed, dashKnockbackForce, radius, enemyLayerMask, ability,
                     alwaysCrit: isExecutor && isThousandBladesVariant); // Executor: Ultimate sempre crítica
                 if (isExecutor)
                     projectile.ConfigureThrust(ExecutorPierce, victim, ExecuteThresholdNow, EliteMultiplier);
@@ -259,6 +261,7 @@ public class Assassin : HeroController, ICloneHero
 
     // ===================== Lâminas e Executor (2026-12-12) =====================
     private const float DashStartClipSeconds = 0.25f; // duração do clipe "Start" da lâmina (Dash e ThousandBlades)
+    private readonly List<float> dashReaches = new();
     private int BladeCount => AssassinRules.Blades(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopBladeLevel);
     private static int ShopBladeLevel => PermanentBonuses.AssassinBladeLevel; // loja "Lâminas"
     // Alcance = velocidade × duração fixa do "Start" → carta de Alcance entra aqui, junto da velocidade
@@ -685,18 +688,20 @@ public class Assassin : HeroController, ICloneHero
         Vector2 origin = clone.transform.position;
         Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
         float damage = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Primary, CardStat.Damage);
-        GetFanAngles(BladeCount, dashFanAngleStep, cloneAngles);
-        foreach (float angle in cloneAngles)
+        AssassinRules.ShadowBladeLayout(BladeCount, dashFanAngleStep, BladeReach, dashHitRadius, cloneAngles, cloneReaches);
+        for (int i = 0; i < cloneAngles.Count; i++)
         {
+            float angle = cloneAngles[i];
+            float cloneSpeed = BladeSpeed * cloneReaches[i] / Mathf.Max(0.01f, BladeReach);
             var obj = Instantiate(dashProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var p = obj.GetComponent<AssassinDashProjectile>();
             if (p == null) { Destroy(obj); continue; }
-            p.Launch(this, RotateDegrees(aim, angle), damage, BladeSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
+            p.Launch(this, RotateDegrees(aim, angle), damage, cloneSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
             p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, isExecutor ? EliteMultiplier : 1f, child: true);
             p.SetCloneSource(s);
         }
     }
-    private readonly List<float> cloneAngles = new();
+    private readonly List<float> cloneAngles = new(), cloneReaches = new();
 
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) { } // a Ultimate é do herói
     public bool CloneShift(CloneSource s, PetController clone) => false;

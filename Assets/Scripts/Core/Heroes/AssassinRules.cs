@@ -10,7 +10,7 @@ public static class AssassinRules
     public const string ShadowId = "assassin_shadow";
 
     public const int ExecutorBasePierce = 3;           // 🔢 monstros atravessados pela estocada
-    public const int MaxBlades = 5;                    // 5 lâminas quase fecham o círculo (75° em 75°)
+    public const int BladesPerRing = 5;                // 5 lâminas de 75° em 75° fecham o círculo (Sombra); sem teto de lâminas
     public const int MaxShadows = 12;                  // 🔢 sombras vivas ao mesmo tempo
     public const float ExecutorRangeFactor = 2f;       // 🔢 estocada = o dobro do alcance
     public const float ShadowRangeFactor = 0.75f;      // 🔢 círculo da Sombra mais curto
@@ -37,9 +37,28 @@ public static class AssassinRules
     public static bool? ExecutorFor(string specId) =>
         specId == ExecutorId ? true : specId == ShadowId ? false : (bool?)null;
 
-    // Base 1 + cartas + loja, teto 5.
+    // Base 1 + cartas + loja. Sem teto (2026-12-12, usuário): Executor caça mais uma vítima por lâmina;
+    // Sombra abre outro anel a cada 5 (ShadowBladeLayout).
     public static int Blades(float cardBlades, int shopLevel) =>
-        Mathf.Clamp(1 + Mathf.RoundToInt(cardBlades) + Mathf.Max(0, shopLevel), 1, MaxBlades);
+        Mathf.Max(1, 1 + Mathf.RoundToInt(cardBlades) + Mathf.Max(0, shopLevel));
+
+    // Sombra: anel k (a cada 5 lâminas) fica 2 raios de acerto mais longe que o anterior, para as áreas não se
+    // sobreporem; dentro do anel, o mesmo leque simétrico de 75° centrado na mira. angles/reaches são preenchidas.
+    public static void ShadowBladeLayout(int count, float angleStep, float baseReach, float hitRadius,
+        List<float> angles, List<float> reaches)
+    {
+        angles.Clear(); reaches.Clear();
+        for (int ring = 0; ring * BladesPerRing < count; ring++)
+        {
+            int inRing = Mathf.Min(BladesPerRing, count - ring * BladesPerRing);
+            float center = (inRing - 1) / 2f;
+            for (int i = 0; i < inRing; i++)
+            {
+                angles.Add((i - center) * angleStep);
+                reaches.Add(baseReach + ring * 2f * hitRadius);
+            }
+        }
+    }
 
     public static float Threshold(bool ultimate, float cardBonus) => (ultimate ? UltExecuteThreshold : ExecuteThreshold) + cardBonus;
 
