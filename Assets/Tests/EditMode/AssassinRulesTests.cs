@@ -35,4 +35,6 @@ public class AssassinRulesTests
     [Test] public void Ult_forced_crit_only_on_commons() { Assert.IsTrue(AssassinRules.ForceCrit(true, false)); Assert.IsFalse(AssassinRules.ForceCrit(true, true)); Assert.IsFalse(AssassinRules.ForceCrit(false, false)); }
     [Test] public void Blade_is_not_a_decoy_only_shadows_are() { Assert.IsFalse(AssassinRules.BladeIsDecoy); Assert.IsTrue(AssassinRules.ShadowIsDecoy); }
     [Test] public void Blade_shadow_pops_half_damage_radius_1() { Assert.AreEqual(25f, AssassinRules.ShadowPopDamage(50f), 1e-4f); Assert.AreEqual(1f, AssassinRules.ShadowPopRadius, 1e-4f); }
+    [Test] public void Shadow_cap_is_20() => Assert.AreEqual(20, AssassinRules.MaxShadows);
+    [Test] public void Shadow_auto_play_range_doubles_reach() => Assert.AreEqual(5.25f, AssassinRules.ShadowAutoPlayRange(2.625f), 1e-4f);
 }

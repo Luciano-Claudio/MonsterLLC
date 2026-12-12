@@ -634,7 +634,7 @@ public class Assassin : HeroController, ICloneHero
     // ===================== Auto Play + clone (2026-12-12) =====================
     // A Ultimate é a forma sombria do próprio herói — sem Ultimate por clone (exceção, como o Paladin).
     protected override bool UltimateByClone => false;
-    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(BladeReach);
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(isExecutor ? BladeReach : AssassinRules.ShadowAutoPlayRange(BladeReach));
     public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(BladeReach);
 
     // Executor: boss/mini boss no alcance primeiro; senão o mais ferido (empate → o mais perto). Sombra: o mais perto.

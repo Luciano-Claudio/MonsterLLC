@@ -11,7 +11,7 @@ public static class AssassinRules
 
     public const int ExecutorBasePierce = 3;           // 🔢 monstros atravessados pela estocada
     public const int BladesPerRing = 5;                // 5 lâminas de 75° em 75° fecham o círculo (Sombra); sem teto de lâminas
-    public const int MaxShadows = 12;                  // 🔢 sombras vivas ao mesmo tempo
+    public const int MaxShadows = 20;                  // 🔢 sombras vivas ao mesmo tempo (era 12; usuário subiu, 2026-12-12)
     public const float ExecutorRangeFactor = 2f;       // 🔢 estocada = o dobro do alcance
     public const float ShadowRangeFactor = 0.75f;      // 🔢 círculo da Sombra mais curto
     public const float ExecuteThreshold = 0.15f;       // 🔢 vida abaixo disso → executa
@@ -113,6 +113,11 @@ public static class AssassinRules
     public const float ShadowPopMultiplier = 0.5f; // 🔢 × dano do ataque
     public const float ShadowPopRadius = 1f;       // 🔢
     public static float ShadowPopDamage(float bladeDamage) => bladeDamage * ShadowPopMultiplier;
+
+    // Auto Play da Sombra (2026-12-12, usuário: "pelo menos 2x"): ataca com monstro a até 2× o alcance da lâmina —
+    // a lâmina acerta em área (raio 3) onde para, então o alcance útil é bem maior que só a distância do voo.
+    public const float ShadowAutoPlayRangeFactor = 2f;
+    public static float ShadowAutoPlayRange(float bladeReach) => bladeReach * ShadowAutoPlayRangeFactor;
 
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }
