@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: bloodmage_pet_cooldown
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: bloodmage_pet_cooldown
+  kind: 1
+  title: Elemental Haste
+  description: -{0} Elemental Attack Cooldown
+  icon: {fileID: -4319964538140293128, guid: 35ee102607a88bc4d9dfe1fae6e38d89, type: 3}
+  ability: 0
+  stat: 15
+  valuePerLevel: 0.1
+  maxLevel: 10
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: BloodMage
+  requiredTags: 8
+  excludedTags: 1
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

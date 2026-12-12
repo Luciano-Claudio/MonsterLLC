@@ -112,12 +112,30 @@ public class BloodMage : HeroController
     {
         base.OnEnable();
         GameEvents.OnDayStart += RequestPetCheck;
+        if (petSummoner != null) petSummoner.TemporaryVanished = OnTemporaryVanished;
+    }
+
+    // Mega SummonBurst: Elemental temporário que some explode em sangue (raio 1,5, 1× o golpe dele).
+    private void OnTemporaryVanished(PetController pet)
+    {
+        if (pet == null || isSacrifice || Cards.Sum(CardAbility.Ultimate, CardStat.SummonBurst) <= 0f) return;
+        Vector2 p = pet.transform.position;
+        float damage = pet.HitDamageNow;
+        CardVfx.Play(RunSettings.Current.vfxDotExplosion, p);
+        var seen = new HashSet<EnemyController>();
+        foreach (var hit in Physics2D.OverlapCircleAll(p, 1.5f, enemyLayerMask))
+        {
+            var e = hit.GetComponent<EnemyController>();
+            if (e == null || !seen.Add(e) || HealthSystem.IsDead(e.stats.health)) continue;
+            HeroDamage.Direct(e, damage, CardAbility.Ultimate);
+        }
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
+        if (petSummoner != null) petSummoner.TemporaryVanished = null;
     }
 
     protected override void Update()
@@ -178,8 +196,12 @@ public class BloodMage : HeroController
             var projectile = obj.GetComponent<BloodMageProjectile>();
             // Reserva CHEIA por projétil, sem dividir entre eles — mesmo critério do martelo
             // do Paladin/flechas do Ranger/balas do Gunslinger.
-            if (projectile != null) projectile.Launch(dir, damage, reserve, enemyLayerMask, projectileSpeed, ProjectileRange,
+            if (projectile == null) continue;
+            projectile.Launch(dir, damage, reserve, enemyLayerMask, projectileSpeed, ProjectileRange,
                 CardAbility.Primary, BleedFractionNow, BleedSecondsNow);
+            // Mega KillSummon (Invocador): projétil que mata invoca 1 Elemental temporário.
+            if (!isSacrifice && Cards.Sum(CardAbility.Primary, CardStat.KillSummon) > 0f)
+                projectile.OnKill = e => { if (this != null && e != null) SummonTemporary(e.transform.position, ShiftTempSeconds); };
         }
     }
 
@@ -278,7 +300,10 @@ public class BloodMage : HeroController
         // Escala o GameObject — BloodMageShockwave já lê transform.localScale sozinho pra
         // calcular o raio real (dano) e o gizmo, então os 3 tamanhos base passam sem
         // pré-multiplicar (1 único lugar aplicando o multiplicador, não 2 desalinháveis).
-        wave.transform.localScale = Vector3.one * shockwaveSizeMultiplier;
+        wave.transform.localScale = Vector3.one * shockwaveSizeMultiplier * Cards.GetOwn(CardAbility.Ultimate, CardStat.Area);
+        // Mega UltBleedHeal: o anel cura 1% da vida máxima por monstro sangrando que acerta.
+        if (isSacrifice && Cards.Sum(CardAbility.Ultimate, CardStat.UltBleedHeal) > 0f)
+            wave.OnBleedingHit = _ => Heal(EffectiveMaxHealth * 0.01f, showFloatingText: false);
         wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask,
             BleedFractionNow, BleedSecondsNow);
         if (!isSacrifice) SummonUltimatePack(transform.position);
@@ -396,8 +421,29 @@ public class BloodMage : HeroController
         }
     }
 
-    // Mega DrainSpreadBleed (Task 6).
-    private void OnMassDrainBleeding(List<EnemyController> bleeding) { }
+    // Mega DrainSpreadBleed: sugar quem sangra passa o sangramento (o mais forte dele) a até 3 vizinhos a 2 de distância.
+    private void OnMassDrainBleeding(List<EnemyController> bleeding)
+    {
+        if (Cards.Sum(CardAbility.Shift, CardStat.DrainSpreadBleed) <= 0f) return;
+        foreach (var source in bleeding)
+        {
+            if (source == null) continue;
+            var st = source.GetComponent<StatusEffectController>();
+            float dps = st != null ? st.StrongestDps(StatusEffectType.Bleeding) : 0f;
+            if (dps <= 0f) continue;
+            int spread = 0;
+            foreach (var hit in Physics2D.OverlapCircleAll(source.transform.position, 2f, enemyLayerMask))
+            {
+                if (spread >= 3) break;
+                var e = hit.GetComponent<EnemyController>();
+                if (e == null || e == source || HealthSystem.IsDead(e.stats.health) || BloodMageBleed.IsBleeding(e)) continue;
+                var es = e.GetComponent<StatusEffectController>();
+                if (es == null) continue;
+                es.ApplyStatusEffect(StatusEffectType.Bleeding, BleedSecondsNow, dps);
+                spread++;
+            }
+        }
+    }
 
     // Mesmo critério de busca/seleção da vinha do Druid (AnimationVineSummonEvent) — busca por
     // área, descarta mortos (collider de cadáver ainda existe até o próprio "die" terminar),

@@ -1235,3 +1235,81 @@ Content;skill.bloodmage_summoner.1.name;Drain and Summon;Sugar e Invocar;
 Content;skill.bloodmage_summoner.1.desc;"Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental where it stood.";"Suga o inimigo mais perto, cura bastante e cria um Elemental de Sangue temporário no lugar dele.";
 Content;skill.bloodmage_summoner.2.name;Blood Ring;Anel de Sangue;
 Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons temporary Blood Elementals around you.";"Salta e solta um anel de sangue que cresce em 3 estágios, e invoca Elementais de Sangue temporários ao seu redor.";
+Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Martírio das Badlands;
+Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
+-40% Primary cooldown
+Shots cost no life below 50% health";"+50% de dano do Primário
+-40% de cooldown do Primário
+Disparos não custam vida abaixo de 50% de vida";
+Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Hemorragia das Badlands;
+Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Shift damage
+-40% Shift cooldown
+Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% de dano do Shift
+-40% de cooldown do Shift
+Sugar um inimigo sangrando espalha o sangramento para os vizinhos";
+Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Banho de Sangue das Badlands;
+Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
+-40% Ultimate energy cost
+The ring heals you 1% for each bleeding enemy it hits";"+50% de dano da Ultimate
+-40% de custo de energia da Ultimate
+O anel te cura 1% por inimigo sangrando que acerta";
+Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Colheita das Badlands;
+Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
+-40% Primary cooldown
+Blood bolts that kill summon a temporary Elemental";"+50% de dano do Primário
+-40% de cooldown do Primário
+Projéteis que matam invocam um Elemental temporário";
+Content;card.badlands_bloodmage_summoner_shift.title;Badlands Brood;Ninhada das Badlands;
+Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Shift damage
+-40% Shift cooldown
+The Shift summons 2 Elementals";"+50% de dano do Shift
+-40% de cooldown do Shift
+O Shift invoca 2 Elementais";
+Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Explosão de Sangue das Badlands;
+Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
+-40% Ultimate energy cost
+Temporary Elementals explode in blood when they fade";"+50% de dano da Ultimate
+-40% de custo de energia da Ultimate
+Elementais temporários explodem em sangue quando somem";
+Content;card.bloodmage_bleed_damage.title;Open Wounds;Feridas Abertas;
+Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;+{0} de dano do Sangramento;
+Content;card.bloodmage_bleed_duration.title;Slow Clotting;Coagulação Lenta;
+Content;card.bloodmage_bleed_duration.desc;+{0}s Bleeding duration;+{0}s de duração do Sangramento;
+Content;card.bloodmage_cooldown.title;Quick Casting;Conjuração Rápida;
+Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;-{0} de Cooldown do Primário;
+Content;card.bloodmage_drain_damage.title;Deep Drain;Sangria Profunda;
+Content;card.bloodmage_drain_damage.desc;+{0} Shift Damage;+{0} de Dano do Shift;
+Content;card.bloodmage_drain_heal.title;Blood Feast;Banquete de Sangue;
+Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;+{0} de cura do Shift em inimigos sangrando;
+Content;card.bloodmage_health_cost.title;Cheap Blood;Sangue Barato;
+Content;card.bloodmage_health_cost.desc;-{0} life cost per shot;-{0} de custo de vida por disparo;
+Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Fúria Elemental;
+Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;+{0} de Velocidade de Ataque do Elemental;
+Content;card.bloodmage_pet_cooldown.title;Elemental Haste;Pressa Elemental;
+Content;card.bloodmage_pet_cooldown.desc;-{0} Elemental Attack Cooldown;-{0} de Cooldown de Ataque do Elemental;
+Content;card.bloodmage_pet_size.title;Greater Elemental;Elemental Maior;
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size;+{0} de Tamanho do Elemental;
+Content;card.bloodmage_primary_damage.title;Thick Blood;Sangue Grosso;
+Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;+{0} de Dano do Primário;
+Content;card.bloodmage_projectiles.title;Blood Volley;Rajada de Sangue;
+Content;card.bloodmage_projectiles.desc;+{0} Blood Bolt;+{0} Projétil de Sangue;
+Content;card.bloodmage_range.title;Long Vein;Veia Longa;
+Content;card.bloodmage_range.desc;+{0} Blood Bolt Range;+{0} de Alcance do Projétil de Sangue;
+Content;card.bloodmage_shift_cooldown.title;Thirst;Sede;
+Content;card.bloodmage_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.bloodmage_summon_count.title;Blood Horde;Horda de Sangue;
+Content;card.bloodmage_summon_count.desc;+{0} Elemental summoned by the Ultimate;+{0} Elemental invocado pela Ultimate;
+Content;card.bloodmage_summon_damage.title;Fierce Spawn;Cria Feroz;
+Content;card.bloodmage_summon_damage.desc;+{0} temporary Elemental damage;+{0} de dano dos Elementais temporários;
+Content;card.bloodmage_summon_duration.title;Lasting Blood;Sangue Duradouro;
+Content;card.bloodmage_summon_duration.desc;+{0}s temporary Elemental duration;+{0}s de duração dos Elementais temporários;
+Content;card.bloodmage_summoner_heal.title;Lifeblood;Sangue Vital;
+Content;card.bloodmage_summoner_heal.desc;+{0} Shift healing;+{0} de cura do Shift;
+Content;card.bloodmage_ult_area.title;Wide Ring;Anel Amplo;
+Content;card.bloodmage_ult_area.desc;+{0} Ultimate Area;+{0} de Área da Ultimate;
+Content;card.bloodmage_ult_cost_sacrifice.title;Martyr;Mártir;
+Content;card.bloodmage_ult_cost_sacrifice.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
+Content;card.bloodmage_ult_cost_summoner.title;Blood Pact;Pacto de Sangue;
+Content;card.bloodmage_ult_cost_summoner.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
+Content;card.bloodmage_ult_damage.title;Blood Tide;Maré de Sangue;
+Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;+{0} de Dano da Ultimate;

@@ -11,6 +11,7 @@ public static class CardText
     {
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
         if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel:0}"; // Cleric Penance: +1 s de Fogo
+        if (IsPlainNumber(d.stat)) return $"{d.valuePerLevel:0}"; // Blood Mage: segundos / +Elementais
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(currentLevel + 1, frostByLevel)); // chance do próximo nível (tabela)
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor); // queimadura das chamas
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(currentLevel + 1)}"; // meteoros do próximo nível
@@ -34,6 +35,7 @@ public static class CardText
         level = Mathf.Max(1, level);
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel * level:0}";
         if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel * level:0}";
+        if (IsPlainNumber(d.stat)) return $"{d.valuePerLevel * level:0}";
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(level, frostByLevel));
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor);
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(level)}";
@@ -63,6 +65,9 @@ public static class CardText
     public static string LevelText(int level, int maxLevel, System.Func<LocString, string> tr = null) => string.Format(UiStrings.CardLevelOf.In(tr), level, maxLevel);
 
     // Balanceamento ×10 (spec 9): curas com tabela por nível 0,5/0,8/1,2/1,6/2 %/s.
+    private static bool IsPlainNumber(CardStat s) =>
+        s == CardStat.BleedDuration || s == CardStat.SummonDuration || s == CardStat.SummonCount;
+
     private static bool IsRegenTable(CardStat s) =>
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;
 
