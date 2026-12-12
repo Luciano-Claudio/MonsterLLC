@@ -89,6 +89,9 @@ public class Assassin : HeroController
     [Header("Habilidade Secundária (Shift) — Teleporte")]
     [SerializeField] private float teleportMaxRange = 5f; // 🔢 ajustável — teto, não "sempre pula o máximo"
 
+    // Sombra (2026-12-12): sombra do Assassin parada no chão (isca de monstro comum / explosão do teleporte).
+    [SerializeField] private GameObject shadowPrefab; // Assassin_Shadow (AssassinShadow)
+
     // Ativação (2026-12-12): Executor = estocada que atravessa, vítimas, execução, golpe pelas costas;
     // Sombra = círculo que deixa sombras-isca, teleporte com sombra explosiva.
     // Só ApplySpecialization muda isto (domain reload OFF: a spec de um run não vaza para o próximo).
@@ -112,6 +115,7 @@ public class Assassin : HeroController
     {
         base.Awake();
         humanController = animator != null ? animator.runtimeAnimatorController : null;
+        AssassinShadow.ClearAll(); // herói novo (início de run): nenhuma sombra da run anterior
         bodySpriteRenderer = GetComponent<SpriteRenderer>();
     }
 
@@ -289,6 +293,20 @@ public class Assassin : HeroController
         return result;
     }
 
+    // Sombra: uma sombra-isca onde cada lâmina parou (+ extras da carta), por 2 s (+ carta).
+    private const float ExtraShadowSpread = 0.6f; // 🔢
+    public void OnBladeStopped(Vector2 at)
+    {
+        if (isExecutor) return;
+        float seconds = AssassinRules.ShadowSeconds + Cards.Sum(CardAbility.Primary, CardStat.ShadowDuration);
+        bool freezes = Cards.Sum(CardAbility.Primary, CardStat.Slow) > 0f;
+        AssassinShadow.Spawn(shadowPrefab, at, seconds, 0f, 0f, CardAbility.Primary, enemyLayerMask, freezes);
+        int extra = Mathf.RoundToInt(Cards.Sum(CardAbility.Primary, CardStat.ShadowCount));
+        for (int i = 0; i < extra; i++)
+            AssassinShadow.Spawn(shadowPrefab, at + Random.insideUnitCircle.normalized * ExtraShadowSpread, seconds, 0f, 0f,
+                CardAbility.Primary, enemyLayerMask, freezes);
+    }
+
     // Leque SIMÉTRICO centrado no mouse — DIFERENTE de propósito do GetHammerAngles do
     // Paladin/GetFanAngles do Blood Mage (que sempre mantêm 1 projétil exatamente na direção
     // do mouse, com a contagem par sobrando "pro lado"). Aqui o mouse controla o MEIO do leque
@@ -388,6 +406,12 @@ public class Assassin : HeroController
         // Mesmo campo estático já usado pela Coruja do Druid / camuflagem do Ranger.
         IsPlayerUntargetable = true;
         MiniBossSeesUntargetable = true; // 2026-12-12 (usuário): boss e mini boss enxergam o Assassin invisível
+        if (!isExecutor)
+        {
+            AssassinShadow.UltStrikes = true; // Sombra: as sombras golpeiam quem encosta durante a forma sombria
+            AssassinShadow.UltStrikeDamage = AssassinRules.UltStrikeFraction * stats.damage * CentralDamageMultiplier
+                * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        }
         GameEvents.ActionIconOverrideChanged(0, stealthAttackIcon);
         GameEvents.ActionIconOverrideChanged(1, stealthShiftIcon);
     }
@@ -405,6 +429,7 @@ public class Assassin : HeroController
         isStealthActive = false;
         IsPlayerUntargetable = false;
         MiniBossSeesUntargetable = false;
+        AssassinShadow.UltStrikes = false;
         ClearStealthIcons();
         isAttacking = true; // bloqueia de novo durante o clipe de voltar ao normal
         isTransformImmune = true;
@@ -442,6 +467,7 @@ public class Assassin : HeroController
             MiniBossSeesUntargetable = false;
             ClearStealthIcons();
         }
+        AssassinShadow.ClearAll();
         stealthEndPending = false; // sem isso, o respawn (isAttacking volta a false) dispararia um EndStealthForm() póstumo
         ForceEndAction();
     }
@@ -487,6 +513,10 @@ public class Assassin : HeroController
     {
         float maxRange = teleportMaxRange * Cards.GetOwn(CardAbility.Shift, CardStat.Range);
         if (isExecutor && TryBackstab(maxRange)) return;
+        if (!isExecutor) // Sombra: fica uma sombra no ponto de saída que explode
+            AssassinShadow.Spawn(shadowPrefab, transform.position, AssassinRules.ExplosionDelay,
+                AssassinRules.ExplosionMultiplier * stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage),
+                AssassinRules.ExplosionRadius * Cards.GetOwn(CardAbility.Shift, CardStat.Area), CardAbility.Shift, enemyLayerMask);
         // Atravessa obstáculos, mas nunca pousa dentro de um (regra do usuário, 2026-11-27 — TeleportUtility).
         float distance = TeleportUtility.ResolveDistance(transform.position, RawAimDirection, RawAimDistance, maxRange, transform);
         transform.position += (Vector3)(RawAimDirection * distance);

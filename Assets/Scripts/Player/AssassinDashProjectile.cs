@@ -122,6 +122,7 @@ public class AssassinDashProjectile : MonoBehaviour
             HeroDamage.Direct(enemy, damage, ability, forceCrit: forceCrit);
             enemy.ApplyKnockback(direction, knockbackForce);
         }
+        if (owner != null) owner.OnBladeStopped(transform.position); // Sombra: nasce uma sombra onde a lâmina parou
     }
 
     // Animation Event, no último frame do clipe "End" — o projétil já voltou pro ponto de
