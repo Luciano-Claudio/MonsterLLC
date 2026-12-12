@@ -853,9 +853,8 @@ public class Mage : HeroController, ICloneHero
     {
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         if (petSummoner == null) return;
-        bool isExtra = petSummoner.IsHalfDamage(petSummoner.Pets.Count); // só a Segunda Fênix (Matilha = dano cheio)
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed,
-            isExtra ? PetDamage * 0.5f : PetDamage, PetCooldown, petChaseRadiusMultiplier);
+            PetDamage, PetCooldown, petChaseRadiusMultiplier); // 2026-12-12: todo pet fixo = dano cheio
         Sfx.Play(SoundId.PetPhoenixSummon);
     }
 
@@ -873,7 +872,7 @@ public class Mage : HeroController, ICloneHero
         if (petSummoner == null) return;
         var pets = petSummoner.Pets;
         for (int i = 0; i < pets.Count; i++)
-            if (pets[i] != null) pets[i].ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, petSummoner.IsHalfDamage(i) ? PetDamage * 0.5f : PetDamage);
+            if (pets[i] != null) pets[i].ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, PetDamage);
     }
 
     // Animation Event, no fim do clipe de invocação.

@@ -5,7 +5,8 @@ public class CompanionRulesTests
 {
     [Test] public void Hit_damage_uses_share() => Assert.AreEqual(4f, PetHitRules.HitDamage(10f, 0.4f, 1f, 1f), 1e-4f);
 
-    [Test] public void Old_hit_damage_is_still_half() => Assert.AreEqual(5f, PetHitRules.HitDamage(10f, 1f, 1f), 1e-4f);
+    // 2026-12-12 (ativação do Blood Mage): pet fixo passou de metade para o dano cheio do herói.
+    [Test] public void Pet_hit_damage_is_full() => Assert.AreEqual(10f, PetHitRules.HitDamage(10f, 1f, 1f), 1e-4f);
 
     [Test]
     public void Weapon_count_caps_at_4()

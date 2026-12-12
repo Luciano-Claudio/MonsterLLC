@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7800000000000008}
   - component: {fileID: 5823028145157732412}
   - component: {fileID: 3466336260222560363}
+  - component: {fileID: 8206522965035933963}
   m_Layer: 8
   m_Name: BloodMage
   m_TagString: Player
@@ -327,6 +328,22 @@ MonoBehaviour:
   - {fileID: 7296436484401366752}
   - {fileID: 6721580416975213064}
   - {fileID: 8371871824884962894}
+--- !u!114 &8206522965035933963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1b09a1b0831229489ddb311c6cf0fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
+  weaponPrefab: {fileID: 0}
+  clonePrefab: {fileID: 0}
+  clonePrefabFeral: {fileID: 0}
+  spawnDistance: 1.2
 --- !u!1 &7800000000000009
 GameObject:
   m_ObjectHideFlags: 0

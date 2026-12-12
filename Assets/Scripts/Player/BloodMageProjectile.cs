@@ -20,13 +20,24 @@ public class BloodMageProjectile : MonoBehaviour
     private float distanceTraveled;
     private bool impacted;
     private readonly HashSet<EnemyController> hitEnemies = new HashSet<EnemyController>();
+    private CardAbility ability = CardAbility.Primary;
+    private float bleedFraction;  // Sacrifício: fração do dano do acerto por segundo (0 = sem sangramento)
+    private float bleedSeconds;
+    private CloneSource source;   // clone que lançou (nulo = herói)
+    // Invocador (mega KillSummon): avisado quando o acerto mata.
+    public System.Action<EnemyController> OnKill;
 
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
     private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
 
-    public void Launch(Vector2 dir, float fullHitDamage, float reserve, LayerMask layerMask, float projectileSpeed, float maxTravelDistance)
+    public void Launch(Vector2 dir, float fullHitDamage, float reserve, LayerMask layerMask, float projectileSpeed, float maxTravelDistance,
+        CardAbility hitAbility = CardAbility.Primary, float bleedFractionPerSecond = 0f, float bleedDuration = 0f, CloneSource from = null)
     {
+        ability = hitAbility;
+        bleedFraction = bleedFractionPerSecond;
+        bleedSeconds = bleedDuration;
+        source = from;
         direction = dir.normalized;
         hitDamage = fullHitDamage;
         remainingReserve = reserve;
@@ -61,11 +72,14 @@ public class BloodMageProjectile : MonoBehaviour
         if (!other.CompareTag("Enemy")) return;
 
         var enemy = other.GetComponent<EnemyController>();
-        if (enemy == null || hitEnemies.Contains(enemy)) return;
+        if (enemy == null || hitEnemies.Contains(enemy) || HealthSystem.IsDead(enemy.stats.health)) return;
         hitEnemies.Add(enemy);
 
         float damageDealt = Mathf.Min(hitDamage, remainingReserve);
-        enemy.TakeDamage(damageDealt);
+        // Ativação (2026-12-12): dano pelas cartas (crítico, multiplicadores, efeitos de acerto).
+        var hit = HeroDamage.Direct(enemy, damageDealt, ability, from: source);
+        BloodMageBleed.Apply(enemy, hit.damage, bleedFraction, bleedSeconds);
+        if (hit.killed) OnKill?.Invoke(enemy);
         remainingReserve -= damageDealt;
 
         if (remainingReserve <= 0f) Impact();

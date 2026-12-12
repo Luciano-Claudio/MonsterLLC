@@ -9,7 +9,9 @@ public static class PetHitRules
     // 2026-12-09 (usuário): o pet bate METADE do dano do herói (o de um acerto do primário com as cartas, sem
     // crítico — o mesmo dos efeitos de item). Antes era 2 fixo e sumia no meio da run. As cartas de pet (Primal
     // Bond, Segunda Fênix = 0,5) e os bônus temporários (Fúria Compartilhada, Fênix Vingativa) multiplicam em cima.
-    public const float HeroDamageShare = 0.5f; // 🔢
+    // 2026-12-12 (usuário, ativação do Blood Mage): pets fracos, ninguém escolhia as specs de pet → todo pet fixo bate
+    // 100%. Só os Elementais temporários do Invocador ficam com metade (BloodMageRules.TempDamageShare).
+    public const float HeroDamageShare = 1f; // 🔢
 
     public static float HitDamage(float heroDamage, float multiplier, float temporaryBonus) =>
         HitDamage(heroDamage, HeroDamageShare, multiplier, temporaryBonus);

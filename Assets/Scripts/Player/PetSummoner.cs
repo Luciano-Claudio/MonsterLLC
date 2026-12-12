@@ -36,7 +36,7 @@ public class PetSummoner : MonoBehaviour
     public int ExtraPets => HalfDamageExtras + PackExtras;
     public int WantedCount => petCount + ExtraPets;
 
-    // Pet de índice `index` (ordem de nascimento) nasce/fica com metade do dano? Só os da Segunda Fênix.
+    // Pet de índice `index` é da Segunda Fênix? Desde 2026-12-12 todo pet fixo bate 100% (Mage não usa mais para dano).
     public bool IsHalfDamage(int index) => index >= petCount && index < petCount + HalfDamageExtras;
 
     // Matilha: recalculada todo frame (barato) — a conferência de pets nota a mudança de WantedCount sozinha.

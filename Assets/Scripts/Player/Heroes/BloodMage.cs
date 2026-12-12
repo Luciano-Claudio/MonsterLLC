@@ -129,6 +129,7 @@ public class BloodMage : HeroController
         isAttacking = true;
         actionElapsed = 0f;
         projectileLaunchFired = false;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
         AnimatorTrigger("AttackTrigger");
     }
 
@@ -146,8 +147,9 @@ public class BloodMage : HeroController
 
         if (projectilePrefab == null) return;
 
-        float reserve = stats.damage * damageReserveMultiplier;
-        GetFanAngles(projectileCount, RawAimDirection, projectileAngles);
+        float damage = AbilityDamage(CardAbility.Primary);
+        float reserve = damage * damageReserveMultiplier;
+        GetFanAngles(ProjectileCountNow, RawAimDirection, projectileAngles);
         foreach (float angle in projectileAngles)
         {
             Vector2 dir = RotateDegrees(RawAimDirection, angle);
@@ -155,9 +157,15 @@ public class BloodMage : HeroController
             var projectile = obj.GetComponent<BloodMageProjectile>();
             // Reserva CHEIA por projétil, sem dividir entre eles — mesmo critério do martelo
             // do Paladin/flechas do Ranger/balas do Gunslinger.
-            if (projectile != null) projectile.Launch(dir, stats.damage, reserve, enemyLayerMask, projectileSpeed, projectileMaxDistance);
+            if (projectile != null) projectile.Launch(dir, damage, reserve, enemyLayerMask, projectileSpeed, ProjectileRange);
         }
     }
+
+    // Ativação (2026-12-12): dano pelas cartas, como os outros heróis.
+    private float AbilityDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
+    private int ProjectileCountNow => BloodMageRules.Projectiles(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), ShopProjectileLevel);
+    private static int ShopProjectileLevel => 0; // loja "Sangue" (Task 7)
+    private float ProjectileRange => projectileMaxDistance * Cards.GetOwn(CardAbility.Primary, CardStat.Range);
 
     // Leque de ângulos a partir da direção base — idêntico ao GetHammerAngles do Paladin. 1 =
     // só 0° (reto). A partir de 2, abre em pares simétricos (±15°, ±30°...); contagem par
@@ -221,7 +229,7 @@ public class BloodMage : HeroController
 
         if (shockwavePrefab == null) return;
 
-        float damagePerStage = stats.damage * shockwaveDamageMultiplier;
+        float damagePerStage = AbilityDamage(CardAbility.Ultimate) * shockwaveDamageMultiplier;
         var wave = Instantiate(shockwavePrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
         // Escala o GameObject — BloodMageShockwave já lê transform.localScale sozinho pra
         // calcular o raio real (dano) e o gizmo, então os 3 tamanhos base passam sem
@@ -271,7 +279,7 @@ public class BloodMage : HeroController
         FindNearestLivingEnemies(extractTargetCount, extractTargets);
         if (bloodOrbPrefab == null) return;
 
-        float damage = stats.damage * extractDamageMultiplier;
+        float damage = AbilityDamage(CardAbility.Shift) * extractDamageMultiplier;
         foreach (var target in extractTargets)
         {
             // Status visual primeiro (1x só, por cima de qualquer outro Efeito do alvo), dano
@@ -283,8 +291,9 @@ public class BloodMage : HeroController
             // Dano REAL causado (nunca passa da vida que o alvo tinha — mesmo critério do
             // damageReserve do RangerArrow) — a cura tem que bater com o que a vida do monstro
             // realmente desceu, não com o dano nominal (pedido explícito do usuário).
-            float actualDamage = Mathf.Min(damage, target.stats.health);
-            target.TakeDamage(actualDamage);
+            // Ativação (2026-12-12): dano pelas cartas; a cura usa o dano real do acerto.
+            var hit = HeroDamage.Direct(target, damage, CardAbility.Shift);
+            float actualDamage = Mathf.Max(0f, hit.damage - hit.overkill);
             float healAmount = actualDamage * extractHealMultiplier;
 
             var obj = Instantiate(bloodOrbPrefab, target.transform.position, Quaternion.identity, HeroController.HerosContainer);

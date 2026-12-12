@@ -29,9 +29,17 @@ public class BloodMageShockwave : MonoBehaviour
     private float damagePerStage;
     private LayerMask enemyLayerMask;
     private readonly List<EnemyController> stageTargets = new();
+    private float bleedFraction, bleedSeconds; // Sacrifício: o anel deixa sangrando
+    private CloneSource source;
+    // Mega UltBleedHeal: chamado por monstro que já sangrava ao ser acertado.
+    public System.Action<EnemyController> OnBleedingHit;
 
-    public void Activate(float stageDamage, float size1, float size2, float size3, LayerMask layerMask)
+    public void Activate(float stageDamage, float size1, float size2, float size3, LayerMask layerMask,
+        float bleedFractionPerSecond = 0f, float bleedDuration = 0f, CloneSource from = null)
     {
+        bleedFraction = bleedFractionPerSecond;
+        bleedSeconds = bleedDuration;
+        source = from;
         damagePerStage = stageDamage;
         stage1Size = size1;
         stage2Size = size2;
@@ -83,7 +91,13 @@ public class BloodMageShockwave : MonoBehaviour
             stageTargets.Add(enemy);
         }
 
-        foreach (var enemy in stageTargets) enemy.TakeDamage(damagePerStage);
+        foreach (var enemy in stageTargets)
+        {
+            if (enemy == null || HealthSystem.IsDead(enemy.stats.health)) continue;
+            if (OnBleedingHit != null && BloodMageBleed.IsBleeding(enemy)) OnBleedingHit(enemy);
+            var hit = HeroDamage.Direct(enemy, damagePerStage, CardAbility.Ultimate, from: source);
+            BloodMageBleed.Apply(enemy, hit.damage, bleedFraction, bleedSeconds);
+        }
     }
 
     // Animation Event, no fim do clipe inteiro (depois do estágio 3 terminar de mostrar).
