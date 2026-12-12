@@ -757,7 +757,8 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // qualquer monstro (não só boss) recupera automaticamente se o aggro global já estava
         // ativo ANTES da invisibilidade começar — senão, continua precisando de um gatilho real
         // (proximidade/hit) como qualquer outro monstro dormente, via UpdatePatrol() abaixo.
-        bool isPlayerUntargetable = HeroController.IsPlayerUntargetable && !isBoss;
+        // 2026-12-12 (Assassin): mini boss também enxerga quando o herói liga MiniBossSeesUntargetable (só o Assassin).
+        bool isPlayerUntargetable = AssassinRules.HiddenFrom(HeroController.IsPlayerUntargetable, isBoss, IsMiniBoss, HeroController.MiniBossSeesUntargetable);
         if (isPlayerUntargetable) isInCombat = false;
         else if (wasPlayerUntargetable && HeroController.GlobalAggroActive && CanAutoDetectPlayer) ForceImmediateAggro();
         wasPlayerUntargetable = isPlayerUntargetable;
@@ -805,7 +806,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // volta a perseguir o herói. Golpe já em andamento termina antes (return acima).
         if (isInCombat && HeroDecoys.Count > 0)
         {
-            var decoy = HeroDecoys.PickNearest(transform.position);
+            var decoy = HeroDecoys.PickNearest(transform.position, isBoss || IsMiniBoss);
             if (decoy != null)
             {
                 SetMoving(true);

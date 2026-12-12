@@ -117,6 +117,7 @@ public class GameplayBootstrap : MonoBehaviour
         // repovoar pra sempre. Todo herói novo (início de run OU RespawnHeroFresh) garante os 2
         // resetados.
         HeroController.IsPlayerUntargetable = false;
+        HeroController.MiniBossSeesUntargetable = false;
         HeroController.IsDying = false;
         // Loja permanente: os bônus do herói valem desde o nascimento (vida máxima já sai certa).
         PermanentBonuses.Build(heroName);

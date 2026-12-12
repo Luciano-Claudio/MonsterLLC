@@ -73,9 +73,8 @@ public class Assassin : HeroController
     [SerializeField] private Sprite stealthShiftIcon;  // slot 1 (Shift) — Ult_Shitt.png
     private RuntimeAnimatorController humanController;
     private bool isStealthActive; // só true na fase "during" (depois de entrar, antes de sair)
-    // Imune a dano nas 2 transições E na forma sombria INTEIRA (decisão do usuário, diferente
-    // do Alce do Druid) — isTransformImmune cobre só as transições, isStealthActive cobre o
-    // during, ver IsDamageImmune.
+    // Imune a dano só nas 2 transições (isTransformImmune). A forma sombria em si deixou de ser
+    // imune em 2026-12-12 (usuário): só invisível, e boss/mini boss enxergam — ver IsDamageImmune.
     private bool isTransformImmune;
     private float stealthElapsed;
     // Trava de segurança (pedido do usuário) — StealthTransformOutTrigger é AnyState no
@@ -165,6 +164,7 @@ public class Assassin : HeroController
         isAttacking = true;
         actionElapsed = 0f;
         isThousandBladesVariant = isStealthActive;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
         // Ângulo livre exato do mouse, não mais travado nas 8 direções — o projétil já
         // rotaciona o próprio sprite pra acompanhar qualquer ângulo (mesmo critério do
         // MageFireball/RangerArrow/PaladinHammer/Blood Mage). A pose do CORPO continua
@@ -188,7 +188,10 @@ public class Assassin : HeroController
         GameObject prefab = isThousandBladesVariant ? thousandBladesProjectilePrefab : dashProjectilePrefab;
         if (prefab == null) return;
 
-        float damage = isThousandBladesVariant ? stats.damage * thousandBladesDamageMultiplier : stats.damage;
+        // 2026-12-12: dano pelas cartas; a Thousand Blades é o dano da Ultimate (cartas de dano da Ultimate valem nela).
+        CardAbility ability = isThousandBladesVariant ? CardAbility.Ultimate : CardAbility.Primary;
+        float damage = stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage)
+            * (isThousandBladesVariant ? thousandBladesDamageMultiplier : 1f);
         float radius = isThousandBladesVariant ? thousandBladesHitRadius : dashHitRadius;
 
         activeDashProjectiles.Clear();
@@ -203,7 +206,7 @@ public class Assassin : HeroController
             // Paladin/leque do Blood Mage.
             if (projectile != null)
             {
-                projectile.Launch(this, dir, damage, dashProjectileSpeed, dashKnockbackForce, radius, enemyLayerMask);
+                projectile.Launch(this, dir, damage, dashProjectileSpeed, dashKnockbackForce, radius, enemyLayerMask, ability);
                 activeDashProjectiles.Add(projectile);
             }
         }
@@ -307,6 +310,7 @@ public class Assassin : HeroController
         stealthElapsed = 0f;
         // Mesmo campo estático já usado pela Coruja do Druid / camuflagem do Ranger.
         IsPlayerUntargetable = true;
+        MiniBossSeesUntargetable = true; // 2026-12-12 (usuário): boss e mini boss enxergam o Assassin invisível
         GameEvents.ActionIconOverrideChanged(0, stealthAttackIcon);
         GameEvents.ActionIconOverrideChanged(1, stealthShiftIcon);
     }
@@ -323,6 +327,7 @@ public class Assassin : HeroController
     {
         isStealthActive = false;
         IsPlayerUntargetable = false;
+        MiniBossSeesUntargetable = false;
         ClearStealthIcons();
         isAttacking = true; // bloqueia de novo durante o clipe de voltar ao normal
         isTransformImmune = true;
@@ -343,11 +348,11 @@ public class Assassin : HeroController
         isAttacking = false;
     }
 
-    // Imune a dano nas 2 transições (isTransformImmune), na forma sombria INTEIRA
-    // (isStealthActive, decisão do usuário), durante a duração inteira do teleporte
+    // Imune a dano nas 2 transições (isTransformImmune), durante a duração inteira do teleporte
     // (isUsingSecondaryAbility) e enquanto invisível no dash/Thousand Blades (isDashInvisible,
     // decisão do usuário — narrativamente ele "não está ali" até o projétil voltar).
-    protected override bool IsDamageImmune => isTransformImmune || isStealthActive || isUsingSecondaryAbility || isDashInvisible;
+    // 2026-12-12 (usuário): a forma sombria NÃO é mais imune — só invisível (boss e mini boss enxergam e batem).
+    protected override bool IsDamageImmune => isTransformImmune || isUsingSecondaryAbility || isDashInvisible;
 
     // Mesma exceção do Alce do Druid — morrer durante o stealth não pode deixar
     // IsPlayerUntargetable travado em true pra sempre (cegaria os monstros pro respawn inteiro).
@@ -357,6 +362,7 @@ public class Assassin : HeroController
         {
             isStealthActive = false;
             IsPlayerUntargetable = false;
+            MiniBossSeesUntargetable = false;
             ClearStealthIcons();
         }
         stealthEndPending = false; // sem isso, o respawn (isAttacking volta a false) dispararia um EndStealthForm() póstumo

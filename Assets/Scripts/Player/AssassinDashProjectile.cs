@@ -20,6 +20,8 @@ public class AssassinDashProjectile : MonoBehaviour
     private float speed;
     private float knockbackForce;
     private LayerMask enemyLayerMask;
+    private CardAbility ability = CardAbility.Primary;
+    private bool forceCrit;
     private bool effectHitFired;
     private readonly List<EnemyController> hitTargets = new();
     // 128 (não 16) — monstro tem 2 Collider2D, 16 saturava com só 8 monstros aglomerados
@@ -27,8 +29,10 @@ public class AssassinDashProjectile : MonoBehaviour
     private static readonly Collider2D[] OverlapBuffer = new Collider2D[128];
 
     public void Launch(Assassin dashOwner, Vector2 dashDirection, float dashDamage, float projectileSpeed,
-        float dashKnockbackForce, float effectRadius, LayerMask layerMask)
+        float dashKnockbackForce, float effectRadius, LayerMask layerMask,
+        CardAbility dashAbility = CardAbility.Primary, bool alwaysCrit = false)
     {
+        ability = dashAbility; forceCrit = alwaysCrit;
         owner = dashOwner;
         direction = dashDirection.normalized;
         damage = dashDamage;
@@ -80,7 +84,8 @@ public class AssassinDashProjectile : MonoBehaviour
             // dano do PRIMEIRO projétil que o alcançar nesta leva, nunca de 2+.
             if (owner != null && !owner.TryClaimDashHit(enemy)) continue;
 
-            enemy.TakeDamage(damage);
+            // 2026-12-12: dano pelas cartas/estatísticas (HeroDamage), não mais TakeDamage cru.
+            HeroDamage.Direct(enemy, damage, ability, forceCrit: forceCrit);
             enemy.ApplyKnockback(direction, knockbackForce);
         }
     }

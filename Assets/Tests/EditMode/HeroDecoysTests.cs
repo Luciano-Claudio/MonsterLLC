@@ -62,4 +62,23 @@ public class HeroDecoysTests
         Object.DestroyImmediate(b);
         Assert.AreSame(a.transform, HeroDecoys.PickNearest(Vector2.zero));
     }
+
+    // Assassin Sombra (2026-12-12): sombras-isca só atraem monstro comum — boss e mini boss ignoram.
+    [Test]
+    public void Commons_only_decoy_ignored_by_boss()
+    {
+        HeroDecoys.Register(a.transform);                     // comum, mais longe
+        HeroDecoys.Register(b.transform, commonsOnly: true);  // sombra, mais perto
+        Assert.AreSame(a.transform, HeroDecoys.PickNearest(Vector2.zero, isBossOrMini: true));
+        Assert.AreSame(b.transform, HeroDecoys.PickNearest(Vector2.zero, isBossOrMini: false));
+    }
+
+    [Test]
+    public void Clear_empties()
+    {
+        HeroDecoys.Register(a.transform);
+        HeroDecoys.Register(b.transform, commonsOnly: true);
+        HeroDecoys.Clear();
+        Assert.IsNull(HeroDecoys.PickNearest(Vector2.zero));
+    }
 }
