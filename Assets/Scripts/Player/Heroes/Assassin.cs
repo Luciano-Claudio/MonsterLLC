@@ -250,8 +250,8 @@ public class Assassin : HeroController, ICloneHero
             if (projectile != null)
             {
                 float ringSpeed = isExecutor ? speed : speed * dashReaches[i] / Mathf.Max(0.01f, BladeReach);
-                // Executor: extras a 50% só no primário (a Thousand Blades da Ultimate continua cheia).
-                float bladeDamage = damage * (isThousandBladesVariant ? 1f : AssassinRules.BladeDamageFactor(isExecutor, i));
+                // Executor: extras a 50% no primário e na Thousand Blades da Ultimate (usuário, 2026-12-12).
+                float bladeDamage = damage * AssassinRules.BladeDamageFactor(isExecutor, i);
                 projectile.Launch(this, dir, bladeDamage, ringSpeed, dashKnockbackForce, radius, enemyLayerMask, ability,
                     alwaysCrit: isExecutor && isThousandBladesVariant); // Executor: Ultimate sempre crítica
                 if (isExecutor)
