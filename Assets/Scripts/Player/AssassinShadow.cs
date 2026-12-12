@@ -43,6 +43,7 @@ public class AssassinShadow : MonoBehaviour
         s.ability = ability; s.enemyMask = enemyMask; s.freezes = freezes; s.bladeOnVanish = bladeOnVanish;
         s.strikeTimer = AssassinRules.UltStrikeInterval;
         alive.Add(s);
+        Sfx.Play(SoundId.AssassinShadowSpawn);
         HeroDecoys.Register(obj.transform, commonsOnly: true);
         return s;
     }
@@ -114,6 +115,8 @@ public class AssassinShadow : MonoBehaviour
         {
             foreach (var e in EnemiesWithin(explodeRadius)) HeroDamage.Direct(e, explodeDamage, ability);
             LightFlashPool.Flash(transform.position, LightFlashPool.Fire, explodeRadius, 0.6f);
+            HeroActionFx.Cloud(transform.position);
+            Sfx.Play(SoundId.AssassinShadowExplode);
         }
         Vanish();
     }

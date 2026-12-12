@@ -40,7 +40,7 @@ duas listas:
 | Cleric | **Feito (2026-12-11):** o projétil já tinha luz no prefab (filho "Light", Multiply amarelada); clarão suave `HotWhite` em cada onda da Reza. |
 | Blood Mage | Luz vermelha fraca no projétil, na onda de choque e no Blood Orb. Usar Multiply suave, nunca Additive forte (ver a memória da tocha do Goblin). |
 | Druid | Luz verde fraca na rachadura do chão e nas vinhas. |
-| Assassin | Nada, por ser um herói "das sombras". No máximo, o lampejo do dash. |
+| Assassin | **Feito (2026-12-12):** nada de luz forte (herói "das sombras"). Execução = clarão curto `HotWhite` (raio 1,5, 0,5); sombra explosiva = clarão `Fire` + nuvem (`HeroActionFx.Cloud`). Dash continua sem luz. |
 
 ## Etapa 3 — Noite
 

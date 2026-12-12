@@ -228,6 +228,7 @@ public class Assassin : HeroController, ICloneHero
         // Sem vítima sobrando, a extra sai no ângulo do leque de hoje.
         var victims = isExecutor && blades > 1 ? FindVictims(transform.position, speed * DashStartClipSeconds) : null;
         int victimIndex = 0;
+        if (isExecutor) Sfx.Play(SoundId.AssassinThrust);
         for (int i = 0; i < dashAngles.Count; i++)
         {
             EnemyController victim = null;
@@ -306,7 +307,10 @@ public class Assassin : HeroController, ICloneHero
         bool execute = AssassinRules.ShouldExecute(fraction, enemy.IsBoss || enemy.IsMiniBoss, threshold)
             || (enemy.IsMiniBoss && !enemy.IsBoss && fraction > 0f && fraction < Cards.Sum(CardAbility.Primary, CardStat.MiniBossExecute));
         if (!execute) return;
+        Vector2 at = enemy.transform.position;
         HeroDamage.Direct(enemy, enemy.stats.health, ability, canCrit: false, juice: false, raw: true);
+        LightFlashPool.Flash(at, LightFlashPool.HotWhite, 1.5f, 0.5f); // execução: clarão curto, sem luz forte
+        Sfx.Play(SoundId.AssassinExecute);
         if (isStealthActive && enemy.IsDead)
         {
             float extra = AssassinRules.UltExtension(stealthExtended, Cards.Sum(CardAbility.Ultimate, CardStat.UltExecuteExtend));
@@ -601,6 +605,7 @@ public class Assassin : HeroController, ICloneHero
         bool elite = target.IsBoss || target.IsMiniBoss;
         float dmg = stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage) * (elite ? EliteMultiplier : 1f);
         HeroDamage.Direct(target, dmg, CardAbility.Shift);
+        Sfx.Play(SoundId.AssassinBackstab);
         TryExecute(target, CardAbility.Shift, ExecuteThresholdNow);
         if (target.IsDead) backstabResetPending = true;
         return true;

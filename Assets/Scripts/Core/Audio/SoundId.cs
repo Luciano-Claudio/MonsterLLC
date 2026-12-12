@@ -36,6 +36,8 @@ public enum SoundId
     PaladinHammerThrow, PaladinHammerImpact, PaladinShieldBash, PaladinBlades, PaladinBubbleUp, PaladinBubbleBreak,
     // Gunslinger (ativação, 2026-12-11)
     GunslingerShot, GunslingerChargedShot, GunslingerFan, GunslingerFirePatch,
+    // Assassin (ativação, 2026-12-12)
+    AssassinThrust, AssassinExecute, AssassinBackstab, AssassinShadowSpawn, AssassinShadowExplode,
 }
 
 public enum SoundCategory { Sfx, Ui }
