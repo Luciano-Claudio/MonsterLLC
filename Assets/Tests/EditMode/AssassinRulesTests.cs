@@ -44,4 +44,12 @@ public class AssassinRulesTests
         Assert.AreEqual(17.625f, AssassinRules.AttackReach(false, 11, 2.625f, 3f), 1e-4f);
         Assert.AreEqual(10f, AssassinRules.AttackReach(true, 9, 7f, 3f), 1e-4f); // Executor: estocada reta, sem anéis
     }
+    // Nerf do Executor (2026-12-12, usuário): 1ª lâmina cheia, da 2ª em diante 50%; Sombra não muda.
+    [Test] public void Executor_extra_blades_half_damage()
+    {
+        Assert.AreEqual(1f, AssassinRules.BladeDamageFactor(true, 0), 1e-4f);
+        Assert.AreEqual(0.5f, AssassinRules.BladeDamageFactor(true, 1), 1e-4f);
+        Assert.AreEqual(0.5f, AssassinRules.BladeDamageFactor(true, 7), 1e-4f);
+        Assert.AreEqual(1f, AssassinRules.BladeDamageFactor(false, 3), 1e-4f);
+    }
 }

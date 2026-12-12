@@ -250,7 +250,9 @@ public class Assassin : HeroController, ICloneHero
             if (projectile != null)
             {
                 float ringSpeed = isExecutor ? speed : speed * dashReaches[i] / Mathf.Max(0.01f, BladeReach);
-                projectile.Launch(this, dir, damage, ringSpeed, dashKnockbackForce, radius, enemyLayerMask, ability,
+                // Executor: extras a 50% só no primário (a Thousand Blades da Ultimate continua cheia).
+                float bladeDamage = damage * (isThousandBladesVariant ? 1f : AssassinRules.BladeDamageFactor(isExecutor, i));
+                projectile.Launch(this, dir, bladeDamage, ringSpeed, dashKnockbackForce, radius, enemyLayerMask, ability,
                     alwaysCrit: isExecutor && isThousandBladesVariant); // Executor: Ultimate sempre crítica
                 if (isExecutor)
                     projectile.ConfigureThrust(ExecutorPierce, victim, ExecuteThresholdNow, EliteMultiplier);
@@ -698,7 +700,7 @@ public class Assassin : HeroController, ICloneHero
             var obj = Instantiate(dashProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var p = obj.GetComponent<AssassinDashProjectile>();
             if (p == null) { Destroy(obj); continue; }
-            p.Launch(this, RotateDegrees(aim, angle), damage, cloneSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
+            p.Launch(this, RotateDegrees(aim, angle), damage * AssassinRules.BladeDamageFactor(isExecutor, i), cloneSpeed, dashKnockbackForce, dashHitRadius, enemyLayerMask);
             p.ConfigureThrust(isExecutor ? ExecutorPierce : 0, null, ExecuteThresholdNow, isExecutor ? EliteMultiplier : 1f, child: true);
             p.SetCloneSource(s);
         }

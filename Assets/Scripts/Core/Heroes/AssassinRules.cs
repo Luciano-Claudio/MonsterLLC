@@ -122,5 +122,11 @@ public static class AssassinRules
         return bladeReach + outerRing * 2f * hitRadius + hitRadius;
     }
 
+    // Nerf do Executor (2026-12-12, usuário): a 1ª lâmina da leva dá dano cheio; da 2ª em diante, 50% (em qualquer
+    // monstro). As filhas (estilhaço/ricochete) herdam o dano da lâmina de onde saíram. A Sombra não muda.
+    public const float ExecutorExtraBladeFactor = 0.5f; // 🔢
+    public static float BladeDamageFactor(bool executor, int bladeIndex) =>
+        executor && bladeIndex > 0 ? ExecutorExtraBladeFactor : 1f;
+
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }
