@@ -88,7 +88,11 @@ public class BloodMage : HeroController
     {
         if (spec == null) return;
         isSacrifice = BloodMageRules.SacrificeFor(spec.id) ?? isSacrifice;
-        if (petSummoner != null) petSummoner.HasPet = !isSacrifice; // Invocador começa com 1 Elemental fixo
+        if (petSummoner != null)
+        {
+            petSummoner.HasPet = !isSacrifice; // Invocador começa com 1 Elemental fixo
+            if (isSacrifice) petSummoner.ClearTemporaries();
+        }
         SetSecondaryCooldownMultiplier(1f); // recarga do Shift da spec (ShiftBaseFactor)
     }
 
@@ -277,6 +281,7 @@ public class BloodMage : HeroController
         wave.transform.localScale = Vector3.one * shockwaveSizeMultiplier;
         wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask,
             BleedFractionNow, BleedSecondsNow);
+        if (!isSacrifice) SummonUltimatePack(transform.position);
     }
 
     // Animation Event, no fim do clipe de Ultimate (o anel já está rodando sozinho, GameObject
@@ -336,7 +341,11 @@ public class BloodMage : HeroController
             // Ativação (2026-12-12): dano pelas cartas; a cura usa o dano real do acerto.
             var hit = HeroDamage.Direct(target, damage, CardAbility.Shift);
             float actualDamage = Mathf.Max(0f, hit.damage - hit.overkill);
-            float healAmount = actualDamage * extractHealMultiplier;
+            // Invocador: suga 1 só, mas cura mais (200%) e cria Elemental(is) temporário(s) onde o monstro estava.
+            float healAmount = actualDamage * extractHealMultiplier * BloodMageRules.SummonerHeal * (1f + Cards.Sum(CardAbility.Shift, CardStat.DrainHeal));
+            int temps = 1 + Mathf.RoundToInt(Cards.Sum(CardAbility.Shift, CardStat.ShiftExtraSummon));
+            for (int k = 0; k < temps; k++)
+                SummonTemporary((Vector2)target.transform.position + (k == 0 ? Vector2.zero : Random.insideUnitCircle * 0.8f), ShiftTempSeconds);
 
             var obj = Instantiate(bloodOrbPrefab, target.transform.position, Quaternion.identity, HeroController.HerosContainer);
             var orb = obj.GetComponent<BloodOrb>();
@@ -476,7 +485,45 @@ public class BloodMage : HeroController
     public void AnimationSummonPetEvent()
     {
         if (petSummoner == null) return;
-        petSummoner.SpawnOne(transform, petSizeMultiplier, petActionSpeedMultiplier, 1f, 1f, 1f);
+        petSummoner.SpawnOne(transform, PetSize, PetActionSpeed, PetDamage, PetCooldown, 1f);
+    }
+
+    // Ativação (2026-12-12): cartas de pet (gerais + bloodmage_pet_*) valem para o fixo e os temporários, como no Ranger.
+    private static float PetBond => Cards.Sum(CardAbility.None, CardStat.PetBond);
+    private float PetDamage => 1f + PetBond;
+    private float PetSize => petSizeMultiplier * (1f + Cards.Sum(CardAbility.None, CardStat.PetSize)) * (1f + PetBond * 0.5f);
+    private float PetActionSpeed => petActionSpeedMultiplier * (1f + Cards.Sum(CardAbility.None, CardStat.PetAttackSpeed)) * (1f + PetBond * 0.5f);
+    private static float PetCooldown => Cards.Remainder(CardAbility.None, CardStat.PetCooldown);
+    // Temporários: metade do tamanho e metade do dano do fixo (usuário), crescendo junto com as cartas.
+    private float TempSize => PetSize * BloodMageRules.TempSizeFactor;
+    private float TempDamage => PetDamage * BloodMageRules.TempDamageShare * (1f + Cards.Sum(CardAbility.None, CardStat.SummonDamage));
+    private static float ShiftTempSeconds => BloodMageRules.ShiftTempSeconds + Cards.Sum(CardAbility.None, CardStat.SummonDuration);
+    private static float UltTempSeconds => BloodMageRules.UltTempSeconds + Cards.Sum(CardAbility.None, CardStat.SummonDuration);
+
+    private void SummonTemporary(Vector2 at, float seconds)
+    {
+        if (petSummoner == null) return;
+        petSummoner.SpawnTemporary(transform, at, TempSize, PetActionSpeed, TempDamage, PetCooldown, 1f, seconds);
+    }
+
+    // Ultimate do Invocador: o anel + vários temporários em volta (de quem soltou: herói ou clone).
+    private void SummonUltimatePack(Vector2 center)
+    {
+        int n = BloodMageRules.UltTemps + Mathf.RoundToInt(Cards.Sum(CardAbility.Ultimate, CardStat.SummonCount));
+        foreach (var p in BloodMageRules.RingPoints(center, n, BloodMageRules.UltTempRing)) SummonTemporary(p, UltTempSeconds);
+    }
+
+    protected override void OnCardsChanged()
+    {
+        if (petSummoner == null) return;
+        foreach (var pet in petSummoner.Pets) if (pet != null) pet.ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, PetDamage);
+        foreach (var pet in petSummoner.Temporaries) if (pet != null) pet.ApplyMultipliers(TempSize, PetActionSpeed, PetCooldown, TempDamage);
+    }
+
+    protected override void OnHeroDeath()
+    {
+        base.OnHeroDeath();
+        if (petSummoner != null) petSummoner.ClearTemporaries();
     }
 
     public void AnimationSummonPetEndEvent()
@@ -484,7 +531,5 @@ public class BloodMage : HeroController
         isAttacking = false;
     }
 
-    // Sem OnHeroDeath override — nenhuma limpeza de pet necessária aqui, mesmo critério do Mage
-    // (GDD Deadline 8.1, Seção 3: GameplayBootstrap.RespawnHeroFresh() já chama
-    // PetController.DestroyAll() antes de summonar o pet do herói novo).
+    // OnHeroDeath: só limpa os temporários (o fixo segue a regra do Mage — RespawnHeroFresh chama PetController.DestroyAll()).
 }

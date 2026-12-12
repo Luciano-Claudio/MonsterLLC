@@ -105,6 +105,44 @@ public class PetSummoner : MonoBehaviour
         return pet;
     }
 
+    // ===================== Elementais temporários (Blood Mage Invocador, 2026-12-12) =====================
+    // Lista própria, fora de `pets`: não contam como pet fixo (a conferência de invocação nem vê) e nascem sem a animação
+    // de invocar no herói. Somem sozinhos pela Lifetime do PetController; no máximo BloodMageRules.MaxTemps vivos.
+    private readonly List<PetController> temporaries = new List<PetController>();
+    public IReadOnlyList<PetController> Temporaries { get { PruneTemporaries(); return temporaries; } }
+    public System.Action<PetController> TemporaryVanished; // mega SummonBurst
+
+    public PetController SpawnTemporary(Transform owner, Vector2 at, float sizeMultiplier, float actionSpeedMultiplier,
+        float damageMultiplier, float cooldownReductionMultiplier, float chaseRadiusMultiplier, float lifetime)
+    {
+        if (petPrefab == null) return null;
+        PruneTemporaries();
+        int remove = BloodMageRules.TemporariesToRemove(temporaries.Count, 1, BloodMageRules.MaxTemps);
+        for (int i = 0; i < remove && temporaries.Count > 0; i++) { Vanish(temporaries[0]); temporaries.RemoveAt(0); }
+        var obj = Instantiate(petPrefab, at, Quaternion.identity, HeroController.HerosContainer);
+        var pet = obj.GetComponent<PetController>();
+        if (pet == null) { Destroy(obj); return null; }
+        pet.Initialize(owner, null, sizeMultiplier, actionSpeedMultiplier, damageMultiplier, cooldownReductionMultiplier, chaseRadiusMultiplier);
+        pet.Lifetime = lifetime;
+        pet.Vanishing += p => TemporaryVanished?.Invoke(p);
+        temporaries.Add(pet);
+        return pet;
+    }
+
+    public void ClearTemporaries()
+    {
+        foreach (var t in temporaries) if (t != null) Destroy(t.gameObject);
+        temporaries.Clear();
+    }
+
+    private void Vanish(PetController pet) { if (pet != null) pet.Disappear(); }
+
+    private void PruneTemporaries()
+    {
+        for (int i = temporaries.Count - 1; i >= 0; i--)
+            if (temporaries[i] == null || temporaries[i].IsGone) temporaries.RemoveAt(i);
+    }
+
     private Transform PickFreeSpawnPoint()
     {
         occupiedBuffer.Clear();

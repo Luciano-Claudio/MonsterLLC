@@ -300,6 +300,7 @@ public class PetController : MonoBehaviour
 
         lifeElapsed += Time.deltaTime;
         if (CompanionRules.Expired(Lifetime, lifeElapsed)) { Disappear(); return; }
+        if (Lifetime > 0f) FadeNearEnd();
 
         if (Source != null)
         {
@@ -538,12 +539,28 @@ public class PetController : MonoBehaviour
     // Chamado pelo Mage/Blood Mage quando o herói morre (GDD: "o pet também vai para a
     // animação de desaparecer") — toca o clipe de die/disappear e só destrói o objeto quando
     // ele termina (AnimationDieEndEvent), não Destroy() instantâneo.
+    // Blood Mage (2026-12-12): Elemental temporário some (fim da vida ou limite) — mega SummonBurst explode aqui.
+    public event System.Action<PetController> Vanishing;
+    public bool IsGone => isDead;
+
     public void Disappear()
     {
         if (isDead) return;
+        Vanishing?.Invoke(this);
         isDead = true;
         isAttacking = false;
         if (animator != null) animator.SetTrigger("DieTrigger");
+    }
+
+    // Companheiro com vida curta (Elemental temporário): fica meio transparente no último segundo.
+    private SpriteRenderer[] fadeRenderers;
+    private void FadeNearEnd()
+    {
+        float left = Lifetime - lifeElapsed;
+        if (left > 1f) return;
+        fadeRenderers ??= GetComponentsInChildren<SpriteRenderer>();
+        float a = Mathf.Lerp(0.5f, 1f, Mathf.Clamp01(left));
+        foreach (var r in fadeRenderers) if (r != null) { var c = r.color; c.a = a; r.color = c; }
     }
 
     // Animation Event, no fim do clipe de die/disappear.

@@ -453,7 +453,12 @@ MonoBehaviour:
   attackHitboxSE: {fileID: 6022457032080870416}
   attackHitboxSW: {fileID: 1740778408414396212}
   attackCooldownDuration: 1
+  biteEffect: 0
   damage: 2
+  heroDamageShare: 1
+  petCardsApply: 1
+  attackRange: 0
+  StatSourceId: pet
 --- !u!1 &8873119451241473187
 GameObject:
   m_ObjectHideFlags: 0
