@@ -128,4 +128,30 @@ public class PetTargetRulesTests
         Assert.Greater(a.magnitude, 0f);
         Assert.Less(Vector2.Dot(a, b), 0f, "direções opostas");
     }
+
+    // 2026-12-12 (usuário: "pets esperam os monstros chegarem perto", "vão todos juntos nos mesmos"): caçam na tela inteira.
+    [Test]
+    public void Screen_leash_free_on_screen_returns_off_screen_teleports_far()
+    {
+        AutoPlayRules.SetView(20f, 11.25f);
+        Assert.AreEqual(PetLeash.Free, PetTargetRules.ScreenLeash(new Vector2(18f, 10f), 21f));
+        Assert.AreEqual(PetLeash.Return, PetTargetRules.ScreenLeash(new Vector2(22f, 0f), 22f));
+        Assert.AreEqual(PetLeash.Teleport, PetTargetRules.ScreenLeash(new Vector2(40f, 0f), 40f));
+    }
+
+    [Test]
+    public void Pick_on_screen_ignores_owner_radius()
+    {
+        var c = new List<PetTargetCandidate> { C(15f, 0f) };
+        Assert.AreEqual(0, PetTargetRules.Pick(c, Pet, Owner, PetTargetRules.ScreenChase, -1));
+    }
+
+    [Test]
+    public void Farther_pet_yields_the_target_to_the_closer_one()
+    {
+        Assert.IsTrue(PetTargetRules.YieldsTo(myDistSq: 9f, otherDistSq: 4f, myId: 1, otherId: 2));
+        Assert.IsFalse(PetTargetRules.YieldsTo(myDistSq: 4f, otherDistSq: 9f, myId: 1, otherId: 2));
+        Assert.IsTrue(PetTargetRules.YieldsTo(4f, 4f, 2, 1)); // empate: o de id menor fica
+        Assert.IsFalse(PetTargetRules.YieldsTo(4f, 4f, 1, 2));
+    }
 }

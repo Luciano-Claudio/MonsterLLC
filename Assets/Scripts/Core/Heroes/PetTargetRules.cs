@@ -72,6 +72,23 @@ public static class PetTargetRules
         return push;
     }
 
+    // ===== Caça na tela inteira (usuário, 2026-12-12: "os monstros esperam os bichos chegarem perto", "vão todos
+    // juntos nos mesmos"). Os pets (não os clones) escolhem alvo entre os monstros da TELA VISÍVEL, sem raio em volta
+    // do herói; só voltam se saírem da tela e reaparecem ao lado dele se ficarem muito longe.
+    public const float ScreenChase = 1e6f; // "raio" de Pick que aceita qualquer candidato já filtrado pela tela
+    public const float ScreenTeleportMargin = 8f; // além da diagonal da tela: reaparece ao lado do herói
+
+    public static PetLeash ScreenLeash(Vector2 petOffsetFromView, float distToOwner)
+    {
+        if (distToOwner > AutoPlayRules.ScanRadius + ScreenTeleportMargin) return PetLeash.Teleport;
+        return AutoPlayRules.OnScreen(petOffsetFromView) ? PetLeash.Free : PetLeash.Return;
+    }
+
+    // Dois pets no mesmo monstro: fica o mais perto dele (empate: o de id menor); o outro procura outro alvo livre.
+    // Estável — sem isso os dois viam o alvo "reservado" pelo outro e trocavam juntos.
+    public static bool YieldsTo(float myDistSq, float otherDistSq, int myId, int otherId) =>
+        otherDistSq < myDistSq || (Mathf.Approximately(otherDistSq, myDistSq) && otherId < myId);
+
     private static bool Valid(PetTargetCandidate t, Vector2 ownerPos, float radiusSq) =>
         t.alive && (t.position - ownerPos).sqrMagnitude <= radiusSq;
 

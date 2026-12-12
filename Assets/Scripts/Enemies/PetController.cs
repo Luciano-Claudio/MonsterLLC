@@ -214,7 +214,31 @@ public class PetController : MonoBehaviour
     private readonly List<Vector2> otherPets = new();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetActive() => Active.Clear(); // domain reload OFF
+    private static void ResetActive() { Active.Clear(); viewFrame = -1; screenFrame = -1; screenEnemies.Clear(); } // domain reload OFF
+
+    // Caça na tela (2026-12-12): a tela e os monstros nela são calculados 1x por frame para todos os pets juntos.
+    private static int viewFrame = -1, screenFrame = -1;
+    private static Vector2 viewCenter;
+    private static readonly Collider2D[] screenBuffer = new Collider2D[512];
+    private static readonly List<EnemyController> screenEnemies = new();
+    private static void RefreshView()
+    {
+        if (viewFrame == Time.frameCount) return;
+        viewFrame = Time.frameCount;
+        WorldSpawnUtility.GetViewExtents(out viewCenter, out float halfW, out float halfH);
+        AutoPlayRules.SetView(halfW, halfH);
+    }
+    private static List<EnemyController> EnemiesOnScreen()
+    {
+        RefreshView();
+        if (screenFrame == Time.frameCount) return screenEnemies;
+        screenFrame = Time.frameCount;
+        int n = Physics2D.OverlapCircle(viewCenter, AutoPlayRules.ScanRadius, ContactFilter2D.noFilter, screenBuffer);
+        EnemyController.CollectDistinct(screenBuffer, n, screenEnemies);
+        screenEnemies.RemoveAll(e => e == null || e.IsDead || !AutoPlayRules.OnScreen((Vector2)e.transform.position - viewCenter));
+        return screenEnemies;
+    }
+    private bool HuntsOnScreen => Source == null; // pets e Elementais; os clones seguem o herói como antes
 
     private void OnEnable()
     {
@@ -228,10 +252,18 @@ public class PetController : MonoBehaviour
         Active.Remove(this);
     }
 
+    // Outro pet já vai nele E está mais perto (empate: id menor) — o mais longe procura outro monstro livre.
     private bool ClaimedByOtherPet(EnemyController e)
     {
+        Vector2 target = e.transform.position;
+        float mine = ((Vector2)transform.position - target).sqrMagnitude;
+        int myId = GetInstanceID();
         for (int i = 0; i < Active.Count; i++)
-            if (Active[i] != this && Active[i] != null && Active[i].currentTarget == e) return true;
+        {
+            var other = Active[i];
+            if (other == this || other == null || other.isDead || other.currentTarget != e) continue;
+            if (PetTargetRules.YieldsTo(mine, ((Vector2)other.transform.position - target).sqrMagnitude, myId, other.GetInstanceID())) return true;
+        }
         return false;
     }
 
@@ -321,7 +353,9 @@ public class PetController : MonoBehaviour
 
         // Coleira (2026-12-08): longe demais do herói larga o alvo e volta (1,5×); fora da tela reaparece ao lado dele.
         float distToOwner = Vector2.Distance(transform.position, owner.position);
-        var leash = PetTargetRules.Leash(distToOwner);
+        PetLeash leash;
+        if (HuntsOnScreen) { RefreshView(); leash = PetTargetRules.ScreenLeash((Vector2)transform.position - viewCenter, distToOwner); }
+        else leash = PetTargetRules.Leash(distToOwner);
         float speed = PetTargetRules.Speed(Source != null && ownerHero != null ? ownerHero.CurrentMoveSpeed : moveSpeed, ownerHero != null ? ownerHero.CurrentMoveSpeed : 0f, leash);
         if (leash == PetLeash.Teleport) { TeleportToOwner(); return; }
         if (leash == PetLeash.Return) { currentTarget = null; MoveTowards(owner.position, speed); return; }
@@ -353,8 +387,12 @@ public class PetController : MonoBehaviour
     // Monta os candidatos (monstros vivos no raio do DONO) e escolhe o alvo pela PetTargetRules.
     private void Retarget()
     {
-        int count = Physics2D.OverlapCircle(owner.position, chaseRadius, ContactFilter2D.noFilter, overlapBuffer);
-        EnemyController.CollectDistinct(overlapBuffer, count, candidates);
+        if (HuntsOnScreen) { candidates.Clear(); candidates.AddRange(EnemiesOnScreen()); }
+        else
+        {
+            int count = Physics2D.OverlapCircle(owner.position, chaseRadius, ContactFilter2D.noFilter, overlapBuffer);
+            EnemyController.CollectDistinct(overlapBuffer, count, candidates);
+        }
         candidateInfo.Clear();
         int current = -1;
         for (int i = 0; i < candidates.Count; i++)
@@ -370,7 +408,7 @@ public class PetController : MonoBehaviour
                 claimed = ClaimedByOtherPet(e),
             });
         }
-        int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, chaseRadius, current);
+        int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, HuntsOnScreen ? PetTargetRules.ScreenChase : chaseRadius, current);
         currentTarget = pick >= 0 ? candidates[pick] : null;
     }
 
