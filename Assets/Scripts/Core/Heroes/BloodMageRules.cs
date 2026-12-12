@@ -9,7 +9,7 @@ public static class BloodMageRules
     public const string SacrificeId = "bloodmage_sacrifice";
     public const string SummonerId = "bloodmage_summoner";
 
-    public const float CostFraction = 0.02f;           // 🔢 da vida máxima por disparo (não por projétil)
+    public const float CostFraction = 0.05f;           // 🔢 da vida máxima por disparo (não por projétil)
     public const float BlockFloor = 0.10f;             // 🔢 não dispara se a vida ficaria abaixo disso
     public const float BleedFraction = 0.20f;          // 🔢 do dano do acerto por segundo
     public const float BleedSeconds = 4f;              // 🔢
