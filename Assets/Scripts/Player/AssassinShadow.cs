@@ -59,7 +59,7 @@ public class AssassinShadow : MonoBehaviour
         Smoke(at, 12);
         alive.Add(s);
         Sfx.Play(SoundId.AssassinShadowSpawn);
-        HeroDecoys.Register(obj.transform, commonsOnly: true);
+        if (AssassinRules.ShadowIsDecoy) HeroDecoys.Register(obj.transform, commonsOnly: true);
         return s;
     }
 

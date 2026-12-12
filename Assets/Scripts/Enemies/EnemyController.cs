@@ -800,6 +800,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             }
         }
 
+        // 2026-12-12: hoje só as sombras do Assassin Sombra são iscas (só monstro comum); a lâmina deixou de ser.
         // D9.1 (Assassin, decisão do usuário): com projéteis do Assassin no ar, o monstro em combate
         // (boss também) persegue o projétil MAIS PERTO DELE — recalculado a cada decisão — e não
         // ataca; quando o projétil volta (HeroDecoys.Unregister), cai no fluxo normal abaixo e

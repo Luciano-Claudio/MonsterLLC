@@ -83,5 +83,11 @@ public static class AssassinRules
     public static float ShadowFade(float age, float timeLeft) =>
         Mathf.Clamp01(Mathf.Min(age / ShadowFadeIn, timeLeft / ShadowFadeOut));
 
+    // Iscas (2026-12-12, usuário): a lâmina deixou de ser isca — ela sai e volta em menos de 1 s e a horda
+    // ficava "perdida" no vaivém (ou tremendo parada quando a lâmina passava por cima). Só as sombras
+    // da Sombra, paradas no chão, atraem monstro comum. O herói continua imune enquanto as lâminas voam.
+    public const bool BladeIsDecoy = false;
+    public const bool ShadowIsDecoy = true;
+
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }

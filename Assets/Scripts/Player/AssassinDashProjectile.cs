@@ -64,9 +64,8 @@ public class AssassinDashProjectile : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
-        // D9.1 (decisão do usuário): enquanto este projétil estiver no ar, os monstros perseguem o
-        // projétil mais perto deles (HeroDecoys) em vez do Assassin.
-        HeroDecoys.Register(transform);
+        // D9.1 tornava a lâmina isca (HeroDecoys); desligado em 2026-12-12 a pedido do usuário (AssassinRules.BladeIsDecoy).
+        if (AssassinRules.BladeIsDecoy) HeroDecoys.Register(transform);
     }
 
     // Chamado logo depois do Launch. Sem chamar → modo de hoje (Sombra e Thousand Blades da Sombra).

@@ -23,4 +23,5 @@ public class AssassinRulesTests
     [Test] public void Shadow_fades_in_and_out() { Assert.AreEqual(0f, AssassinRules.ShadowFade(0f, 2f), 1e-4f); Assert.AreEqual(1f, AssassinRules.ShadowFade(0.5f, 1f), 1e-4f); Assert.AreEqual(0.5f, AssassinRules.ShadowFade(1f, 0.15f), 1e-4f); Assert.AreEqual(0f, AssassinRules.ShadowFade(1f, 0f), 1e-4f); }
     [Test] public void Boss_bonus_is_1_5x() => Assert.AreEqual(1.5f, AssassinRules.EliteDamageMultiplier, 1e-4f);
     [Test] public void Ult_forced_crit_only_on_commons() { Assert.IsTrue(AssassinRules.ForceCrit(true, false)); Assert.IsFalse(AssassinRules.ForceCrit(true, true)); Assert.IsFalse(AssassinRules.ForceCrit(false, false)); }
+    [Test] public void Blade_is_not_a_decoy_only_shadows_are() { Assert.IsFalse(AssassinRules.BladeIsDecoy); Assert.IsTrue(AssassinRules.ShadowIsDecoy); }
 }
