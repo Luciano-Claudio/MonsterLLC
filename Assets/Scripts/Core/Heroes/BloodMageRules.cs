@@ -25,7 +25,7 @@ public static class BloodMageRules
     public const int UltTemps = 5;                     // 🔢 invocados pela Ultimate
     public const int MaxTemps = 10;                    // 🔢 vivos ao mesmo tempo (horda grande = lag)
     public const float UltTempRing = 1.5f;             // 🔢 raio em volta do herói
-    public const int MaxProjectiles = 5;               // leque de 15° como o martelo do Paladin
+    public const int MaxProjectiles = 10;              // 1 + carta (4) + loja Sangue (5) — nada se perde (usuário, 2026-12-12); leque de 15° como o martelo do Paladin
 
     public static bool? SacrificeFor(string specId) =>
         specId == SacrificeId ? true : specId == SummonerId ? false : (bool?)null;
