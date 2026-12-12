@@ -19,7 +19,8 @@ public class AssassinShadow : MonoBehaviour
     private const float TouchRadius = 0.8f;   // 🔢 golpe da Ultimate e congelamento
     private const float FreezeSeconds = 0.5f; // 🔢 carta de "lentidão" (o jogo não tem lentidão de monstro: congela)
 
-    private float timeLeft, explodeDamage, explodeRadius, strikeTimer;
+    private float timeLeft, explodeDamage, explodeRadius, strikeTimer, popDamage, popRadius;
+    private static float lastPopSound;
     private CardAbility ability;
     private bool freezes;
     private float bladeOnVanish; // mega do primário da Sombra: ao sumir, golpeia o monstro mais perto
@@ -38,11 +39,11 @@ public class AssassinShadow : MonoBehaviour
     private Vector3 baseScale;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { alive.Clear(); UltStrikes = false; UltStrikeDamage = 0f; }
+    private static void ResetStatics() { alive.Clear(); UltStrikes = false; UltStrikeDamage = 0f; lastPopSound = -1f; }
 
     // explodeDamage 0 = não explode (sombra das lâminas).
     public static AssassinShadow Spawn(GameObject prefab, Vector2 at, float seconds, float explodeDamage, float explodeRadius,
-        CardAbility ability, LayerMask enemyMask, bool freezes = false, float bladeOnVanish = 0f)
+        CardAbility ability, LayerMask enemyMask, bool freezes = false, float bladeOnVanish = 0f, float popDamage = 0f, float popRadius = 0f)
     {
         if (prefab == null) return null;
         int remove = AssassinRules.ShadowsToRemove(alive.Count, 1, AssassinRules.MaxShadows);
@@ -51,6 +52,7 @@ public class AssassinShadow : MonoBehaviour
         var obj = Instantiate(prefab, at, Quaternion.identity, HeroController.HerosContainer);
         var s = obj.GetComponent<AssassinShadow>() ?? obj.AddComponent<AssassinShadow>();
         s.timeLeft = seconds; s.explodeDamage = explodeDamage; s.explodeRadius = explodeRadius;
+        s.popDamage = popDamage; s.popRadius = popRadius;
         s.ability = ability; s.enemyMask = enemyMask; s.freezes = freezes; s.bladeOnVanish = bladeOnVanish;
         s.strikeTimer = AssassinRules.UltStrikeInterval;
         s.age = 0f; s.totalSeconds = seconds; s.baseScale = obj.transform.localScale;
@@ -147,6 +149,16 @@ public class AssassinShadow : MonoBehaviour
                 LightFlashPool.Fire, front: true, sizePx: 2);
             HeroActionFx.Cloud(p);
             Sfx.Play(SoundId.AssassinShadowExplode);
+        }
+        else if (popDamage > 0f) // sombra do ataque: estouro pequeno roxo onde a horda se juntou
+        {
+            foreach (var e in EnemiesWithin(popRadius)) HeroDamage.Direct(e, popDamage, ability);
+            Vector2 p = transform.position;
+            LightFlashPool.Flash(p, SmokeColor, popRadius, 0.4f);
+            PixelBurstPool.Burst(p, 16, Vector2.up, 360f, 3.5f * Mathf.Max(1f, popRadius / AssassinRules.ShadowPopRadius), 0f, 0.4f,
+                ShadowColor, front: true, sizePx: 2);
+            Smoke(p, 8);
+            if (Time.time - lastPopSound > 0.15f) { lastPopSound = Time.time; Sfx.Play(SoundId.AssassinShadowExplode); } // várias juntas = 1 som
         }
         else Smoke(transform.position, 8); // some numa fumaça roxa
         Vanish();

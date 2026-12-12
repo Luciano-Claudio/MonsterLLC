@@ -332,11 +332,13 @@ public class Assassin : HeroController, ICloneHero
         float seconds = AssassinRules.ShadowSeconds + Cards.Sum(CardAbility.Primary, CardStat.ShadowDuration);
         bool freezes = Cards.Sum(CardAbility.Primary, CardStat.Slow) > 0f;
         float bladeOnVanish = Cards.Sum(CardAbility.Primary, CardStat.ShadowBlade) > 0f ? BladeDamage(CardAbility.Primary) : 0f;
-        AssassinShadow.Spawn(shadowPrefab, at, seconds, 0f, 0f, CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish);
+        float pop = AssassinRules.ShadowPopDamage(BladeDamage(CardAbility.Primary));
+        float popRadius = AssassinRules.ShadowPopRadius * Cards.GetOwn(CardAbility.Primary, CardStat.Area);
+        AssassinShadow.Spawn(shadowPrefab, at, seconds, 0f, 0f, CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish, pop, popRadius);
         int extra = Mathf.RoundToInt(Cards.Sum(CardAbility.Primary, CardStat.ShadowCount));
         for (int i = 0; i < extra; i++)
             AssassinShadow.Spawn(shadowPrefab, at + Random.insideUnitCircle.normalized * ExtraShadowSpread, seconds, 0f, 0f,
-                CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish);
+                CardAbility.Primary, enemyLayerMask, freezes, bladeOnVanish, pop, popRadius);
     }
 
     // Leque SIMÉTRICO centrado no mouse — DIFERENTE de propósito do GetHammerAngles do

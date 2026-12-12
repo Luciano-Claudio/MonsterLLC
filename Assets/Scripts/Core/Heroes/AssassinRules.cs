@@ -89,5 +89,11 @@ public static class AssassinRules
     public const bool BladeIsDecoy = false;
     public const bool ShadowIsDecoy = true;
 
+    // Sombra do ataque estoura pequeno quando some (2026-12-12, usuário escolheu "estoura quando some"):
+    // a horda que ela atraiu leva o estouro. Sem isso ela só distraía e não fazia nada visível.
+    public const float ShadowPopMultiplier = 0.5f; // 🔢 × dano do ataque
+    public const float ShadowPopRadius = 1f;       // 🔢
+    public static float ShadowPopDamage(float bladeDamage) => bladeDamage * ShadowPopMultiplier;
+
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }
