@@ -311,7 +311,7 @@ public class Assassin : HeroController, ICloneHero
         Vector2 at = enemy.transform.position;
         HeroDamage.Direct(enemy, enemy.stats.health, ability, canCrit: false, juice: false, raw: true);
         LightFlashPool.Flash(at, LightFlashPool.HotWhite, 1.5f, 0.5f); // execução: clarão curto, sem luz forte
-        CardVfx.Play(RunSettings.Current.vfxExecuteRay, at); // raio da execução (mesmo efeito do Executioner's Mark)
+        CardVfx.Play(RunSettings.Current.vfxEchoSlash, at); // corte da execução (mesmo efeito do Echo Fang, pedido do usuário)
         Sfx.Play(SoundId.AssassinExecute);
         if (isStealthActive && enemy.IsDead)
         {
