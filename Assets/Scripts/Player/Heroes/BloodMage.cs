@@ -146,6 +146,7 @@ public class BloodMage : HeroController
         actionElapsed = 0f;
         projectileLaunchFired = false;
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
+        if (isSacrifice) PayBloodPrice();
         AnimatorTrigger("AttackTrigger");
     }
 
@@ -173,9 +174,32 @@ public class BloodMage : HeroController
             var projectile = obj.GetComponent<BloodMageProjectile>();
             // Reserva CHEIA por projétil, sem dividir entre eles — mesmo critério do martelo
             // do Paladin/flechas do Ranger/balas do Gunslinger.
-            if (projectile != null) projectile.Launch(dir, damage, reserve, enemyLayerMask, projectileSpeed, ProjectileRange);
+            if (projectile != null) projectile.Launch(dir, damage, reserve, enemyLayerMask, projectileSpeed, ProjectileRange,
+                CardAbility.Primary, BleedFractionNow, BleedSecondsNow);
         }
     }
+
+    // ===================== Sacrifício — custo de vida, bloqueio, sangria =====================
+    private static readonly Color BloodDropColor = new Color(0.55f, 0.02f, 0.05f, 1f);
+
+    // Mega FreeCastBelowHalf: abaixo de 50% de vida o disparo não custa nada (o bloqueio continua valendo).
+    private float BloodPriceNow => Cards.Sum(CardAbility.Primary, CardStat.FreeCastBelowHalf) > 0f && stats.health < EffectiveMaxHealth * 0.5f
+        ? 0f
+        : BloodMageRules.Cost(EffectiveMaxHealth, Cards.Sum(CardAbility.Primary, CardStat.HealthCost));
+
+    // Sem vida para pagar → não ataca (nunca morre pelo próprio ataque). Botão escuro e Auto Play parado.
+    protected override bool PrimaryBlocked => isSacrifice && !BloodMageRules.CanPay(stats.health, EffectiveMaxHealth, BloodPriceNow);
+
+    private void PayBloodPrice()
+    {
+        float cost = BloodPriceNow;
+        if (cost <= 0f) return;
+        LoseHealthDirect(cost);
+        PixelBurstPool.Burst((Vector2)transform.position + Vector2.up * 0.6f, 6, Vector2.up, 120f, 2.5f, 9f, 0.5f, BloodDropColor, front: true, sizePx: 1);
+    }
+
+    private float BleedFractionNow => isSacrifice ? BloodMageRules.BleedFraction * (1f + Cards.Sum(CardAbility.Primary, CardStat.BleedDamage)) : 0f;
+    private float BleedSecondsNow => BloodMageRules.BleedSeconds + Cards.Sum(CardAbility.Primary, CardStat.BleedDuration);
 
     // Ativação (2026-12-12): dano pelas cartas, como os outros heróis.
     private float AbilityDamage(CardAbility ability) => stats.damage * CentralDamageMultiplier * Cards.Get(ability, CardStat.Damage);
@@ -251,7 +275,8 @@ public class BloodMage : HeroController
         // calcular o raio real (dano) e o gizmo, então os 3 tamanhos base passam sem
         // pré-multiplicar (1 único lugar aplicando o multiplicador, não 2 desalinháveis).
         wave.transform.localScale = Vector3.one * shockwaveSizeMultiplier;
-        wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask);
+        wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask,
+            BleedFractionNow, BleedSecondsNow);
     }
 
     // Animation Event, no fim do clipe de Ultimate (o anel já está rodando sozinho, GameObject
@@ -292,6 +317,7 @@ public class BloodMage : HeroController
         if (extractHitFired) return;
         extractHitFired = true;
 
+        if (isSacrifice) { MassDrain(); return; }
         FindNearestLivingEnemies(extractTargetCount, extractTargets);
         if (bloodOrbPrefab == null) return;
 
@@ -317,6 +343,52 @@ public class BloodMage : HeroController
             if (orb != null) orb.Launch(transform, orbSpeed, healAmount, OnBloodOrbArrived);
         }
     }
+
+    // Sacrifício: suga TODOS os monstros na tela. Cura pouco de quem não sangra e muito de quem sangra; no máximo 20 orbs,
+    // com a cura total repartida entre elas.
+    private readonly List<EnemyController> drainBleeding = new();
+    private void MassDrain()
+    {
+        WorldSpawnUtility.GetViewExtents(out Vector2 viewCenter, out float halfW, out float halfH);
+        AutoPlayRules.SetView(halfW, halfH);
+        extractTargets.Clear();
+        foreach (var hit in Physics2D.OverlapCircleAll(viewCenter, AutoPlayRules.ScanRadius, enemyLayerMask))
+        {
+            var enemy = hit.GetComponent<EnemyController>();
+            if (enemy == null || extractTargets.Contains(enemy) || HealthSystem.IsDead(enemy.stats.health)) continue;
+            if (!AutoPlayRules.OnScreen((Vector2)enemy.transform.position - viewCenter)) continue;
+            extractTargets.Add(enemy);
+        }
+        Vector2 me = transform.position;
+        extractTargets.Sort((a, b) => ((Vector2)a.transform.position - me).sqrMagnitude.CompareTo(((Vector2)b.transform.position - me).sqrMagnitude));
+
+        float damage = AbilityDamage(CardAbility.Shift) * BloodMageRules.DrainMultiplier;
+        float healBonus = Cards.Sum(CardAbility.Shift, CardStat.DrainHeal);
+        float totalHeal = 0f;
+        drainBleeding.Clear();
+        foreach (var target in extractTargets)
+        {
+            bool bleeding = BloodMageBleed.IsBleeding(target); // antes do golpe
+            if (bleeding) drainBleeding.Add(target);
+            var status = target.GetComponent<StatusEffectController>();
+            if (status != null) status.FlashStatus(StatusEffectType.Drain, drainFlashDuration);
+            var hit = HeroDamage.Direct(target, damage, CardAbility.Shift);
+            totalHeal += BloodMageRules.HealPerTarget(Mathf.Max(0f, hit.damage - hit.overkill), bleeding, healBonus);
+        }
+        OnMassDrainBleeding(drainBleeding);
+
+        if (bloodOrbPrefab == null) { if (totalHeal > 0f) Heal(totalHeal); return; }
+        var parts = BloodMageRules.SplitHeal(totalHeal, extractTargets.Count);
+        for (int i = 0; i < parts.Length; i++)
+        {
+            var obj = Instantiate(bloodOrbPrefab, extractTargets[i].transform.position, Quaternion.identity, HeroController.HerosContainer);
+            var orb = obj.GetComponent<BloodOrb>();
+            if (orb != null) orb.Launch(transform, orbSpeed, parts[i], OnBloodOrbArrived);
+        }
+    }
+
+    // Mega DrainSpreadBleed (Task 6).
+    private void OnMassDrainBleeding(List<EnemyController> bleeding) { }
 
     // Mesmo critério de busca/seleção da vinha do Druid (AnimationVineSummonEvent) — busca por
     // área, descarta mortos (collider de cadáver ainda existe até o próprio "die" terminar),

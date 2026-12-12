@@ -42,7 +42,12 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     ExecuteThreshold, EliteDamage, ShadowDuration, ShadowCount, Slow,
     // Assassin, megas do Badlands (2026-12-12) — 107–112: executa mini boss (limite), carga extra do teleporte,
     // execução na Ultimate estende a forma, sombra solta golpe ao sumir, sombras extras no teleporte, sombras explodem no fim da Ultimate
-    MiniBossExecute, ShiftCharges, UltExecuteExtend, ShadowBlade, ShiftShadows, UltShadowBurst }
+    MiniBossExecute, ShiftCharges, UltExecuteExtend, ShadowBlade, ShiftShadows, UltShadowBurst,
+    // Blood Mage (2026-12-12) — 113–119: custo de vida menor, dano/duração do sangramento, cura do Shift, duração/quantidade/
+    // dano dos Elementais temporários; megas do Badlands 120–125: sem custo abaixo de 50%, sugar espalha sangramento, anel cura
+    // por monstro sangrando, projétil que mata invoca, Shift invoca 2, temporário explode ao sumir
+    HealthCost, BleedDamage, BleedDuration, DrainHeal, SummonDuration, SummonCount, SummonDamage,
+    FreeCastBelowHalf, DrainSpreadBleed, UltBleedHeal, KillSummon, ShiftExtraSummon, SummonBurst }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

@@ -69,12 +69,27 @@ public class SkillsHUDUI : MonoBehaviour
         GameEvents.OnActionIconOverrideChanged -= HandleActionIconOverrideChanged;
     }
 
+    // Blood Mage Sacrifício (2026-12-12): sem vida para pagar o disparo, o botão do ataque fica escuro.
+    private static readonly Color BlockedTint = new Color(0.35f, 0.35f, 0.35f, 1f);
+    private HeroController spawnedHero;
+    private bool shownBlocked;
+
+    private void Update()
+    {
+        if (primaryIcon == null) return;
+        bool blocked = spawnedHero != null && spawnedHero.IsPrimaryBlocked;
+        if (blocked == shownBlocked) return;
+        shownBlocked = blocked;
+        primaryIcon.color = blocked ? BlockedTint : Color.white;
+    }
+
     private void HandleHeroSpawned(Transform heroTransform)
     {
         ApplyIcons();
 
         var hero = heroTransform.GetComponent<HeroController>();
         if (hero == null) return;
+        spawnedHero = hero;
 
         primaryButton.onClick.RemoveAllListeners();
         primaryButton.onClick.AddListener(() => hero.TryPrimaryAttack());

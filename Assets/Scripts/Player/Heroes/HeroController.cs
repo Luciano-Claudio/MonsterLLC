@@ -1314,7 +1314,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // o timer real só começa em Update(), quando isAttackResolving volta a false de
         // verdade (ver comentário no campo e AttackCooldown.Start()).
         // CanStartPrimary inclui isAttackResolving (D9.1, bug do Rogue clicando no meio do pulso).
-        if (!(AttackWalkSwap.CanStartPrimary(isAttacking, isAttackResolving, isTrapped) && ShouldConsumeCooldownOnAttack() && (IsAttackCooldownBypassed() || attackCooldown.IsReady)))
+        if (!(AttackWalkSwap.CanStartPrimary(isAttacking, isAttackResolving, isTrapped) && !PrimaryBlocked && ShouldConsumeCooldownOnAttack() && (IsAttackCooldownBypassed() || attackCooldown.IsReady)))
             return false;
 
         actionIsPrimary = true;
@@ -2104,6 +2104,19 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // e sem esse hook o cooldown seria gasto à toa, deixando o Cleric "travado" por até 1
     // cooldown inteiro assim que um monstro aparecesse no raio logo depois do clique.
     protected virtual bool ShouldConsumeCooldownOnAttack() => true;
+
+    // Blood Mage Sacrifício (2026-12-12): sem vida para pagar o disparo → não ataca (botão do ataque escuro no HUD).
+    protected virtual bool PrimaryBlocked => false;
+    public bool IsPrimaryBlocked => PrimaryBlocked;
+
+    // Perda de vida DIRETA (custo do Sacrifício): fora do TakeDamage — sem piscada, escudo, golpe único, número de dano
+    // nem "dano sofrido" no resumo. Nunca mata (piso 1).
+    public void LoseHealthDirect(float amount)
+    {
+        if (amount <= 0f || isDead) return;
+        stats.health = Mathf.Max(1f, stats.health - amount);
+        GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
+    }
 
     // Default false — Sprint 29 (Assassin): permite pular o cooldown do primário INTEIRO
     // durante a forma sombria (Thousand Blades encadeia sem espera nenhuma), não só "não
