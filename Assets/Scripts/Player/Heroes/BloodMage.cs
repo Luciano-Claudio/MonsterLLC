@@ -79,6 +79,22 @@ public class BloodMage : HeroController
     [SerializeField] private PetSummoner petSummoner;
     [SerializeField] private float petSizeMultiplier = 1f; // 🔢 upgradable — sem teto definido ainda, mesmo critério do Mage
     [SerializeField] private float petActionSpeedMultiplier = 1f; // 🔢 upgradable — sem teto definido ainda
+    // Ativação (2026-12-12): Sacrifício = o disparo custa vida, sangria, Shift na tela inteira; Invocador = Elemental fixo +
+    // temporários no Shift e na Ultimate. Só ApplySpecialization muda isto (domain reload OFF: não vaza entre runs).
+    private bool isSacrifice = true;
+    public bool IsSacrifice => isSacrifice;
+
+    protected override void ApplySpecialization(SpecializationDefinition spec)
+    {
+        if (spec == null) return;
+        isSacrifice = BloodMageRules.SacrificeFor(spec.id) ?? isSacrifice;
+        if (petSummoner != null) petSummoner.HasPet = !isSacrifice; // Invocador começa com 1 Elemental fixo
+        SetSecondaryCooldownMultiplier(1f); // recarga do Shift da spec (ShiftBaseFactor)
+    }
+
+    // Sacrifício: Shift de 4 s (a do prefab é 8 s).
+    protected override float ShiftBaseFactor => isSacrifice ? BloodMageRules.SacrificeShiftCooldown / SecondaryAbilityBaseSeconds : 1f;
+
 #if UNITY_EDITOR
     private void OnValidate()
     {

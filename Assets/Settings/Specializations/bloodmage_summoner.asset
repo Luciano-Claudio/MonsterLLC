@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: bloodmage_summoner
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: bloodmage_summoner
+  heroId: BloodMage
+  slot: 1
+  displayName: Summoner
+  description: Start with a Blood Elemental. Draining an enemy creates another, and
+    your Ultimate summons a whole pack.
+  icon: {fileID: -4319964538140293128, guid: 35ee102607a88bc4d9dfe1fae6e38d89, type: 3}
+  tags: 8
+  skillNames:
+  - Blood Bolt
+  - Drain and Summon
+  - Blood Ring
+  skillDescriptions:
+  - Fires blood bolts in a fan.
+  - Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental
+    where it stood.
+  - Leaps and slams a ring of blood that grows in 3 stages, and summons temporary
+    Blood Elementals around you.

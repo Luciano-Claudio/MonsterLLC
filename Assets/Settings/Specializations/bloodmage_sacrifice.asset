@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bee29e9d3efc3a4b8651ecf607a96d1, type: 3}
+  m_Name: bloodmage_sacrifice
+  m_EditorClassIdentifier: Core::SpecializationDefinition
+  id: bloodmage_sacrifice
+  heroId: BloodMage
+  slot: 0
+  displayName: Sacrifice
+  description: "Every shot costs your own blood and leaves enemies bleeding. Drain
+    the whole screen to heal \u2014 far more from the bleeding."
+  icon: {fileID: -7008412969330441016, guid: 1396460002ba1914fac4462942acac50, type: 3}
+  tags: 3
+  skillNames:
+  - Blood Price
+  - Mass Drain
+  - Blood Ring
+  skillDescriptions:
+  - "Fires blood bolts that make enemies bleed. Each shot costs a little of your
+    life \u2014 never below 10%."
+  - Drains every enemy on screen. Heals a little from each, and a lot from the bleeding
+    ones.
+  - Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts
+    bleeding.

@@ -529,8 +529,11 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     protected void SetSecondaryCooldownMultiplier(float multiplier)
     {
         if (secondaryAbilityCooldown == null) return;
-        secondaryAbilityCooldown.DurationMultiplier = multiplier * Cards.Get(CardAbility.Shift, CardStat.Cooldown); // etapas 1+2 — carta de recarga do Shift
+        secondaryAbilityCooldown.DurationMultiplier = multiplier * ShiftBaseFactor * Cards.Get(CardAbility.Shift, CardStat.Cooldown); // etapas 1+2 — carta de recarga do Shift
     }
+    // Fator da recarga BASE do Shift por especialização (Blood Mage Sacrifício: 4 s em vez de 8). Padrão 1.
+    protected virtual float ShiftBaseFactor => 1f;
+    protected float SecondaryAbilityBaseSeconds => secondaryAbilityCooldownDuration;
     // Leitura (sem consumir nem alterar nada) — pra perks condicionados a "enquanto a
     // habilidade secundária estiver em cooldown" (ex.: Ranger #24 "Instinto Caçador").
     protected bool IsSecondaryAbilityCooldownReady => secondaryAbilityCooldown.IsReady;
