@@ -310,7 +310,7 @@ public class Cleric : HeroController, ICloneHero
     }
 
     // ---------- Auto Play (2026-12-11) ----------
-    protected override float AutoPlayPrimaryRange => AttackRadius;
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(AttackRadius); // 13 × área (era cortado em 10)
     protected override bool AutoPlayWantsShift() => AutoPlayRules.ClericWantsHeal(HealthFraction);
 
     // ---------- Clone (carta): o clone atira os projéteis e faz a Oração em volta DELE; a Reza não é ofensiva ----------

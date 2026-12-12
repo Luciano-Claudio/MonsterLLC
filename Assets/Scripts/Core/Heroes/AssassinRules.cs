@@ -114,10 +114,13 @@ public static class AssassinRules
     public const float ShadowPopRadius = 1f;       // 🔢
     public static float ShadowPopDamage(float bladeDamage) => bladeDamage * ShadowPopMultiplier;
 
-    // Auto Play da Sombra (2026-12-12, usuário: "pelo menos 2x"): ataca com monstro a até 2× o alcance da lâmina —
-    // a lâmina acerta em área (raio 3) onde para, então o alcance útil é bem maior que só a distância do voo.
-    public const float ShadowAutoPlayRangeFactor = 2f;
-    public static float ShadowAutoPlayRange(float bladeReach) => bladeReach * ShadowAutoPlayRangeFactor;
+    // Até onde o ataque acerta (Auto Play e clone, 2026-12-12): voo + raio de acerto. Sombra: o anel de fora
+    // (ShadowBladeLayout) — cada 5 lâminas a mais empurram +2 raios. Executor: estocada reta, raio no caminho.
+    public static float AttackReach(bool executor, int blades, float bladeReach, float hitRadius)
+    {
+        int outerRing = executor ? 0 : (Mathf.Max(1, blades) - 1) / BladesPerRing;
+        return bladeReach + outerRing * 2f * hitRadius + hitRadius;
+    }
 
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
 }

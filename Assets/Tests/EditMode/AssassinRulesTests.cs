@@ -36,5 +36,12 @@ public class AssassinRulesTests
     [Test] public void Blade_is_not_a_decoy_only_shadows_are() { Assert.IsFalse(AssassinRules.BladeIsDecoy); Assert.IsTrue(AssassinRules.ShadowIsDecoy); }
     [Test] public void Blade_shadow_pops_half_damage_radius_1() { Assert.AreEqual(25f, AssassinRules.ShadowPopDamage(50f), 1e-4f); Assert.AreEqual(1f, AssassinRules.ShadowPopRadius, 1e-4f); }
     [Test] public void Shadow_cap_is_20() => Assert.AreEqual(20, AssassinRules.MaxShadows);
-    [Test] public void Shadow_auto_play_range_doubles_reach() => Assert.AreEqual(5.25f, AssassinRules.ShadowAutoPlayRange(2.625f), 1e-4f);
+    // Auto Play ataca até onde a lâmina acerta: voo + raio de acerto; na Sombra, o anel de fora (anéis de 5, +2 raios cada).
+    [Test] public void Auto_play_reach_follows_blades()
+    {
+        Assert.AreEqual(5.625f, AssassinRules.AttackReach(false, 5, 2.625f, 3f), 1e-4f);
+        Assert.AreEqual(11.625f, AssassinRules.AttackReach(false, 6, 2.625f, 3f), 1e-4f);
+        Assert.AreEqual(17.625f, AssassinRules.AttackReach(false, 11, 2.625f, 3f), 1e-4f);
+        Assert.AreEqual(10f, AssassinRules.AttackReach(true, 9, 7f, 3f), 1e-4f); // Executor: estocada reta, sem anéis
+    }
 }

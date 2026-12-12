@@ -29,7 +29,8 @@ public abstract partial class HeroController
 
     protected AutoPlayScan autoScan;
     private float autoScanTimer;
-    private readonly Collider2D[] autoScanHits = new Collider2D[256];
+    private readonly Collider2D[] autoScanHits = new Collider2D[512];
+    private ContactFilter2D autoScanFilter;
     private readonly List<EnemyController> autoScanEnemies = new List<EnemyController>(128);
     private readonly List<Vector2> autoScanPositions = new List<Vector2>(128);
     private readonly List<EnemyController> autoScanAlive = new List<EnemyController>(128); // paralela a autoScanPositions
@@ -94,7 +95,13 @@ public abstract partial class HeroController
         autoScanTimer = AutoPlayRules.ScanInterval;
 
         Vector2 pos = transform.position;
-        int count = Physics2D.OverlapCircle(pos, AutoPlayRules.ScanRadius, ContactFilter2D.noFilter, autoScanHits);
+        // A IA enxerga a tela visível inteira (2026-12-12): quem está fora da tela é ignorado.
+        WorldSpawnUtility.GetViewExtents(out Vector2 viewCenter, out float halfW, out float halfH);
+        AutoPlayRules.SetView(halfW, halfH);
+        // Só a camada dos monstros: o círculo da tela inteira pega muito cenário e encheria o buffer.
+        if (autoScanFilter.layerMask.value == 0)
+            autoScanFilter = new ContactFilter2D { useLayerMask = true, layerMask = 1 << LayerMask.NameToLayer("Enemy"), useTriggers = true };
+        int count = Physics2D.OverlapCircle(viewCenter, AutoPlayRules.ScanRadius, autoScanFilter, autoScanHits);
         EnemyController.CollectDistinct(autoScanHits, count, autoScanEnemies);
 
         var s = new AutoPlayScan { NearestSqr = float.MaxValue };
@@ -110,6 +117,7 @@ public abstract partial class HeroController
             var e = autoScanEnemies[i];
             if (e == null || e.IsDead) continue;
             Vector2 p = e.transform.position;
+            if (!AutoPlayRules.OnScreen(p - viewCenter)) continue;
             autoScanPositions.Add(p);
             autoScanAlive.Add(e);
             float d = (p - pos).sqrMagnitude;

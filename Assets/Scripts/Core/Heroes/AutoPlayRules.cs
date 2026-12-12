@@ -9,8 +9,22 @@ public enum AbilitySource { Player, Auto }
 // O jogador só anda. Regras puras aqui; a varredura dos monstros fica no HeroController.
 public static class AutoPlayRules
 {
-    public const float ScanRadius = 12f;          // 🔢 até onde a IA "enxerga" (meia tela de altura ~11)
-    public const float MaxPrimaryRange = 10f;     // 🔢 herói de longe (Ranger) não atira fora da tela
+    // 2026-12-12 (usuário: "manual eu ataco mais longe que o Auto Play"): a IA enxerga e ataca TUDO que está na
+    // tela visível, não mais um círculo de 12 com teto de 10 (a tela tem ~20 de meia largura). O herói atualiza a
+    // tela a cada varredura (SetView); sem câmera vale a de referência 640x360 a 16 px/unidade.
+    public const float DefaultViewHalfWidth = 20f, DefaultViewHalfHeight = 11.25f;
+    public static float ViewHalfWidth { get; private set; } = DefaultViewHalfWidth;
+    public static float ViewHalfHeight { get; private set; } = DefaultViewHalfHeight;
+    public static void SetView(float halfWidth, float halfHeight)
+    {
+        ViewHalfWidth = Mathf.Max(1f, halfWidth); ViewHalfHeight = Mathf.Max(1f, halfHeight);
+    }
+    // Círculo que cobre a tela inteira (varredura física); quem está fora da tela é descartado por OnScreen.
+    public static float ScanRadius => Mathf.Sqrt(ViewHalfWidth * ViewHalfWidth + ViewHalfHeight * ViewHalfHeight);
+    public static bool OnScreen(Vector2 offsetFromView) =>
+        Mathf.Abs(offsetFromView.x) <= ViewHalfWidth && Mathf.Abs(offsetFromView.y) <= ViewHalfHeight;
+    // Mais longe que se vê na tela (meia largura) — o maior alcance que faz sentido atacar.
+    public static float MaxPrimaryRange => ViewHalfWidth;
     public const float UltCrowdRadius = 4f;       // 🔢
     public const int UltCrowdCount = 6;           // 🔢 monstros no raio pra valer a Ultimate
     public const float BossNearRadius = 8f;       // 🔢 chefe/mini-chefe nesse raio = solta a Ultimate
@@ -49,8 +63,9 @@ public static class AutoPlayRules
     public static bool DruidWantsLeaves(int onScreen, bool bossNear) => bossNear || onScreen >= DruidLeavesScreenCount;
     // Cleric (2026-12-11): Reza = cura de 10% em 4 ondas; usa quando a vida cai a 60% ou menos.
     public static bool ClericWantsHeal(float healthFraction) => healthFraction <= 0.6f; // 🔢
-    // Floresta: vinhas nascem longe (até o teto do Auto Play). Feral: garra, cresce com o tamanho do urso.
-    public static float DruidPrimaryRange(bool feral, float bodyScale) => feral ? DruidFeralBaseRange * bodyScale : MaxPrimaryRange;
+    // Floresta: vinhas em quem estiver a até vineRadius (15). Feral: garra, cresce com o tamanho do urso e a área do Primário.
+    public static float DruidPrimaryRange(bool feral, float bodyScale, float clawArea, float vineRadius) =>
+        CapRange(feral ? DruidFeralBaseRange * bodyScale * clawArea : vineRadius);
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
     // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) com 3+ monstros dentro do alcance do golpe.
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
