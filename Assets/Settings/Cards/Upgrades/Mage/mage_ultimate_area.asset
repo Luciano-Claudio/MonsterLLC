@@ -21,7 +21,14 @@ MonoBehaviour:
   stat: 1
   valuePerLevel: 0.15
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Mage
-  requiredTags: 0
+  requiredTags: 1
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

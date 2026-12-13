@@ -916,7 +916,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245189
-    m_Localized: All your attacks set enemies on fire.
+    m_Localized: Your flames burn hard. Teleport detonates every burn around you,
+      and enemies that die burning leave embers orbiting you.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -924,7 +925,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: A phoenix fights by your side. Only your Ultimate burns.
+    m_Localized: Your phoenixes are your damage. Teleport makes them reborn in explosions,
+      and your Ultimate calls a flock.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -1949,16 +1951,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093272
-    m_Localized: Breathes a cone of fire that follows your aim and sets enemies on
-      fire.
+    m_Localized: 'Breathes a cone of fire that follows your aim. The fire burns hard:
+      enemies burn for 4 seconds.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093273
-    m_Localized: Teleport
+    m_Localized: Combustion
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Teleports toward your aim, up to a maximum range.
+    m_Localized: Teleports toward your aim. On arrival, every burn around you detonates
+      at once and the fire spreads.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1975,25 +1978,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: Breathes a cone of fire that follows your aim while your phoenix
-      fights by your side.
+    m_Localized: Breathes a cone of fire that follows your aim. Your phoenixes are
+      your real damage.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
-    m_Localized: Teleport
+    m_Localized: Rebirth
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093280
-    m_Localized: Teleports toward your aim, up to a maximum range.
+    m_Localized: Teleports toward your aim. Your phoenixes vanish with you and are
+      reborn around you, each one exploding.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093281
-    m_Localized: Fireball
+    m_Localized: Flock
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093282
-    m_Localized: Throws a fireball that explodes on impact and leaves a trail of
-      fire that burns whoever walks over it.
+    m_Localized: A clone calls a flock of phoenixes that fight by your side for a
+      few seconds.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093283
@@ -3599,6 +3603,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2354984321323009
     m_Localized: +{0} Heal per Orb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420311924736
+    m_Localized: Bigger Flock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284864
+    m_Localized: +{0} Flock Phoenixes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284865
+    m_Localized: Living Embers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284866
+    m_Localized: +{0} Max Embers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284867
+    m_Localized: Phoenix Nest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284868
+    m_Localized: +{0} Phoenixes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284869
+    m_Localized: Searing Flames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284870
+    m_Localized: +{0} Primary Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284871
+    m_Localized: Voracious Combustion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284872
+    m_Localized: +{0} Combustion Damage
     m_Metadata:
       m_Items: []
   references:

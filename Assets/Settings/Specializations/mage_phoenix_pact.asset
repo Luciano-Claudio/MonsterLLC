@@ -16,16 +16,16 @@ MonoBehaviour:
   heroId: Mage
   slot: 1
   displayName: Phoenix Pact
-  description: A phoenix fights by your side. Only your Ultimate burns.
+  description: Your phoenixes are your damage. Teleport makes them reborn in explosions,
+    and your Ultimate calls a flock.
   icon: {fileID: 1567942000, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
-  tags: 2056
+  tags: 8
   skillNames:
   - Flamethrower
-  - Teleport
-  - Fireball
+  - Rebirth
+  - Flock
   skillDescriptions:
-  - Breathes a cone of fire that follows your aim while your phoenix fights by your
-    side.
-  - Teleports toward your aim, up to a maximum range.
-  - Throws a fireball that explodes on impact and leaves a trail of fire that burns
-    whoever walks over it.
+  - Breathes a cone of fire that follows your aim. Your phoenixes are your real damage.
+  - Teleports toward your aim. Your phoenixes vanish with you and are reborn around
+    you, each one exploding.
+  - A clone calls a flock of phoenixes that fight by your side for a few seconds.
