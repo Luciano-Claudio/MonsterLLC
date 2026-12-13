@@ -843,7 +843,11 @@ public class Barbarian : HeroController, ICloneHero
         if (slot == 0)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage())));
-            if (!blades) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
+            if (!blades)
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
+                lines.Add(new SkillStatLine(UiStrings.SkillSlow, SkillTooltipRules.Percent(BarbarianSpecRules.SlowFraction(Cards.Sum(CardAbility.None, CardStat.CrackSlow), false))));
+            }
         }
         else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(FuryDuration(), comma)));
         else if (slot == 2)

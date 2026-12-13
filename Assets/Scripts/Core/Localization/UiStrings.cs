@@ -78,6 +78,7 @@ public static class UiStrings
     public static readonly LocString SkillEnergyCost = new("ui.skill.energy_cost", "Energy cost");
     public static readonly LocString SkillDuration = new("ui.skill.duration", "Duration");
     public static readonly LocString SkillCount = new("ui.skill.count", "Count");
+    public static readonly LocString SkillSlow = new("ui.skill.slow", "Slow");
     public static readonly LocString SkillPrimaryName = new("ui.skill.primary", "Primary Attack");
     public static readonly LocString SkillShiftName = new("ui.skill.shift", "Shift");
     public static readonly LocString SkillUltimateName = new("ui.skill.ultimate", "Ultimate");
