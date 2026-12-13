@@ -33,6 +33,8 @@ public class Mage : HeroController, ICloneHero
     public const string SpecImmolation = "mage_immolation";
     public const string SpecPhoenixPact = "mage_phoenix_pact";
     private bool immolation;
+    private bool pact; // Rework do Mage (2026-12-14): Phoenix Pact (Fênix = dano)
+    private MageEmbers embers; // Brasas da Immolation (filho "MageEmbers")
 
     [Header("Ultimate — bola de fogo em ângulo livre (GDD Seção 17.3)")]
     [SerializeField] private GameObject fireballPrefab; // precisa ter MageFireball
@@ -172,6 +174,11 @@ public class Mage : HeroController, ICloneHero
     {
         base.Awake();
         mageSpriteRenderer = GetComponent<SpriteRenderer>();
+        var embersGo = new GameObject("MageEmbers");
+        embersGo.transform.SetParent(transform, false);
+        embers = embersGo.AddComponent<MageEmbers>();
+        embers.BurnDps = PrimaryFireStatusDps;
+        embers.Cap = () => MageSpecRules.EmberCap(HeroController.Cards.Sum(CardAbility.None, CardStat.EmberCap));
 
         baseAttackDamageMultiplier = attackDamageMultiplier;
         baseAttackHitboxSizeMultiplier = attackHitboxSizeMultiplier;
@@ -202,12 +209,21 @@ public class Mage : HeroController, ICloneHero
     {
         base.OnEnable();
         GameEvents.OnDayStart += RequestPetCheck;
+        GameEvents.OnEnemyDiedWithDot += OnEnemyDiedWithDot;
+    }
+
+    // Brasas: monstro que morre queimando (Immolation) solta 1 chama orbitando.
+    private void OnEnemyDiedWithDot(StatusEffectController status, Vector3 position, bool killedByDot)
+    {
+        if (!immolation || embers == null || status == null || !status.IsEffectActive(StatusEffectType.Fire)) return;
+        embers.Add();
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
+        GameEvents.OnEnemyDiedWithDot -= OnEnemyDiedWithDot;
     }
 
     protected override void Update()
@@ -294,7 +310,7 @@ public class Mage : HeroController, ICloneHero
             * (1f + CardRunState.NextPrimaryArea); // catálogo de cartas: Relentless Momentum
         attackHitbox.TickHitWeight = 1f / PrimaryDuration.PiecesPerCycle;
         attackHitbox.StartFire(rollFireTickDamage, ActionSpeedMultiplier,
-            immolation ? fireStatusDpsGetter : null, fireballFireStatusDuration);
+            immolation ? fireStatusDpsGetter : null, BurnSeconds);
         BeginFlameCycle(first: true);
         ApplyPrimaryCastPerks();
     }
@@ -328,7 +344,7 @@ public class Mage : HeroController, ICloneHero
         for (int i = 0; i < lights.Length - 1; i++) Destroy(lights[i].gameObject);
         copy.transform.localScale = Vector3.one * scale * PrimaryAreaFactor();
         copy.TickHitWeight = 1f / PrimaryDuration.PiecesPerCycle;
-        copy.StartFire(RollFireTickDamage, ActionSpeedMultiplier, immolation ? PrimaryFireStatusDps : null, fireballFireStatusDuration);
+        copy.StartFire(RollFireTickDamage, ActionSpeedMultiplier, immolation ? PrimaryFireStatusDps : null, BurnSeconds);
         float frame = FlameCycleSeconds / PrimaryDuration.CycleFrames;
         float damageEnd = (PrimaryDuration.DamageStartFrame(true) + PrimaryDuration.DamageFrames(true, true)) * frame;
         copy.BeginCycle(PrimaryDuration.DamageStartFrame(true) * frame, PrimaryDuration.DamageFrames(true, true) * frame);
@@ -396,6 +412,7 @@ public class Mage : HeroController, ICloneHero
 
     // Dano de 1 animação inteira da chama (também mostrado no tooltip do HUD).
     private float FlameCycleDamage() => stats.damage * attackDamageMultiplier * HeroController.CentralDamageMultiplier
+        * MageSpecRules.HitShare(immolation, pact) // rework (2026-12-14): Immolation 40%, Pacto 50%
         * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
 
     // Tamanho da chama: perks + carta de área do primário (+ loja, dentro do Get).
@@ -435,8 +452,12 @@ public class Mage : HeroController, ICloneHero
     // Fire aplicado pela chama (Immolation): mesma fórmula do Fire da bola de fogo + a carta de dano
     // do primário. O Mage não tem buff de Shift, então o valor congelado é sempre o atual.
     private float PrimaryFireStatusDps()
-        => stats.damage * fireStatusDamageMultiplier * HeroController.CentralDamageMultiplier
+        => stats.damage * BurnMultiplier * HeroController.CentralDamageMultiplier
             * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
+
+    // Rework do Mage (2026-12-14): a Immolation queima 100% do dano/s por 4 s (passada de DoT); o resto segue o de antes.
+    private float BurnMultiplier => immolation ? MageSpecRules.BurnPerSecond : fireStatusDamageMultiplier;
+    private float BurnSeconds => immolation ? MageSpecRules.BurnSeconds : fireballFireStatusDuration;
 
     // Perks "por ataque" do primário (saem no D9.6 com o sistema de perks) — 1x quando o fogo
     // acende. Os perks "por hit" (Queimadura Residual, Eco, Impacto Explosivo, Rajada Dupla)
@@ -546,7 +567,7 @@ public class Mage : HeroController, ICloneHero
         // Catálogo de cartas: o crítico é sorteado no HeroDamage.Direct, por inimigo da explosão.
         float impactDamage = FireballImpactDamage();
         float trailDamagePerTick = stats.damage * ultimateTrailDamageMultiplier * HeroController.CentralDamageMultiplier;
-        float fireStatusDamagePerSecond = stats.damage * fireStatusDamageMultiplier * HeroController.CentralDamageMultiplier
+        float fireStatusDamagePerSecond = stats.damage * BurnMultiplier * HeroController.CentralDamageMultiplier
             * HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Damage); // etapa 4 — DOT segue o ataque inicial
         // Explosão e área no chão escalam junto com o tamanho da bola de fogo — valor FINAL
         // (já multiplicado) calculado aqui, não dentro do MageFireball (ver comentário lá
@@ -624,7 +645,7 @@ public class Mage : HeroController, ICloneHero
         if (fireball == null) return;
 
         fireball.Launch(direction, impactDamage, trailDamagePerTick, fireStatusDamagePerSecond,
-            fireballFlightSpeed, fireballMaxTravelDistance, explosionRadius, fireballGroundedDuration, fireballGroundedTickInterval, groundedRadius, fireballFireStatusDuration);
+            fireballFlightSpeed, fireballMaxTravelDistance, explosionRadius, fireballGroundedDuration, fireballGroundedTickInterval, groundedRadius, BurnSeconds);
         fireball.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
 
         if (trackForTrail)
@@ -685,13 +706,38 @@ public class Mage : HeroController, ICloneHero
     protected override float AutoPlayPrimaryRange =>
         AutoPlayRules.MagePrimaryRange(attackHitboxSizeMultiplier, HeroController.Cards.Get(CardAbility.Primary, CardStat.Area), Mathf.Abs(transform.localScale.x));
     protected override float AutoPlayAimTurnSpeed => AutoPlayRules.MageTurnDegreesPerSecond; // chama gira, não pula
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
+    protected override bool AutoPlayWantsShift() => immolation
+        ? AutoPlayRules.MageWantsCombustion(BurningInReach(out _))
+        : AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
     protected override Vector2 AutoPlayShiftAim()
     {
         Vector2 pos = transform.position;
+        // Immolation: teleporta para o MEIO dos monstros queimando (a Combustão detona em volta da chegada).
+        if (immolation && BurningInReach(out var burningCenter) > 0)
+            return Vector2.ClampMagnitude(burningCenter - pos, secondaryAbilityMaxRange);
         Vector2 fallback = MoveInput.sqrMagnitude > 0.0001f ? MoveInput.normalized : -RawAimDirection;
         Vector2 escape = AutoPlayRules.EscapeDirection(pos, autoScan.SurroundCenter, fallback);
         return AutoPlayRules.SafestDirection(pos, AutoScanPositions, secondaryAbilityMaxRange, escape) * secondaryAbilityMaxRange;
+    }
+
+    // Monstros queimando ao alcance do teleporte (Auto Play da Immolation) e o centro deles.
+    private static readonly Collider2D[] reachBuffer = new Collider2D[256];
+    private readonly List<EnemyController> reachEnemies = new();
+    private int BurningInReach(out Vector2 center)
+    {
+        center = transform.position;
+        int n = Physics2D.OverlapCircle(transform.position, secondaryAbilityMaxRange, ContactFilter2D.noFilter, reachBuffer);
+        EnemyController.CollectDistinct(reachBuffer, n, reachEnemies);
+        int count = 0; Vector2 sum = Vector2.zero;
+        foreach (var e in reachEnemies)
+        {
+            if (e == null || e.IsDead) continue;
+            var status = e.GetComponent<StatusEffectController>();
+            if (status == null || !status.IsEffectActive(StatusEffectType.Fire)) continue;
+            count++; sum += (Vector2)e.transform.position;
+        }
+        if (count > 0) center = sum / count;
+        return count;
     }
 
     protected override void UseSecondaryAbility()
@@ -785,6 +831,8 @@ public class Mage : HeroController, ICloneHero
             using (StatSource.Push(StatSource.Perk)) foreach (var enemy in targets) enemy.TakeDamage(landingDamage, isDirectPlayerHit: false);
         }
 
+        if (immolation && !isTrapped) Combustion(landingPosition);
+
         // Preso (teia/gelo) durante o voo: o Animator está no Trapped e o teleport_end não toca —
         // sem o evento de fim, o Shift (imunidade) nunca acabaria. Encerra aqui, já reaparecido.
         if (isTrapped)
@@ -794,6 +842,49 @@ public class Mage : HeroController, ICloneHero
             return;
         }
         AnimatorTrigger("TeleportArriveTrigger");
+    }
+
+    // Rework do Mage (2026-12-14) — Combustão (Shift da Immolation): na chegada, todo monstro queimando no raio leva na
+    // hora o que faltava da queima ×multiplicador (a queima acaba) e mostra a explosão pequena. Monstro morto pela
+    // Combustão conta como "morreu queimando" (a queima já saiu, o evento genérico não veria): brasa. Depois o fogo se
+    // espalha para quem está sem queima perto de cada detonado — aplicado só no fim, sem reação em cadeia.
+    private readonly List<EnemyController> combustionTargets = new();
+    private readonly List<EnemyController> combustionSpread = new();
+    private readonly List<EnemyController> spreadScratch = new();
+    private void Combustion(Vector2 at)
+    {
+        var hits = Physics2D.OverlapCircleAll(at, MageSpecRules.CombustionRadius);
+        combustionTargets.Clear();
+        EnemyController.CollectDistinct(hits, hits.Length, combustionTargets);
+        float mult = MageSpecRules.CombustionMultiplier(HeroController.Cards.Sum(CardAbility.None, CardStat.CombustionDamage));
+        combustionSpread.Clear();
+        int detonated = 0;
+        for (int i = 0; i < combustionTargets.Count; i++)
+        {
+            var enemy = combustionTargets[i];
+            if (enemy == null || enemy.IsDead) { combustionTargets[i] = null; continue; }
+            var status = enemy.GetComponent<StatusEffectController>();
+            if (status == null || !status.IsEffectActive(StatusEffectType.Fire)) { combustionTargets[i] = null; continue; }
+            Vector2 p = enemy.transform.position;
+            float damage = MageSpecRules.CombustionDamage(status.Detonate(StatusEffectType.Fire), mult);
+            Blast(p, 0f, 0f, MageSpecRules.SmallBlastScale);
+            if (damage > 0f) using (StatSource.Push(StatSource.Skill(1))) enemy.TakeDamage(damage, isDirectPlayerHit: false);
+            if (enemy.IsDead && embers != null) embers.Add();
+            detonated++;
+            var near = Physics2D.OverlapCircleAll(p, MageSpecRules.SpreadRadius);
+            spreadScratch.Clear();
+            EnemyController.CollectDistinct(near, near.Length, spreadScratch);
+            foreach (var n in spreadScratch) if (n != null && !combustionSpread.Contains(n)) combustionSpread.Add(n);
+        }
+        if (detonated == 0) return;
+        float dps = PrimaryFireStatusDps();
+        foreach (var n in combustionSpread)
+        {
+            if (n == null || n.IsDead || combustionTargets.Contains(n)) continue; // detonado não reacende
+            var status = n.GetComponent<StatusEffectController>();
+            if (status == null || status.IsEffectActive(StatusEffectType.Fire)) continue;
+            status.ApplyStatusEffect(StatusEffectType.Fire, MageSpecRules.BurnSeconds, dps);
+        }
     }
 
     // Teleporte só termina pelo AnimationTeleportEndEvent (ver HeroController.SecondaryEndsByAnimation).
@@ -938,6 +1029,7 @@ public class Mage : HeroController, ICloneHero
         // Fogo aceso não pode continuar causando dano com o Mage morto (o Update() do Mage, que
         // apagaria via StopFireIfActionCut, para quando o GameplayGate fecha no reset do mundo).
         if (attackHitbox != null) attackHitbox.EndFire();
+        if (embers != null) embers.Clear();
 
         // Morrer no meio do teleporte (entre a sprite sumir e o projétil chegar) não pode
         // deixar o Mage invisível pra sempre no respawn — o próprio HeroController.OnDeath()
@@ -1034,6 +1126,8 @@ public class Mage : HeroController, ICloneHero
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
         immolation = spec != null && spec.id == SpecImmolation;
+        pact = spec != null && spec.id == SpecPhoenixPact;
+        if (!immolation && embers != null) embers.Clear();
         if (petSummoner != null) petSummoner.HasPet = spec != null && spec.id == SpecPhoenixPact;
     }
 
