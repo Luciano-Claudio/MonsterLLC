@@ -838,12 +838,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245184
-    m_Localized: Sede de Sangue
+    m_Localized: "L\xE2minas Despertas"
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: Seus ataques aplicam Sangramento. Com o Shift ativo, o sangramento
-      fica mais forte.
+    m_Localized: "Voc\xEA come\xE7a com uma espada flutuante que luta sozinha. Mais
+      espadas, mais dano \u2014 sem sangramento."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -851,8 +851,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: "Seu ataque prim\xE1rio racha o ch\xE3o e causa dano cont\xEDnuo
-      nos inimigos."
+    m_Localized: "Seu golpe racha o ch\xE3o: quem fica na fenda anda devagar e o
+      golpe atordoa. Voc\xEA recebe 30% menos dano e tem 50% mais vida."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -1505,8 +1505,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029377
-    m_Localized: '+{0} Arma Desperta: sua espada flutua ao seu lado e luta sozinha
-      (40% do dano, mesmo Sangramento/Rachadura)'
+    m_Localized: '+{0} Arma Desperta: mais uma espada flutua ao seu lado e luta sozinha
+      (60% do dano)'
     m_Metadata:
       m_Items: []
   - m_Id: 1131936549212160
@@ -1747,8 +1747,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: "Golpeia com a espada os inimigos \xE0 sua frente. Todo acerto aplica
-      Sangramento."
+    m_Localized: "Golpeia com a espada os inimigos \xE0 sua frente."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1756,9 +1755,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido
-      e cada golpe de espada cura voc\xEA por inimigo atingido. O Sangramento aplicado
-      durante a F\xFAria \xE9 mais forte."
+    m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido,
+      suas espadas flutuantes atacam 50% mais r\xE1pido e cada golpe de espada cura
+      voc\xEA por inimigo atingido."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1767,7 +1766,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093252
     m_Localized: "Salta e cai no ch\xE3o lan\xE7ando l\xE2minas em todas as dire\xE7\xF5es,
-      que empurram os inimigos e fazem sangrar."
+      que empurram os inimigos."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093253
@@ -1775,8 +1774,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093254
-    m_Localized: "Golpeia com a espada e racha o ch\xE3o \xE0 sua frente; a fenda
-      continua causando dano em quem estiver em cima."
+    m_Localized: "Golpeia com a espada e racha o ch\xE3o \xE0 sua frente; quem \xE9
+      atingido fica atordoado, e a fenda deixa lento e causa dano em quem estiver
+      em cima."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093255
@@ -3392,6 +3392,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2017034542813184
     m_Localized: +{0} Anel de Espinhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687761715200
+    m_Localized: Fenda Pesada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269632
+    m_Localized: "+{0} de Lentid\xE3o da Rachadura"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269635
+    m_Localized: Pele de Pedra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269636
+    m_Localized: -{0} de Dano Recebido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269633
+    m_Localized: "L\xE2minas Afiadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269634
+    m_Localized: +{0} de Dano das Espadas
     m_Metadata:
       m_Items: []
   references:

@@ -894,12 +894,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245184
-    m_Localized: Bloodlust
+    m_Localized: Awakened Blades
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: Your attacks apply Bleeding. Bleeds applied while your Shift is
-      active are stronger.
+    m_Localized: "You start with a floating sword that fights on its own. More swords,
+      more damage \u2014 no bleeding."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -907,7 +907,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: Your primary attack splits the ground, damaging enemies over time.
+    m_Localized: 'Your swing splits the ground: enemies in the crack are slowed and
+      the hit stuns them. You take 30% less damage and have 50% more life.'
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -1582,8 +1583,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029377
-    m_Localized: '+{0} Awakened Weapon: your sword floats beside you and fights on
-      its own (40% damage, same Bleed/Ground Crack)'
+    m_Localized: '+{0} Awakened Weapon: another sword floats beside you and fights
+      on its own (60% damage)'
     m_Metadata:
       m_Items: []
   - m_Id: 1131936549212160
@@ -1838,8 +1839,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: Swings the sword at the enemies in front of you. Every hit applies
-      Bleeding.
+    m_Localized: Swings the sword at the enemies in front of you.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1847,9 +1847,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: For a few seconds you deal more damage and move faster, and every
-      sword hit heals you for each enemy it strikes. Bleeding applied during Fury
-      is stronger.
+    m_Localized: For a few seconds you deal more damage and move faster, your floating
+      swords attack 50% faster, and every sword hit heals you for each enemy it strikes.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1858,7 +1857,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093252
     m_Localized: Leaps and slams the ground, throwing blades in every direction that
-      knock enemies back and make them bleed.
+      knock enemies back.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093253
@@ -1866,8 +1865,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093254
-    m_Localized: Swings the sword and splits the ground in front of you; the crack
-      keeps damaging enemies standing on it.
+    m_Localized: Swings the sword and splits the ground in front of you; enemies
+      hit are stunned, and the crack slows and damages anyone standing on it.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093255
@@ -3532,6 +3531,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2017034542813184
     m_Localized: +{0} Spike Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687761715200
+    m_Localized: Heavy Crack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269632
+    m_Localized: +{0} Crack Slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269633
+    m_Localized: Sharp Blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269634
+    m_Localized: +{0} Sword Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269635
+    m_Localized: Stone Skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269636
+    m_Localized: -{0} Damage Taken
     m_Metadata:
       m_Items: []
   references:

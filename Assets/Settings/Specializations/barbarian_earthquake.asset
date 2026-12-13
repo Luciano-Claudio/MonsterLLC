@@ -16,7 +16,8 @@ MonoBehaviour:
   heroId: Barbarian
   slot: 0
   displayName: Earthquake
-  description: Your primary attack splits the ground, damaging enemies over time.
+  description: 'Your swing splits the ground: enemies in the crack are slowed and
+    the hit stuns them. You take 30% less damage and have 50% more life.'
   icon: {fileID: 361284890, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 2960
   skillNames:
@@ -24,8 +25,8 @@ MonoBehaviour:
   - Fury
   - Leap
   skillDescriptions:
-  - Swings the sword and splits the ground in front of you; the crack keeps damaging
-    enemies standing on it.
+  - Swings the sword and splits the ground in front of you; enemies hit are stunned,
+    and the crack slows and damages anyone standing on it.
   - For a few seconds you deal more damage and move faster, and every sword hit heals
     you for each enemy it strikes.
   - Leaps and slams the ground, throwing blades in every direction that knock enemies
