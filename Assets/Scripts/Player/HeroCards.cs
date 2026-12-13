@@ -130,7 +130,12 @@ public class HeroCards : MonoBehaviour
         pending.Clear();
         CloseOffer(resume: false);
         if (TimeManager.Instance != null) TimeManager.Instance.ResumeBy(this); // nenhuma pausa de cartas da run anterior
+        var hero = HeroController.Instance;
+        float oldMaxHealth = hero != null ? hero.EffectiveMaxHealth : 0f;
         HeroController.Cards.Reset();
+        // Bug (análise 2026-12-13): o herói nasce antes deste reset e o InitCooldowns lia as cartas da run
+        // anterior — a recarga do primário começava a run já reduzida. Recalcula tudo com as cartas zeradas.
+        if (hero != null) hero.OnCardBonusesChanged(oldMaxHealth);
         rerollStock = PermanentBonuses.StartRerolls; // 1 + melhoria Reroll
         freeReroll = false;
         GameEvents.RerollsChanged(rerollStock);

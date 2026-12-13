@@ -173,7 +173,7 @@ public class Paladin : HeroController, ICloneHero
         // Dano cheio por martelo, sem dividir reserva — mesmo critério dos 8 projéteis da
         // Ultimate do Barbarian (mais martelos = mais dano total, não o mesmo dano mais fraco).
         if (obj.TryGetComponent<PaladinHammer>(out var hammer))
-            hammer.Launch(dir, stats.damage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, AttackStun);
+            hammer.Launch(dir, EffectsBaseDamage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, AttackStun);
     }
 
     // Leque de ângulos a partir da direção da mira. 1 = só 0° (reto). A partir de 2, abre em
@@ -250,7 +250,7 @@ public class Paladin : HeroController, ICloneHero
         Sfx.Play(SoundId.PaladinBlades); // som provisório
         if (orbitingBlades != null)
             orbitingBlades.Activate(ultimateDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.UltimateDuration),
-                stats.damage * ultimateDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage),
+                stats.damage * ultimateDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage),
                 PaladinRules.BladeCount(Cards.Level(CardAbility.Ultimate, CardStat.ProjectileCount)), // 2 → 4 → 8, nunca ímpar
                 orbitSpeedDegreesPerSecond * Cards.GetOwn(CardAbility.Ultimate, CardStat.OrbitSpeed), AttackStun);
     }
@@ -286,7 +286,7 @@ public class Paladin : HeroController, ICloneHero
         Sfx.Play(SoundId.PaladinShieldBash); // som provisório
         HeroActionFx.Cloud(transform.position); // poeira do golpe (polimento)
 
-        float damage = stats.damage * shieldBashDamageMultiplier;
+        float damage = stats.damage * shieldBashDamageMultiplier * ShiftDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage);
         ApplyShieldBashHit(shieldBashHitboxN, damage);
         ApplyShieldBashHit(shieldBashHitboxS, damage);
         ApplyShieldBashHit(shieldBashHitboxE, damage);

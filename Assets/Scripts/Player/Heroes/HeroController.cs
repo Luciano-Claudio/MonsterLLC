@@ -903,13 +903,12 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // (define stats.health = 1f dentro de TakeDamage, nunca chama OnDeath/RespawnHeroFresh),
         // então nunca passa por aqui — os 2 sistemas nunca escrevem o mesmo campo na mesma
         // chamada.
+        ReapplyRunSpecialization(); // etapa 4 — herói recriado no meio da run (antes da vida: bônus de vida da spec já conta)
         float startHealthPercent = DayResolver.PlayerSurvivedLastDay ? 1f : RespawnHealthPercent;
         stats.health = EffectiveMaxHealth * startHealthPercent;
 
         GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
         GameEvents.EnergyChanged(stats.energy, stats.maxEnergy);
-
-        ReapplyRunSpecialization(); // etapa 4 — herói recriado no meio da run
     }
 
     protected virtual void OnEnable()
@@ -917,7 +916,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         controls.Enable();
         GameEvents.OnEnemyKilled += HandleEnemyKilled;
         GameEvents.OnDayStart += HandleDayStartForSegundaChance;
-        RunSpecialization.Chosen += ApplySpecializationNow;
+        RunSpecialization.Chosen += HandleSpecializationChosen;
     }
 
     protected virtual void OnDisable()
@@ -925,7 +924,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         controls.Disable();
         GameEvents.OnEnemyKilled -= HandleEnemyKilled;
         GameEvents.OnDayStart -= HandleDayStartForSegundaChance;
-        RunSpecialization.Chosen -= ApplySpecializationNow;
+        RunSpecialization.Chosen -= HandleSpecializationChosen;
     }
 
     // ===================== Etapa 4: especialização =====================
@@ -939,6 +938,19 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (spec == null) return;
         AppliedSpecialization = spec;
         ApplySpecialization(spec);
+    }
+
+    // Escolha na tela do começo da run: a vida acompanha o bônus de vida máxima da spec na mesma proporção
+    // (vida cheia continua cheia — bug do Terremoto, que começava com 600/900). Só aqui, não no
+    // ReapplyRunSpecialization: o RecomputePerkEffects desliga e religa a spec, e curaria no meio da run.
+    private void HandleSpecializationChosen(SpecializationDefinition spec)
+    {
+        float oldMax = EffectiveMaxHealth;
+        ApplySpecializationNow(spec);
+        float newMax = EffectiveMaxHealth;
+        if (oldMax <= 0f || Mathf.Approximately(oldMax, newMax)) return;
+        stats.health = Mathf.Min(newMax, stats.health * newMax / oldMax);
+        GameEvents.HealthChanged(stats.health, newMax);
     }
 
     // Reaplica a especialização da run, se houver — chamar no fim do RecomputePerkEffects.

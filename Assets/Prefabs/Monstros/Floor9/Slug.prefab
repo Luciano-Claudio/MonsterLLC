@@ -219,12 +219,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlugController
   stats:
-    health: 1.2e+11
-    maxHealth: 1.2e+11
+    health: 2400
+    maxHealth: 2400
     moveSpeed: 2
     observationRadius: 6
     attackRadius: 6
-    attackDamage: 8e+10
+    attackDamage: 560
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 0
@@ -261,7 +261,7 @@ MonoBehaviour:
   growDuration: 10
   projectileSpeed: 6
   projectilePrefab: {fileID: 5811765459573257257, guid: eb0b7f79d59f42f4bb84abe68cdcd652, type: 3}
-  grownAttackDamage: 2.16e+11
+  grownAttackDamage: 1500
 --- !u!114 &5111764244024409519
 MonoBehaviour:
   m_ObjectHideFlags: 0

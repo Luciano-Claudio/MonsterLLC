@@ -184,7 +184,7 @@ public class Cleric : HeroController, ICloneHero
 
             var projObj = Instantiate(projectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var proj = projObj.GetComponent<ClericProjectile>();
-            if (proj != null) proj.Launch(target, stats.damage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
+            if (proj != null) proj.Launch(target, EffectsBaseDamage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
                 projectileMaxDistance, projectileKnockbackForce, isPenance, FireSeconds);
         }
     }
@@ -232,7 +232,7 @@ public class Cleric : HeroController, ICloneHero
     {
         Sfx.Play(SoundId.ClericPrayer);
         var hits = Physics2D.OverlapCircleAll(center, PrayerRadius, enemyLayerMask);
-        float tick = stats.damage * prayerTickDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        float tick = stats.damage * prayerTickDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
         float duration = PrayerDuration;
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         // Sem isso, um monstro com 2 Collider2D reaplicava WordOfPain 2x no mesmo cast (não

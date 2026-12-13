@@ -98,7 +98,7 @@ public class Druid : HeroController, ICloneHero
 
     // ---------- Habilidade Secundária (Shift) — transformação em Coruja (GDD Seção 16/17.4) ----------
     [Header("Habilidade Secundária (Shift) — Coruja")]
-    [SerializeField] private float owlDuration = 10f; // 🔢 GDD não dá teto — ajustável, mesma ideia do teto de camuflagem do Ranger
+    [SerializeField] private float owlDuration = 5f; // 🔢 mesmo teto da camuflagem do Ranger (5 s). Era 10 s: com a carta de duração passava de 20 s contra 4 s de recarga e o Druid ficava imune quase o tempo todo (análise 2026-12-13)
     private bool isOwlForm; // só true na fase "during"
     private float owlElapsed;
 
