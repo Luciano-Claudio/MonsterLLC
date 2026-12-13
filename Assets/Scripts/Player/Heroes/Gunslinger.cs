@@ -82,6 +82,10 @@ public class Gunslinger : HeroController, ICloneHero
     [SerializeField] private float shiftRecoilDuration = 0.15f; // 🔢 ajustável — por quanto tempo o impulso dura
     private float recoilRemaining;
     private Vector2 recoilVelocity;
+    // Bug "Shift em loop sem recuo" (2026-12-14): Shift no fim do primário — no crossfade, o evento de fim do clipe
+    // ANTIGO chegava depois e zerava o Shift (activeAction = None): o tiro do Shift ficava em loop sem rajada nem
+    // recuo. O fim do Shift só vale depois que a rajada dele saiu.
+    private bool shiftBurstFired;
 
     // ===================== Passiva — monstros dropam 2x mais loot =====================
     [Header("Passiva — loot em dobro (requer patch em HeroController.cs/EnemyController.cs)")]
@@ -360,6 +364,9 @@ public class Gunslinger : HeroController, ICloneHero
         activeAction = ActiveAction.Shift;
         primaryWalkAllowed = false;
         lastShotFireFrame = -1;
+        shiftBurstFired = false;
+        // Gatilho de fim pendurado do primário pularia o tiro do Shift (sem rajada e sem recuo).
+        if (animator != null) animator.ResetTrigger("AttackEndTrigger");
 
         SetGunAimDirection(RawAimDirection);
         AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Attack_Start (compartilhado com Primário/Ultimate)
@@ -418,6 +425,7 @@ public class Gunslinger : HeroController, ICloneHero
                 break;
 
             case ActiveAction.Shift:
+                shiftBurstFired = true;
                 FireShiftBurst();
                 AnimatorTrigger("AttackEndTrigger"); // sempre 1 tiro só — corta o loop na hora
                 break;
@@ -427,6 +435,7 @@ public class Gunslinger : HeroController, ICloneHero
     // Chamado no fim do clipe attack_end — fecha a ação atual, seja ela qual for.
     public void AnimationAttackEndEvent()
     {
+        if (activeAction == ActiveAction.Shift && !shiftBurstFired) return; // fim atrasado da ação anterior
         isAttacking = false;
         isAttackResolving = false; // só tem efeito real se activeAction era Primary — nos outros já estava false (Seção 53 do GDD)
         if (activeAction == ActiveAction.Shift) isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
@@ -472,8 +481,22 @@ public class Gunslinger : HeroController, ICloneHero
     }
 
     // A Ultimate inteira sai do clone: os tiros em sequência (como a do herói), da posição em que ele está.
-    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target) =>
-        StartCoroutine(CloneUltimateShots(s, clone));
+    // Clone da Ultimate (2026-12-14, bug "clone invisível"): o clipe de tiro dura 0,125 s e o clone sumia no 1º tiro,
+    // com o resto da rajada saindo do nada. Agora ele repete o clipe 1 vez por bala (UltimateCloneCasts) e cada
+    // repetição solta 1 tiro. O clone da carta Clone (não é o da Ultimate) continua soltando a rajada inteira.
+    public override int UltimateCloneCasts => UltimateShots;
+    private readonly Dictionary<PetController, int> ultCloneShotIndex = new Dictionary<PetController, int>();
+
+    public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
+    {
+        if (clone == null || !clone.IsUltimateClone) { StartCoroutine(CloneUltimateShots(s, clone)); return; }
+        var stale = new List<PetController>();
+        foreach (var k in ultCloneShotIndex.Keys) if (k == null || k.IsGone) stale.Add(k);
+        foreach (var k in stale) ultCloneShotIndex.Remove(k);
+        ultCloneShotIndex.TryGetValue(clone, out int index);
+        ultCloneShotIndex[clone] = index + 1;
+        FireUltimateShot(clone.transform.position, index, s);
+    }
 
     private IEnumerator CloneUltimateShots(CloneSource s, PetController clone)
     {
