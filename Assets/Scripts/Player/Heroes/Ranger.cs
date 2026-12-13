@@ -73,6 +73,11 @@ public class Ranger : HeroController, ICloneHero
     private Color roarBearColor = Color.white;
     private float roarRemaining;
 
+    // Matilha (Ultimate do Beastmaster, pelo clone): lobos temporários em volta do clone.
+    [SerializeField] private GameObject wolfPrefab;
+    private static readonly Color PackGreen = new Color(0.45f, 1f, 0.45f, 1f);
+    public bool IsBeastmaster => isBeastmaster;
+
     // #26 "Postura de Combate" + #30 "Imortal em Combate" — dano recebido -%, só enquanto o
     // Shift estiver ativo (os 2 somam, igual o padrão shiftDamageReductionPercent do
     // Barbarian). #30 exige #25 comprado (PerkDefinitionSO.prerequisitePerkId, checado em
@@ -373,10 +378,27 @@ public class Ranger : HeroController, ICloneHero
     // A ultimate do clone: as 8 facas de uma vez, a partir dele.
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
     {
+        if (s.Feral) { SummonPack(clone.transform.position); return; } // Beastmaster: Matilha
         Sfx.Play(SoundId.RangerKnife);
         for (int i = 0; i < 8; i++) ThrowKnifeFrom(clone.transform.position, i);
     }
-    public bool CloneShift(CloneSource s, PetController clone) => false; // Tarefa 5 (camuflagem não é ofensiva)
+    public bool CloneShift(CloneSource s, PetController clone) => false; // Sangria/Rugido não saem do clone
+
+    // Matilha: clarão verde, "puf" e Wolves(n) lobos (dano = WolfShare do urso, WolfSeconds de vida, teto = n vivos).
+    private void SummonPack(Vector2 at)
+    {
+        LightFlashPool.Flash(at, PackGreen, 4f, 1f, 0.4f);
+        HeroActionFx.Cloud(at);
+        Sfx.Play(SoundId.PetVanish);
+        if (petSummoner == null || wolfPrefab == null) return;
+        int wolves = RangerSpecRules.Wolves(HeroController.Cards.Sum(CardAbility.None, CardStat.WolfCount));
+        for (int i = 0; i < wolves; i++)
+        {
+            Vector2 pos = at + Random.insideUnitCircle * 1.2f;
+            petSummoner.SpawnTemporary(wolfPrefab, transform, pos, PetSize, PetActionSpeed, PetDamage * RangerSpecRules.WolfShare,
+                PetCooldown, petChaseRadiusMultiplier, RangerSpecRules.WolfSeconds, wolves);
+        }
+    }
 
     // Animation Event, no fim do clipe de ataque — só aqui o cooldown real começa a contar
     // (Seção 53 do GDD).

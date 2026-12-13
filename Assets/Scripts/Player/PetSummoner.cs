@@ -113,13 +113,19 @@ public class PetSummoner : MonoBehaviour
     public System.Action<PetController> TemporaryVanished; // mega SummonBurst
 
     public PetController SpawnTemporary(Transform owner, Vector2 at, float sizeMultiplier, float actionSpeedMultiplier,
-        float damageMultiplier, float cooldownReductionMultiplier, float chaseRadiusMultiplier, float lifetime)
+        float damageMultiplier, float cooldownReductionMultiplier, float chaseRadiusMultiplier, float lifetime) =>
+        SpawnTemporary(petPrefab, owner, at, sizeMultiplier, actionSpeedMultiplier, damageMultiplier, cooldownReductionMultiplier,
+            chaseRadiusMultiplier, lifetime, BloodMageRules.MaxTemps);
+
+    // Rework do Ranger (2026-12-14): temporário de outro prefab (lobos da Matilha) com teto próprio de vivos.
+    public PetController SpawnTemporary(GameObject prefab, Transform owner, Vector2 at, float sizeMultiplier, float actionSpeedMultiplier,
+        float damageMultiplier, float cooldownReductionMultiplier, float chaseRadiusMultiplier, float lifetime, int maxAlive)
     {
-        if (petPrefab == null) return null;
+        if (prefab == null) return null;
         PruneTemporaries();
-        int remove = BloodMageRules.TemporariesToRemove(temporaries.Count, 1, BloodMageRules.MaxTemps);
+        int remove = BloodMageRules.TemporariesToRemove(temporaries.Count, 1, maxAlive);
         for (int i = 0; i < remove && temporaries.Count > 0; i++) { Vanish(temporaries[0]); temporaries.RemoveAt(0); }
-        var obj = Instantiate(petPrefab, at, Quaternion.identity, HeroController.HerosContainer);
+        var obj = Instantiate(prefab, at, Quaternion.identity, HeroController.HerosContainer);
         var pet = obj.GetComponent<PetController>();
         if (pet == null) { Destroy(obj); return null; }
         pet.Initialize(owner, null, sizeMultiplier, actionSpeedMultiplier, damageMultiplier, cooldownReductionMultiplier, chaseRadiusMultiplier);

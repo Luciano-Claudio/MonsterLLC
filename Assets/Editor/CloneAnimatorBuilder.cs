@@ -95,10 +95,21 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Ranger Beastmaster (rework 2026-12-14): golpe = flechas (marcam); ult = o assobio (summonpet, sem direção — o
+    // mesmo clipe nas 4) e o evento de chamar o urso vira AnimationCloneUltimateEvent (Ranger.CloneUltimate solta a Matilha).
+    [MenuItem("Tools/Cards/Build Ranger Beastmaster Clone Animator")]
+    public static void BuildRangerBeastmaster()
+    {
+        Build(Load("Assets/Animation/Heros/Ranger/Ranger.controller"), "Clone_RangerBeastmaster", "idle_", "walk_", "attack_", "AnimationShootEvent",
+            "summonpet", "AnimationSummonPetEvent",
+            ultDirMap: new Dictionary<string, string> { { "ne", "" }, { "se", "" }, { "sw", "" }, { "nw", "" } });
+        AssetDatabase.SaveAssets();
+    }
+
     private static RuntimeAnimatorController Load(string path) => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(path);
 
     public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent,
-        string ultPrefix = null, string ultEvent = null, Dictionary<string, string> attackDirMap = null)
+        string ultPrefix = null, string ultEvent = null, Dictionary<string, string> attackDirMap = null, Dictionary<string, string> ultDirMap = null)
     {
         if (!AssetDatabase.IsValidFolder("Assets/Animation/Cards")) AssetDatabase.CreateFolder("Assets/Animation", "Cards");
         if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder("Assets/Animation/Cards", "Clones");
@@ -116,7 +127,7 @@ public static class CloneAnimatorBuilder
             string attackDir = attackDirMap != null ? attackDirMap[d] : d;
             clips["attack_" + d] = SaveCopy(source[attackPrefix + attackDir], folder + "/attack_" + d + ".anim", hitEvent, false);
             if (ultPrefix != null)
-                clips["ult_" + d] = SaveCopy(source[ultPrefix + d], folder + "/ult_" + d + ".anim", ultEvent, false, "AnimationCloneUltimateEvent");
+                clips["ult_" + d] = SaveCopy(source[ultPrefix + (ultDirMap != null ? ultDirMap[d] : d)], folder + "/ult_" + d + ".anim", ultEvent, false, "AnimationCloneUltimateEvent");
         }
 
         string path = folder + "/" + outName + ".controller";
@@ -166,17 +177,17 @@ public static class CloneAnimatorBuilder
         return ctrl;
     }
 
-    private static void Exit(AnimatorState from, AnimatorState to)
+    internal static void Exit(AnimatorState from, AnimatorState to)
     {
         var t = from.AddTransition(to); t.hasExitTime = true; t.exitTime = 1f; t.duration = 0f;
     }
 
-    private static void Cond(AnimatorState from, AnimatorState to, AnimatorConditionMode mode)
+    internal static void Cond(AnimatorState from, AnimatorState to, AnimatorConditionMode mode)
     {
         var t = from.AddTransition(to); t.hasExitTime = false; t.duration = 0f; t.AddCondition(mode, 0, "IsMoving");
     }
 
-    private static BlendTree Tree(AnimatorController ctrl, string prefix, Dictionary<string, AnimationClip> clips)
+    internal static BlendTree Tree(AnimatorController ctrl, string prefix, Dictionary<string, AnimationClip> clips)
     {
         var bt = new BlendTree { name = prefix + "tree", blendType = BlendTreeType.FreeformDirectional2D, blendParameter = "DirX", blendParameterY = "DirY", hideFlags = HideFlags.HideInHierarchy };
         AssetDatabase.AddObjectToAsset(bt, ctrl);
@@ -186,7 +197,7 @@ public static class CloneAnimatorBuilder
 
     // Só os quadros da raiz (m_Sprite) — outras curvas do herói (hitboxes, filhos) não existem no clone.
     // hitEvent casa pelo começo do nome (Ranger: "AnimationThrowKnife_" = a 1ª faca); vale o 1º evento que casar.
-    private static AnimationClip SaveCopy(AnimationClip src, string path, string hitEvent, bool loop, string outHitEvent = "AnimationAttackHitEvent")
+    internal static AnimationClip SaveCopy(AnimationClip src, string path, string hitEvent, bool loop, string outHitEvent = "AnimationAttackHitEvent")
     {
         var clip = new AnimationClip { frameRate = src.frameRate };
         var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");

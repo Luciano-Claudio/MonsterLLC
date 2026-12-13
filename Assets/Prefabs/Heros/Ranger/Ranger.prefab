@@ -477,6 +477,7 @@ MonoBehaviour:
   knifeBleedDuration: 5
   bloodOrbPrefab: {fileID: 7400000000000001, guid: 92f3a4483d754c7eb3c7dad1d233974a, type: 3}
   bloodOrbSpeed: 10
+  wolfPrefab: {fileID: 7600000000000001, guid: 086adce47ed37b543a6ef4c651772bc2, type: 3}
   petSummoner: {fileID: 6513636692775414178}
   petSizeMultiplier: 1
   petActionSpeedMultiplier: 1
@@ -569,7 +570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
   weaponPrefab: {fileID: 0}
   clonePrefab: {fileID: 7600000000000001, guid: eba831c0632add7499e1ad83f74c337c, type: 3}
-  clonePrefabFeral: {fileID: 0}
+  clonePrefabFeral: {fileID: 7600000000000001, guid: 16f96babf866dc3448f9bf8994f4fc6d, type: 3}
   spawnDistance: 1.2
 --- !u!1 &4017600443309210336
 GameObject:
