@@ -48,7 +48,8 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // por monstro sangrando, projétil que mata invoca, Shift invoca 2, temporário explode ao sumir
     HealthCost, BleedDamage, BleedDuration, DrainHeal, SummonDuration, SummonCount, SummonDamage,
     FreeCastBelowHalf, DrainSpreadBleed, UltBleedHeal, KillSummon, ShiftExtraSummon, SummonBurst,
-    UltRings }
+    UltRings,
+    CrackSlow, StoneSkin, BladeDamage }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).
