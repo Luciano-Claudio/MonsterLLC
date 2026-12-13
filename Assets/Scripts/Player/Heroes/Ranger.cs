@@ -501,7 +501,23 @@ public class Ranger : HeroController, ICloneHero
         if (slot == 0)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(ArrowReserve())));
+            if (isCrimson) // sangramento por pilha (100% do golpe por segundo)
+                lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(ArrowReserve() * RangerSpecRules.BleedPerSecondOfHit)));
             lines.Add(new SkillStatLine(UiStrings.SkillCount, TotalArrows().ToString()));
+        }
+        else if (slot == 1)
+        {
+            if (isCrimson) lines.Add(new SkillStatLine(UiStrings.SkillCount, RangerSpecRules.MaxOrbs.ToString())); // orbs no máximo
+            else if (isBeastmaster)
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillArea, RangerSpecRules.RoarRadius.ToString("0")));
+                lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(RangerSpecRules.RoarSeconds, comma)));
+            }
+        }
+        else if (slot == 2 && isBeastmaster)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, RangerSpecRules.Wolves(HeroController.Cards.Sum(CardAbility.None, CardStat.WolfCount)).ToString()));
+            lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(RangerSpecRules.WolfSeconds, comma)));
         }
         else if (slot == 2)
         {
