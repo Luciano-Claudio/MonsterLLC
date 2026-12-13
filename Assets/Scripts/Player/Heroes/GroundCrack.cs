@@ -158,6 +158,25 @@ public class GroundCrack : MonoBehaviour
         col.gameObject.AddComponent<GroundCrackHitRelay>().Owner = this;
     }
 
+    // Terremoto (tank, 2026-12-12): quem está dentro da fenda anda mais devagar (boss/mini boss: menos). A lentidão é
+    // reaplicada todo frame com duração curta (ApplyExternalSlow decai sozinha ao sair).
+    private float slowCommon, slowBoss;
+    private readonly List<EnemyController> slowSnapshot = new List<EnemyController>();
+    public void SetSlow(float commonFraction, float bossFraction) { slowCommon = commonFraction; slowBoss = bossFraction; }
+
+    private void ApplySlow()
+    {
+        if (slowCommon <= 0f && slowBoss <= 0f) return;
+        slowSnapshot.Clear();
+        slowSnapshot.AddRange(overlapCount.Keys);
+        foreach (var enemy in slowSnapshot)
+        {
+            if (enemy == null || enemy.IsDead) continue;
+            float f = enemy.IsBoss || enemy.IsMiniBoss ? slowBoss : slowCommon;
+            if (f > 0f) enemy.ApplyExternalSlow(1f - f, 0.2f);
+        }
+    }
+
     public void HandleTriggerEnter(Collider2D other)
     {
         var enemy = other.GetComponent<EnemyController>();
@@ -191,6 +210,7 @@ public class GroundCrack : MonoBehaviour
         // projeto já tem este gate (RogueBomb, GroundFireHazard, GroundTargetHazard etc.) — este
         // aqui tinha ficado de fora.
         if (!GameplayGate.IsActive) return;
+        ApplySlow();
 
         tickElapsed += Time.deltaTime;
         if (tickElapsed < tickInterval) return;

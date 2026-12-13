@@ -36,7 +36,7 @@ public class Barbarian : HeroController, ICloneHero
     public const string SpecBloodlust = "barbarian_bloodlust";
     [SerializeField] private float bloodlustBleedPercentOfHit = 50f; // 🔢
     [SerializeField] private float bloodlustBleedDuration = 3f; // 🔢
-    private bool bloodlust;
+    private bool blades;
     private float ultimateBleedDamagePerSecond;
     [SerializeField] private float groundCrackShiftBonusPercent = 0f; // #27 "Fenda Enfurecida" — dano do Ground Crack +% enquanto o Shift estiver ativo
     [SerializeField] private float groundCrackHpLostBonusPerStep = 0f; // #28 "Fenda Selvagem" — dano do Ground Crack +X% por step de HP perdido (mesmos steps da passiva)
@@ -344,7 +344,7 @@ public class Barbarian : HeroController, ICloneHero
             if (enemy == null) { echoTrackedEnemies.RemoveAt(i); continue; }
             if (enemy.IsBeingKnockedBack) continue;
 
-            if (!bloodlust) SpawnGroundCrackAt(enemy.transform.position, GroundCrack.Direction.SE, ecoDoImpactoSizeMultiplier, permanent: false);
+            if (!blades) SpawnGroundCrackAt(enemy.transform.position, GroundCrack.Direction.SE, ecoDoImpactoSizeMultiplier, permanent: false);
             echoTrackedEnemies.RemoveAt(i);
         }
     }
@@ -415,7 +415,6 @@ public class Barbarian : HeroController, ICloneHero
         if (furiaDiagonalBonusPerExtraTarget > 0f && hitTargets.Count > 1)
             damage *= 1f + (hitTargets.Count - 1) * furiaDiagonalBonusPerExtraTarget / 100f;
 
-        float bloodlustBleedDps = bloodlust ? damage * bloodlustBleedPercentOfHit / 100f : 0f;
 
         float totalDamageDealt = 0f;
         foreach (var enemy in hitTargets)
@@ -424,16 +423,10 @@ public class Barbarian : HeroController, ICloneHero
             enemy.ApplyKnockback(aim, knockbackForce);
             totalDamageDealt += hit.damage;
 
-            if (bloodlustBleedDps > 0f)
-            {
-                var bleedTarget = enemy.GetComponent<StatusEffectController>();
-                if (bleedTarget != null) bleedTarget.ApplyStatusEffect(StatusEffectType.Bleeding, bloodlustBleedDuration, bloodlustBleedDps);
-            }
-
             // #26 "Sangramento Perfurante" — mesmo StatusEffectController/Bleeding que Ranger
             // já usa (ver RangerKnife.ApplyBleeding), reaplicar só reseta duração/dano, nunca
             // empilha 2 instâncias no mesmo monstro.
-            if (sangramentoPerfuranteDamagePerSecond > 0f)
+            if (sangramentoPerfuranteDamagePerSecond > 0f && !blades) // Lâminas Despertas: nenhum dano contínuo
             {
                 var statusEffects = enemy.GetComponent<StatusEffectController>();
                 if (statusEffects != null)
@@ -453,7 +446,7 @@ public class Barbarian : HeroController, ICloneHero
         if (self && secondaryAbilityRemaining > 0f && hitTargets.Count > 0)
             using (StatSource.Push(StatSource.Skill(1))) Heal(ShiftHealRules.Amount(EffectiveMaxHealth, hitTargets.Count));
 
-        if (groundCrackPrefab != null && !bloodlust) // etapa 4: Bloodlust não abre fenda
+        if (groundCrackPrefab != null && !blades) // etapa 4: Bloodlust não abre fenda
         {
             // Pedido do usuário (2026-11-11): o dano base do Ground Crack passa a ser SEMPRE
             // metade do dano do golpe que o gerou ("damage", já calculado acima com toda a
@@ -471,6 +464,13 @@ public class Barbarian : HeroController, ICloneHero
             // ANIMAÇÃO muda conforme a direção do golpe, não a posição de nascimento.
             SpawnGroundCrackAtWithDamage(origin, facingDirection, crackDamage, groundCrackPermanent);
             Sfx.Play(SoundId.BarbarianSlam); // sistema de som
+            // Terremoto (tank, 2026-12-12): o golpe que abre a fenda atordoa os monstros comuns atingidos.
+            foreach (var enemy in hitTargets)
+            {
+                if (enemy == null || enemy.IsDead || enemy.IsBoss || enemy.IsMiniBoss) continue;
+                var stun = enemy.GetComponent<StatusEffectController>();
+                if (stun != null) stun.ApplyStatusEffect(StatusEffectType.Stun, BarbarianSpecRules.StunSeconds, 0f);
+            }
         }
     }
 
@@ -507,17 +507,7 @@ public class Barbarian : HeroController, ICloneHero
     // dele, com metade do dano do golpe (a fatia do companheiro já está em `damage`). Sem som: 4 armas virariam ruído.
     public void ApplyCompanionHit(PetController pet, List<EnemyController> hits, float damage)
     {
-        if (bloodlust)
-        {
-            float dps = damage * bloodlustBleedPercentOfHit / 100f;
-            foreach (var enemy in hits)
-            {
-                if (enemy == null || enemy.IsDead) continue;
-                var status = enemy.GetComponent<StatusEffectController>();
-                if (status != null) status.ApplyStatusEffect(StatusEffectType.Bleeding, bloodlustBleedDuration, dps);
-            }
-            return;
-        }
+        if (blades) return; // Lâminas Despertas (2026-12-12): a espada só bate — sem sangramento
         if (groundCrackPrefab == null || pet == null) return;
         Vector2 f = pet.Facing;
         var dir = f.y >= 0f ? (f.x >= 0f ? GroundCrack.Direction.NE : GroundCrack.Direction.NW)
@@ -535,7 +525,7 @@ public class Barbarian : HeroController, ICloneHero
         var crack = crackObj.GetComponent<GroundCrack>();
         // "this" como dono — só o crack do golpe normal (não o do Eco do Impacto, ver
         // SpawnGroundCrackAt abaixo) acompanha Shift/HP perdido em tempo real.
-        if (crack != null) crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, GroundCrackAreaFactor(), this); // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
+        if (crack != null) { crack.Initialize(direction, sizeMultiplier, damagePerSecond, groundCrackTickInterval, GroundCrackAreaFactor(), this); SetCrackSlow(crack); } // alpha 0.2: cresce com o tamanho inteiro do herói (cartas + loja)
 
         if (permanent) activePermanentCracks.Add(new GroundCrackTracker { Instance = crackObj, OriginPosition = position, LeaveGraceRemaining = groundCrackDuration });
         else Destroy(crackObj, groundCrackDuration);
@@ -562,7 +552,7 @@ public class Barbarian : HeroController, ICloneHero
 
         var crackObj = Instantiate(groundCrackPrefab, position, Quaternion.identity, HeroController.HerosContainer);
         var crack = crackObj.GetComponent<GroundCrack>();
-        if (crack != null) crack.Initialize(direction, sizeOverride, groundCrackDamagePerSecond, groundCrackTickInterval);
+        if (crack != null) { crack.Initialize(direction, sizeOverride, groundCrackDamagePerSecond, groundCrackTickInterval); SetCrackSlow(crack); }
 
         if (permanent) activePermanentCracks.Add(new GroundCrackTracker { Instance = crackObj, OriginPosition = position, LeaveGraceRemaining = groundCrackDuration });
         else Destroy(crackObj, groundCrackDuration);
@@ -621,7 +611,7 @@ public class Barbarian : HeroController, ICloneHero
         // Catálogo de cartas: crítico por acerto de lâmina, no HeroDamage.Direct.
         float reserve = UltimateBladeDamage();
 
-        ultimateBleedDamagePerSecond = bloodlust ? reserve * bloodlustBleedPercentOfHit / 100f : 0f;
+        ultimateBleedDamagePerSecond = 0f; // rework 2026-12-12: Lâminas Despertas não sangra (Lâminas Trovejantes sem Bleeding)
 
         // #29 "Avatar da Destruição" — a cada 5 usos, o 5º vem com o dobro de dano e projéteis.
         bool isDoubledUse = self && ultimateEveryFifthUseDoubled && ultimateUseCount % 5 == 0;
@@ -663,7 +653,6 @@ public class Barbarian : HeroController, ICloneHero
             projectile.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
             if (ultimateExplosionRadius > 0f) projectile.SetExplosion(ultimateExplosionRadius, ultimateExplosionDamagePercent);
             if (ultimateHealPercentPerHit > 0f && CloneSource.Current == null) projectile.SetHealOnHit(ultimateHealPercentPerHit);
-            if (bloodlust && ultimateBleedDamagePerSecond > 0f) projectile.SetBleed(ultimateBleedDamagePerSecond, bloodlustBleedDuration);
             if (ultimateGroundCrackTrailChance > 0f && groundCrackPrefab != null)
                 projectile.SetGroundCrackTrail(groundCrackPrefab, ultimateGroundCrackTrailChance / 100f, groundCrackDamagePerSecond, groundCrackTickInterval, groundCrackDuration);
             if (ultimateFragmentOnHit && ultimateFragmentMaxDepth > 0)
@@ -725,15 +714,28 @@ public class Barbarian : HeroController, ICloneHero
     protected override string DamageImmunitySource => StatSource.Perk; // Fúria Final (perk antigo)
 
     // #21 "Fúria Protetora" — dano recebido -%, só durante o Shift.
+    // Terremoto (tank, 2026-12-12): couraça permanente (-30% + Pele de Pedra), somada à Fúria Protetora.
     protected override float GetConditionalDamageReductionPercent() =>
-        secondaryAbilityRemaining > 0f ? shiftDamageReductionPercent : 0f;
+        (secondaryAbilityRemaining > 0f ? shiftDamageReductionPercent : 0f) + TankReductionPercent;
+    private float TankReductionPercent => IsTank
+        ? BarbarianSpecRules.TankDamageReductionPercent + BarbarianSpecRules.StoneSkinPercent(Cards.Sum(CardAbility.None, CardStat.StoneSkin))
+        : 0f;
+    private bool IsTank => specApplied && !blades;
+    private bool specApplied;
+
+    // Lentidão da Rachadura (comum / boss) com a carta Fenda Pesada.
+    private void SetCrackSlow(GroundCrack crack)
+    {
+        float cards = Cards.Sum(CardAbility.None, CardStat.CrackSlow);
+        crack.SetSlow(BarbarianSpecRules.SlowFraction(cards, false), BarbarianSpecRules.SlowFraction(cards, true));
+    }
 
     // #27 "Vontade Inquebrável" — HP máximo temporário +%, só durante o Shift. Composto na
     // própria EffectiveMaxHealth (HeroController) — reverte sozinho quando o Shift acaba, sem
     // precisar de nenhum clamp manual aqui (Heal()/TakeDamage() já clampam em EffectiveMaxHealth
     // todo frame, então o HP atual nunca fica "acima do máximo" por mais de 1 frame).
     protected override float GetConditionalMaxHealthBonusPercent() =>
-        secondaryAbilityRemaining > 0f ? shiftMaxHealthBonusPercent : 0f;
+        (secondaryAbilityRemaining > 0f ? shiftMaxHealthBonusPercent : 0f) + (IsTank ? BarbarianSpecRules.TankMaxHealthBonusPercent : 0f);
 
     // ShiftDamageMultiplier existe desde o R9 (par simétrico de Primary/UltimateDamageMultiplier)
     // mas nunca tinha sido lido em lugar nenhum — gap real encontrado agora, ao ligar os perks
@@ -837,7 +839,7 @@ public class Barbarian : HeroController, ICloneHero
         if (slot == 0)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage())));
-            if (!bloodlust) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
+            if (!blades) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
         }
         else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(FuryDuration(), comma)));
         else if (slot == 2)
@@ -850,7 +852,8 @@ public class Barbarian : HeroController, ICloneHero
 
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
-        bloodlust = spec != null && spec.id == SpecBloodlust;
+        blades = spec != null && spec.id == BarbarianSpecRules.BladesId;
+        specApplied = spec != null;
     }
 
     private void RecomputeEsquerda()
