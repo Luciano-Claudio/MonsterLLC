@@ -25,9 +25,30 @@ public class CompanionSummoner : MonoBehaviour
     {
         if (!GameplayGate.IsActive || hero == null || !HeroCards.RunOpeningDone || HealthSystem.IsDead(hero.stats.health)) return;
         weapons.RemoveAll(w => w == null);
-        int want = CompanionRules.WeaponCount(HeroController.Cards.Level(CardAbility.None, CardStat.AwakenedWeapon));
+        int level = HeroController.Cards.Level(CardAbility.None, CardStat.AwakenedWeapon);
+        // Lâminas Despertas (rework 2026-12-12): começa com 1 espada, até 5; no Terremoto, nenhuma.
+        int want = hero is Barbarian barb ? BarbarianSpecRules.BladeCount(barb.IsBlades, level) : CompanionRules.WeaponCount(level);
         while (weaponPrefab != null && weapons.Count < want) weapons.Add(Spawn(weaponPrefab));
+        while (weapons.Count > want)
+        {
+            var extra = weapons[weapons.Count - 1];
+            weapons.RemoveAt(weapons.Count - 1);
+            if (extra != null) { extra.HitLanded -= OnCompanionHit; extra.Disappear(); }
+        }
+        TuneBlades();
         UpdateClone();
+    }
+
+    // Dano (Lâminas Afiadas) e velocidade (Fúria) das espadas: reaplica só quando muda ou nasce espada nova.
+    private float lastBladeSpeed = -1f, lastBladeDamage = -1f;
+    private int lastBladeCount = -1;
+    private void TuneBlades()
+    {
+        if (!(hero is Barbarian barb)) return;
+        float speed = barb.BladeActionSpeed, damage = barb.BladeDamageMultiplier;
+        if (speed == lastBladeSpeed && damage == lastBladeDamage && weapons.Count == lastBladeCount) return;
+        lastBladeSpeed = speed; lastBladeDamage = damage; lastBladeCount = weapons.Count;
+        foreach (var w in weapons) if (w != null) w.ApplyMultipliers(Mathf.Abs(w.transform.localScale.x), speed, 1f, damage);
     }
 
     // Clone: a cada CloneCooldown(nível) s de jogo, 1 clone por CloneDuration(nível) s. Nasce com a forma atual do herói

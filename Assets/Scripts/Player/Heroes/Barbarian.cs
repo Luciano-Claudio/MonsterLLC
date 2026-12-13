@@ -721,6 +721,10 @@ public class Barbarian : HeroController, ICloneHero
         ? BarbarianSpecRules.TankDamageReductionPercent + BarbarianSpecRules.StoneSkinPercent(Cards.Sum(CardAbility.None, CardStat.StoneSkin))
         : 0f;
     private bool IsTank => specApplied && !blades;
+    // Lâminas Despertas (DPS): espadas mais rápidas na Fúria e mais fortes com Lâminas Afiadas (CompanionSummoner aplica).
+    public bool IsBlades => blades;
+    public float BladeActionSpeed => blades && secondaryAbilityRemaining > 0f ? BarbarianSpecRules.FuryBladeSpeed : 1f;
+    public float BladeDamageMultiplier => BarbarianSpecRules.BladeDamage(Cards.Sum(CardAbility.None, CardStat.BladeDamage));
     private bool specApplied;
 
     // Lentidão da Rachadura (comum / boss) com a carta Fenda Pesada.

@@ -71,6 +71,6 @@ public class PetHitRulesTests
     {
         Assert.AreEqual(100f, PetHitRules.HitDamage(100f, 1f, 1f), 0.001f);
         Assert.AreEqual(100f, PetHitRules.HitDamage(100f, CompanionRules.CloneShare, 1f, 1f), 0.001f);
-        Assert.AreEqual(40f, PetHitRules.HitDamage(100f, CompanionRules.WeaponShare, 1f, 1f), 0.001f);
+        Assert.AreEqual(60f, PetHitRules.HitDamage(100f, CompanionRules.WeaponShare, 1f, 1f), 0.001f); // Lâminas Despertas (2026-12-12): 60%
     }
 }

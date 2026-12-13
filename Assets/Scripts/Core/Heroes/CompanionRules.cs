@@ -5,7 +5,7 @@ using UnityEngine;
 // Os 2 usam o PetController (IA de pet), sem as cartas de pet.
 public static class CompanionRules
 {
-    public const float WeaponShare = 0.4f;
+    public const float WeaponShare = BarbarianSpecRules.BladeShare; // 60% desde o rework (2026-12-12)
     public const int MaxWeapons = 4;
     public const float CloneShare = 1f;
     public const float CloneAlpha = 0.6f;
