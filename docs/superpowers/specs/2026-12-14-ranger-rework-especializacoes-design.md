@@ -66,7 +66,8 @@ das duas identidades novas); Ultimate do Beastmaster continuar Knife Spin (o usu
     Ranger pisca "Heal".
   - Sem nenhum monstro sangrando: a Sangria não gasta a recarga.
 - **Ultimate:** Knife Spin, igual a hoje (por clone). As facas aplicam o sangramento novo (somam pilhas).
-- **Etiquetas:** `Dot | Projectile | UltProjectile` (como hoje).
+- **Etiquetas:** `Dot | Projectile | UltProjectile` (hoje é só `Projectile | UltProjectile`; o `Dot` entra para
+  o Crimson receber as cartas gerais de DoT).
 
 ## Beastmaster — "comandante"
 
@@ -75,10 +76,11 @@ das duas identidades novas); Ultimate do Beastmaster continuar Knife Spin (o usu
   viva por vez: a flecha nova troca a marca.
 - **Shift — Rugido** (substitui a Camuflagem): o Ranger toca o **assobio** (`summonpet`, som `RangerSummon`).
   - O urso **provoca os monstros comuns** num raio de **5** 🔢 por **4 s** 🔢 (registrado em `HeroDecoys` como
-    `commonsOnly`) e recebe **-50%** 🔢 de dano enquanto isso.
+    `commonsOnly`). Pets não têm vida (o urso nunca toma dano), então a provocação é só ganho; o -50% de dano
+    proposto antes caiu (2026-12-14, achado ao planejar).
   - Visual: fantasmas do sprite saindo do urso, clarão **laranja** pequeno no chão e o urso em tom âmbar enquanto
     a provocação dura.
-  - Urso morto ou ainda não chamado: o assobio **chama o urso na hora** (e a provocação começa quando ele chega).
+  - Urso ainda não chamado (começo da run): o assobio **chama o urso na hora** (e a provocação começa quando ele chega).
   - Recarga **10 s** 🔢.
 - **Ultimate — Matilha** (substitui o Knife Spin nesta spec): o mesmo assobio, "grande", pelo clone (como as
   outras Ultimates por clone; precedente: `clonePrefabFeral` do Druid e do Rogue no `CompanionSummoner`).
@@ -108,9 +110,9 @@ Valores redondos, por nível. Ícones provisórios, reaproveitando os ícones da
 
 ## Loja
 
-O Ranger ganha carta única, como os 3 heróis de referência: **Aljava** (`perm_ranger_arrows`): +1 flecha por
-nível, teto 5, nas 2 specs (mesmo molde de `perm_gunslinger_bullets`). Decisão minha, para a âncora "3/3/3/3" do
-balanceamento valer também para o Ranger.
+O Ranger **já tem** carta única: o **Multishot** (`perm_multishot`, +1 flecha por nível, teto 5), que só existe no
+catálogo dele — mesmo molde de `perm_gunslinger_bullets`. A "Aljava" proposta antes caiu (2026-12-14, achado ao
+planejar): a âncora "3/3/3/3" do Ranger usa o Multishot.
 
 ## O que sai
 
