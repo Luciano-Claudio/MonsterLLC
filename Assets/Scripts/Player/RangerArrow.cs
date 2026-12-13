@@ -59,6 +59,10 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
     private SpriteRenderer spriteRenderer;
     private static readonly Color CrimsonTrailColor = new Color(0.9f, 0.1f, 0.15f, 0.9f);
 
+    // Beastmaster: a flecha marca o monstro que acertar (o urso e os lobos vão nele). 0 = não marca.
+    private float markMultiplier;
+    public void SetMark(float damageMultiplier) => markMultiplier = damageMultiplier;
+
     public void SetCrimson(int bleedStacks)
     {
         crimsonStacks = Mathf.Max(1, bleedStacks);
@@ -86,7 +90,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         launchKnockback = 0f; launchBleedChance = 0f; launchBleedPerSecond = 0f; launchBleedDuration = 0f; launchLifetime = 0f;
         if (volley != null && !ReferenceEquals(homingTarget, null)) volley.Unclaim(homingTarget.GetInstanceID());
         isChild = false; ignoreTarget = null; homingTarget = null; volley = null;
-        crimsonStacks = 0; crimsonHitsLeft = 0;
+        crimsonStacks = 0; crimsonHitsLeft = 0; markMultiplier = 0f;
         if (spriteRenderer != null) spriteRenderer.color = Color.white;
     }
 
@@ -179,6 +183,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         float distanceFraction = lifetime > 0f ? Mathf.Clamp01(timer / lifetime) : 0f;
         float effectiveReserve = damageReserve * (1f + distanceDamageBonusPercent / 100f * distanceFraction);
         float volleyFactor = VolleyFactor(enemy); // boss/mini boss: só a 1ª flecha da rajada é cheia
+        if (markMultiplier > 0f) RangerMark.Set(enemy, RangerSpecRules.MarkSeconds, markMultiplier);
 
         if (crimsonStacks > 0)
         {
@@ -241,6 +246,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         child.Launch(dir, reserve, speed / ProjectileCards.SpeedFactor, launchLifetime, launchKnockback, 0f,
             launchBleedChance, launchBleedPerSecond, launchBleedDuration);
         if (crimsonStacks > 0) child.SetCrimson(crimsonStacks); // filha da flecha carmesim também acumula
+        child.SetMark(markMultiplier);
         child.SetVolley(volley); // filha conta na mesma rajada
     }
 

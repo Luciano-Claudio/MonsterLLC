@@ -64,6 +64,15 @@ public class Ranger : HeroController, ICloneHero
     private int sangriaFrame;
     private readonly List<EnemyController> sangriaTargets = new();
 
+    // Rugido (Beastmaster): o assobio do Shift (mesmo clipe summonpet) faz o urso provocar os comuns num raio por
+    // alguns segundos (isca HeroDecoys commonsOnly — boss e mini boss não caem). Sem urso, o assobio chama um.
+    private bool whistleForShift;
+    private PetController roarBear;
+    private Transform roarDecoy;
+    private SpriteRenderer roarBearRenderer;
+    private Color roarBearColor = Color.white;
+    private float roarRemaining;
+
     // #26 "Postura de Combate" + #30 "Imortal em Combate" — dano recebido -%, só enquanto o
     // Shift estiver ativo (os 2 somam, igual o padrão shiftDamageReductionPercent do
     // Barbarian). #30 exige #25 comprado (PerkDefinitionSO.prerequisitePerkId, checado em
@@ -194,6 +203,8 @@ public class Ranger : HeroController, ICloneHero
     {
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
+        EndRoar(); // estáticos (domain reload OFF): isca e marca não sobram pra próxima run
+        RangerMark.Clear();
     }
 
     protected override void Update()
@@ -211,6 +222,7 @@ public class Ranger : HeroController, ICloneHero
                 Debug.LogWarning("[Ranger] Animation Event de fim de ataque nunca chegou — forçando fim (verifique o Animator Controller).");
                 isAttacking = false;
                 isAttackResolving = false;
+                EndWhistleShift();
             }
         }
 
@@ -251,6 +263,8 @@ public class Ranger : HeroController, ICloneHero
                 predatorRegenAccumulator = 0f;
             }
         }
+
+        TickRoar(Time.deltaTime);
 
         // Sangria: solta o Shift 1 quadro depois (a base vê a transição e arma a recarga).
         if (sangriaEndPending && Time.frameCount > sangriaFrame)
@@ -318,6 +332,7 @@ public class Ranger : HeroController, ICloneHero
                 distanceDamageBonusPercent, arrowBleedChancePercent, arrowBleedPerSecond, arrowBleedDuration,
                 boomerangArrowEnabled, infinitePierceEnabled);
             if (crimsonStacks > 0) arrow.SetCrimson(crimsonStacks);
+            if (isBeastmaster) arrow.SetMark(MarkMultiplier);
             arrow.SetVolley(volley);
         }
     }
@@ -329,6 +344,9 @@ public class Ranger : HeroController, ICloneHero
             * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
             * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage)
             * (isCrimson ? RangerSpecRules.CrimsonHitShare : 1f);
+
+    // Beastmaster: dano do urso/lobos no marcado (+50% + Presa Marcada).
+    private static float MarkMultiplier => RangerSpecRules.MarkMultiplier(HeroController.Cards.Sum(CardAbility.None, CardStat.MarkDamage));
 
     // Crimson Arrow: pilhas do sangramento (5 + Hemorragia).
     private int CrimsonStacks => RangerSpecRules.BleedStacks(HeroController.Cards.Sum(CardAbility.None, CardStat.BleedStacks));
@@ -511,17 +529,96 @@ public class Ranger : HeroController, ICloneHero
     protected override bool AutoPlayWantsShift()
     {
         if (isCrimson) return AutoPlayRules.RangerWantsSangria(CollectBleedingOnScreen(sangriaTargets), HealthFraction);
-        return false; // Rugido: Task 4
+        if (isBeastmaster) return AutoPlayRules.RangerWantsRoar(autoScan.CloseCount, LivingBear() != null);
+        return false;
     }
 
-    // Recarga base por spec: Sangria 8 s.
+    // Recarga base por spec: Sangria 8 s, Rugido 10 s.
     protected override float ShiftBaseFactor =>
-        isCrimson ? RangerSpecRules.SangriaCooldown / SecondaryAbilityBaseSeconds : 1f;
+        isCrimson ? RangerSpecRules.SangriaCooldown / SecondaryAbilityBaseSeconds
+        : isBeastmaster ? RangerSpecRules.RoarCooldown / SecondaryAbilityBaseSeconds : 1f;
+
+    // Rugido: o Shift dura o assobio (fecha no AnimationSummonPetEndEvent); Prisão ou evento perdido encerram pela base.
+    protected override bool SecondaryEndsByAnimation => whistleForShift;
+    protected override float SecondaryAbilityMaxTrip => maxActionDuration;
+    protected override void InterruptSecondaryAbility(bool byTrap)
+    {
+        isAttacking = false;
+        EndWhistleShift();
+        if (animator != null) animator.ResetTrigger("SummonPetTrigger");
+    }
+
+    // Fantasmas no herói enquanto o urso provoca.
+    public override bool ShiftFxActive => roarRemaining > 0f;
 
     protected override void UseSecondaryAbility()
     {
         if (isCrimson) { Sangria(); return; }
-        isUsingSecondaryAbility = false; // Rugido: Task 4
+        if (isBeastmaster) { Whistle(); return; }
+        isUsingSecondaryAbility = false;
+    }
+
+    // Rugido: o mesmo assobio de chamar o urso (summonpet). O efeito sai no AnimationSummonPetEvent.
+    private void Whistle()
+    {
+        isAttacking = true;
+        actionElapsed = 0f;
+        whistleForShift = true;
+        Sfx.Play(SoundId.RangerSummon);
+        AnimatorTrigger("SummonPetTrigger");
+    }
+
+    private void EndWhistleShift()
+    {
+        if (!whistleForShift) return;
+        whistleForShift = false;
+        isUsingSecondaryAbility = false; // arma a recarga no próximo Update() da base
+    }
+
+    private PetController LivingBear()
+    {
+        if (petSummoner == null) return null;
+        foreach (var pet in petSummoner.Pets) if (pet != null) return pet;
+        return null;
+    }
+
+    private void StartRoar()
+    {
+        var bear = LivingBear();
+        if (bear == null && petSummoner != null)
+            bear = petSummoner.SpawnOne(transform, PetSize, PetActionSpeed, PetDamage, PetCooldown, petChaseRadiusMultiplier);
+        if (bear == null) return;
+        if (roarBear != bear) EndRoar();
+        roarBear = bear;
+        roarDecoy = bear.transform;
+        HeroDecoys.Register(roarDecoy, commonsOnly: true, radius: RangerSpecRules.RoarRadius);
+        if (roarBearRenderer == null)
+        {
+            roarBearRenderer = bear.GetComponentInChildren<SpriteRenderer>();
+            if (roarBearRenderer != null) roarBearColor = roarBearRenderer.color;
+        }
+        if (roarBearRenderer != null) roarBearRenderer.color = RangerMark.Amber;
+        roarRemaining = RangerSpecRules.RoarSeconds;
+        LightFlashPool.Flash(bear.transform.position, LightFlashPool.Fire, 2f, 0.6f, 0.3f);
+        HeroActionFx.Cloud(bear.transform.position);
+    }
+
+    private void TickRoar(float dt)
+    {
+        if (roarRemaining <= 0f) return;
+        roarRemaining -= dt;
+        if (roarRemaining <= 0f || roarBear == null) EndRoar();
+    }
+
+    // Fim do Rugido (tempo, troca de spec, morte): o urso deixa de ser isca e volta à cor dele.
+    private void EndRoar()
+    {
+        roarRemaining = 0f;
+        if (!ReferenceEquals(roarDecoy, null)) HeroDecoys.Unregister(roarDecoy);
+        if (roarBearRenderer != null) roarBearRenderer.color = roarBearColor;
+        roarBear = null;
+        roarDecoy = null;
+        roarBearRenderer = null;
     }
 
     // Sangria (Crimson Arrow): sem animação. Estoura o sangramento de todo monstro na tela (o dano que ainda ia causar
@@ -609,11 +706,14 @@ public class Ranger : HeroController, ICloneHero
     private float GetShiftDamageDealtMultiplier() =>
         isUsingSecondaryAbility ? (1f + shiftDamageDealtBonusPercent / 100f) * HeroController.Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
 
-    // Morte: Sangria pendente não fica presa.
+    // Morte: Sangria pendente não fica presa; Rugido e marca acabam.
     protected override void OnHeroDeath()
     {
         base.OnHeroDeath();
         sangriaEndPending = false;
+        whistleForShift = false;
+        EndRoar();
+        RangerMark.Clear();
     }
 
     // Tabela compartilhada pelos 2 capstones de dano (Disparo Supremo/Lâmina Suprema) — mesmo
@@ -650,6 +750,8 @@ public class Ranger : HeroController, ICloneHero
         if (spec == null) return;
         isCrimson = spec.id == SpecCrimsonArrow;
         isBeastmaster = spec.id == SpecBeastmaster;
+        if (!isBeastmaster) { EndRoar(); RangerMark.Clear(); }
+        SetSecondaryCooldownMultiplier(1f); // recarga do Shift da spec (ShiftBaseFactor)
         arrowBleedChancePercent = isCrimson ? 100f : 0f;
         if (petSummoner != null) petSummoner.HasPet = spec.id == SpecBeastmaster;
     }
@@ -676,6 +778,7 @@ public class Ranger : HeroController, ICloneHero
     // Animation Event, no meio do clipe summonpet — 1 urso por invocação.
     public void AnimationSummonPetEvent()
     {
+        if (whistleForShift) { StartRoar(); return; }
         if (petSummoner == null) return;
         petSummoner.SpawnOne(transform, PetSize, PetActionSpeed,
             PetDamage, PetCooldown, petChaseRadiusMultiplier);
@@ -701,6 +804,7 @@ public class Ranger : HeroController, ICloneHero
     public void AnimationSummonPetEndEvent()
     {
         isAttacking = false;
+        EndWhistleShift();
     }
 
     private void RecomputeEsquerda()
