@@ -106,6 +106,24 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Mage Phoenix Pact (rework 2026-12-14): golpe = a chama; ult = o summonpet do Mage (já tem 4 direções) e o evento de
+    // invocar vira AnimationCloneUltimateEvent (Mage.CloneUltimate solta a Revoada). Prefab copiado do Clone_Mage.
+    [MenuItem("Tools/Cards/Build Mage Phoenix Pact Clone")]
+    public static void BuildMagePhoenixPact()
+    {
+        var ctrl = Build(Load("Assets/Animation/Heros/Mage/Mage.controller"), "Clone_MagePhoenixPact", "idle_", "walk_", "attack_continuous_",
+            "AnimationFireStartEvent", "summonpet_", "AnimationSummonPetEvent");
+        const string src = "Assets/Prefabs/Heros/Clones/Clone_Mage.prefab", dst = "Assets/Prefabs/Heros/Clones/Clone_MagePhoenixPact.prefab";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(dst) == null) AssetDatabase.CopyAsset(src, dst);
+        var clone = PrefabUtility.LoadPrefabContents(dst);
+        clone.name = "Clone_MagePhoenixPact";
+        var anim = clone.GetComponentInChildren<Animator>();
+        if (anim != null) anim.runtimeAnimatorController = ctrl;
+        PrefabUtility.SaveAsPrefabAsset(clone, dst);
+        PrefabUtility.UnloadPrefabContents(clone);
+        AssetDatabase.SaveAssets();
+    }
+
     private static RuntimeAnimatorController Load(string path) => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(path);
 
     public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent,

@@ -317,6 +317,8 @@ MonoBehaviour:
   secondaryAbilityMaxRange: 10
   teleportProjectileSpeed: 12
   explosionVfxPrefab: {fileID: 6786410721349041609, guid: 08158e7cee09f9548b8f1513a0eacf40, type: 3}
+  phoenixShiftIcon: {fileID: 0}
+  phoenixUltIcon: {fileID: 0}
   petSummoner: {fileID: 243817099241737393}
   petSizeMultiplier: 1
   petActionSpeedMultiplier: 1
@@ -407,7 +409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompanionSummoner
   weaponPrefab: {fileID: 0}
   clonePrefab: {fileID: 7600000000000001, guid: 757bab81ee152644da4cfad30dd7c362, type: 3}
-  clonePrefabFeral: {fileID: 0}
+  clonePrefabFeral: {fileID: 7600000000000001, guid: 1406b7a7d47776249b381c613af107e7, type: 3}
   spawnDistance: 1.2
 --- !u!1 &4817782963491996284
 GameObject:

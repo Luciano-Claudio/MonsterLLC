@@ -71,6 +71,10 @@ public class Mage : HeroController, ICloneHero
     [SerializeField] private float teleportProjectileSpeed = 12f; // 🔢 ajustável — velocidade do trajeto visual
     // Rework do Mage (2026-12-14): explosão da bola de fogo só visual (Vfx_MageExplosion) — Combustão e Renascer/Revoada.
     [SerializeField] private GameObject explosionVfxPrefab;
+    // Ícones do Shift (Renascer) e da Ultimate (Revoada) no HUD quando o Mage é Phoenix Pact (null = padrão).
+    [SerializeField] private Sprite phoenixShiftIcon;
+    [SerializeField] private Sprite phoenixUltIcon;
+    private int shownIconSpec = -1;
     // Nome diferente do "spriteRenderer" privado do HeroController de propósito — Unity não
     // aceita 2 campos com o mesmo nome numa cadeia de herança, mesmo sendo private em
     // classes diferentes ("The same field name is serialized multiple times").
@@ -213,6 +217,19 @@ public class Mage : HeroController, ICloneHero
         base.OnEnable();
         GameEvents.OnDayStart += RequestPetCheck;
         GameEvents.OnEnemyDiedWithDot += OnEnemyDiedWithDot;
+        GameEvents.OnHeroSpawned += ResetHudIcons;
+    }
+
+    // O HUD volta aos ícones padrão a cada herói novo; o Mage reaplica os do Pacto no próximo Update.
+    private void ResetHudIcons(Transform hero) => shownIconSpec = -1;
+
+    private void UpdateHudIcons()
+    {
+        int want = pact ? 1 : 0;
+        if (want == shownIconSpec) return;
+        shownIconSpec = want;
+        GameEvents.ActionIconOverrideChanged(1, pact ? phoenixShiftIcon : null);
+        GameEvents.ActionIconOverrideChanged(2, pact ? phoenixUltIcon : null);
     }
 
     // Brasas: monstro que morre queimando (Immolation) solta 1 chama orbitando.
@@ -227,6 +244,7 @@ public class Mage : HeroController, ICloneHero
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
         GameEvents.OnEnemyDiedWithDot -= OnEnemyDiedWithDot;
+        GameEvents.OnHeroSpawned -= ResetHudIcons;
         RevealPhoenixes();
     }
 
@@ -235,6 +253,7 @@ public class Mage : HeroController, ICloneHero
         if (!GameplayGate.IsActive) return;
 
         base.Update();
+        UpdateHudIcons();
 
         // Gira o pivot todo frame acompanhando a mira em tempo real. D9.1: no primário a mira
         // continua livre (CanAimDuringPrimaryAttack), então o fogo gira com o mouse durante a
@@ -330,6 +349,7 @@ public class Mage : HeroController, ICloneHero
 
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
     {
+        if (s.Feral) { SummonFlock(clone.transform.position); return; } // Phoenix Pact: Revoada
         Vector2 aim = target != null ? ((Vector2)(target.transform.position - clone.transform.position)).normalized : clone.Facing;
         if (aim == Vector2.zero) return;
         Sfx.Play(SoundId.MageFireballCast);
@@ -938,6 +958,23 @@ public class Mage : HeroController, ICloneHero
         hiddenPhoenixes.Clear();
     }
 
+    // Rework do Mage (2026-12-14) — Revoada (Ultimate do Pacto, pelo clone): clarão Fire grande e Flock(n) Fênix
+    // temporárias em círculo em volta do clone, cada uma com a explosão no meio do Summon. Duram FlockSeconds.
+    public bool IsPhoenixPact => pact;
+    private void SummonFlock(Vector2 at)
+    {
+        LightFlashPool.Flash(at, LightFlashPool.Fire, 4f, 1f, 0.4f);
+        Sfx.Play(SoundId.PetPhoenixSummon);
+        if (petSummoner == null || petSummoner.PetPrefab == null) return;
+        int n = MageSpecRules.Flock(HeroController.Cards.Sum(CardAbility.None, CardStat.FlockCount));
+        for (int i = 0; i < n; i++)
+        {
+            var pet = petSummoner.SpawnTemporary(petSummoner.PetPrefab, transform, MageSpecRules.RingPoint(at, i, n, MageSpecRules.RebirthRing),
+                PetSize, PetActionSpeed, PetDamage, PetCooldown, petChaseRadiusMultiplier, MageSpecRules.FlockSeconds, n);
+            if (pet != null) StartCoroutine(RebirthBlast(pet));
+        }
+    }
+
     private float PhoenixBlastDamage() => stats.damage * HeroController.CentralDamageMultiplier * PetDamage * MageSpecRules.RebirthShare;
 
     // Explosão no meio do clipe Summon da Fênix (lido 1 quadro depois do Play; sem Summon, 0,25 s).
@@ -1201,6 +1238,7 @@ public class Mage : HeroController, ICloneHero
         immolation = spec != null && spec.id == SpecImmolation;
         pact = spec != null && spec.id == SpecPhoenixPact;
         if (!immolation && embers != null) embers.Clear();
+        if (!pact && petSummoner != null) petSummoner.ClearTemporaries();
         RevealPhoenixes();
         if (petSummoner != null) petSummoner.HasPet = spec != null && spec.id == SpecPhoenixPact;
         OnCardsChanged(); // dano 250% e Ninho de Fênix valem já nas Fênix vivas

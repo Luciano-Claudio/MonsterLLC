@@ -60,7 +60,7 @@ public class CompanionSummoner : MonoBehaviour
         cloneTimer += Time.deltaTime;
         if (cloneTimer < cooldown) return;
         // Segunda variante: Druid urso (Feral) ou Rogue Bombardier — CloneSource.Feral guarda qual nasceu.
-        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster)) && clonePrefabFeral != null;
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact)) && clonePrefabFeral != null;
         var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return;
         cloneTimer = 0f;
@@ -77,7 +77,7 @@ public class CompanionSummoner : MonoBehaviour
     public bool SpawnUltimateClone(Vector2 position, Vector2 aim, EnemyController target)
     {
         if (hero == null) return false;
-        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster)) && clonePrefabFeral != null;
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact)) && clonePrefabFeral != null;
         var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return false;
         var obj = Instantiate(prefab, position, Quaternion.identity, HeroController.HerosContainer);

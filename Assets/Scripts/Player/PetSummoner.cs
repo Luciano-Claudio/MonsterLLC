@@ -48,6 +48,7 @@ public class PetSummoner : MonoBehaviour
         PackExtras = PackRules.ExtraPets(hasPack, since, petCount + HalfDamageExtras);
     }
     public int BasePetCount => petCount;
+    public GameObject PetPrefab => petPrefab; // Revoada do Mage (2026-12-14): Fênix temporárias do mesmo prefab
 
     public bool HasPet
     {
