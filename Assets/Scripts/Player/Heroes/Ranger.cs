@@ -648,7 +648,7 @@ public class Ranger : HeroController, ICloneHero
             ? pos + dir * (target - pos).magnitude : target;
     }
     protected override bool ShiftUsesAim => false; // Camuflagem não mira
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.RangerWantsCamouflage(HealthFraction, autoScan.CloseCount);
+    protected override bool AutoPlayWantsShift() => false; // provisório: Tasks 3/4 do rework ligam Sangria/Rugido
 
     protected override void UseSecondaryAbility()
     {

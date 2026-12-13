@@ -70,4 +70,11 @@ public static class JuiceRules
         var c = BaseColor(original, frozen);
         return enrage01 <= 0f ? c : c * Color.Lerp(Color.white, EnrageTintMax, Mathf.Clamp01(enrage01));
     }
+
+    // Rework do Ranger (2026-12-14): tinta de fora (marca âmbar do Beastmaster, pulso vermelho do Crimson) por cima.
+    public static Color BaseColor(Color original, bool frozen, float enrage01, Color? extra)
+    {
+        var c = BaseColor(original, frozen, enrage01);
+        return extra.HasValue ? c * extra.Value : c;
+    }
 }

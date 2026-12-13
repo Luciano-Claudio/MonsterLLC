@@ -263,7 +263,12 @@ public class StatusEffectController : MonoBehaviour
         return best;
     }
 
-    public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond)
+    public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond) =>
+        ApplyStatusEffect(type, duration, damagePerSecond, 1);
+
+    // Rework do Ranger (2026-12-14): DoT com pilha máxima própria (Crimson Arrow = 5 + Hemorragia). Vale o MAIOR entre a
+    // pilha própria e a das cartas gerais (Blight Crucible); o multiplicador de dano das cartas continua valendo.
+    public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond, int ownMaxStacks)
     {
         if (IsImmuneTo(type)) return;
         if (IsCrowdControl(type) && CrowdControlLimited != null && CrowdControlLimited())
@@ -273,11 +278,21 @@ public class StatusEffectController : MonoBehaviour
         }
 
         bool heroDot = UseHeroDotModifiers && DealsDamage(damagePerSecond);
-        int maxStacks = heroDot ? DotModifiers.MaxStacks : 1;
+        int maxStacks = heroDot ? System.Math.Max(ownMaxStacks, DotModifiers.MaxStacks) : 1;
         float finalDuration = heroDot ? duration * DotModifiers.DurationMultiplier : duration;
         float finalDps = heroDot ? damagePerSecond * DotModifiers.DamageMultiplier : damagePerSecond;
         DotStackRules.Apply(activeEffects, type, finalDuration, duration, finalDps, maxStacks, ref applyOrder, tickInterval);
         UpdateVisual();
+    }
+
+    // Rework do Ranger (2026-12-14) — Sangria: devolve o dano que o tipo ainda ia causar e acaba com ele. Quem chama
+    // aplica o dano (com a própria fonte no resumo da run).
+    public float Detonate(StatusEffectType type)
+    {
+        float damage = DotStackRules.RemainingDamage(activeEffects, type);
+        DotStackRules.RemoveType(activeEffects, type);
+        UpdateVisual();
+        return damage;
     }
 
     // Chamado pelo Update() do herói/monstro dono (mesmo local de sempre — já respeita

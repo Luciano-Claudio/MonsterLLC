@@ -48,10 +48,12 @@ public static class AutoPlayRules
     public static bool ShouldUseUltimate(int nearCount, bool bossNear) => bossNear || nearCount >= UltCrowdCount;
 
     public static bool BarbarianWantsFury(int near, bool bossNear) => bossNear || near >= 2; // 🔢 "sempre no cooldown"
-    // Camuflagem: apertado (vida < 40% e 3+ colados) OU vida crítica (< 15%, mesmo sozinho) pra se curar (pedido do usuário).
-    public static bool RangerWantsCamouflage(float healthFraction, int near) =>
-        (healthFraction < 0.4f && near >= 3) || healthFraction < RangerCriticalHealth; // 🔢
-    public const float RangerCriticalHealth = 0.15f; // 🔢
+    // Rework do Ranger (2026-12-14): Camuflagem saiu. Crimson estoura a Sangria com muitos sangrando ou ferido;
+    // Beastmaster assobia (Rugido) com gente perto, ou para chamar o urso que ainda não veio.
+    public static bool RangerWantsSangria(int bleeding, float healthFraction) =>
+        bleeding >= RangerSangriaCrowd || (healthFraction < 0.5f && bleeding >= 1); // 🔢
+    public const int RangerSangriaCrowd = 8; // 🔢
+    public static bool RangerWantsRoar(int near, bool bearAlive) => !bearAlive || near >= 3; // 🔢
 
     // Druid (2026-12-09) — cada forma tem a própria regra.
     public const float DruidFeralBaseRange = 3f;    // 🔢 alcance da garra (~2,9) no tamanho 1

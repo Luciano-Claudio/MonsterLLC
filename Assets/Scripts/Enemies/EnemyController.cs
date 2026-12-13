@@ -1546,13 +1546,17 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
 
     private bool IsFrozen => statusEffectController != null && statusEffectController.IsEffectActive(StatusEffectType.Ice);
 
-    private Color BaseSpriteColor() => JuiceRules.BaseColor(spriteOriginalColor, IsFrozen, enrageTint01);
+    private Color BaseSpriteColor() => JuiceRules.BaseColor(spriteOriginalColor, IsFrozen, enrageTint01, ExternalTint);
+
+    // Rework do Ranger (2026-12-14): tinta de fora por cima da cor do monstro — marca âmbar do Beastmaster, pulso
+    // vermelho do Crimson. Nulo = sem tinta. Volta sozinha no próximo UpdateIceTint.
+    public Color? ExternalTint { get; set; }
 
     private void UpdateIceTint()
     {
         if (spriteRenderer == null || damageFlashTimer > 0f) return;
         bool frozen = IsFrozen;
-        var target = JuiceRules.BaseColor(spriteOriginalColor, frozen, enrageTint01);
+        var target = JuiceRules.BaseColor(spriteOriginalColor, frozen, enrageTint01, ExternalTint);
         if (spriteRenderer.color != target) spriteRenderer.color = target;
         if (!frozen) { iceSparkleTimer = 0f; return; }
         iceSparkleTimer += Time.deltaTime;

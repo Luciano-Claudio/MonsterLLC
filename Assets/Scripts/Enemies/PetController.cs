@@ -406,6 +406,7 @@ public class PetController : MonoBehaviour
                 isBossOrMini = e.IsBoss || e.IsMiniBoss,
                 alive = !e.IsDead,
                 claimed = ClaimedByOtherPet(e),
+                marked = RangerMark.IsMarked(e), // Beastmaster (2026-12-14): a flecha marcou
             });
         }
         int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, HuntsOnScreen ? PetTargetRules.ScreenChase : chaseRadius, current);
@@ -524,7 +525,8 @@ public class PetController : MonoBehaviour
         foreach (var enemy in hitTargets)
         {
             if (enemy == null || enemy.IsDead) continue;
-            enemy.TakeDamage(finalDamage, isDirectPlayerHit: false); // dano de Pet, sem Game Feel (decisão do usuário: só o hit direto do jogador aciona)
+            // Beastmaster (2026-12-14): golpe mais forte no monstro marcado pela flecha (Presa Marcada).
+            enemy.TakeDamage(RangerMark.IsMarked(enemy) ? finalDamage * RangerMark.DamageMultiplier : finalDamage, isDirectPlayerHit: false); // dano de Pet, sem Game Feel (decisão do usuário: só o hit direto do jogador aciona)
             hits++;
             if (searing > 0f && enemy != null && !enemy.IsDead)
             {

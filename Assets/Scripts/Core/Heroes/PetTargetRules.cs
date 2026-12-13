@@ -14,6 +14,7 @@ public struct PetTargetCandidate
     public bool isBossOrMini;
     public bool alive;
     public bool claimed; // outro pet já está indo nele (2026-12-09: com 2+ pets, espalhar os alvos)
+    public bool marked;  // Beastmaster (2026-12-14): a flecha marcou — vai nele antes de tudo, até do boss
 }
 
 public enum PetLeash { Free, Return, Teleport }
@@ -46,6 +47,9 @@ public static class PetTargetRules
             if (d <= nearSq && c[i].health < weakHealth) { weakHealth = c[i].health; weakNear = i; }
             if (d < nearestDist) { nearestDist = d; nearest = i; }
         }
+
+        // Rework do Ranger (2026-12-14): marcado vivo no raio ganha de tudo (todos os pets podem ir nele).
+        for (int i = 0; i < c.Count; i++) if (c[i].marked && Valid(c[i], ownerPos, radiusSq)) return i;
 
         bool currentValid = currentIndex >= 0 && currentIndex < c.Count && Valid(c[currentIndex], ownerPos, radiusSq);
         bool currentFree = currentValid && (!c[currentIndex].claimed || c[currentIndex].isBossOrMini || nearest < 0);

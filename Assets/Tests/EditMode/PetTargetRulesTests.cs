@@ -154,4 +154,21 @@ public class PetTargetRulesTests
         Assert.IsTrue(PetTargetRules.YieldsTo(4f, 4f, 2, 1)); // empate: o de id menor fica
         Assert.IsFalse(PetTargetRules.YieldsTo(4f, 4f, 1, 2));
     }
+
+    // Rework do Ranger (2026-12-14): a flecha do Beastmaster marca; o pet vai no marcado antes de tudo.
+    [Test]
+    public void Marcado_no_raio_ganha_ate_do_boss()
+    {
+        var marked = C(5, 0); marked.marked = true;
+        var c = new List<PetTargetCandidate> { C(1, 0, boss: true), marked };
+        Assert.AreEqual(1, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
+
+    [Test]
+    public void Marcado_fora_do_raio_nao_conta()
+    {
+        var marked = C(9, 0); marked.marked = true;
+        var c = new List<PetTargetCandidate> { C(1, 0, boss: true), marked };
+        Assert.AreEqual(0, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
 }

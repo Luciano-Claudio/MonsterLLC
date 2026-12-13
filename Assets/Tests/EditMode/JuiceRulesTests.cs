@@ -79,4 +79,12 @@ public class JuiceRulesTests
         Assert.AreEqual(0.45f, max.g, 1e-4f);
         Assert.AreEqual(0.45f, max.b, 1e-4f);
     }
+
+    // Rework do Ranger (2026-12-14): marca âmbar / pulso vermelho por cima da cor do monstro.
+    [Test] public void Extra_tint_multiplies_on_top()
+    {
+        var amber = new Color(1f, 0.75f, 0.3f, 1f);
+        Assert.AreEqual(amber, JuiceRules.BaseColor(Color.white, false, 0f, amber));
+        Assert.AreEqual(Color.white, JuiceRules.BaseColor(Color.white, false, 0f, null));
+    }
 }

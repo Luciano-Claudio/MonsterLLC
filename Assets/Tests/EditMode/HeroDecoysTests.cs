@@ -81,4 +81,13 @@ public class HeroDecoysTests
         HeroDecoys.Clear();
         Assert.IsNull(HeroDecoys.PickNearest(Vector2.zero));
     }
+
+    // Rework do Ranger (2026-12-14): o Rugido do urso só puxa quem está no raio.
+    [Test]
+    public void Decoy_with_radius_ignores_far_monsters()
+    {
+        HeroDecoys.Register(a.transform, commonsOnly: true, radius: 5f); // a está em (5,0)
+        Assert.IsNull(HeroDecoys.PickNearest(new Vector2(11f, 0f)));      // a 6
+        Assert.AreEqual(a.transform, HeroDecoys.PickNearest(new Vector2(9f, 0f))); // a 4
+    }
 }

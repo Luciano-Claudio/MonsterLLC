@@ -54,6 +54,20 @@ public static class DotStackRules
         return stack;
     }
 
+    // Rework do Ranger (2026-12-14) — Sangria: o dano que as pilhas do tipo ainda iam causar (dps × tempo restante).
+    public static float RemainingDamage(List<StatusStack> stacks, StatusEffectType type)
+    {
+        float sum = 0f;
+        for (int i = 0; i < stacks.Count; i++)
+            if (stacks[i].type == type && stacks[i].remaining > 0f) sum += stacks[i].damagePerSecond * stacks[i].remaining;
+        return sum;
+    }
+
+    public static void RemoveType(List<StatusStack> stacks, StatusEffectType type)
+    {
+        for (int i = stacks.Count - 1; i >= 0; i--) if (stacks[i].type == type) stacks.RemoveAt(i);
+    }
+
     // Passa o tempo e remove as pilhas que acabaram (cada uma no seu tempo).
     public static void Advance(List<StatusStack> stacks, float deltaTime)
     {

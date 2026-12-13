@@ -55,18 +55,21 @@ public class AutoPlayRulesTests
         Assert.IsTrue(AutoPlayRules.BarbarianWantsFury(near: 0, bossNear: true));
     }
 
-    [Test] public void Ranger_camouflage_only_when_hurt_and_pressed()
+    // Rework do Ranger (2026-12-14): Camuflagem saiu. Crimson estoura com muitos sangrando (ou ferido);
+    // Beastmaster assobia com gente perto, ou para chamar o urso que ainda não veio.
+    [Test] public void Ranger_sangria_with_many_bleeding_or_hurt()
     {
-        Assert.IsTrue(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.3f, near: 3));
-        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.5f, near: 10), "HP alto: não se esconde");
-        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.2f, near: 2), "ninguém perto: não gasta");
+        Assert.IsTrue(AutoPlayRules.RangerWantsSangria(bleeding: 8, healthFraction: 1f));
+        Assert.IsTrue(AutoPlayRules.RangerWantsSangria(bleeding: 3, healthFraction: 0.4f));
+        Assert.IsFalse(AutoPlayRules.RangerWantsSangria(bleeding: 3, healthFraction: 0.9f));
+        Assert.IsFalse(AutoPlayRules.RangerWantsSangria(bleeding: 0, healthFraction: 0.1f));
     }
 
-    [Test] public void Ranger_camouflage_heals_when_critical_even_alone()
+    [Test] public void Ranger_roar_when_pressed_or_no_bear()
     {
-        // Pedido do usuário (2026-12-09): abaixo de 15% de vida se esconde pra se curar, mesmo sem monstro perto.
-        Assert.IsTrue(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.1f, near: 0));
-        Assert.IsFalse(AutoPlayRules.RangerWantsCamouflage(healthFraction: 0.15f, near: 0));
+        Assert.IsTrue(AutoPlayRules.RangerWantsRoar(near: 0, bearAlive: false));
+        Assert.IsTrue(AutoPlayRules.RangerWantsRoar(near: 3, bearAlive: true));
+        Assert.IsFalse(AutoPlayRules.RangerWantsRoar(near: 2, bearAlive: true));
     }
 
     [Test] public void Druid_owl_only_when_hurt_and_pressed()

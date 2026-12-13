@@ -76,4 +76,24 @@ public class DotStackRulesTests
         Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(1), 1e-4f);
         Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(5), 1e-4f);
     }
+
+    // Rework do Ranger (2026-12-14): Sangria estoura o que ainda faltava do sangramento.
+    [Test]
+    public void Remaining_damage_sums_only_the_type()
+    {
+        Apply(StatusEffectType.Bleeding, 2f, 10f, 5);
+        Apply(StatusEffectType.Bleeding, 1f, 5f, 5);
+        Apply(StatusEffectType.Fire, 3f, 100f, 1);
+        Assert.AreEqual(25f, DotStackRules.RemainingDamage(stacks, StatusEffectType.Bleeding), 1e-4f);
+        DotStackRules.RemoveType(stacks, StatusEffectType.Bleeding);
+        Assert.AreEqual(0, Count(StatusEffectType.Bleeding));
+        Assert.AreEqual(1, Count(StatusEffectType.Fire));
+    }
+
+    [Test]
+    public void Own_max_five_keeps_five_stacks()
+    {
+        for (int i = 0; i < 6; i++) Apply(StatusEffectType.Bleeding, 4f, 10f, 5);
+        Assert.AreEqual(5, Count(StatusEffectType.Bleeding));
+    }
 }
