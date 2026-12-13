@@ -49,7 +49,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     HealthCost, BleedDamage, BleedDuration, DrainHeal, SummonDuration, SummonCount, SummonDamage,
     FreeCastBelowHalf, DrainSpreadBleed, UltBleedHeal, KillSummon, ShiftExtraSummon, SummonBurst,
     UltRings,
-    CrackSlow, StoneSkin, BladeDamage }
+    CrackSlow, StoneSkin, BladeDamage,
+    // Rework do Ranger (2026-12-14): Hemorragia, Sangria Voraz, Matilha Maior, Presa Marcada
+    BleedStacks, SangriaHeal, WolfCount, MarkDamage }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).
