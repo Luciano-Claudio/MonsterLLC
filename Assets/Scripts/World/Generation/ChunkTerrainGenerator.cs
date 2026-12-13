@@ -124,6 +124,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
     private bool IsForbiddenForRingProp(int x, int y)
     {
+        RemapPocketCell(ref x, ref y); // bolsão apagado = água/lava
         int depth = TerrainSelector.ChooseTerrainStackNonAlloc(
             x, y, seedOffsetX, seedOffsetY, ringBiome, propFootprintStackBuffer, settings.safeZoneRadius);
         return ringProp.forbiddenTerrains.Contains(propFootprintStackBuffer[depth - 1]);
@@ -178,6 +179,16 @@ public class ChunkTerrainGenerator : MonoBehaviour
     private TerrainDefinitionSO[] stackBuffer; // [0]=base do tier ativo, [1]=patch, [2]=nested
     private TerrainDefinitionSO[] propFootprintStackBuffer; // mesma forma de stackBuffer, uso exclusivo de CanPlacePropAt (nunca ao mesmo tempo que o outro — pintura de célula termina antes de SpawnProps rodar)
     private float[] tierGroupPercentsBuffer;
+
+    // Bolsões fechados (2026-12-13, PocketFill): chão pequeno cercado de água/lava vira água/lava. Janela = chunk +
+    // PocketFill.Margin de cada lado; o tier da janela tem +1 célula (borda de tier das células da margem).
+    private bool[] pocketHazardWindow;
+    private int[] pocketGroupWindow;
+    private int[] pocketSourceBuffer; // núcleo: índice na janela da célula copiada, ou -1
+    private TerrainDefinitionSO[] pocketStackBuffer;
+    // Por chunk pintado com bolsão apagado: célula -> deslocamento até a célula copiada ((dx+128)*256 + dy+128), ou -1.
+    // Os props leem o terreno pela mesma regra (sem isso nasceria árvore em cima da água nova).
+    private readonly Dictionary<ChunkCoord, int[]> pocketOffsetsByChunk = new();
     private readonly List<ChunkCoord> toClearBuffer = new();
 
     // [Perf] Tier ativo de cada célula do chunk + 1 célula de margem (halo), calculado 1x por
@@ -272,6 +283,12 @@ public class ChunkTerrainGenerator : MonoBehaviour
         tierGroupHaloBuffer = new int[haloSize * haloSize];
         tierPresentInChunkBuffer = new bool[WorldTierSelector.TierGroupCount];
 
+        int pocketWindow = settings != null ? settings.chunkSize + 2 * PocketFill.Margin : 0;
+        pocketHazardWindow = new bool[pocketWindow * pocketWindow];
+        pocketGroupWindow = new int[(pocketWindow + 2) * (pocketWindow + 2)];
+        pocketSourceBuffer = new int[cellCount];
+        pocketStackBuffer = new TerrainDefinitionSO[3];
+
         StartCoroutine(ProcessPipeline());
     }
 
@@ -361,12 +378,14 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // uma vez) — por isso é barato o bastante pra rodar no mesmo ritmo do streaming normal,
     // sem reintroduzir nenhum congelamento. `GraphMask.FromGraph` restringe a atualização só a
     // ESTE grafo, nunca toca nos GridGraphs antigos de Floor.
-    private void SyncPathfindingForChunk(ChunkCoord coord)
+    // clearPropPockets: só depois de pintar (props ativos) — esconder/mostrar props também sincroniza, e com os
+    // colliders desligados não há bolsão de prop pra achar.
+    private void SyncPathfindingForChunk(ChunkCoord coord, bool clearPropPockets = false)
     {
         var graph = ResolveOpenWorldGraph();
         if (graph == null) return;
 
-        StartCoroutine(SyncPathfindingForChunkDelayed(coord, graph));
+        StartCoroutine(SyncPathfindingForChunkDelayed(coord, graph, clearPropPockets));
     }
 
     // Espera o Scan inicial do grafo inteiro terminar (ver ScanOpenWorldGraphAsync) antes de
@@ -374,7 +393,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // espera fim de frame + 1 FixedUpdate (o TilemapCollider2D só processa os tiles novos do
     // SetTilesBlock depois disso) antes de forçar o CompositeCollider2D a regenerar o shape e
     // só então perguntar pro grafo.
-    private IEnumerator SyncPathfindingForChunkDelayed(ChunkCoord coord, GridGraph graph)
+    private IEnumerator SyncPathfindingForChunkDelayed(ChunkCoord coord, GridGraph graph, bool clearPropPockets)
     {
         while (!openWorldGraphScanComplete) yield return null;
 
@@ -413,6 +432,107 @@ public class ChunkTerrainGenerator : MonoBehaviour
         var guo = new GraphUpdateObject(new Bounds(center, new Vector3(size + boundsPadding, size + boundsPadding, 4f)));
         guo.graphMask = GraphMask.FromGraph(graph);
         AstarPath.active.UpdateGraphs(guo);
+
+        if (clearPropPockets) yield return ClearPropPockets(coord, graph);
+    }
+
+    // Bolsões fechados por PROP (2026-12-13): o PocketFill apaga os de água/lava na geração, mas pedra/árvore a 2
+    // células uma da outra também fecham passagem (o A* tira 1 célula de folga de cada lado). Depois que o chunk
+    // sincroniza, cada região andável dele procura a borda de uma janela (chunk + PropPocketMargin); se não chega,
+    // é um bolsão — o prop com collider mais perto dele some e o grafo atualiza (até 8 voltas, 1 prop por bolsão por volta). O chunk é pintado
+    // fora da tela (ou atrás da tela de loading), então ninguém vê o prop sumir. O que sobrar, o teleporte bloqueia.
+    private const int PropPocketMargin = 16; // 🔢
+    private const float PropPocketReach = 1.6f; // 🔢 distância de um nó do bolsão até o collider que o fecha
+    public static int PropsRemovedForPockets { get; private set; } // diagnóstico (evals)
+    private readonly HashSet<uint> propPocketAreas = new();
+    private readonly HashSet<GameObject> propPocketRemoval = new();
+    private readonly Collider2D[] propPocketHits = new Collider2D[16];
+
+    // Espera o A* terminar as atualizações no ritmo normal dele (sem forçar tudo num quadro só — custava ~8 ms).
+    private static IEnumerator WaitGraphUpdates()
+    {
+        while (AstarPath.active != null && (AstarPath.active.IsAnyGraphUpdateQueued || AstarPath.active.IsAnyGraphUpdateInProgress)) yield return null;
+    }
+
+    private IEnumerator ClearPropPockets(ChunkCoord coord, GridGraph graph)
+    {
+        if (AstarPath.active == null || propContainer == null) yield break;
+        int size = settings.chunkSize;
+        var origin = coord.ToWorldOrigin(size);
+        float minX = origin.x - PropPocketMargin, minY = origin.y - PropPocketMargin;
+        float maxX = origin.x + size + PropPocketMargin, maxY = origin.y + size + PropPocketMargin;
+        bool InWindow(GraphNode n)
+        {
+            var p = (Vector3)n.position;
+            return p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY;
+        }
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(graph.collision.mask);
+        var chunkBounds = new Bounds(new Vector3(origin.x + size * 0.5f, origin.y + size * 0.5f, 0f), new Vector3(size, size, 4f));
+
+        for (int attempt = 0; attempt < 8; attempt++)
+        {
+            yield return WaitGraphUpdates();
+            if (AstarPath.active == null || hiddenChunks.Contains(coord) || !paintedChunks.Contains(coord)) yield break; // escondido/descarregado no meio
+            propPocketAreas.Clear();
+            propPocketRemoval.Clear();
+            var nodes = graph.GetNodesInRegion(chunkBounds);
+            float pocketMinX = float.MaxValue, pocketMinY = float.MaxValue, pocketMaxX = float.MinValue, pocketMaxY = float.MinValue;
+            foreach (var seed in nodes)
+            {
+                if (seed == null || !seed.Walkable || !propPocketAreas.Add(seed.Area)) continue;
+                var region = PathUtilities.BFS(seed, int.MaxValue, -1, InWindow);
+                bool open = false;
+                foreach (var n in region)
+                {
+                    var p = (Vector3)n.position;
+                    if (p.x < minX + 1.5f || p.x > maxX - 1.5f || p.y < minY + 1.5f || p.y > maxY - 1.5f) { open = true; break; }
+                }
+                if (!open)
+                {
+                    // Só o prop mais perto do bolsão por volta (quase sempre basta 1 pra abrir) — a próxima volta confere.
+                    GameObject nearest = null; float nearestSqr = float.MaxValue;
+                    foreach (var n in region)
+                    {
+                        var p = (Vector3)n.position;
+                        pocketMinX = Mathf.Min(pocketMinX, p.x); pocketMaxX = Mathf.Max(pocketMaxX, p.x);
+                        pocketMinY = Mathf.Min(pocketMinY, p.y); pocketMaxY = Mathf.Max(pocketMaxY, p.y);
+                        int count = Physics2D.OverlapCircle(p, PropPocketReach, filter, propPocketHits);
+                        for (int i = 0; i < count; i++)
+                        {
+                            var root = PropRootOf(propPocketHits[i]);
+                            if (root == null) continue;
+                            float sqr = ((Vector2)p - propPocketHits[i].ClosestPoint(p)).sqrMagnitude;
+                            if (sqr < nearestSqr) { nearestSqr = sqr; nearest = root; }
+                        }
+                    }
+                    if (nearest != null) propPocketRemoval.Add(nearest);
+                }
+                Pathfinding.Pooling.ListPool<GraphNode>.Release(ref region);
+            }
+            Pathfinding.Pooling.ListPool<GraphNode>.Release(ref nodes);
+            if (propPocketRemoval.Count == 0) yield break;
+
+            foreach (var go in propPocketRemoval)
+            {
+                go.SetActive(false); // collider sai da física já (o Destroy só vale no fim do quadro)
+                Destroy(go);
+                PropsRemovedForPockets++;
+            }
+            var bounds = new Bounds();
+            bounds.SetMinMax(new Vector3(pocketMinX - 4f, pocketMinY - 4f, -2f), new Vector3(pocketMaxX + 4f, pocketMaxY + 4f, 2f));
+            var guo = new GraphUpdateObject(bounds) { graphMask = GraphMask.FromGraph(graph) };
+            AstarPath.active.UpdateGraphs(guo);
+        }
+    }
+
+    // Instância de prop (filho direto do propContainer) dona do collider; null = não é prop (água, herói, etc.).
+    private GameObject PropRootOf(Collider2D c)
+    {
+        if (c == null) return null;
+        var t = c.transform;
+        while (t != null && t.parent != propContainer) t = t.parent;
+        return t != null ? t.gameObject : null;
     }
 
     // Resolve (1x, lazy) e força o CompositeCollider2D do hazardCollisionTilemap a regenerar o
@@ -999,7 +1119,8 @@ public class ChunkTerrainGenerator : MonoBehaviour
     // conteúdo de 1 única célula local (x,y dentro do chunk, 0..size-1) — corpo que antes vivia
     // dentro do loop duplo de ComputeChunkBuffers, extraído pra ser reaproveitado tanto pela
     // versão síncrona quanto pela paceada (ComputeChunkBuffersCore) sem duplicar a lógica.
-    private void ProcessCell(int originX, int originY, int size, int x, int y)
+    // sourceX/sourceY (bolsão apagado, PocketFill): a célula pinta a pilha da célula de água/lava copiada.
+    private void ProcessCell(int originX, int originY, int size, int x, int y, int sourceX = int.MinValue, int sourceY = 0, int actualDay = 0)
     {
         int cellX = originX + x;
         int cellY = originY + y;
@@ -1008,9 +1129,14 @@ public class ChunkTerrainGenerator : MonoBehaviour
         int activeGroup = GetHaloGroup(x, y, size);
         var activeBiome = ResolveBiome(activeGroup);
         bool isTierBorder = IsTierBorderCellLocal(x, y, size, activeGroup);
+        bool pocketFilled = sourceX != int.MinValue;
 
         int stackDepth;
-        if (isTierBorder)
+        if (pocketFilled)
+        {
+            stackDepth = ResolveStackAt(sourceX, sourceY, actualDay, stackBuffer);
+        }
+        else if (isTierBorder)
         {
             // Fronteira entre 2 tiers — só terreno-base puro, nunca patch/nested (achado
             // do usuário: a maioria dos patches foi desenhada só pro próprio bioma pai).
@@ -1074,7 +1200,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
         {
             // Só pinta variante em célula "pura" (pilha de tamanho 1 = nenhum
             // patchTerrain reivindicou a célula) e fora da fronteira entre tiers.
-            var variant = (!isTierBorder && stackDepth == 1)
+            var variant = (!isTierBorder && !pocketFilled && stackDepth == 1)
                 ? TerrainSelector.ChooseBaseVariant(cellX, cellY, seedOffsetX, seedOffsetY, activeBiome)
                 : null;
             variantBuffer[index] = variant != null ? variant.tile : null;
@@ -1116,6 +1242,108 @@ public class ChunkTerrainGenerator : MonoBehaviour
                 }
             }
         }
+
+        // Bolsões fechados (2026-12-13, usuário: "quero q nem exista esses bolsões"). Só chunk com terreno que
+        // bloqueia pode ter um: bolsão apagado cabe em PocketFill.MaxExtent, bem menor que o chunk, e precisa de
+        // água/lava em volta — sem nenhuma aqui dentro, nenhum bolsão alcança as células deste chunk.
+        pocketOffsetsByChunk.Remove(coord);
+        if (hazardBuffer == null || !ChunkHasHazard(size)) yield break;
+
+        int m = PocketFill.Margin, w = size + 2 * m, gw = w + 2;
+        // Tier da janela numa passada só, sem pausa (mesmo motivo do halo: ActiveTierGroupAtCached guarda estado).
+        haloEffectiveDayCache = int.MinValue;
+        for (int gy = 0; gy < gw; gy++)
+            for (int gx = 0; gx < gw; gx++)
+                pocketGroupWindow[gy * gw + gx] = ActiveTierGroupAtCached(originX - m - 1 + gx, originY - m - 1 + gy, actualDay);
+
+        for (int wy = 0; wy < w; wy++)
+        {
+            for (int wx = 0; wx < w; wx++)
+            {
+                int lx = wx - m, ly = wy - m;
+                pocketHazardWindow[wy * w + wx] = lx >= 0 && ly >= 0 && lx < size && ly < size
+                    ? hazardBuffer[ly * size + lx] != null // núcleo: já calculado acima, mesma regra
+                    : IsHazardInPocketWindow(originX - m + wx, originY - m + wy, wx, wy, gw);
+            }
+            if (paced && stopwatch.Elapsed.TotalMilliseconds >= CurrentBudgetMs)
+            {
+                yield return null;
+                stopwatch.Restart();
+            }
+        }
+
+        if (PocketFill.Compute(pocketHazardWindow, w, w, m, m, size, PocketFill.MaxExtent, pocketSourceBuffer) == 0) yield break;
+
+        var offsets = new int[size * size];
+        haloEffectiveDayCache = int.MinValue; // pode ter pausado acima
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                int i = y * size + x;
+                int s = pocketSourceBuffer[i];
+                if (s < 0) { offsets[i] = -1; continue; }
+                int dxs = s % w - (m + x), dys = s / w - (m + y);
+                offsets[i] = (dxs + 128) * 256 + (dys + 128);
+                ProcessCell(originX, originY, size, x, y, originX + x + dxs, originY + y + dys, actualDay);
+            }
+        }
+        pocketOffsetsByChunk[coord] = offsets;
+    }
+
+    private bool ChunkHasHazard(int size)
+    {
+        int n = size * size;
+        for (int i = 0; i < n; i++) if (hazardBuffer[i] != null) return true;
+        return false;
+    }
+
+    // Mesma regra do ProcessCell (tier da célula, borda de tier = só terreno-base, qualquer nível blocksMovement),
+    // lendo o tier da janela já calculada.
+    private bool IsHazardInPocketWindow(int cellX, int cellY, int wx, int wy, int gw)
+    {
+        int center = (wy + 1) * gw + (wx + 1);
+        int group = pocketGroupWindow[center];
+        bool border = false;
+        for (int dy = -1; dy <= 1 && !border; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if (pocketGroupWindow[center + dy * gw + dx] != group) { border = true; break; }
+        var biome = ResolveBiome(group);
+        int depth;
+        if (border) { pocketStackBuffer[0] = biome.baseTerrain; depth = 1; }
+        else depth = TerrainSelector.ChooseTerrainStackNonAlloc(cellX, cellY, seedOffsetX, seedOffsetY, biome, pocketStackBuffer, settings.safeZoneRadius);
+        for (int s = 0; s < depth; s++)
+            if (pocketStackBuffer[s] != null && pocketStackBuffer[s].blocksMovement) return true;
+        return false;
+    }
+
+    // Pilha de uma célula qualquer pela regra do ProcessCell (tier dela, borda de tier = só terreno-base).
+    private int ResolveStackAt(int cellX, int cellY, int actualDay, TerrainDefinitionSO[] buffer)
+    {
+        int group = ActiveTierGroupAtCached(cellX, cellY, actualDay);
+        bool border = false;
+        for (int dy = -1; dy <= 1 && !border; dy++)
+            for (int dx = -1; dx <= 1; dx++)
+                if ((dx != 0 || dy != 0) && ActiveTierGroupAtCached(cellX + dx, cellY + dy, actualDay) != group) { border = true; break; }
+        var biome = ResolveBiome(group);
+        if (border) { buffer[0] = biome.baseTerrain; return 1; }
+        return TerrainSelector.ChooseTerrainStackNonAlloc(cellX, cellY, seedOffsetX, seedOffsetY, biome, buffer, settings.safeZoneRadius);
+    }
+
+    // Props: a célula de um bolsão apagado é lida como a célula de água/lava que ela copiou.
+    private void RemapPocketCell(ref int cx, ref int cy)
+    {
+        if (pocketOffsetsByChunk.Count == 0) return;
+        int size = settings.chunkSize;
+        var coord = ChunkCoord.FromWorldPosition(new Vector2(cx + 0.5f, cy + 0.5f), size);
+        if (!pocketOffsetsByChunk.TryGetValue(coord, out var offsets)) return;
+        var origin = coord.ToWorldOrigin(size);
+        int lx = cx - origin.x, ly = cy - origin.y;
+        if (lx < 0 || ly < 0 || lx >= size || ly >= size) return;
+        int o = offsets[ly * size + lx];
+        if (o < 0) return;
+        cx += o / 256 - 128;
+        cy += o % 256 - 128;
     }
 
     // Versão síncrona — drena ComputeChunkBuffersCore(paced:false) inteiro na hora (esse nunca
@@ -1170,7 +1398,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
         yield return StartCoroutine(SpawnPropsCore(coord, originX, originY, size, actualDay, paced: true));
 
-        SyncPathfindingForChunk(coord); // [P4 prep] terreno/props deste chunk no estado final — grafo pode sincronizar
+        SyncPathfindingForChunk(coord, clearPropPockets: true); // [P4 prep] terreno/props deste chunk no estado final — grafo pode sincronizar
         paintedChunks.Add(coord);
         queuedChunks.Remove(coord);
     }
@@ -1202,7 +1430,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
         SpawnProps(coord, originX, originY, size, actualDay);
 
-        SyncPathfindingForChunk(coord); // [P4 prep] terreno/props deste chunk no estado final — grafo pode sincronizar
+        SyncPathfindingForChunk(coord, clearPropPockets: true); // [P4 prep] terreno/props deste chunk no estado final — grafo pode sincronizar
         paintedChunks.Add(coord);
     }
 
@@ -1254,8 +1482,10 @@ public class ChunkTerrainGenerator : MonoBehaviour
 
                 if (prop.forbiddenTerrains != null && prop.forbiddenTerrains.Count > 0)
                 {
+                    int tx = cx, ty = cy;
+                    RemapPocketCell(ref tx, ref ty); // bolsão apagado = água/lava
                     int depth = TerrainSelector.ChooseTerrainStackNonAlloc(
-                        cx, cy, seedOffsetX, seedOffsetY, biome, propFootprintStackBuffer, settings.safeZoneRadius);
+                        tx, ty, seedOffsetX, seedOffsetY, biome, propFootprintStackBuffer, settings.safeZoneRadius);
                     var surfaceTerrain = propFootprintStackBuffer[depth - 1]; // terreno de cima de verdade (o que está pintado na tela ali)
                     if (prop.forbiddenTerrains.Contains(surfaceTerrain)) return false;
 
@@ -1270,8 +1500,10 @@ public class ChunkTerrainGenerator : MonoBehaviour
                             {
                                 if (ndx == 0 && ndy == 0) continue;
 
+                                int nx = cx + ndx, ny = cy + ndy;
+                                RemapPocketCell(ref nx, ref ny);
                                 int ndepth = TerrainSelector.ChooseTerrainStackNonAlloc(
-                                    cx + ndx, cy + ndy, seedOffsetX, seedOffsetY, biome, propFootprintStackBuffer, settings.safeZoneRadius);
+                                    nx, ny, seedOffsetX, seedOffsetY, biome, propFootprintStackBuffer, settings.safeZoneRadius);
                                 var neighborSurface = propFootprintStackBuffer[ndepth - 1];
                                 if (prop.forbiddenTerrains.Contains(neighborSurface)) return false;
                             }
@@ -1436,6 +1668,7 @@ public class ChunkTerrainGenerator : MonoBehaviour
     private void DestroySpawnedProps(ChunkCoord coord)
     {
         propFootprintsByChunk.Remove(coord);
+        pocketOffsetsByChunk.Remove(coord); // bolsões apagados deste chunk
         if (!spawnedProps.TryGetValue(coord, out var props)) return;
 
         foreach (var instance in props)

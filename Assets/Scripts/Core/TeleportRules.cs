@@ -10,6 +10,10 @@ public static class TeleportRules
 {
     public const float Step = 0.1f; // 🔢 precisão da busca do ponto livre
 
+    // Bolsões (2026-12-13, usuário: "Caso venha a existir um ruído, quero q seja bloqueado o tp!"): o ponto de pouso
+    // precisa estar livre de collider E no mundo aberto (caminho a pé). openWorld null = sem grafo: só o collider.
+    public static bool LandingAllowed(bool solidFree, bool? openWorld) => solidFree && openWorld != false;
+
     public static float ResolveDistance(float aimDistance, float maxRange, System.Func<float, bool> isFree, float step = Step)
     {
         float max = Mathf.Max(0f, maxRange);

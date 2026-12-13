@@ -27,6 +27,8 @@ public static class TeleportUtility
 
     private static readonly Collider2D[] Overlaps = new Collider2D[16];
     private const float HeroRadius = 0.3f; // 🔢 tamanho do corpo do herói na checagem do ponto de pouso
+    private const float LandingMaxSnap = 1.5f; // 🔢 nó andável do A* mais longe que isso do pouso = chão sem saída
+    private const float LandingRingRadius = 24f; // 🔢 pontos em volta do herói que representam o mundo aberto
 
     // Regra do usuário (2026-11-27, ver TeleportRules): atravessa obstáculos, mas nunca pousa dentro de um.
     // Mirou dentro de um obstáculo: outro lado se o alcance der, senão a borda de cá.
@@ -46,8 +48,15 @@ public static class TeleportUtility
             bodyOffset = (Vector2)(bounds.center - caster.position);
             bodySize = (Vector2)bounds.size * 0.9f; // um pouco menor: encostar não é estar dentro
         }
+        // Bolsões (2026-12-13): além de livre, o pouso precisa estar no mundo aberto (caminho a pé) — nunca num
+        // bolsão fechado que tenha sobrado na geração (PocketFill apaga os pequenos).
         float distance = TeleportRules.ResolveDistance(aimDistance, maxRange,
-            t => IsFree(origin + dir * t, caster, enemyLayer, bodyOffset, bodySize));
+            t =>
+            {
+                var p = origin + dir * t;
+                if (!IsFree(p, caster, enemyLayer, bodyOffset, bodySize)) return false;
+                return TeleportRules.LandingAllowed(true, PathReach.OpenWorld(origin, p, LandingMaxSnap, LandingRingRadius));
+            });
         if (distance < 0.05f && Mathf.Min(aimDistance, maxRange) > 0.5f)
             Debug.LogWarning($"[Teleporte] Quase sem sair do lugar: origem={origin} direção={dir} mira={aimDistance:0.##} " +
                 $"alcance={maxRange:0.##} resultado={distance:0.##} corpo={(body != null ? body.name : "nenhum")} — mande este aviso pro dev.");

@@ -41,4 +41,24 @@ public class TeleportRulesTests
     {
         Assert.AreEqual(0f, TeleportRules.ResolveDistance(3f, 6f, t => t <= 0f), 1e-3f);
     }
+
+    // Bolsões (2026-12-13): pousar exige chão livre E mundo aberto (caminho a pé). Sem grafo (null): só o chão livre.
+    [Test]
+    public void Landing_in_a_closed_pocket_is_blocked()
+    {
+        Assert.IsFalse(TeleportRules.LandingAllowed(solidFree: true, openWorld: false));
+        Assert.IsTrue(TeleportRules.LandingAllowed(solidFree: true, openWorld: true));
+        Assert.IsTrue(TeleportRules.LandingAllowed(solidFree: true, openWorld: null), "sem grafo: como antes");
+        Assert.IsFalse(TeleportRules.LandingAllowed(solidFree: false, openWorld: true), "dentro de collider nunca");
+    }
+
+    [Test]
+    public void Aim_into_a_pocket_lands_on_the_near_side()
+    {
+        // Mundo aberto até 2, lago de 2 a 3, bolsão de 3 a 7 (o alcance 6 não chega ao outro lado): pousa na borda de cá.
+        System.Func<float, bool> free = t => TeleportRules.LandingAllowed(!(t > 2f && t < 3f), !(t >= 3f && t <= 7f));
+        float d = TeleportRules.ResolveDistance(4f, 6f, free);
+        Assert.LessOrEqual(d, 2f + 1e-3f);
+        Assert.Greater(d, 1.8f);
+    }
 }
