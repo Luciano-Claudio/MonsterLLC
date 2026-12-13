@@ -748,38 +748,15 @@ public class Mage : HeroController, ICloneHero
     protected override float AutoPlayPrimaryRange =>
         AutoPlayRules.MagePrimaryRange(attackHitboxSizeMultiplier, HeroController.Cards.Get(CardAbility.Primary, CardStat.Area), Mathf.Abs(transform.localScale.x));
     protected override float AutoPlayAimTurnSpeed => AutoPlayRules.MageTurnDegreesPerSecond; // chama gira, não pula
-    protected override bool AutoPlayWantsShift() => immolation
-        ? AutoPlayRules.MageWantsCombustion(BurningInReach(out _))
-        : AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
+    // Auto Play (as 2 specs): teleporte sempre para FUGIR de onde está cercado (decisão do usuário, 2026-12-14 —
+    // se jogar em cima dos monstros vira problema; quem quiser usar a Combustão/Renascer no meio deles usa na mão).
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.MageWantsTeleport(autoScan.SurroundCount);
     protected override Vector2 AutoPlayShiftAim()
     {
         Vector2 pos = transform.position;
-        // Immolation: teleporta para o MEIO dos monstros queimando (a Combustão detona em volta da chegada).
-        if (immolation && BurningInReach(out var burningCenter) > 0)
-            return Vector2.ClampMagnitude(burningCenter - pos, secondaryAbilityMaxRange);
         Vector2 fallback = MoveInput.sqrMagnitude > 0.0001f ? MoveInput.normalized : -RawAimDirection;
         Vector2 escape = AutoPlayRules.EscapeDirection(pos, autoScan.SurroundCenter, fallback);
         return AutoPlayRules.SafestDirection(pos, AutoScanPositions, secondaryAbilityMaxRange, escape) * secondaryAbilityMaxRange;
-    }
-
-    // Monstros queimando ao alcance do teleporte (Auto Play da Immolation) e o centro deles.
-    private static readonly Collider2D[] reachBuffer = new Collider2D[256];
-    private readonly List<EnemyController> reachEnemies = new();
-    private int BurningInReach(out Vector2 center)
-    {
-        center = transform.position;
-        int n = Physics2D.OverlapCircle(transform.position, secondaryAbilityMaxRange, ContactFilter2D.noFilter, reachBuffer);
-        EnemyController.CollectDistinct(reachBuffer, n, reachEnemies);
-        int count = 0; Vector2 sum = Vector2.zero;
-        foreach (var e in reachEnemies)
-        {
-            if (e == null || e.IsDead) continue;
-            var status = e.GetComponent<StatusEffectController>();
-            if (status == null || !status.IsEffectActive(StatusEffectType.Fire)) continue;
-            count++; sum += (Vector2)e.transform.position;
-        }
-        if (count > 0) center = sum / count;
-        return count;
     }
 
     protected override void UseSecondaryAbility()

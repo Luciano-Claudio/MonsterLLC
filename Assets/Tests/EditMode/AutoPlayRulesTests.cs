@@ -114,12 +114,6 @@ public class AutoPlayRulesTests
         Assert.IsTrue(AutoPlayRules.MageWantsTeleport(near: 4));
     }
 
-    [Test] public void Mage_combustion_when_five_burning_near()
-    {
-        Assert.IsTrue(AutoPlayRules.MageWantsCombustion(burningNear: 5));
-        Assert.IsFalse(AutoPlayRules.MageWantsCombustion(burningNear: 4));
-    }
-
     [Test] public void Escape_points_away_from_the_crowd()
     {
         Vector2 d = AutoPlayRules.EscapeDirection(Vector2.zero, new Vector2(2f, 0f), Vector2.up);

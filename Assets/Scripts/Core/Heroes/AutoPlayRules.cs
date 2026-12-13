@@ -69,8 +69,6 @@ public static class AutoPlayRules
     public static float DruidPrimaryRange(bool feral, float bodyScale, float clawArea, float vineRadius) =>
         CapRange(feral ? DruidFeralBaseRange * bodyScale * clawArea : vineRadius);
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
-    // Rework do Mage (2026-12-14): Immolation teleporta PARA DENTRO de 5+ monstros queimando (a Combustão detona na chegada).
-    public static bool MageWantsCombustion(int burningNear) => burningNear >= 5; // 🔢
     // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) com 3+ monstros dentro do alcance do golpe.
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
     public static bool GunslingerWantsShift(int near) => near >= 3; // 🔢 o recuo tira o herói do meio
