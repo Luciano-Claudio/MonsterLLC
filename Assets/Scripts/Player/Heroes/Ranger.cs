@@ -78,6 +78,12 @@ public class Ranger : HeroController, ICloneHero
     private static readonly Color PackGreen = new Color(0.45f, 1f, 0.45f, 1f);
     public bool IsBeastmaster => isBeastmaster;
 
+    // Ícones do HUD do Beastmaster (Rugido / Matilha) — o usuário coloca à mão; vazio = ícone de sempre do Ranger.
+    [Header("Ícones do HUD — Beastmaster")]
+    [SerializeField] private Sprite beastmasterShiftIcon;
+    [SerializeField] private Sprite beastmasterUltIcon;
+    private int shownIconSpec = -1; // -1 = HUD ainda não recebeu; 0 = ícones de sempre; 1 = Beastmaster
+
     // #26 "Postura de Combate" + #30 "Imortal em Combate" — dano recebido -%, só enquanto o
     // Shift estiver ativo (os 2 somam, igual o padrão shiftDamageReductionPercent do
     // Barbarian). #30 exige #25 comprado (PerkDefinitionSO.prerequisitePerkId, checado em
@@ -202,12 +208,26 @@ public class Ranger : HeroController, ICloneHero
     {
         base.OnEnable();
         GameEvents.OnDayStart += RequestPetCheck;
+        GameEvents.OnHeroSpawned += ResetHudIcons;
+    }
+
+    // O HUD volta pros ícones de fábrica quando o herói nasce — reenvia no próximo Update.
+    private void ResetHudIcons(Transform hero) => shownIconSpec = -1;
+
+    private void UpdateHudIcons()
+    {
+        int want = isBeastmaster ? 1 : 0;
+        if (want == shownIconSpec) return;
+        shownIconSpec = want;
+        GameEvents.ActionIconOverrideChanged(1, isBeastmaster ? beastmasterShiftIcon : null);
+        GameEvents.ActionIconOverrideChanged(2, isBeastmaster ? beastmasterUltIcon : null);
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
+        GameEvents.OnHeroSpawned -= ResetHudIcons;
         EndRoar(); // estáticos (domain reload OFF): isca e marca não sobram pra próxima run
         RangerMark.Clear();
     }
@@ -218,6 +238,7 @@ public class Ranger : HeroController, ICloneHero
 
         base.Update();
         UpdatePetSummon();
+        UpdateHudIcons();
 
         if (isAttacking)
         {
