@@ -3987,9 +3987,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 48
-        y: 114
-        width: 14
-        height: 14
+        y: 112
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4008,10 +4008,10 @@ TextureImporter:
       name: Icons_156
       rect:
         serializedVersion: 2
-        x: 60
-        y: 112
-        width: 4
-        height: 4
+        x: 59
+        y: 111
+        width: 6
+        height: 6
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -4030,9 +4030,9 @@ TextureImporter:
       name: Icons_157
       rect:
         serializedVersion: 2
-        x: 81
+        x: 80
         y: 112
-        width: 13
+        width: 16
         height: 16
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -4800,7 +4800,7 @@ TextureImporter:
       name: Icons_192
       rect:
         serializedVersion: 2
-        x: 80
+        x: 72
         y: 496
         width: 8
         height: 8
@@ -5025,7 +5025,7 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5047,7 +5047,7 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -5056,6 +5056,116 @@ TextureImporter:
       bones: []
       spriteID: 6d0c9eb2f91d1cb4b84085ca293c43b5
       internalID: 569963804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_204
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 328
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c26951aa95e92724e849824a3d63190b
+      internalID: 1751818800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_205
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 160
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a57c313482ce06498ac60072a086af0
+      internalID: 655084688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_206
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 160
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe7d695461b09b6488c59f83cf57a58e
+      internalID: -272527463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_207
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 136
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6e021e47f06f74ea1b4e96cd2b8a03
+      internalID: -1621203120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icons_208
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 454916238c8714542b4d5d45c1bdc346
+      internalID: -1341085750
       vertices: []
       indices: 
       edges: []
@@ -5194,6 +5304,11 @@ TextureImporter:
       Icons_201: -975912867
       Icons_202: -693701317
       Icons_203: 569963804
+      Icons_204: 1751818800
+      Icons_205: 655084688
+      Icons_206: -272527463
+      Icons_207: -1621203120
+      Icons_208: -1341085750
       Icons_21: -1872876307
       Icons_22: 639710015
       Icons_23: 1787019264
