@@ -35,6 +35,8 @@ public class Mage : HeroController, ICloneHero
     private bool immolation;
     private bool pact; // Rework do Mage (2026-12-14): Phoenix Pact (Fênix = dano)
     private MageEmbers embers; // Brasas da Immolation (filho "MageEmbers")
+    private int basePetCount = 1; // PetCount do prefab (fora do Pacto volta a ele)
+    private readonly List<PetController> hiddenPhoenixes = new(); // Renascer: Fênix escondidas durante o teleporte
 
     [Header("Ultimate — bola de fogo em ângulo livre (GDD Seção 17.3)")]
     [SerializeField] private GameObject fireballPrefab; // precisa ter MageFireball
@@ -179,6 +181,7 @@ public class Mage : HeroController, ICloneHero
         embers = embersGo.AddComponent<MageEmbers>();
         embers.BurnDps = PrimaryFireStatusDps;
         embers.Cap = () => MageSpecRules.EmberCap(HeroController.Cards.Sum(CardAbility.None, CardStat.EmberCap));
+        if (petSummoner != null) basePetCount = petSummoner.PetCount;
 
         baseAttackDamageMultiplier = attackDamageMultiplier;
         baseAttackHitboxSizeMultiplier = attackHitboxSizeMultiplier;
@@ -224,6 +227,7 @@ public class Mage : HeroController, ICloneHero
         base.OnDisable();
         GameEvents.OnDayStart -= RequestPetCheck;
         GameEvents.OnEnemyDiedWithDot -= OnEnemyDiedWithDot;
+        RevealPhoenixes();
     }
 
     protected override void Update()
@@ -772,6 +776,7 @@ public class Mage : HeroController, ICloneHero
         if (!FromMainClip(e)) return; // cópia vinda de direção vizinha da blend tree
         isTeleporting = true;
         Sfx.Play(SoundId.MageTeleport); // sistema de som
+        if (pact) HidePhoenixes();
         HeroActionFx.Cloud(transform.position); // poeira na saída (etapa 4 do polimento)
         if (mageSpriteRenderer != null) mageSpriteRenderer.enabled = false;
 
@@ -832,6 +837,7 @@ public class Mage : HeroController, ICloneHero
         }
 
         if (immolation && !isTrapped) Combustion(landingPosition);
+        if (pact) { if (isTrapped) RevealPhoenixes(); else RebirthPhoenixes(landingPosition); }
 
         // Preso (teia/gelo) durante o voo: o Animator está no Trapped e o teleport_end não toca —
         // sem o evento de fim, o Shift (imunidade) nunca acabaria. Encerra aqui, já reaparecido.
@@ -887,6 +893,69 @@ public class Mage : HeroController, ICloneHero
         }
     }
 
+    // Rework do Mage (2026-12-14) — Renascer (Shift do Pacto): as Fênix fixas somem num puf quando o Mage some e, na
+    // chegada, reaparecem em círculo em volta dele tocando o "Summon"; no meio do Summon cada uma explode (bola de fogo
+    // média, RebirthShare × dano da Fênix, sem queima). Sem Fênix viva: chama uma na hora, com a mesma explosão.
+    // Interrupção (preso, morte, troca de spec, OnDisable): RevealPhoenixes — voltam onde estão, sem explosão.
+    private void HidePhoenixes()
+    {
+        hiddenPhoenixes.Clear();
+        if (petSummoner == null) return;
+        foreach (var pet in petSummoner.Pets)
+        {
+            if (pet == null || pet.IsGone || pet.IsHidden) continue;
+            HeroActionFx.Cloud(pet.transform.position);
+            pet.Hide();
+            hiddenPhoenixes.Add(pet);
+        }
+    }
+
+    private void RevealPhoenixes()
+    {
+        foreach (var pet in hiddenPhoenixes) if (pet != null && pet.IsHidden) pet.Reappear(pet.transform.position);
+        hiddenPhoenixes.Clear();
+    }
+
+    private void RebirthPhoenixes(Vector2 landing)
+    {
+        hiddenPhoenixes.RemoveAll(p => p == null || p.IsGone);
+        if (hiddenPhoenixes.Count == 0)
+        {
+            if (petSummoner == null) return;
+            var fresh = petSummoner.SpawnOne(transform, PetSize, PetActionSpeed, PetDamage, PetCooldown, petChaseRadiusMultiplier);
+            if (fresh == null) return;
+            Sfx.Play(SoundId.PetPhoenixSummon);
+            StartCoroutine(RebirthBlast(fresh));
+            return;
+        }
+        int n = hiddenPhoenixes.Count;
+        for (int i = 0; i < n; i++)
+        {
+            var pet = hiddenPhoenixes[i];
+            pet.Reappear(MageSpecRules.RingPoint(landing, i, n, MageSpecRules.RebirthRing));
+            StartCoroutine(RebirthBlast(pet));
+        }
+        hiddenPhoenixes.Clear();
+    }
+
+    private float PhoenixBlastDamage() => stats.damage * HeroController.CentralDamageMultiplier * PetDamage * MageSpecRules.RebirthShare;
+
+    // Explosão no meio do clipe Summon da Fênix (lido 1 quadro depois do Play; sem Summon, 0,25 s).
+    private System.Collections.IEnumerator RebirthBlast(PetController pet)
+    {
+        yield return null;
+        float wait = 0.25f;
+        var a = pet != null ? pet.GetComponent<Animator>() : null;
+        if (a != null)
+        {
+            var state = a.GetCurrentAnimatorStateInfo(0);
+            if (state.IsName("Summon")) wait = Mathf.Max(0f, state.length * 0.5f - Time.deltaTime);
+        }
+        yield return new WaitForSeconds(wait);
+        if (pet == null || pet.IsGone) yield break;
+        Blast(pet.transform.position, MageSpecRules.RebirthRadius, PhoenixBlastDamage(), MageSpecRules.MediumBlastScale);
+    }
+
     // Teleporte só termina pelo AnimationTeleportEndEvent (ver HeroController.SecondaryEndsByAnimation).
     private const float TeleportClipsMargin = 4f; // 🔢 folga pros clipes de sumir + reaparecer
     protected override bool SecondaryEndsByAnimation => true;
@@ -899,6 +968,7 @@ public class Mage : HeroController, ICloneHero
     protected override void InterruptSecondaryAbility(bool byTrap)
     {
         if (byTrap && isTeleporting) return;
+        RevealPhoenixes();
         if (isTeleporting)
         {
             isTeleporting = false;
@@ -980,7 +1050,7 @@ public class Mage : HeroController, ICloneHero
     // Etapa 4 — cartas do pet (Phoenix Pact): +tamanho, +velocidade de ataque, −cooldown (piso de 0,2).
     // Catálogo de cartas — Primal Bond: +dano (valor da carta), +metade disso em velocidade e tamanho.
     private static float PetBond => HeroController.Cards.Sum(CardAbility.None, CardStat.PetBond);
-    private float PetDamage => petDamageMultiplier * (1f + PetBond);
+    private float PetDamage => petDamageMultiplier * (1f + PetBond) * (pact ? MageSpecRules.PhoenixShare : 1f); // Pacto: Fênix = 250%
     private float PetSize => petSizeMultiplier * (1f + HeroController.Cards.Sum(CardAbility.None, CardStat.PetSize)) * (1f + PetBond * 0.5f);
     private float PetActionSpeed => petActionSpeedMultiplier * (1f + HeroController.Cards.Sum(CardAbility.None, CardStat.PetAttackSpeed)) * (1f + PetBond * 0.5f);
     private float PetCooldown => petCooldownReductionMultiplier
@@ -989,6 +1059,8 @@ public class Mage : HeroController, ICloneHero
     protected override void OnCardsChanged()
     {
         if (petSummoner == null) return;
+        // Ninho de Fênix (Pacto): +1 Fênix fixa por nível; fora do Pacto, o valor do prefab.
+        petSummoner.PetCount = pact ? MageSpecRules.Phoenixes(HeroController.Cards.Sum(CardAbility.None, CardStat.PhoenixCount)) : basePetCount;
         var pets = petSummoner.Pets;
         for (int i = 0; i < pets.Count; i++)
             if (pets[i] != null) pets[i].ApplyMultipliers(PetSize, PetActionSpeed, PetCooldown, PetDamage);
@@ -1030,6 +1102,7 @@ public class Mage : HeroController, ICloneHero
         // apagaria via StopFireIfActionCut, para quando o GameplayGate fecha no reset do mundo).
         if (attackHitbox != null) attackHitbox.EndFire();
         if (embers != null) embers.Clear();
+        RevealPhoenixes();
 
         // Morrer no meio do teleporte (entre a sprite sumir e o projétil chegar) não pode
         // deixar o Mage invisível pra sempre no respawn — o próprio HeroController.OnDeath()
@@ -1128,7 +1201,9 @@ public class Mage : HeroController, ICloneHero
         immolation = spec != null && spec.id == SpecImmolation;
         pact = spec != null && spec.id == SpecPhoenixPact;
         if (!immolation && embers != null) embers.Clear();
+        RevealPhoenixes();
         if (petSummoner != null) petSummoner.HasPet = spec != null && spec.id == SpecPhoenixPact;
+        OnCardsChanged(); // dano 250% e Ninho de Fênix valem já nas Fênix vivas
     }
 
     private void RecomputeEsquerda()
