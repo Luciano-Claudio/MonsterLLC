@@ -789,7 +789,7 @@ public class Ranger : HeroController, ICloneHero
         if (spec == null) return;
         isCrimson = spec.id == SpecCrimsonArrow;
         isBeastmaster = spec.id == SpecBeastmaster;
-        if (!isBeastmaster) { EndRoar(); RangerMark.Clear(); }
+        if (!isBeastmaster) { EndRoar(); RangerMark.Clear(); if (petSummoner != null) petSummoner.ClearTemporaries(); } // sem lobos sobrando
         SetSecondaryCooldownMultiplier(1f); // recarga do Shift da spec (ShiftBaseFactor)
         arrowBleedChancePercent = isCrimson ? 100f : 0f;
         if (petSummoner != null) petSummoner.HasPet = spec.id == SpecBeastmaster;
