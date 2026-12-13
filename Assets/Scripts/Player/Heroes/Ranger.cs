@@ -586,6 +586,7 @@ public class Ranger : HeroController, ICloneHero
         isAttacking = true;
         actionElapsed = 0f;
         whistleForShift = true;
+        ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "Assobio Rápido"
         Sfx.Play(SoundId.RangerSummon);
         AnimatorTrigger("SummonPetTrigger");
     }

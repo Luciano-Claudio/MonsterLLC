@@ -35,6 +35,9 @@ public class CardTextTests
     [Test] public void Fire_duration_is_seconds() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FireDuration, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FireDuration, 1f), 3, Frost, Cinder)); }
     // Blood Mage (2026-12-12): segundos de sangramento/Elemental e +Elementais na Ultimate são números, não %.
     [Test] public void Blood_mage_seconds_and_counts_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.BleedDuration, 1f), 0, Frost, Cinder)); Assert.AreEqual("8", CardText.CurrentValue(Card(CardStat.SummonDuration, 4f), 2, Frost, Cinder)); Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.SummonCount, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.SummonCount, 1f), 3, Frost, Cinder)); }
+    // Rework do Ranger (2026-12-14): pilhas de sangramento e lobos são números; cura por orb e dano no marcado, %.
+    [Test] public void Ranger_stacks_and_wolves_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.BleedStacks, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.WolfCount, 1f), 3, Frost, Cinder)); }
+    [Test] public void Ranger_orb_heal_and_mark_are_percent() { Assert.AreEqual("1%", CardText.NextLevelValue(Card(CardStat.SangriaHeal, 0.01f), 0, Frost, Cinder)); Assert.AreEqual("40%", CardText.CurrentValue(Card(CardStat.MarkDamage, 0.2f), 2, Frost, Cinder)); }
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
     [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));
     [Test] public void Meteor_call_total_is_meteor_count() => Assert.AreEqual("4", CardText.CurrentValue(Card(CardStat.MeteorCall, 1f), 3, Frost, Cinder));

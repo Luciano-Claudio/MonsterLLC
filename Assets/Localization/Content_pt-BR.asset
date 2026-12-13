@@ -798,11 +798,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942016
-    m_Localized: Sombra Longa
+    m_Localized: "Assobio R\xE1pido"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942017
-    m_Localized: "+{0} de Dura\xE7\xE3o da Camuflagem"
+    m_Localized: +{0} de Velocidade do Assobio
     m_Metadata:
       m_Items: []
   - m_Id: 1017942018
@@ -876,7 +876,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439491
-    m_Localized: "Um urso leal luta do seu lado. S\xF3 a Ultimate aplica Sangramento."
+    m_Localized: "Sua flecha marca a presa e o urso ca\xE7a. Assobie para o urso
+      provocar, ou chame a matilha."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439492
@@ -884,7 +885,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: Todas as flechas e a Ultimate aplicam Sangramento.
+    m_Localized: "Suas flechas acumulam Sangramento. O Shift estoura todo sangramento
+      da tela e o sangue cura voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -1802,16 +1804,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093290
-    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. Toda flecha aplica Sangramento."
+    m_Localized: "Atira flechas carmesim que atravessam 2 inimigos. O Sangramento
+      acumula at\xE9 5 vezes."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093291
-    m_Localized: Camuflagem
+    m_Localized: Sangria
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: "Se esconde e cura com o tempo; os inimigos perdem voc\xEA de vista.
-      Aperte de novo para sair."
+    m_Localized: "Estoura de uma vez todo sangramento da tela. Cada inimigo sangrando
+      solta um orb de sangue que cura voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -1828,26 +1831,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Atira flechas na dire\xE7\xE3o da mira enquanto o seu urso luta
-      ao seu lado."
+    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. A flecha marca a presa:
+      o urso ca\xE7a ela e bate mais forte."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
-    m_Localized: Camuflagem
+    m_Localized: Rugido
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: "Se esconde e cura com o tempo; os inimigos perdem voc\xEA de vista.
-      Aperte de novo para sair."
+    m_Localized: 'Assobio: o urso provoca os inimigos perto por alguns segundos.
+      Sem urso, chama um.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
-    m_Localized: Giro de Facas
+    m_Localized: Matilha
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093288
-    m_Localized: "Gira e lan\xE7a facas em todas as dire\xE7\xF5es. Elas fazem sangrar
-      e ficam no ch\xE3o ferindo quem pisar."
+    m_Localized: Um clone assobia e chama uma matilha de lobos que luta do seu lado
+      por alguns segundos.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093271
@@ -3416,6 +3419,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2042687795269634
     m_Localized: +{0} de Dano das Espadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128709
+    m_Localized: Flechas Afiadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128710
+    m_Localized: "+{0} de Dano do Prim\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128705
+    m_Localized: Hemorragia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128706
+    m_Localized: +{0} Pilhas de Sangramento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323008
+    m_Localized: Sangria Voraz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323009
+    m_Localized: +{0} de Cura por Orb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984270991360
+    m_Localized: Matilha Maior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128704
+    m_Localized: +{0} Lobos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128707
+    m_Localized: Presa Marcada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128708
+    m_Localized: +{0} de Dano no Marcado
     m_Metadata:
       m_Items: []
   references:

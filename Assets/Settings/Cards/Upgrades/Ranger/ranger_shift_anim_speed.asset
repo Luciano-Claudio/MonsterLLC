@@ -14,14 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: ranger_shift_anim_speed
   kind: 1
-  title: Long Shadow
-  description: +{0} Camouflage Duration
+  title: Quick Whistle
+  description: +{0} Whistle Speed
   icon: {fileID: 142621221, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 2
   stat: 3
   valuePerLevel: 0.1
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Ranger
-  requiredTags: 0
+  requiredTags: 8
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

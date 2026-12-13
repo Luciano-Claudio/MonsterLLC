@@ -16,15 +16,17 @@ MonoBehaviour:
   heroId: Ranger
   slot: 0
   displayName: Crimson Arrow
-  description: Every arrow and your Ultimate apply Bleeding.
+  description: Your arrows stack Bleeding. Shift detonates every bleed on screen
+    and the blood heals you.
   icon: {fileID: -1461691758, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
-  tags: 2050
+  tags: 2051
   skillNames:
   - Crimson Arrow
-  - Camouflage
+  - Bloodletting
   - Knife Spin
   skillDescriptions:
-  - Shoots arrows toward your aim. Every arrow applies Bleeding.
-  - Hides and heals over time; enemies lose track of you. Press again to come out.
+  - Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up to 5 times.
+  - Detonates every bleed on screen at once. Each bleeding enemy drops a blood orb
+    that heals you.
   - Spins and throws knives in every direction. They make enemies bleed and stay
     on the ground hurting whoever steps on them.
