@@ -51,7 +51,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     UltRings,
     CrackSlow, StoneSkin, BladeDamage,
     // Rework do Ranger (2026-12-14): Hemorragia, Sangria Voraz, Matilha Maior, Presa Marcada
-    BleedStacks, SangriaHeal, WolfCount, MarkDamage }
+    BleedStacks, SangriaHeal, WolfCount, MarkDamage,
+    // Rework do Mage (2026-12-14): Combustão Voraz, Brasas Vivas, Ninho de Fênix, Revoada Maior
+    CombustionDamage, EmberCap, PhoenixCount, FlockCount }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).
