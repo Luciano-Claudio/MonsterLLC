@@ -322,7 +322,7 @@ public class PetController : MonoBehaviour
 
     private void Update()
     {
-        if (!GameplayGate.IsActive || owner == null || isDead) return;
+        if (!GameplayGate.IsActive || owner == null || isDead || hidden) return;
 
         if (temporaryDamageBonusRemaining > 0f)
         {
@@ -600,6 +600,46 @@ public class PetController : MonoBehaviour
         isDead = true;
         isAttacking = false;
         if (animator != null) animator.SetTrigger("DieTrigger");
+    }
+
+    // Rework do Mage (2026-12-14) — Renascer: a Fênix some quando o Mage teleporta (sem animação de morte) e volta
+    // na chegada tocando o "Summon" do zero. Escondida: sem sprite/luz/collider e sem IA (Update sai cedo).
+    private bool hidden;
+    public bool IsHidden => hidden;
+    private Renderer[] hideRenderers;
+    private Behaviour[] hideLights;
+    private Collider2D[] hideColliders;
+    private bool[] hideWasOn;
+    private static readonly int SummonState = Animator.StringToHash("Summon");
+
+    public void Hide()
+    {
+        if (hidden || isDead) return;
+        hidden = true;
+        isAttacking = false;
+        hideRenderers = GetComponentsInChildren<Renderer>(true);
+        var lights = new List<Behaviour>();
+        foreach (var b in GetComponentsInChildren<Behaviour>(true))
+            if (b != null && b.GetType().Name == "Light2D") lights.Add(b);
+        hideLights = lights.ToArray();
+        hideColliders = GetComponentsInChildren<Collider2D>(true);
+        hideWasOn = new bool[hideRenderers.Length + hideLights.Length + hideColliders.Length];
+        int k = 0;
+        foreach (var r in hideRenderers) { hideWasOn[k++] = r.enabled; r.enabled = false; }
+        foreach (var l in hideLights) { hideWasOn[k++] = l.enabled; l.enabled = false; }
+        foreach (var c in hideColliders) { hideWasOn[k++] = c.enabled; c.enabled = false; }
+    }
+
+    public void Reappear(Vector2 at)
+    {
+        if (!hidden) return;
+        hidden = false;
+        transform.position = at;
+        int k = 0;
+        foreach (var r in hideRenderers) { bool on = hideWasOn[k++]; if (r != null) r.enabled = on; }
+        foreach (var l in hideLights) { bool on = hideWasOn[k++]; if (l != null) l.enabled = on; }
+        foreach (var c in hideColliders) { bool on = hideWasOn[k++]; if (c != null) c.enabled = on; }
+        if (animator != null && animator.HasState(0, SummonState)) animator.Play(SummonState, 0, 0f);
     }
 
     // Companheiro com vida curta (Elemental temporário): fica meio transparente no último segundo.

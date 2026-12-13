@@ -65,6 +65,8 @@ public class Mage : HeroController, ICloneHero
     [SerializeField] private GameObject teleportProjectilePrefab; // precisa ter MageTeleportProjectile
     [SerializeField] private float secondaryAbilityMaxRange = 5f; // 🔢 ajustável
     [SerializeField] private float teleportProjectileSpeed = 12f; // 🔢 ajustável — velocidade do trajeto visual
+    // Rework do Mage (2026-12-14): explosão da bola de fogo só visual (Vfx_MageExplosion) — Combustão e Renascer/Revoada.
+    [SerializeField] private GameObject explosionVfxPrefab;
     // Nome diferente do "spriteRenderer" privado do HeroController de propósito — Unity não
     // aceita 2 campos com o mesmo nome numa cadeia de herança, mesmo sendo private em
     // classes diferentes ("The same field name is serialized multiple times").
@@ -814,6 +816,32 @@ public class Mage : HeroController, ICloneHero
         isAttacking = false;
         isUsingSecondaryAbility = false;
         if (animator != null) animator.ResetTrigger("TeleportArriveTrigger");
+    }
+
+    // Rework do Mage (2026-12-14): explosão no ponto `at` — VFX da bola de fogo (escala `scale`), clarão Fire, som e
+    // `damage` em quem está no raio (damage <= 0: só visual). burnDps > 0 aplica a queima nova da Immolation.
+    private readonly List<EnemyController> blastTargets = new();
+    private void Blast(Vector2 at, float radius, float damage, float scale, float burnDps = 0f, float burnSeconds = 0f)
+    {
+        var vfx = CardVfx.Play(explosionVfxPrefab, at);
+        if (vfx != null) vfx.transform.localScale = Vector3.one * scale;
+        LightFlashPool.Flash(at, LightFlashPool.Fire, 1.5f * scale + 0.5f, 0.8f, 0.3f);
+        Sfx.Play(SoundId.MageFireballExplode);
+        if (damage <= 0f && burnDps <= 0f) return;
+        var hits = Physics2D.OverlapCircleAll(at, radius);
+        blastTargets.Clear();
+        EnemyController.CollectDistinct(hits, hits.Length, blastTargets);
+        using (StatSource.Push(StatSource.Skill(1)))
+            foreach (var enemy in blastTargets)
+            {
+                if (enemy == null || enemy.IsDead) continue;
+                if (damage > 0f) enemy.TakeDamage(damage, isDirectPlayerHit: false);
+                if (burnDps > 0f && !enemy.IsDead)
+                {
+                    var status = enemy.GetComponent<StatusEffectController>();
+                    if (status != null) status.ApplyStatusEffect(StatusEffectType.Fire, burnSeconds, burnDps);
+                }
+            }
     }
 
     // Animation Event, no fim do clipe "teleport_end".
