@@ -650,6 +650,24 @@ public class Mage : HeroController, ICloneHero
             int extra = FlameExtraCycles; // chama = 1 animação + Lasting Flames (nível 10 = enquanto segurar)
             lines.Add(new SkillStatLine(UiStrings.SkillDuration, extra == PrimaryDuration.Infinite ? "∞"
                 : SkillTooltipRules.Seconds((1 + extra) * FlameCycleSeconds, comma)));
+            if (immolation) // queima nova (100% do dano/s)
+                lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(PrimaryFireStatusDps())));
+        }
+        else if (slot == 1 && immolation) // Combustão: raio e multiplicador do que faltava da queima
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, MageSpecRules.CombustionRadius.ToString("0")));
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, SkillTooltipRules.Percent(
+                MageSpecRules.CombustionMultiplier(HeroController.Cards.Sum(CardAbility.None, CardStat.CombustionDamage)))));
+        }
+        else if (slot == 1 && pact) // Renascer: explosão por Fênix
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PhoenixBlastDamage())));
+            lines.Add(new SkillStatLine(UiStrings.SkillArea, MageSpecRules.RebirthRadius.ToString("0")));
+        }
+        else if (slot == 2 && pact) // Revoada
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, MageSpecRules.Flock(HeroController.Cards.Sum(CardAbility.None, CardStat.FlockCount)).ToString()));
+            lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(MageSpecRules.FlockSeconds, comma)));
         }
         else if (slot == 2)
         {
