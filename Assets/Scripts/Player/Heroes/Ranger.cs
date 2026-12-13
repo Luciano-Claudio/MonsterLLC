@@ -54,40 +54,15 @@ public class Ranger : HeroController, ICloneHero
     // pode disparar o evento de uma direção 2x sem afetar as outras 7.
     private readonly bool[] knifeThrown = new bool[8];
 
-    // Habilidade Secundária (Shift) — camuflagem (GDD Seção 16/17.2, Sprint 18→19). 3 fases,
-    // cada uma 1 estado só sem direção (igual "die"): start (se escondendo) -> during
-    // (escondido, teto de tempo — ver secondaryAbilityMaxDuration) -> end (surgindo).
-    // Bloqueia tudo (isAttacking reaproveitado — mesmo gate que já bloqueia
-    // PrimaryAttack/UseUltimate, e o movimento fica preso porque nenhum dos 3 estados é
-    // "Walk"). Cancelável: Shift de novo adianta pra "end" antes do teto de tempo acabar.
-    [Header("Habilidade Secundária (Shift) — camuflagem")]
-    // % da Vida Máxima curada por tick, não valor fixo — com tick a cada 1s e teto de 5s na
-    // fase "during", 10%/s dá um teto de cura total de 50% se o jogador ficar camuflado o
-    // tempo inteiro (10% × 5 ticks) — o cap emerge do próprio tick rate × duração, não
-    // precisa de uma variável de teto separada.
-    [SerializeField] private float secondaryAbilityHealPercentPerTick = 0.1f; // 🔢 ajustável
-    [SerializeField] private float secondaryAbilityHealTickInterval = 1f; // 🔢 ajustável
-    [SerializeField] private float secondaryAbilityMaxDuration = 5f; // 🔢 teto de tempo camuflado, passível de nerf/buff — cancelável antes disso
-    private AttackCooldown secondaryAbilityHealTick;
-    private bool isCamouflaged; // só true durante a fase "during" — controla o tick de cura
-    private float camouflageElapsed;
-
-    // #25 "Veterano de Guerra" (GDD Seção 13) — troca a camuflagem por um modo visível/
-    // vulnerável: sem animação de disfarce, sem bloquear isAttacking (Primary Attack/
-    // Ultimate/movimento continuam livres), sem IsPlayerUntargetable/IsDamageImmune (o
-    // "custo real" trocado) — só os efeitos de cura/etc. já comprados na árvore continuam
-    // rodando, no mesmo timing de sempre. Duração cai 30% (compensação do próprio perk).
-    // Decisão de design do GDD (Seção 13): "árvore única, sem fork" — não existem 2 trilhas
-    // separadas, é uma progressão só, e #25 troca o MODO no topo, mantendo #1-24 intactos.
-    private bool veteranoDeGuerraEnabled;
-
-    // true só enquanto a camuflagem CLÁSSICA (fases "escondendo"/"reaparecendo") está usando
-    // isAttacking pra bloquear tudo — nunca true no modo Veterano, onde isAttacking fica
-    // livre pro Primary Attack/Ultimate normais disparar WHILE isCamouflaged também é true.
-    // Sem este flag dedicado, a rede de segurança genérica do Attack/Ultimate em Update()
-    // (que hoje usa "!isCamouflaged") ficaria cega pra qualquer ataque disparado durante um
-    // Shift no modo Veterano, porque isCamouflaged fica true nesse modo também.
-    private bool isAttackingForCamouflage;
+    // Rework do Ranger (2026-12-14) — a Camuflagem saiu. Shift por spec: Crimson = Sangria (estoura o sangramento
+    // de quem está na tela e cura por orbs de sangue); Beastmaster = Rugido (assobio, o urso provoca).
+    [Header("Shift — Sangria (Crimson Arrow)")]
+    [SerializeField] private GameObject bloodOrbPrefab; // o mesmo BloodOrb do Blood Mage
+    [SerializeField] private float bloodOrbSpeed = 10f; // 🔢
+    private bool isCrimson, isBeastmaster;
+    private bool sangriaEndPending; // segura isUsingSecondaryAbility 1 quadro pra base armar a recarga
+    private int sangriaFrame;
+    private readonly List<EnemyController> sangriaTargets = new();
 
     // #26 "Postura de Combate" + #30 "Imortal em Combate" — dano recebido -%, só enquanto o
     // Shift estiver ativo (os 2 somam, igual o padrão shiftDamageReductionPercent do
@@ -100,10 +75,6 @@ public class Ranger : HeroController, ICloneHero
     // ataca durante o disfarce, então nunca há dano causado pra bonificar.
     private float shiftDamageDealtBonusPercent;
 
-    // #28 "Vigor de Batalha" — cura adicional (já em fração de Vida Máxima/tick, não %
-    // inteiro) somada à cura base (secondaryAbilityHealPercentPerTick) — funciona nos 2 modos.
-    private float shiftExtraHealPercentPerTick;
-
     public override string CentralPerkId => RangerPerkIds.Central;
 
     // Valores de design (Inspector) capturados 1x em Awake() — RecomputeEsquerda/Cima()
@@ -114,29 +85,11 @@ public class Ranger : HeroController, ICloneHero
     private float baseKnifeFlightSpeed, baseKnifeMaxDistance, baseKnifeFlightKnockbackForce;
     private float baseKnifeGroundedDuration, baseKnifeGroundedRadius;
     private float baseBleedDamageMultiplier, baseKnifeBleedDuration;
-    private float baseSecondaryAbilityHealPercentPerTick, baseSecondaryAbilityHealTickInterval;
-
-    // Direita #13 "Emboscada Perfeita" — crítico garantido (x2) no 1º disparo após sair da
-    // camuflagem, igual #26 "Ataque Furtivo" mas forçado, não um %/rank.
-    private bool emboscadaPerfeitaEnabled;
-    private bool emboscadaPerfeitaPending;
 
     // #14/#22 — redução de dano CONDICIONAL por limiar de HP (somam com
     // shiftDamageReductionPercent em GetConditionalDamageReductionPercent).
     private float lowHpDamageReductionPercent; // #14, abaixo de 20% HP
     private float criticalHpDamageReductionPercent; // #22, abaixo de 10% HP, binário
-
-    // #16 "Véu Prolongado" — imunidade continua por X segundos depois de sair da camuflagem
-    // CLÁSSICA (curto de propósito, GDD).
-    private float postCamouflageImmunityDuration;
-    private float postCamouflageImmunityRemaining;
-
-    // #17 "Sombra Vingativa" — ao reaparecer, IsPlayerUntargetable continua true por mais X
-    // segundos antes de soltar de vez (sem isso, EnemyController.ForceImmediateAggro() re-
-    // adquire o alvo no exato frame em que a camuflagem acaba, porque GlobalAggroActive
-    // continua true — ver comentário em EnemyController.Update()).
-    private float untargetableGraceDuration;
-    private float untargetableGraceRemaining;
 
     // #18 "Instinto de Sobrevivência" — cooldown -50%/rank SÓ abaixo de 30% HP, por cima do
     // -%/rank incondicional de #8-11 (baseCooldownReductionPercent) — precisa reavaliar a
@@ -146,56 +99,15 @@ public class Ranger : HeroController, ICloneHero
     private float baseCooldownReductionPercent;
     private float lowHpCooldownReductionPercent;
 
-    // #19 "Fôlego Sombrio" — HP máximo temporário +%/rank por alguns segundos ao sair da
-    // camuflagem (não cura o atual, só abre um colchão) — GDD não dá o número de segundos.
-    private float postCamouflageMaxHealthBonusPercent;
-    private float postCamouflageMaxHealthRemaining;
-    private const float PostCamouflageMaxHealthDuration = 5f; // 🔢 GDD: "alguns segundos", sem número exato
-
     // #21 "Instinto Predador" — regen passivo fora do disfarce (inclui tanto parado quanto
     // em combate normal, desde que não esteja escondido) — acumulador pra não repetir o bug
     // de floating text por frame já corrigido no Barbarian/HeroController.
     private float outOfCombatRegenPercentPerSecond;
     private float predatorRegenAccumulator, predatorRegenElapsed;
 
-    // #12 "Disfarce Perfeito" — aura de lentidão em monstros próximos, só no modo CLÁSSICO
-    // (categoria "armadilha do disfarce" do GDD — o Ranger é uma pedra/objeto parado; no modo
-    // Veterano ele não é mais isso). Reaplicada todo frame via EnemyController.
-    // ApplyExternalSlow() — decai sozinha se sair de perto, nunca precisa de "remover".
-    private float perfectDisguiseSlowMultiplier = 1f; // 1 = sem efeito; ex. 0.9 = -10%
-    private const float PerfectDisguiseRadius = 2.5f; // 🔢 GDD não dá o raio exato
-    private static readonly Collider2D[] PerfectDisguiseHits = new Collider2D[16];
-
-    // #15 "Retorno Sombrio" — reembolsa %/rank do cooldown gasto ao CANCELAR manualmente
-    // (nunca no timeout). O cooldown real só começa quando isUsingSecondaryAbility vira
-    // false de verdade (base HeroController.Update(), ver comentário em Update() abaixo) —
-    // por isso isto é um "pedido pendente", consumido assim que essa transição acontecer,
-    // nunca direto em CancelSecondaryAbility().
-    private float cancelCooldownRefundPercent;
-    private float pendingCooldownRefundPercent;
-
-    // #20 "Reflexos nas Sombras" — fases de entrar/sair da camuflagem CLÁSSICA mais rápidas,
-    // via Animator.speed (só durante essas 2 fases — nunca fica setado fora delas). Reset
-    // garantido em 3 pontos: os 2 Animation Events de fim de fase normais, e OnHeroDeath()
-    // como rede de segurança (se a morte interromper no meio da transição).
-    private float transitionSpeedMultiplier = 1f;
-
-    // #23 "Armadilha Camuflada" — reflete dano em quem tocar o disfarce sem saber (só modo
-    // CLÁSSICO, mesma categoria "armadilha" do #12). dedup por HashSet (não TakeDamage() —
-    // ele não repassa quem atacou, então a defesa é detectar o CONTATO físico direto no
-    // Ranger, igual o EnemyContactDamage.cs já faz do lado do monstro).
-    private bool armadilhaCamufladaEnabled;
-    private readonly System.Collections.Generic.HashSet<EnemyController> armadilhaCamufladaHit = new();
-
     // Esquerda — "Dano" (Mira Afiada...Disparo Supremo) soma aqui, consumido direto em
     // AnimationShootEvent() (e também em OnTriggerEnter2D(), ver #23 mais abaixo).
     private float primaryDamagePercent;
-
-    // #26 "Ataque Furtivo" — bônus só no PRIMEIRO disparo depois de sair da camuflagem
-    // (qualquer um dos 2 modos). stealthAttackBonusPercent é o valor do perk; o flag abaixo
-    // é consumido (1x só) no próximo AnimationShootEvent.
-    private float stealthAttackBonusPercent;
-    private bool stealthAttackBonusPending;
 
     // #27 "Tiro à Distância" — dano +%/rank conforme a distância percorrida, até o alcance
     // máximo (repassado pra RangerArrow calcular na hora do hit, onde a distância real
@@ -264,8 +176,6 @@ public class Ranger : HeroController, ICloneHero
         baseKnifeGroundedRadius = knifeGroundedRadius;
         baseBleedDamageMultiplier = bleedDamageMultiplier;
         baseKnifeBleedDuration = knifeBleedDuration;
-        baseSecondaryAbilityHealPercentPerTick = secondaryAbilityHealPercentPerTick;
-        baseSecondaryAbilityHealTickInterval = secondaryAbilityHealTickInterval;
 
         // Aplica de cara qualquer rank já comprado/salvo (Continue Game, ou reabrir a Loja
         // depois de já ter comprado algo nesta run) — mesmo motivo/mesmo padrão de
@@ -293,15 +203,7 @@ public class Ranger : HeroController, ICloneHero
         base.Update();
         UpdatePetSummon();
 
-        // !isAttackingForCamouflage aqui é essencial: a camuflagem CLÁSSICA tem seu próprio
-        // teto de tempo (secondaryAbilityMaxDuration, maior que maxActionDuration) e sua
-        // própria rede de segurança (camouflageElapsed, logo abaixo) — não pode usar a
-        // mesma rede genérica do Attack/Ultimate, senão seria cortada cedo demais
-        // (maxActionDuration é calibrado pro tiro único do primário, bem mais curto). Não dá
-        // pra usar "!isCamouflaged" aqui (como era antes) porque no modo Veterano (#25)
-        // isCamouflaged também fica true, só que isAttacking nesse caso é de um Primary
-        // Attack/Ultimate normal disparado em paralelo — esses SIM precisam da rede genérica.
-        if (isAttacking && !isAttackingForCamouflage)
+        if (isAttacking)
         {
             actionElapsed += Time.deltaTime;
             if (actionElapsed >= maxActionDuration)
@@ -310,18 +212,6 @@ public class Ranger : HeroController, ICloneHero
                 isAttacking = false;
                 isAttackResolving = false;
             }
-        }
-
-        if (isCamouflaged)
-        {
-            secondaryAbilityHealTick.Tick(Time.deltaTime);
-            if (secondaryAbilityHealTick.TryConsume())
-            {
-                using (StatSource.Push(StatSource.Skill(1))) Heal(stats.maxHealth * (secondaryAbilityHealPercentPerTick + shiftExtraHealPercentPerTick));
-            }
-
-            camouflageElapsed += Time.deltaTime;
-            if (camouflageElapsed >= CamouflageMaxDuration) EndCamouflage();
         }
 
         // #29 "Segunda Rajada" — dispara a 2ª rodada de 8 facas sozinha, sem novo input nem
@@ -339,16 +229,6 @@ public class Ranger : HeroController, ICloneHero
             }
         }
 
-        // #16/#17/#19 — janelas temporárias que decaem sozinhas (nunca negativas; não
-        // precisam de evento, só contagem regressiva simples).
-        if (postCamouflageImmunityRemaining > 0f) postCamouflageImmunityRemaining -= Time.deltaTime;
-        if (postCamouflageMaxHealthRemaining > 0f) postCamouflageMaxHealthRemaining -= Time.deltaTime;
-        if (untargetableGraceRemaining > 0f)
-        {
-            untargetableGraceRemaining -= Time.deltaTime;
-            if (untargetableGraceRemaining <= 0f) IsPlayerUntargetable = false;
-        }
-
         // #18 "Instinto de Sobrevivência" — reavaliado todo frame (SetSecondaryCooldownMultiplier
         // é um setter, não um hook reativo como GetConditionalDamageReductionPercent) porque
         // depende do HP ATUAL, que muda a qualquer momento fora de uma compra de perk.
@@ -356,10 +236,9 @@ public class Ranger : HeroController, ICloneHero
         float effectiveCooldownReduction = baseCooldownReductionPercent + (hpFraction < 0.3f ? lowHpCooldownReductionPercent : 0f);
         SetSecondaryCooldownMultiplier(1f - Mathf.Clamp01(effectiveCooldownReduction / 100f));
 
-        // #21 "Instinto Predador" — regen passivo fora do disfarce (acumulador pra não
-        // repetir o bug de floating text por frame, mesmo critério já corrigido no
-        // Barbarian/HeroController.UpdateHpRegen()).
-        if (!isCamouflaged && outOfCombatRegenPercentPerSecond > 0f)
+        // #21 "Instinto Predador" — regen passivo (acumulador pra não repetir o bug de floating text por frame,
+        // mesmo critério já corrigido no Barbarian/HeroController.UpdateHpRegen()).
+        if (outOfCombatRegenPercentPerSecond > 0f)
         {
             using var regenSource = StatSource.Push(StatSource.Regen); // resumo da run
             float healed = HealContinuous(stats.maxHealth * outOfCombatRegenPercentPerSecond / 100f * Time.deltaTime); // teto de 8%/s (balanceamento ×10)
@@ -373,30 +252,11 @@ public class Ranger : HeroController, ICloneHero
             }
         }
 
-        // #12 "Disfarce Perfeito" — só no modo clássico (o Ranger precisa estar
-        // literalmente "parado fingindo ser objeto" pra fazer sentido como armadilha).
-        // Reaplica o debuff em todo monstro na área TODO frame — ApplyExternalSlow() decai
-        // sozinho, então sair do raio = voltar ao normal sem precisar de lógica de saída.
-        if (isCamouflaged && !veteranoDeGuerraEnabled && perfectDisguiseSlowMultiplier < 1f)
+        // Sangria: solta o Shift 1 quadro depois (a base vê a transição e arma a recarga).
+        if (sangriaEndPending && Time.frameCount > sangriaFrame)
         {
-            int hitCount = Physics2D.OverlapCircle(transform.position, PerfectDisguiseRadius, ContactFilter2D.noFilter, PerfectDisguiseHits);
-            for (int i = 0; i < hitCount; i++)
-            {
-                if (!PerfectDisguiseHits[i].CompareTag("Enemy")) continue;
-                var enemy = PerfectDisguiseHits[i].GetComponent<EnemyController>();
-                if (enemy != null) enemy.ApplyExternalSlow(perfectDisguiseSlowMultiplier, 0.2f);
-            }
-        }
-
-        // #15 "Retorno Sombrio" — só aplica o reembolso QUANDO o cooldown real de verdade
-        // começa a contar (base.Update(), chamado no topo deste método, já rodou ESTE mesmo
-        // frame) — nunca direto em CancelSecondaryAbility(), porque no modo clássico o
-        // cooldown só começa quando a animação de "reaparecendo" termina de tocar, não no
-        // instante do cancelamento.
-        if (pendingCooldownRefundPercent > 0f && !isUsingSecondaryAbility)
-        {
-            ReduceSecondaryCooldownRemaining(SecondaryAbilityCooldownDuration * pendingCooldownRefundPercent / 100f);
-            pendingCooldownRefundPercent = 0f;
+            sangriaEndPending = false;
+            isUsingSecondaryAbility = false;
         }
     }
 
@@ -425,27 +285,21 @@ public class Ranger : HeroController, ICloneHero
         Vector2 forward = PrimaryFromAuto && AutoAttackOn && TryAutoLeadDirection(transform.position, arrowSpeed, out Vector2 lead)
             ? lead : RawAimDirection;
 
-        // #26 "Ataque Furtivo" / Direita #13 "Emboscada Perfeita" — bônus/crítico garantido
-        // só no 1º disparo depois de sair da camuflagem, consumidos aqui (no disparo em si,
-        // não no hit — "primeiro disparo" é sobre a AÇÃO).
-        float stealthBonus = stealthAttackBonusPending ? stealthAttackBonusPercent / 100f : 0f;
-        stealthAttackBonusPending = false;
-        float guaranteedCritMultiplier = emboscadaPerfeitaPending ? 2f : 1f;
-        emboscadaPerfeitaPending = false;
-
         // Balanceamento (pedido do usuário): dividir o dano do golpe entre as flechas estava
         // quebrando o Ranger (mais flechas = cada uma mais fraca, sem ganho real) — GDD Seção
         // 17.2 original foi revertido. Cada flecha agora carrega o dano CHEIO do golpe como
         // sua própria reserva de perfuração, não mais uma fração. Esquerda "Dano" (#1-5) +
-        // #26 + Central entram todos aqui, mesma fórmula do Barbarian.
-        FireArrowVolley(transform.position, forward, ArrowReserve(stealthBonus, guaranteedCritMultiplier));
+        // Central entram todos aqui, mesma fórmula do Barbarian.
+        FireArrowVolley(transform.position, forward, ArrowReserve());
     }
 
     // A rajada do primário (herói ou clone — CloneSource.Current diz quem): mesma quantidade de flechas, na formação.
     private void FireArrowVolley(Vector2 origin, Vector2 forward, float reservePerArrow)
     {
         Vector2 lateral = new Vector2(-forward.y, forward.x);
-        float arrowBleedPerSecond = ArrowBleedPerSecond();
+        float arrowBleedPerSecond = isCrimson ? reservePerArrow * RangerSpecRules.BleedPerSecondOfHit : ArrowBleedPerSecond();
+        float arrowBleedDuration = isCrimson ? RangerSpecRules.BleedSeconds : knifeBleedDuration;
+        int crimsonStacks = isCrimson ? CrimsonStacks : 0;
         float arrowScale = ArrowScale();
 
         int totalArrows = TotalArrows();
@@ -461,17 +315,23 @@ public class Ranger : HeroController, ICloneHero
             // só a CHANCE por flecha é própria desta família.
             var arrow = arrowObj.GetComponent<RangerArrow>();
             arrow.Launch(forward, reservePerArrow, arrowSpeed, arrowLifetime, arrowKnockbackForce,
-                distanceDamageBonusPercent, arrowBleedChancePercent, arrowBleedPerSecond, knifeBleedDuration,
+                distanceDamageBonusPercent, arrowBleedChancePercent, arrowBleedPerSecond, arrowBleedDuration,
                 boomerangArrowEnabled, infinitePierceEnabled);
+            if (crimsonStacks > 0) arrow.SetCrimson(crimsonStacks);
             arrow.SetVolley(volley);
         }
     }
 
     // Dano/sangramento/tamanho de cada flecha do primário — o mesmo cálculo serve ao clone (CloneAttack).
-    private float ArrowReserve(float stealthBonus, float guaranteedCritMultiplier) =>
+    // Crimson Arrow: golpe × CrimsonHitShare (o dano vai pro sangramento).
+    private float ArrowReserve() =>
         stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f)
-            * (1f + stealthBonus) * guaranteedCritMultiplier * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
-            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage);
+            * HeroController.CentralDamageMultiplier * GetShiftDamageDealtMultiplier()
+            * HeroController.Cards.Get(CardAbility.Primary, CardStat.Damage)
+            * (isCrimson ? RangerSpecRules.CrimsonHitShare : 1f);
+
+    // Crimson Arrow: pilhas do sangramento (5 + Hemorragia).
+    private int CrimsonStacks => RangerSpecRules.BleedStacks(HeroController.Cards.Sum(CardAbility.None, CardStat.BleedStacks));
 
     // Flechas por rajada: base + cartas (etapa 4) + loja permanente (Multishot).
     private int TotalArrows() => arrowCount + Mathf.RoundToInt(HeroController.Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount))
@@ -483,13 +343,13 @@ public class Ranger : HeroController, ICloneHero
     private float ArrowScale() => HeroController.Cards.Get(CardAbility.Primary, CardStat.Area) * HeroController.CardAttackSizeFactor
         * (1f + (CloneSource.Current == null ? CardRunState.NextPrimaryArea : 0f)); // etapa 4 + Colossus + Relentless Momentum (só do herói)
 
-    // Clone (carta): a rajada inteira do primário saindo do clone, sem os bônus de "primeiro disparo" da camuflagem.
+    // Clone (carta): a rajada inteira do primário saindo do clone.
     public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
     {
         Vector2 dir = target != null ? ((Vector2)(target.transform.position - clone.transform.position)).normalized : clone.Facing;
         if (dir == Vector2.zero) return;
         Sfx.Play(SoundId.RangerShot);
-        FireArrowVolley(clone.transform.position, dir, ArrowReserve(0f, 1f));
+        FireArrowVolley(clone.transform.position, dir, ArrowReserve());
     }
 
     // A ultimate do clone: as 8 facas de uma vez, a partir dele.
@@ -600,10 +460,9 @@ public class Ranger : HeroController, ICloneHero
         bool comma = Loc.UsesDecimalComma;
         if (slot == 0)
         {
-            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(ArrowReserve(0f, 1f))));
+            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(ArrowReserve())));
             lines.Add(new SkillStatLine(UiStrings.SkillCount, TotalArrows().ToString()));
         }
-        else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(CamouflageMaxDuration, comma)));
         else if (slot == 2)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(KnifeFlightDamage())));
@@ -621,6 +480,7 @@ public class Ranger : HeroController, ICloneHero
         knife.Launch(dir, flightDamage, groundedDamage, bleedDamagePerSecond,
             knifeFlightSpeed, knifeMaxDistance, knifeFlightKnockbackForce, knifeGroundedDuration, knifeGroundedTickInterval, knifeGroundedRadius, knifeGroundedKnockbackForce, knifeBleedDuration);
         knife.SetShatter(UltimateCardRules.ShatterPercent(HeroController.Cards.Level(CardAbility.Ultimate, CardStat.UltimateShatter))); // Ultimate Estilhaçada
+        knife.SetBleedStacks(isCrimson ? CrimsonStacks : 0); // Crimson Arrow: as facas também acumulam
     }
 
     private static Vector2 RotateDirection(Vector2 dir, float angleDeg)
@@ -637,7 +497,7 @@ public class Ranger : HeroController, ICloneHero
     }
 
     // Auto Play — flecha vai até velocidade × duração (limitado à tela em AutoPlayRules.CapRange);
-    // Camuflagem só com HP baixo e monstro colado (no modo clássico ela prende o herói parado).
+    // Sangria com muitos sangrando na tela (ou ferido e alguém sangrando).
     protected override float AutoPlayPrimaryRange => arrowSpeed * arrowLifetime;
     // Pose do arco já mira com antecipação (a flecha recalcula no disparo).
     protected override Vector2 AutoPlayAimPoint()
@@ -647,71 +507,92 @@ public class Ranger : HeroController, ICloneHero
         return AutoPlayRules.TryIntercept(pos, target, AutoTargetVelocity, arrowSpeed, out Vector2 dir)
             ? pos + dir * (target - pos).magnitude : target;
     }
-    protected override bool ShiftUsesAim => false; // Camuflagem não mira
-    protected override bool AutoPlayWantsShift() => false; // provisório: Tasks 3/4 do rework ligam Sangria/Rugido
+    protected override bool ShiftUsesAim => false; // Sangria e Rugido não miram
+    protected override bool AutoPlayWantsShift()
+    {
+        if (isCrimson) return AutoPlayRules.RangerWantsSangria(CollectBleedingOnScreen(sangriaTargets), HealthFraction);
+        return false; // Rugido: Task 4
+    }
+
+    // Recarga base por spec: Sangria 8 s.
+    protected override float ShiftBaseFactor =>
+        isCrimson ? RangerSpecRules.SangriaCooldown / SecondaryAbilityBaseSeconds : 1f;
 
     protected override void UseSecondaryAbility()
     {
-        Sfx.Play(SoundId.RangerShift); // sistema de som
-        // #25 "Veterano de Guerra" — modo visível: sem animação, sem bloquear isAttacking
-        // (Primary Attack/Ultimate/movimento continuam livres), sem IsPlayerUntargetable —
-        // só os efeitos de cura/etc. já comprados na árvore rodando, no mesmo timing de
-        // sempre (BeginCamouflageEffects() é a MESMA lógica que o modo clássico só dispara
-        // via Animation Event, ver AnimationCamouflageHiddenEvent()).
-        if (veteranoDeGuerraEnabled)
+        if (isCrimson) { Sangria(); return; }
+        isUsingSecondaryAbility = false; // Rugido: Task 4
+    }
+
+    // Sangria (Crimson Arrow): sem animação. Estoura o sangramento de todo monstro na tela (o dano que ainda ia causar
+    // sai de uma vez) e solta 1 orb de sangue por monstro (teto MaxOrbs); cada orb cura OrbHeal da vida máxima.
+    // Ninguém sangrando: nada acontece e a recarga não arma.
+    private void Sangria()
+    {
+        int count = CollectBleedingOnScreen(sangriaTargets);
+        if (count == 0)
         {
-            BeginCamouflageEffects();
+            isUsingSecondaryAbility = false; // mesmo quadro: a base nunca vê o Shift ligado, a recarga não arma
             return;
         }
 
-        // isAttacking bloqueia PrimaryAttack/UseUltimate (mesma trava que eles já usam) e,
-        // como nenhum dos 3 estados da camuflagem é "Walk", o movimento já fica preso
-        // sozinho (regra geral do HeroController, Seção 16) — não precisa de flag nova.
-        isAttacking = true;
-        isAttackingForCamouflage = true;
-        actionElapsed = 0f;
-        // #20 "Reflexos nas Sombras" — acelera só a fase "escondendo" (Animator.speed é
-        // GLOBAL, então isto nunca fica setado fora das 2 fases de transição — ver os 2
-        // pontos de reset: AnimationCamouflageHiddenEvent() logo abaixo e OnHeroDeath()).
-        if (animator != null) animator.speed = transitionSpeedMultiplier;
-        AnimatorTrigger("SecondaryAbilityTrigger");
+        Sfx.Play(SoundId.RangerShift); // sistema de som
+        int orbs = RangerSpecRules.Orbs(count);
+        float orbHeal = RangerSpecRules.OrbHeal(HeroController.Cards.Sum(CardAbility.None, CardStat.SangriaHeal)) * EffectiveMaxHealth;
+        for (int i = 0; i < sangriaTargets.Count; i++)
+        {
+            var enemy = sangriaTargets[i];
+            Vector2 at = enemy.transform.position;
+            var status = enemy.GetComponent<StatusEffectController>();
+            float damage = status != null ? status.Detonate(StatusEffectType.Bleeding) : 0f;
+            LightFlashPool.Flash(at, CrimsonBleed.Crimson, 1.5f, 0.8f, 0.3f);
+            if (damage > 0f)
+                using (StatSource.Push(StatSource.Skill(1))) enemy.TakeDamage(damage, isDirectPlayerHit: false);
+            if (i < orbs) LaunchBloodOrb(at, orbHeal);
+        }
+
+        sangriaEndPending = true; // solta no próximo quadro (Update) — a base arma a recarga
+        sangriaFrame = Time.frameCount;
     }
 
-    // Animation Event, no fim do clipe de "se escondendo" — o Animator já transiciona
-    // sozinho pro estado "during" (Exit Time, sem condição), esse evento só sincroniza a
-    // parte de código (começa a cura, avisa os monstros que o player sumiu). Só existe no
-    // modo clássico (sem #25) — o modo Veterano chama BeginCamouflageEffects() direto em
-    // UseSecondaryAbility(), sem esperar clipe nenhum.
-    public void AnimationCamouflageHiddenEvent()
+    // Monstros vivos na tela com Bleeding, do mais perto pro mais longe (os orbs saem dos mais perto primeiro).
+    private int CollectBleedingOnScreen(List<EnemyController> into)
     {
-        BeginCamouflageEffects();
-        IsPlayerUntargetable = true; // só no modo clássico (único que dispara este evento)
-        // #20 "Reflexos nas Sombras" — fim da fase "escondendo", volta a velocidade normal
-        // (a fase "during" nunca precisa de velocidade alterada).
-        if (animator != null) animator.speed = 1f;
-        armadilhaCamufladaHit.Clear(); // #23 — nova janela de disfarce, pode refletir de novo nos mesmos monstros
+        into.Clear();
+        WorldSpawnUtility.GetViewExtents(out Vector2 viewCenter, out float halfW, out float halfH);
+        AutoPlayRules.SetView(halfW, halfH);
+        foreach (var hit in Physics2D.OverlapCircleAll(viewCenter, AutoPlayRules.ScanRadius))
+        {
+            if (!hit.CompareTag("Enemy")) continue;
+            var enemy = hit.GetComponent<EnemyController>();
+            if (enemy == null || enemy.IsDead || into.Contains(enemy)) continue;
+            if (!AutoPlayRules.OnScreen((Vector2)enemy.transform.position - viewCenter)) continue;
+            var status = enemy.GetComponent<StatusEffectController>();
+            if (status == null || status.StackCount(StatusEffectType.Bleeding) == 0) continue;
+            into.Add(enemy);
+        }
+        Vector2 me = transform.position;
+        into.Sort((a, b) => ((Vector2)a.transform.position - me).sqrMagnitude.CompareTo(((Vector2)b.transform.position - me).sqrMagnitude));
+        return into.Count;
     }
 
-    // Compartilhado pelos 2 modos — liga o tick de cura e o timer da janela de efeitos. O
-    // que muda entre os modos é só QUEM chama isto (Animation Event vs. direto em
-    // UseSecondaryAbility()) e se IsPlayerUntargetable/IsDamageImmune também ligam.
-    private void BeginCamouflageEffects()
+    private void LaunchBloodOrb(Vector2 from, float heal)
     {
-        isCamouflaged = true;
-        camouflageElapsed = 0f;
-        secondaryAbilityHealTick = new AttackCooldown(secondaryAbilityHealTickInterval);
+        if (bloodOrbPrefab == null) { OnSangriaOrbArrived(heal); return; }
+        var obj = Instantiate(bloodOrbPrefab, from, Quaternion.identity, HeroController.HerosContainer);
+        var orb = obj.GetComponent<BloodOrb>();
+        if (orb != null) orb.Launch(transform, bloodOrbSpeed, heal, OnSangriaOrbArrived);
     }
 
-    // Imune a dano a viagem INTEIRA da camuflagem CLÁSSICA (start + during + end), não só o
-    // "during" — um Slime de contato ou um golpe que já estava a caminho não pode contar
-    // enquanto o Ranger está se escondendo/escondido/reaparecendo. #25 "Veterano de Guerra"
-    // remove essa imunidade por completo (GDD Seção 13: "o custo real" trocado por poder
-    // continuar lutando) — #26/#30 (redução de dano recebido) existem justamente pra
-    // compensar essa vulnerabilidade nova, não pra substituir a imunidade de antes.
-    // #16 "Véu Prolongado" soma uma janela extra de imunidade depois do modo clássico acabar
-    // (postCamouflageImmunityRemaining), fora da viagem normal da camuflagem.
-    protected override bool IsDamageImmune =>
-        (isUsingSecondaryAbility && !veteranoDeGuerraEnabled) || postCamouflageImmunityRemaining > 0f;
+    // Orb chegou: cura e pisca "Heal". Ranger morto (ou já destruído): nada.
+    private void OnSangriaOrbArrived(float heal)
+    {
+        if (this == null || HealthSystem.IsDead(stats.health)) return;
+        using (StatSource.Push(StatSource.Skill(1))) Heal(heal);
+        Sfx.Play(SoundId.BloodOrbArrive);
+        var status = GetComponent<StatusEffectController>();
+        if (status != null) status.FlashStatus(StatusEffectType.Heal, 0.3f);
+    }
 
     // #26 "Postura de Combate" + #30 "Imortal em Combate" (Shift ativo) + #14/#22 (limiar de
     // HP baixo/crítico, incondicional do Shift) — todos somam.
@@ -724,113 +605,15 @@ public class Ranger : HeroController, ICloneHero
         return percent;
     }
 
-    // #19 "Fôlego Sombrio" — HP máximo temporário, só durante a janela pós-camuflagem.
-    protected override float GetConditionalMaxHealthBonusPercent() =>
-        postCamouflageMaxHealthRemaining > 0f ? postCamouflageMaxHealthBonusPercent : 0f;
-
     // #27 "Fúria Curativa" — dano causado +%, só enquanto o Shift estiver ativo.
     private float GetShiftDamageDealtMultiplier() =>
         isUsingSecondaryAbility ? (1f + shiftDamageDealtBonusPercent / 100f) * HeroController.Cards.GetOwn(CardAbility.Shift, CardStat.Damage) : 1f;
 
-    // Shift de novo durante a camuflagem — só faz efeito depois que a janela de efeitos
-    // realmente começou (cancelar no meio da animação de esconder, no modo clássico, ainda
-    // não existe como caso de uso — pré-existente, não mudou aqui).
-    protected override void CancelSecondaryAbility()
-    {
-        if (!isCamouflaged) return;
-        // #15 "Retorno Sombrio" — só arma o pedido de reembolso aqui (cancelamento MANUAL,
-        // nunca no timeout automático de Update()) — consumido mais tarde, no frame exato em
-        // que o cooldown de verdade começa a contar (ver Update()).
-        if (cancelCooldownRefundPercent > 0f) pendingCooldownRefundPercent = cancelCooldownRefundPercent;
-        EndCamouflage();
-    }
-
-    // Compartilhado entre o cancelamento manual (Shift de novo) e o teto de tempo
-    // (secondaryAbilityMaxDuration, já reduzido 30% no modo Veterano — estourado) — os dois
-    // terminam a janela de efeitos do mesmo jeito.
-    private void EndCamouflage()
-    {
-        isCamouflaged = false;
-        // #26 "Ataque Furtivo" / #13 "Emboscada Perfeita" — armam o bônus do próximo disparo,
-        // nos 2 modos (clássico ou Veterano) — "sair da camuflagem" vale pros 2, é a mesma
-        // janela de efeitos.
-        stealthAttackBonusPending = true;
-        if (emboscadaPerfeitaEnabled) emboscadaPerfeitaPending = true;
-
-        // #16/#17/#19 só fazem sentido no modo CLÁSSICO (onde existe disfarce/untargetable
-        // de verdade pra estender) — no modo Veterano não há nada pra prolongar, solta
-        // IsPlayerUntargetable na hora (nem chegou a ligar nesse modo, mas reforça por
-        // segurança).
-        if (veteranoDeGuerraEnabled)
-        {
-            IsPlayerUntargetable = false;
-            // Sem clipe de "reaparecendo" nesse modo — fecha a janela direto, sem animação
-            // (o Animation Event AnimationCamouflageEndEvent() nunca dispararia pra avisar).
-            isUsingSecondaryAbility = false;
-            return;
-        }
-
-        if (postCamouflageImmunityDuration > 0f) postCamouflageImmunityRemaining = postCamouflageImmunityDuration;
-        if (postCamouflageMaxHealthBonusPercent > 0f) postCamouflageMaxHealthRemaining = PostCamouflageMaxHealthDuration;
-        // #17 "Sombra Vingativa" — mantém IsPlayerUntargetable=true por mais X segundos em
-        // vez de soltar na hora (ver o decaimento em Update()); sem isso,
-        // EnemyController.ForceImmediateAggro() readquire o alvo no mesmo frame.
-        if (untargetableGraceDuration > 0f) untargetableGraceRemaining = untargetableGraceDuration;
-        else IsPlayerUntargetable = false;
-
-        // #20 "Reflexos nas Sombras" — acelera a fase "reaparecendo" (reset no Animation
-        // Event logo abaixo).
-        if (animator != null) animator.speed = transitionSpeedMultiplier;
-        AnimatorTrigger("SecondaryAbilityEndTrigger");
-    }
-
-    // #25 "Veterano de Guerra" — a janela de efeitos dura 30% menos nesse modo.
-    private float CamouflageMaxDuration =>
-        (veteranoDeGuerraEnabled ? secondaryAbilityMaxDuration * 0.7f : secondaryAbilityMaxDuration)
-        * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // etapa 4 — carta de duração da camuflagem
-
-    // Camuflagem CLÁSSICA só termina pelo AnimationCamouflageEndEvent (ver HeroController.SecondaryEndsByAnimation).
-    // O Veterano termina por tempo (EndCamouflage no Update), então não precisa da rede.
-    private const float CamouflageClipsMargin = 3f; // 🔢 folga pros clipes de esconder + reaparecer
-    protected override bool SecondaryEndsByAnimation => !veteranoDeGuerraEnabled;
-    protected override float SecondaryAbilityMaxTrip => CamouflageMaxDuration + CamouflageClipsMargin;
-
-    // Prisão (teia/gelo) no meio da camuflagem, ou a animação de fim que nunca chegou: sai da
-    // camuflagem na hora, sem os bônus de "sair do disfarce" (não foi uma saída de verdade).
-    protected override void InterruptSecondaryAbility(bool byTrap)
-    {
-        isCamouflaged = false;
-        isAttacking = false;
-        isAttackingForCamouflage = false;
-        isUsingSecondaryAbility = false;
-        untargetableGraceRemaining = 0f;
-        IsPlayerUntargetable = false;
-        if (animator == null) return;
-        animator.speed = 1f; // #20 — a fase acelerada pode ter sido cortada no meio
-        // Gatilho armado e não consumido dispararia sozinho no próximo Shift (cortaria a camuflagem nova).
-        animator.ResetTrigger("SecondaryAbilityTrigger");
-        animator.ResetTrigger("SecondaryAbilityEndTrigger");
-        // Rede de tempo (sem Prisão): se o Animator ficou parado no "escondido", manda reaparecer.
-        if (!byTrap && animator.GetCurrentAnimatorStateInfo(0).IsName("shift_during"))
-            animator.SetTrigger("SecondaryAbilityEndTrigger");
-    }
-
-    // Animation Event, no fim do clipe de "reaparecendo" — só existe no modo clássico.
-    public void AnimationCamouflageEndEvent()
-    {
-        isAttacking = false;
-        isAttackingForCamouflage = false;
-        isUsingSecondaryAbility = false;
-        if (animator != null) animator.speed = 1f; // #20 — fim da fase acelerada
-    }
-
-    // #20 "Reflexos nas Sombras" — rede de segurança: se a morte interromper o Ranger NO
-    // MEIO de uma fase acelerada (animator.speed != 1), sem isso o respawn nasceria com
-    // TODAS as animações (não só a camuflagem) rodando na velocidade errada pra sempre.
+    // Morte: Sangria pendente não fica presa.
     protected override void OnHeroDeath()
     {
         base.OnHeroDeath();
-        if (animator != null) animator.speed = 1f;
+        sangriaEndPending = false;
     }
 
     // Tabela compartilhada pelos 2 capstones de dano (Disparo Supremo/Lâmina Suprema) — mesmo
@@ -865,7 +648,9 @@ public class Ranger : HeroController, ICloneHero
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
         if (spec == null) return;
-        arrowBleedChancePercent = spec.id == SpecCrimsonArrow ? 100f : 0f;
+        isCrimson = spec.id == SpecCrimsonArrow;
+        isBeastmaster = spec.id == SpecBeastmaster;
+        arrowBleedChancePercent = isCrimson ? 100f : 0f;
         if (petSummoner != null) petSummoner.HasPet = spec.id == SpecBeastmaster;
     }
 
@@ -962,7 +747,6 @@ public class Ranger : HeroController, ICloneHero
             + PerkState.GetRank(RangerPerkIds.EsquerdaOlhoDeFalcao) * 8f;
         HeroController.PrimaryCritChance = Mathf.Clamp01(critPercent / 100f);
 
-        stealthAttackBonusPercent = PerkState.GetRank(RangerPerkIds.EsquerdaAtaqueFurtivo) * 20f;
         distanceDamageBonusPercent = PerkState.GetRank(RangerPerkIds.EsquerdaTiroADistancia) * 20f;
         // 🔢 PLACEHOLDER — GDD (#28) só diz "%/rank" sem valor exato, mesmo critério usado
         // nos placeholders do Barbarian/Direita do Ranger.
@@ -1035,22 +819,6 @@ public class Ranger : HeroController, ICloneHero
 
     private void RecomputeDireita()
     {
-        // "Cura por tick" (#1-4) — soma em PONTOS percentuais direto na fração de cura/tick
-        // (ex.: rank5 de Regeneração Furtiva sozinho = +10 pontos em cima dos 10% base = 20%
-        // por tick) — não é um multiplicador do valor, é aditivo, consistente com a escala
-        // dos números do GDD (2-5%) serem comparáveis à base (10%).
-        float healBonusPoints = PerkState.GetRank(RangerPerkIds.DireitaRegeneracaoFurtiva) * 2f
-            + PerkState.GetRank(RangerPerkIds.DireitaCuraSilenciosa) * 3f
-            + PerkState.GetRank(RangerPerkIds.DireitaRenovacaoNaSombra) * 4f
-            + PerkState.GetRank(RangerPerkIds.DireitaVidaOculta) * 5f;
-        secondaryAbilityHealPercentPerTick = baseSecondaryAbilityHealPercentPerTick + healBonusPoints / 100f;
-
-        // "Frequência da cura" (#5-7) — reduz o intervalo entre ticks.
-        float tickIntervalReductionPercent = PerkState.GetRank(RangerPerkIds.DireitaPulsoVital) * 10f
-            + PerkState.GetRank(RangerPerkIds.DireitaFluxoConstante) * 15f
-            + PerkState.GetRank(RangerPerkIds.DireitaRitmoDaSombra) * 20f;
-        secondaryAbilityHealTickInterval = baseSecondaryAbilityHealTickInterval * (1f - Mathf.Clamp01(tickIntervalReductionPercent / 100f));
-
         // "Cooldown" (#8-11) + #29 "Reflexos de Veterano" (achado faltando numa auditoria de
         // descrição, 2026-11-12 — nunca tinha entrado nesta soma) — incondicional; combinado
         // com #18 (condicional, HP baixo) todo frame em Update(), não aqui
@@ -1061,55 +829,23 @@ public class Ranger : HeroController, ICloneHero
             + PerkState.GetRank(RangerPerkIds.DireitaDissipacaoRapida) * 15f
             + PerkState.GetRank(RangerPerkIds.DireitaReflexosDeVeterano) * 20f;
 
-        // #12 "Disfarce Perfeito" — 🔢 PLACEHOLDER, GDD não dá o %/rank exato.
-        float disfarcePerfeitoPercent = PerkState.GetRank(RangerPerkIds.DireitaDisfarcePerfeito) * 10f;
-        perfectDisguiseSlowMultiplier = 1f - Mathf.Clamp01(disfarcePerfeitoPercent / 100f);
-
-        // #13 "Emboscada Perfeita" — binário.
-        emboscadaPerfeitaEnabled = PerkState.GetRank(RangerPerkIds.DireitaEmboscadaPerfeita) >= 1;
-
         // #14 "Reflexos de Emergência" — redução condicional (abaixo de 20% HP).
         lowHpDamageReductionPercent = PerkState.GetRank(RangerPerkIds.DireitaReflexosDeEmergencia) * 10f;
-
-        // #15 "Retorno Sombrio" — 🔢 PLACEHOLDER, GDD não dá o %/rank exato.
-        cancelCooldownRefundPercent = PerkState.GetRank(RangerPerkIds.DireitaRetornoSombrio) * 15f;
-
-        // #16 "Véu Prolongado" — 0.5/1/1.5s por rank (tabela, não rank*X).
-        int veuProlongadoRank = PerkState.GetRank(RangerPerkIds.DireitaVeuProlongado);
-        float[] veuProlongadoDuration = { 0f, 0.5f, 1f, 1.5f };
-        postCamouflageImmunityDuration = veuProlongadoDuration[Mathf.Clamp(veuProlongadoRank, 0, 3)];
-
-        // #17 "Sombra Vingativa" — segundos/rank de perda de alvo ao reaparecer.
-        // 🔢 PLACEHOLDER — GDD não dá o número exato de segundos/rank.
-        untargetableGraceDuration = PerkState.GetRank(RangerPerkIds.DireitaSombraVingativa) * 1f;
 
         // #18 "Instinto de Sobrevivência" — cooldown -50%/rank condicional (abaixo de 30% HP).
         lowHpCooldownReductionPercent = PerkState.GetRank(RangerPerkIds.DireitaInstintoDeSobrevivencia) * 50f;
 
-        // #19 "Fôlego Sombrio" — HP máximo temporário +%/rank.
-        // 🔢 PLACEHOLDER — GDD não dá o %/rank exato.
-        postCamouflageMaxHealthBonusPercent = PerkState.GetRank(RangerPerkIds.DireitaFolegoSombrio) * 10f;
-
-        // #20 "Reflexos nas Sombras" — 🔢 PLACEHOLDER, GDD não dá o %/rank exato.
-        float reflexosNasSombrasPercent = PerkState.GetRank(RangerPerkIds.DireitaReflexosNasSombras) * 10f;
-        transitionSpeedMultiplier = 1f + reflexosNasSombrasPercent / 100f;
-
-        // #21 "Instinto Predador" — regen passivo fora do disfarce.
+        // #21 "Instinto Predador" — regen passivo.
         // 🔢 PLACEHOLDER — GDD não dá o %/rank exato.
         outOfCombatRegenPercentPerSecond = PerkState.GetRank(RangerPerkIds.DireitaInstintoPredador) * 1f;
 
         // #22 "Última Linha de Defesa" — binário, -40% abaixo de 10% HP.
         criticalHpDamageReductionPercent = PerkState.GetRank(RangerPerkIds.DireitaUltimaLinhaDeDefesa) >= 1 ? 40f : 0f;
 
-        // #23 "Armadilha Camuflada" — binário.
-        armadilhaCamufladaEnabled = PerkState.GetRank(RangerPerkIds.DireitaArmadilhaCamuflada) >= 1;
-
-        // #24 "Instinto Caçador" — ganho de energia da Ultimate +%/rank, enquanto a
-        // camuflagem estiver em cooldown (condição avaliada na leitura, em
+        // #24 "Instinto Caçador" — ganho de energia da Ultimate +%/rank, enquanto o
+        // Shift estiver em cooldown (condição avaliada na leitura, em
         // UltimateEnergyMultiplier — ver comentário lá).
         direitaEnergyGainBonusPercent = PerkState.GetRank(RangerPerkIds.DireitaInstintoCacador) * 10f;
-
-        veteranoDeGuerraEnabled = PerkState.GetRank(RangerPerkIds.DireitaVeteranoDeGuerra) >= 1;
 
         // #26/#27/#28 — 🔢 PLACEHOLDER, GDD só diz "%/rank" sem valor exato (mesmo critério
         // de vários casos do Barbarian). #30 "Imortal em Combate" é 1 rank, "drasticamente" —
@@ -1117,7 +853,6 @@ public class Ranger : HeroController, ICloneHero
         shiftDamageReductionPercent = PerkState.GetRank(RangerPerkIds.DireitaPosturaDeCombate) * 10f
             + (PerkState.GetRank(RangerPerkIds.DireitaImortalEmCombate) >= 1 ? 60f : 0f);
         shiftDamageDealtBonusPercent = PerkState.GetRank(RangerPerkIds.DireitaFuriaCurativa) * 15f;
-        shiftExtraHealPercentPerTick = PerkState.GetRank(RangerPerkIds.DireitaVigorDeBatalha) * 5f / 100f;
     }
 
     // Sem Card Framework ainda (Sprint 35) — incremento manual só pra provar o leque nesta sprint.
@@ -1128,25 +863,4 @@ public class Ranger : HeroController, ICloneHero
         Debug.Log($"[Ranger] arrowCount = {arrowCount}");
     }
 
-    // #23 "Armadilha Camuflada" — monstro que TOCA o disfarce (dano de contato, ex.: Slime,
-    // via EnemyContactDamage.cs do lado dele) reflete o dano nele mesmo. TakeDamage() não
-    // repassa quem atacou, então detecta o contato físico direto AQUI, no Ranger (mesmo
-    // padrão de trigger que EnemyContactDamage.cs já usa do lado do monstro). Só modo
-    // CLÁSSICO (categoria "armadilha do disfarce" — no modo Veterano o Ranger não é mais um
-    // objeto parado pra "tocar sem saber"). Dedup por monstro por janela de disfarce
-    // (armadilhaCamufladaHit, limpo em AnimationCamouflageHiddenEvent) — nunca pune o mesmo
-    // monstro 2x na mesma vez que ele fica "grudado" no Ranger.
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!armadilhaCamufladaEnabled || !isCamouflaged || veteranoDeGuerraEnabled) return;
-        if (!other.CompareTag("Enemy")) return;
-        var enemy = other.GetComponent<EnemyController>();
-        if (enemy == null || !armadilhaCamufladaHit.Add(enemy)) return;
-
-        // Reflete o equivalente a 1 golpe primário completo — GDD não dá o valor exato
-        // ("reflete dano nele mesmo", sem número), escolhido pra doer de verdade sem ser um
-        // insta-kill, consistente com o resto do kit.
-        float reflectDamage = stats.damage * attackDamageMultiplier * (1f + primaryDamagePercent / 100f) * HeroController.CentralDamageMultiplier;
-        using (StatSource.Push(StatSource.Perk)) enemy.TakeDamage(reflectDamage, isDirectPlayerHit: false);
-    }
 }

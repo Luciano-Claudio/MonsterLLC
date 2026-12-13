@@ -51,9 +51,29 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
     private EnemyController ignoreTarget; // filho: o inimigo que gerou a cópia não é acertado de novo
     private EnemyController homingTarget;
 
+    // Rework do Ranger (2026-12-14) — Crimson Arrow: a flecha atravessa CrimsonPierce monstros com o dano cheio (sem
+    // gastar a reserva), o sangramento tem pilha própria, e ela é carmesim com rastro vermelho. 0 = flecha normal.
+    private int crimsonStacks;
+    private int crimsonHitsLeft;
+    private PixelTrail crimsonTrail;
+    private SpriteRenderer spriteRenderer;
+    private static readonly Color CrimsonTrailColor = new Color(0.9f, 0.1f, 0.15f, 0.9f);
+
+    public void SetCrimson(int bleedStacks)
+    {
+        crimsonStacks = Mathf.Max(1, bleedStacks);
+        crimsonHitsLeft = 1 + RangerSpecRules.CrimsonPierce;
+        crimsonTrail ??= new PixelTrail(CrimsonTrailColor, 0.02f, 0.2f, 0f);
+        if (spriteRenderer != null) spriteRenderer.color = CrimsonBleed.Crimson;
+    }
+
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
-    private void Awake() => PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+    private void Awake()
+    {
+        PhysicsUtility.EnsureKinematicRigidbody2D(gameObject);
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
 
     // Fila de projéteis (HeroProjectilePool): volta tudo ao que um Instantiate novo teria.
     public void ResetForReuse()
@@ -66,6 +86,8 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         launchKnockback = 0f; launchBleedChance = 0f; launchBleedPerSecond = 0f; launchBleedDuration = 0f; launchLifetime = 0f;
         if (volley != null && !ReferenceEquals(homingTarget, null)) volley.Unclaim(homingTarget.GetInstanceID());
         isChild = false; ignoreTarget = null; homingTarget = null; volley = null;
+        crimsonStacks = 0; crimsonHitsLeft = 0;
+        if (spriteRenderer != null) spriteRenderer.color = Color.white;
     }
 
     // Rajada (2026-12-10): todas as flechas de um disparo (e as filhas) dividem o mesmo Volley — ver VolleyRules.
@@ -127,6 +149,7 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
             transform.rotation = Quaternion.Euler(0f, 0f, a);
         }
         transform.position += (Vector3)(direction * speed * dt);
+        if (crimsonStacks > 0) crimsonTrail.Tick(transform.position, dt);
         timer += dt;
         if (timer < lifetime) return;
 
@@ -156,6 +179,17 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         float distanceFraction = lifetime > 0f ? Mathf.Clamp01(timer / lifetime) : 0f;
         float effectiveReserve = damageReserve * (1f + distanceDamageBonusPercent / 100f * distanceFraction);
         float volleyFactor = VolleyFactor(enemy); // boss/mini boss: só a 1ª flecha da rajada é cheia
+
+        if (crimsonStacks > 0)
+        {
+            // Crimson Arrow: dano cheio em cada um dos 1 + CrimsonPierce monstros (Enxame Perfurante: em todos).
+            HeroDamage.Direct(enemy, effectiveReserve * volleyFactor, CardAbility.Primary, pierce: true, from: cloneSource);
+            enemy.ApplyKnockback(direction, knockbackForce);
+            RollBleed(enemy);
+            SpawnCardChildren(enemy, effectiveReserve * volleyFactor);
+            if (!infinitePierceEnabled && --crimsonHitsLeft <= 0) HeroProjectilePool.Release(gameObject);
+            return;
+        }
 
         if (infinitePierceEnabled)
         {
@@ -206,12 +240,14 @@ public class RangerArrow : MonoBehaviour, IPooledProjectile
         child.ignoreTarget = source;
         child.Launch(dir, reserve, speed / ProjectileCards.SpeedFactor, launchLifetime, launchKnockback, 0f,
             launchBleedChance, launchBleedPerSecond, launchBleedDuration);
+        if (crimsonStacks > 0) child.SetCrimson(crimsonStacks); // filha da flecha carmesim também acumula
         child.SetVolley(volley); // filha conta na mesma rajada
     }
 
     private void RollBleed(EnemyController enemy)
     {
         if (bleedChancePercent <= 0f || Random.value * 100f >= bleedChancePercent) return;
+        if (crimsonStacks > 0) { CrimsonBleed.Apply(enemy, bleedDuration, bleedDamagePerSecond, crimsonStacks); return; }
         var statusEffects = enemy.GetComponent<StatusEffectController>();
         if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Bleeding, bleedDuration, bleedDamagePerSecond);
     }

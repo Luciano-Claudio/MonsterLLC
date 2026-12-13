@@ -475,9 +475,8 @@ MonoBehaviour:
   knifeGroundedRadius: 0.6
   knifeGroundedKnockbackForce: 2
   knifeBleedDuration: 5
-  secondaryAbilityHealPercentPerTick: 0.1
-  secondaryAbilityHealTickInterval: 1
-  secondaryAbilityMaxDuration: 5
+  bloodOrbPrefab: {fileID: 7400000000000001, guid: 92f3a4483d754c7eb3c7dad1d233974a, type: 3}
+  bloodOrbSpeed: 10
   petSummoner: {fileID: 6513636692775414178}
   petSizeMultiplier: 1
   petActionSpeedMultiplier: 1

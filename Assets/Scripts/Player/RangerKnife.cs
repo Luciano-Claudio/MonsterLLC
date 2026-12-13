@@ -56,6 +56,9 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
     private float shatterPercent;
     private bool shattered;
     public void SetShatter(float percent) => shatterPercent = percent;
+    // Rework do Ranger (2026-12-14) — Crimson Arrow: sangramento da faca com pilha própria (0 = pilha comum).
+    private int bleedStacks;
+    public void SetBleedStacks(int stacks) => bleedStacks = stacks;
 
     private void Awake()
     {
@@ -80,7 +83,7 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         enemiesInRange.Clear(); groundedTickTargets.Clear();
         launchGroundedDamage = 0f; launchSpeed = 0f; launchDistance = 0f;
         isChild = false; ignoreTarget = null; homingTarget = null;
-        shatterPercent = 0f; shattered = false;
+        shatterPercent = 0f; shattered = false; bleedStacks = 0;
         if (circleCollider != null) circleCollider.radius = flightRadius;
     }
 
@@ -141,10 +144,12 @@ public class RangerKnife : MonoBehaviour, IPooledProjectile
         child.Launch(dir, reserve, launchGroundedDamage * percent, bleedDamagePerSecond * percent, launchSpeed, launchDistance, flightKnockbackForce,
             groundedDuration, groundedTickInterval, groundedRadius, groundedKnockbackForce, bleedDuration);
         child.cloneSource = cloneSource; // cópia da faca do clone continua sendo do clone
+        child.bleedStacks = bleedStacks;
     }
 
     private void ApplyBleeding(EnemyController enemy)
     {
+        if (bleedStacks > 0) { CrimsonBleed.Apply(enemy, bleedDuration, bleedDamagePerSecond, bleedStacks); return; }
         var statusEffects = enemy.GetComponent<StatusEffectController>();
         if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Bleeding, bleedDuration, bleedDamagePerSecond);
     }
