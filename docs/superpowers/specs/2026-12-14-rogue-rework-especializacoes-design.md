@@ -67,22 +67,34 @@ Descartadas:
   `Attack_BladeDance`/`Attack_Bombardier` são os antigos `Attack.png`/`Ult.png` renomeados (mesmo guid — o ícone das
   specs no seletor continua apontando para eles). O truque de hoje (Bombardeiro troca o ícone do ataque com o da
   Ultimate) sai: cada spec mostra o seu par.
-- Animação do corpo: o Rogue não tem clipe de "lançar bumerangue" — os dois primários e as duas Ultimates usam o
-  arremesso que já existe (o da bomba).
+- Animação do corpo (2026-12-14, pedido do usuário; clipes já criados e commitados):
+  - Os antigos `attack_start`/`attack_end` (+ `walk_`) do pulso viraram `ult_blade_start/end_*` e
+    `walk_ult_blade_start/end_*` em `Assets/Animation/Heros/Rogue/BladeDance/` (mesmo guid).
+  - **Bumerangue (herói):** `attack_boomerang_start_*` = start **sem os 2 últimos quadros** (6) e
+    `attack_boomerang_end_*` = end **sem o 1º quadro** (4); idem `walk_boomerang_start/end_*`. Eventos no último
+    quadro: start → `AnimationAttackStartEndEvent`, end → `AnimationAttackEndEvent` (nomes podem mudar no código).
+  - **Clone** (`Clone_RogueBloodletter/`): `ult_blade_start_*` (8, evento `AnimationCloneUltimateEvent`),
+    `ult_blade_end_*` (5, `AnimationAttackEndEvent`), `attack_boomerang_start_*` (6, `AnimationAttackHitEvent`),
+    `attack_boomerang_end_*` (4, `AnimationAttackEndEvent`). Falta ligar no controller do clone.
+  - **Bombardeiro:** nada muda — `ult_*`/`walk_ult_*` (arremesso da bomba) servem para o ataque e a Ultimate.
 
 ## Dançarino de Lâminas — bumerangue e shurikens
 
 - **Nome:** EN "Blade Dancer", pt-BR "Dançarino de Lâminas". Etiquetas: `Projectile|UltProjectile` (2050), sem `Dot`.
 - **Sem veneno:** `ApplyBloodletterPoison` sai.
-- **Primário — bumerangue:** vai reto na direção da mira até o alcance **8** 🔢, para e volta **perseguindo a posição
+- **Primário — bumerangue:** toca `boomerang_start`; o bumerangue sai no fim dele e o Rogue fica livre (anda/para,
+  como no pulso de hoje). Quando o **último** bumerangue volta, toca `boomerang_end` e o ataque fecha (cooldown começa
+  aí). Se voltar durante a Cambalhota, o end espera ela acabar (como o `attackEndPending` de hoje). Vai reto na direção da mira até o alcance **8** 🔢, para e volta **perseguindo a posição
   atual do Rogue**; some ao chegar nele. Atravessa todo mundo; cada monstro leva no máximo **1 golpe na ida e 1 na
   volta**, cada golpe = **100%** 🔢 do dano do primário. Velocidade **10** 🔢. Vida máxima **4 s** 🔢 (rede de
   segurança). Cartas de projétil = **mais bumerangues em leque** (mesmo `FanAngles` das bombas). Tamanho do sprite e do
   colisor sobem com as cartas de área.
 - **Ultimate — chuva de shurikens:** solta **8** 🔢 shurikens teleguiadas (projétil do Cleric), cada uma num monstro
   **diferente** quando dá, prioridade **boss > mini boss > mais perto**. Dano por shuriken **150%** 🔢 do dano da
-  Ultimate. Feita pelo **clone** (regra de hoje: Ultimate por clone, exceto Bombardeiro) — o clone do Dançarino também
-  lança bumerangue no ataque.
+  Ultimate. Feita pelo **clone** (regra de hoje: Ultimate por clone, exceto Bombardeiro; usuário confirmou
+  2026-12-14): o clone toca `ult_blade_start` e solta as shurikens no fim dele; cada shuriken acerta **3** 🔢 monstros
+  em sequência (teleguiada, um diferente por vez) e **volta para o clone que a soltou**; quando todas voltam, o clone
+  toca `ult_blade_end` e some. O clone do Dançarino também lança bumerangue no ataque (`attack_boomerang_start/end`).
 - **Cambalhota:** igual a hoje.
 - **Loja "Explosivos":** continua dando **+10% de tamanho por nível**, agora no bumerangue (antes no pulso).
 
@@ -108,6 +120,7 @@ Descartadas:
 | Dançarino | Longo Alcance | +10% alcance, 10 níveis | `rogue_pulse_duration` reaproveitada |
 | Dançarino | Gume Afiado | dano do primário ×1,2/nível, 5 níveis | nova |
 | Dançarino | Mais Shurikens | +2 shurikens/nível, 4 níveis (8 → 16) 🔢 | nova (Ult) |
+| Dançarino | Lâmina Ricocheteante | +1 monstro por shuriken/nível, 3 níveis (3 → 6) 🔢 | nova (Ult) |
 | Dançarino | Shurikens Afiadas | dano da Ultimate ×1,2/nível, 5 níveis | `rogue_pulse_ult_damage` reaproveitada |
 | Dançarino | Chuva Rápida | -15% cooldown da Ultimate, 4 níveis | `rogue_pulse_ult_cooldown` reaproveitada |
 | Bombardeiro | (primário) | igual a hoje | `rogue_bomb_area/cooldown/projectiles` |
