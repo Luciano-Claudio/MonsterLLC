@@ -86,6 +86,14 @@ public class AutoPlayRulesTests
         Assert.IsFalse(AutoPlayRules.ClericWantsHeal(0.61f));
     }
 
+    // Julgamento (rework 2026-12-14): Reza explode as marcas — com 3+ marcados na tela, ou para se curar.
+    [Test] public void Judgment_shift_at_3_marks_or_low_health()
+    {
+        Assert.IsTrue(AutoPlayRules.JudgmentWantsShift(markedOnScreen: 3, healthFraction: 1f));
+        Assert.IsFalse(AutoPlayRules.JudgmentWantsShift(markedOnScreen: 2, healthFraction: 1f));
+        Assert.IsTrue(AutoPlayRules.JudgmentWantsShift(markedOnScreen: 0, healthFraction: 0.3f));
+    }
+
     [Test] public void Druid_roar_like_barbarian_fury()
     {
         Assert.IsTrue(AutoPlayRules.DruidWantsRoar(near: 2, bossNear: false));

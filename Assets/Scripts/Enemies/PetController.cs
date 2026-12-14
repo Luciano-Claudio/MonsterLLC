@@ -244,7 +244,8 @@ public class PetController : MonoBehaviour
         WorldSpawnUtility.GetViewExtents(out viewCenter, out float halfW, out float halfH);
         AutoPlayRules.SetView(halfW, halfH);
     }
-    private static List<EnemyController> EnemiesOnScreen()
+    // Lista compartilhada (recalculada 1x por frame) — quem usa de fora copia antes de mexer (Cleric, Julgamento).
+    public static List<EnemyController> EnemiesOnScreen()
     {
         RefreshView();
         if (screenFrame == Time.frameCount) return screenEnemies;

@@ -8,6 +8,8 @@ public class Cleric : HeroController, ICloneHero
     [SerializeField] private GameObject projectilePrefab; // precisa ter ClericProjectile
     [SerializeField] private float attackRadius = 8f; // 🔢 GDD não dá número — conceito novo, nenhum outro herói tem
     [SerializeField] private LayerMask enemyLayerMask; // configurar no Inspector = layer dos monstros
+    // Julgamento (rework 2026-12-14): o fogo que o raio acende pula de monstro em monstro e marca (ClericFireJump).
+    [SerializeField] private GameObject fireJumpPrefab;
 
     // Teste do usuário — quantos projéteis o Primário lança por ativação, cada um perseguindo
     // um monstro distinto (os N mais próximos dentro do raio). Começa em 1 (igual à GDD hoje);
@@ -64,13 +66,34 @@ public class Cleric : HeroController, ICloneHero
     [SerializeField] private ClericShiftEffect shiftEffect; // filho dedicado — Animator próprio, clipe HealStatusCleric
 
     // ---------- Especializações (2026-12-11) ----------
-    // Penance: projétil e Oração põem Fogo. Benediction: regeneração passiva (HeroRegenPercentPerSecond).
+    // Penance (Julgamento): o raio acende o fogo que pula e marca; Reza e Oração explodem as marcas.
+    // Benediction: regeneração passiva (HeroRegenPercentPerSecond).
     private bool isPenance;
     public bool IsPenance => isPenance;
 
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
         if (spec != null) isPenance = ClericRules.PenanceFor(spec.id) ?? isPenance;
+        ClearJudgment();
+    }
+
+    // Fogos que pulam e marcas da Penitência não sobrevivem a troca de spec, morte ou fim de run.
+    private static void ClearJudgment()
+    {
+        ClericFireJump.ClearAll();
+        EnemyMarkDisplay.ClearAllPenance();
+    }
+
+    protected override void OnHeroDeath()
+    {
+        base.OnHeroDeath();
+        ClearJudgment();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        ClearJudgment();
     }
 
     protected override float HeroRegenPercentPerSecond =>
@@ -184,8 +207,10 @@ public class Cleric : HeroController, ICloneHero
 
             var projObj = Instantiate(projectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var proj = projObj.GetComponent<ClericProjectile>();
-            if (proj != null) proj.Launch(target, EffectsBaseDamage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
+            if (proj == null) continue;
+            proj.Launch(target, EffectsBaseDamage, projectileSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed),
                 projectileMaxDistance, projectileKnockbackForce, isPenance, FireSeconds);
+            if (isPenance) proj.SetFireJump(fireJumpPrefab, ClericRules.FireJumps(Cards.Sum(CardAbility.None, CardStat.FireJumps)), enemyLayerMask);
         }
     }
 
@@ -228,9 +253,16 @@ public class Cleric : HeroController, ICloneHero
     }
 
     // A Oração em volta de `center` (herói ou clone).
+    // Julgamento: marca todos os vivos na tela e explode as marcas (Word of Pain na duração da Oração).
     private void CastPrayerAt(Vector2 center)
     {
         Sfx.Play(SoundId.ClericPrayer);
+        if (isPenance)
+        {
+            foreach (var enemy in PetController.EnemiesOnScreen()) EnemyMarkDisplay.Set(enemy, EnemyMark.Penance, 0f);
+            ExplodeMarks(PrayerDuration, true);
+            return;
+        }
         var hits = Physics2D.OverlapCircleAll(center, PrayerRadius, enemyLayerMask);
         float tick = stats.damage * prayerTickDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
         float duration = PrayerDuration;
@@ -244,10 +276,33 @@ public class Cleric : HeroController, ICloneHero
 
             var statusEffects = enemy.GetComponent<StatusEffectController>();
             if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.WordOfPain, duration, tick);
-            // Penance: o tick do WordOfPain roda dentro do StatusEffectController, então o Fogo entra no cast e cobre
-            // a Oração inteira + os segundos normais do Fogo (50% do dano por tick por segundo).
-            if (isPenance) ClericProjectile.ApplyFire(enemy, tick, duration + FireSeconds);
         }
+    }
+
+    // Julgamento: cada monstro marcado (vivo e na tela) perde a marca e, no mesmo frame, entra no Word of Pain —
+    // a marca some ANTES da animação do Word of Pain tocar. Cura 0,5% da vida por estouro, teto por uso
+    // (10% + 5% por nível da carta). Shift: tick sem as cartas de Ultimate. Devolve quantas explodiram.
+    private readonly List<EnemyController> markedTargets = new List<EnemyController>();
+
+    private int ExplodeMarks(float seconds, bool fromUltimate)
+    {
+        EnemyMarkDisplay.CollectMarked(EnemyMark.Penance, markedTargets);
+        float tick = stats.damage * prayerTickDamageMultiplier * CentralDamageMultiplier;
+        if (fromUltimate) tick *= UltimateDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        int n = 0;
+        foreach (var enemy in markedTargets)
+        {
+            if (enemy == null || enemy.IsDead || !enemy.IsOnScreen) continue;
+            EnemyMarkDisplay.Clear(enemy, EnemyMark.Penance);
+            var statusEffects = enemy.GetComponent<StatusEffectController>();
+            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.WordOfPain, seconds, tick);
+            n++;
+        }
+        markedTargets.Clear();
+        float percent = ClericRules.MarkHealPercent(n, ClericRules.MarkHealCap(Cards.Level(CardAbility.None, CardStat.MarkHeal)));
+        if (percent > 0f)
+            using (StatSource.Push(StatSource.Skill(fromUltimate ? 2 : 1))) Heal(EffectiveMaxHealth * percent / 100f);
+        return n;
     }
 
     // Animation Event, no fim do clipe da Oração — o Efeito WordOfPain já está rodando
@@ -279,6 +334,7 @@ public class Cleric : HeroController, ICloneHero
 
         ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "+Velocidade da Reza"
         AnimatorTrigger("HealTrigger");
+        shiftWave = 0;
 
         // Toca o efeito visual dedicado (filho ClericShiftEffect) — ele mesmo chama
         // ApplyHealWave() 4x via Animation Event no próprio clipe (ver Seção "Habilidade
@@ -289,8 +345,18 @@ public class Cleric : HeroController, ICloneHero
     // Chamado pelo ClericShiftEffect (Animation Event no clipe dele, 4x por ativação) — cada
     // onda cura 2,5% da vida máxima (ClericRules.HealWave) e pisca o status
     // "Heal" por cima de qualquer Efeito Nocivo ativo, que volta sozinho ao normal depois.
+    // Julgamento: a 1ª onda explode as marcas (ExplodeMarks) e as outras 3 não fazem nada.
+    private int shiftWave;
+
     public void ApplyHealWave()
     {
+        if (isPenance)
+        {
+            if (shiftWave++ > 0) return;
+            if (ExplodeMarks(ClericRules.ShiftExplodeSeconds, false) > 0) Sfx.Play(SoundId.ClericPrayer);
+            LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f);
+            return;
+        }
         using (StatSource.Push(StatSource.Skill(1))) Heal(ClericRules.HealWave(EffectiveMaxHealth));
         Sfx.Play(SoundId.ClericHealWave);
         LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f); // polimento: clarão suave na cura
@@ -311,7 +377,18 @@ public class Cleric : HeroController, ICloneHero
 
     // ---------- Auto Play (2026-12-11) ----------
     protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(AttackRadius); // 13 × área (era cortado em 10)
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.ClericWantsHeal(HealthFraction);
+    protected override bool AutoPlayWantsShift() => isPenance
+        ? AutoPlayRules.JudgmentWantsShift(MarkedOnScreen(), HealthFraction)
+        : AutoPlayRules.ClericWantsHeal(HealthFraction);
+
+    private int MarkedOnScreen()
+    {
+        EnemyMarkDisplay.CollectMarked(EnemyMark.Penance, markedTargets);
+        int n = 0;
+        foreach (var enemy in markedTargets) if (enemy != null && !enemy.IsDead && enemy.IsOnScreen) n++;
+        markedTargets.Clear();
+        return n;
+    }
 
     // ---------- Clone (carta): o clone atira os projéteis e faz a Oração em volta DELE; a Reza não é ofensiva ----------
     private readonly List<EnemyController> cloneTargets = new List<EnemyController>();

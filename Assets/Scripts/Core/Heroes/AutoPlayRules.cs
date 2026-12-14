@@ -68,6 +68,9 @@ public static class AutoPlayRules
     public static bool DruidWantsLeaves(int onScreen, bool bossNear) => bossNear || onScreen >= DruidLeavesScreenCount;
     // Cleric (2026-12-11): Reza = cura de 10% em 4 ondas; usa quando a vida cai a 60% ou menos.
     public static bool ClericWantsHeal(float healthFraction) => healthFraction <= 0.6f; // 🔢
+    // Julgamento (2026-12-14): a Reza explode as marcas — vale com 3+ marcados na tela ou para se curar.
+    public static bool JudgmentWantsShift(int markedOnScreen, float healthFraction) =>
+        markedOnScreen >= 3 || ClericWantsHeal(healthFraction); // 🔢
     // Floresta: vinhas em quem estiver a até vineRadius (15). Feral: garra, cresce com o tamanho do urso e a área do Primário.
     public static float DruidPrimaryRange(bool feral, float bodyScale, float clawArea, float vineRadius) =>
         CapRange(feral ? DruidFeralBaseRange * bodyScale * clawArea : vineRadius);
