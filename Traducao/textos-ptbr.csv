@@ -897,37 +897,35 @@ Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage a
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Bomba Gigante;
 Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Arremessa uma bomba gigante na direção da mira. Ela explode numa área enorme e se estilhaça em 6 bombas menores ao redor.;
 Content;spec.cleric_benediction.name;Benediction;Bênção;
-Content;spec.cleric_benediction.desc;You slowly heal over time.;"Você se cura aos poucos, o tempo todo.";
-Content;skill.cleric_benediction.0.name;Holy Bolt;Raio Sagrado;
-Content;skill.cleric_benediction.0.desc;Fires homing bolts at the nearest enemies.;Lança projéteis teleguiados nos inimigos mais próximos.;
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You slowly heal over time.";"Orbes divinos giram ao seu redor e caçam os inimigos, e a Ultimate ergue um Santuário gigante. Você se cura aos poucos.";
+Content;skill.cleric_benediction.0.name;Divine Orbs;Orbes Divinos;
+Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases a different enemy, hits it and comes back.";"Orbes giram ao seu redor e ferem os inimigos em que encostam. No ataque, cada orbe persegue um inimigo diferente, acerta e volta.";
 Content;skill.cleric_benediction.1.name;Pray;Reza;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Reza e cura 10% do HP máximo em 4 ondas. Dá para lançar andando.;
-Content;skill.cleric_benediction.2.name;Prayer;Oração;
-Content;skill.cleric_benediction.2.desc;Curses the enemies around you: they are paralyzed and take damage over time. Can be cast while walking.;Amaldiçoa os inimigos ao redor: ficam paralisados e recebem dano ao longo do tempo. Dá para lançar andando.;
-Content;spec.cleric_penance.name;Penance;Penitência;
-Content;spec.cleric_penance.desc;Your spells set enemies on fire.;Suas magias incendeiam os inimigos.;
+Content;skill.cleric_benediction.2.name;Sanctuary;Santuário;
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals you.;Um clone reza e ergue um Santuário gigante que acerta todos os inimigos na tela e cura você.;
+Content;spec.cleric_penance.name;Judgment;Julgamento;
+Content;spec.cleric_penance.desc;Your Holy Bolt lights a fire that jumps between enemies and marks them. Pray and your Ultimate make the marks explode.;Seu Raio Sagrado acende um fogo que pula entre os inimigos e os marca. A Reza e a Ultimate explodem as marcas.;
 Content;skill.cleric_penance.0.name;Holy Bolt;Raio Sagrado;
-Content;skill.cleric_penance.0.desc;Fires homing bolts at the nearest enemies. Every hit sets them on fire.;Lança projéteis teleguiados nos inimigos mais próximos. Todo acerto incendeia.;
-Content;skill.cleric_penance.1.name;Pray;Reza;
-Content;skill.cleric_penance.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Reza e cura 10% do HP máximo em 4 ondas. Dá para lançar andando.;
-Content;skill.cleric_penance.2.name;Prayer;Oração;
-Content;skill.cleric_penance.2.desc;"Curses the enemies around you: they are paralyzed and take damage over time, and catch fire. Can be cast while walking.";"Amaldiçoa os inimigos ao redor: ficam paralisados, recebem dano ao longo do tempo e pegam fogo. Dá para lançar andando.";
+Content;skill.cleric_penance.0.desc;"Fires a holy bolt that sets the enemy on fire. The fire jumps to nearby unmarked enemies, burning and marking each one.";"Dispara um raio sagrado que põe fogo no inimigo. O fogo pula para os inimigos próximos sem marca, queimando e marcando cada um.";
+Content;skill.cleric_penance.1.name;Judgment Prayer;Reza do Julgamento;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals you a little.;Reza e explode todas as marcas na tela: o inimigo fica paralisado e recebe dano por 1 s. Cada explosão cura um pouco.;
+Content;skill.cleric_penance.2.name;Judgment;Julgamento;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage over time. Each explosion heals you a little.;Um clone marca todos os inimigos na tela e explode as marcas: ficam paralisados e recebem dano ao longo do tempo. Cada explosão cura um pouco.;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Bênção das Badlands;
-Content;card.badlands_cleric_benediction_primary.desc;"+50% Holy Bolt damage
--40% Holy Bolt cooldown
-+2 Holy Bolts";"+50% de dano do Raio Sagrado
--40% de cooldown do Raio Sagrado
-+2 Raios Sagrados";
+Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage
+-40% Attack cooldown
++2 Orbs";"+50% de dano dos Orbes
+-40% de cooldown do Ataque
++2 Orbes";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Devoção das Badlands;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Pray cooldown
 +30% Pray speed";"-40% de cooldown da Reza
 +30% de velocidade da Reza";
-Content;card.badlands_cleric_benediction_ultimate.title;Badlands Litany;Ladainha das Badlands;
-Content;card.badlands_cleric_benediction_ultimate.desc;"+50% Prayer damage
--40% Ultimate energy cost
-+30% Prayer duration";"+50% de dano da Oração
--40% de custo de energia da Ultimate
-+30% de duração da Oração";
+Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Santuário das Badlands;
+Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
+-40% Ultimate energy cost";"+80% de dano do Santuário
+-40% de custo de energia da Ultimate";
 Content;card.badlands_cleric_penance_primary.title;Badlands Bolt;Raio das Badlands;
 Content;card.badlands_cleric_penance_primary.desc;"+50% Holy Bolt damage
 -40% Holy Bolt cooldown
@@ -938,28 +936,28 @@ Content;card.badlands_cleric_penance_shift.title;Badlands Pray;Reza das Badlands
 Content;card.badlands_cleric_penance_shift.desc;"-40% Pray cooldown
 +30% Pray speed";"-40% de cooldown da Reza
 +30% de velocidade da Reza";
-Content;card.badlands_cleric_penance_ultimate.title;Badlands Prayer;Oração das Badlands;
-Content;card.badlands_cleric_penance_ultimate.desc;"+50% Prayer damage
+Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Veredito das Badlands;
+Content;card.badlands_cleric_penance_ultimate.desc;"+50% Judgment damage
 -40% Ultimate energy cost
-+30% Prayer size";"+50% de dano da Oração
++30% Judgment duration";"+50% de dano do Julgamento
 -40% de custo de energia da Ultimate
-+30% de tamanho da Oração";
++30% de duração do Julgamento";
 Content;card.cleric_cooldown.title;Swift Faith;Fé Ligeira;
-Content;card.cleric_cooldown.desc;-{0} Holy Bolt Cooldown;-{0} de Cooldown do Raio Sagrado;
+Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;-{0} de Cooldown do Ataque;
 Content;card.cleric_fire_duration.title;Lasting Embers;Brasas Duradouras;
 Content;card.cleric_fire_duration.desc;+{0}s Fire Duration;+{0}s de Duração do Fogo;
-Content;card.cleric_prayer_area.title;Wide Prayer;Oração Ampla;
-Content;card.cleric_prayer_area.desc;+{0} Prayer Size;+{0} de Tamanho da Oração;
+Content;card.cleric_prayer_area.title;Wide Orbit;Órbita Larga;
+Content;card.cleric_prayer_area.desc;+{0} Orbit Size;+{0} de Tamanho da Órbita;
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;Oração Furiosa;
-Content;card.cleric_prayer_damage.desc;+{0} Prayer Damage;+{0} de Dano da Oração;
-Content;card.cleric_prayer_duration.title;Long Prayer;Oração Longa;
-Content;card.cleric_prayer_duration.desc;+{0} Prayer Duration;+{0} de Duração da Oração;
+Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;+{0} de Dano da Ultimate;
+Content;card.cleric_prayer_duration.title;Long Judgment;Julgamento Longo;
+Content;card.cleric_prayer_duration.desc;+{0} Judgment Duration;+{0} de Duração do Julgamento;
 Content;card.cleric_projectile_speed.title;Swift Light;Luz Veloz;
-Content;card.cleric_projectile_speed.desc;+{0} Holy Bolt Speed;+{0} de Velocidade do Raio Sagrado;
+Content;card.cleric_projectile_speed.desc;+{0} Holy Bolt / Orb Speed;+{0} de Velocidade do Raio Sagrado / Orbes;
 Content;card.cleric_projectiles.title;Holy Volley;Rajada Sagrada;
-Content;card.cleric_projectiles.desc;+{0} Holy Bolt;+{0} Raio Sagrado;
+Content;card.cleric_projectiles.desc;+{0} Holy Bolt / Orb;+{0} Raio Sagrado / Orbe;
 Content;card.cleric_range.title;Far Sight;Visão Distante;
-Content;card.cleric_range.desc;+{0} Holy Bolt Range;+{0} de Alcance do Raio Sagrado;
+Content;card.cleric_range.desc;+{0} Attack Range;+{0} de Alcance do Ataque;
 Content;card.cleric_regen.title;Blessed Aura;Aura Abençoada;
 Content;card.cleric_regen.desc;Regenerate {0} of your max HP per second;Regenera {0} do seu HP máximo por segundo;
 Content;card.cleric_shift_anim_speed.title;Quick Pray;Reza Rápida;
@@ -1360,3 +1358,11 @@ Content;card.rogue_bomb_giant_shards.title;More Shards;Mais Estilhaços;
 Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;+{0} Estilhaços da Bomba Gigante;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Rastro Explosivo;
 Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;+{0} Bombas de cada lado da Cambalhota;
+Content;card.cleric_fire_jumps.title;Spreading Fire;Fogo Alastrante;
+Content;card.cleric_fire_jumps.desc;+{0} Fire Jumps;+{0} Pulos do Fogo;
+Content;card.cleric_mark_heal.title;Merciful Judgment;Julgamento Piedoso;
+Content;card.cleric_mark_heal.desc;+{0} Max Healing from Exploding Marks;+{0} de Cura Máxima das Marcas Explodidas;
+Content;card.cleric_orb_damage.title;Radiant Orbs;Orbes Radiantes;
+Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} de Dano de Contato dos Orbes;
+Content;card.cleric_sanctuary_heal.title;Blessed Ground;Solo Sagrado;
+Content;card.cleric_sanctuary_heal.desc;+{0} Sanctuary Healing;+{0} de Cura do Santuário;

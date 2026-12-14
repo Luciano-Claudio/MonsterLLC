@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: badlands_cleric_penance_ultimate
   kind: 1
-  title: Badlands Prayer
-  description: '+50% Prayer damage
+  title: Badlands Verdict
+  description: '+50% Judgment damage
 
     -40% Ultimate energy cost
 
-    +30% Prayer
-    size'
+    +30% Judgment
+    duration'
   icon: {fileID: -924598941573296639, guid: 8386bda35671b794fa9a7632bc805e60, type: 3}
   ability: 3
   stat: 0
@@ -43,6 +43,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 3
-    stat: 1
+    stat: 93
     value: 0.3
   exclusiveMap: Badlands

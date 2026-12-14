@@ -2114,15 +2114,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950592
-    m_Localized: You slowly heal over time.
+    m_Localized: Divine orbs circle you and hunt enemies, and your Ultimate raises
+      a giant Sanctuary. You slowly heal over time.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
-    m_Localized: Holy Bolt
+    m_Localized: Divine Orbs
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950594
-    m_Localized: Fires homing bolts at the nearest enemies.
+    m_Localized: Orbs circle you and hurt the enemies they touch. When you attack,
+      each orb chases a different enemy, hits it and comes back.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950595
@@ -2135,20 +2137,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950597
-    m_Localized: Prayer
+    m_Localized: Sanctuary
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950598
-    m_Localized: 'Curses the enemies around you: they are paralyzed and take damage
-      over time. Can be cast while walking.'
+    m_Localized: A clone prays and raises a giant Sanctuary that hits every enemy
+      on screen and heals you.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
-    m_Localized: Penance
+    m_Localized: Judgment
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950600
-    m_Localized: Your spells set enemies on fire.
+    m_Localized: Your Holy Bolt lights a fire that jumps between enemies and marks
+      them. Pray and your Ultimate make the marks explode.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2156,26 +2159,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: Fires homing bolts at the nearest enemies. Every hit sets them on
-      fire.
+    m_Localized: Fires a holy bolt that sets the enemy on fire. The fire jumps to
+      nearby unmarked enemies, burning and marking each one.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
-    m_Localized: Pray
+    m_Localized: Judgment Prayer
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950604
-    m_Localized: Prays and heals 10% of your max HP over 4 waves. Can be cast while
-      walking.
+    m_Localized: 'Prays and makes every mark on screen explode: the enemy is paralyzed
+      and takes damage for 1s. Each explosion heals you a little.'
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
-    m_Localized: Prayer
+    m_Localized: Judgment
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950606
-    m_Localized: 'Curses the enemies around you: they are paralyzed and take damage
-      over time, and catch fire. Can be cast while walking.'
+    m_Localized: 'A clone marks every enemy on screen and makes the marks explode:
+      they are paralyzed and take damage over time. Each explosion heals you a little.'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2183,12 +2186,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% Holy Bolt damage
+    m_Localized: '+50% Orb damage
 
-      -40% Holy Bolt cooldown
+      -40% Attack cooldown
 
-      +2
-      Holy Bolts'
+      +2 Orbs'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2202,16 +2204,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
-    m_Localized: Badlands Litany
+    m_Localized: Badlands Sanctuary
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585988
-    m_Localized: '+50% Prayer damage
+    m_Localized: '+80% Sanctuary damage
 
-      -40% Ultimate energy cost
-
-      +30%
-      Prayer duration'
+      -40% Ultimate energy cost'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
@@ -2238,16 +2237,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
-    m_Localized: Badlands Prayer
+    m_Localized: Badlands Verdict
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: '+50% Prayer damage
+    m_Localized: '+50% Judgment damage
 
       -40% Ultimate energy cost
 
       +30%
-      Prayer size'
+      Judgment duration'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
@@ -2255,7 +2254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585996
-    m_Localized: -{0} Holy Bolt Cooldown
+    m_Localized: -{0} Attack Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585997
@@ -2267,11 +2266,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
-    m_Localized: Wide Prayer
+    m_Localized: Wide Orbit
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586000
-    m_Localized: +{0} Prayer Size
+    m_Localized: +{0} Orbit Size
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586001
@@ -2279,15 +2278,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586002
-    m_Localized: +{0} Prayer Damage
+    m_Localized: +{0} Ultimate Damage
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586003
-    m_Localized: Long Prayer
+    m_Localized: Long Judgment
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: +{0} Prayer Duration
+    m_Localized: +{0} Judgment Duration
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586005
@@ -2295,7 +2294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586006
-    m_Localized: +{0} Holy Bolt Speed
+    m_Localized: +{0} Holy Bolt / Orb Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586007
@@ -2303,7 +2302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586008
-    m_Localized: +{0} Holy Bolt
+    m_Localized: +{0} Holy Bolt / Orb
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586009
@@ -2311,7 +2310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586010
-    m_Localized: +{0} Holy Bolt Range
+    m_Localized: +{0} Attack Range
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586011
@@ -3710,6 +3709,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2457957869326344
     m_Localized: +{0} Bombs on each side of the Roll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196670775296
+    m_Localized: Spreading Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329728
+    m_Localized: +{0} Fire Jumps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329729
+    m_Localized: Merciful Judgment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329730
+    m_Localized: +{0} Max Healing from Exploding Marks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329731
+    m_Localized: Radiant Orbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329732
+    m_Localized: +{0} Orb Contact Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329733
+    m_Localized: Blessed Ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329734
+    m_Localized: +{0} Sanctuary Healing
     m_Metadata:
       m_Items: []
   references:

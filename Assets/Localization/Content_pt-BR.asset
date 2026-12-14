@@ -2017,11 +2017,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
-    m_Localized: "Penit\xEAncia"
+    m_Localized: Julgamento
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950600
-    m_Localized: Suas magias incendeiam os inimigos.
+    m_Localized: Seu Raio Sagrado acende um fogo que pula entre os inimigos e os
+      marca. A Reza e a Ultimate explodem as marcas.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504326590464
@@ -2029,7 +2030,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950592
-    m_Localized: "Voc\xEA se cura aos poucos, o tempo todo."
+    m_Localized: "Orbes divinos giram ao seu redor e ca\xE7am os inimigos, e a Ultimate
+      ergue um Santu\xE1rio gigante. Voc\xEA se cura aos poucos."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2037,20 +2039,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
-    m_Localized: Reza
+    m_Localized: Reza do Julgamento
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950604
-    m_Localized: "Reza e cura 10% do HP m\xE1ximo em 4 ondas. D\xE1 para lan\xE7ar
-      andando."
+    m_Localized: "Reza e explode todas as marcas na tela: o inimigo fica paralisado
+      e recebe dano por 1 s. Cada explos\xE3o cura um pouco."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
-    m_Localized: "Ora\xE7\xE3o"
+    m_Localized: Julgamento
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
-    m_Localized: Raio Sagrado
+    m_Localized: Orbes Divinos
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950595
@@ -2063,26 +2065,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950597
-    m_Localized: "Ora\xE7\xE3o"
+    m_Localized: "Santu\xE1rio"
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: "Lan\xE7a proj\xE9teis teleguiados nos inimigos mais pr\xF3ximos.
-      Todo acerto incendeia."
+    m_Localized: "Dispara um raio sagrado que p\xF5e fogo no inimigo. O fogo pula
+      para os inimigos pr\xF3ximos sem marca, queimando e marcando cada um."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950594
-    m_Localized: "Lan\xE7a proj\xE9teis teleguiados nos inimigos mais pr\xF3ximos."
+    m_Localized: Orbes giram ao seu redor e ferem os inimigos em que encostam. No
+      ataque, cada orbe persegue um inimigo diferente, acerta e volta.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950606
-    m_Localized: "Amaldi\xE7oa os inimigos ao redor: ficam paralisados, recebem dano
-      ao longo do tempo e pegam fogo. D\xE1 para lan\xE7ar andando."
+    m_Localized: "Um clone marca todos os inimigos na tela e explode as marcas: ficam
+      paralisados e recebem dano ao longo do tempo. Cada explos\xE3o cura um pouco."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950598
-    m_Localized: "Amaldi\xE7oa os inimigos ao redor: ficam paralisados e recebem
-      dano ao longo do tempo. D\xE1 para lan\xE7ar andando."
+    m_Localized: "Um clone reza e ergue um Santu\xE1rio gigante que acerta todos
+      os inimigos na tela e cura voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586007
@@ -2090,7 +2093,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586008
-    m_Localized: +{0} Raio Sagrado
+    m_Localized: +{0} Raio Sagrado / Orbe
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
@@ -2098,7 +2101,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585996
-    m_Localized: -{0} de Cooldown do Raio Sagrado
+    m_Localized: -{0} de Cooldown do Ataque
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586009
@@ -2106,7 +2109,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586010
-    m_Localized: +{0} de Alcance do Raio Sagrado
+    m_Localized: +{0} de Alcance do Ataque
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586005
@@ -2114,23 +2117,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586006
-    m_Localized: +{0} de Velocidade do Raio Sagrado
+    m_Localized: +{0} de Velocidade do Raio Sagrado / Orbes
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
-    m_Localized: "Ora\xE7\xE3o Ampla"
+    m_Localized: "\xD3rbita Larga"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586000
-    m_Localized: "+{0} de Tamanho da Ora\xE7\xE3o"
+    m_Localized: "+{0} de Tamanho da \xD3rbita"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586003
-    m_Localized: "Ora\xE7\xE3o Longa"
+    m_Localized: Julgamento Longo
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: "+{0} de Dura\xE7\xE3o da Ora\xE7\xE3o"
+    m_Localized: "+{0} de Dura\xE7\xE3o do Julgamento"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586001
@@ -2138,7 +2141,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586002
-    m_Localized: "+{0} de Dano da Ora\xE7\xE3o"
+    m_Localized: +{0} de Dano da Ultimate
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586019
@@ -2209,12 +2212,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
-    m_Localized: "Ora\xE7\xE3o das Badlands"
+    m_Localized: Veredito das Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: "+50% de dano da Ora\xE7\xE3o\n-40% de custo de energia da Ultimate\n+30%
-      de tamanho da Ora\xE7\xE3o"
+    m_Localized: "+50% de dano do Julgamento\n-40% de custo de energia da Ultimate\n+30%
+      de dura\xE7\xE3o do Julgamento"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2222,12 +2225,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% de dano do Raio Sagrado
+    m_Localized: '+50% de dano dos Orbes
 
-      -40% de cooldown do Raio Sagrado
+      -40% de cooldown do Ataque
 
       +2
-      Raios Sagrados'
+      Orbes'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2241,12 +2244,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
-    m_Localized: Ladainha das Badlands
+    m_Localized: "Santu\xE1rio das Badlands"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585988
-    m_Localized: "+50% de dano da Ora\xE7\xE3o\n-40% de custo de energia da Ultimate\n+30%
-      de dura\xE7\xE3o da Ora\xE7\xE3o"
+    m_Localized: "+80% de dano do Santu\xE1rio\n-40% de custo de energia da Ultimate"
     m_Metadata:
       m_Items: []
   - m_Id: 1532185046454272
@@ -3568,6 +3570,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2457957869326344
     m_Localized: +{0} Bombas de cada lado da Cambalhota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196670775296
+    m_Localized: Fogo Alastrante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329728
+    m_Localized: +{0} Pulos do Fogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329729
+    m_Localized: Julgamento Piedoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329730
+    m_Localized: "+{0} de Cura M\xE1xima das Marcas Explodidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329731
+    m_Localized: Orbes Radiantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329732
+    m_Localized: +{0} de Dano de Contato dos Orbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329733
+    m_Localized: Solo Sagrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329734
+    m_Localized: "+{0} de Cura do Santu\xE1rio"
     m_Metadata:
       m_Items: []
   references:

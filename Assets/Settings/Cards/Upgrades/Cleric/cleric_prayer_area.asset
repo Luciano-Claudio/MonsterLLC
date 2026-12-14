@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: cleric_prayer_area
   kind: 1
-  title: Wide Prayer
-  description: +{0} Prayer Size
-  icon: {fileID: -924598941573296639, guid: 8386bda35671b794fa9a7632bc805e60, type: 3}
-  ability: 3
-  stat: 1
+  title: Wide Orbit
+  description: +{0} Orbit Size
+  icon: {fileID: -7008412969330441016, guid: 65d8bb2bb685e364588637a0e8088225, type: 3}
+  ability: 0
+  stat: 145
   valuePerLevel: 0.15
-  maxLevel: 10
+  maxLevel: 5
   offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Cleric
-  requiredTags: 0
+  requiredTags: 64
   excludedTags: 0
   heal: 0
   requiresCardId: 

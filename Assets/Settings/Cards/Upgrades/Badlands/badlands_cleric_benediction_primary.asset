@@ -15,11 +15,11 @@ MonoBehaviour:
   id: badlands_cleric_benediction_primary
   kind: 1
   title: Badlands Blessing
-  description: '+50% Holy Bolt damage
+  description: '+50% Orb damage
 
-    -40% Holy Bolt cooldown
+    -40% Attack cooldown
 
-    +2 Holy Bolts'
+    +2 Orbs'
   icon: {fileID: -7008412969330441016, guid: 65d8bb2bb685e364588637a0e8088225, type: 3}
   ability: 1
   stat: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
   healthPerLevel: 0
   heroId: Cleric
   requiredTags: 64
-  excludedTags: 1
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

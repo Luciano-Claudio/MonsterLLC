@@ -16,15 +16,17 @@ MonoBehaviour:
   heroId: Cleric
   slot: 1
   displayName: Benediction
-  description: You slowly heal over time.
+  description: Divine orbs circle you and hunt enemies, and your Ultimate raises
+    a giant Sanctuary. You slowly heal over time.
   icon: {fileID: -4319964538140293128, guid: 45345afaee9d3ab499ef9c5a43fa24a1, type: 3}
   tags: 66
   skillNames:
-  - Holy Bolt
+  - Divine Orbs
   - Pray
-  - Prayer
+  - Sanctuary
   skillDescriptions:
-  - Fires homing bolts at the nearest enemies.
+  - Orbs circle you and hurt the enemies they touch. When you attack, each orb chases
+    a different enemy, hits it and comes back.
   - Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.
-  - 'Curses the enemies around you: they are paralyzed and take damage over time.
-    Can be cast while walking.'
+  - A clone prays and raises a giant Sanctuary that hits every enemy on screen and
+    heals you.

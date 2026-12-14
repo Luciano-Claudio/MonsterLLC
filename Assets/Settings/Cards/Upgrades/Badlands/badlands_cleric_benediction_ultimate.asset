@@ -14,13 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: badlands_cleric_benediction_ultimate
   kind: 1
-  title: Badlands Litany
-  description: '+50% Prayer damage
+  title: Badlands Sanctuary
+  description: '+80% Sanctuary damage
 
-    -40% Ultimate energy cost
-
-    +30% Prayer
-    duration'
+    -40% Ultimate energy cost'
   icon: {fileID: -924598941573296639, guid: 8386bda35671b794fa9a7632bc805e60, type: 3}
   ability: 3
   stat: 0
@@ -31,18 +28,15 @@ MonoBehaviour:
   healthPerLevel: 0
   heroId: Cleric
   requiredTags: 64
-  excludedTags: 1
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
   bonuses:
   - ability: 3
     stat: 0
-    value: 1.5
+    value: 1.8
   - ability: 3
     stat: 2
     value: 0.4
-  - ability: 3
-    stat: 93
-    value: 0.3
   exclusiveMap: Badlands
