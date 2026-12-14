@@ -86,7 +86,7 @@ public class PetController : MonoBehaviour
     private void TickUltimateClone()
     {
         ultimateElapsed += Time.deltaTime;
-        if (ultimateElapsed > UltimateCloneRules.Timeout) { Disappear(); return; }
+        if (UltimateCloneRules.ActionTimedOut(ultimateElapsed, UltimateCloneRules.Timeout, waitingForReturn)) { Disappear(); return; }
         if (ultimateTriggered || animator == null || AnimatorStateCheck.IsInState(animator, "Summon")) return;
         ultimateTriggered = true;
         isAttacking = true;
@@ -159,6 +159,22 @@ public class PetController : MonoBehaviour
     private bool attackHitFired;
     private bool hasUltimateTriggerParam; // só os clones têm o estado Ultimate
     private float cloneAttackElapsed;
+    // Rework do Rogue (2026-12-14): o golpe/Ultimate solta lâminas que voltam ao clone; a ação só termina quando a última
+    // voltar (EndWaitForReturn dispara o *_end). Enquanto espera, as travas de tempo não contam.
+    private bool waitingForReturn;
+
+    public void BeginWaitForReturn() => waitingForReturn = true;
+
+    public void EndWaitForReturn(string endTrigger)
+    {
+        if (!waitingForReturn) return;
+        waitingForReturn = false;
+        cloneAttackElapsed = 0f;
+        ultimateElapsed = 0f;
+        if (this == null || isDead) return;
+        if (animator != null && HasParameter(endTrigger)) animator.SetTrigger(endTrigger);
+        else AnimationAttackEndEvent();
+    }
     private const float CloneAttackTimeout = 3f; // 🔢 o clipe mais longo (ult do Ranger) tem ~1,6 s
     private bool isDead;
     private readonly List<EnemyController> hitTargets = new();
@@ -363,7 +379,11 @@ public class PetController : MonoBehaviour
         attackCooldown.Tick(Time.deltaTime);
         // Trava de segurança do clone: golpe/ult que nunca recebeu o evento de fim (estado interrompido) não deixa o
         // clone parado para sempre.
-        if (isAttacking && Source != null && (cloneAttackElapsed += Time.deltaTime) > CloneAttackTimeout) { isAttacking = false; attackCooldown.Start(); }
+        if (isAttacking && Source != null)
+        {
+            cloneAttackElapsed += Time.deltaTime;
+            if (UltimateCloneRules.ActionTimedOut(cloneAttackElapsed, CloneAttackTimeout, waitingForReturn)) { isAttacking = false; attackCooldown.Start(); }
+        }
         if (isAttacking) return;
         cloneAttackElapsed = 0f; // golpe em andamento -- não se move nem re-escolhe alvo
 
@@ -579,6 +599,8 @@ public class PetController : MonoBehaviour
     // Animation Event, fim do clipe de ataque.
     public void AnimationAttackEndEvent()
     {
+        if (waitingForReturn) return; // lâminas no ar: o fim é o *_end, depois de EndWaitForReturn
+
         if (ultimateOnly)
         {
             // Ultimate por clone: acabou a Ultimate, some — a não ser que ainda tenha repetições (o Tick toca de novo).

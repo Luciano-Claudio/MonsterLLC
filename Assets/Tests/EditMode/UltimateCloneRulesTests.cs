@@ -56,4 +56,13 @@ public class UltimateCloneRulesTests
         Assert.AreEqual(1, UltimateCloneRules.NearestIndex(new List<Vector2> { new(5f, 0f), new(1f, 1f), new(-3f, 0f) }, Vector2.zero));
         Assert.AreEqual(-1, UltimateCloneRules.NearestIndex(None, Vector2.zero));
     }
+
+    // Rework do Rogue (2026-12-14): enquanto o clone espera as lâminas voltarem, a trava de tempo não conta.
+    [Test]
+    public void Action_timeout_waits_for_returning_blades()
+    {
+        Assert.IsTrue(UltimateCloneRules.ActionTimedOut(4f, 3f, false));
+        Assert.IsFalse(UltimateCloneRules.ActionTimedOut(4f, 3f, true));
+        Assert.IsFalse(UltimateCloneRules.ActionTimedOut(2f, 3f, false));
+    }
 }

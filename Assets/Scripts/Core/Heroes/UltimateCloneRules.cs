@@ -11,6 +11,10 @@ public static class UltimateCloneRules
     public const float SideOffset = 0.8f; // 🔢 clone ao lado do herói
     public const float Timeout = 5f;      // 🔢 trava de segurança: some mesmo sem o evento de fim
 
+    // Rework do Rogue (2026-12-14): clone esperando lâminas que voltam (bumerangue/shurikens) não cai na trava de tempo;
+    // a vida máxima das lâminas garante o fim da espera.
+    public static bool ActionTimedOut(float elapsed, float timeout, bool waitingForReturn) => !waitingForReturn && elapsed > timeout;
+
     public static Vector2 SpawnPoint(Vector2 hero, Vector2 aim, bool auto, bool area, IReadOnlyList<Vector2> enemies, float radius)
     {
         if (auto && area && enemies != null)
