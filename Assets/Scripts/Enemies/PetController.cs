@@ -268,7 +268,9 @@ public class PetController : MonoBehaviour
     }
 
     // Afasta dos outros pets perto demais (inclusive parado), sem atravessar o "Summon".
-    private void SeparateFromOtherPets()
+    // Devolve se empurrou: quem está parado (alvo no alcance / sem alvo) mas deslizando pela separação mostra o
+    // andar na direção do empurrão — antes deslizava no Idle (clone do Druid humano, 2026-12-14).
+    private bool SeparateFromOtherPets()
     {
         otherPets.Clear();
         int index = 0;
@@ -278,10 +280,24 @@ public class PetController : MonoBehaviour
             if (p == this) { index = i; continue; }
             if (p != null && !p.isDead) otherPets.Add(p.transform.position);
         }
-        if (otherPets.Count == 0) return;
+        if (otherPets.Count == 0) return false;
         Vector2 push = PetTargetRules.Separation(transform.position, otherPets, index);
-        if (push == Vector2.zero || AnimatorStateCheck.IsInState(animator, "Summon")) return;
+        if (push == Vector2.zero || AnimatorStateCheck.IsInState(animator, "Summon")) return false;
         transform.position += (Vector3)(push * PetTargetRules.SeparationSpeed * Time.deltaTime);
+        separationDir = push.normalized;
+        return true;
+    }
+    private Vector2 separationDir;
+
+    // Parado de propósito: anda no lugar só se a separação estiver empurrando.
+    private void HoldOrSlide(bool pushed)
+    {
+        if (pushed && animator != null)
+        {
+            animator.SetFloat("DirX", separationDir.x);
+            animator.SetFloat("DirY", separationDir.y);
+        }
+        SetMoving(pushed);
     }
 
     private void HandleUltimateUsed()
@@ -367,13 +383,13 @@ public class PetController : MonoBehaviour
             Retarget();
         }
 
-        SeparateFromOtherPets();
+        bool pushed = SeparateFromOtherPets();
 
         // Bate em QUALQUER monstro vivo no alcance (não só no alvo) — "anda mais do que ataca".
         var inReach = NearestInReach();
         if (inReach != null)
         {
-            SetMoving(false);
+            HoldOrSlide(pushed);
             TryAttack(inReach.transform);
         }
         else if (currentTarget != null) MoveTowards(currentTarget.transform.position, speed);
@@ -381,7 +397,7 @@ public class PetController : MonoBehaviour
         // Dentro do leash e sem alvo: fica parado, mantendo a última pose conhecida (Phoenix
         // cobre parado+movendo num "Fly" só — o Elemental de Sangue usa IsMoving pra
         // transicionar entre Idle e Move de verdade, ver SetMoving).
-        else SetMoving(false);
+        else HoldOrSlide(pushed);
     }
 
     // Monta os candidatos (monstros vivos no raio do DONO) e escolhe o alvo pela PetTargetRules.
