@@ -44,4 +44,44 @@ public static class DruidRules
     // Forma pela especialização: null = não é do Druid (mantém a atual).
     public static bool? FeralFor(string specId) =>
         specId == SpecPrimalFury ? true : specId == SpecVerdantGrace ? false : (bool?)null;
+    // ---------- Rework 2026-12-14 (docs/superpowers/specs/2026-12-14-druid-rework-especializacoes-design.md) ----------
+    // Primal Fury: sem veneno; garra e Cabeçada +50% de dano direto. A Cabeçada puxa e atordoa no impacto.
+    public const float FeralHitBonus = 1.5f;        // 🔢
+    public const float HeadbuttPullRadius = 12f;    // 🔢 o dobro do Rugido
+    public const float HeadbuttPullSeconds = 0.2f;  // 🔢 o Rugido leva 0,3 s
+    public const float HeadbuttStun = 2f;           // 🔢 o Rugido atordoa 1 s
+
+    // Couro Grosso (carta guarda 0.1/nível): soma com a redução do Rugido, com teto; só no urso.
+    public const float ThickHidePercentPerLevel = 10f; // 🔢
+    public const float ThickHideCapPercent = 80f;      // 🔢
+    public static float DamageReductionPercent(bool feral, bool roaring, float roarPercent, float thickHideSum) =>
+        !feral ? 0f : UnityEngine.Mathf.Min(ThickHideCapPercent, (roaring ? roarPercent : 0f) + UnityEngine.Mathf.Max(0f, thickHideSum) * 100f);
+
+    // Verdant Grace: golpe da vinha 40%; veneno forte (vinha, Folhas e fungos) = 100% do dano por segundo, 4 s.
+    public const float VineHitShare = 0.4f;    // 🔢
+    public const float PoisonPerSecond = 1f;   // 🔢
+    public const float PoisonSeconds = 4f;     // 🔢
+    public static float PoisonDps(float baseDamage) => UnityEngine.Mathf.Max(0f, baseDamage) * PoisonPerSecond;
+
+    // Fungos da Coruja.
+    public const float FungusInterval = 0.5f;   // 🔢
+    public const float FungusSeekRadius = 8f;   // 🔢
+    public const float FungusLifetime = 10f;    // 🔢
+    public const int FungusMaxAlive = 8;        // 🔢
+    public const int FungusBaseTargets = 3;     // 🔢
+    public static int FungusTargets(float cardSum) => FungusBaseTargets + UnityEngine.Mathf.RoundToInt(cardSum);
+
+    // Mais perto NÃO envenenado no raio; senão o mais perto envenenado no raio; nenhum = -1.
+    public static int PickFungusTarget(System.Collections.Generic.IReadOnlyList<float> distances,
+        System.Collections.Generic.IReadOnlyList<bool> poisoned, float radius)
+    {
+        int best = -1, bestPoisoned = -1;
+        for (int i = 0; i < distances.Count; i++)
+        {
+            if (distances[i] > radius) continue;
+            if (!poisoned[i]) { if (best < 0 || distances[i] < distances[best]) best = i; }
+            else if (bestPoisoned < 0 || distances[i] < distances[bestPoisoned]) bestPoisoned = i;
+        }
+        return best >= 0 ? best : bestPoisoned;
+    }
 }

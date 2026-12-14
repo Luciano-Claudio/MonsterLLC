@@ -88,4 +88,24 @@ public class DruidRulesTests
     [Test] public void Roar_heals_three_percent_per_stunned_enemy() => Assert.AreEqual(43.2f, DruidRules.RoarHeal(720f, 2), 0.001f);
     [Test] public void Roar_heal_stops_at_five_enemies() => Assert.AreEqual(108f, DruidRules.RoarHeal(720f, 12), 0.001f);
     [Test] public void Roar_with_no_one_stunned_heals_nothing() => Assert.AreEqual(0f, DruidRules.RoarHeal(720f, 0), 0.001f);
+    // Rework 2026-12-14: Couro Grosso só no urso, somado ao Rugido com teto.
+    [Test] public void Thick_hide_does_nothing_in_verdant() => Assert.AreEqual(0f, DruidRules.DamageReductionPercent(false, true, 50f, 0.3f), 0.001f);
+    [Test] public void Thick_hide_three_levels_is_thirty_percent() => Assert.AreEqual(30f, DruidRules.DamageReductionPercent(true, false, 50f, 0.3f), 0.001f);
+    [Test] public void Thick_hide_plus_roar_stops_at_cap() => Assert.AreEqual(80f, DruidRules.DamageReductionPercent(true, true, 50f, 0.3f), 0.001f);
+    [Test] public void Roar_alone_keeps_fifty_percent() => Assert.AreEqual(50f, DruidRules.DamageReductionPercent(true, true, 50f, 0f), 0.001f);
+
+    [Test] public void Poison_is_full_damage_per_second() => Assert.AreEqual(40f, DruidRules.PoisonDps(40f), 0.001f);
+    [Test] public void Poison_never_negative() => Assert.AreEqual(0f, DruidRules.PoisonDps(-1f), 0.001f);
+
+    [Test] public void Fungus_targets_three_base() => Assert.AreEqual(3, DruidRules.FungusTargets(0f));
+    [Test] public void Fungus_targets_add_spores() => Assert.AreEqual(6, DruidRules.FungusTargets(3f));
+
+    [Test] public void Fungus_prefers_nearest_unpoisoned() =>
+        Assert.AreEqual(0, DruidRules.PickFungusTarget(new[] { 2f, 1f, 5f }, new[] { false, true, false }, 8f));
+    [Test] public void Fungus_takes_poisoned_when_nothing_else() =>
+        Assert.AreEqual(0, DruidRules.PickFungusTarget(new[] { 1f, 3f }, new[] { true, true }, 8f));
+    [Test] public void Fungus_ignores_out_of_radius() =>
+        Assert.AreEqual(-1, DruidRules.PickFungusTarget(new[] { 9f }, new[] { false }, 8f));
+    [Test] public void Fungus_with_no_enemies_has_no_target() =>
+        Assert.AreEqual(-1, DruidRules.PickFungusTarget(new float[0], new bool[0], 8f));
 }
