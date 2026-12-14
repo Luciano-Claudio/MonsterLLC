@@ -12,6 +12,8 @@ public class Cleric : HeroController, ICloneHero
     [SerializeField] private GameObject fireJumpPrefab;
     // Benediction (rework 2026-12-14): orbes girando em volta do Cleric que saem perseguindo no ataque (ClericOrbs).
     [SerializeField] private GameObject orbPrefab;
+    // Benediction: a Ultimate é um Santuário gigante no pivô do clone (dano na tela toda + cura).
+    [SerializeField] private GameObject sanctuaryPrefab;
 
     // Teste do usuário — quantos projéteis o Primário lança por ativação, cada um perseguindo
     // um monstro distinto (os N mais próximos dentro do raio). Começa em 1 (igual à GDD hoje);
@@ -114,6 +116,7 @@ public class Cleric : HeroController, ICloneHero
     {
         base.OnHeroDeath();
         ClearJudgment();
+        ClericSanctuary.ClearAll();
         if (orbs != null) orbs.ClearAll();
     }
 
@@ -271,7 +274,7 @@ public class Cleric : HeroController, ICloneHero
     protected override bool CanUseUltimate() => !isAttacking;
     // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Oração em área no lugar do clone.
     protected override bool UltimateByClone => true;
-    protected override float UltimateCloneAreaRadius => PrayerRadius;
+    protected override float UltimateCloneAreaRadius => isPenance ? PrayerRadius : AutoPlayRules.UltCrowdRadius;
 
     protected override void UseUltimate()
     {
@@ -300,6 +303,11 @@ public class Cleric : HeroController, ICloneHero
     private void CastPrayerAt(Vector2 center)
     {
         Sfx.Play(SoundId.ClericPrayer);
+        if (!isPenance && sanctuaryPrefab != null && AppliedSpecialization != null)
+        {
+            SpawnSanctuary(center);
+            return;
+        }
         if (isPenance)
         {
             foreach (var enemy in PetController.EnemiesOnScreen()) EnemyMarkDisplay.Set(enemy, EnemyMark.Penance, 0f);
@@ -320,6 +328,35 @@ public class Cleric : HeroController, ICloneHero
             var statusEffects = enemy.GetComponent<StatusEffectController>();
             if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.WordOfPain, duration, tick);
         }
+    }
+
+    // Benediction: um Santuário no pivô (clone ou herói). No quadro do acerto: 300% em todos os vivos na tela
+    // (sem paralisia) e cura 10% (+5% por nível da carta) da vida máxima.
+    private void SpawnSanctuary(Vector2 center)
+    {
+        var obj = Instantiate(sanctuaryPrefab, center, Quaternion.identity, HeroController.HerosContainer);
+        var sanctuary = obj.GetComponent<ClericSanctuary>();
+        if (sanctuary == null) { Destroy(obj); return; }
+        var source = CloneSource.Current;
+        sanctuary.Begin(() => { if (this != null) using (CloneSource.Enter(source)) SanctuaryHit(); });
+    }
+
+    private readonly List<EnemyController> sanctuaryTargets = new List<EnemyController>();
+
+    private void SanctuaryHit()
+    {
+        float damage = stats.damage * UltimateDamageMultiplier * CentralDamageMultiplier
+            * Cards.Get(CardAbility.Ultimate, CardStat.Damage) * ClericRules.SanctuaryDamageMultiplier;
+        sanctuaryTargets.Clear();
+        sanctuaryTargets.AddRange(PetController.EnemiesOnScreen());
+        using (StatSource.Push(StatSource.Skill(2)))
+        {
+            foreach (var enemy in sanctuaryTargets)
+                if (enemy != null && !enemy.IsDead) HeroDamage.Direct(enemy, damage, CardAbility.Ultimate);
+            Heal(EffectiveMaxHealth * ClericRules.SanctuaryHealPercent(Cards.Level(CardAbility.None, CardStat.SanctuaryHeal)) / 100f);
+        }
+        sanctuaryTargets.Clear();
+        LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f);
     }
 
     // Julgamento: cada monstro marcado (vivo e na tela) perde a marca e, no mesmo frame, entra no Word of Pain —
