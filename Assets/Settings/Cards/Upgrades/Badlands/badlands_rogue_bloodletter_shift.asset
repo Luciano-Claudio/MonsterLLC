@@ -23,10 +23,12 @@ MonoBehaviour:
   stat: 0
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 1
+  requiredTags: 2048
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

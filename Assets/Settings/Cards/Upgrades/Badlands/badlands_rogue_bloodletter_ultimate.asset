@@ -14,22 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: badlands_rogue_bloodletter_ultimate
   kind: 1
-  title: Badlands Bomb
-  description: '+50% Bomb damage
+  title: Badlands Shurikens
+  description: '+50% Shuriken damage
 
-    -40% Bomb energy cost
+    -40% Shuriken energy cost
 
-    +30% Bomb explosion
-    size'
-  icon: {fileID: -924598941573296639, guid: b17c80a058e13fd4c8c4d331e321ce63, type: 3}
+    +2 Shurikens'
+  icon: {fileID: -391628698966118821, guid: c3cc64e6a7fc8df499771a1053568211, type: 3}
   ability: 3
   stat: 0
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 1
+  requiredTags: 2048
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
@@ -41,6 +42,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 3
-    stat: 1
-    value: 0.3
+    stat: 12
+    value: 2
   exclusiveMap: Badlands

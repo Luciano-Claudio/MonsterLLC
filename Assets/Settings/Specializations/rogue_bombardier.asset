@@ -16,16 +16,18 @@ MonoBehaviour:
   heroId: Rogue
   slot: 1
   displayName: Bombardier
-  description: Bombs become your attack, in a growing fan; the pulse becomes a huge
-    Ultimate.
+  description: 'Everything explodes: bombs in a growing fan, a giant bomb that shatters
+    and a roll that drops bombs.'
   icon: {fileID: -924598941573296639, guid: b17c80a058e13fd4c8c4d331e321ce63, type: 3}
   tags: 2
   skillNames:
   - Bombs
   - Roll
-  - Great Pulse
+  - Giant Bomb
   skillDescriptions:
   - Throws bombs in a fan toward your aim; each one explodes in an area. Projectile
     cards work on them.
-  - Rolls toward your aim, immune to damage and passing through enemies.
-  - Releases a huge pulse around you, stronger and longer than the normal one.
+  - Rolls toward your aim, immune to damage and passing through enemies, dropping
+    small bombs on both sides.
+  - Throws a giant bomb toward your aim. It explodes in a huge area and shatters
+    into 6 smaller bombs around it.

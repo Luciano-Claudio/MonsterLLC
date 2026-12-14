@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: rogue_blade_shuriken_targets
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: rogue_blade_shuriken_targets
+  kind: 1
+  title: Ricochet Blade
+  description: +{0} Enemies per Shuriken
+  icon: {fileID: -391628698966118821, guid: c3cc64e6a7fc8df499771a1053568211, type: 3}
+  ability: 0
+  stat: 140
+  valuePerLevel: 1
+  maxLevel: 3
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Rogue
+  requiredTags: 2048
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

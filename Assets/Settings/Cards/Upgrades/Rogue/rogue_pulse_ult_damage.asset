@@ -14,17 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: rogue_pulse_ult_damage
   kind: 1
-  title: Crushing Pulse
-  description: +{0} Pulse Damage
-  icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
+  title: Sharp Shurikens
+  description: +{0} Shuriken Damage
+  icon: {fileID: -391628698966118821, guid: c3cc64e6a7fc8df499771a1053568211, type: 3}
   ability: 3
   stat: 0
   valuePerLevel: 1.2
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 2
+  requiredTags: 2048
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

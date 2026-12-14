@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: rogue_bomb_giant_shards
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: rogue_bomb_giant_shards
+  kind: 1
+  title: More Shards
+  description: +{0} Giant Bomb Shards
+  icon: {fileID: -358030692498568895, guid: 0aa0f063662293e498e59afe4904010d, type: 3}
+  ability: 0
+  stat: 141
+  valuePerLevel: 2
+  maxLevel: 3
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Rogue
+  requiredTags: 2
+  excludedTags: 2048
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

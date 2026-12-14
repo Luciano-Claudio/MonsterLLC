@@ -14,17 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: rogue_pulse_cooldown
   kind: 1
-  title: Quick Pulse
-  description: -{0} Pulse Cooldown
+  title: Quick Boomerang
+  description: -{0} Boomerang Cooldown
   icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
   ability: 1
   stat: 2
   valuePerLevel: 0.15
   maxLevel: 4
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 1
+  requiredTags: 2048
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

@@ -15,16 +15,18 @@ MonoBehaviour:
   id: rogue_bomb_ult_area
   kind: 1
   title: Big Boom
-  description: +{0} Bomb Explosion Size
-  icon: {fileID: -924598941573296639, guid: b17c80a058e13fd4c8c4d331e321ce63, type: 3}
+  description: +{0} Giant Bomb Explosion Size
+  icon: {fileID: -358030692498568895, guid: 0aa0f063662293e498e59afe4904010d, type: 3}
   ability: 3
   stat: 1
   valuePerLevel: 0.15
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 1
+  requiredTags: 2
+  excludedTags: 2048
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

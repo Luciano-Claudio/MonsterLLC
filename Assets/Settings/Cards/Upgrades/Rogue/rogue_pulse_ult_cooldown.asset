@@ -14,17 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: rogue_pulse_ult_cooldown
   kind: 1
-  title: Pulse Patience
+  title: Quick Rain
   description: -{0} Ultimate Energy Cost
-  icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
+  icon: {fileID: -391628698966118821, guid: c3cc64e6a7fc8df499771a1053568211, type: 3}
   ability: 3
   stat: 2
   valuePerLevel: 0.15
   maxLevel: 4
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
-  requiredTags: 2
+  requiredTags: 2048
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

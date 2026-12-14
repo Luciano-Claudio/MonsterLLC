@@ -15,16 +15,18 @@ MonoBehaviour:
   id: rogue_bloodletter
   heroId: Rogue
   slot: 0
-  displayName: Bloodletter
-  description: Pulse, roll and bomb. Every attack poisons.
+  displayName: Blade Dancer
+  description: A boomerang that comes back and shurikens that hunt enemies. Projectile
+    cards work on both.
   icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
-  tags: 2049
+  tags: 2050
   skillNames:
-  - Pulse
+  - Boomerang
   - Roll
-  - Bomb
+  - Shurikens
   skillDescriptions:
-  - Releases a pulse around you that damages nearby enemies for a few seconds. Every
-    hit poisons.
+  - Throws a boomerang toward your aim that cuts enemies on the way out and on the
+    way back.
   - Rolls toward your aim, immune to damage and passing through enemies.
-  - Throws a bomb toward your aim that explodes in an area. The explosion poisons.
+  - A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them
+    and comes back.

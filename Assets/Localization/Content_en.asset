@@ -1628,11 +1628,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181420440293376
-    m_Localized: Bloodletter
+    m_Localized: Blade Dancer
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847808
-    m_Localized: Pulse, roll and bomb. Every attack poisons.
+    m_Localized: A boomerang that comes back and shurikens that hunt enemies. Projectile
+      cards work on both.
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1640,21 +1641,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847810
-    m_Localized: Bombs become your attack, in a growing fan; the pulse becomes a
-      huge Ultimate.
+    m_Localized: 'Everything explodes: bombs in a growing fan, a giant bomb that
+      shatters and a roll that drops bombs.'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222827864064
-    m_Localized: Badlands Pulse
+    m_Localized: Badlands Boomerang
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224192
-    m_Localized: '+50% Pulse damage
+    m_Localized: '+50% Boomerang damage
 
-      -40% Pulse cooldown
+      -40% Boomerang cooldown
 
-      +30% Pulse
-      size'
+      +30%
+      Boomerang size'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224193
@@ -1668,16 +1669,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
-    m_Localized: Badlands Bomb
+    m_Localized: Badlands Shurikens
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224196
-    m_Localized: '+50% Bomb damage
+    m_Localized: '+50% Shuriken damage
 
-      -40% Bomb energy cost
+      -40% Shuriken energy cost
 
-      +30% Bomb
-      explosion size'
+      +2
+      Shurikens'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224197
@@ -1706,16 +1707,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
-    m_Localized: Badlands Shockwave
+    m_Localized: Badlands Giant Bomb
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224202
-    m_Localized: '+50% Pulse damage
+    m_Localized: '+50% Giant Bomb damage
 
-      -40% Pulse energy cost
+      -40% Giant Bomb energy cost
 
-      +30% Pulse
-      duration'
+      +30%
+      Giant Bomb explosion size'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418496
@@ -1747,7 +1748,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418503
-    m_Localized: +{0} Bomb Throw Speed
+    m_Localized: +{0} Giant Bomb Throw Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418504
@@ -1755,7 +1756,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
-    m_Localized: +{0} Bomb Explosion Size
+    m_Localized: +{0} Giant Bomb Explosion Size
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418506
@@ -1767,31 +1768,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418508
-    m_Localized: Wide Pulse
+    m_Localized: Wide Boomerang
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418509
-    m_Localized: +{0} Pulse Size
+    m_Localized: +{0} Boomerang Size
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418510
-    m_Localized: Quick Pulse
+    m_Localized: Quick Boomerang
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418511
-    m_Localized: -{0} Pulse Cooldown
+    m_Localized: -{0} Boomerang Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418512
-    m_Localized: Lingering Pulse
+    m_Localized: Long Reach
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418513
-    m_Localized: +{0} Pulse Duration
+    m_Localized: +{0} Boomerang Range
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418514
-    m_Localized: Pulse Patience
+    m_Localized: Quick Rain
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418515
@@ -1799,11 +1800,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418516
-    m_Localized: Crushing Pulse
+    m_Localized: Sharp Shurikens
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418517
-    m_Localized: +{0} Pulse Damage
+    m_Localized: +{0} Shuriken Damage
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418518
@@ -1835,7 +1836,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1188031078633472
-    m_Localized: 'Bombardier: +1 bomb per level (up to +5). Bloodletter: +10% pulse
+    m_Localized: 'Bombardier: +1 bomb per level (up to +5). Blade Dancer: +10% boomerang
       size per level (up to +50%).'
     m_Metadata:
       m_Items: []
@@ -2056,12 +2057,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093295
-    m_Localized: Pulse
+    m_Localized: Boomerang
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093296
-    m_Localized: Releases a pulse around you that damages nearby enemies for a few
-      seconds. Every hit poisons.
+    m_Localized: Throws a boomerang toward your aim that cuts enemies on the way
+      out and on the way back.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093297
@@ -2073,12 +2074,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093299
-    m_Localized: Bomb
+    m_Localized: Shurikens
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093300
-    m_Localized: Throws a bomb toward your aim that explodes in an area. The explosion
-      poisons.
+    m_Localized: A clone throws a rain of shurikens that hunt enemies; each one hits
+      3 of them and comes back.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093301
@@ -2095,16 +2096,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093304
-    m_Localized: Rolls toward your aim, immune to damage and passing through enemies.
+    m_Localized: Rolls toward your aim, immune to damage and passing through enemies,
+      dropping small bombs on both sides.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093305
-    m_Localized: Great Pulse
+    m_Localized: Giant Bomb
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093306
-    m_Localized: Releases a huge pulse around you, stronger and longer than the normal
-      one.
+    m_Localized: Throws a giant bomb toward your aim. It explodes in a huge area
+      and shatters into 6 smaller bombs around it.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504326590464
@@ -3668,6 +3670,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2408460774576132
     m_Localized: +{0} Enemies per Fungus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957839966208
+    m_Localized: Sharp Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326336
+    m_Localized: +{0} Boomerang Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326337
+    m_Localized: More Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326338
+    m_Localized: +{0} Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326339
+    m_Localized: Ricochet Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326340
+    m_Localized: +{0} Enemies per Shuriken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326341
+    m_Localized: More Shards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326342
+    m_Localized: +{0} Giant Bomb Shards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326343
+    m_Localized: Explosive Trail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326344
+    m_Localized: +{0} Bombs on each side of the Roll
     m_Metadata:
       m_Items: []
   references:
