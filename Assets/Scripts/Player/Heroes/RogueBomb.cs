@@ -28,7 +28,6 @@ public class RogueBomb : MonoBehaviour
     private bool exploded;
     private bool explosionHitFired;
     private CardAbility ability = CardAbility.Ultimate; // Bloodletter: Ultimate; Bombardier: primário
-    private bool poison;  // Bloodletter: a explosão envenena
     private Volley volley; // Bombardier: todas as bombas de um clique — boss só leva 1 explosão cheia
 
     // Cartas de projétil (ProjectileCards) — só no primário do Bombardier (mesmos efeitos da faca do
@@ -44,6 +43,16 @@ public class RogueBomb : MonoBehaviour
     // Ultimate Estilhaçada (item, bomba da Ultimate do Bloodletter): 3 bombas menores na explosão.
     private float shatterPercent;
     public void SetShatter(float percent) => shatterPercent = percent;
+    // Bomba gigante do Bombardeiro (rework 2026-12-14): na explosão solta `count` filhas em anel (RogueRules.RingAngles),
+    // cada uma com damageShare do dano, tamanho × scale e alcance `distance`. Filhas não geram filhas.
+    private int ringCount;
+    private float ringDamageShare, ringScale, ringDistance;
+    private readonly List<float> ringAngles = new();
+    public void SetRing(int count, float damageShare, float scale, float distance)
+    {
+        ringCount = count; ringDamageShare = damageShare; ringScale = scale; ringDistance = distance;
+    }
+    public int RingCount => ringCount;
     private readonly List<EnemyController> explosionTargets = new();
 
     private Vector3 ExplosionCenter => transform.position + Vector3.up * explosionGizmoOffsetY;
@@ -64,11 +73,10 @@ public class RogueBomb : MonoBehaviour
     private readonly PixelTrail fuseSparks = new PixelTrail(new Color(1f, 0.6f, 0.2f), 0.04f, 0.3f, 3f);
 
     public void Launch(Vector2 dir, float bombDamage, LayerMask layerMask, float bombSpeed, float maxDistance, float bombExplosionRadius,
-        CardAbility bombAbility, bool applyPoison, Volley bombVolley)
+        CardAbility bombAbility, Volley bombVolley)
     {
         cloneSource = CloneSource.Current; // Clone: acerto desta bomba é de quem lançou
         ability = bombAbility;
-        poison = applyPoison;
         volley = bombVolley;
         direction = dir.normalized;
         damage = bombDamage;
@@ -183,10 +191,16 @@ public class RogueBomb : MonoBehaviour
             float factor = volley == null ? 1f
                 : VolleyRules.HitFactor(volley.RegisterHit(enemy.GetInstanceID()), enemy.IsBoss || enemy.IsMiniBoss);
             HeroDamage.Direct(enemy, damage * factor, ability, from: cloneSource);
-            if (poison) Rogue.ApplyBloodletterPoison(enemy, damage * factor);
             if (source == null) source = enemy;
         }
         if (!isChild && source != null) SpawnCardChildren(source);
+        // Bomba gigante do Bombardeiro (rework 2026-12-14): anel de bombinhas, acertando alguém ou não.
+        if (!isChild && ringCount > 0)
+        {
+            RogueRules.RingAngles(ringCount, ringAngles);
+            foreach (float angle in ringAngles)
+                SpawnChild(ProjectileCards.Rotate(direction, angle), ringDamageShare, null, ringScale, ringDistance);
+        }
     }
 
     // Filhas por carta — só quando a explosão acertou alguém.
@@ -211,7 +225,7 @@ public class RogueBomb : MonoBehaviour
                 SpawnChild(ProjectileCards.Rotate(direction, angle), shatterPercent, hit, UltimateCardRules.ShardScale);
     }
 
-    private void SpawnChild(Vector2 dir, float percent, EnemyController source, float scale)
+    private void SpawnChild(Vector2 dir, float percent, EnemyController source, float scale, float distanceOverride = -1f)
     {
         if (SourcePrefab == null) return;
         var obj = Instantiate(SourcePrefab, transform.position, Quaternion.identity, transform.parent);
@@ -221,10 +235,11 @@ public class RogueBomb : MonoBehaviour
         child.SourcePrefab = SourcePrefab;
         child.isChild = true;
         child.ignoreTarget = source;
-        float distance = scale < 1f ? defaultMaxDistance * 0.5f : defaultMaxDistance; // estilhaço: metade do alcance (como no Mage)
+        float distance = distanceOverride > 0f ? distanceOverride
+            : scale < 1f ? defaultMaxDistance * 0.5f : defaultMaxDistance; // estilhaço: metade do alcance (como no Mage)
         // speed/distância já trazem o SpeedFactor do pai — a filha não multiplica de novo.
         bool cards = projectileCards;
-        child.Launch(dir, damage * percent, enemyLayerMask, speed, distance, explosionRadius * scale, ability, poison, volley);
+        child.Launch(dir, damage * percent, enemyLayerMask, speed, distance, explosionRadius * scale, ability, volley);
         child.cloneSource = cloneSource; // filha da bomba do clone continua sendo do clone
         if (cards) { child.speed = speed; child.defaultMaxDistance = distance; }
     }

@@ -1,17 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Ativação do Rogue (2026-12-10, usuário — spec docs/superpowers/specs/2026-12-10-rogue-ativacao-design.md):
-// - Bloodletter (DOT) = o Rogue de hoje (pulso no primário, bomba na Ultimate) + Poison em todo ataque, energia 4×.
-// - Bombardier (Projétil) troca: bomba no primário (leque que cresce, sem teto) e pulso grande na Ultimate, energia 1×.
+// Regras do Rogue. Rework 2026-12-14 (docs/superpowers/specs/2026-12-14-rogue-rework-especializacoes-design.md): o pulso
+// e o veneno saíram. Dançarino de Lâminas (id rogue_bloodletter) = bumerangue + shurikens; Bombardeiro = só bombas.
 public static class RogueRules
 {
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float UltPulseDamageMultiplier = 3f; // 🔢 pulso como Ultimate: dano por tick
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float UltPulseDuration = 6f;         // 🔢 o primário dura 3 s
     public const float BombPrimaryDamageMultiplier = 1f; // bomba como primário: dano de primário
-    public const float BombPrimaryRadius = 1.5f;      // 🔢 a bomba da Ultimate tem 2,5
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float PoisonPercentOfHit = 50f;      // mesmo veneno da vinha do Druid
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float PoisonSeconds = 3f;
+    public const float BombPrimaryRadius = 1.5f;      // 🔢
     private const float FanStepDegrees = 15f;         // mesma conta dos martelos do Paladin
     public const float AutoBombMinDistance = 1f;      // 🔢 não detona colada no próprio Rogue
 
@@ -47,21 +42,8 @@ public static class RogueRules
         }
     }
 
-    // Pulso como Ultimate (Bombardier): 2× fixo (cartas e loja não mexem). Como primário: +10% por nível do "Explosivos".
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public static float PulseAreaFactor(bool asUltimate, int permanentLevel) =>
-        asUltimate ? 2f : 1f + 0.1f * Mathf.Max(0, permanentLevel);
-
-    // 2026-12-11 (usuário): pulso "extremamente mais rápido" — 10 ticks por segundo, cada um com metade do
-    // dano do tick antigo (que era 1 por segundo). Dano por segundo do pulso = 5× o de antes.
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float PulseTickInterval = 0.1f;
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public const float PulseTickDamageFraction = 0.5f;
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public static float PulseTickDamage(float oldTickDamage) => oldTickDamage * PulseTickDamageFraction;
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public static float PulseDps(float oldTickDamage) => PulseTickDamage(oldTickDamage) / PulseTickInterval;
-
-    // 2026-12-11 (usuário): bomba e explosão maiores (sprite e raio juntos) — Bombardier 2×, Bloodletter 4×.
-    public static float BombSizeFactor(bool bombardier) => bombardier ? 2f : 4f;
-
-    [System.Obsolete("pulso/veneno saem no rework (Task 4)")] public static float PoisonDps(float hitDamage) => hitDamage > 0f ? hitDamage * PoisonPercentOfHit / 100f : 0f;
+    // 2026-12-11 (usuário): bomba e explosão maiores (sprite e raio juntos). Bombardeiro 2×; o 4× é a bomba gigante.
+    public static float BombSizeFactor(bool bombardier) => bombardier ? 2f : GiantBombSize;
 
     // ===== Rework 2026-12-14 (docs/superpowers/specs/2026-12-14-rogue-rework-especializacoes-design.md) =====
     // Dançarino de Lâminas (id rogue_bloodletter): bumerangue no primário, shurikens teleguiadas (pelo clone) na Ultimate.

@@ -6,7 +6,7 @@ using UnityEngine;
 //
 // Ciclo de vida (3 animações, confirmado com o usuário em 2026-10-20): `totem_appear` ->
 // `totem_idle` (loop) — SOMENTE durante essa fase ativa o efeito tica em área, a cada
-// `tickInterval` segundos, em qualquer unidade dentro de `radius` (igual RoguePulseArea/
+// `tickInterval` segundos, em qualquer unidade dentro de `radius` (igual ao antigo pulso do Rogue/
 // MageFireball.UpdateGrounded, mesmo padrão de tick já usado no projeto) — depois de
 // `activeDuration`, dispara `totem_disappear` (Trigger) e PARA de ticar; o totem já não causa
 // mais nada durante a animação de desaparecer, só se destrói no final dela.
