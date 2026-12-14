@@ -38,6 +38,7 @@ public class Druid : HeroController, ICloneHero
     // Etapa 4: a especialização escolhe a forma da run — Verdant Grace = Floresta, Primal Fury = Feral.
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
+        DruidFungus.ClearAll(); // fungos não sobrevivem à troca de spec
         if (spec != null) isFeral = DruidRules.FeralFor(spec.id) ?? isFeral;
     }
 
@@ -100,6 +101,9 @@ public class Druid : HeroController, ICloneHero
     [Header("Habilidade Secundária (Shift) — Coruja")]
     [SerializeField] private float owlDuration = 5f; // 🔢 mesmo teto da camuflagem do Ranger (5 s). Era 10 s: com a carta de duração passava de 20 s contra 4 s de recarga e o Druid ficava imune quase o tempo todo (análise 2026-12-13)
     private bool isOwlForm; // só true na fase "during"
+    [SerializeField] private GameObject fungusPrefab; // rework 2026-12-14: fungos da Coruja (Verdant)
+    [SerializeField] private float fungusHopSpeed = 4f; // 🔢 velocidade do pulo do fungo
+    private float fungusTimer;
     private float owlElapsed;
 
     // ---------- ULTIMATE do Feral — Cabeçada (era o Shift do Alce até o D9.1) ----------
@@ -145,8 +149,6 @@ public class Druid : HeroController, ICloneHero
     // tocam 1x em cada monstro (FlashStatus LeavesSpell) e ele fica envenenado (Poison, que
     // assume o visual em loop quando o flash termina).
     [Header("Ultimate (Floresta) — Leaves_Spell: veneno em todo monstro na tela")]
-    [SerializeField] private float leavesPoisonDuration = 4f; // 🔢 ajustável
-    [SerializeField] private float leavesPoisonDamagePercent = 50f; // 🔢 % do dano do Druid, por segundo
     [SerializeField] private float leavesFlashDuration = 1.25f; // = clipe LeavesSpell (15 frames @12fps)
     private bool leavesSpellFired;
     // Cresce sozinho (dobra) quando enche — com a horda densa, 512 cabia só ~256 monstros (2
@@ -222,6 +224,7 @@ public class Druid : HeroController, ICloneHero
             owlElapsed += Time.deltaTime;
             if (owlElapsed >= OwlDuration()) EndOwlForm(); // carta de duração do Shift
             UpdateOwlMoveParams();
+            UpdateOwlFungi();
         }
 
         if (isHeadbuttCharging) UpdateHeadbuttCharge();
@@ -237,6 +240,7 @@ public class Druid : HeroController, ICloneHero
     protected override void OnDisable()
     {
         base.OnDisable();
+        DruidFungus.ClearAll(); // fim da run / troca de cena
         GameEvents.OnDayStart -= HandleDayStart;
     }
 
@@ -407,7 +411,9 @@ public class Druid : HeroController, ICloneHero
         var hitThisActivation = new HashSet<EnemyController>();
 
         count = Mathf.Min(count, enemies.Count);
-        float vineDamage = PrimaryHitDamage;
+        // Rework 2026-12-14: golpe fraco (40%), veneno forte (dano do Druid por segundo).
+        float vineDamage = PrimaryHitDamage * DruidRules.VineHitShare;
+        float vinePoisonDps = DruidRules.PoisonDps(EffectsBaseDamage);
         if (count > 0) Sfx.Play(SoundId.DruidVine);
         for (int i = 0; i < count; i++)
         {
@@ -416,7 +422,7 @@ public class Druid : HeroController, ICloneHero
             var vineObj = Instantiate(vinePrefab, enemies[i].transform.position, Quaternion.identity, HeroController.HerosContainer);
             var vine = vineObj.GetComponent<Vine>();
             // SUPOSIÇÃO (Seção 0, item 4) — dano direto = stats.damage, um hit cheio por vinha.
-            if (vine != null) vine.Launch(vineDamage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius * PrimaryAreaFactor);
+            if (vine != null) vine.Launch(vineDamage, enemyLayerMask, hitThisActivation, vineLifetime, vineHitRadius * PrimaryAreaFactor, vinePoisonDps);
             vineObj.transform.localScale *= PrimaryAreaFactor; // carta de tamanho da vinha
         }
     }
@@ -488,7 +494,9 @@ public class Druid : HeroController, ICloneHero
         PermanentBonuses.DruidNatureLevel, feral);
     private float OwlDuration() => owlDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
     private float RoarDuration() => roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
-    private float LeavesPoisonDps => UltimateBaseDamage * leavesPoisonDamagePercent / 100f;
+    // Rework 2026-12-14: veneno forte — 100% do dano (da Ultimate) por segundo, DruidRules.PoisonSeconds.
+    private float LeavesPoisonDps => DruidRules.PoisonDps(UltimateBaseDamage);
+    private static float leavesPoisonDuration => DruidRules.PoisonSeconds;
     // Rework 2026-12-14: o urso não envenena mais — garra e Cabeçada +50% de dano direto (DruidRules.FeralHitBonus).
     private float HeadbuttDamage => UltimateBaseDamage * elkHeadbuttDamageMultiplier * DruidRules.FeralHitBonus;
 
@@ -810,6 +818,7 @@ public class Druid : HeroController, ICloneHero
     protected override void OnHeroDeath()
     {
         roarRemaining = 0f;
+        DruidFungus.ClearAll();
         if (!isElkForm) return;
 
         // Mesmo critério do EndRoll do Rogue — morrer no meio da cabeçada não pode deixar o
@@ -874,7 +883,23 @@ public class Druid : HeroController, ICloneHero
     {
         isOwlForm = true;
         owlElapsed = 0f;
+        fungusTimer = 0f;
         IsPlayerUntargetable = true;
+    }
+
+    // Rework 2026-12-14: a Coruja (Verdant) solta 1 fungo a cada FungusInterval onde está; acima do teto o mais velho some.
+    private void UpdateOwlFungi()
+    {
+        if (isFeral || fungusPrefab == null) return;
+        fungusTimer -= Time.deltaTime;
+        if (fungusTimer > 0f) return;
+        fungusTimer = DruidRules.FungusInterval;
+        while (DruidFungus.Alive.Count >= DruidRules.FungusMaxAlive && DruidFungus.Alive[0] != null)
+            DruidFungus.Alive[0].Despawn();
+        var obj = Instantiate(fungusPrefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+        var fungus = obj.GetComponent<DruidFungus>();
+        if (fungus != null)
+            fungus.Launch(DruidRules.PoisonDps(EffectsBaseDamage), DruidRules.FungusTargets(Cards.Sum(CardAbility.None, CardStat.FungusTargets)), fungusHopSpeed);
     }
 
     private void UpdateOwlMoveParams()

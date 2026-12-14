@@ -22,6 +22,13 @@ public class DruidFungus : MonoBehaviour
         alive.Clear();
     }
 
+    // Teto de vivos: o mais velho some na hora (sai da lista já, para o laço de quem chama andar).
+    public void Despawn()
+    {
+        alive.Remove(this);
+        Destroy(gameObject);
+    }
+
     private enum State { Seek, Hop, Attack, Dying }
 
     private Animator animator;

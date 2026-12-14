@@ -69,13 +69,12 @@ public class DruidRulesTests
         Assert.AreEqual(3f, DruidRules.GroundCrackSeconds(3f, 1f), 0.001f);
     }
 
-    // 2026-12-10 (usuário): a vinha do Druid Floresta envenena (tag Dot) — 50% do dano do golpe por segundo, por 3 s.
+    // Rework 2026-12-14: vinha com golpe 40% e veneno forte por 4 s.
     [Test]
-    public void Forest_vine_poison_is_half_the_hit_per_second_for_3_seconds()
+    public void Vine_hits_forty_percent_and_poisons_four_seconds()
     {
-        Assert.AreEqual(50f, DruidRules.VinePoisonDps(100f), 1e-4f);
-        Assert.AreEqual(0f, DruidRules.VinePoisonDps(0f));
-        Assert.AreEqual(3f, DruidRules.VinePoisonSeconds);
+        Assert.AreEqual(0.4f, DruidRules.VineHitShare, 1e-4f);
+        Assert.AreEqual(4f, DruidRules.PoisonSeconds, 1e-4f);
     }
 
     // 2026-12-11 (usuário): o Rugido cura 3% da vida máxima por inimigo atordoado, até 5 (15%).

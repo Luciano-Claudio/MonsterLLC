@@ -13,6 +13,7 @@ public class Vine : MonoBehaviour
     [SerializeField] private float hitRadiusGizmoOffsetY = 0f;
 
     private float damage;
+    private float poisonDps; // rework 2026-12-14: veneno forte (dano do Druid/s), não mais % do golpe
     private float lifetime;
     private float hitRadius;
     private LayerMask enemyLayerMask;
@@ -27,10 +28,11 @@ public class Vine : MonoBehaviour
     // os raios delas se sobrepuserem (monstros agrupados), sem depender de timing/cooldown.
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
 
-    public void Launch(float damageAmount, LayerMask targetLayerMask, HashSet<EnemyController> sharedHitSet, float vineLifetime, float vineHitRadius)
+    public void Launch(float damageAmount, LayerMask targetLayerMask, HashSet<EnemyController> sharedHitSet, float vineLifetime, float vineHitRadius, float poisonPerSecond)
     {
         cloneSource = CloneSource.Current; // Clone: acerto deste lançamento é de quem lançou
         damage = damageAmount;
+        poisonDps = poisonPerSecond;
         enemyLayerMask = targetLayerMask;
         hitThisActivation = sharedHitSet;
         lifetime = vineLifetime;
@@ -63,10 +65,10 @@ public class Vine : MonoBehaviour
 
             HeroDamage.Direct(enemy, damage, CardAbility.Primary, from: cloneSource); // ativação do Druid: cartas, crítico, hit stop
             // 2026-12-10 (usuário): a vinha envenena (tag Dot na Floresta) — cartas de DOT valem pra ele.
-            if (!enemy.IsDead)
+            if (!enemy.IsDead && poisonDps > 0f)
             {
                 var status = enemy.GetComponent<StatusEffectController>();
-                if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.VinePoisonSeconds, DruidRules.VinePoisonDps(damage));
+                if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.PoisonSeconds, poisonDps);
             }
         }
     }
