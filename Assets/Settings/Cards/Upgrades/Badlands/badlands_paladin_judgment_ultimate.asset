@@ -15,13 +15,13 @@ MonoBehaviour:
   id: badlands_paladin_judgment_ultimate
   kind: 1
   title: Badlands Tribunal
-  description: '+50% Orbiting Blades damage
+  description: '+50% Sky Hammer damage
 
     -40% Ultimate energy cost
 
-    +30%
-    Orbiting Blades speed'
-  icon: {fileID: -924598941573296639, guid: e5ea44c833932a34db288870c0fc8439, type: 3}
+    +30% Sky
+    Hammer size'
+  icon: {fileID: 1802889837, guid: 8469ba5efbaf66e4a97725711014ca4f, type: 3}
   ability: 3
   stat: 0
   valuePerLevel: 1
@@ -43,6 +43,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 3
-    stat: 97
+    stat: 1
     value: 0.3
   exclusiveMap: Badlands

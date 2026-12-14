@@ -2017,7 +2017,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
-    m_Localized: Julgamento
+    m_Localized: "Penit\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950600
@@ -2265,8 +2265,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: "A cada 30 segundos voc\xEA ganha uma bolha de 1/4 da sua vida atual
-      que absorve dano."
+    m_Localized: "O Golpe de Escudo e a Ultimate d\xE3o cargas de escudo. Cada carga
+      soma 1/4 da sua vida atual numa bolha que absorve dano."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2274,7 +2274,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: Seus ataques atordoam os inimigos.
+    m_Localized: "Seus ataques atordoam os inimigos. Sua Ultimate derruba um martelo
+      do c\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2286,8 +2287,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349764
-    m_Localized: 'Golpeia em volta com o escudo: empurra os inimigos e os atordoa.
-      Fica imune a dano durante o golpe.'
+    m_Localized: "Golpeia em volta com o escudo: empurra os inimigos e os atordoa.
+      Fica imune a dano durante o golpe. D\xE1 1 carga de escudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2308,7 +2309,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349773
-    m_Localized: "Espadas Girat\xF3rias"
+    m_Localized: "Martelo do C\xE9u"
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349762
@@ -2321,12 +2322,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349766
     m_Localized: "Invoca espadas que giram em volta de voc\xEA, acertando todo inimigo
-      que tocam."
+      que tocam. D\xE1 2 cargas de escudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: "Invoca espadas que giram em volta de voc\xEA, acertando e atordoando
-      todo inimigo que tocam."
+    m_Localized: "Um clone solta um martelo gigante do c\xE9u no chefe ou na maior
+      horda. Ele puxa todos os inimigos da tela para o centro e depois esmaga e atordoa."
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069846
@@ -2438,7 +2439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} de Tamanho da Bolha
+    m_Localized: +{0} de Escudo por Carga
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069848
@@ -2511,8 +2512,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875530
-    m_Localized: "+50% de dano das Espadas Girat\xF3rias\n-40% de custo de energia
-      da Ultimate\n+30% de velocidade das Espadas Girat\xF3rias"
+    m_Localized: "+50% de dano do Martelo do C\xE9u\n-40% de custo de energia da
+      Ultimate\n+30% de tamanho do Martelo do C\xE9u"
     m_Metadata:
       m_Items: []
   - m_Id: 1587387292225536
@@ -3603,6 +3604,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2683196704329734
     m_Localized: "+{0} de Cura do Santu\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599873
+    m_Localized: Martelo Mais Pesado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599874
+    m_Localized: "+{0} de Dano do Martelo do C\xE9u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940846239744
+    m_Localized: Impacto Amplo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599872
+    m_Localized: "+{0} de Tamanho do Martelo do C\xE9u"
     m_Metadata:
       m_Items: []
   references:

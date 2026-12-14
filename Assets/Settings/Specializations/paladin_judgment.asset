@@ -16,15 +16,16 @@ MonoBehaviour:
   heroId: Paladin
   slot: 1
   displayName: Judgment
-  description: Your attacks stun enemies.
+  description: Your attacks stun enemies. Your Ultimate drops a hammer from the sky.
   icon: {fileID: 1569442689, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 16
   skillNames:
   - Hammer Throw
   - Shield Bash
-  - Orbiting Blades
+  - Sky Hammer
   skillDescriptions:
   - Throws a hammer that explodes on impact. Every hit stuns.
   - 'Bashes all around with the shield: pushes enemies back and stuns them. Immune
     to damage during the bash.'
-  - Summons swords that orbit around you, hitting and stunning every enemy they touch.
+  - A clone drops a giant hammer from the sky on the boss or the biggest horde. It
+    pulls every enemy on screen to the center, then crushes and stuns them.

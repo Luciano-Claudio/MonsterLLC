@@ -2147,7 +2147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
-    m_Localized: Judgment
+    m_Localized: Penance
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950600
@@ -2367,8 +2367,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: Every 30 seconds you gain a bubble worth 1/4 of your current HP
-      that absorbs damage.
+    m_Localized: Shield Bash and your Ultimate give shield charges. Each charge adds
+      1/4 of your current HP to a bubble that absorbs damage.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2385,7 +2385,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349764
     m_Localized: 'Bashes all around with the shield: pushes enemies back and stuns
-      them. Immune to damage during the bash.'
+      them. Immune to damage during the bash. Gives 1 shield charge.'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2394,6 +2394,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349766
     m_Localized: Summons swords that orbit around you, hitting every enemy they touch.
+      Gives 2 shield charges.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2401,7 +2402,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: Your attacks stun enemies.
+    m_Localized: Your attacks stun enemies. Your Ultimate drops a hammer from the
+      sky.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2422,12 +2424,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349773
-    m_Localized: Orbiting Blades
+    m_Localized: Sky Hammer
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: Summons swords that orbit around you, hitting and stunning every
-      enemy they touch.
+    m_Localized: A clone drops a giant hammer from the sky on the boss or the biggest
+      horde. It pulls every enemy on screen to the center, then crushes and stuns
+      them.
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2494,12 +2497,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875530
-    m_Localized: '+50% Orbiting Blades damage
+    m_Localized: '+50% Sky Hammer damage
 
       -40% Ultimate energy cost
 
       +30%
-      Orbiting Blades speed'
+      Sky Hammer size'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069824
@@ -2563,7 +2566,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} Bubble Size
+    m_Localized: +{0} Shield per Charge
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069840
@@ -3742,6 +3745,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2683196704329734
     m_Localized: +{0} Sanctuary Healing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940846239744
+    m_Localized: Wider Impact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599872
+    m_Localized: +{0} Sky Hammer Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599873
+    m_Localized: Heavier Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599874
+    m_Localized: +{0} Sky Hammer Damage
     m_Metadata:
       m_Items: []
   references:

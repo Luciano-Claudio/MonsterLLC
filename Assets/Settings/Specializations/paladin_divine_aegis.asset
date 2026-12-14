@@ -16,8 +16,8 @@ MonoBehaviour:
   heroId: Paladin
   slot: 0
   displayName: Divine Aegis
-  description: Every 30 seconds you gain a bubble worth 1/4 of your current HP that
-    absorbs damage.
+  description: Shield Bash and your Ultimate give shield charges. Each charge adds
+    1/4 of your current HP to a bubble that absorbs damage.
   icon: {fileID: -1464060631, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 48
   skillNames:
@@ -27,5 +27,6 @@ MonoBehaviour:
   skillDescriptions:
   - Throws a hammer that explodes on impact.
   - 'Bashes all around with the shield: pushes enemies back and stuns them. Immune
-    to damage during the bash.'
-  - Summons swords that orbit around you, hitting every enemy they touch.
+    to damage during the bash. Gives 1 shield charge.'
+  - Summons swords that orbit around you, hitting every enemy they touch. Gives 2
+    shield charges.
