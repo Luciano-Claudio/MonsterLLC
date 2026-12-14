@@ -42,9 +42,11 @@ da revisão dos heróis.
 
 ## Abordagem escolhida
 
-**A) Reaproveitar o que existe.** Shurikens = o projétil teleguiado do Cleric (`ClericProjectile`) com o clipe de giro
-da shuriken; bumerangue = **script novo pequeno** só dele (o único risco novo); bomba gigante, estilhaços e mini bombas
-= a bomba que já existe (`RogueBomb`) com tamanho/pavio diferentes.
+**A) Reaproveitar o que existe.** Bumerangue e shurikens = **um script novo pequeno do Rogue** (`RogueBlade`, modos
+bumerangue / teleguiada / estilhaço) — atualizado em 2026-12-14: como as shurikens agora **voltam ao clone**, o
+`ClericProjectile` (que some no impacto e usa o modelo de reserva de dano do Cleric) deixou de servir; adaptá-lo
+arriscaria o Cleric. O teleguiado reaproveita as regras de espalhar alvos da `Volley` (Ranger). Bomba gigante,
+bombinhas e mini bombas = a bomba que já existe (`RogueBomb`) com tamanho/alcance diferentes.
 
 Descartadas:
 - **B) Projétil genérico com "modos"** (reto/volta/teleguiado): reescreveria o teleguiado do Cleric, que já funciona e
@@ -152,7 +154,6 @@ Descartadas:
 - Como o bumerangue guarda "já acertou na ida/na volta" (dois conjuntos por bumerangue).
 - Se o clipe de giro vira Animator de 1 estado ou um ciclador de sprite simples (o que o jogo já usa para projéteis).
 - Escala visual do bumerangue e da shuriken ao lado do Rogue (conferir por screenshot em preview scene).
-- Como o `ClericProjectile` recebe o dano/sprite do Rogue sem herdar cartas do Cleric.
 - O que fazer com o filho `RoguePulseArea` no prefab e o script dele (remover; a edição do prefab exige backup e
   `git diff` antes/depois por causa da linha do usuário).
 - `RogueRules.EnergyMultiplier` (4× no Bloodletter por causa do DoT): manter até o robô medir.
