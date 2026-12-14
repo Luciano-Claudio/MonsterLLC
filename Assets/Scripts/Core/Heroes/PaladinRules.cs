@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Ativação do Paladin (docs/superpowers/specs/2026-12-11-paladin-ativacao-design.md) — regras puras.
@@ -9,7 +10,9 @@ public static class PaladinRules
     public const float BubbleCurrentFraction = 0.25f;  // 🔢 bolha = 1/4 da vida ATUAL (usuário)
     public const float BubbleMinMaxFraction = 0.05f;   // 🔢 nunca nasce vazia com o herói quase morto
     public const float BubbleCardPerLevel = 0.25f;     // 🔢 carta +Tamanho da bolha
-    public const float BubbleInterval = 30f;           // 🔢 a cada 30 s (1ª depois de 30 s)
+    // Rework 2026-12-14 (usuário): sem bolha por tempo — o Shift dá +1 carga e a Ultimate +2; somam na mesma bolha.
+    public const int ShiftCharges = 1;                 // 🔢
+    public const int UltimateCharges = 2;              // 🔢
     public const float BatteryEnergyPercent = 20f;     // 🔢 Shield Battery: bolha quebrou → +20% da energia máxima
     public const float JudgmentStunSeconds = 1f;       // 🔢 Stun de todo acerto no Judgment
 
@@ -19,6 +22,29 @@ public static class PaladinRules
     public static float BubbleHealth(float currentHealth, float maxHealth, int cardLevel) =>
         Mathf.Max(currentHealth * BubbleCurrentFraction, maxHealth * BubbleMinMaxFraction)
         * (1f + BubbleCardPerLevel * Mathf.Max(0, cardLevel));
+
+    // Cada carga soma 1 BubbleHealth no escudo atual; teto = vida máxima.
+    public static float AddCharges(float shield, int charges, float currentHealth, float maxHealth, int cardLevel) =>
+        Mathf.Min(Mathf.Max(0f, shield) + Mathf.Max(0, charges) * BubbleHealth(currentHealth, maxHealth, cardLevel), maxHealth);
+
+    // Martelo do Céu (Ultimate do Judgment, pelo clone): queda + puxão, impacto 400% em raio 6 com 2 s de Stun.
+    public const float SkyHammerFallSeconds = 1f;      // 🔢
+    public const float SkyHammerDamageMultiplier = 4f; // 🔢
+    public const float SkyHammerRadius = 6f;           // 🔢
+    public const float SkyHammerStun = 2f;             // 🔢
+
+    // Alvo do martelo: o chefe mais perto do herói (-1 = nenhum chefe).
+    public static int PickBoss(IReadOnlyList<Vector2> bossPositions, Vector2 hero)
+    {
+        int best = -1;
+        float bestD = float.MaxValue;
+        for (int i = 0; i < bossPositions.Count; i++)
+        {
+            float d = (bossPositions[i] - hero).sqrMagnitude;
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+    }
 
     // 1 + cartas "+1 Martelo" + loja "Martelos".
     public static int HammerCount(float cardHammers, int shopLevel) =>

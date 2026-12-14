@@ -36,6 +36,14 @@ public class Paladin : HeroController, ICloneHero
     // espadas só guarda wiring (os 8 slots), nada de balanceamento.
     [SerializeField] private float orbitSpeedDegreesPerSecond = 360f; // 🔢 ajustável
 
+    // ===================== Judgment — Martelo do Céu (rework 2026-12-14) =====================
+    // Ultimate pelo clone (ao lado do herói): martelo gigante cai no chefe da tela (ou no maior grupo), puxa a tela e
+    // atordoa no impacto. O Aegis continua com as espadas, sem clone.
+    [SerializeField] private GameObject skyHammerPrefab;   // SkyHammer.prefab (PaladinArtBuilder)
+    [SerializeField] private Sprite skyHammerUltIcon;      // Heros_Skills/Paladin/Ult_Hammer.png
+    private const float SkyHammerSearchDistance = 30f;     // 🔢 "a tela inteira" para achar o maior grupo
+    private int shownIconSpec = -1;
+
     // ===================== Secundária (Shift) — shield bash =====================
     [Header("Habilidade Secundária (Shift) — shield bash (4 triggers cardeais simultâneos)")]
     [SerializeField] private Collider2D shieldBashHitboxN;
@@ -49,18 +57,16 @@ public class Paladin : HeroController, ICloneHero
     private float shieldBashElapsed;
     private bool shieldBashHitFired;
 
-    // ===================== Divine Aegis — bolha periódica com vida própria =====================
-    // Ativação (2026-12-11): a antiga passiva de todo Paladin virou a especialização Divine Aegis. Bolha = 1/4 da vida
-    // ATUAL quando surge (PaladinRules.BubbleHealth), a cada 30 s. O Judgment não tem bolha.
-    [Header("Divine Aegis — bolha periódica")]
+    // ===================== Divine Aegis — bolha por cargas =====================
+    // Rework 2026-12-14 (usuário): sem bolha por tempo. O Shift dá +1 carga e a Ultimate +2; cada carga soma 1/4 da vida
+    // ATUAL (PaladinRules.AddCharges) na mesma bolha, até a vida máxima. O Judgment não tem bolha.
+    [Header("Divine Aegis — bolha por cargas")]
     [SerializeField] private Animator shieldFrontAnimator; // DomeStart/DomeCycle/DomeEnd/None — na frente (ShieldDome)
     [SerializeField] private Animator shieldBackAnimator;   // DomeStart/DomeCycle/DomeEnd/None — atrás (ShieldBase), mesmos nomes de estado, Controller próprio
-    private static float shieldRecoverInterval => PaladinRules.BubbleInterval;
     // Cor do FloatingCombatText quando o hit é absorvido pelo shield — azul bebê, pra
     // diferenciar visualmente de "machucou de verdade" (cor normal do dano).
     [SerializeField] private Color shieldBlockedTextColor = new Color(0.537f, 0.812f, 0.941f);
     private float shieldCurrentHealth;
-    private float shieldCooldownRemaining;
     private bool shieldActive;
 
     private readonly List<EnemyController> hitTargets = new();
@@ -83,23 +89,52 @@ public class Paladin : HeroController, ICloneHero
         if (spec == null) return;
         isAegis = PaladinRules.AegisFor(spec.id) ?? isAegis;
         ResetBubble();
+        PaladinSkyHammer.ClearAll();
     }
 
-    // O Paladin NÃO nasce com a bolha — espera o 1º intervalo completo (30 s), igual a qualquer recarga depois que
-    // ela quebra. Trocar de spec volta a esse estado (domain reload OFF: nada do run anterior fica preso).
+    // O Paladin nasce sem bolha; só o Shift e a Ultimate dão cargas. Trocar de spec volta a esse estado (domain reload
+    // OFF: nada do run anterior fica preso).
     private void ResetBubble()
     {
         shieldActive = false;
         shieldCurrentHealth = 0f;
-        shieldCooldownRemaining = shieldRecoverInterval;
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("None");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("None");
     }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        GameEvents.OnHeroSpawned += ResetHudIcons;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        GameEvents.OnHeroSpawned -= ResetHudIcons;
+        PaladinSkyHammer.ClearAll();
+    }
+
+    // O HUD volta aos ícones padrão a cada herói novo; o Paladin reaplica o do Judgment no próximo Update.
+    private void ResetHudIcons(Transform hero) => shownIconSpec = -1;
+
+    private void UpdateHudIcons()
+    {
+        int want = isAegis || AppliedSpecialization == null ? 0 : 1;
+        if (want == shownIconSpec) return;
+        shownIconSpec = want;
+        GameEvents.ActionIconOverrideChanged(2, want == 1 ? skyHammerUltIcon : null);
+    }
+
+    // Judgment: Ultimate pelo clone, que nasce ao lado do herói (não no meio dos monstros).
+    protected override bool UltimateByClone => !isAegis;
+    protected override bool UltimateCloneIsArea => false;
 
     protected override void Update()
     {
         if (!GameplayGate.IsActive) return;
         base.Update();
+        UpdateHudIcons();
 
         if (isAttacking)
         {
@@ -121,12 +156,6 @@ public class Paladin : HeroController, ICloneHero
                 isUsingSecondaryAbility = false;
                 isAttacking = false;
             }
-        }
-
-        if (isAegis && !shieldActive && shieldCooldownRemaining > 0f)
-        {
-            shieldCooldownRemaining -= Time.deltaTime;
-            if (shieldCooldownRemaining <= 0f) ActivateShield();
         }
     }
 
@@ -227,6 +256,7 @@ public class Paladin : HeroController, ICloneHero
         // As espadas só surgem no Animation Event (ver AnimationUltimateBladesStartEvent),
         // não no clique do botão.
         ultimateBladesPending = true;
+        AddShieldCharges(PaladinRules.UltimateCharges);
         AnimatorTrigger("UltimateTrigger");
     }
 
@@ -264,6 +294,7 @@ public class Paladin : HeroController, ICloneHero
     protected override void UseSecondaryAbility()
     {
         ReleasePendingBlades();
+        AddShieldCharges(PaladinRules.ShiftCharges);
         // Como Mage/Rogue/Cleric: bloqueia o primário (e a Ultimate) durante o golpe — sem isso o ataque automático
         // entrava pelo Any State, cortava o golpe e o fim dele nunca chegava (rede de segurança).
         isAttacking = true;
@@ -341,20 +372,26 @@ public class Paladin : HeroController, ICloneHero
         base.TakeDamage(amount, isDirectPlayerHit); // DoT continua indireto (atravessa a piscada, spec 8.1)
     }
 
-    private void ActivateShield()
+    // Shift (+1) e Ultimate (+2) no Divine Aegis. Escudo saindo do zero toca DomeStart; já ativo, só engrossa.
+    internal void AddShieldCharges(int charges)
     {
+        if (!isAegis || charges <= 0) return;
+        bool wasEmpty = !shieldActive;
+        shieldCurrentHealth = PaladinRules.AddCharges(shieldCurrentHealth, charges, stats.health, EffectiveMaxHealth,
+            Cards.Level(CardAbility.Shift, CardStat.BubbleSize));
         shieldActive = true;
+        if (!wasEmpty) return;
         Sfx.Play(SoundId.PaladinBubbleUp); // som provisório
-        shieldCurrentHealth = PaladinRules.BubbleHealth(stats.health, EffectiveMaxHealth, Cards.Level(CardAbility.Shift, CardStat.BubbleSize));
         if (shieldFrontAnimator != null) shieldFrontAnimator.Play("DomeStart");
         if (shieldBackAnimator != null) shieldBackAnimator.Play("DomeStart");
     }
+
+    public float ShieldHealth => shieldActive ? shieldCurrentHealth : 0f;
 
     private void BreakShield()
     {
         HideBubble();
         Sfx.Play(SoundId.PaladinBubbleBreak); // som provisório
-        shieldCooldownRemaining = shieldRecoverInterval;
         // Shield Battery (atributo, tag Shield): bolha quebrou → +20% da energia máxima da Ultimate.
         if (Cards.Sum(CardAbility.None, CardStat.ShieldBattery) > 0f)
             using (StatSource.Push(CardSources.For(CardStat.ShieldBattery))) AddUltimateEnergyPercent(PaladinRules.BatteryEnergyPercent);
@@ -413,10 +450,42 @@ public class Paladin : HeroController, ICloneHero
 
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
     {
+        if (!isAegis && clone.IsUltimateClone) { DropSkyHammer(clone); return; }
         Vector2 origin = clone.transform.position;
         for (int i = 0; i < CloneUltimateHammers; i++) LaunchHammer(origin, RotateDegrees(Vector2.up, i * 360f / CloneUltimateHammers));
     }
     private const int CloneUltimateHammers = 8; // 🔢
+
+    private readonly List<Vector2> skyBosses = new();
+    private readonly List<Vector2> skyCrowd = new();
+
+    // Alvo: chefe vivo na tela mais perto do herói > ponto com mais monstros na tela > frente do clone.
+    private void DropSkyHammer(PetController clone)
+    {
+        Vector2 hero = transform.position;
+        skyBosses.Clear();
+        skyCrowd.Clear();
+        foreach (var e in PetController.EnemiesOnScreen())
+        {
+            if (e == null || e.IsDead) continue;
+            if (e.IsBoss) skyBosses.Add(e.transform.position);
+            skyCrowd.Add(e.transform.position);
+        }
+        float radius = PaladinRules.SkyHammerRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
+        Vector2 at;
+        int boss = PaladinRules.PickBoss(skyBosses, hero);
+        if (boss >= 0) at = skyBosses[boss];
+        else
+        {
+            int crowd = AutoPlayRules.BestClusterIndex(skyCrowd, hero, SkyHammerSearchDistance, radius);
+            at = crowd >= 0 ? skyCrowd[crowd] : (Vector2)clone.transform.position + RawAimDirection.normalized * 3f;
+        }
+        float damage = stats.damage * PaladinRules.SkyHammerDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier
+            * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
+        PaladinSkyHammer.Drop(skyHammerPrefab, at, damage, radius, PaladinRules.SkyHammerStun, enemyLayerMask);
+        skyBosses.Clear();
+        skyCrowd.Clear();
+    }
 
     public bool CloneShift(CloneSource s, PetController clone) => false; // golpe de escudo é do corpo do Paladin
 
@@ -426,5 +495,6 @@ public class Paladin : HeroController, ICloneHero
     protected override void OnHeroDeath()
     {
         if (shieldActive) HideBubble();
+        PaladinSkyHammer.ClearAll();
     }
 }
