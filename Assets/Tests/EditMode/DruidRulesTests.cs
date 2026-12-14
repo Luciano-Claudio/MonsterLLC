@@ -47,14 +47,8 @@ public class DruidRulesTests
         Assert.AreEqual(false, DruidRules.FeralFor("druid_verdant_grace"));
         Assert.IsNull(DruidRules.FeralFor("x"));
     }
-    // Pedido do usuário (2026-12-10): todo golpe do Feral (garra e cabeçada) envenena, não só no Rugido —
-    // 50% do dano do golpe por segundo, 3 s.
-    [Test]
-    public void Every_feral_hit_poisons_half_the_hit_per_second()
-    {
-        Assert.AreEqual(5f, DruidRules.FeralPoisonDps(hitDamage: 10f), 0.001f);
-        Assert.AreEqual(3f, DruidRules.FeralPoisonSeconds, 0.001f);
-    }
+    // Rework 2026-12-14: o urso não envenena; garra e Cabeçada +50%.
+    [Test] public void Feral_hits_fifty_percent_harder() => Assert.AreEqual(1.5f, DruidRules.FeralHitBonus, 0.001f);
 
     [Test]
     public void Human_form_has_base_scale_one()

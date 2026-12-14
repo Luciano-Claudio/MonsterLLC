@@ -114,8 +114,6 @@ public class Druid : HeroController, ICloneHero
     // perto = o Alce para logo ali; mouse longe = vai até o teto na direção dele.
     [SerializeField] private float elkHeadbuttMaxRange = 12f; // 🔢 ajustável
     [SerializeField] private float elkHeadbuttDamageMultiplier = 2f; // 🔢 ajustável
-    [SerializeField] private float elkHeadbuttKnockbackForce = 8f; // 🔢 ajustável
-    [SerializeField] private float headbuttStunDuration = 2f; // 🔢 ajustável — Stun em quem leva a Cabeçada
     private bool isHeadbuttCharging; // true do Launch até chegar no destino (ou até o Stop, rede de segurança) — Update() reaplica a velocidade todo frame (base já zera por não estar em "Walk")
     private Vector2 headbuttDirection;
     private Vector3 headbuttTargetPosition;
@@ -491,7 +489,8 @@ public class Druid : HeroController, ICloneHero
     private float OwlDuration() => owlDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
     private float RoarDuration() => roarDuration * Cards.Get(CardAbility.Shift, CardStat.AnimSpeed); // carta de duração do Shift
     private float LeavesPoisonDps => UltimateBaseDamage * leavesPoisonDamagePercent / 100f;
-    private float HeadbuttDamage => UltimateBaseDamage * elkHeadbuttDamageMultiplier;
+    // Rework 2026-12-14: o urso não envenena mais — garra e Cabeçada +50% de dano direto (DruidRules.FeralHitBonus).
+    private float HeadbuttDamage => UltimateBaseDamage * elkHeadbuttDamageMultiplier * DruidRules.FeralHitBonus;
 
     public override void DescribeSkill(int slot, List<SkillStatLine> lines)
     {
@@ -525,14 +524,6 @@ public class Druid : HeroController, ICloneHero
         if (hitbox.transform.localScale == wanted) return;
         hitbox.transform.localScale = wanted;
         Physics2D.SyncTransforms(); // o Overlap logo abaixo precisa do collider já no tamanho novo
-    }
-
-    // Pedido do usuário (2026-12-10): todo golpe do Feral (garra e cabeçada) deixa o monstro em Poison (DoT).
-    private static void ApplyFeralPoison(EnemyController enemy, float dps)
-    {
-        if (dps <= 0f || enemy == null || enemy.IsDead) return;
-        var status = enemy.GetComponent<StatusEffectController>();
-        if (status != null) status.ApplyStatusEffect(StatusEffectType.Poison, DruidRules.FeralPoisonSeconds, dps);
     }
 
     // ---------- Floresta: Leaves_Spell ----------
@@ -630,20 +621,24 @@ public class Druid : HeroController, ICloneHero
 
     private int RoarPullAndStun() => RoarPullAndStun(transform.position);
 
-    // Devolve quantos inimigos atordoou (boss/mini boss contam 1).
-    private int RoarPullAndStun(Vector2 center)
+    // Endless Roar: o mesmo +10% por nível que alonga o Rugido aumenta o raio do puxão.
+    private int RoarPullAndStun(Vector2 center) =>
+        PullAndStun(center, AbyssRules.RoarRadiusFor(Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)), AbyssRules.PullSeconds, AbyssRules.RoarStun);
+
+    // Rugido e Cabeçada (rework 2026-12-14): puxa os comuns do raio até o centro e atordoa (boss/mini boss: sem puxão,
+    // atordoamento pela metade). Devolve quantos inimigos atordoou (boss/mini boss contam 1).
+    private static int PullAndStun(Vector2 center, float radius, float pullSeconds, float stun)
     {
         int stunned = 0;
-        // Endless Roar: o mesmo +10% por nível que alonga o Rugido aumenta o raio do puxão.
-        CardEffectsUtil.Nearby(center, AbyssRules.RoarRadiusFor(Cards.Get(CardAbility.Shift, CardStat.AnimSpeed)), null, roarTargets);
-        HeroStateCardEffects.PullAround(center, roarTargets);
+        CardEffectsUtil.Nearby(center, radius, null, roarTargets);
+        HeroStateCardEffects.PullAround(center, roarTargets, pullSeconds);
         foreach (var enemy in roarTargets)
         {
             if (enemy == null || enemy.IsDead) continue;
             var status = enemy.GetComponent<StatusEffectController>();
             if (status == null) continue;
             bool big = enemy.IsBoss || enemy.IsMiniBoss;
-            status.ApplyStatusEffect(StatusEffectType.Stun, big ? AbyssRules.BossStun(AbyssRules.RoarStun) : AbyssRules.RoarStun, 0f);
+            status.ApplyStatusEffect(StatusEffectType.Stun, big ? AbyssRules.BossStun(stun) : stun, 0f);
             stunned++;
         }
         return stunned;
@@ -663,8 +658,9 @@ public class Druid : HeroController, ICloneHero
         if (roarRemaining <= 0f) isUsingSecondaryAbility = false;
     }
 
+    // Rugido + Couro Grosso (só no urso), somados com teto — DruidRules.DamageReductionPercent.
     protected override float GetConditionalDamageReductionPercent() =>
-        roarRemaining > 0f ? roarDamageReductionPercent : 0f;
+        DruidRules.DamageReductionPercent(isFeral, roarRemaining > 0f, roarDamageReductionPercent, Cards.Sum(CardAbility.None, CardStat.ThickHide));
 
     // Animation Event, no fim do clipe de transformar-em-Alce.
     public void AnimationElkTransformInEndEvent()
@@ -725,12 +721,10 @@ public class Druid : HeroController, ICloneHero
         int count = hitbox.Overlap(ContactFilter2D.noFilter, results);
         // Dedup obrigatório — mesmo bug do primário do Mage (ver EnemyController.CollectDistinct()).
         EnemyController.CollectDistinct(results, count, elkClawTargets);
-        float clawDamage = PrimaryHitDamage; // stats.damage já é o do Alce (AnimationElkTransformInEndEvent)
-        float clawPoisonDps = DruidRules.FeralPoisonDps(clawDamage); // todo golpe do Feral envenena (2026-12-10)
+        float clawDamage = PrimaryHitDamage * DruidRules.FeralHitBonus; // stats.damage já é o do Alce; sem veneno desde o rework
         foreach (var enemy in elkClawTargets)
         {
             HeroDamage.Direct(enemy, clawDamage, CardAbility.Primary);
-            ApplyFeralPoison(enemy, clawPoisonDps);
             enemy.ApplyKnockback(aim, elkKnockbackForce);
         }
     }
@@ -984,21 +978,14 @@ public class Druid : HeroController, ICloneHero
         ApplyHeadbuttHits(transform.position);
     }
 
-    // Dano, veneno, atordoamento e empurrão da Cabeçada nos elkHeadbuttTargets (herói ou clone Feral).
+    // Cabeçada (herói ou clone Feral): dano nos elkHeadbuttTargets e, no centro do impacto, puxa os comuns de um raio
+    // grande e atordoa (rework 2026-12-14 — sem veneno; o puxão substitui o empurrão, que jogava os monstros para longe).
     private void ApplyHeadbuttHits(Vector2 from)
     {
+        float headbuttDamage = HeadbuttDamage; // stats.damage já é o do Alce
         foreach (var enemy in elkHeadbuttTargets)
-        {
-            float headbuttDamage = HeadbuttDamage; // stats.damage já é o do Alce
             HeroDamage.Direct(enemy, headbuttDamage, CardAbility.Ultimate);
-            ApplyFeralPoison(enemy, DruidRules.FeralPoisonDps(headbuttDamage));
-            // D9.1: quem leva a Cabeçada (Ultimate do Feral) fica stunado — mesma paralisia da
-            // Oração do Cleric (EnemyController consulta StatusEffectController.IsIncapacitated).
-            var statusEffects = enemy.GetComponent<StatusEffectController>();
-            if (statusEffects != null) statusEffects.ApplyStatusEffect(StatusEffectType.Stun, headbuttStunDuration, 0f);
-            Vector2 direction = ((Vector2)enemy.transform.position - from).normalized;
-            enemy.ApplyKnockback(direction, elkHeadbuttKnockbackForce);
-        }
+        PullAndStun(from, DruidRules.HeadbuttPullRadius, DruidRules.HeadbuttPullSeconds, DruidRules.HeadbuttStun);
     }
 
     // Animation Event, no último frame do clipe de verdade — fecha a ação e deixa o Ground

@@ -15,8 +15,6 @@ public static class DruidRules
     public static float ElkScale(float baseScale, float cardSizeFactor, int permanentLevel, bool feral) =>
         baseScale * cardSizeFactor * (feral ? 1f + SizePerLevel * UnityEngine.Mathf.Max(0, permanentLevel) : 1f);
 
-    // Pedido do usuário (2026-12-09): golpe do Feral durante o Rugido (Shift) envenena — mesmo formato do Bloodlust do
-    // Barbarian: % do dano do golpe por segundo, por FeralPoisonSeconds.
     // Escala base do corpo (antes das cartas de tamanho, que o HeroController multiplica por cima):
     // humano = 1; urso = escala do Alce + loja (só no Feral).
     public static float BodyScale(bool elkForm, float elkBase, int permanentLevel, bool feral) =>
@@ -30,11 +28,6 @@ public static class DruidRules
     public const int RoarHealMaxEnemies = 5;            // 🔢
     public static float RoarHeal(float maxHealth, int stunned) =>
         maxHealth * RoarHealPercentPerEnemy * UnityEngine.Mathf.Clamp(stunned, 0, RoarHealMaxEnemies);
-
-    // 2026-12-10 (usuário): todo golpe do Feral (garra e cabeçada) envenena — antes era só no Rugido.
-    public const float FeralPoisonPercentOfHit = 50f; // 🔢
-    public const float FeralPoisonSeconds = 3f;       // 🔢
-    public static float FeralPoisonDps(float hitDamage) => hitDamage > 0f ? hitDamage * FeralPoisonPercentOfHit / 100f : 0f;
 
     // 2026-12-10 (usuário): a vinha do Druid Floresta envenena (e a Floresta ganhou a tag Dot) — mesmo formato do Rugido.
     public const float VinePoisonPercentOfHit = 50f; // 🔢

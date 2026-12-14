@@ -285,11 +285,14 @@ public class HeroStateCardEffects : MonoBehaviour
     }
 
     // Também usado pelo Rugido do Feral.
-    public static void PullAround(Vector2 center, List<EnemyController> targets)
+    public static void PullAround(Vector2 center, List<EnemyController> targets) => PullAround(center, targets, AbyssRules.PullSeconds);
+
+    // Cabeçada do Feral (rework 2026-12-14): puxão mais rápido.
+    public static void PullAround(Vector2 center, List<EnemyController> targets, float seconds)
     {
         foreach (var enemy in targets)
             if (enemy != null && !enemy.IsDead && AbyssRules.ShouldPull(enemy.IsBoss, enemy.IsMiniBoss))
-                enemy.PullTo(AbyssRules.Destination(enemy.transform.position, center), AbyssRules.PullSeconds);
+                enemy.PullTo(AbyssRules.Destination(enemy.transform.position, center), seconds);
     }
 
     private static bool CinderTouched(List<CinderTouch> touches, int flame, EnemyController enemy)
