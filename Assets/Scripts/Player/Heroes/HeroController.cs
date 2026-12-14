@@ -2122,6 +2122,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
 
     // Blood Mage Sacrifício (2026-12-12): sem vida para pagar o disparo → não ataca (botão do ataque escuro no HUD).
     protected virtual bool PrimaryBlocked => false;
+
+    // Passada de DoT (2026-12-14): pilhas de base dos DoTs do herói (DotCardEffects soma a Blight Crucible em cima).
+    // Specs de DoT devolvem DotStackRules.DotSpecBaseStacks.
+    public virtual int SpecDotStacks => 1;
     public bool IsPrimaryBlocked => PrimaryBlocked;
 
     // Perda de vida DIRETA (custo do Sacrifício): fora do TakeDamage — sem piscada, escudo, golpe único, número de dano

@@ -187,7 +187,7 @@ public class BloodMage : HeroController, ICloneHero
         if (projectilePrefab == null) return;
         Sfx.Play(SoundId.BloodBolt);
 
-        float damage = AbilityDamage(CardAbility.Primary);
+        float damage = AbilityDamage(CardAbility.Primary) * BloodMageRules.HitShare(isSacrifice); // passada de DoT: Sacrifício 40%
         float reserve = damage * damageReserveMultiplier;
         GetFanAngles(ProjectileCountNow, RawAimDirection, projectileAngles);
         foreach (float angle in projectileAngles)
@@ -217,6 +217,9 @@ public class BloodMage : HeroController, ICloneHero
     // Sem vida para pagar → não ataca (nunca morre pelo próprio ataque). Botão escuro e Auto Play parado.
     protected override bool PrimaryBlocked => isSacrifice && !BloodMageRules.CanPay(stats.health, EffectiveMaxHealth, BloodPriceNow);
 
+    // Passada de DoT (2026-12-14): Sacrifício começa com 3 pilhas de sangramento.
+    public override int SpecDotStacks => isSacrifice ? DotStackRules.DotSpecBaseStacks : 1;
+
     private void PayBloodPrice()
     {
         float cost = BloodPriceNow;
@@ -227,6 +230,7 @@ public class BloodMage : HeroController, ICloneHero
     }
 
     private float BleedFractionNow => isSacrifice ? BloodMageRules.BleedFraction * (1f + Cards.Sum(CardAbility.Primary, CardStat.BleedDamage)) : 0f;
+    private float UltBleedFractionNow => isSacrifice ? BloodMageRules.UltBleedFraction * (1f + Cards.Sum(CardAbility.Primary, CardStat.BleedDamage)) : 0f;
     private float BleedSecondsNow => BloodMageRules.BleedSeconds + Cards.Sum(CardAbility.Primary, CardStat.BleedDuration);
 
     // Ativação (2026-12-12): dano pelas cartas, como os outros heróis.
@@ -313,7 +317,7 @@ public class BloodMage : HeroController, ICloneHero
         if (isSacrifice && Cards.Sum(CardAbility.Ultimate, CardStat.UltBleedHeal) > 0f)
             wave.OnBleedingHit = _ => Heal(EffectiveMaxHealth * 0.01f, showFloatingText: false);
         wave.Activate(damagePerStage, shockwaveStage1Size, shockwaveStage2Size, shockwaveStage3Size, enemyLayerMask,
-            BleedFractionNow, BleedSecondsNow, source);
+            UltBleedFractionNow, BleedSecondsNow, source);
     }
 
     // Animation Event, no fim do clipe de Ultimate (o anel já está rodando sozinho, GameObject
@@ -616,7 +620,7 @@ public class BloodMage : HeroController, ICloneHero
         if (target == null || projectilePrefab == null) return;
         Vector2 origin = clone.transform.position;
         Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
-        float damage = AbilityDamage(CardAbility.Primary);
+        float damage = AbilityDamage(CardAbility.Primary) * BloodMageRules.HitShare(isSacrifice); // passada de DoT: Sacrifício 40%
         GetFanAngles(ProjectileCountNow, aim, projectileAngles);
         foreach (float angle in projectileAngles)
         {

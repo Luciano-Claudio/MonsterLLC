@@ -35,7 +35,8 @@ public class DotCardEffects : MonoBehaviour
     {
         var cards = HeroController.Cards;
         int blight = Mathf.RoundToInt(cards.Sum(CardAbility.None, CardStat.DotStacks));
-        DotModifiers.MaxStacks = DotStackRules.MaxStacks(blight);
+        var hero = HeroController.Instance;
+        DotModifiers.MaxStacks = DotStackRules.MaxStacks(blight, hero != null ? hero.SpecDotStacks : 1);
         DotModifiers.DamageMultiplier = DotStackRules.DotDamageMultiplier(blight);
         DotModifiers.DurationMultiplier = 1f + cards.Sum(CardAbility.None, CardStat.DotDuration);
         DotModifiers.CritChance = cards.Sum(CardAbility.None, CardStat.DotCrit);

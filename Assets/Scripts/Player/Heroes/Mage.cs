@@ -555,6 +555,9 @@ public class Mage : HeroController, ICloneHero
     protected override bool CanUseUltimate() => !isAttacking;
     // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Bola de fogo = mirada.
     protected override bool UltimateByClone => true;
+
+    // Passada de DoT (2026-12-14): Immolation começa com 3 pilhas de queimadura.
+    public override int SpecDotStacks => immolation ? DotStackRules.DotSpecBaseStacks : 1;
     protected override bool UltimateCloneIsArea => false;
     protected override void OnUltimateCloneCast() => ultimateUseCount++;
 

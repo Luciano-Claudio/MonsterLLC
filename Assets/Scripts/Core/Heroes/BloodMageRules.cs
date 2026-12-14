@@ -11,7 +11,11 @@ public static class BloodMageRules
 
     public const float CostFraction = 0.05f;           // 🔢 da vida máxima por disparo (não por projétil)
     public const float BlockFloor = 0.10f;             // 🔢 não dispara se a vida ficaria abaixo disso
-    public const float BleedFraction = 0.20f;          // 🔢 do dano do acerto por segundo
+    // Passada de DoT (2026-12-14): golpe do Sacrifício = 40%, sangramento = 100% do golpe (novo) por segundo.
+    public const float SacrificeHitShare = 0.4f;       // 🔢
+    public const float BleedFraction = 1f;             // 🔢 do dano do acerto por segundo (antes 20%)
+    public const float UltBleedFraction = 0.20f;       // 🔢 a onda da Ultimate não perdeu golpe, então segue em 20%
+    public static float HitShare(bool sacrifice) => sacrifice ? SacrificeHitShare : 1f;
     public const float BleedSeconds = 4f;              // 🔢
     public const float DrainMultiplier = 1f;           // 🔢 × dano do ataque em cada monstro sugado
     public const float HealPlain = 0.01f;              // 🔢 cura de quem NÃO sangra ("muito pouco", usuário)

@@ -18,6 +18,11 @@ public static class DotStackRules
     // Blight Crucible (nerf 2026-11-30, pedido do usuário): +1 pilha por nível — nível 1 = 2 pilhas ... nível 5 = 6.
     public static int MaxStacks(int blightLevel) => blightLevel <= 0 ? 1 : blightLevel + 1;
 
+    // Passada de DoT (2026-12-14): especialização de DoT (Immolation, Floresta, Sacrifício) começa com 3 pilhas; a
+    // Blight Crucible soma +1 por nível em cima da base. Sem spec de DoT a base é 1 (= MaxStacks(blight)).
+    public const int DotSpecBaseStacks = 3; // 🔢
+    public static int MaxStacks(int blightLevel, int baseStacks) => System.Math.Max(1, baseStacks) + System.Math.Max(0, blightLevel);
+
     // ... mas com a carta cada pilha dá só 50% do dano: 2 pilhas = 100% (igual a sem a carta), 6 pilhas = 300%.
     public const float BlightStackDamage = 0.5f; // 🔢
     public static float DotDamageMultiplier(int blightLevel) => blightLevel >= 1 ? BlightStackDamage : 1f;

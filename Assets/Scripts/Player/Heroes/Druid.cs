@@ -445,6 +445,9 @@ public class Druid : HeroController, ICloneHero
     // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Coruja e troca de forma continuam travando.
     // 2026-12-14 (usuário): a Cabeçada do urso é o próprio urso indo até lá (como Assassin/Paladin), não um clone.
     protected override bool UltimateByClone => !isFeral;
+
+    // Passada de DoT (2026-12-14): Floresta (Verdant) começa com 3 pilhas de veneno.
+    public override int SpecDotStacks => isFeral ? 1 : DotStackRules.DotSpecBaseStacks;
     protected override bool CanCastUltimateClone() => !isTransformImmune && !(isUsingSecondaryAbility && !isElkForm);
 
     // D9.1 — Feral (urso): Cabeçada + Ground Crack. Floresta (humano): Leaves_Spell (Dr5).

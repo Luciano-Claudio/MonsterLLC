@@ -25,6 +25,17 @@ public class DotStackRulesTests
         Assert.AreEqual(6, DotStackRules.MaxStacks(5)); // nerf 2026-11-30: +1 pilha por nível
     }
 
+    // Passada de DoT (2026-12-14): spec de DoT começa com 3 pilhas; cada nível da Blight Crucible soma +1.
+    [Test]
+    public void Spec_base_stacks_add_to_blight()
+    {
+        Assert.AreEqual(1, DotStackRules.MaxStacks(0, 1));
+        Assert.AreEqual(3, DotStackRules.MaxStacks(0, DotStackRules.DotSpecBaseStacks));
+        Assert.AreEqual(4, DotStackRules.MaxStacks(1, DotStackRules.DotSpecBaseStacks));
+        Assert.AreEqual(6, DotStackRules.MaxStacks(5, 1));
+        Assert.AreEqual(1, DotStackRules.MaxStacks(0, 0));
+    }
+
     [Test]
     public void One_stack_refreshes_like_before()
     {
