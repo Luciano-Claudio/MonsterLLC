@@ -15,4 +15,9 @@ public class HeroHitReactionTests
 
     [Test] public void Hit_while_trapped_only_flashes() =>
         Assert.AreEqual(HeroHitReaction.Flash, HeroHitReactionRules.For(attacking: false, trapped: true, reacting: false));
+    // Bug real (Druid urso, 2026-12-14): golpe sofrido e garra no mesmo quadro — o DamageTrigger que ficou armado
+    // cortava a garra pelo Any State e o herói ficava 3 s travado. Começar uma ação cancela o dano pendente.
+    [Test] public void Action_trigger_cancels_pending_damage() => Assert.IsTrue(HeroHitReactionRules.CancelsPendingDamage("AttackTrigger"));
+    [Test] public void Damage_trigger_does_not_cancel_itself() => Assert.IsFalse(HeroHitReactionRules.CancelsPendingDamage("DamageTrigger"));
+    [Test] public void Die_trigger_does_not_cancel_damage() => Assert.IsFalse(HeroHitReactionRules.CancelsPendingDamage("DieTrigger"));
 }

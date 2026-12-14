@@ -10,4 +10,8 @@ public static class HeroHitReactionRules
         if (attacking || trapped) return HeroHitReaction.Flash;
         return reacting ? HeroHitReaction.Accelerate : HeroHitReaction.Start;
     }
+    // Bug real (Druid urso, 2026-12-14): golpe sofrido no mesmo quadro em que uma ação começa deixava o DamageTrigger
+    // armado, e ele cortava a ação pelo Any State (o evento de fim nunca chegava: 3 s travado). Toda ação nova
+    // cancela o dano pendente; só o próprio dano e a morte não.
+    public static bool CancelsPendingDamage(string trigger) => trigger != "DamageTrigger" && trigger != "DieTrigger";
 }

@@ -1825,7 +1825,10 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // animação de morte pelas transições AnyState (bug real, Ranger com Bleed, 2026-11-26).
         // Seguro: herói morto nunca revive, é recriado do zero no respawn.
         if (isDead && trigger != "DieTrigger") return;
-        if (animator != null) animator.SetTrigger(trigger);
+        if (animator == null) return;
+        // Golpe sofrido no mesmo quadro: o DamageTrigger armado cortaria a ação nova (HeroHitReactionRules).
+        if (HeroHitReactionRules.CancelsPendingDamage(trigger)) animator.ResetTrigger("DamageTrigger");
+        animator.SetTrigger(trigger);
     }
 
     // Baú deu gold (ChestRewardSystem — nunca no caminho popup, decisão explícita do usuário).
