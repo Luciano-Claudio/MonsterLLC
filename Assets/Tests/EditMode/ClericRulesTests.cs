@@ -1,3 +1,4 @@
+using UnityEngine;
 using NUnit.Framework;
 
 // Ativação do Cleric (2026-12-11): Penance (magias põem Fogo) e Benediction (regeneração passiva).
@@ -71,4 +72,17 @@ public class ClericRulesTests
 
     [Test]
     public void Sanctuary_heal() { Assert.AreEqual(10f, ClericRules.SanctuaryHealPercent(0), 1e-4f); Assert.AreEqual(15f, ClericRules.SanctuaryHealPercent(1), 1e-4f); }
+
+    // Cobra de fogo (2026-12-14): o 1º monstro leva o acerto cheio, os seguintes metade; serpenteia e aterrissa no alvo.
+    [Test]
+    public void Snake_hit_factor() { Assert.AreEqual(1f, ClericRules.SnakeHitFactor(0)); Assert.AreEqual(0.5f, ClericRules.SnakeHitFactor(1)); Assert.AreEqual(0.5f, ClericRules.SnakeHitFactor(3)); }
+
+    [Test]
+    public void Snake_wave_lands_on_target()
+    {
+        Assert.AreEqual(0f, ClericRules.SnakeWaveOffset(traveled: 3.7f, remaining: 0f), 1e-4f);
+        float mid = 0f;
+        for (float d = 0f; d < 4f; d += 0.1f) mid = Mathf.Max(mid, Mathf.Abs(ClericRules.SnakeWaveOffset(d, 5f)));
+        Assert.AreEqual(ClericRules.SnakeWaveAmplitude, mid, 0.05f);
+    }
 }

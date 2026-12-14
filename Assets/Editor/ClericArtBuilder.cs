@@ -5,7 +5,7 @@ using UnityEditor.Animations;
 using UnityEngine;
 
 // Rework do Cleric (2026-12-14, docs/superpowers/specs/2026-12-14-cleric-rework-especializacoes-design.md):
-// prefabs FireJump (fogo que pula do Julgamento), DivineOrb (orbe da Benediction) e Sanctuary (Ultimate da
+// prefabs FireSnake (cabeça da cobra de fogo do Julgamento — o corpo é montado em runtime), DivineOrb (orbe da Benediction) e Sanctuary (Ultimate da
 // Benediction), e os clipes attack_benediction_{se,sw,ne,nw} da folha ClericAttack_Benediction do usuário.
 // Molde: RogueBladeBuilder.
 public static class ClericArtBuilder
@@ -19,7 +19,7 @@ public static class ClericArtBuilder
     [MenuItem("Tools/Cleric/Build Art")]
     public static string Build()
     {
-        return BuildFireJump() + " | " + BuildOrb() + " | " + BuildSanctuary() + " | " + BuildAttackClips();
+        return BuildFireSnake() + " | " + BuildOrb() + " | " + BuildSanctuary() + " | " + BuildAttackClips();
     }
 
     private static List<Sprite> Frames(string sheetPath) =>
@@ -28,21 +28,22 @@ public static class ClericArtBuilder
 
     // Cópia do ClericProjectile sem a parte de projétil (script, colisor, corpo, Animator): fica o sprite do fogo
     // (fly é de 1 quadro só), a camada/ordem e a Luz filha.
-    private static string BuildFireJump()
+    private static string BuildFireSnake()
     {
         var src = AssetDatabase.LoadAssetAtPath<GameObject>(ProjectilePrefab);
         var root = Object.Instantiate(src);
-        root.name = "FireJump";
+        root.name = "FireSnake";
         Object.DestroyImmediate(root.GetComponent<ClericProjectile>());
         foreach (var c in root.GetComponents<Collider2D>()) Object.DestroyImmediate(c);
         var rb = root.GetComponent<Rigidbody2D>();
         if (rb != null) Object.DestroyImmediate(rb);
         var anim = root.GetComponent<Animator>();
         if (anim != null) Object.DestroyImmediate(anim);
-        root.AddComponent<ClericFireJump>();
-        PrefabUtility.SaveAsPrefabAsset(root, Prefabs + "FireJump.prefab");
+        root.AddComponent<ClericFireSnake>();
+        PrefabUtility.SaveAsPrefabAsset(root, Prefabs + "FireSnake.prefab");
         Object.DestroyImmediate(root);
-        return "FireJump: sprite " + RootSprite(Prefabs + "FireJump.prefab");
+        AssetDatabase.DeleteAsset(Prefabs + "FireJump.prefab"); // o fogo que pulava (substituído pela cobra)
+        return "FireSnake: sprite " + RootSprite(Prefabs + "FireSnake.prefab");
     }
 
     private static string RootSprite(string path)

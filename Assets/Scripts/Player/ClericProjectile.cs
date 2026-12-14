@@ -37,16 +37,6 @@ public class ClericProjectile : MonoBehaviour
     private CloneSource cloneSource; // nulo = herói (clone: reflexo do herói)
     private string statSource;       // resumo da run: fonte deste lançamento
 
-    // Julgamento (rework 2026-12-14): no acerto, o fogo vira o ClericFireJump (pula e marca). Filhas só queimam e marcam.
-    private GameObject fireJumpPrefab;
-    private int fireJumps;
-    private LayerMask fireEnemies;
-
-    public void SetFireJump(GameObject prefab, int jumps, LayerMask enemies)
-    {
-        fireJumpPrefab = prefab; fireJumps = jumps; fireEnemies = enemies;
-    }
-
     public float DamageReserve => damageReserve;
     public bool Fire => fire;
 
@@ -131,10 +121,7 @@ public class ClericProjectile : MonoBehaviour
         using (StatSource.Push(statSource)) HeroDamage.Direct(enemy, damageDealt, CardAbility.Primary, pierce: true, from: cloneSource);
         enemy.ApplyKnockback(direction, knockbackForce);
         Sfx.Play(SoundId.ClericBoltHit);
-        if (fire)
-            using (StatSource.Push(statSource))
-            using (CloneSource.Enter(cloneSource))
-                ClericFireJump.Ignite(isChild ? null : fireJumpPrefab, enemy, damageDealt, fireSeconds, isChild ? 0 : fireJumps, fireEnemies);
+        if (fire) ApplyFire(enemy, damageDealt, fireSeconds);
         SpawnCardChildren(enemy, damageDealt);
 
         damageReserve -= damageDealt;

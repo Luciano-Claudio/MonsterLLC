@@ -28,6 +28,12 @@ public static class LodestoneMagnets
         active.Add(new Magnet { transform = t });
     }
 
+    // Orbe da Benediction (2026-12-14): só puxa enquanto persegue — ao voltar para a órbita deixa de ser ímã.
+    public static void Remove(Transform t)
+    {
+        for (int i = active.Count - 1; i >= 0; i--) if (active[i].transform == t) active.RemoveAt(i);
+    }
+
     public static void Tick(float dt)
     {
         for (int i = active.Count - 1; i >= 0; i--)

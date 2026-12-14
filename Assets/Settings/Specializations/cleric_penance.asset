@@ -16,17 +16,17 @@ MonoBehaviour:
   heroId: Cleric
   slot: 0
   displayName: Judgment
-  description: Your Holy Bolt lights a fire that jumps between enemies and marks
+  description: Your staff whips a fire snake that jumps between enemies and marks
     them. Pray and your Ultimate make the marks explode.
   icon: {fileID: -1633474371, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 3
   skillNames:
-  - Holy Bolt
+  - Fire Whip
   - Judgment Prayer
   - Judgment
   skillDescriptions:
-  - Fires a holy bolt that sets the enemy on fire. The fire jumps to nearby unmarked
-    enemies, burning and marking each one.
+  - A fire snake leaves your staff and whips from enemy to enemy, burning and marking
+    each one. The first takes full damage, the others half.
   - 'Prays and makes every mark on screen explode: the enemy is paralyzed and takes
     damage for 1s. Each explosion heals you a little.'
   - 'A clone marks every enemy on screen and makes the marks explode: they are paralyzed

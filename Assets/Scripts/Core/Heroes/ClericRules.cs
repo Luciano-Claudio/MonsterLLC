@@ -33,7 +33,7 @@ public static class ClericRules
 
     // ===== Rework (2026-12-14, docs/superpowers/specs/2026-12-14-cleric-rework-especializacoes-design.md) =====
     // Julgamento: o fogo do raio pula de monstro em monstro (sem marca, raio 4, 1 por segundo) e marca cada um.
-    public const float FireJumpRadius = 4f;       // 🔢
+    public const float FireJumpRadius = 6f;       // 🔢 4 apagava cedo com monstros espalhados (teste em jogo)
     public const float FireJumpInterval = 1f;     // 🔢
     public const int FireBaseJumps = 3;           // 🔢
 
@@ -51,6 +51,22 @@ public static class ClericRules
         }
         return best;
     }
+
+    // Cobra de fogo (2026-12-14, pedido do usuário): sai do cajado e serpenteia como chicote de monstro em monstro
+    // (o mais perto sem marca, raio FireJumpRadius) — 1 + FireJumps monstros. 1º acerto cheio, os seguintes metade.
+    public const float SnakeSpeed = 10f;            // 🔢 unidades/s da cabeça
+    public const int SnakeSegments = 8;             // 🔢 pedaços do corpo (sprite do fogo)
+    public const float SnakeSegmentSpacing = 0.35f; // 🔢 distância entre pedaços
+    public const float SnakeWaveAmplitude = 0.7f;   // 🔢 quanto ela ondula para os lados
+    public const float SnakeWaveLength = 2.5f;      // 🔢 rad por unidade andada
+    public const float SnakeLandDistance = 1.5f;    // 🔢 perto do alvo a onda some (aterrissa nele)
+    public const float SnakeCatchRadius = 0.4f;     // 🔢
+
+    public static float SnakeHitFactor(int touchIndex) => touchIndex <= 0 ? 1f : 0.5f;
+
+    // Deslocamento lateral da cabeça: senoide pela distância andada, sumindo nos últimos SnakeLandDistance.
+    public static float SnakeWaveOffset(float traveled, float remaining) =>
+        SnakeWaveAmplitude * Mathf.Sin(traveled * SnakeWaveLength) * Mathf.Clamp01(remaining / SnakeLandDistance);
 
     // Reza (Shift) e Ultimate explodem as marcas: Word of Pain 1 s / 4 s; cada estouro cura 0,5%, até o teto por uso.
     public const float ShiftExplodeSeconds = 1f;  // 🔢
