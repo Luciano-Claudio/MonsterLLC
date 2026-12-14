@@ -410,6 +410,14 @@ public class Cleric : HeroController, ICloneHero
 
     // ===================== SECUNDÁRIA (SHIFT) — REZA / CURA ATIVA =====================
 
+    // Bug real (usuário, 2026-12-14): Auto Attack + Shift no mesmo quadro na Benediction. A base só cancela o
+    // "AttackTrigger"; o "AttackBenedictionTrigger" sobrava, o ataque entrava por cima da reza pelo Any State, a reza
+    // nunca chegava no evento de fim e o Shift/ataque ficavam presos. Cancela o gatilho do ataque com orbes também.
+    protected override void OnPrimaryCutByShift()
+    {
+        if (animator != null) animator.ResetTrigger("AttackBenedictionTrigger");
+    }
+
     protected override void UseSecondaryAbility()
     {
         isAttacking = true; // bloqueia primário/ultimate durante a reza inteira
