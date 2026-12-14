@@ -10,6 +10,8 @@ public class Cleric : HeroController, ICloneHero
     [SerializeField] private LayerMask enemyLayerMask; // configurar no Inspector = layer dos monstros
     // Julgamento (rework 2026-12-14): o fogo que o raio acende pula de monstro em monstro e marca (ClericFireJump).
     [SerializeField] private GameObject fireJumpPrefab;
+    // Benediction (rework 2026-12-14): orbes girando em volta do Cleric que saem perseguindo no ataque (ClericOrbs).
+    [SerializeField] private GameObject orbPrefab;
 
     // Teste do usuário — quantos projéteis o Primário lança por ativação, cada um perseguindo
     // um monstro distinto (os N mais próximos dentro do raio). Começa em 1 (igual à GDD hoje);
@@ -75,7 +77,31 @@ public class Cleric : HeroController, ICloneHero
     {
         if (spec != null) isPenance = ClericRules.PenanceFor(spec.id) ?? isPenance;
         ClearJudgment();
+        // Benediction: os orbes aparecem; Julgamento: somem.
+        if (isPenance) { if (orbs != null) orbs.SetActive(false); }
+        else { Orbs.SetActive(true); Orbs.SetCount(OrbCount); }
     }
+
+    private ClericOrbs orbs;
+    private ClericOrbs Orbs
+    {
+        get
+        {
+            if (orbs == null)
+            {
+                orbs = gameObject.AddComponent<ClericOrbs>();
+                orbs.Init(orbPrefab, enemyLayerMask,
+                    () => EffectsBaseDamage * Cards.Get(CardAbility.Primary, CardStat.OrbDamage),
+                    () => ClericRules.OrbitRadius * Cards.Get(CardAbility.None, CardStat.OrbitRadius));
+            }
+            return orbs;
+        }
+    }
+
+    private int OrbCount => ClericRules.OrbCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.ClericFaithLevel);
+    private float OrbSpeedMultiplier => Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
+    private bool orbAttackPending; // orbes do ataque ainda fora: o cooldown só começa quando o último volta
+    private bool UsesOrbs => !isPenance && orbs != null && orbs.IsActive;
 
     // Fogos que pulam e marcas da Penitência não sobrevivem a troca de spec, morte ou fim de run.
     private static void ClearJudgment()
@@ -88,12 +114,14 @@ public class Cleric : HeroController, ICloneHero
     {
         base.OnHeroDeath();
         ClearJudgment();
+        if (orbs != null) orbs.ClearAll();
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         ClearJudgment();
+        if (orbs != null) orbs.ClearAll(); // reaparecem sozinhos no próximo passo se o Cleric voltar
     }
 
     protected override float HeroRegenPercentPerSecond =>
@@ -103,6 +131,7 @@ public class Cleric : HeroController, ICloneHero
     {
         if (!GameplayGate.IsActive) return;
         base.Update();
+        if (UsesOrbs) orbs.SetCount(OrbCount); // cartas de +projétil: refaz quando nenhum orbe está fora
 
         // Mesma rede de segurança genérica do resto do elenco — se o Animation Event de fim
         // nunca chegar (clipe sem o evento configurado), a ação não trava o Cleric pra sempre.
@@ -131,7 +160,7 @@ public class Cleric : HeroController, ICloneHero
     // clique no vazio não gasta o cooldown do Cleric.
     protected override bool ShouldConsumeCooldownOnAttack()
     {
-        FindNearestEnemiesInRadius(AttackRadiusCenter, ProjectileCount, pendingTargets);
+        FindNearestEnemiesInRadius(AttackRadiusCenter, UsesOrbs ? OrbCount : ProjectileCount, pendingTargets);
         return pendingTargets.Count > 0;
     }
 
@@ -144,7 +173,7 @@ public class Cleric : HeroController, ICloneHero
         actionElapsed = 0f;
         projectileLaunchFired = false;
         ApplyAbilityAnimSpeed(CardAbility.Primary); // volta pro valor base (a Oração/Reza podem ter acelerado)
-        AnimatorTrigger("AttackTrigger");
+        AnimatorTrigger(UsesOrbs ? "AttackBenedictionTrigger" : "AttackTrigger");
     }
 
     // Os N monstros vivos mais próximos e distintos dentro do raio (N = projectileCount) —
@@ -193,8 +222,21 @@ public class Cleric : HeroController, ICloneHero
         if (projectilePrefab == null || pendingTargets.Count == 0) { isAttacking = false; isAttackResolving = false; return; }
 
         Sfx.Play(SoundId.ClericBoltCast);
+        if (UsesOrbs)
+        {
+            orbAttackPending = orbs.Launch(pendingTargets, EffectsBaseDamage, OrbSpeedMultiplier, OnOrbsBack);
+            pendingTargets.Clear();
+            return;
+        }
         LaunchProjectiles(transform.position, pendingTargets);
         pendingTargets.Clear();
+    }
+
+    // Último orbe do ataque voltou: o ataque fecha (o cooldown começa a contar).
+    private void OnOrbsBack()
+    {
+        orbAttackPending = false;
+        if (!isAttacking) isAttackResolving = false;
     }
 
     // 1 projétil por alvo, saindo de `origin` (herói ou clone — CloneSource.Current diz de quem é o acerto).
@@ -220,7 +262,8 @@ public class Cleric : HeroController, ICloneHero
     public void AnimationProjectileEndEvent()
     {
         isAttacking = false;
-        isAttackResolving = false; // só aqui o cooldown real começa a contar (Seção 53 do GDD)
+        // só aqui o cooldown real começa a contar (Seção 53 do GDD) — Benediction: quando o último orbe voltar
+        if (!orbAttackPending) isAttackResolving = false;
     }
 
     // ===================== ULTIMATE — ORAÇÃO =====================
@@ -396,6 +439,18 @@ public class Cleric : HeroController, ICloneHero
     public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
     {
         Vector2 origin = clone.transform.position;
+        if (!isPenance)
+        {
+            // Benediction: orbes soltos saem do clone, acertam e voltam para ele (o clone espera a volta).
+            FindNearestEnemiesInRadius(origin, OrbCount, cloneTargets);
+            clone.BeginWaitForReturn();
+            if (cloneTargets.Count > 0) Sfx.Play(SoundId.ClericBoltCast);
+            if (ClericOrbs.LaunchLoose(orbPrefab, clone.transform, cloneTargets, EffectsBaseDamage, OrbSpeedMultiplier,
+                    () => { if (clone != null) clone.EndWaitForReturn("AttackEndTrigger"); }) == 0)
+                clone.EndWaitForReturn("AttackEndTrigger");
+            cloneTargets.Clear();
+            return;
+        }
         FindNearestEnemiesInRadius(origin, ProjectileCount, cloneTargets);
         if (cloneTargets.Count > 0) Sfx.Play(SoundId.ClericBoltCast);
         LaunchProjectiles(origin, cloneTargets);

@@ -744,6 +744,7 @@ MonoBehaviour:
   - Attack
   - Prayer
   - Heal
+  - AttackBenediction
   damageSpeedStepPerHit: 0.5
   maxDamageSpeedMultiplier: 3
   damageReactionDuration: 0.5
@@ -760,6 +761,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   fireJumpPrefab: {fileID: 1531991924851428695, guid: 647e626e45e86e441b143cb1afa4cf25, type: 3}
+  orbPrefab: {fileID: 8135612102481863877, guid: d42692b25610d5f4bbe0dcfd20d09068, type: 3}
   projectileCount: 1
   projectileSpeed: 7
   projectileMaxDistance: 12
