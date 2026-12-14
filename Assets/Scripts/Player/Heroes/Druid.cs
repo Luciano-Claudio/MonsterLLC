@@ -503,16 +503,35 @@ public class Druid : HeroController, ICloneHero
     public override void DescribeSkill(int slot, List<SkillStatLine> lines)
     {
         bool comma = Loc.UsesDecimalComma;
+        // Rework 2026-12-14: garra +50% sem veneno; vinha 40% + veneno forte; Coruja com fungos; Cabeçada puxa e atordoa.
         if (slot == 0)
         {
-            lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage)));
-            if (isFeral) lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(ClawAreaFactor)));
-            else lines.Add(new SkillStatLine(UiStrings.SkillCount, VineCountFor(false).ToString()));
+            if (isFeral)
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage * DruidRules.FeralHitBonus)));
+                lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(ClawAreaFactor)));
+            }
+            else
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage * DruidRules.VineHitShare)));
+                lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(DruidRules.PoisonDps(EffectsBaseDamage))));
+                lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(DruidRules.PoisonSeconds, comma)));
+                lines.Add(new SkillStatLine(UiStrings.SkillCount, VineCountFor(false).ToString()));
+            }
         }
-        else if (slot == 1) lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(isFeral ? RoarDuration() : OwlDuration(), comma)));
+        else if (slot == 1)
+        {
+            lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(isFeral ? RoarDuration() : OwlDuration(), comma)));
+            if (!isFeral) lines.Add(new SkillStatLine(UiStrings.SkillCount, DruidRules.FungusTargets(Cards.Sum(CardAbility.None, CardStat.FungusTargets)).ToString())); // inimigos por fungo
+        }
         else if (slot == 2)
         {
-            if (isFeral) lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(HeadbuttDamage)));
+            if (isFeral)
+            {
+                lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(HeadbuttDamage)));
+                lines.Add(new SkillStatLine(UiStrings.SkillArea, DruidRules.HeadbuttPullRadius.ToString("0")));
+                lines.Add(new SkillStatLine(UiStrings.SkillDuration, SkillTooltipRules.Seconds(DruidRules.HeadbuttStun, comma))); // atordoamento
+            }
             else
             {
                 lines.Add(new SkillStatLine(UiStrings.SkillDamagePerSecond, LargeNumberFormatter.Format(LeavesPoisonDps)));

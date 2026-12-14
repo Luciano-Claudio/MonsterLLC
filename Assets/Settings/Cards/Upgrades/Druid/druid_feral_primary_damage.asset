@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: druid_feral_primary_damage
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: druid_feral_primary_damage
+  kind: 1
+  title: Sharp Claws
+  description: +{0} Claw Damage
+  icon: {fileID: -7165401095265530750, guid: 89b2f019e54c99946b979d40220d56f6, type: 3}
+  ability: 1
+  stat: 0
+  valuePerLevel: 1.2
+  maxLevel: 5
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Druid
+  requiredTags: 512
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

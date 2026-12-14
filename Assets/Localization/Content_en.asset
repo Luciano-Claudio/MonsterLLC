@@ -1332,7 +1332,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 779827488264192
-    m_Localized: 'Fight in human form: vines, Owl and poisonous Leaves. Healing cards.'
+    m_Localized: 'Fight in human form: poisonous vines, an Owl that drops hunting
+      fungi and poisonous Leaves. Healing cards.'
     m_Metadata:
       m_Items: []
   - m_Id: 779827991580672
@@ -1340,8 +1341,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 779827991580673
-    m_Localized: 'Become the bear for the whole run: claws, Roar and Headbutt. Tank
-      and size cards.'
+    m_Localized: 'Become the bear for the whole run: heavy claws, Roar and a Headbutt
+      that drags enemies in. Tank and size cards.'
     m_Metadata:
       m_Items: []
   - m_Id: 781900439130112
@@ -1896,8 +1897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093260
-    m_Localized: As a bear, slashes the enemies in front of you with your claws and
-      poisons them.
+    m_Localized: As a bear, slashes the enemies in front of you with heavy claws.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093261
@@ -1915,9 +1915,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093264
-    m_Localized: 'Charges toward your aim, immune to damage, and hits everything
-      around where you stop: enemies are stunned and poisoned, and a quake stays
-      on the ground, damaging them.'
+    m_Localized: Charges toward your aim, immune to damage. Where you stop, it drags
+      in enemies from far around and stuns them, and a quake stays on the ground,
+      damaging them.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1925,8 +1925,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093266
-    m_Localized: Vines burst from the ground around you, hurting and poisoning the
-      enemies they touch.
+    m_Localized: Vines burst from the ground around you, lightly hurting the enemies
+      they touch and poisoning them hard.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093267
@@ -1935,7 +1935,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093268
     m_Localized: 'Turns into an owl: faster, ignored by enemies, but unable to attack.
-      Press again to turn back.'
+      While flying it drops fungi that hunt enemies and poison them. Press again
+      to turn back.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1943,7 +1944,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093270
-    m_Localized: A storm of leaves hits the enemies on screen and poisons them.
+    m_Localized: A storm of leaves hits the enemies on screen and poisons them hard.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093271
@@ -3643,6 +3644,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2377420341284872
     m_Localized: +{0} Combustion Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460741021696
+    m_Localized: Sharp Claws
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576128
+    m_Localized: +{0} Claw Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576129
+    m_Localized: Thick Hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576130
+    m_Localized: +{0} Damage Reduction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576131
+    m_Localized: Spores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576132
+    m_Localized: +{0} Enemies per Fungus
     m_Metadata:
       m_Items: []
   references:

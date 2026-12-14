@@ -40,6 +40,8 @@ public class CardTextTests
     [Test] public void Ranger_orb_heal_and_mark_are_percent() { Assert.AreEqual("1%", CardText.NextLevelValue(Card(CardStat.SangriaHeal, 0.01f), 0, Frost, Cinder)); Assert.AreEqual("40%", CardText.CurrentValue(Card(CardStat.MarkDamage, 0.2f), 2, Frost, Cinder)); }
     [Test] public void Mage_embers_and_phoenixes_are_plain() { Assert.AreEqual("4", CardText.NextLevelValue(Card(CardStat.EmberCap, 4f), 0, Frost, Cinder)); Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.PhoenixCount, 1f), 2, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FlockCount, 1f), 3, Frost, Cinder)); }
     [Test] public void Mage_combustion_is_percent() => Assert.AreEqual("100%", CardText.CurrentValue(Card(CardStat.CombustionDamage, 0.5f), 2, Frost, Cinder));
+    [Test] public void Druid_spores_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FungusTargets, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FungusTargets, 1f), 3, Frost, Cinder)); }
+    [Test] public void Druid_thick_hide_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.ThickHide, 0.1f), 3, Frost, Cinder));
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
     [Test] public void Frostbite_total_uses_table() => Assert.AreEqual("12%", CardText.CurrentValue(Card(CardStat.Frostbite, 0f), 3, Frost, Cinder));
     [Test] public void Meteor_call_total_is_meteor_count() => Assert.AreEqual("4", CardText.CurrentValue(Card(CardStat.MeteorCall, 1f), 3, Frost, Cinder));

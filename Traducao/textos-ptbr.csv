@@ -681,9 +681,9 @@ Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest en
 +{1} max HP";"A cada 8s, {0} meteoros caem nos inimigos mais próximos, causando 100% do seu dano e atordoando por 1s
 +{1} de HP máximo";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Graça Verdejante;
-Content;spec.druid_verdant_grace.desc;"Fight in human form: vines, Owl and poisonous Leaves. Healing cards.";"Lute na forma humana: vinhas, Coruja e Folhas venenosas. Cartas de cura.";
+Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Healing cards.";"Lute na forma humana: vinhas venenosas, uma Coruja que solta fungos caçadores e Folhas venenosas. Cartas de cura.";
 Content;spec.druid_primal_fury.name;Primal Fury;Fúria Primal;
-Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: claws, Roar and Headbutt. Tank and size cards.";"Vire o urso a run inteira: garras, Rugido e Cabeçada. Cartas de tanque e tamanho.";
+Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: heavy claws, Roar and a Headbutt that drags enemies in. Tank and size cards.";"Vire o urso a run inteira: garras pesadas, Rugido e uma Cabeçada que puxa os inimigos. Cartas de tanque e tamanho.";
 Content;card.badlands_druid_forest_primary.title;Badlands Thorns;Espinhos das Badlands;
 Content;card.badlands_druid_forest_primary.desc;"+50% Vine damage
 -40% Vine cooldown
@@ -849,17 +849,17 @@ Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal more damag
 Content;skill.barbarian_earthquake.2.name;Leap;Salto;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";"Salta e cai no chão lançando lâminas em todas as direções, que empurram os inimigos.";
 Content;skill.druid_primal_fury.0.name;Claws;Garras;
-Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with your claws and poisons them.";"Na forma de urso, golpeia com as garras os inimigos à sua frente e os envenena.";
+Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";"Na forma de urso, golpeia com garras pesadas os inimigos à sua frente.";
 Content;skill.druid_primal_fury.1.name;Roar;Rugido;
 Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds you take less damage.";"Ruge, puxando os inimigos próximos para perto de você e atordoando-os, e cura 3% do HP máximo por inimigo atordoado (até 5). Por alguns segundos você recebe menos dano.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Cabeçada;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage, and hits everything around where you stop: enemies are stunned and poisoned, and a quake stays on the ground, damaging them.";"Avança na direção da mira, imune a dano, e acerta tudo ao redor de onde parar: os inimigos ficam atordoados e envenenados, e um terremoto fica no chão causando dano.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";"Avança na direção da mira, imune a dano. Onde você para, puxa os inimigos de longe e os atordoa, e um tremor fica no chão causando dano.";
 Content;skill.druid_verdant_grace.0.name;Vines;Vinhas;
-Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, hurting and poisoning the enemies they touch.";"Vinhas brotam do chão ao seu redor, ferindo e envenenando os inimigos que tocam.";
+Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Vinhas brotam do chão ao seu redor, ferindo de leve os inimigos que tocam e envenenando forte.";
 Content;skill.druid_verdant_grace.1.name;Owl;Coruja;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: faster, ignored by enemies, but unable to attack. Press again to turn back.";"Vira uma coruja: mais rápida e ignorada pelos inimigos, mas sem atacar. Aperte de novo para voltar.";
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: faster, ignored by enemies, but unable to attack. While flying it drops fungi that hunt enemies and poison them. Press again to turn back.";"Vira uma coruja: mais rápida e ignorada pelos inimigos, mas sem atacar. Enquanto voa, solta fungos que caçam e envenenam os inimigos. Aperte de novo para voltar.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Folhas;
-Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them.;Uma tempestade de folhas atinge os inimigos na tela e os envenena.;
+Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Uma tempestade de folhas atinge os inimigos na tela e os envenena forte.;
 Content;skill.mage_immolation.0.name;Flamethrower;Lança-chamas;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Solta um cone de fogo que segue a mira. O fogo queima forte: os inimigos queimam por 4 segundos.;
 Content;skill.mage_immolation.1.name;Combustion;Combustão;
@@ -1344,3 +1344,9 @@ Content;card.mage_primary_damage.title;Searing Flames;Chamas Ardentes;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} de Dano do Primário;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Combustão Voraz;
 Content;card.mage_voracious_combustion.desc;+{0} Combustion Damage;+{0} de Dano da Combustão;
+Content;card.druid_feral_primary_damage.title;Sharp Claws;Garras Afiadas;
+Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} de Dano da Garra;
+Content;card.druid_feral_thick_hide.title;Thick Hide;Couro Grosso;
+Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;+{0} de Redução de Dano;
+Content;card.druid_forest_spores.title;Spores;Esporos;
+Content;card.druid_forest_spores.desc;+{0} Enemies per Fungus;+{0} Inimigos por Fungo;

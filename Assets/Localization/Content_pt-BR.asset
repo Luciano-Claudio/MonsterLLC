@@ -1260,8 +1260,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 779827488264192
-    m_Localized: 'Lute na forma humana: vinhas, Coruja e Folhas venenosas. Cartas
-      de cura.'
+    m_Localized: "Lute na forma humana: vinhas venenosas, uma Coruja que solta fungos
+      ca\xE7adores e Folhas venenosas. Cartas de cura."
     m_Metadata:
       m_Items: []
   - m_Id: 779827991580672
@@ -1269,8 +1269,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 779827991580673
-    m_Localized: "Vire o urso a run inteira: garras, Rugido e Cabe\xE7ada. Cartas
-      de tanque e tamanho."
+    m_Localized: "Vire o urso a run inteira: garras pesadas, Rugido e uma Cabe\xE7ada
+      que puxa os inimigos. Cartas de tanque e tamanho."
     m_Metadata:
       m_Items: []
   - m_Id: 781900439130112
@@ -1914,8 +1914,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093266
-    m_Localized: "Vinhas brotam do ch\xE3o ao seu redor, ferindo e envenenando os
-      inimigos que tocam."
+    m_Localized: "Vinhas brotam do ch\xE3o ao seu redor, ferindo de leve os inimigos
+      que tocam e envenenando forte."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093267
@@ -1924,7 +1924,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093268
     m_Localized: "Vira uma coruja: mais r\xE1pida e ignorada pelos inimigos, mas
-      sem atacar. Aperte de novo para voltar."
+      sem atacar. Enquanto voa, solta fungos que ca\xE7am e envenenam os inimigos.
+      Aperte de novo para voltar."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1932,7 +1933,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093270
-    m_Localized: Uma tempestade de folhas atinge os inimigos na tela e os envenena.
+    m_Localized: Uma tempestade de folhas atinge os inimigos na tela e os envenena
+      forte.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093259
@@ -1940,8 +1942,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093260
-    m_Localized: "Na forma de urso, golpeia com as garras os inimigos \xE0 sua frente
-      e os envenena."
+    m_Localized: "Na forma de urso, golpeia com garras pesadas os inimigos \xE0 sua
+      frente."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093261
@@ -1959,9 +1961,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093264
-    m_Localized: "Avan\xE7a na dire\xE7\xE3o da mira, imune a dano, e acerta tudo
-      ao redor de onde parar: os inimigos ficam atordoados e envenenados, e um terremoto
-      fica no ch\xE3o causando dano."
+    m_Localized: "Avan\xE7a na dire\xE7\xE3o da mira, imune a dano. Onde voc\xEA
+      para, puxa os inimigos de longe e os atordoa, e um tremor fica no ch\xE3o causando
+      dano."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093295
@@ -3504,6 +3506,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2377420341284864
     m_Localized: "+{0} F\xEAnix na Revoada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460741021696
+    m_Localized: Garras Afiadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576128
+    m_Localized: +{0} de Dano da Garra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576129
+    m_Localized: Couro Grosso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576130
+    m_Localized: "+{0} de Redu\xE7\xE3o de Dano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576131
+    m_Localized: Esporos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576132
+    m_Localized: +{0} Inimigos por Fungo
     m_Metadata:
       m_Items: []
   references:

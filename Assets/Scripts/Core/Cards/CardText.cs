@@ -68,7 +68,8 @@ public static class CardText
     private static bool IsPlainNumber(CardStat s) =>
         s == CardStat.BleedDuration || s == CardStat.SummonDuration || s == CardStat.SummonCount || s == CardStat.UltRings
         || s == CardStat.BleedStacks || s == CardStat.WolfCount // Ranger: pilhas / lobos
-        || s == CardStat.EmberCap || s == CardStat.PhoenixCount || s == CardStat.FlockCount; // Mage: brasas / Fênix
+        || s == CardStat.EmberCap || s == CardStat.PhoenixCount || s == CardStat.FlockCount // Mage: brasas / Fênix
+        || s == CardStat.FungusTargets; // Druid: inimigos por fungo
 
     private static bool IsRegenTable(CardStat s) =>
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;
