@@ -7,6 +7,9 @@ public enum AbilitySource { Player, Auto }
 // Auto Play (feedback da alpha, 2026-12-06: "tem que clicar em tudo"): a IA mira no monstro mais perto,
 // ataca só com monstro no alcance, solta a Ultimate em grupo/chefe e usa o Shift de cada herói.
 // O jogador só anda. Regras puras aqui; a varredura dos monstros fica no HeroController.
+// Cabeçada automática do urso (Druid Primal Fury): pra onde ela vai.
+public enum HeadbuttGoal { None, Escape, Boss, Crowd, MiniBoss }
+
 public static class AutoPlayRules
 {
     // 2026-12-12 (usuário: "manual eu ataco mais longe que o Auto Play"): a IA enxerga e ataca TUDO que está na
@@ -214,5 +217,23 @@ public static class AutoPlayRules
         float rad = deg * Mathf.Deg2Rad;
         Vector2 c = direction.normalized;
         return new Vector2(c.x * Mathf.Cos(rad) - c.y * Mathf.Sin(rad), c.x * Mathf.Sin(rad) + c.y * Mathf.Cos(rad));
+    }
+    // Cabeçada automática do urso (2026-12-14, usuário): se salvar (vida baixa com monstro colado → avança para o
+    // lado vazio) > boss > multidão > mini boss. Nada disso = espera.
+    public const float DruidHeadbuttEscapeHealth = 0.3f; // 🔢
+    public static HeadbuttGoal DruidHeadbuttGoal(float healthFraction, int closeCount, bool boss, int crowdCount, bool miniBoss)
+    {
+        if (healthFraction < DruidHeadbuttEscapeHealth && closeCount > 0) return HeadbuttGoal.Escape;
+        if (boss) return HeadbuttGoal.Boss;
+        if (crowdCount >= UltCrowdCount) return HeadbuttGoal.Crowd;
+        return miniBoss ? HeadbuttGoal.MiniBoss : HeadbuttGoal.None;
+    }
+
+    public static int CountWithin(IReadOnlyList<Vector2> enemies, Vector2 center, float radius)
+    {
+        int n = 0;
+        float sqr = radius * radius;
+        for (int i = 0; i < enemies.Count; i++) if ((enemies[i] - center).sqrMagnitude <= sqr) n++;
+        return n;
     }
 }

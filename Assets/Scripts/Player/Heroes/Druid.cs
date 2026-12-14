@@ -443,7 +443,8 @@ public class Druid : HeroController, ICloneHero
     // 5s com isUsingSecondaryAbility ligado e não pode travar a Cabeçada.
     protected override bool CanUseUltimate() => !isAttacking && !isTransformImmune && !(isUsingSecondaryAbility && !isElkForm);
     // Ultimate por clone (2026-12-11): um clone parado faz a Ultimate; o herói não para. Coruja e troca de forma continuam travando.
-    protected override bool UltimateByClone => true;
+    // 2026-12-14 (usuário): a Cabeçada do urso é o próprio urso indo até lá (como Assassin/Paladin), não um clone.
+    protected override bool UltimateByClone => !isFeral;
     protected override bool CanCastUltimateClone() => !isTransformImmune && !(isUsingSecondaryAbility && !isElkForm);
 
     // D9.1 — Feral (urso): Cabeçada + Ground Crack. Floresta (humano): Leaves_Spell (Dr5).
@@ -476,8 +477,51 @@ public class Druid : HeroController, ICloneHero
         ? AutoPlayRules.DruidWantsRoar(autoScan.CloseCount, autoScan.BossNear)
         : AutoPlayRules.DruidWantsOwl(HealthFraction, autoScan.CloseCount);
     protected override bool AutoPlayWantsUltimate() => isFeral
-        ? base.AutoPlayWantsUltimate()
+        ? HeadbuttGoalNow(out _) != HeadbuttGoal.None
         : AutoPlayRules.DruidWantsLeaves(AutoScanCount, autoScan.BossNear);
+    protected override Vector2 AutoPlayUltimateAim()
+    {
+        if (!isFeral) return base.AutoPlayUltimateAim();
+        HeadbuttGoalNow(out Vector2 aim);
+        return aim;
+    }
+
+    // Cabeçada automática (2026-12-14, usuário): se salvar > boss > multidão > mini boss (AutoPlayRules.DruidHeadbuttGoal).
+    // Se salvar = avança para o lado com menos monstros, no alcance da Cabeçada.
+    private HeadbuttGoal HeadbuttGoalNow(out Vector2 aim)
+    {
+        Vector2 pos = transform.position;
+        var positions = AutoScanPositions;
+        var enemies = AutoScanEnemies;
+        int boss = -1, mini = -1;
+        float bossSqr = float.MaxValue, miniSqr = float.MaxValue;
+        float rangeSqr = elkHeadbuttMaxRange * elkHeadbuttMaxRange;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            var e = enemies[i];
+            if (e == null || e.IsDead) continue;
+            float d = (positions[i] - pos).sqrMagnitude;
+            if (d > rangeSqr) continue;
+            if (e.IsBoss && d < bossSqr) { bossSqr = d; boss = i; }
+            else if (e.IsMiniBoss && d < miniSqr) { miniSqr = d; mini = i; }
+        }
+        int crowd = AutoPlayRules.BestClusterIndex(positions, pos, elkHeadbuttMaxRange, AutoPlayRules.UltCrowdRadius);
+        int crowdCount = crowd >= 0 ? AutoPlayRules.CountWithin(positions, positions[crowd], AutoPlayRules.UltCrowdRadius) : 0;
+        var goal = AutoPlayRules.DruidHeadbuttGoal(HealthFraction, autoScan.CloseCount, boss >= 0, crowdCount, mini >= 0);
+        switch (goal)
+        {
+            case HeadbuttGoal.Escape:
+                Vector2 fallback = MoveInput.sqrMagnitude > 0.0001f ? MoveInput.normalized : -RawAimDirection;
+                Vector2 escape = AutoPlayRules.EscapeDirection(pos, autoScan.SurroundCount > 0 ? autoScan.SurroundCenter : autoScan.Nearest, fallback);
+                aim = AutoPlayRules.SafestDirection(pos, positions, elkHeadbuttMaxRange, escape) * elkHeadbuttMaxRange;
+                break;
+            case HeadbuttGoal.Boss: aim = positions[boss] - pos; break;
+            case HeadbuttGoal.Crowd: aim = positions[crowd] - pos; break;
+            case HeadbuttGoal.MiniBoss: aim = positions[mini] - pos; break;
+            default: aim = base.AutoPlayUltimateAim(); break;
+        }
+        return goal;
+    }
     protected override bool ShiftUsesAim => false; // Coruja (anda pelo movimento) e Rugido (buff) não usam mira
 
     // Corpo: humano 1; urso = Alce + loja Natureza (só Feral). O HeroController multiplica as cartas de tamanho.

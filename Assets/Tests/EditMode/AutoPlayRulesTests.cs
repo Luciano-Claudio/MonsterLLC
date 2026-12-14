@@ -289,4 +289,12 @@ public class AutoPlayRulesTests
         Assert.AreEqual(10f, AutoPlayRules.MagePrimaryRange(2f, 2f, 1f), 1e-4f);
         AutoPlayRules.SetView(AutoPlayRules.DefaultViewHalfWidth, AutoPlayRules.DefaultViewHalfHeight);
     }
+    // Cabeçada automática do urso (2026-12-14, usuário): se salvar > boss > multidão > mini boss.
+    [Test] public void Headbutt_escapes_when_low_and_surrounded() => Assert.AreEqual(HeadbuttGoal.Escape, AutoPlayRules.DruidHeadbuttGoal(0.2f, 2, true, 20, true));
+    [Test] public void Headbutt_low_but_alone_does_not_escape() => Assert.AreEqual(HeadbuttGoal.Crowd, AutoPlayRules.DruidHeadbuttGoal(0.2f, 0, false, 6, false));
+    [Test] public void Headbutt_prefers_boss_over_crowd() => Assert.AreEqual(HeadbuttGoal.Boss, AutoPlayRules.DruidHeadbuttGoal(1f, 0, true, 20, true));
+    [Test] public void Headbutt_prefers_crowd_over_mini_boss() => Assert.AreEqual(HeadbuttGoal.Crowd, AutoPlayRules.DruidHeadbuttGoal(1f, 0, false, 6, true));
+    [Test] public void Headbutt_goes_for_mini_boss_last() => Assert.AreEqual(HeadbuttGoal.MiniBoss, AutoPlayRules.DruidHeadbuttGoal(1f, 0, false, 5, true));
+    [Test] public void Headbutt_waits_with_nothing_worth_it() => Assert.AreEqual(HeadbuttGoal.None, AutoPlayRules.DruidHeadbuttGoal(1f, 3, false, 5, false));
+    [Test] public void Count_within_radius() => Assert.AreEqual(2, AutoPlayRules.CountWithin(new[] { new UnityEngine.Vector2(0, 0), new UnityEngine.Vector2(1, 0), new UnityEngine.Vector2(5, 0) }, UnityEngine.Vector2.zero, 2f));
 }
