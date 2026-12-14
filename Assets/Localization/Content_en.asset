@@ -2124,7 +2124,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950594
     m_Localized: Orbs circle you and hurt the enemies they touch. When you attack,
-      each orb chases a different enemy, hits it and comes back.
+      each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage),
+      then comes back.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950595

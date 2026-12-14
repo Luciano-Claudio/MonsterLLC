@@ -86,6 +86,12 @@ public static class ClericRules
     public const float OrbReturnSpeed = 14f;      // 🔢
     public const float OrbSeekTimeout = 3f;       // 🔢
     public const float OrbCatchRadius = 0.3f;     // 🔢
+    // Rebote (usuário 2026-12-14, "o primary tá muito fraco"): acerta o alvo e quica em mais 2 monstros perto antes de
+    // voltar, com dano caindo 100% / 75% / 50%. Ricochet Fate soma +1 quique (também 50%).
+    public const int OrbBaseBounces = 2;          // 🔢
+    public const float OrbBounceRange = 4f;       // 🔢 raio em volta do monstro atingido
+    public static int OrbBounces(bool ricochetFate) => OrbBaseBounces + (ricochetFate ? 1 : 0);
+    public static float OrbBounceFactor(int hitIndex) => hitIndex <= 0 ? 1f : hitIndex == 1 ? 0.75f : 0.5f;
 
     public static int OrbCount(float cardProjectiles, int faithLevel) =>
         OrbBaseCount + Mathf.RoundToInt(Mathf.Max(0f, cardProjectiles)) + Mathf.Max(0, faithLevel);

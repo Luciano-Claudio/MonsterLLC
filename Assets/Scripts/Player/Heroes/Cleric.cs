@@ -12,6 +12,8 @@ public class Cleric : HeroController, ICloneHero
     // monstro, queimando e marcando (ClericFireSnake).
     [UnityEngine.Serialization.FormerlySerializedAs("fireJumpPrefab")]
     [SerializeField] private GameObject fireSnakePrefab;
+    [SerializeField] private Sprite sanctuaryUltIcon; // Heros_Skills/Cleric/Sanctuary.png — ícone da Ultimate da Benediction
+    private int shownIconSpec = -1;
     private static readonly Vector2 StaffOffset = new Vector2(0f, 1f); // 🔢 de onde a cobra sai (ponta do cajado)
     // Benediction (rework 2026-12-14): orbes girando em volta do Cleric que saem perseguindo no ataque (ClericOrbs).
     [SerializeField] private GameObject orbPrefab;
@@ -126,9 +128,27 @@ public class Cleric : HeroController, ICloneHero
         if (orbs != null) orbs.ClearAll();
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        GameEvents.OnHeroSpawned += ResetHudIcons;
+    }
+
+    // O HUD volta aos ícones padrão a cada herói novo; o Cleric reaplica o da Benediction no próximo Update.
+    private void ResetHudIcons(Transform hero) => shownIconSpec = -1;
+
+    private void UpdateHudIcons()
+    {
+        int want = isPenance || AppliedSpecialization == null ? 0 : 1;
+        if (want == shownIconSpec) return;
+        shownIconSpec = want;
+        GameEvents.ActionIconOverrideChanged(2, want == 1 ? sanctuaryUltIcon : null);
+    }
+
     protected override void OnDisable()
     {
         base.OnDisable();
+        GameEvents.OnHeroSpawned -= ResetHudIcons;
         ClearJudgment();
         if (orbs != null) orbs.ClearAll(); // reaparecem sozinhos no próximo passo se o Cleric voltar
     }
@@ -140,6 +160,7 @@ public class Cleric : HeroController, ICloneHero
     {
         if (!GameplayGate.IsActive) return;
         base.Update();
+        UpdateHudIcons();
         if (UsesOrbs) orbs.SetCount(OrbCount); // cartas de +projétil: refaz quando nenhum orbe está fora
         TickJudgmentShift();
 

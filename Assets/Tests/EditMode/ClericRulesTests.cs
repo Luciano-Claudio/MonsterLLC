@@ -78,6 +78,17 @@ public class ClericRulesTests
     public void Snake_hit_factor() { Assert.AreEqual(1f, ClericRules.SnakeHitFactor(0)); Assert.AreEqual(0.5f, ClericRules.SnakeHitFactor(1)); Assert.AreEqual(0.5f, ClericRules.SnakeHitFactor(3)); }
 
     [Test]
+    public void Orb_bounces_three_hits_with_falling_damage()
+    {
+        Assert.AreEqual(2, ClericRules.OrbBounces(ricochetFate: false));
+        Assert.AreEqual(3, ClericRules.OrbBounces(ricochetFate: true));
+        Assert.AreEqual(1f, ClericRules.OrbBounceFactor(0));
+        Assert.AreEqual(0.75f, ClericRules.OrbBounceFactor(1));
+        Assert.AreEqual(0.5f, ClericRules.OrbBounceFactor(2));
+        Assert.AreEqual(0.5f, ClericRules.OrbBounceFactor(3));
+    }
+
+    [Test]
     public void Snake_wave_lands_on_target()
     {
         Assert.AreEqual(0f, ClericRules.SnakeWaveOffset(traveled: 3.7f, remaining: 0f), 1e-4f);

@@ -25,7 +25,12 @@ public class ClericOrb : MonoBehaviour
     // acerto (somem depois de acertar); Magnetita = puxa os monstros enquanto persegue.
     private const float ShardScale = 0.6f;   // 🔢 tamanho do mini-orbe
     private const float ShardRangeFactor = 2f; // 🔢 mini-orbe procura alvo até 2× o alcance do ricochete
-    private bool shard, ricocheted;
+    private bool shard;
+    private int hitIndex;   // quantos monstros este ataque já acertou (rebote: 100% / 75% / 50%)
+    private float baseDamage;
+    private readonly System.Collections.Generic.HashSet<EnemyController> struck = new System.Collections.Generic.HashSet<EnemyController>();
+    private static readonly Collider2D[] bounceBuffer = new Collider2D[128];
+    private static readonly System.Collections.Generic.List<EnemyController> bounceFound = new System.Collections.Generic.List<EnemyController>();
     private float scale0 = -1f;
     private static readonly System.Collections.Generic.List<EnemyController> nearby = new System.Collections.Generic.List<EnemyController>();
 
@@ -42,9 +47,11 @@ public class ClericOrb : MonoBehaviour
     {
         target = enemy;
         damage = hitDamage;
+        baseDamage = hitDamage;
+        hitIndex = 0;
+        struck.Clear();
         speedMultiplier = Mathf.Max(0.1f, speedMul) * ProjectileCards.SpeedFactor; // Windpiercer
         seekTimer = 0f;
-        ricocheted = false;
         LodestoneMagnets.Add(transform); // Magnetita: ímã só enquanto persegue
         cloneSource = CloneSource.Current;
         statSource = StatSource.Current ?? (cloneSource != null ? StatSource.Clone : StatSource.Skill(0));
@@ -109,16 +116,17 @@ public class ClericOrb : MonoBehaviour
                 {
                     transform.position = pos + to.normalized * Mathf.Max(0f, to.magnitude - reach);
                     var hit = target;
+                    damage = baseDamage * (shard ? 1f : ClericRules.OrbBounceFactor(hitIndex));
                     Hit(hit);
+                    struck.Add(hit);
                     if (!shard) Split(hit);
-                    if (!shard && !ricocheted && ProjectileCards.Ricochet)
+                    if (!shard && hitIndex < ClericRules.OrbBounces(ProjectileCards.Ricochet))
                     {
-                        var next = ProjectileCards.RicochetTarget(transform.position, hit);
+                        var next = BounceTarget(hit);
                         if (next != null)
                         {
-                            ricocheted = true;
+                            hitIndex++;
                             target = next;
-                            damage *= RunSettings.Current.ricochetDamagePercent;
                             seekTimer = 0f;
                             return false;
                         }
@@ -141,6 +149,24 @@ public class ClericOrb : MonoBehaviour
                 transform.position = pos + back.normalized * stepBack;
                 return false;
         }
+    }
+
+    // Rebote: o monstro vivo mais perto do atingido, no raio, que este orbe ainda não acertou neste ataque.
+    private EnemyController BounceTarget(EnemyController hit)
+    {
+        Vector2 from = hit != null ? (Vector2)hit.transform.position : (Vector2)transform.position;
+        int n = gameObject.scene.GetPhysicsScene2D().OverlapCircle(from, ClericRules.OrbBounceRange, bounceBuffer, Physics2D.AllLayers);
+        EnemyController.CollectDistinct(bounceBuffer, n, bounceFound);
+        EnemyController best = null;
+        float bestD = float.MaxValue;
+        foreach (var e in bounceFound)
+        {
+            if (e == null || e.IsDead || struck.Contains(e)) continue;
+            float d = ((Vector2)e.transform.position - from).sqrMagnitude;
+            if (d < bestD) { bestD = d; best = e; }
+        }
+        bounceFound.Clear();
+        return best;
     }
 
     private void Hit(EnemyController enemy)
@@ -167,6 +193,7 @@ public class ClericOrb : MonoBehaviour
             mini.flight = null;
             mini.target = nearby[i];
             mini.damage = damage * t.shardDamagePercent;
+            mini.baseDamage = mini.damage;
             mini.speedMultiplier = speedMultiplier;
             mini.seekTimer = 0f;
             mini.cloneSource = cloneSource;
