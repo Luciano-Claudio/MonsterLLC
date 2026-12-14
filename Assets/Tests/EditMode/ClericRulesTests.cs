@@ -61,8 +61,8 @@ public class ClericRulesTests
     [Test]
     public void Orbs()
     {
-        Assert.AreEqual(3, ClericRules.OrbCount(0f, 0));
-        Assert.AreEqual(6, ClericRules.OrbCount(2f, 1));
+        Assert.AreEqual(1, ClericRules.OrbCount(0f, 0));
+        Assert.AreEqual(4, ClericRules.OrbCount(2f, 1));
         Assert.AreEqual(UnityEngine.Mathf.PI / 2f, ClericRules.OrbSlotAngle(1, 4, 0f), 1e-4f);
         Assert.IsTrue(ClericRules.OrbCanContactHit(float.NegativeInfinity, 0f));
         Assert.IsFalse(ClericRules.OrbCanContactHit(1f, 1.4f));

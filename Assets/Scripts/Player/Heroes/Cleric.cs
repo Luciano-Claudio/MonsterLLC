@@ -115,6 +115,7 @@ public class Cleric : HeroController, ICloneHero
     protected override void OnHeroDeath()
     {
         base.OnHeroDeath();
+        judgmentExplodeTimer = -1f;
         ClearJudgment();
         ClericSanctuary.ClearAll();
         if (orbs != null) orbs.ClearAll();
@@ -135,6 +136,7 @@ public class Cleric : HeroController, ICloneHero
         if (!GameplayGate.IsActive) return;
         base.Update();
         if (UsesOrbs) orbs.SetCount(OrbCount); // cartas de +projétil: refaz quando nenhum orbe está fora
+        TickJudgmentShift();
 
         // Mesma rede de segurança genérica do resto do elenco — se o Animation Event de fim
         // nunca chegar (clipe sem o evento configurado), a ação não trava o Cleric pra sempre.
@@ -414,7 +416,13 @@ public class Cleric : HeroController, ICloneHero
 
         ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "+Velocidade da Reza"
         AnimatorTrigger("HealTrigger");
-        shiftWave = 0;
+
+        // Julgamento: sem o efeito de cura da Reza — o Cleric reza e, no meio da reza, as marcas explodem.
+        if (isPenance)
+        {
+            judgmentExplodeTimer = JudgmentShiftDelay / Mathf.Max(0.1f, AbilityAnimSpeedFactor(CardAbility.Shift));
+            return;
+        }
 
         // Toca o efeito visual dedicado (filho ClericShiftEffect) — ele mesmo chama
         // ApplyHealWave() 4x via Animation Event no próprio clipe (ver Seção "Habilidade
@@ -425,18 +433,23 @@ public class Cleric : HeroController, ICloneHero
     // Chamado pelo ClericShiftEffect (Animation Event no clipe dele, 4x por ativação) — cada
     // onda cura 2,5% da vida máxima (ClericRules.HealWave) e pisca o status
     // "Heal" por cima de qualquer Efeito Nocivo ativo, que volta sozinho ao normal depois.
-    // Julgamento: a 1ª onda explode as marcas (ExplodeMarks) e as outras 3 não fazem nada.
-    private int shiftWave;
+    // Julgamento: a Reza não toca o efeito de cura; as marcas explodem JudgmentShiftDelay s depois do começo.
+    private const float JudgmentShiftDelay = 0.5f; // 🔢 meio da reza (clipe de 1,3 s)
+    private float judgmentExplodeTimer = -1f;
+
+    private void TickJudgmentShift()
+    {
+        if (judgmentExplodeTimer < 0f) return;
+        judgmentExplodeTimer -= Time.deltaTime;
+        if (judgmentExplodeTimer > 0f) return;
+        judgmentExplodeTimer = -1f;
+        if (!isPenance) return;
+        if (ExplodeMarks(ClericRules.ShiftExplodeSeconds, false) > 0) Sfx.Play(SoundId.ClericPrayer);
+        LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f);
+    }
 
     public void ApplyHealWave()
     {
-        if (isPenance)
-        {
-            if (shiftWave++ > 0) return;
-            if (ExplodeMarks(ClericRules.ShiftExplodeSeconds, false) > 0) Sfx.Play(SoundId.ClericPrayer);
-            LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f);
-            return;
-        }
         using (StatSource.Push(StatSource.Skill(1))) Heal(ClericRules.HealWave(EffectiveMaxHealth));
         Sfx.Play(SoundId.ClericHealWave);
         LightFlashPool.Flash(transform.position, LightFlashPool.HotWhite, 2f, 0.6f, 0.4f); // polimento: clarão suave na cura

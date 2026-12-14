@@ -62,7 +62,7 @@ public static class ClericRules
     public static float MarkHealPercent(int explosions, float cap) => Mathf.Min(Mathf.Max(0, explosions) * MarkHealEach, cap);
 
     // Benediction: orbes girando (dano de contato) que saem perseguindo no ataque e voltam.
-    public const int OrbBaseCount = 3;            // 🔢
+    public const int OrbBaseCount = 1;            // 🔢 começa com 1 (justo com os outros heróis, 2026-12-14)
     public const float OrbitRadius = 1.5f;        // 🔢
     public const float OrbAngularSpeed = 3f;      // 🔢 rad/s
     public const float OrbContactInterval = 0.5f; // 🔢 por monstro
