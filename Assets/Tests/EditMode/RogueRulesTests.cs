@@ -37,20 +37,6 @@ public class RogueRulesTests
         RogueRules.FanAngles(11, 1f, r); Assert.AreEqual(11, r.Count); Assert.Contains(75f, r);
     }
 
-    [Test]
-    public void Pulse_area()
-    {
-        Assert.AreEqual(2f, RogueRules.PulseAreaFactor(true, 5));
-        Assert.AreEqual(1.3f, RogueRules.PulseAreaFactor(false, 3), 1e-5f);
-    }
-
-    [Test]
-    public void Poison()
-    {
-        Assert.AreEqual(5f, RogueRules.PoisonDps(10f));
-        Assert.AreEqual(0f, RogueRules.PoisonDps(0f));
-    }
-
     // Auto Play: a bomba detona no ponto previsto do alvo, nunca além do alcance máximo.
     [Test]
     public void Auto_bomb_detonates_at_the_target()
@@ -60,20 +46,73 @@ public class RogueRulesTests
         Assert.AreEqual(RogueRules.AutoBombMinDistance, RogueRules.AutoBombDistance(0.2f, 10f));
     }
 
-    // 2026-12-11 (usuário): pulso com 10 ticks por segundo, cada um com metade do dano do tick antigo (1/s).
-    [Test]
-    public void Pulse_ticks_ten_times_a_second_with_half_damage()
-    {
-        Assert.AreEqual(0.1f, RogueRules.PulseTickInterval, 1e-6f);
-        Assert.AreEqual(50f, RogueRules.PulseTickDamage(100f), 1e-4f);
-        Assert.AreEqual(500f, RogueRules.PulseDps(100f), 1e-3f); // 10 ticks × 50
-    }
-
     // 2026-12-11 (usuário): bomba e explosão maiores — Bombardier 2×, Bloodletter 4×.
     [Test]
     public void Bomb_size_by_spec()
     {
         Assert.AreEqual(2f, RogueRules.BombSizeFactor(true));
         Assert.AreEqual(4f, RogueRules.BombSizeFactor(false));
+    }
+
+    // Rework 2026-12-14: Dançarino de Lâminas (bumerangue + shurikens) e Bombardeiro 100% bombas.
+    [Test]
+    public void Boomerang_count_and_size()
+    {
+        Assert.AreEqual(1, RogueRules.BoomerangCount(0f));
+        Assert.AreEqual(3, RogueRules.BoomerangCount(2f));
+        Assert.AreEqual(1f, RogueRules.BoomerangSizeFactor(0), 1e-5f);
+        Assert.AreEqual(1.5f, RogueRules.BoomerangSizeFactor(5), 1e-5f);
+    }
+
+    [Test]
+    public void Blade_hits_once_per_leg()
+    {
+        Assert.IsTrue(RogueRules.BladeCanHit(RogueRules.BladeLeg.Out, false, false));
+        Assert.IsFalse(RogueRules.BladeCanHit(RogueRules.BladeLeg.Out, true, false));
+        Assert.IsTrue(RogueRules.BladeCanHit(RogueRules.BladeLeg.Back, true, false));
+        Assert.IsFalse(RogueRules.BladeCanHit(RogueRules.BladeLeg.Back, true, true));
+    }
+
+    [Test]
+    public void Shuriken_count_and_targets()
+    {
+        Assert.AreEqual(8, RogueRules.ShurikenCount(0f));
+        Assert.AreEqual(12, RogueRules.ShurikenCount(4f));
+        Assert.AreEqual(3, RogueRules.ShurikenTargets(0f));
+        Assert.AreEqual(6, RogueRules.ShurikenTargets(3f));
+    }
+
+    [Test]
+    public void Shuriken_target_spreads_and_prefers_boss()
+    {
+        bool F = false, T = true;
+        Assert.AreEqual(2, RogueRules.PickShurikenTarget(new[] { 5f, 2f, 3f }, new[] { 0, 0, 2 }, new[] { F, F, F }, new[] { 0, 0, 0 }, 12f));
+        Assert.AreEqual(1, RogueRules.PickShurikenTarget(new[] { 5f, 2f, 3f }, new[] { 0, 0, 2 }, new[] { F, F, F }, new[] { 0, 0, 1 }, 12f));
+        Assert.AreEqual(0, RogueRules.PickShurikenTarget(new[] { 5f, 2f }, new[] { 0, 0 }, new[] { F, T }, new[] { 0, 0 }, 12f));
+        Assert.AreEqual(-1, RogueRules.PickShurikenTarget(new[] { 20f }, new[] { 2 }, new[] { F }, new[] { 0 }, 12f));
+        Assert.AreEqual(-1, RogueRules.PickShurikenTarget(new float[0], new int[0], new bool[0], new int[0], 12f));
+    }
+
+    [Test]
+    public void Giant_bomb_shards_in_a_ring()
+    {
+        Assert.AreEqual(6, RogueRules.GiantBombShards(0f));
+        Assert.AreEqual(8, RogueRules.GiantBombShards(2f));
+        var r = new List<float>();
+        RogueRules.RingAngles(6, r);
+        CollectionAssert.AreEqual(new[] { 0f, 60f, 120f, 180f, 240f, 300f }, r);
+    }
+
+    [Test]
+    public void Roll_bombs_spread_along_the_roll_and_push_sideways()
+    {
+        Assert.AreEqual(3, RogueRules.RollBombPairs(0f));
+        Assert.IsFalse(RogueRules.RollBombDue(0.1f, 1f, 3, 0));
+        Assert.IsTrue(RogueRules.RollBombDue(0.2f, 1f, 3, 0));
+        Assert.IsFalse(RogueRules.RollBombDue(0.4f, 1f, 3, 1));
+        Assert.IsTrue(RogueRules.RollBombDue(0.6f, 1f, 3, 1));
+        Assert.AreEqual(new UnityEngine.Vector2(0f, 1f), RogueRules.RollSidePush(new UnityEngine.Vector2(1f, 0f), new UnityEngine.Vector2(0f, 1f)));
+        Assert.AreEqual(new UnityEngine.Vector2(0f, -1f), RogueRules.RollSidePush(new UnityEngine.Vector2(1f, 0f), new UnityEngine.Vector2(0f, -1f)));
+        Assert.AreEqual(new UnityEngine.Vector2(0f, 1f), RogueRules.RollSidePush(new UnityEngine.Vector2(1f, 0f), new UnityEngine.Vector2(1f, 0f)));
     }
 }

@@ -31,7 +31,7 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     AwakenedWeapon, CloneCall, Avatar, AbyssPull, BruteMass, FlameTrail, // SacredGrove (88) removida em 2026-12-10
     Lodestone, // Magnetita (2026-12-10) — reusa o 88 da SacredGrove (nenhum asset usava mais)
     AutoUltimate, UltimateShatter, // cartas de Ultimate, 2ª leva (2026-12-10): 89, 90
-    PulseDuration, // Rogue: duração do pulso (primário do Bloodletter, Ultimate do Bombardier) — 91
+    BoomerangRange, // Rogue — 91: era a duração do pulso; desde o rework (2026-12-14) é o alcance do bumerangue
     FireDuration, PrayerDuration, // Cleric (2026-12-11): + segundos de Fogo da Penance (92), duração da Oração (93)
     // Paladin (2026-12-11): tamanho da bolha da Aegis (94), + segundos de Stun (95), empurrão do golpe de escudo (96),
     // velocidade de giro (97) e duração (98) das espadas da Ultimate
@@ -54,7 +54,9 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     BleedStacks, SangriaHeal, WolfCount, MarkDamage,
     // Rework do Mage (2026-12-14): Combustão Voraz, Brasas Vivas, Ninho de Fênix, Revoada Maior
     CombustionDamage, EmberCap, PhoenixCount, FlockCount,
-    ThickHide, FungusTargets }
+    ThickHide, FungusTargets,
+    // Rework do Rogue (2026-12-14): alvos por shuriken, bombinhas da bomba gigante, pares de mini bombas da Cambalhota
+    ShurikenTargets, GiantBombShards, RollBombPairs }
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

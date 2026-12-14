@@ -171,8 +171,8 @@ public class Rogue : HeroController, ICloneHero
             : RogueRules.PulseAreaFactor(false, PermanentBonuses.RogueExplosivesLevel) * Cards.Get(CardAbility.Primary, CardStat.Area); // loja: +10%/nível
         damage = asUltimate ? UltimateBaseDamage * RogueRules.UltPulseDamageMultiplier : EffectsBaseDamage;
         duration = asUltimate
-            ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.PulseDuration)
-            : pulseDuration * Cards.Get(CardAbility.Primary, CardStat.PulseDuration);
+            ? RogueRules.UltPulseDuration * Cards.Get(CardAbility.Ultimate, CardStat.BoomerangRange)
+            : pulseDuration * Cards.Get(CardAbility.Primary, CardStat.BoomerangRange);
     }
 
     // Raio do pulso no mundo (Auto Play e clone decidem por ele).
