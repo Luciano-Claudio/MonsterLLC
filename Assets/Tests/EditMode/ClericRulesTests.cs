@@ -35,4 +35,40 @@ public class ClericRulesTests
         Assert.AreEqual(1, ClericRules.ProjectileCount(0f, 0));
         Assert.AreEqual(16, ClericRules.ProjectileCount(10f, 5));
     }
+
+    // Rework do Cleric (2026-12-14): fogo que pula, marcas que explodem, orbes e Santuário.
+    [Test] public void Fire_jumps() { Assert.AreEqual(3, ClericRules.FireJumps(0f)); Assert.AreEqual(4, ClericRules.FireJumps(1f)); }
+
+    [Test]
+    public void Pick_jump_target()
+    {
+        Assert.AreEqual(2, ClericRules.PickJumpTarget(new[] { 3f, 1f, 2f }, new[] { false, true, false }, new[] { false, false, false }, 4f));
+        Assert.AreEqual(0, ClericRules.PickJumpTarget(new[] { 3f, 1f }, new[] { false, false }, new[] { false, true }, 4f));
+        Assert.AreEqual(-1, ClericRules.PickJumpTarget(new[] { 5f }, new[] { false }, new[] { false }, 4f));
+        Assert.AreEqual(-1, ClericRules.PickJumpTarget(new float[0], new bool[0], new bool[0], 4f));
+    }
+
+    [Test]
+    public void Mark_heal()
+    {
+        Assert.AreEqual(10f, ClericRules.MarkHealCap(0), 1e-4f);
+        Assert.AreEqual(20f, ClericRules.MarkHealCap(2), 1e-4f);
+        Assert.AreEqual(2f, ClericRules.MarkHealPercent(4, 10f), 1e-4f);
+        Assert.AreEqual(10f, ClericRules.MarkHealPercent(40, 10f), 1e-4f);
+        Assert.AreEqual(0f, ClericRules.MarkHealPercent(0, 10f), 1e-4f);
+    }
+
+    [Test]
+    public void Orbs()
+    {
+        Assert.AreEqual(3, ClericRules.OrbCount(0f, 0));
+        Assert.AreEqual(6, ClericRules.OrbCount(2f, 1));
+        Assert.AreEqual(UnityEngine.Mathf.PI / 2f, ClericRules.OrbSlotAngle(1, 4, 0f), 1e-4f);
+        Assert.IsTrue(ClericRules.OrbCanContactHit(float.NegativeInfinity, 0f));
+        Assert.IsFalse(ClericRules.OrbCanContactHit(1f, 1.4f));
+        Assert.IsTrue(ClericRules.OrbCanContactHit(1f, 1.5f));
+    }
+
+    [Test]
+    public void Sanctuary_heal() { Assert.AreEqual(10f, ClericRules.SanctuaryHealPercent(0), 1e-4f); Assert.AreEqual(15f, ClericRules.SanctuaryHealPercent(1), 1e-4f); }
 }

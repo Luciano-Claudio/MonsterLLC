@@ -30,4 +30,58 @@ public static class ClericRules
 
     public static int ProjectileCount(float cardProjectiles, int faithLevel) =>
         1 + Mathf.RoundToInt(cardProjectiles) + Mathf.Max(0, faithLevel);
+
+    // ===== Rework (2026-12-14, docs/superpowers/specs/2026-12-14-cleric-rework-especializacoes-design.md) =====
+    // Julgamento: o fogo do raio pula de monstro em monstro (sem marca, raio 4, 1 por segundo) e marca cada um.
+    public const float FireJumpRadius = 4f;       // 🔢
+    public const float FireJumpInterval = 1f;     // 🔢
+    public const int FireBaseJumps = 3;           // 🔢
+
+    public static int FireJumps(float cardSum) => FireBaseJumps + Mathf.RoundToInt(Mathf.Max(0f, cardSum));
+
+    // O mais perto dentro do raio, sem marca e ainda não visitado por este fogo. Nenhum → -1.
+    public static int PickJumpTarget(System.Collections.Generic.IReadOnlyList<float> distances,
+        System.Collections.Generic.IReadOnlyList<bool> marked, System.Collections.Generic.IReadOnlyList<bool> visited, float radius)
+    {
+        int best = -1;
+        for (int i = 0; i < distances.Count; i++)
+        {
+            if (distances[i] > radius || marked[i] || visited[i]) continue;
+            if (best < 0 || distances[i] < distances[best]) best = i;
+        }
+        return best;
+    }
+
+    // Reza (Shift) e Ultimate explodem as marcas: Word of Pain 1 s / 4 s; cada estouro cura 0,5%, até o teto por uso.
+    public const float ShiftExplodeSeconds = 1f;  // 🔢
+    public const float UltExplodeSeconds = 4f;    // 🔢 (no Cleric a Ultimate usa a duração da Oração, que nasce em 4 s)
+    public const float MarkHealEach = 0.5f;       // 🔢 % da vida máxima por marca
+    public const float MarkHealCapBase = 10f;     // 🔢 % por uso (= a Reza antiga)
+
+    public static float MarkHealCap(int cardLevel) => MarkHealCapBase + 5f * Mathf.Max(0, cardLevel);
+    public static float MarkHealPercent(int explosions, float cap) => Mathf.Min(Mathf.Max(0, explosions) * MarkHealEach, cap);
+
+    // Benediction: orbes girando (dano de contato) que saem perseguindo no ataque e voltam.
+    public const int OrbBaseCount = 3;            // 🔢
+    public const float OrbitRadius = 1.5f;        // 🔢
+    public const float OrbAngularSpeed = 3f;      // 🔢 rad/s
+    public const float OrbContactInterval = 0.5f; // 🔢 por monstro
+    public const float OrbSeekSpeed = 12f;        // 🔢
+    public const float OrbReturnSpeed = 14f;      // 🔢
+    public const float OrbSeekTimeout = 3f;       // 🔢
+    public const float OrbCatchRadius = 0.3f;     // 🔢
+
+    public static int OrbCount(float cardProjectiles, int faithLevel) =>
+        OrbBaseCount + Mathf.RoundToInt(Mathf.Max(0f, cardProjectiles)) + Mathf.Max(0, faithLevel);
+
+    public static float OrbSlotAngle(int index, int count, float baseAngle) =>
+        baseAngle + 2f * Mathf.PI * index / Mathf.Max(1, count);
+
+    public static bool OrbCanContactHit(float lastHit, float now) => now - lastHit >= OrbContactInterval;
+
+    // Santuário (Ultimate da Benediction): 300% na tela inteira e cura 10% (+5% por nível da carta).
+    public const float SanctuaryDamageMultiplier = 3f; // 🔢
+    public const float SanctuaryHealBase = 10f;        // 🔢
+
+    public static float SanctuaryHealPercent(int cardLevel) => SanctuaryHealBase + 5f * Mathf.Max(0, cardLevel);
 }
