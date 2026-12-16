@@ -48,6 +48,11 @@ public static class AutoPlayRules
     public static float MagePrimaryRange(float hitboxSize, float primaryArea, float bodyScale) =>
         CapRange(4.5f * hitboxSize * primaryArea * bodyScale);
 
+    // Ultimate que alcança a tela toda (Martelo do Céu do Paladin, bomba gigante do Bombardeiro; usuário, 2026-12-15):
+    // chefe na tela, ou mais de 10 monstros na tela.
+    public const int ScreenUltCount = 10; // 🔢
+    public static bool WantsScreenUltimate(int onScreen, bool bossOnScreen) => bossOnScreen || onScreen > ScreenUltCount;
+
     public static bool ShouldUseUltimate(int nearCount, bool bossNear) => bossNear || nearCount >= UltCrowdCount;
 
     public static bool BarbarianWantsFury(int near, bool bossNear) => bossNear || near >= 2; // 🔢 "sempre no cooldown"

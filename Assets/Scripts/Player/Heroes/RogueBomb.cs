@@ -111,6 +111,10 @@ public class RogueBomb : MonoBehaviour
         if (distance > 0f) defaultMaxDistance = distance;
     }
 
+    // Bomba gigante no automático (2026-12-15): passa por cima de quem está no caminho e só explode no ponto marcado.
+    private bool flyOver;
+    public void FlyOverTo(float distance) { flyOver = true; SetDetonateDistance(distance); }
+
     private void Update()
     {
         if (!GameplayGate.IsActive) return;
@@ -136,7 +140,7 @@ public class RogueBomb : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (exploded) return;
+        if (exploded || flyOver) return;
         // "Colide" = colide com um monstro — nunca dano de contato direto, só interrompe o
         // voo e detona a explosão.
         var enemy = other.GetComponent<EnemyController>();

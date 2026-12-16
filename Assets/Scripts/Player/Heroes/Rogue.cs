@@ -225,7 +225,11 @@ public class Rogue : HeroController, ICloneHero
         if (bombIsPrimary && PrimaryFromAuto && AutoAttackOn)
             TryAutoBombAim(bombSpeed * ProjectileCards.SpeedFactor, bombMaxDistance * ProjectileCards.SpeedFactor, ref aim, ref detonate);
         else if (!bombIsPrimary && UltimateFromAuto)
-            TryAutoBombAim(bombSpeed, bombMaxDistance, ref aim, ref detonate);
+        {
+            // Automática (2026-12-15): no meio do maior grupo da tela, mesmo além do alcance do arremesso manual.
+            Vector2 to = GiantBombPoint() - (Vector2)transform.position;
+            if (to.sqrMagnitude > 0.0001f) { aim = to.normalized; detonate = Mathf.Max(RogueRules.AutoBombMinDistance, to.magnitude); }
+        }
         if (bombIsPrimary) LaunchPrimaryBombs(transform.position, aim, detonate);
         else LaunchGiantBomb(transform.position, aim, detonate);
     }
@@ -285,6 +289,7 @@ public class Rogue : HeroController, ICloneHero
     private static float PrimaryBombAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area);
     private float GiantBombDamage => UltimateBaseDamage * RogueRules.GiantBombDamageMultiplier;
     private static float GiantBombAreaFactor => Cards.Get(CardAbility.Ultimate, CardStat.Area);
+    private float GiantBombRadius => bombExplosionRadius * GiantBombAreaFactor * RogueRules.GiantBombSize; // no mundo
     private static int GiantBombShardsNow => RogueRules.GiantBombShards(Cards.Sum(CardAbility.None, CardStat.GiantBombShards));
 
     // Primário do Bombardeiro: leque como os martelos do Paladin, sem teto (cartas de projétil + loja).
@@ -311,11 +316,11 @@ public class Rogue : HeroController, ICloneHero
         if (bombPrefab == null) return;
         if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
         Sfx.Play(SoundId.RogueBombThrow); // provisório
-        var bomb = SpawnBomb(origin, aim, GiantBombDamage, bombExplosionRadius * GiantBombAreaFactor, CardAbility.Ultimate, null,
+        var bomb = SpawnBomb(origin, aim, GiantBombDamage, GiantBombRadius / RogueRules.GiantBombSize, CardAbility.Ultimate, null,
             RogueRules.GiantBombSize, bombSpeed, bombMaxDistance);
         if (bomb == null) return;
         bomb.SetRing(GiantBombShardsNow, RogueRules.GiantShardDamageShare, 1f / RogueRules.GiantBombSize, RogueRules.GiantShardDistance);
-        if (detonateDistance > 0f) bomb.SetDetonateDistance(detonateDistance);
+        if (detonateDistance > 0f) bomb.FlyOverTo(detonateDistance);
     }
 
     private RogueBomb SpawnBomb(Vector2 origin, Vector2 direction, float damage, float radius, CardAbility ability, Volley volley,
@@ -488,12 +493,50 @@ public class Rogue : HeroController, ICloneHero
             RogueRules.BoomerangCatchRadius * 3f);
     }
 
-    // Bomba gigante: a pose já mira no grupo com antecipação (a bomba recalcula no lançamento).
+    // Bomba gigante (2026-12-15, usuário: a mesma regra do Paladin): chefe ou mais de 10 monstros na tela.
+    protected override bool AutoPlayWantsUltimate() =>
+        isBombardier ? AutoPlayRules.WantsScreenUltimate(AutoScanCount, autoScan.BossOnScreen) : base.AutoPlayWantsUltimate();
+
+    // A pose já mira no grupo; no lançamento o ponto é refeito com antecipação (quanto o alvo andou desde a pose).
     protected override Vector2 AutoPlayUltimateAim()
     {
-        if (!isBombardier || !autoScan.HasTarget) return base.AutoPlayUltimateAim();
+        if (!isBombardier) return base.AutoPlayUltimateAim();
+        giantTarget = PickGiantTarget();
+        if (giantTarget == null) return base.AutoPlayUltimateAim();
+        giantTargetPos = giantTarget.transform.position;
+        giantTargetTime = Time.time;
+        return giantTargetPos - (Vector2)transform.position;
+    }
+
+    private EnemyController giantTarget;
+    private Vector2 giantTargetPos;
+    private float giantTargetTime;
+    private readonly List<EnemyController> giantEnemies = new();
+    private readonly List<Vector2> giantPositions = new();
+
+    // O monstro da tela com mais gente dentro do raio da explosão.
+    private EnemyController PickGiantTarget()
+    {
+        giantEnemies.Clear(); giantPositions.Clear();
+        foreach (var e in PetController.EnemiesOnScreen())
+            if (e != null && !e.IsDead) { giantEnemies.Add(e); giantPositions.Add(e.transform.position); }
+        int pick = AutoPlayRules.BestClusterIndex(giantPositions, transform.position, float.MaxValue, GiantBombRadius);
+        return pick >= 0 ? giantEnemies[pick] : null;
+    }
+
+    private Vector2 GiantBombPoint()
+    {
         Vector2 pos = transform.position;
-        return (AutoPlayRules.TryInterceptPoint(pos, AutoTargetPosition, AutoTargetVelocity, bombSpeed, out Vector2 p) ? p : AutoTargetPosition) - pos;
+        Vector2 velocity = Vector2.zero;
+        float dt = Time.time - giantTargetTime;
+        if (giantTarget != null && !giantTarget.IsDead)
+        {
+            if (dt > 0.01f) velocity = ((Vector2)giantTarget.transform.position - giantTargetPos) / dt;
+        }
+        else giantTarget = PickGiantTarget();
+        if (giantTarget == null) return pos + RawAimDirection * bombMaxDistance;
+        Vector2 target = giantTarget.transform.position;
+        return AutoPlayRules.TryInterceptPoint(pos, target, velocity, bombSpeed, out Vector2 p) ? p : target;
     }
 
     // Pose do lançamento da bomba já mira com antecipação (a bomba recalcula no frame do lançamento).

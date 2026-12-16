@@ -31,9 +31,9 @@ public class PaladinRulesTests
     [Test] public void Primary_knockback_grows_with_card() { Assert.AreEqual(6f, PaladinRules.PrimaryKnockback(1f), 1e-4f); Assert.AreEqual(12f, PaladinRules.PrimaryKnockback(2f), 1e-4f); }
     [Test] public void Auto_sky_hammer_boss_or_more_than_ten()
     {
-        Assert.IsTrue(PaladinRules.WantsSkyHammer(1, true));
-        Assert.IsFalse(PaladinRules.WantsSkyHammer(10, false));
-        Assert.IsTrue(PaladinRules.WantsSkyHammer(11, false));
+        Assert.IsTrue(AutoPlayRules.WantsScreenUltimate(1, true));
+        Assert.IsFalse(AutoPlayRules.WantsScreenUltimate(10, false));
+        Assert.IsTrue(AutoPlayRules.WantsScreenUltimate(11, false));
     }
     // Ultimate manual: ponto do mouse ganha de chefe e horda; sem ponto, chefe > horda > frente do clone.
     [Test] public void Sky_hammer_target_order()

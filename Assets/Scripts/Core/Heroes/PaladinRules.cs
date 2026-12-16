@@ -19,7 +19,6 @@ public static class PaladinRules
     public const float PrimaryStunSeconds = 0.5f;      // 🔢 (antes 1 s em todo acerto)
     public const int PrimaryStunMax = 2;               // 🔢 por monstro
     public const float PrimaryKnockbackForce = 6f;     // 🔢 golpe do Barbarian = 4, Golpe de Escudo = 12
-    public const int SkyHammerAutoCount = 10;          // 🔢 Auto: mais que isso na tela = solta o Martelo do Céu
 
     // true = Divine Aegis, false = Judgment, null = outra spec (não muda nada).
     public static bool? AegisFor(string specId) => specId == AegisId ? true : specId == JudgmentId ? false : (bool?)null;
@@ -63,9 +62,6 @@ public static class PaladinRules
 
     // cardFactor = 1 + carta Heavy Verdict.
     public static float PrimaryKnockback(float cardFactor) => PrimaryKnockbackForce * Mathf.Max(0f, cardFactor);
-
-    // Ultimate no automático: chefe na tela, ou mais de 10 monstros na tela.
-    public static bool WantsSkyHammer(int onScreen, bool bossOnScreen) => bossOnScreen || onScreen > SkyHammerAutoCount;
 
     // Onde o martelo cai: ponto do mouse (Ultimate manual) > chefe > maior horda > frente do clone.
     public static Vector2 SkyHammerTarget(Vector2? playerPoint, Vector2? boss, Vector2? crowd, Vector2 front) =>

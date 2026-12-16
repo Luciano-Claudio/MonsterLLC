@@ -410,7 +410,7 @@ public class Paladin : HeroController, ICloneHero
     // Judgment (2026-12-15, usuário): o martelo pega a tela toda, então vale chefe OU mais de 10 monstros na tela. A regra
     // geral (6 colados no herói) quase nunca batia, porque o próprio Paladin segura a horda longe.
     protected override bool AutoPlayWantsUltimate() =>
-        isAegis ? base.AutoPlayWantsUltimate() : PaladinRules.WantsSkyHammer(AutoScanCount, autoScan.BossOnScreen);
+        isAegis ? base.AutoPlayWantsUltimate() : AutoPlayRules.WantsScreenUltimate(AutoScanCount, autoScan.BossOnScreen);
     // Golpe automático (2026-12-11): conta quem o golpe ACERTARIA (as 4 áreas do escudo, alcance real ~4,5) em vez do
     // raio de 2 do "cercado" — assim ele espera o grupo entrar no alcance. Recontado só 10x/s (ScanInterval).
     protected override bool AutoPlayWantsShift()
