@@ -22,8 +22,6 @@ public enum PetLeash { Free, Return, Teleport }
 public static class PetTargetRules
 {
     public const float NearPetRadius = 3f;
-    public const float ReturnDistance = 7f;
-    public const float TeleportDistance = 14f;
     public const float ReturnSpeedMultiplier = 1.5f;
     public const float RetargetInterval = 0.25f;
     public const float SeparationRadius = 1f; // 🔢 pets mais perto que isso se afastam (2026-12-09)
@@ -77,7 +75,7 @@ public static class PetTargetRules
     }
 
     // ===== Caça na tela inteira (usuário, 2026-12-12: "os monstros esperam os bichos chegarem perto", "vão todos
-    // juntos nos mesmos"). Os pets (não os clones) escolhem alvo entre os monstros da TELA VISÍVEL, sem raio em volta
+    // juntos nos mesmos"). Os pets (e os clones, desde 2026-12-15) escolhem alvo entre os monstros da TELA VISÍVEL, sem raio em volta
     // do herói; só voltam se saírem da tela e reaparecem ao lado dele se ficarem muito longe.
     public const float ScreenChase = 1e6f; // "raio" de Pick que aceita qualquer candidato já filtrado pela tela
     public const float ScreenTeleportMargin = 8f; // além da diagonal da tela: reaparece ao lado do herói
@@ -88,6 +86,50 @@ public static class PetTargetRules
         return AutoPlayRules.OnScreen(petOffsetFromView) ? PetLeash.Free : PetLeash.Return;
     }
 
+    // ===== Clone (usuário, 2026-12-15: "não quero que eles fiquem só seguindo o player"; com o herói fugindo e matando na
+    // frente, a horda ficava atrás e o clone sumia sem bater). Chefe primeiro; senão, onde há mais monstros juntos,
+    // descontando a distância; mantém o alvo enquanto ele viver.
+    public const float CrowdRadius = 2.5f;        // 🔢 "juntos" = a até isso um do outro
+    public const float CrowdDistanceScale = 6f;   // 🔢 a essa distância o grupo vale metade
+    public const float CloneEngageDistance = 4f;  // 🔢 quem ataca de longe chega até aqui do alvo entre os golpes
+    public const float IdleDelay = 0.15f;         // 🔢 parado por menos que isso continua mostrando o andar
+
+    public static int PickCrowd(IReadOnlyList<PetTargetCandidate> c, Vector2 pos, int currentIndex)
+    {
+        int boss = -1;
+        float bossDist = float.MaxValue;
+        for (int i = 0; i < c.Count; i++)
+        {
+            if (!c[i].alive || !c[i].isBossOrMini) continue;
+            float d = (c[i].position - pos).sqrMagnitude;
+            if (d < bossDist) { bossDist = d; boss = i; }
+        }
+        bool currentValid = currentIndex >= 0 && currentIndex < c.Count && c[currentIndex].alive;
+        if (currentValid && (c[currentIndex].isBossOrMini || boss < 0)) return currentIndex;
+        if (boss >= 0) return boss;
+
+        int best = -1;
+        float bestScore = 0f;
+        for (int i = 0; i < c.Count; i++)
+        {
+            if (!c[i].alive) continue;
+            int count = 0;
+            for (int j = 0; j < c.Count; j++)
+                if (c[j].alive && (c[j].position - c[i].position).sqrMagnitude <= CrowdRadius * CrowdRadius) count++;
+            float score = count / (1f + Vector2.Distance(c[i].position, pos) / CrowdDistanceScale);
+            if (score > bestScore) { bestScore = score; best = i; }
+        }
+        return best;
+    }
+
+    // Até onde o clone se aproxima do alvo: um pouco dentro do alcance, e nunca mais longe que CloneEngageDistance (com
+    // alcance de tela inteira ele ficaria plantado no mesmo lugar).
+    public static float EngageDistance(float reach) => Mathf.Min(reach * 0.8f, CloneEngageDistance);
+
+    // Seguindo alguém na mesma velocidade, "andar" e "parar" se alternam quase todo quadro; sem esta folga o Move
+    // recomeçava do 1º quadro toda vez e o boneco parecia travado no Idle.
+    public static bool ShowsMoving(float secondsStill) => secondsStill <= IdleDelay;
+
     // Dois pets no mesmo monstro: fica o mais perto dele (empate: o de id menor); o outro procura outro alvo livre.
     // Estável — sem isso os dois viam o alvo "reservado" pelo outro e trocavam juntos.
     public static bool YieldsTo(float myDistSq, float otherDistSq, int myId, int otherId) =>
@@ -95,9 +137,6 @@ public static class PetTargetRules
 
     private static bool Valid(PetTargetCandidate t, Vector2 ownerPos, float radiusSq) =>
         t.alive && (t.position - ownerPos).sqrMagnitude <= radiusSq;
-
-    public static PetLeash Leash(float distToOwner) =>
-        distToOwner > TeleportDistance ? PetLeash.Teleport : distToOwner > ReturnDistance ? PetLeash.Return : PetLeash.Free;
 
     // Nunca mais lento que o herói (com carta de velocidade o herói deixava o pet pra trás); voltando, 1,5×.
     public static float Speed(float petSpeed, float heroSpeed, PetLeash leash) =>

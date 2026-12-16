@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 // 2026-12-08 — feedback da alpha: pet "some", "se perde", "não foca, anda mais do que ataca".
-// Alvo: boss/mini boss > menos vida perto do pet (3) > mais perto; coleira 7 (volta) / 14 (reaparece).
+// Alvo: boss/mini boss > menos vida perto do pet (3) > mais perto; fora da tela volta, longe demais reaparece.
 public class PetTargetRulesTests
 {
     private static PetTargetCandidate C(float x, float y, float health = 10f, bool boss = false, bool alive = true) =>
@@ -60,15 +60,6 @@ public class PetTargetRulesTests
     {
         Assert.AreEqual(-1, PetTargetRules.Pick(new List<PetTargetCandidate>(), Pet, Owner, 6f, -1));
         Assert.AreEqual(-1, PetTargetRules.Pick(new List<PetTargetCandidate>(), Pet, Owner, 6f, 3), "índice atual inválido não estoura");
-    }
-
-    [Test]
-    public void Coleira_7_volta_14_teleporta()
-    {
-        Assert.AreEqual(PetLeash.Free, PetTargetRules.Leash(7f));
-        Assert.AreEqual(PetLeash.Return, PetTargetRules.Leash(7.1f));
-        Assert.AreEqual(PetLeash.Return, PetTargetRules.Leash(14f));
-        Assert.AreEqual(PetLeash.Teleport, PetTargetRules.Leash(14.1f));
     }
 
     [Test]
@@ -170,5 +161,55 @@ public class PetTargetRulesTests
         var marked = C(9, 0); marked.marked = true;
         var c = new List<PetTargetCandidate> { C(1, 0, boss: true), marked };
         Assert.AreEqual(0, PetTargetRules.Pick(c, Pet, Owner, 6f, -1));
+    }
+
+    // 2026-12-15 (usuário): o clone caça sozinho, indo onde os monstros estão juntos, em vez de seguir o herói.
+    [Test]
+    public void Clone_vai_na_horda_longe_em_vez_do_monstro_sozinho_perto()
+    {
+        var c = new List<PetTargetCandidate> { C(3, 0) };
+        for (int i = 0; i < 12; i++) c.Add(C(-12 - i * 0.1f, 0));
+        Assert.Greater(PetTargetRules.PickCrowd(c, Pet, -1), 0);
+    }
+
+    [Test]
+    public void Clone_prefere_o_perto_quando_os_grupos_sao_iguais()
+    {
+        var c = new List<PetTargetCandidate> { C(10, 0), C(2, 0) };
+        Assert.AreEqual(1, PetTargetRules.PickCrowd(c, Pet, -1));
+    }
+
+    [Test]
+    public void Clone_mantem_o_alvo_vivo_mas_troca_por_chefe()
+    {
+        var c = new List<PetTargetCandidate> { C(10, 0), C(2, 0) };
+        Assert.AreEqual(0, PetTargetRules.PickCrowd(c, Pet, 0));
+        c.Add(C(15, 0, boss: true));
+        Assert.AreEqual(2, PetTargetRules.PickCrowd(c, Pet, 0));
+    }
+
+    [Test]
+    public void Clone_ignora_mortos_e_sem_ninguem_fica_sem_alvo()
+    {
+        var dead = C(1, 0); dead.alive = false;
+        Assert.AreEqual(-1, PetTargetRules.PickCrowd(new List<PetTargetCandidate> { dead }, Pet, 0));
+        Assert.AreEqual(-1, PetTargetRules.PickCrowd(new List<PetTargetCandidate>(), Pet, -1));
+    }
+
+    [Test]
+    public void Clone_de_longe_chega_perto_e_o_de_perto_para_dentro_do_alcance()
+    {
+        Assert.AreEqual(PetTargetRules.CloneEngageDistance, PetTargetRules.EngageDistance(20f));
+        Assert.Less(PetTargetRules.EngageDistance(3f), 3f);
+        Assert.Greater(PetTargetRules.EngageDistance(3f), 0f);
+    }
+
+    // Trocava Idle/Move quase todo quadro na borda da distância: o Move nunca passava do 1º quadro.
+    [Test]
+    public void Parado_so_vira_idle_depois_de_um_instante()
+    {
+        Assert.IsTrue(PetTargetRules.ShowsMoving(0f));
+        Assert.IsTrue(PetTargetRules.ShowsMoving(PetTargetRules.IdleDelay * 0.5f));
+        Assert.IsFalse(PetTargetRules.ShowsMoving(PetTargetRules.IdleDelay + 0.01f));
     }
 }

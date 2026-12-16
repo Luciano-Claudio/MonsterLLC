@@ -16,7 +16,6 @@ using UnityEngine;
 // MoveTowards), então qualquer Animator com Summon + o resto funciona aqui.
 public class PetController : MonoBehaviour
 {
-    [SerializeField] private float chaseRadius = 6f; // 🔢 raio ao redor do DONO (não do pet) onde aceita perseguir
     [SerializeField] private float leashDistance = 2.5f; // 🔢 distância que tenta manter do dono sem alvo
     [SerializeField] private float moveSpeed = 3.5f; // 🔢
     [SerializeField] private float contactRange = 0.6f; // 🔢 alcance de contato, igual Melee comum
@@ -141,7 +140,6 @@ public class PetController : MonoBehaviour
     private HeroController ownerHero;
     // IA 2026-12-08 (PetTargetRules): candidatos reavaliados a cada RetargetInterval, buffers reaproveitados (zero GC).
     private float retargetTimer;
-    private readonly Collider2D[] overlapBuffer = new Collider2D[256];
     private readonly List<EnemyController> candidates = new();
     private readonly List<PetTargetCandidate> candidateInfo = new();
     private static readonly Color SmokeColor = new(0.75f, 0.75f, 0.75f, 0.9f);
@@ -187,6 +185,7 @@ public class PetController : MonoBehaviour
     // implica (Garras Ágeis/Fúria sem Pausa, perks) — os 2 se multiplicam no DurationMultiplier
     // final, mesmo critério de HeroController.SetActionSpeedMultiplier vs SetPrimaryCooldownMultiplier
     // (velocidade de ANIMAÇÃO e redução de COOLDOWN são 2 perks/upgrades diferentes).
+    // chaseRadiusMultiplier não tem mais efeito: pets (2026-12-12) e clones (2026-12-15) caçam na tela inteira.
     public void Initialize(Transform petOwner, Transform spawnPoint, float sizeMultiplier, float actionSpeedMultiplier, float damageMult = 1f, float cooldownReductionMultiplier = 1f, float chaseRadiusMultiplier = 1f)
     {
         owner = petOwner;
@@ -194,7 +193,6 @@ public class PetController : MonoBehaviour
         ownerHero = petOwner != null ? petOwner.GetComponent<HeroController>() : null;
         teleportPoint = spawnPoint;
         damageMultiplier = damageMult;
-        chaseRadius *= chaseRadiusMultiplier;
         ApplyMultipliers(sizeMultiplier, actionSpeedMultiplier, cooldownReductionMultiplier);
     }
 
@@ -255,7 +253,6 @@ public class PetController : MonoBehaviour
         screenEnemies.RemoveAll(e => e == null || e.IsDead || !AutoPlayRules.OnScreen((Vector2)e.transform.position - viewCenter));
         return screenEnemies;
     }
-    private bool HuntsOnScreen => Source == null; // pets e Elementais; os clones seguem o herói como antes
 
     private void OnEnable()
     {
@@ -385,14 +382,16 @@ public class PetController : MonoBehaviour
             cloneAttackElapsed += Time.deltaTime;
             if (UltimateCloneRules.ActionTimedOut(cloneAttackElapsed, CloneAttackTimeout, waitingForReturn)) { isAttacking = false; attackCooldown.Start(); }
         }
-        if (isAttacking) return;
-        cloneAttackElapsed = 0f; // golpe em andamento -- não se move nem re-escolhe alvo
+        // Golpe em andamento: não se move nem re-escolhe alvo. Exceção (2026-12-15): lâmina/orbe no ar e o clipe do golpe já
+        // acabou — o clone continua andando atrás do alvo (antes ficava plantado no Idle até o projétil voltar).
+        bool waitingWalk = isAttacking && waitingForReturn && !InActionState();
+        if (isAttacking && !waitingWalk) return;
+        if (!isAttacking) cloneAttackElapsed = 0f;
 
-        // Coleira (2026-12-08): longe demais do herói larga o alvo e volta (1,5×); fora da tela reaparece ao lado dele.
+        // Coleira: fora da tela larga o alvo e volta (1,5×); longe demais reaparece ao lado do herói.
         float distToOwner = Vector2.Distance(transform.position, owner.position);
-        PetLeash leash;
-        if (HuntsOnScreen) { RefreshView(); leash = PetTargetRules.ScreenLeash((Vector2)transform.position - viewCenter, distToOwner); }
-        else leash = PetTargetRules.Leash(distToOwner);
+        RefreshView();
+        PetLeash leash = PetTargetRules.ScreenLeash((Vector2)transform.position - viewCenter, distToOwner);
         float speed = PetTargetRules.Speed(Source != null && ownerHero != null ? ownerHero.CurrentMoveSpeed : moveSpeed, ownerHero != null ? ownerHero.CurrentMoveSpeed : 0f, leash);
         if (leash == PetLeash.Teleport) { TeleportToOwner(); return; }
         if (leash == PetLeash.Return) { currentTarget = null; MoveTowards(owner.position, speed); return; }
@@ -407,8 +406,18 @@ public class PetController : MonoBehaviour
         bool pushed = SeparateFromOtherPets();
 
         // Bate em QUALQUER monstro vivo no alcance (não só no alvo) — "anda mais do que ataca".
-        var inReach = NearestInReach();
-        if (inReach != null)
+        float reach = Reach;
+        var inReach = NearestInReach(reach);
+        if (Source != null && inReach != null)
+        {
+            // Clone: entre um golpe e outro continua indo para o meio da horda (alcance longo não o deixa plantado).
+            float toTarget = currentTarget != null ? Vector2.Distance(transform.position, currentTarget.transform.position) : 0f;
+            bool targetInReach = currentTarget != null && toTarget <= reach;
+            if (!waitingWalk && TryAttack((targetInReach ? currentTarget : inReach).transform)) return;
+            if (toTarget > PetTargetRules.EngageDistance(reach)) MoveTowards(currentTarget.transform.position, speed);
+            else HoldOrSlide(pushed);
+        }
+        else if (inReach != null)
         {
             HoldOrSlide(pushed);
             TryAttack(inReach.transform);
@@ -421,15 +430,16 @@ public class PetController : MonoBehaviour
         else HoldOrSlide(pushed);
     }
 
-    // Monta os candidatos (monstros vivos no raio do DONO) e escolhe o alvo pela PetTargetRules.
+    // No clipe do golpe/Ultimate (início ou fim): não anda.
+    private bool InActionState() => animator != null
+        && (AnimatorStateCheck.IsInState(animator, "Attack") || AnimatorStateCheck.IsInState(animator, "AttackEnd")
+            || AnimatorStateCheck.IsInState(animator, "Ultimate") || AnimatorStateCheck.IsInState(animator, "UltimateEnd"));
+
+    // Monta os candidatos (monstros vivos na tela) e escolhe o alvo pela PetTargetRules.
     private void Retarget()
     {
-        if (HuntsOnScreen) { candidates.Clear(); candidates.AddRange(EnemiesOnScreen()); }
-        else
-        {
-            int count = Physics2D.OverlapCircle(owner.position, chaseRadius, ContactFilter2D.noFilter, overlapBuffer);
-            EnemyController.CollectDistinct(overlapBuffer, count, candidates);
-        }
+        candidates.Clear();
+        candidates.AddRange(EnemiesOnScreen());
         candidateInfo.Clear();
         int current = -1;
         for (int i = 0; i < candidates.Count; i++)
@@ -446,15 +456,18 @@ public class PetController : MonoBehaviour
                 marked = RangerMark.IsMarked(e), // Beastmaster (2026-12-14): a flecha marcou
             });
         }
-        int pick = PetTargetRules.Pick(candidateInfo, transform.position, owner.position, HuntsOnScreen ? PetTargetRules.ScreenChase : chaseRadius, current);
+        int pick = Source != null
+            ? PetTargetRules.PickCrowd(candidateInfo, transform.position, current)
+            : PetTargetRules.Pick(candidateInfo, transform.position, owner.position, PetTargetRules.ScreenChase, current);
         currentTarget = pick >= 0 ? candidates[pick] : null;
     }
 
-    private EnemyController NearestInReach()
+    private float Reach => Source != null && ownerHero != null ? ownerHero.ClonePrimaryRange(Source, transform.localScale.x)
+        : attackRange > 0f ? attackRange : contactRange;
+
+    private EnemyController NearestInReach(float bestDist)
     {
         EnemyController best = null;
-        float bestDist = Source != null && ownerHero != null ? ownerHero.ClonePrimaryRange(Source, transform.localScale.x)
-            : attackRange > 0f ? attackRange : contactRange;
         for (int i = 0; i < candidates.Count; i++)
         {
             var e = candidates[i];
@@ -480,9 +493,11 @@ public class PetController : MonoBehaviour
     // "Parameter 'IsMoving' does not exist" toda chamada — por isso o hasIsMovingParam
     // (cacheado 1x em Awake). Só o Elemental de Sangue (Sprint 30) realmente usa IsMoving pra
     // transicionar entre Idle e Move (mesmo critério do IsMoving do EnemyController/HeroController).
+    private float secondsStill;
     private void SetMoving(bool moving)
     {
-        if (hasIsMovingParam) animator.SetBool("IsMoving", moving);
+        secondsStill = moving ? 0f : secondsStill + Time.deltaTime;
+        if (hasIsMovingParam) animator.SetBool("IsMoving", PetTargetRules.ShowsMoving(secondsStill));
     }
 
     private void MoveTowards(Vector2 destination, float speed)
@@ -505,9 +520,9 @@ public class PetController : MonoBehaviour
         transform.position += (Vector3)(dir * speed * Time.deltaTime);
     }
 
-    private void TryAttack(Transform target)
+    private bool TryAttack(Transform target)
     {
-        if (!attackCooldown.TryConsume()) return;
+        if (!attackCooldown.TryConsume()) return false;
 
         isAttacking = true;
         attackHitFired = false;
@@ -521,6 +536,7 @@ public class PetController : MonoBehaviour
             animator.SetFloat("DirY", facing.y);
             animator.SetTrigger(ult ? "UltimateTrigger" : "AttackTrigger");
         }
+        return true;
     }
 
     // Animation Event -- mesmo instante exato do golpe do Barbarian/Melee comum.
