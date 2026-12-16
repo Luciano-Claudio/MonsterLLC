@@ -27,7 +27,8 @@ public class PaladinHammer : MonoBehaviour
     private float speed;
     private float maxRange;
     private float explosionRadius;
-    private float stunSeconds;       // Judgment: Stun em todo acerto (0 = sem Stun)
+    private bool judgment;           // Judgment: todo acerto empurra e atordoa (Stun no máximo 2x por monstro)
+    private float knockback;
     private CloneSource cloneSource; // nulo = herói; martelo do clone = o clone
     private LayerMask enemyLayerMask;
     private float distanceTraveled;
@@ -48,9 +49,9 @@ public class PaladinHammer : MonoBehaviour
     }
 
     // Ativação do Paladin (2026-12-11): acerto e explosão pelo HeroDamage.Direct (cartas, crítico, resumo, hit stop);
-    // stun > 0 (Judgment) atordoa todo monstro acertado.
+    // judgmentHit empurra na direção do voo e atordoa pouco, até PaladinRules.PrimaryStunMax vezes por monstro.
     public void Launch(Vector2 launchDirection, float damage, LayerMask layerMask, float projectileSpeed, float projectileMaxRange, float projectileExplosionRadius,
-        float stun = 0f)
+        bool judgmentHit = false, float knockbackForce = 0f)
     {
         direction = launchDirection.normalized;
         hitDamage = damage;
@@ -58,7 +59,8 @@ public class PaladinHammer : MonoBehaviour
         speed = projectileSpeed;
         maxRange = projectileMaxRange;
         explosionRadius = projectileExplosionRadius;
-        stunSeconds = stun;
+        judgment = judgmentHit;
+        knockback = knockbackForce;
         if (warmLight != null) warmLight.On = true;
         cloneSource = CloneSource.Current; // Clone: acerto deste martelo é de quem lançou
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
@@ -126,8 +128,12 @@ public class PaladinHammer : MonoBehaviour
     {
         if (enemy == null || enemy.IsDead) return;
         HeroDamage.Direct(enemy, damage, CardAbility.Primary, from: cloneSource);
-        if (stunSeconds > 0f && enemy.TryGetComponent<StatusEffectController>(out var status))
-            status.ApplyStatusEffectAtLeast(StatusEffectType.Stun, stunSeconds);
+        if (!judgment || enemy.IsDead) return;
+        enemy.ApplyKnockback(direction, knockback); // sempre para longe de quem lançou; chefe não é empurrado
+        if (!enemy.TryGetComponent<StatusEffectController>(out var status)) return;
+        if (!PaladinRules.PrimaryCanStun(enemy.PaladinStunsTaken, status.IsEffectActive(StatusEffectType.Stun))) return;
+        status.ApplyStatusEffect(StatusEffectType.Stun, PaladinRules.PrimaryStunSeconds, 0f);
+        if (status.IsEffectActive(StatusEffectType.Stun)) enemy.PaladinStunsTaken++; // imune/limite de chefe não gasta
     }
 
     private void OnDrawGizmosSelected()

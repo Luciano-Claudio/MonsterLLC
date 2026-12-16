@@ -15,11 +15,11 @@ MonoBehaviour:
   id: paladin_judgment_stun
   kind: 1
   title: Heavy Verdict
-  description: +{0}s Stun from your attacks
+  description: +{0} Hammer Throw Knockback
   icon: {fileID: -7008412969330441016, guid: 6201102bd39ef134db075a812f4a8d17, type: 3}
   ability: 1
-  stat: 95
-  valuePerLevel: 0.5
+  stat: 96
+  valuePerLevel: 0.25
   maxLevel: 4
   offerWeight: 1
   baseValue: 0

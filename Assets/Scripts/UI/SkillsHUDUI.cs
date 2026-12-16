@@ -98,7 +98,7 @@ public class SkillsHUDUI : MonoBehaviour
         shiftButton.onClick.AddListener(hero.TryUseSecondaryAbility);
 
         ultimateButton.onClick.RemoveAllListeners();
-        ultimateButton.onClick.AddListener(hero.TryUseUltimate);
+        ultimateButton.onClick.AddListener(hero.TryUseUltimateFromHud);
     }
 
     private void ApplyIcons()

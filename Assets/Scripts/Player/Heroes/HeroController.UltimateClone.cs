@@ -20,6 +20,16 @@ public abstract partial class HeroController
     protected virtual void OnUltimateCloneCast() { }
 
     private CompanionSummoner ultimateSummoner;
+
+    // Clique no ícone da Ultimate no HUD: o mouse está em cima do botão, então não vale como alvo no chão.
+    private bool ultimateFromHudButton;
+    public void TryUseUltimateFromHud()
+    {
+        ultimateFromHudButton = true;
+        try { TryUseUltimate(); }
+        finally { ultimateFromHudButton = false; }
+    }
+
     private readonly Collider2D[] ultCloneHits = new Collider2D[256];
     private readonly List<EnemyController> ultCloneEnemies = new List<EnemyController>(128);
     private readonly List<Vector2> ultClonePositions = new List<Vector2>(128);
@@ -55,11 +65,13 @@ public abstract partial class HeroController
             aim = target != null ? ultClonePositions[nearest] - hero : RawAimDirection;
         }
         else aim = PlayerAimVector();
+        // Guardado agora: o clone só solta o efeito no meio da animação, e o mouse já pode ter saído do lugar.
+        Vector2? aimPoint = auto || aimWithGamepad || ultimateFromHudButton ? (Vector2?)null : hero + aim;
 
         Vector2 spawn = UltimateCloneRules.SpawnPoint(hero, aim, auto, UltimateCloneIsArea, ultClonePositions, UltimateCloneAreaRadius);
         // A mira sai do clone: alvo (auto) ou a direção do clone até o ponto mirado.
         Vector2 cloneAim = target != null ? (Vector2)target.transform.position - spawn : aim;
-        if (!ultimateSummoner.SpawnUltimateClone(spawn, cloneAim, UltimateCloneIsArea ? null : target)) return false;
+        if (!ultimateSummoner.SpawnUltimateClone(spawn, cloneAim, UltimateCloneIsArea ? null : target, aimPoint)) return false;
         OnUltimateCloneCast();
         return true;
     }

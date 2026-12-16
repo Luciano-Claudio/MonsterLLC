@@ -14,7 +14,12 @@ public static class PaladinRules
     public const int ShiftCharges = 1;                 // 🔢
     public const int UltimateCharges = 2;              // 🔢
     public const float BatteryEnergyPercent = 20f;     // 🔢 Shield Battery: bolha quebrou → +20% da energia máxima
-    public const float JudgmentStunSeconds = 1f;       // 🔢 Stun de todo acerto no Judgment
+    // Ataque básico do Judgment (2026-12-15, usuário: Stun de todo acerto estava forte demais): empurra sempre e atordoa
+    // pouco, no máximo 2x por monstro — depois ele fica imune a ESTE Stun (Golpe de Escudo e Ultimate seguem atordoando).
+    public const float PrimaryStunSeconds = 0.5f;      // 🔢 (antes 1 s em todo acerto)
+    public const int PrimaryStunMax = 2;               // 🔢 por monstro
+    public const float PrimaryKnockbackForce = 6f;     // 🔢 golpe do Barbarian = 4, Golpe de Escudo = 12
+    public const int SkyHammerAutoCount = 10;          // 🔢 Auto: mais que isso na tela = solta o Martelo do Céu
 
     // true = Divine Aegis, false = Judgment, null = outra spec (não muda nada).
     public static bool? AegisFor(string specId) => specId == AegisId ? true : specId == JudgmentId ? false : (bool?)null;
@@ -53,5 +58,16 @@ public static class PaladinRules
     // Espadas da Ultimate: nunca ímpar — 2, 4, 8.
     public static int BladeCount(int cardLevel) => cardLevel <= 0 ? 2 : cardLevel == 1 ? 4 : 8;
 
-    public static float JudgmentStun(float cardSeconds) => JudgmentStunSeconds + Mathf.Max(0f, cardSeconds);
+    // Já atordoado não gasta: o golpe e a explosão do mesmo martelo (ou vários martelos juntos) contam como 1.
+    public static bool PrimaryCanStun(int stunsTaken, bool alreadyStunned) => !alreadyStunned && stunsTaken < PrimaryStunMax;
+
+    // cardFactor = 1 + carta Heavy Verdict.
+    public static float PrimaryKnockback(float cardFactor) => PrimaryKnockbackForce * Mathf.Max(0f, cardFactor);
+
+    // Ultimate no automático: chefe na tela, ou mais de 10 monstros na tela.
+    public static bool WantsSkyHammer(int onScreen, bool bossOnScreen) => bossOnScreen || onScreen > SkyHammerAutoCount;
+
+    // Onde o martelo cai: ponto do mouse (Ultimate manual) > chefe > maior horda > frente do clone.
+    public static Vector2 SkyHammerTarget(Vector2? playerPoint, Vector2? boss, Vector2? crowd, Vector2 front) =>
+        playerPoint ?? boss ?? crowd ?? front;
 }

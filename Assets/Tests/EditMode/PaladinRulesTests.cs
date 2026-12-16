@@ -18,5 +18,30 @@ public class PaladinRulesTests
     [Test] public void Bubble_never_empty() { Assert.AreEqual(25f, PaladinRules.BubbleHealth(1f, 500f, 0), 1e-4f); }
     [Test] public void Hammers() { Assert.AreEqual(1, PaladinRules.HammerCount(0f, 0)); Assert.AreEqual(16, PaladinRules.HammerCount(10f, 5)); }
     [Test] public void Blades() { Assert.AreEqual(2, PaladinRules.BladeCount(0)); Assert.AreEqual(4, PaladinRules.BladeCount(1)); Assert.AreEqual(8, PaladinRules.BladeCount(2)); Assert.AreEqual(8, PaladinRules.BladeCount(5)); }
-    [Test] public void Stun() { Assert.AreEqual(1f, PaladinRules.JudgmentStun(0f)); Assert.AreEqual(3f, PaladinRules.JudgmentStun(2f)); }
+    // 2026-12-15 (usuário): o ataque básico do Judgment empurra sempre e atordoa 0,5 s, no máximo 2x por monstro.
+    [Test] public void Primary_stun_is_short() { Assert.AreEqual(0.5f, PaladinRules.PrimaryStunSeconds, 1e-4f); }
+    [Test] public void Primary_stun_twice_then_immune()
+    {
+        Assert.IsTrue(PaladinRules.PrimaryCanStun(0, false));
+        Assert.IsTrue(PaladinRules.PrimaryCanStun(1, false));
+        Assert.IsFalse(PaladinRules.PrimaryCanStun(2, false));
+    }
+    // Golpe + explosão do mesmo martelo (ou vários martelos juntos) não gastam os 2 de uma vez.
+    [Test] public void Primary_stun_not_spent_while_stunned() { Assert.IsFalse(PaladinRules.PrimaryCanStun(0, true)); }
+    [Test] public void Primary_knockback_grows_with_card() { Assert.AreEqual(6f, PaladinRules.PrimaryKnockback(1f), 1e-4f); Assert.AreEqual(12f, PaladinRules.PrimaryKnockback(2f), 1e-4f); }
+    [Test] public void Auto_sky_hammer_boss_or_more_than_ten()
+    {
+        Assert.IsTrue(PaladinRules.WantsSkyHammer(1, true));
+        Assert.IsFalse(PaladinRules.WantsSkyHammer(10, false));
+        Assert.IsTrue(PaladinRules.WantsSkyHammer(11, false));
+    }
+    // Ultimate manual: ponto do mouse ganha de chefe e horda; sem ponto, chefe > horda > frente do clone.
+    [Test] public void Sky_hammer_target_order()
+    {
+        Vector2 mouse = new Vector2(9f, 9f), boss = new Vector2(1f, 0f), crowd = new Vector2(2f, 0f), front = new Vector2(3f, 0f);
+        Assert.AreEqual(mouse, PaladinRules.SkyHammerTarget(mouse, boss, crowd, front));
+        Assert.AreEqual(boss, PaladinRules.SkyHammerTarget(null, boss, crowd, front));
+        Assert.AreEqual(crowd, PaladinRules.SkyHammerTarget(null, null, crowd, front));
+        Assert.AreEqual(front, PaladinRules.SkyHammerTarget(null, null, null, front));
+    }
 }

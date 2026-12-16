@@ -25,6 +25,7 @@ public abstract partial class HeroController
         public int SurroundCount;     // monstros cercando (Teleporte)
         public Vector2 SurroundCenter;
         public bool BossNear;
+        public bool BossOnScreen;    // chefe/mini-chefe em qualquer ponto da tela
     }
 
     protected AutoPlayScan autoScan;
@@ -126,7 +127,11 @@ public abstract partial class HeroController
             if (d <= ultSqr) s.UltCount++;
             if (d <= closeSqr) s.CloseCount++;
             if (d <= surroundSqr) { s.SurroundCount++; surroundSum += p; }
-            if (d <= bossSqr && (e.IsBoss || e.IsMiniBoss)) s.BossNear = true;
+            if (e.IsBoss || e.IsMiniBoss)
+            {
+                s.BossOnScreen = true;
+                if (d <= bossSqr) s.BossNear = true;
+            }
         }
         if (s.SurroundCount > 0) s.SurroundCenter = surroundSum / s.SurroundCount;
         // Alvo da mira (seguido frame a frame): o mais perto, ou quem o herói preferir (Bombardier = grupo).

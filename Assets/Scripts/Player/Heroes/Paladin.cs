@@ -182,11 +182,11 @@ public class Paladin : HeroController, ICloneHero
     }
 
     // Ativação (2026-12-11): quantidade = 1 + cartas "+1 Martelo" + loja "Martelos"; velocidade/área pelas cartas;
-    // Judgment atordoa em todo acerto.
+    // Judgment empurra em todo acerto e atordoa pouco (até 2x por monstro, ver PaladinHammer.Hit).
     private int HammerCount => PaladinRules.HammerCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.PaladinHammerLevel);
     private float HammerSpeed => hammerSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
     private float HammerRadius => hammerExplosionRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
-    private float AttackStun => isAegis ? 0f : PaladinRules.JudgmentStun(Cards.Sum(CardAbility.Primary, CardStat.StunDuration));
+    private float HammerKnockback => PaladinRules.PrimaryKnockback(Cards.GetOwn(CardAbility.Primary, CardStat.Knockback));
 
     private void LaunchHammers(Vector2 origin, Vector2 aim, int count)
     {
@@ -202,7 +202,7 @@ public class Paladin : HeroController, ICloneHero
         // Dano cheio por martelo, sem dividir reserva — mesmo critério dos 8 projéteis da
         // Ultimate do Barbarian (mais martelos = mais dano total, não o mesmo dano mais fraco).
         if (obj.TryGetComponent<PaladinHammer>(out var hammer))
-            hammer.Launch(dir, EffectsBaseDamage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, AttackStun);
+            hammer.Launch(dir, EffectsBaseDamage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, !isAegis, HammerKnockback);
     }
 
     // Leque de ângulos a partir da direção da mira. 1 = só 0° (reto). A partir de 2, abre em
@@ -282,7 +282,7 @@ public class Paladin : HeroController, ICloneHero
             orbitingBlades.Activate(ultimateDuration * Cards.GetOwn(CardAbility.Ultimate, CardStat.UltimateDuration),
                 stats.damage * ultimateDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Ultimate, CardStat.Damage),
                 PaladinRules.BladeCount(Cards.Level(CardAbility.Ultimate, CardStat.ProjectileCount)), // 2 → 4 → 8, nunca ímpar
-                orbitSpeedDegreesPerSecond * Cards.GetOwn(CardAbility.Ultimate, CardStat.OrbitSpeed), AttackStun);
+                orbitSpeedDegreesPerSecond * Cards.GetOwn(CardAbility.Ultimate, CardStat.OrbitSpeed)); // espadas são só do Aegis
     }
 
     // Animation Event, no fim do clipe de pose da Ultimate.
@@ -407,6 +407,10 @@ public class Paladin : HeroController, ICloneHero
 
     // ===================== Auto Play + clone (ativação 2026-12-11) =====================
     protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(hammerMaxRange + HammerRadius); // explosão no fim do voo
+    // Judgment (2026-12-15, usuário): o martelo pega a tela toda, então vale chefe OU mais de 10 monstros na tela. A regra
+    // geral (6 colados no herói) quase nunca batia, porque o próprio Paladin segura a horda longe.
+    protected override bool AutoPlayWantsUltimate() =>
+        isAegis ? base.AutoPlayWantsUltimate() : PaladinRules.WantsSkyHammer(AutoScanCount, autoScan.BossOnScreen);
     // Golpe automático (2026-12-11): conta quem o golpe ACERTARIA (as 4 áreas do escudo, alcance real ~4,5) em vez do
     // raio de 2 do "cercado" — assim ele espera o grupo entrar no alcance. Recontado só 10x/s (ScanInterval).
     protected override bool AutoPlayWantsShift()
@@ -450,7 +454,7 @@ public class Paladin : HeroController, ICloneHero
 
     public void CloneUltimate(CloneSource s, PetController clone, EnemyController target)
     {
-        if (!isAegis && clone.IsUltimateClone) { DropSkyHammer(clone); return; }
+        if (!isAegis && clone.IsUltimateClone) { DropSkyHammer(clone, s != null ? s.AimPoint : null); return; }
         Vector2 origin = clone.transform.position;
         for (int i = 0; i < CloneUltimateHammers; i++) LaunchHammer(origin, RotateDegrees(Vector2.up, i * 360f / CloneUltimateHammers));
     }
@@ -459,8 +463,9 @@ public class Paladin : HeroController, ICloneHero
     private readonly List<Vector2> skyBosses = new();
     private readonly List<Vector2> skyCrowd = new();
 
-    // Alvo: chefe vivo na tela mais perto do herói > ponto com mais monstros na tela > frente do clone.
-    private void DropSkyHammer(PetController clone)
+    // Alvo: onde o jogador clicou (Ultimate manual) > chefe vivo na tela mais perto do herói > ponto com mais monstros na
+    // tela > frente do clone.
+    private void DropSkyHammer(PetController clone, Vector2? playerPoint)
     {
         Vector2 hero = transform.position;
         skyBosses.Clear();
@@ -472,14 +477,12 @@ public class Paladin : HeroController, ICloneHero
             skyCrowd.Add(e.transform.position);
         }
         float radius = PaladinRules.SkyHammerRadius * Cards.Get(CardAbility.Ultimate, CardStat.Area);
-        Vector2 at;
         int boss = PaladinRules.PickBoss(skyBosses, hero);
-        if (boss >= 0) at = skyBosses[boss];
-        else
-        {
-            int crowd = AutoPlayRules.BestClusterIndex(skyCrowd, hero, SkyHammerSearchDistance, radius);
-            at = crowd >= 0 ? skyCrowd[crowd] : (Vector2)clone.transform.position + RawAimDirection.normalized * 3f;
-        }
+        int crowd = AutoPlayRules.BestClusterIndex(skyCrowd, hero, SkyHammerSearchDistance, radius);
+        Vector2 at = PaladinRules.SkyHammerTarget(playerPoint,
+            boss >= 0 ? skyBosses[boss] : (Vector2?)null,
+            crowd >= 0 ? skyCrowd[crowd] : (Vector2?)null,
+            (Vector2)clone.transform.position + RawAimDirection.normalized * 3f);
         float damage = stats.damage * PaladinRules.SkyHammerDamageMultiplier * UltimateDamageMultiplier * CentralDamageMultiplier
             * Cards.Get(CardAbility.Ultimate, CardStat.Damage);
         PaladinSkyHammer.Drop(skyHammerPrefab, at, damage, radius, PaladinRules.SkyHammerStun, enemyLayerMask);

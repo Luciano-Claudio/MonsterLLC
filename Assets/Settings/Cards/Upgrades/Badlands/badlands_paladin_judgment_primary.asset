@@ -19,8 +19,8 @@ MonoBehaviour:
 
     -40% Hammer Throw cooldown
 
-    +1s
-    Stun from your attacks'
+    +50%
+    Hammer Throw knockback'
   icon: {fileID: -7008412969330441016, guid: 6201102bd39ef134db075a812f4a8d17, type: 3}
   ability: 1
   stat: 0
@@ -43,6 +43,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 1
-    stat: 95
-    value: 1
+    stat: 96
+    value: 0.5
   exclusiveMap: Badlands

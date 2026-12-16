@@ -10,6 +10,7 @@ public sealed class CloneSource
 {
     public object Body;              // PetController do clone (Core não conhece o tipo)
     public Func<bool> IsAlive;       // nulo = morto
+    public Vector2? AimPoint;        // Ultimate manual com mouse: ponto do mundo clicado (nulo = automático/controle)
     public bool Feral;               // Druid: forma em que o clone nasceu
     public float Energy;
     public float EnergyMax;

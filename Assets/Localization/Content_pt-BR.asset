@@ -2274,8 +2274,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: "Seus ataques atordoam os inimigos. Sua Ultimate derruba um martelo
-      do c\xE9u."
+    m_Localized: "Seus martelos empurram e atordoam os inimigos. Sua Ultimate derruba
+      um martelo do c\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2317,7 +2317,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: Arremessa um martelo que explode no impacto. Todo acerto atordoa.
+    m_Localized: "Arremessa um martelo que explode no impacto. Todo acerto empurra
+      os inimigos e os atordoa por pouco tempo, at\xE9 2 vezes por inimigo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349766
@@ -2326,8 +2327,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: "Um clone solta um martelo gigante do c\xE9u no chefe ou na maior
-      horda. Ele puxa todos os inimigos da tela para o centro e depois esmaga e atordoa."
+    m_Localized: "Um clone solta um martelo gigante do c\xE9u onde voc\xEA mirar.
+      No autom\xE1tico, ele cai no chefe ou na maior horda. Ele puxa todos os inimigos
+      da tela para o centro e depois esmaga e atordoa."
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069846
@@ -2447,7 +2449,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069849
-    m_Localized: +{0}s de Atordoamento dos seus ataques
+    m_Localized: "+{0} de Empurr\xE3o do Arremesso de Martelo"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2488,12 +2490,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875526
-    m_Localized: '+50% de dano do Arremesso de Martelo
-
-      -40% de cooldown do
-      Arremesso de Martelo
-
-      +1s de atordoamento dos seus ataques'
+    m_Localized: "+50% de dano do Arremesso de Martelo\n-40% de cooldown do Arremesso
+      de Martelo\n+50% de empurr\xE3o do Arremesso de Martelo"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875527

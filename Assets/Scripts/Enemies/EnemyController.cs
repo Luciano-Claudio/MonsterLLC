@@ -1574,6 +1574,9 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     private Vector2 knockbackVelocity;
     private const float KnockbackDecay = 8f; // 🔢 GDD placeholder — quão rápido o empurrão perde força
 
+    // Judgment (Paladin): quantas vezes o ataque básico já atordoou este monstro (PaladinRules.PrimaryStunMax).
+    [System.NonSerialized] public int PaladinStunsTaken;
+
     public void ApplyKnockback(Vector2 direction, float force)
     {
         if (isBoss || isDead) return; // o golpe que mata aplica o knockback depois do dano

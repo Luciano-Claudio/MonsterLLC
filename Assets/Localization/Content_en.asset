@@ -2402,8 +2402,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: Your attacks stun enemies. Your Ultimate drops a hammer from the
-      sky.
+    m_Localized: Your hammers knock enemies back and stun them. Your Ultimate drops
+      a hammer from the sky.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2411,7 +2411,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: Throws a hammer that explodes on impact. Every hit stuns.
+    m_Localized: Throws a hammer that explodes on impact. Every hit knocks enemies
+      back and briefly stuns them, up to 2 times per enemy.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
@@ -2428,9 +2429,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: A clone drops a giant hammer from the sky on the boss or the biggest
-      horde. It pulls every enemy on screen to the center, then crushes and stuns
-      them.
+    m_Localized: A clone drops a giant hammer from the sky where you aim. On auto,
+      it falls on the boss or the biggest horde. It pulls every enemy on screen to
+      the center, then crushes and stuns them.
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2478,8 +2479,8 @@ MonoBehaviour:
 
       -40% Hammer Throw cooldown
 
-      +1s
-      Stun from your attacks'
+      +50%
+      Hammer Throw knockback'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875527
@@ -2606,7 +2607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069849
-    m_Localized: +{0}s Stun from your attacks
+    m_Localized: +{0} Hammer Throw Knockback
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069850

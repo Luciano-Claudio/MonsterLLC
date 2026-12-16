@@ -979,13 +979,13 @@ Content;skill.paladin_divine_aegis.1.desc;Bashes all around with the shield: pus
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Espadas Giratórias;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";"Invoca espadas que giram em volta de você, acertando todo inimigo que tocam. Dá 2 cargas de escudo.";
 Content;spec.paladin_judgment.name;Judgment;Julgamento;
-Content;spec.paladin_judgment.desc;Your attacks stun enemies. Your Ultimate drops a hammer from the sky.;Seus ataques atordoam os inimigos. Sua Ultimate derruba um martelo do céu.;
+Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Ultimate drops a hammer from the sky.;Seus martelos empurram e atordoam os inimigos. Sua Ultimate derruba um martelo do céu.;
 Content;skill.paladin_judgment.0.name;Hammer Throw;Arremesso de Martelo;
-Content;skill.paladin_judgment.0.desc;Throws a hammer that explodes on impact. Every hit stuns.;Arremessa um martelo que explode no impacto. Todo acerto atordoa.;
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Arremessa um martelo que explode no impacto. Todo acerto empurra os inimigos e os atordoa por pouco tempo, até 2 vezes por inimigo.";
 Content;skill.paladin_judgment.1.name;Shield Bash;Golpe de Escudo;
 Content;skill.paladin_judgment.1.desc;Bashes all around with the shield: pushes enemies back and stuns them. Immune to damage during the bash.;Golpeia em volta com o escudo: empurra os inimigos e os atordoa. Fica imune a dano durante o golpe.;
 Content;skill.paladin_judgment.2.name;Sky Hammer;Martelo do Céu;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";Um clone solta um martelo gigante do céu no chefe ou na maior horda. Ele puxa todos os inimigos da tela para o centro e depois esmaga e atordoa.;
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim. On auto, it falls on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";"Um clone solta um martelo gigante do céu onde você mirar. No automático, ele cai no chefe ou na maior horda. Ele puxa todos os inimigos da tela para o centro e depois esmaga e atordoa.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Martelo das Badlands;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1005,9 +1005,9 @@ Content;card.badlands_paladin_aegis_ultimate.desc;"+50% Orbiting Blades damage
 Content;card.badlands_paladin_judgment_primary.title;Badlands Verdict;Veredito das Badlands;
 Content;card.badlands_paladin_judgment_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
-+1s Stun from your attacks";"+50% de dano do Arremesso de Martelo
++50% Hammer Throw knockback";"+50% de dano do Arremesso de Martelo
 -40% de cooldown do Arremesso de Martelo
-+1s de atordoamento dos seus ataques";
++50% de empurrão do Arremesso de Martelo";
 Content;card.badlands_paladin_judgment_shift.title;Badlands Rebuke;Repreensão das Badlands;
 Content;card.badlands_paladin_judgment_shift.desc;"-40% Shield Bash cooldown
 +1s Shield Bash stun";"-40% de cooldown do Golpe de Escudo
@@ -1043,7 +1043,7 @@ Content;card.paladin_hammer_speed.desc;+{0} Hammer Speed;+{0} de Velocidade do M
 Content;card.paladin_hammers.title;Hammer Storm;Chuva de Martelos;
 Content;card.paladin_hammers.desc;+{0} Hammer;+{0} Martelo;
 Content;card.paladin_judgment_stun.title;Heavy Verdict;Veredito Pesado;
-Content;card.paladin_judgment_stun.desc;+{0}s Stun from your attacks;+{0}s de Atordoamento dos seus ataques;
+Content;card.paladin_judgment_stun.desc;+{0} Hammer Throw Knockback;+{0} de Empurrão do Arremesso de Martelo;
 Content;card.paladin_ult_cost_aegis.title;Aegis Hymn;Hino da Égide;
 Content;card.paladin_ult_cost_aegis.desc;-{0} Ultimate Energy Cost;-{0} de Custo de Energia da Ultimate;
 Content;card.paladin_ult_cost_judgment.title;Verdict Hymn;Hino do Veredito;
