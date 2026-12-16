@@ -173,36 +173,79 @@ public class Gunslinger : HeroController, ICloneHero
         if (lockOn != null) bullet.LockOn(lockOn);
     }
 
-    // Uma repetição da rajada do primário: Deadeye = 1 bala que atravessa; Hellfire = leque de 5 balinhas (1,5x no total).
-    private void FirePrimaryVolley(Vector2 origin, Vector2 aim, CloneSource from = null)
+    // Rajada do Deadeye (2026-12-15): o que já foi disparado em cada monstro neste ataque. A bala demora a chegar; sem
+    // essa conta, os tiros seguintes iam todos no monstro que a 1ª bala já ia matar.
+    private sealed class Burst
     {
-        float damage = AbilityDamage(CardAbility.Primary);
-        MuzzleFx(origin, aim, isDeadeye ? SoundId.GunslingerShot : SoundId.GunslingerFan);
-        if (isDeadeye)
+        public int Shots;
+        public EnemyController Target;
+        public readonly Dictionary<EnemyController, float> HealthLeft = new(); // vida no 1º tiro − dano já disparado
+        public void Clear() { Shots = 0; Target = null; HealthLeft.Clear(); }
+    }
+    private readonly Burst heroBurst = new(), cloneBurst = new();
+    private readonly List<bool> assistDoomed = new();
+
+    // 1º tiro: mira assistida (onde o jogador/Auto Play aponta). Seguintes: GunslingerRules.NextBurstTarget.
+    private EnemyController BurstTarget(Burst burst, Vector2 origin, Vector2 aim, float damage)
+    {
+        EnemyController target;
+        if (burst.Shots == 0) target = AimAssistTarget(origin, aim);
+        else
         {
-            // Mira assistida: monstro no cone da mira → bala travada nele (nunca erra). Sem monstro → reta, com o desvio da rajada.
-            var target = AimAssistTarget(origin, aim);
-            Vector2 dir = target != null ? ((Vector2)target.transform.position - origin).normalized
-                : shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
-            FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from, lockOn: target);
-            return;
+            CollectAssistEnemies(origin);
+            assistDoomed.Clear();
+            foreach (var e in assistEnemies) assistDoomed.Add(burst.HealthLeft.TryGetValue(e, out float left) && left <= 0f);
+            int pick = GunslingerRules.NextBurstTarget(origin, assistPositions, assistDoomed, assistEnemies.IndexOf(burst.Target), BulletRange);
+            target = pick >= 0 ? assistEnemies[pick] : null;
         }
-        FireFan(origin, aim, GunslingerRules.PelletDamage(damage), CardAbility.Primary, from);
+        burst.Shots++;
+        burst.Target = target;
+        if (target != null)
+            burst.HealthLeft[target] = (burst.HealthLeft.TryGetValue(target, out float now) ? now : target.stats.health) - damage;
+        return target;
     }
 
-    private static readonly Collider2D[] AssistHits = new Collider2D[128];
+    // Uma repetição da rajada do primário: Deadeye = 1 bala que atravessa; Hellfire = leque de 5 balinhas (1,5x no total).
+    // false = a rajada já matou todos no alcance: não sai tiro no vazio.
+    private bool FirePrimaryVolley(Vector2 origin, Vector2 aim, CloneSource from = null)
+    {
+        float damage = AbilityDamage(CardAbility.Primary);
+        if (isDeadeye)
+        {
+            // Com alvo → bala travada nele (nunca erra). Sem ninguém desde o 1º tiro → reta, com o desvio da rajada.
+            var burst = from == null ? heroBurst : cloneBurst;
+            var target = BurstTarget(burst, origin, aim, damage);
+            if (target == null && burst.HealthLeft.Count > 0) return false;
+            Vector2 dir = target != null ? ((Vector2)target.transform.position - origin).normalized
+                : shotsRequiredThisAction > 1 && from == null ? RotateDegrees(aim, RandomShotDeviation()) : aim;
+            MuzzleFx(origin, dir, SoundId.GunslingerShot);
+            if (from == null) SetGunAimDirection(dir);
+            FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from, lockOn: target);
+            return true;
+        }
+        MuzzleFx(origin, aim, SoundId.GunslingerFan);
+        FireFan(origin, aim, GunslingerRules.PelletDamage(damage), CardAbility.Primary, from);
+        return true;
+    }
+
+    private static readonly Collider2D[] AssistHits = new Collider2D[512];
     private readonly List<EnemyController> assistEnemies = new();
     private readonly List<Vector2> assistPositions = new();
-    private EnemyController AimAssistTarget(Vector2 origin, Vector2 aim)
+    // Monstros vivos no alcance da bala → assistEnemies/assistPositions.
+    private void CollectAssistEnemies(Vector2 origin)
     {
-        float range = BulletRange;
         var filter = new ContactFilter2D { useTriggers = true, useLayerMask = true, layerMask = enemyLayerMask };
-        int n = Physics2D.OverlapCircle(origin, range, filter, AssistHits);
+        int n = Physics2D.OverlapCircle(origin, BulletRange, filter, AssistHits);
         assistEnemies.Clear(); assistPositions.Clear();
         EnemyController.CollectDistinct(AssistHits, n, assistEnemies);
         for (int i = assistEnemies.Count - 1; i >= 0; i--) if (assistEnemies[i] == null || assistEnemies[i].IsDead) assistEnemies.RemoveAt(i);
         foreach (var e in assistEnemies) assistPositions.Add(e.transform.position);
-        int pick = GunslingerRules.AimAssistTarget(origin, aim, assistPositions, range, GunslingerRules.AimAssistHalfAngle);
+    }
+
+    private EnemyController AimAssistTarget(Vector2 origin, Vector2 aim)
+    {
+        CollectAssistEnemies(origin);
+        int pick = GunslingerRules.AimAssistTarget(origin, aim, assistPositions, BulletRange, GunslingerRules.AimAssistHalfAngle);
         return pick >= 0 ? assistEnemies[pick] : null;
     }
 
@@ -276,6 +319,7 @@ public class Gunslinger : HeroController, ICloneHero
         shotsFiredThisAction = 0;
         shotsRequiredThisAction = PrimaryVolleys; // +1 projétil = +1 bala (Deadeye) / +1 leque inteiro (Hellfire)
         lastShotFireFrame = -1;
+        heroBurst.Clear();
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
 
         SetGunAimDirection(RawAimDirection);
@@ -413,8 +457,8 @@ public class Gunslinger : HeroController, ICloneHero
         switch (activeAction)
         {
             case ActiveAction.Primary:
-                FirePrimaryVolley(transform.position, RawAimDirection);
-                shotsFiredThisAction++;
+                if (FirePrimaryVolley(transform.position, RawAimDirection)) shotsFiredThisAction++;
+                else shotsFiredThisAction = shotsRequiredThisAction; // ninguém vivo no alcance: encerra a rajada
                 if (shotsFiredThisAction >= shotsRequiredThisAction) AnimatorTrigger("AttackEndTrigger");
                 break;
 
@@ -477,7 +521,8 @@ public class Gunslinger : HeroController, ICloneHero
         if (target == null) return;
         Vector2 origin = clone.transform.position;
         Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
-        for (int i = 0; i < PrimaryVolleys; i++) FirePrimaryVolley(origin, aim, s);
+        cloneBurst.Clear();
+        for (int i = 0; i < PrimaryVolleys; i++) if (!FirePrimaryVolley(origin, aim, s)) break;
     }
 
     // A Ultimate inteira sai do clone: os tiros em sequência (como a do herói), da posição em que ele está.

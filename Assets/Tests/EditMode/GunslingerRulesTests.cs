@@ -34,4 +34,27 @@ public class GunslingerRulesTests
         Assert.AreEqual(1, GunslingerRules.BestLineTarget(Vector2.zero, e, 10f, 0.5f));
         Assert.AreEqual(-1, GunslingerRules.BestLineTarget(Vector2.zero, new List<Vector2> { new(20, 0) }, 10f, 0.5f));
     }
+
+    // 2026-12-15 (usuário): com várias balas, o Tiro Certeiro não atira todas na mesma direção — só insiste no monstro
+    // que sobrevive; senão procura o vivo mais perto, em qualquer direção.
+    private static int Next(int current, bool[] doomed, params Vector2[] enemies) =>
+        GunslingerRules.NextBurstTarget(Vector2.zero, enemies, doomed, current, 10f);
+
+    [Test]
+    public void Rajada_insiste_no_monstro_que_sobrevive() =>
+        Assert.AreEqual(1, Next(1, new[] { false, false }, new Vector2(-1, 0), new Vector2(5, 0)));
+
+    [Test]
+    public void Rajada_troca_para_o_mais_perto_mesmo_atras_quando_o_alvo_morre()
+    {
+        Assert.AreEqual(1, Next(-1, new[] { false, false }, new Vector2(5, 0), new Vector2(-2, 0)));
+        Assert.AreEqual(2, Next(0, new[] { true, false, false }, new Vector2(1, 0), new Vector2(5, 0), new Vector2(-2, 0)));
+    }
+
+    [Test]
+    public void Rajada_sem_outro_vivo_atira_no_condenado_e_fora_do_alcance_em_ninguem()
+    {
+        Assert.AreEqual(0, Next(0, new[] { true }, new Vector2(3, 0)));
+        Assert.AreEqual(-1, Next(-1, new[] { false }, new Vector2(11, 0)));
+    }
 }

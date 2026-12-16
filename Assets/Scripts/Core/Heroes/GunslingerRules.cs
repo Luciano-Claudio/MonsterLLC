@@ -67,6 +67,24 @@ public static class GunslingerRules
         return best;
     }
 
+    // Rajada do Deadeye, do 2º tiro em diante: insiste no alvo atual enquanto ele não estiver condenado (as balas já
+    // disparadas bastam para matá-lo); senão, o não condenado mais perto, em qualquer direção; só sobrando condenados,
+    // atira neles. −1 = ninguém no alcance.
+    public static int NextBurstTarget(Vector2 origin, IReadOnlyList<Vector2> enemies, IReadOnlyList<bool> doomed, int current, float range)
+    {
+        if (current >= 0 && !doomed[current]) return current;
+        int best = -1, bestDoomed = -1;
+        float bestDist = float.MaxValue, bestDoomedDist = float.MaxValue, rangeSqr = range * range;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            float dist = (enemies[i] - origin).sqrMagnitude;
+            if (dist > rangeSqr) continue;
+            if (doomed[i]) { if (dist < bestDoomedDist) { bestDoomedDist = dist; bestDoomed = i; } }
+            else if (dist < bestDist) { bestDist = dist; best = i; }
+        }
+        return best >= 0 ? best : bestDoomed;
+    }
+
     // Auto Play do Deadeye: o inimigo cuja linha herói→inimigo tem mais inimigos perto dela (aproveita a perfuração).
     public static int BestLineTarget(Vector2 hero, IReadOnlyList<Vector2> enemies, float range, float width)
     {
