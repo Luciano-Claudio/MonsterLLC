@@ -100,7 +100,7 @@ public class DotCardEffects : MonoBehaviour
 // Utilidades das cartas: explosão em área (dano não-direto) e vizinhos de um ponto.
 public static class CardEffectsUtil
 {
-    private static readonly Collider2D[] buffer = new Collider2D[128];
+    private static readonly Collider2D[] buffer = new Collider2D[512]; // 2 colliders por monstro; raio do Abismo cresce com o herói
     private static readonly List<EnemyController> targets = new();
 
     public static void Explode(Vector2 center, float radius, float damage, EnemyController exclude = null)

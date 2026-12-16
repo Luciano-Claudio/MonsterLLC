@@ -234,7 +234,7 @@ public class HeroStateCardEffects : MonoBehaviour
         if (radius <= 0f) { CardRunState.AbyssTimer = 0f; return; }
         CardRunState.AbyssTimer += dt;
         if (CardRunState.AbyssTimer < AbyssRules.Interval(abyssLevel)) return;
-        if (AbyssPullAt(hero.transform.position, radius)) CardRunState.AbyssTimer = 0f;
+        if (AbyssPullAt(hero.transform.position, radius, Mathf.Abs(hero.transform.localScale.x))) CardRunState.AbyssTimer = 0f;
     }
 
     // Ultimate Automática: a cada X s a Ultimate sai de graça. Se não puder sair agora (golpe, Alce, preso...),
@@ -249,12 +249,14 @@ public class HeroStateCardEffects : MonoBehaviour
     }
 
     // Puxão do Abismo em volta de `center` (herói ou clone). false = ninguém no raio (espera).
-    public static bool AbyssPullAt(Vector2 center, float radius)
+    // Raio e onda crescem com o tamanho do corpo (usuário, 2026-12-15): cartas de tamanho, Avatar, loja, urso.
+    public static bool AbyssPullAt(Vector2 center, float radius, float bodyScale)
     {
-        CardEffectsUtil.Nearby(center, radius, null, abyssTargets);
+        CardEffectsUtil.Nearby(center, radius * bodyScale, null, abyssTargets);
         if (abyssTargets.Count == 0) return false;
         PullAround(center, abyssTargets);
-        CardVfx.Play(RunSettings.Current != null ? RunSettings.Current.vfxShockwave : null, center);
+        var wave = CardVfx.Play(RunSettings.Current != null ? RunSettings.Current.vfxShockwave : null, center);
+        if (wave != null) wave.transform.localScale *= bodyScale; // a fila volta à escala do prefab a cada uso
         Sfx.Play(SoundId.CardBuffOn); // som provisório
         return true;
     }
