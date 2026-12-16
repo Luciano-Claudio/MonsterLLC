@@ -93,6 +93,21 @@ public static class RogueRules
     public const int GiantBombBaseShards = 6;          // 🔢
     public static int GiantBombShards(float cardSum) => GiantBombBaseShards + Mathf.RoundToInt(Mathf.Max(0f, cardSum));
 
+    // Destino do Ricochete na bomba: o monstro mais perto FORA da explosão (até `range` além da borda); sem ninguém lá, o
+    // mais longe dentro dela (para o salto aparecer). -1 = ninguém.
+    public static int BombRicochetIndex(IReadOnlyList<float> distances, float blastRadius, float range)
+    {
+        int outside = -1, inside = -1;
+        for (int i = 0; i < distances.Count; i++)
+        {
+            float d = distances[i];
+            if (d > blastRadius + range) continue;
+            if (d > blastRadius) { if (outside < 0 || d < distances[outside]) outside = i; }
+            else if (inside < 0 || d > distances[inside]) inside = i;
+        }
+        return outside >= 0 ? outside : inside;
+    }
+
     public static void RingAngles(int count, List<float> results)
     {
         results.Clear();

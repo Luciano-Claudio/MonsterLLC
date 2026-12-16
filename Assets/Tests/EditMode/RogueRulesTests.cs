@@ -63,6 +63,15 @@ public class RogueRulesTests
         Assert.AreEqual(16, RogueRules.BoomerangCount(10f, 5));
     }
 
+    // Destino do Ricochete (2026-12-15): a bomba pula para fora da própria explosão; antes explodia no mesmo lugar.
+    [Test]
+    public void Bomb_ricochet_leaves_the_blast()
+    {
+        Assert.AreEqual(2, RogueRules.BombRicochetIndex(new[] { 1f, 6f, 4f, 2f }, 3f, 4f)); // o mais perto FORA
+        Assert.AreEqual(1, RogueRules.BombRicochetIndex(new[] { 1f, 2.5f, 9f }, 3f, 4f));   // ninguém fora no alcance: o mais longe dentro
+        Assert.AreEqual(-1, RogueRules.BombRicochetIndex(new[] { 9f }, 3f, 4f));
+    }
+
     [Test]
     public void Blade_hits_once_per_leg()
     {

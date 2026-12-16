@@ -220,8 +220,17 @@ public class RogueBomb : MonoBehaviour
             }
             if (ProjectileCards.Ricochet)
             {
-                var next = ProjectileCards.RicochetTarget(transform.position, hit);
-                if (next != null) SpawnChild(((Vector2)(next.transform.position - transform.position)).normalized, t.ricochetDamagePercent, hit, 1f);
+                // Salto por cima dos outros até um monstro fora desta explosão (2026-12-15: mirando no mais perto, a filha
+                // explodia na hora, em cima da primeira, e a carta parecia não funcionar).
+                CardEffectsUtil.Nearby(transform.position, explosionRadius + t.ricochetRange, hit, ricochetTargets);
+                ricochetDistances.Clear();
+                foreach (var e in ricochetTargets) ricochetDistances.Add(Vector2.Distance(e.transform.position, transform.position));
+                int pick = RogueRules.BombRicochetIndex(ricochetDistances, explosionRadius, t.ricochetRange);
+                if (pick >= 0)
+                {
+                    var child = SpawnChild(((Vector2)(ricochetTargets[pick].transform.position - transform.position)).normalized, t.ricochetDamagePercent, hit, 1f);
+                    if (child != null) child.FlyOverTo(Mathf.Max(RogueRules.AutoBombMinDistance, ricochetDistances[pick]));
+                }
             }
         }
         if (shatterPercent > 0f)
@@ -229,13 +238,16 @@ public class RogueBomb : MonoBehaviour
                 SpawnChild(ProjectileCards.Rotate(direction, angle), shatterPercent, hit, UltimateCardRules.ShardScale);
     }
 
-    private void SpawnChild(Vector2 dir, float percent, EnemyController source, float scale, float distanceOverride = -1f)
+    private readonly List<EnemyController> ricochetTargets = new();
+    private readonly List<float> ricochetDistances = new();
+
+    private RogueBomb SpawnChild(Vector2 dir, float percent, EnemyController source, float scale, float distanceOverride = -1f)
     {
-        if (SourcePrefab == null) return;
+        if (SourcePrefab == null) return null;
         var obj = Instantiate(SourcePrefab, transform.position, Quaternion.identity, transform.parent);
         obj.transform.localScale = transform.localScale * scale;
         var child = obj.GetComponent<RogueBomb>();
-        if (child == null) return;
+        if (child == null) return null;
         child.SourcePrefab = SourcePrefab;
         child.isChild = true;
         child.ignoreTarget = source;
@@ -246,6 +258,7 @@ public class RogueBomb : MonoBehaviour
         child.Launch(dir, damage * percent, enemyLayerMask, speed, distance, explosionRadius * scale, ability, volley);
         child.cloneSource = cloneSource; // filha da bomba do clone continua sendo do clone
         if (cards) { child.speed = speed; child.defaultMaxDistance = distance; }
+        return child;
     }
 
     // Animation Event, no último frame do clipe de explosão (só chamado se um Animator

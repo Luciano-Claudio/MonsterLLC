@@ -289,7 +289,9 @@ public class Rogue : HeroController, ICloneHero
     private static float PrimaryBombAreaFactor => Cards.Get(CardAbility.Primary, CardStat.Area);
     private float GiantBombDamage => UltimateBaseDamage * RogueRules.GiantBombDamageMultiplier;
     private static float GiantBombAreaFactor => Cards.Get(CardAbility.Ultimate, CardStat.Area);
-    private float GiantBombRadius => bombExplosionRadius * GiantBombAreaFactor * RogueRules.GiantBombSize; // no mundo
+    // Núcleo Gravitacional também vale na bomba gigante (2026-12-15): bomba, explosão e bombinhas do anel crescem juntas.
+    private static float GiantBombSizeNow => RogueRules.GiantBombSize * ProjectileCards.SizeFactor;
+    private float GiantBombRadius => bombExplosionRadius * GiantBombAreaFactor * GiantBombSizeNow; // no mundo
     private static int GiantBombShardsNow => RogueRules.GiantBombShards(Cards.Sum(CardAbility.None, CardStat.GiantBombShards));
 
     // Primário do Bombardeiro: leque como os martelos do Paladin, sem teto (cartas de projétil + loja).
@@ -316,8 +318,8 @@ public class Rogue : HeroController, ICloneHero
         if (bombPrefab == null) return;
         if (aim.sqrMagnitude < 0.0001f) aim = Vector2.down;
         Sfx.Play(SoundId.RogueBombThrow); // provisório
-        var bomb = SpawnBomb(origin, aim, GiantBombDamage, GiantBombRadius / RogueRules.GiantBombSize, CardAbility.Ultimate, null,
-            RogueRules.GiantBombSize, bombSpeed, bombMaxDistance);
+        var bomb = SpawnBomb(origin, aim, GiantBombDamage, GiantBombRadius / GiantBombSizeNow, CardAbility.Ultimate, null,
+            GiantBombSizeNow, bombSpeed, bombMaxDistance);
         if (bomb == null) return;
         bomb.SetRing(GiantBombShardsNow, RogueRules.GiantShardDamageShare, 1f / RogueRules.GiantBombSize, RogueRules.GiantShardDistance);
         if (detonateDistance > 0f) bomb.FlyOverTo(detonateDistance);
