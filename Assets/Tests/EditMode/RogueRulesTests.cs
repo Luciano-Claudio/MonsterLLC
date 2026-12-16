@@ -56,12 +56,11 @@ public class RogueRulesTests
 
     // Rework 2026-12-14: Dançarino de Lâminas (bumerangue + shurikens) e Bombardeiro 100% bombas.
     [Test]
-    public void Boomerang_count_and_size()
+    public void Boomerang_count_from_cards_and_shop()
     {
-        Assert.AreEqual(1, RogueRules.BoomerangCount(0f));
-        Assert.AreEqual(3, RogueRules.BoomerangCount(2f));
-        Assert.AreEqual(1f, RogueRules.BoomerangSizeFactor(0), 1e-5f);
-        Assert.AreEqual(1.5f, RogueRules.BoomerangSizeFactor(5), 1e-5f);
+        Assert.AreEqual(1, RogueRules.BoomerangCount(0f, 0));
+        Assert.AreEqual(3, RogueRules.BoomerangCount(2f, 0));
+        Assert.AreEqual(16, RogueRules.BoomerangCount(10f, 5));
     }
 
     [Test]

@@ -53,9 +53,10 @@ public static class RogueRules
     public const float BoomerangHitMultiplier = 1f;  // 🔢 cada golpe (ida e volta) = 100% do primário
     public const float BoomerangCatchRadius = 0.5f;  // chegou no dono = pegou
 
-    // Loja "Explosivos": +10% de tamanho do bumerangue por nível.
-    public static float BoomerangSizeFactor(int explosivesLevel) => 1f + 0.1f * Mathf.Max(0, explosivesLevel);
-    public static int BoomerangCount(float cardProjectiles) => 1 + Mathf.RoundToInt(Mathf.Max(0f, cardProjectiles));
+    // 1 + cartas "+1 Bumerangue" + loja "Explosivos" (2026-12-15, usuário: mais bumerangues em vez de tamanho, como os
+    // martelos do Paladin; o leque abre de 15° em 15° — FanAngles).
+    public static int BoomerangCount(float cardProjectiles, int shopLevel) =>
+        1 + Mathf.RoundToInt(Mathf.Max(0f, cardProjectiles)) + Mathf.Max(0, shopLevel);
 
     public enum BladeLeg { Out, Back }
     // Cada monstro leva no máximo 1 golpe na ida e 1 na volta.

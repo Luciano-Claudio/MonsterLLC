@@ -19,8 +19,7 @@ MonoBehaviour:
 
     -40% Boomerang cooldown
 
-    +30% Boomerang
-    size'
+    +2 Boomerangs'
   icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
   ability: 1
   stat: 0
@@ -43,6 +42,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 1
-    stat: 1
-    value: 0.3
+    stat: 12
+    value: 2
   exclusiveMap: Badlands

@@ -158,9 +158,9 @@ public class Rogue : HeroController, ICloneHero
 
     // Números do bumerangue (herói e clone).
     private float BoomerangDamage => EffectsBaseDamage * RogueRules.BoomerangHitMultiplier;
-    private static float BoomerangSize => RogueRules.BoomerangSizeFactor(PermanentBonuses.RogueExplosivesLevel) * Cards.Get(CardAbility.Primary, CardStat.Area);
+    private static float BoomerangSize => Cards.Get(CardAbility.Primary, CardStat.Area);
     private static float BoomerangRangeNow => RogueRules.BoomerangRange * Cards.Get(CardAbility.Primary, CardStat.BoomerangRange);
-    private static int BoomerangCountNow => RogueRules.BoomerangCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount));
+    private static int BoomerangCountNow => RogueRules.BoomerangCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.RogueExplosivesLevel);
 
     // Bumerangues em leque (cartas de projétil), voltando para `owner` (herói ou clone). false = nenhum saiu.
     private bool LaunchBoomerangs(Transform owner, Vector2 origin, Vector2 aim, System.Action onAllBack)
