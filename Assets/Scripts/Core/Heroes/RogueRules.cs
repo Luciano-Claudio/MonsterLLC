@@ -48,7 +48,7 @@ public static class RogueRules
     // ===== Rework 2026-12-14 (docs/superpowers/specs/2026-12-14-rogue-rework-especializacoes-design.md) =====
     // Dançarino de Lâminas (id rogue_bloodletter): bumerangue no primário, shurikens teleguiadas (pelo clone) na Ultimate.
     public const float BoomerangRange = 8f;          // 🔢
-    public const float BoomerangSpeed = 10f;         // 🔢
+    public const float BoomerangSpeed = 15f;         // 🔢 era 10 (2026-12-15, usuário)
     public const float BoomerangLifetime = 4f;       // 🔢 rede de segurança
     public const float BoomerangHitMultiplier = 1f;  // 🔢 cada golpe (ida e volta) = 100% do primário
     public const float BoomerangCatchRadius = 0.5f;  // chegou no dono = pegou
