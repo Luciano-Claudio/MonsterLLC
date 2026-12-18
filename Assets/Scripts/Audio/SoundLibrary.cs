@@ -20,6 +20,8 @@ public class SoundEntry
     public bool important;
     [Tooltip("Começa o clipe a partir deste segundo (pula silêncio do início do arquivo; ex.: swish do arco).")]
     public float startOffset;
+    [Tooltip("Corta o som depois deste tanto de segundos, com fade curto (0 = toca o arquivo inteiro). Ex.: tiros do Gunslinger.")]
+    public float maxDuration;
 }
 
 [CreateAssetMenu(fileName = "SoundLibrary", menuName = "MonsterLLC/Sound Library")]

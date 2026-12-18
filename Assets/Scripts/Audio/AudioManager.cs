@@ -13,6 +13,8 @@ public class AudioManager : MonoBehaviour
     private float[] busyUntil;    // relógio em que a fonte fica livre (duração do clipe / tom)
     private float[] startedAt;
     private bool[] voiceImportant;
+    private bool[] voiceCut;      // som com maxDuration: some com fade no busyUntil
+    private float[] voiceVolume;
 
     // Evals: relógio controlável (sem Play, Time.unscaledTime não anda). null = tempo real.
     public System.Func<float> Clock;
@@ -58,6 +60,8 @@ public class AudioManager : MonoBehaviour
         busyUntil = new float[SfxVoices];
         startedAt = new float[SfxVoices];
         voiceImportant = new bool[SfxVoices];
+        voiceCut = new bool[SfxVoices];
+        voiceVolume = new float[SfxVoices];
         for (int i = 0; i < SfxVoices; i++) busyUntil[i] = float.NegativeInfinity;
         for (int i = 0; i < SfxVoices; i++)
         {
@@ -83,6 +87,20 @@ public class AudioManager : MonoBehaviour
         }
         if (GetComponent<MusicDirector>() == null) gameObject.AddComponent<MusicDirector>().Init(lib);
         if (GetComponent<SoundHooks>() == null) gameObject.AddComponent<SoundHooks>();
+    }
+
+    // maxDuration: fade curto até o corte e para a fonte (o resto do arquivo nunca toca).
+    private void Update()
+    {
+        if (voices == null) return;
+        float now = Now;
+        for (int i = 0; i < voices.Length; i++)
+        {
+            if (!voiceCut[i]) continue;
+            float remaining = busyUntil[i] - now;
+            if (remaining <= 0f) { voices[i].Stop(); voiceCut[i] = false; continue; }
+            voices[i].volume = voiceVolume[i] * SfxCutRules.FadeMultiplier(remaining);
+        }
     }
 
     public int PlayingCount(SoundId id)
@@ -195,7 +213,9 @@ public class AudioManager : MonoBehaviour
         src.volume = e.volume * category * AudioVolumeSettings.Get(VolumeChannel.Sfx); // slider SFX da aba Sound
         src.pitch = pitch * (1f + Random.Range(-e.pitchJitter, e.pitchJitter));
         float offset = Mathf.Clamp(e.startOffset, 0f, Mathf.Max(0f, clip.length - 0.05f)); // pula silêncio inicial
-        busyUntil[slot] = now + (clip.length - offset) / Mathf.Max(0.1f, src.pitch);
+        busyUntil[slot] = now + SfxCutRules.Duration(clip.length, offset, e.maxDuration, src.pitch);
+        voiceCut[slot] = e.maxDuration > 0f;
+        voiceVolume[slot] = src.volume;
         src.Stop();
         src.time = offset;
         src.Play();
