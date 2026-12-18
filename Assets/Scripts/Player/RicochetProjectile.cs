@@ -31,6 +31,13 @@ public class RicochetProjectile : MonoBehaviour
 
     public int HitsDone { get; private set; }
 
+    // Efeitos (2026-12-18, usuário): rastro + brilho no impacto, no padrão da flecha/fireball/lâmina do Rogue.
+    // Escudo (Shift) = dourado com clarão de luz; espada = aço, sem luz (a Tempestade solta muitas de uma vez — WebGL).
+    private static readonly Color ShieldGold = new(1f, 0.85f, 0.4f, 0.9f);
+    private static readonly Color SwordSteel = new(0.8f, 0.85f, 0.95f, 0.75f);
+    private PixelTrail trail;
+    private bool IsShield => ability == CardAbility.Shift;
+
     // home nulo = não volta (some no último acerto). stun 0 = sem Stun.
     public void Launch(Transform home, EnemyController first, Vector2 fallbackPoint, int hits, float damage, float stun,
         float speed, CardAbility ability, System.Action onDone)
@@ -45,6 +52,7 @@ public class RicochetProjectile : MonoBehaviour
         this.ability = ability;
         this.onDone = onDone;
         source = CloneSource.Current; // clone da carta: o acerto conta para ele
+        trail = IsShield ? new PixelTrail(ShieldGold, 0.02f, 0.25f, 0f, 2) : new PixelTrail(SwordSteel, 0.03f, 0.15f, 0f);
     }
 
     // 1º alvo entre os monstros da tela: o mais alinhado com a mira (sem mira, o mais perto). Nulo = ninguém.
@@ -66,6 +74,7 @@ public class RicochetProjectile : MonoBehaviour
         float dt = Time.deltaTime;
         life += dt;
         if (life >= MaxLife) { Finish(); return; }
+        trail?.Tick(transform.position, dt);
 
         if (!returning)
         {
@@ -102,11 +111,22 @@ public class RicochetProjectile : MonoBehaviour
     {
         struck.Add(enemy);
         HitsDone++;
+        ImpactFx(enemy != null ? (Vector2)enemy.transform.position : (Vector2)transform.position);
         if (ability == CardAbility.Shift) Sfx.Play(SoundId.PaladinShieldBash); // som provisório (a espada não toca: muitas no ar)
         HeroDamage.Direct(enemy, damage, ability, from: source);
         if (stun <= 0f || enemy == null || enemy.IsDead) return;
         var status = enemy.GetComponent<StatusEffectController>();
         if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, stun, 0f);
+    }
+
+    private void ImpactFx(Vector2 at)
+    {
+        if (IsShield)
+        {
+            LightFlashPool.Flash(at, ShieldGold, 1.5f, 0.6f, 0.25f);
+            PixelBurstPool.Burst(at, 12, Vector2.up, 360f, 4f, 0f, 0.3f, ShieldGold, front: true, sizePx: 2);
+        }
+        else PixelBurstPool.Burst(at, 6, Vector2.up, 360f, 3.5f, 0f, 0.2f, SwordSteel, front: true);
     }
 
     // Monstro vivo mais perto ainda não atingido, em qualquer lugar da tela.
