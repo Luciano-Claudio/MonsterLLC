@@ -29,4 +29,18 @@ public class BarbarianSpecRulesTests
         Assert.IsFalse(AutoPlayRules.BarbarianBladesWantsFury(4, false));
         Assert.IsTrue(AutoPlayRules.BarbarianBladesWantsFury(0, true));
     }
+
+    // Tempestade de Espadas (Ultimate do Lâminas, 2026-12-18): leque de 5 espadas teleguiadas, 3 acertos cada;
+    // Thunder Storm = +espadas; Espada Ricocheteante e Força Bárbara = +acertos.
+    [Test] public void Storm_swords_start_at_five()
+    {
+        Assert.AreEqual(5, BarbarianSpecRules.StormSwords(0f));
+        Assert.AreEqual(8, BarbarianSpecRules.StormSwords(3f));
+    }
+
+    [Test] public void Storm_hits_start_at_three()
+    {
+        Assert.AreEqual(3, BarbarianSpecRules.StormHits(0f, 0));
+        Assert.AreEqual(6, BarbarianSpecRules.StormHits(2f, 1));
+    }
 }

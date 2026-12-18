@@ -36,4 +36,12 @@ public static class BarbarianSpecRules
     public const float SwordFallbackDistance = 6f; // 🔢 tela vazia: voa até aqui na mira e some
     public static int SwordHits(float cardSum, int shopLevel) => SwordBaseHits + Mathf.Max(0, Mathf.RoundToInt(cardSum)) + Mathf.Max(0, shopLevel);
     public static float SwordSpeed(bool fury) => SwordBaseSpeed * (fury ? FurySwordSpeed : 1f);
+
+    // Tempestade de Espadas (Ultimate do Lâminas, 2026-12-18, usuário): o clone arremessa um leque de espadas teleguiadas
+    // (as mesmas do primário) e as espadas flutuantes se lançam junto e depois voltam. Thunder Storm = +espadas;
+    // Espada Ricocheteante e Força Bárbara = +acertos em cada.
+    public const int StormBaseSwords = 5; // 🔢
+    public const int StormBaseHits = 3;   // 🔢
+    public static int StormSwords(float ultCardSum) => StormBaseSwords + Mathf.Max(0, Mathf.RoundToInt(ultCardSum));
+    public static int StormHits(float ricochetCardSum, int shopLevel) => StormBaseHits + Mathf.Max(0, Mathf.RoundToInt(ricochetCardSum)) + Mathf.Max(0, shopLevel);
 }

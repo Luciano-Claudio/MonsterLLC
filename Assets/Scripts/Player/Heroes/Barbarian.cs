@@ -527,6 +527,42 @@ public class Barbarian : HeroController, ICloneHero
         sword.Launch(null, first, fallback, SwordHitsNow, PrimaryHitDamage(), 0f,
             BarbarianSpecRules.SwordSpeed(secondaryAbilityRemaining > 0f), CardAbility.Primary, null);
     }
+    // Tempestade de Espadas (Ultimate do Lâminas, 2026-12-18): leque de espadas em volta de quem lança, cada uma teleguiada
+    // a um monstro da tela, com o dano da Ultimate em cada acerto; as espadas flutuantes se lançam junto e voltam.
+    // Avatar da Destruição (5º uso) dobra dano e espadas; Fúria Repetida solta um 2º leque.
+    private void SwordStorm(Vector2 origin, bool self)
+    {
+        if (swordProjectilePrefab == null) return;
+        float damage = UltimateBladeDamage();
+        bool doubled = self && ultimateEveryFifthUseDoubled && ultimateUseCount % 5 == 0;
+        if (doubled) damage *= 2f;
+        int n = StormSwordsNow;
+        LaunchStormFan(origin, damage, doubled ? n * 2 : n);
+        if (ultimateRepeatVolleyChance > 0f && Random.value < ultimateRepeatVolleyChance / 100f) LaunchStormFan(origin, damage, n);
+        var summoner = GetComponent<CompanionSummoner>();
+        if (summoner != null) summoner.LaunchBlades(swordProjectilePrefab, StormHitsNow, damage, BarbarianSpecRules.SwordSpeed(secondaryAbilityRemaining > 0f), StormSwordScale);
+    }
+
+    private void LaunchStormFan(Vector2 origin, float damage, int count)
+    {
+        int hits = StormHitsNow;
+        float speed = BarbarianSpecRules.SwordSpeed(secondaryAbilityRemaining > 0f);
+        for (int i = 0; i < count; i++)
+        {
+            float a = i * Mathf.PI * 2f / count;
+            var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+            var obj = Instantiate(swordProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+            obj.transform.localScale *= StormSwordScale;
+            if (!obj.TryGetComponent<RicochetProjectile>(out var sword)) { Destroy(obj); continue; }
+            sword.Launch(null, RicochetProjectile.PickFirst(origin, dir), origin + dir * BarbarianSpecRules.SwordFallbackDistance,
+                hits, damage, 0f, speed, CardAbility.Ultimate, null);
+        }
+    }
+
+    private int StormSwordsNow => BarbarianSpecRules.StormSwords(Cards.Sum(CardAbility.Ultimate, CardStat.ProjectileCount));
+    private int StormHitsNow => BarbarianSpecRules.StormHits(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.SizeLevel);
+    private static float StormSwordScale => HeroController.Cards.Get(CardAbility.Ultimate, CardStat.Area); // Giant Blades
+
     private int SwordHitsNow => BarbarianSpecRules.SwordHits(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.SizeLevel);
 
     // Arma Desperta (carta 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
@@ -633,6 +669,7 @@ public class Barbarian : HeroController, ICloneHero
     private void FireUltimateFrom(Vector2 origin)
     {
         bool self = CloneSource.Current == null;
+        if (blades) { SwordStorm(origin, self); return; }
         if (ultimateProjectilePrefab == null) return;
 
         // Catálogo de cartas: crítico por acerto de lâmina, no HeroDamage.Direct.
@@ -884,7 +921,7 @@ public class Barbarian : HeroController, ICloneHero
         else if (slot == 2)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(UltimateBladeDamage())));
-            lines.Add(new SkillStatLine(UiStrings.SkillCount, UltimateBladeCount().ToString()));
+            lines.Add(new SkillStatLine(UiStrings.SkillCount, (blades ? StormSwordsNow : UltimateBladeCount()).ToString()));
         }
         base.DescribeSkill(slot, lines);
     }

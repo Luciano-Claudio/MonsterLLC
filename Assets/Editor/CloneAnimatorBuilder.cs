@@ -124,6 +124,24 @@ public static class CloneAnimatorBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // Barbarian Lâminas Despertas (2026-12-18): o clone arremessa a espada no golpe e na ult (Tempestade de Espadas) — os
+    // dois com o throw_* do Barbarian_Blades (override); idle/walk do herói. Prefab copiado do Clone_Barbarian.
+    [MenuItem("Tools/Cards/Build Barbarian Blades Clone")]
+    public static void BuildBarbarianBlades()
+    {
+        var ctrl = Build(Load("Assets/Animation/Heros/Barbarian/Throw/Barbarian_Blades.overrideController"), "Clone_BarbarianBlades", "idle_", "walk_",
+            "throw_", "AnimationAttackHitEvent", "throw_", "AnimationAttackHitEvent");
+        const string src = "Assets/Prefabs/Heros/Clones/Clone_Barbarian.prefab", dst = "Assets/Prefabs/Heros/Clones/Clone_BarbarianBlades.prefab";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(dst) == null) AssetDatabase.CopyAsset(src, dst);
+        var clone = PrefabUtility.LoadPrefabContents(dst);
+        clone.name = "Clone_BarbarianBlades";
+        var anim = clone.GetComponentInChildren<Animator>();
+        if (anim != null) anim.runtimeAnimatorController = ctrl;
+        PrefabUtility.SaveAsPrefabAsset(clone, dst);
+        PrefabUtility.UnloadPrefabContents(clone);
+        AssetDatabase.SaveAssets();
+    }
+
     private static RuntimeAnimatorController Load(string path) => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(path);
 
     public static AnimatorController Build(RuntimeAnimatorController hero, string outName, string idlePrefix, string walkPrefix, string attackPrefix, string hitEvent,

@@ -10,7 +10,7 @@ public class CompanionSummoner : MonoBehaviour
     [SerializeField] private GameObject weaponPrefab; // Arma Desperta (só no Barbarian)
     [Tooltip("Clone (carta, todos): cópia translúcida do herói. No Druid, esta é a forma humana (Floresta).")]
     [SerializeField] private GameObject clonePrefab;
-    [Tooltip("Druid: clone da forma de urso (Feral). Rogue: clone do Bombardier.")]
+    [Tooltip("Druid: clone da forma de urso (Feral). Rogue: clone do Bombardier. Barbarian: clone das Lâminas (arremesso).")]
     [SerializeField] private GameObject clonePrefabFeral;
     [SerializeField] private float spawnDistance = 1.2f; // 🔢 distância do herói onde a arma aparece
 
@@ -20,6 +20,39 @@ public class CompanionSummoner : MonoBehaviour
     private float cloneTimer;
 
     private void Awake() => hero = GetComponent<HeroController>();
+
+    // Tempestade de Espadas (Barbarian Lâminas, 2026-12-18): cada espada flutuante some e vira uma espada arremessada que
+    // ricocheteia e volta para ela; reaparece quando a arremessada acaba (ou some por morte/troca de spec).
+    private readonly Dictionary<PetController, RicochetProjectile> launched = new();
+    public void LaunchBlades(GameObject prefab, int hits, float damage, float speed, float scale)
+    {
+        foreach (var w in weapons)
+        {
+            if (w == null || launched.ContainsKey(w)) continue;
+            Vector2 from = w.transform.position;
+            var obj = Instantiate(prefab, from, Quaternion.identity, HeroController.HerosContainer);
+            obj.transform.localScale *= scale;
+            if (!obj.TryGetComponent<RicochetProjectile>(out var sword)) { Destroy(obj); continue; }
+            sword.Launch(w.transform, RicochetProjectile.PickFirst(from, w.Facing), from + w.Facing * BarbarianSpecRules.SwordFallbackDistance,
+                hits, damage, 0f, speed, CardAbility.Ultimate, null);
+            SetVisible(w, false);
+            launched[w] = sword;
+        }
+    }
+
+    private readonly List<PetController> landed = new();
+    private void UpdateLaunched()
+    {
+        if (launched.Count == 0) return;
+        landed.Clear();
+        foreach (var kv in launched) if (kv.Value == null) landed.Add(kv.Key);
+        foreach (var w in landed) { launched.Remove(w); if (w != null) SetVisible(w, true); }
+    }
+
+    private static void SetVisible(PetController w, bool on)
+    {
+        foreach (var sr in w.GetComponentsInChildren<SpriteRenderer>(true)) sr.enabled = on;
+    }
 
     private void Update()
     {
@@ -36,6 +69,7 @@ public class CompanionSummoner : MonoBehaviour
             if (extra != null) { extra.HitLanded -= OnCompanionHit; extra.Disappear(); }
         }
         TuneBlades();
+        UpdateLaunched();
         UpdateClone();
     }
 
@@ -67,7 +101,7 @@ public class CompanionSummoner : MonoBehaviour
         cloneTimer += Time.deltaTime;
         if (cloneTimer < cooldown) return;
         // Segunda variante: Druid urso (Feral) ou Rogue Bombardier — CloneSource.Feral guarda qual nasceu.
-        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact)) && clonePrefabFeral != null;
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact) || (hero is Barbarian bb && bb.IsBlades)) && clonePrefabFeral != null;
         var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return;
         cloneTimer = 0f;
@@ -84,7 +118,7 @@ public class CompanionSummoner : MonoBehaviour
     public bool SpawnUltimateClone(Vector2 position, Vector2 aim, EnemyController target, Vector2? aimPoint = null)
     {
         if (hero == null) return false;
-        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact)) && clonePrefabFeral != null;
+        bool feral = ((hero is Druid druid && druid.IsFeral) || (hero is Rogue rogue && rogue.IsBombardier) || (hero is Ranger ranger && ranger.IsBeastmaster) || (hero is Mage mage && mage.IsPhoenixPact) || (hero is Barbarian bb && bb.IsBlades)) && clonePrefabFeral != null;
         var prefab = feral ? clonePrefabFeral : clonePrefab;
         if (prefab == null) return false;
         var obj = Instantiate(prefab, position, Quaternion.identity, HeroController.HerosContainer);
