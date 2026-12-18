@@ -10,7 +10,8 @@ public class HeroLevelRulesTests
     [Test] public void Level_2_costs_5() => Assert.AreEqual(5, HeroLevelRules.XpToNext(2));
     [Test] public void Levels_3_and_4_cost_10() { Assert.AreEqual(10, HeroLevelRules.XpToNext(3)); Assert.AreEqual(10, HeroLevelRules.XpToNext(4)); }
     [Test] public void From_level_5_costs_5_times_level_minus_2() { Assert.AreEqual(15, HeroLevelRules.XpToNext(5)); Assert.AreEqual(210, HeroLevelRules.XpToNext(44)); }
-    [Test] public void Steep_tail_from_45_is_unchanged() => Assert.AreEqual(260, HeroLevelRules.XpToNext(45));
+    // 2026-12-18 (usuário): cauda mais suave — do 45 ao 60 é +8% por nível (era +12%).
+    [Test] public void Tail_from_45_grows_8_percent() { Assert.AreEqual(230, HeroLevelRules.XpToNext(45)); Assert.AreEqual(530, HeroLevelRules.XpToNext(55)); }
 
     // Pedido do usuário (2026-11-25): só múltiplos de 5, e cada nível mais caro que o anterior.
     [Test]
@@ -27,21 +28,21 @@ public class HeroLevelRulesTests
         }
     }
     [Test] public void Level_40_costs_190() => Assert.AreEqual(190, HeroLevelRules.XpToNext(40));
-    [Test] public void Level_59_costs_1495() => Assert.AreEqual(1495, HeroLevelRules.XpToNext(59));
-    // 2026-12-10 (usuário): sem nível máximo. Do 60 em diante, cada nível custa +30% do anterior
-    // (arredondado PRA CIMA no múltiplo de 5): 1495 × 1,3 = 1943,5 -> 1945; 1945 × 1,3 = 2528,5 -> 2530.
-    [Test] public void Level_60_costs_30_percent_more_than_59() => Assert.AreEqual(1945, HeroLevelRules.XpToNext(60));
-    [Test] public void Level_61_costs_30_percent_more_than_60() => Assert.AreEqual(2530, HeroLevelRules.XpToNext(61));
+    [Test] public void Level_59_costs_730() => Assert.AreEqual(730, HeroLevelRules.XpToNext(59));
+    // 2026-12-10 (usuário): sem nível máximo. 2026-12-18: do 60 em diante, cada nível custa +15% do anterior
+    // (era +30%; arredondado PRA CIMA no múltiplo de 5): 730 × 1,15 = 839,5 -> 840; 840 × 1,15 = 966 -> 970.
+    [Test] public void Level_60_costs_15_percent_more_than_59() => Assert.AreEqual(840, HeroLevelRules.XpToNext(60));
+    [Test] public void Level_61_costs_15_percent_more_than_60() => Assert.AreEqual(970, HeroLevelRules.XpToNext(61));
 
     [Test]
-    public void Past_60_every_cost_is_a_multiple_of_5_and_about_30_percent_more()
+    public void Past_60_every_cost_is_a_multiple_of_5_and_about_15_percent_more()
     {
         for (int l = 60; l < 90; l++)
         {
             long prev = HeroLevelRules.XpToNext(l - 1), xp = HeroLevelRules.XpToNext(l);
             Assert.AreEqual(0, xp % 5, "nível " + l);
-            Assert.GreaterOrEqual(xp, prev * 1.3, "nível " + l);
-            Assert.Less(xp, prev * 1.3 + 5, "nível " + l);
+            Assert.GreaterOrEqual(xp, prev * 1.15, "nível " + l);
+            Assert.Less(xp, prev * 1.15 + 5, "nível " + l);
         }
     }
 
@@ -57,7 +58,7 @@ public class HeroLevelRulesTests
             to60 += HeroLevelRules.XpToNext(l);
         }
         Assert.AreEqual(3530, to40);
-        Assert.AreEqual(15340, to60);
+        Assert.AreEqual(11115, to60);
     }
 
     [Test]
@@ -82,7 +83,7 @@ public class HeroLevelRulesTests
     [Test]
     public void Level_60_keeps_leveling()
     {
-        var r = HeroLevelRules.AddXp(60, 0, 1945 + 2530 + 7);
+        var r = HeroLevelRules.AddXp(60, 0, 840 + 970 + 7);
         Assert.AreEqual(62, r.level);
         Assert.AreEqual(7, r.xpIntoLevel);
         Assert.AreEqual(2, r.levelsGained);

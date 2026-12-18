@@ -6,14 +6,14 @@ using UnityEngine;
 // e o meio da run travava). Só múltiplos de 5, nunca fica mais barato.
 // - 1→2 e 2→3 custam 5; 3→4 e 4→5 custam 10.
 // - Do 5→6 ao 44→45: 5 × (nível − 2) (15, 20, 25 ... 210).
-// - Do 45 em diante, a cauda íngreme antiga (+12% por nível) sem mudança.
-// - Total até o 40: 3.530 XP; até o 60: 15.340.
-// - 2026-12-10 (usuário): SEM nível máximo. Do 60 em diante cada nível custa +30% do anterior,
-//   arredondado pra cima no múltiplo de 5 (60→61 = 1.945, 61→62 = 2.530, ...).
+// - Do 45 ao 60: +8% por nível (2026-12-18, usuário: era +12%, "meio-termo" — 55→56 foi de 910 pra 530).
+// - Total até o 40: 3.530 XP; até o 60: 11.115 (era 15.340).
+// - 2026-12-10 (usuário): SEM nível máximo. Do 60 em diante cada nível custa +15% do anterior
+//   (2026-12-18: era +30%), arredondado pra cima no múltiplo de 5 (60→61 = 840, 61→62 = 970, ...).
 public static class HeroLevelRules
 {
-    public const int TableEndLevel = 60; // a partir daqui vale o +30% 🔢
-    public const long GrowthPercentPastTable = 130; // 🔢 (+30%)
+    public const int TableEndLevel = 60; // a partir daqui vale o +15% 🔢
+    public const long GrowthPercentPastTable = 115; // 🔢 (+15%)
     private const long Cap = long.MaxValue / 1000; // nunca estoura (nível absurdo fica "impossível")
 
     // XP pra subir DO nível (índice + 1) pro seguinte. 59 valores (1→2 até 59→60). Editável. 🔢
@@ -23,8 +23,8 @@ public static class HeroLevelRules
         45, 50, 55, 60, 65, 70, 75, 80, 85, 90, // 11-20
         95, 100, 105, 110, 115, 120, 125, 130, 135, 140, // 21-30
         145, 150, 155, 160, 165, 170, 175, 180, 185, 190, // 31-40
-        195, 200, 205, 210, 260, 295, 335, 380, 430, 490, // 41-50
-        555, 630, 710, 805, 910, 1030, 1165, 1320, 1495, // 51-59
+        195, 200, 205, 210, 230, 250, 270, 295, 320, 350, // 41-50
+        380, 415, 450, 490, 530, 575, 625, 675, 730, // 51-59
     };
 
     public static long XpToNext(int level)
@@ -34,7 +34,7 @@ public static class HeroLevelRules
         long xp = XpTable[XpTable.Length - 1];
         for (int l = TableEndLevel; l <= level && xp < Cap; l++)
         {
-            long next = (xp * GrowthPercentPastTable + 499) / 500 * 5; // conta inteira: × 1,3 pra cima no múltiplo de 5
+            long next = (xp * GrowthPercentPastTable + 499) / 500 * 5; // conta inteira: × 1,15 pra cima no múltiplo de 5
             xp = next >= Cap ? Cap : next;
         }
         return xp;
