@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9490538a56e19f40a8503e2ca01f8ba, type: 3}
+  m_Name: perm_signature
+  m_EditorClassIdentifier: Core::PermanentUpgradeDefinition
+  id: perm_signature
+  buttonName: Size_Button
+  title: Legendary Weapon
+  description: "Strengthens every hero's weapon, per level: Ranger +1 arrow \xB7
+    Mage +10% flame area \xB7 Barbarian: Awakened Blades +1 sword ricochet, Earthquake
+    +5% size \xB7 Druid: Verdant Grace +1 vine, Primal Fury +5% bear size \xB7 Rogue:
+    Bombardier +1 bomb, Blade Dancer +1 boomerang \xB7 Cleric +1 Holy Bolt \xB7 Paladin
+    +1 Hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin +1 blade
+    \xB7 Blood Mage +1 blood bolt."
+  icon: {fileID: 659214453, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
+  stat: 25
+  maxLevel: 5
+  valuePerLevel: 1
+  prices: 960000002c01000084030000dc050000b80b0000

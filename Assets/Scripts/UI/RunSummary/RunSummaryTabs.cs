@@ -199,17 +199,13 @@ public static class RunSummaryTabs
         var catalog = PermanentUpgradeCatalog.Load();
         string heroKey = ctx.run != null ? ctx.run.hero : null;
         if (catalog != null && heroKey != null)
-            foreach (var h in catalog.heroes)
+            foreach (var u in catalog.Shop) // loja geral (2026-12-18): os upgrades da conta
             {
-                if (h == null || h.heroKey != heroKey) continue;
-                foreach (var u in h.upgrades)
-                {
-                    int level = u != null ? PermanentShop.EffectiveLevel(u.id) : 0;
-                    if (level <= 0) continue;
-                    var row = RunSummaryEntry.Row(Loc.ShopTitle(u), string.Format(T(UiStrings.CardLevelOf), level, u.maxLevel));
-                    row.shop = u; row.level = level;
-                    list.Add(row);
-                }
+                int level = u != null ? PermanentShop.EffectiveLevel(u.id) : 0;
+                if (level <= 0) continue;
+                var row = RunSummaryEntry.Row(Loc.ShopTitle(u), string.Format(T(UiStrings.CardLevelOf), level, u.maxLevel));
+                row.shop = u; row.level = level;
+                list.Add(row);
             }
         if (list.Count == shopBefore) list.Add(RunSummaryEntry.Note(Empty));
     }

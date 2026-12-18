@@ -69,7 +69,7 @@ public class PermanentShopUI : MonoBehaviour
         Wire();
         hero = heroKey;
         var catalog = PermanentUpgradeCatalog.Load();
-        upgrades = catalog != null ? catalog.For(heroKey) : new List<PermanentUpgradeDefinition>();
+        upgrades = catalog != null ? new List<PermanentUpgradeDefinition>(catalog.Shop) : new List<PermanentUpgradeDefinition>();
         var entry = catalog != null ? catalog.Find(heroKey) : null;
         if (heroImage != null && entry != null && entry.heroImage != null) heroImage.sprite = entry.heroImage;
 

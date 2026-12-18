@@ -48,19 +48,27 @@ public static class PermanentBonuses
 
     public static void Reset() => BuildFrom(null, null);
 
-    // Monta com os níveis ativos do herói (catálogo + profile.json).
+    // Monta com os níveis ativos da conta (catálogo + profile.json). A Arma Lendária vira o stat de arma do herói.
     public static void Build(string heroKey)
     {
         var catalog = PermanentUpgradeCatalog.Load();
         var levels = new Dictionary<PermanentStat, int>();
         var values = new Dictionary<PermanentStat, float>();
         if (catalog != null)
-            foreach (var d in catalog.For(heroKey))
+        {
+            foreach (var d in catalog.Shop)
             {
-                if (d == null) continue;
+                if (d == null || d.stat == PermanentStat.Signature) continue;
                 levels[d.stat] = PermanentShop.EffectiveLevel(d.id);
                 values[d.stat] = d.valuePerLevel;
             }
+            var effect = catalog.SignatureFor(heroKey);
+            if (effect != null)
+            {
+                levels[effect.stat] = PermanentShop.EffectiveLevel(PermanentUpgradeCatalog.SignatureId);
+                values[effect.stat] = effect.valuePerLevel;
+            }
+        }
         BuildFrom(levels, values);
     }
 

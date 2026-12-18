@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Lista das melhorias de cada herói (Resources/PermanentUpgradeCatalog). Os 10 heróis têm entrada (para o
-// ícone do Select_Confirm); só Barbarian, Ranger e Mage têm melhorias na alpha — sem melhorias, sem loja.
+// Loja geral (2026-12-18, docs/superpowers/specs/2026-12-18-loja-geral-design.md): `general` = os 16 upgrades da
+// conta, na ordem da grade (o último é a Arma Lendária). Cada herói guarda imagens e o `signatureEffect`: o asset
+// antigo de arma dele (stat + valor por nível) que a Arma Lendária usa na run.
 [CreateAssetMenu(menuName = "MonsterLLC/Permanent Upgrade Catalog", fileName = "PermanentUpgradeCatalog")]
 public class PermanentUpgradeCatalog : ScriptableObject
 {
@@ -14,15 +15,19 @@ public class PermanentUpgradeCatalog : ScriptableObject
         public Sprite heroImage;
         [Tooltip("Ícone do herói no Select_Confirm (Icon_Hero). Vazio = usa o heroImage.")]
         public Sprite confirmIcon;
-        public List<PermanentUpgradeDefinition> upgrades = new();
+        [Tooltip("Efeito da Arma Lendária neste herói (stat + valor por nível).")]
+        public PermanentUpgradeDefinition signatureEffect;
     }
 
+    public const string SignatureId = "perm_signature";
+
+    public List<PermanentUpgradeDefinition> general = new();
     public List<HeroUpgrades> heroes = new();
+
+    public IReadOnlyList<PermanentUpgradeDefinition> Shop => general;
 
     private static PermanentUpgradeCatalog cached;
     public static PermanentUpgradeCatalog Load() => cached != null ? cached : cached = Resources.Load<PermanentUpgradeCatalog>("PermanentUpgradeCatalog");
-
-    private static readonly List<PermanentUpgradeDefinition> Empty = new();
 
     public HeroUpgrades Find(string heroKey)
     {
@@ -30,10 +35,5 @@ public class PermanentUpgradeCatalog : ScriptableObject
         return null;
     }
 
-    public IReadOnlyList<PermanentUpgradeDefinition> For(string heroKey)
-    {
-        foreach (var h in heroes)
-            if (h != null && h.heroKey == heroKey) return h.upgrades;
-        return Empty;
-    }
+    public PermanentUpgradeDefinition SignatureFor(string heroKey) => Find(heroKey)?.signatureEffect;
 }

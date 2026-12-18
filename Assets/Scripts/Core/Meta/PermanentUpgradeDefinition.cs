@@ -13,6 +13,7 @@ public enum PermanentStat
     GunslingerBullets, // Gunslinger: +1 bala/nível (Hellfire: +1 leque) nas 2 specs (Balas, 2026-12-11)
     AssassinBlades, // Assassin: +1 lâmina/nível nas 2 specs, teto 5 (Lâminas, 2026-12-12)
     BloodMageProjectiles, // Blood Mage: +1 projétil de sangue/nível nas 2 specs, teto 5 (Sangue, 2026-12-12)
+    Signature, // Arma Lendária (loja geral, 2026-12-18): o nível vira o stat de arma do herói em jogo (catálogo)
 }
 
 // 1 melhoria comprável no menu. buttonName = nome do botão no Stats_Painel (o código acha o botão por ele).

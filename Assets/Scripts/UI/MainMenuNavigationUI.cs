@@ -173,7 +173,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         if (icon != null && iconSprite != null) icon.sprite = iconSprite;
         var label = selectConfirm.transform.Find("Hero_Name")?.GetComponent<TMPro.TMP_Text>();
         if (label != null) label.text = heroKey;
-        if (upgradeButton != null) upgradeButton.interactable = entry != null && entry.upgrades.Count > 0; // só os heróis da alpha têm loja
+        if (upgradeButton != null) upgradeButton.interactable = true; // loja geral (2026-12-18)
         if (statsPanel != null) statsPanel.SetActive(false);
         selectConfirm.SetActive(true);
     }
