@@ -25,10 +25,12 @@ MonoBehaviour:
   stat: 0
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Barbarian
-  requiredTags: 0
+  requiredTags: 16
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
