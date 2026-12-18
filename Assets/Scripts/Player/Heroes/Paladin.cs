@@ -345,14 +345,13 @@ public class Paladin : HeroController, ICloneHero
     {
         avengerPending = false;
         Vector2 hero = transform.position;
-        int count = Physics2D.OverlapCircle(hero, PaladinRules.AvengerRange, ContactFilter2D.noFilter, OverlapBuffer);
-        EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
-        for (int i = hitTargets.Count - 1; i >= 0; i--) if (hitTargets[i].IsDead) hitTargets.RemoveAt(i);
+        hitTargets.Clear();
+        hitTargets.AddRange(PetController.EnemiesOnScreen()); // alcance = a tela inteira
         avengerPositions.Clear();
         foreach (var e in hitTargets) avengerPositions.Add(e.transform.position);
         Vector2 aim = RawAimDirection;
-        int first = PaladinRules.AvengerFirstTarget(avengerPositions, hero, aim, PaladinRules.AvengerRange);
-        Vector2 fallback = hero + (aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.down) * PaladinRules.AvengerRange * 0.6f;
+        int first = PaladinRules.AvengerFirstTarget(avengerPositions, hero, aim, float.PositiveInfinity);
+        Vector2 fallback = hero + (aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.down) * PaladinRules.AvengerFallbackDistance;
 
         if (avengerShieldPrefab == null) { isUsingSecondaryAbility = false; return; }
         Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
@@ -485,11 +484,7 @@ public class Paladin : HeroController, ICloneHero
 
     private int CountInAvengerRange()
     {
-        int count = Physics2D.OverlapCircle(transform.position, PaladinRules.AvengerRange, ContactFilter2D.noFilter, OverlapBuffer);
-        EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
-        int alive = 0;
-        foreach (var e in hitTargets) if (!e.IsDead) alive++;
-        return alive;
+        return PetController.EnemiesOnScreen().Count; // o escudo alcança a tela inteira
     }
 
     private float bashReachTimer;

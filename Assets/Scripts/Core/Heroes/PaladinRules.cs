@@ -59,8 +59,8 @@ public static class PaladinRules
     public const int AvengerBaseHits = 3;        // 🔢 + cartas "Ricochete"
     public const float AvengerStun = 1f;         // 🔢 dobro do martelo (0,5 s)
     public const float AvengerSpeed = 15f;       // 🔢 mesma do bumerangue
-    public const float AvengerRange = 10f;       // 🔢 procura do 1º alvo (a partir do herói)
-    public const float AvengerBounceRange = 8f;  // 🔢 procura do próximo (a partir do monstro atingido)
+    // Alcance = a tela inteira (usuário, 2026-12-18: "deve sempre bater num monstro que está na tela").
+    public const float AvengerFallbackDistance = 6f; // 🔢 ninguém na tela: voa até aqui na mira e volta
     public static int AvengerHits(float cardBonus) => AvengerBaseHits + Mathf.Max(0, Mathf.RoundToInt(cardBonus));
 
     // 1º alvo: dentro do alcance, o mais alinhado com a mira (empate → o mais perto). Sem mira: o mais perto. -1 = ninguém.

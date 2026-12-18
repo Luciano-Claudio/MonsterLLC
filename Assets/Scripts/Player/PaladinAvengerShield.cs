@@ -22,7 +22,6 @@ public class PaladinAvengerShield : MonoBehaviour
     private System.Action onReturn;
     private readonly HashSet<EnemyController> struck = new();
 
-    private static readonly Collider2D[] buffer = new Collider2D[128];
     private static readonly List<EnemyController> found = new();
     private static readonly List<Vector2> positions = new();
     private static readonly List<bool> struckFlags = new();
@@ -94,11 +93,11 @@ public class PaladinAvengerShield : MonoBehaviour
         if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, stun, 0f);
     }
 
-    // Monstro vivo mais perto ainda não atingido, a até AvengerBounceRange da posição do escudo.
+    // Monstro vivo mais perto ainda não atingido, em qualquer lugar da tela.
     private EnemyController Next()
     {
-        int count = Physics2D.OverlapCircle(transform.position, PaladinRules.AvengerBounceRange, ContactFilter2D.noFilter, buffer);
-        EnemyController.CollectDistinct(buffer, count, found);
+        found.Clear();
+        found.AddRange(PetController.EnemiesOnScreen());
         positions.Clear();
         struckFlags.Clear();
         for (int i = 0; i < found.Count; i++)
@@ -106,7 +105,7 @@ public class PaladinAvengerShield : MonoBehaviour
             positions.Add(found[i].transform.position);
             struckFlags.Add(found[i].IsDead || struck.Contains(found[i]));
         }
-        int pick = PaladinRules.AvengerNextTarget(positions, struckFlags, transform.position, PaladinRules.AvengerBounceRange);
+        int pick = PaladinRules.AvengerNextTarget(positions, struckFlags, transform.position, float.PositiveInfinity);
         return pick >= 0 ? found[pick] : null;
     }
 
