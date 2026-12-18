@@ -204,7 +204,7 @@ public static class RunSummaryTabs
                 if (h == null || h.heroKey != heroKey) continue;
                 foreach (var u in h.upgrades)
                 {
-                    int level = u != null ? PermanentShop.EffectiveLevel(heroKey, u.id) : 0;
+                    int level = u != null ? PermanentShop.EffectiveLevel(u.id) : 0;
                     if (level <= 0) continue;
                     var row = RunSummaryEntry.Row(Loc.ShopTitle(u), string.Format(T(UiStrings.CardLevelOf), level, u.maxLevel));
                     row.shop = u; row.level = level;

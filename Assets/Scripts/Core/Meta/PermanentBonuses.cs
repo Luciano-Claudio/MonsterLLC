@@ -58,7 +58,7 @@ public static class PermanentBonuses
             foreach (var d in catalog.For(heroKey))
             {
                 if (d == null) continue;
-                levels[d.stat] = PermanentShop.EffectiveLevel(heroKey, d.id);
+                levels[d.stat] = PermanentShop.EffectiveLevel(d.id);
                 values[d.stat] = d.valuePerLevel;
             }
         BuildFrom(levels, values);

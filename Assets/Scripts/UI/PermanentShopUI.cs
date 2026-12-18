@@ -113,7 +113,7 @@ public class PermanentShopUI : MonoBehaviour
     public void Buy()
     {
         if (Selected == null || string.IsNullOrEmpty(hero)) return;
-        if (PermanentShop.Buy(hero, Selected)) { RefreshPips(Selected); Sfx.Play(SoundId.UiPurchase); Sfx.Play(SoundId.UiPurchaseCoins); }
+        if (PermanentShop.Buy(Selected)) { RefreshPips(Selected); Sfx.Play(SoundId.UiPurchase); Sfx.Play(SoundId.UiPurchaseCoins); }
         else Sfx.Play(SoundId.UiError); // sistema de som: sem ouro / no máximo
         RefreshDescription();
         KeepSelectedVisual();
@@ -122,7 +122,7 @@ public class PermanentShopUI : MonoBehaviour
     public void RefundAll()
     {
         if (string.IsNullOrEmpty(hero)) return;
-        PermanentShop.RefundAll(hero, upgrades);
+        PermanentShop.RefundAll(upgrades);
         RefreshAllPips();
         RefreshDescription();
         KeepSelectedVisual();
@@ -131,7 +131,7 @@ public class PermanentShopUI : MonoBehaviour
     private void OnActiveChanged(bool on)
     {
         if (Selected == null || string.IsNullOrEmpty(hero)) return;
-        if (PermanentShop.IsActive(hero, Selected.id) != on) PermanentShop.SetActive(hero, Selected.id, on);
+        if (PermanentShop.IsActive(Selected.id) != on) PermanentShop.SetActive(Selected.id, on);
         KeepSelectedVisual();
     }
 
@@ -141,7 +141,7 @@ public class PermanentShopUI : MonoBehaviour
         if (descIcon != null) descIcon.sprite = Selected.icon;
         if (descName != null) descName.text = Loc.ShopTitle(Selected);
         if (descText != null) descText.text = Loc.ShopDescription(Selected);
-        int level = PermanentShop.Level(hero, Selected.id);
+        int level = PermanentShop.Level(Selected.id);
         int price = PermanentShop.NextPrice(Selected, level);
         bool maxed = price < 0;
         if (descValue != null)
@@ -152,12 +152,12 @@ public class PermanentShopUI : MonoBehaviour
         if (buyButton != null)
         {
             buyButton.gameObject.SetActive(!maxed);
-            buyButton.interactable = !maxed && PermanentShop.CanBuy(hero, Selected);
+            buyButton.interactable = !maxed && PermanentShop.CanBuy(Selected);
         }
         if (activeToggle != null)
         {
             activeToggle.gameObject.SetActive(maxed);
-            if (maxed) activeToggle.SetIsOnWithoutNotify(PermanentShop.IsActive(hero, Selected.id));
+            if (maxed) activeToggle.SetIsOnWithoutNotify(PermanentShop.IsActive(Selected.id));
         }
     }
 
@@ -172,7 +172,7 @@ public class PermanentShopUI : MonoBehaviour
         if (!buttons.TryGetValue(d, out var button)) return;
         var pips = button.transform.Find("Pips");
         if (pips == null) return;
-        int level = PermanentShop.Level(hero, d.id);
+        int level = PermanentShop.Level(d.id);
         for (int i = 0; i < pips.childCount; i++)
         {
             var pip = pips.GetChild(i);

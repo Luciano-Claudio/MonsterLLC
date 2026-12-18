@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 
 // Loja permanente (docs/superpowers/specs/2026-11-26-loja-permanente-design.md): comprar 1 nível por vez,
-// vender tudo devolve 100% (inclusive as desligadas), níveis por herói, save antigo/corrompido carrega.
+// vender tudo devolve 100% (inclusive as desligadas), níveis da conta (loja geral 2026-12-18), save antigo/corrompido carrega.
 public class PermanentShopTests
 {
     private string path;
@@ -39,67 +39,70 @@ public class PermanentShopTests
     public void Buy_spends_price_and_raises_level()
     {
         PermanentGold.Add(400);
-        Assert.IsTrue(PermanentShop.Buy("Ranger", a));
-        Assert.AreEqual(1, PermanentShop.Level("Ranger", a.id));
+        Assert.IsTrue(PermanentShop.Buy(a));
+        Assert.AreEqual(1, PermanentShop.Level(a.id));
         Assert.AreEqual(350, PermanentGold.Amount);
-        Assert.IsTrue(PermanentShop.Buy("Ranger", a));
+        Assert.IsTrue(PermanentShop.Buy(a));
         Assert.AreEqual(250, PermanentGold.Amount);
-        Assert.AreEqual(300, PermanentShop.NextPrice(a, PermanentShop.Level("Ranger", a.id)));
+        Assert.AreEqual(300, PermanentShop.NextPrice(a, PermanentShop.Level(a.id)));
     }
 
     [Test]
     public void Cannot_buy_without_gold_or_past_max()
     {
         PermanentGold.Add(40);
-        Assert.IsFalse(PermanentShop.Buy("Ranger", a));
+        Assert.IsFalse(PermanentShop.Buy(a));
         Assert.AreEqual(40, PermanentGold.Amount);
-        Assert.AreEqual(0, PermanentShop.Level("Ranger", a.id));
+        Assert.AreEqual(0, PermanentShop.Level(a.id));
 
         PermanentGold.Add(20000);
-        Assert.IsTrue(PermanentShop.Buy("Ranger", single));
-        Assert.IsFalse(PermanentShop.Buy("Ranger", single));
+        Assert.IsTrue(PermanentShop.Buy(single));
+        Assert.IsFalse(PermanentShop.Buy(single));
         Assert.AreEqual(-1, PermanentShop.NextPrice(single, 1));
-        Assert.AreEqual(1, PermanentShop.Level("Ranger", single.id));
+        Assert.AreEqual(1, PermanentShop.Level(single.id));
     }
 
     [Test]
     public void RefundAll_returns_everything_even_if_disabled()
     {
         PermanentGold.Add(250);
-        PermanentShop.Buy("Mage", a);
-        PermanentShop.Buy("Mage", a);
-        PermanentShop.Buy("Mage", b);
+        PermanentShop.Buy(a);
+        PermanentShop.Buy(a);
+        PermanentShop.Buy(b);
         Assert.AreEqual(0, PermanentGold.Amount);
-        PermanentShop.SetActive("Mage", b.id, false);
-        Assert.AreEqual(0, PermanentShop.EffectiveLevel("Mage", b.id));
-        Assert.AreEqual(2, PermanentShop.EffectiveLevel("Mage", a.id));
+        PermanentShop.SetActive(b.id, false);
+        Assert.AreEqual(0, PermanentShop.EffectiveLevel(b.id));
+        Assert.AreEqual(2, PermanentShop.EffectiveLevel(a.id));
 
-        long refunded = PermanentShop.RefundAll("Mage", new[] { a, b });
+        long refunded = PermanentShop.RefundAll(new[] { a, b });
         Assert.AreEqual(250, refunded);
         Assert.AreEqual(250, PermanentGold.Amount);
-        Assert.AreEqual(0, PermanentShop.Level("Mage", a.id));
-        Assert.AreEqual(0, PermanentShop.Level("Mage", b.id));
-        Assert.IsTrue(PermanentShop.IsActive("Mage", b.id));
+        Assert.AreEqual(0, PermanentShop.Level(a.id));
+        Assert.AreEqual(0, PermanentShop.Level(b.id));
+        Assert.IsTrue(PermanentShop.IsActive(b.id));
     }
 
+    // Loja geral (2026-12-18): o nível comprado vale para todos os heróis.
     [Test]
-    public void Levels_are_per_hero()
+    public void Bought_level_counts_for_every_hero()
     {
-        PermanentGold.Add(1000);
-        PermanentShop.Buy("Ranger", a);
-        Assert.AreEqual(1, PermanentShop.Level("Ranger", a.id));
-        Assert.AreEqual(0, PermanentShop.Level("Mage", a.id));
+        PermanentGold.GetOrAddLevel("perm_damage").level = 1;
+        PermanentBonuses.Build("Mage");
+        Assert.AreEqual(1.2f, PermanentBonuses.DamageFactor, 0.0001f);
+        PermanentBonuses.Build("Ranger");
+        Assert.AreEqual(1.2f, PermanentBonuses.DamageFactor, 0.0001f);
+        PermanentBonuses.Reset();
     }
 
     [Test]
     public void Levels_survive_a_reload()
     {
         PermanentGold.Add(1000);
-        PermanentShop.Buy("Barbarian", a);
-        PermanentShop.SetActive("Barbarian", a.id, false);
+        PermanentShop.Buy(a);
+        PermanentShop.SetActive(a.id, false);
         PermanentGold.UseFileForTests(path); // relê do disco
-        Assert.AreEqual(1, PermanentShop.Level("Barbarian", a.id));
-        Assert.IsFalse(PermanentShop.IsActive("Barbarian", a.id));
+        Assert.AreEqual(1, PermanentShop.Level(a.id));
+        Assert.IsFalse(PermanentShop.IsActive(a.id));
         Assert.AreEqual(950, PermanentGold.Amount);
     }
 
@@ -109,7 +112,7 @@ public class PermanentShopTests
         File.WriteAllText(path, "{\"gold\": 7}");
         PermanentGold.UseFileForTests(path);
         Assert.AreEqual(7, PermanentGold.Amount);
-        Assert.AreEqual(0, PermanentShop.Level("Ranger", a.id));
+        Assert.AreEqual(0, PermanentShop.Level(a.id));
     }
 
     [Test]
@@ -118,7 +121,7 @@ public class PermanentShopTests
         File.WriteAllText(path, "{lixo");
         PermanentGold.UseFileForTests(path);
         Assert.AreEqual(0, PermanentGold.Amount);
-        Assert.AreEqual(0, PermanentShop.Level("Ranger", a.id));
+        Assert.AreEqual(0, PermanentShop.Level(a.id));
     }
 
     // Revisão final: um profile corrompido não pode ser apagado pela próxima gravação — vira profile.json.corrupt.

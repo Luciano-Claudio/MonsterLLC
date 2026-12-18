@@ -29,6 +29,28 @@ public class PermanentGoldTests
 
     private void OnChanged(long gold) => events = gold;
 
+    // Loja geral (2026-12-18): save antigo com níveis por herói devolve o ouro gasto, uma vez só.
+    [Test]
+    public void Old_profile_is_refunded_once()
+    {
+        File.WriteAllText(path, "{\"gold\":100,\"heroes\":[{\"heroKey\":\"Barbarian\",\"upgrades\":[{\"id\":\"perm_damage\",\"level\":2}]}]}");
+        PermanentGold.UseFileForTests(path);
+        Assert.AreEqual(250, PermanentGold.Amount);
+        Assert.IsNull(PermanentGold.FindLevel("perm_damage"));
+        PermanentGold.UseFileForTests(path); // relê do disco
+        Assert.AreEqual(250, PermanentGold.Amount);
+    }
+
+    [Test]
+    public void New_profile_refunds_nothing() => Assert.AreEqual(0, PermanentGold.Amount);
+
+    [Test]
+    public void Global_level_is_shared()
+    {
+        PermanentGold.GetOrAddLevel("perm_damage").level = 2;
+        Assert.AreEqual(2, PermanentGold.FindLevel("perm_damage").level);
+    }
+
     [Test]
     public void Starts_at_zero_without_a_file()
     {
