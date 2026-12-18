@@ -292,6 +292,11 @@ UI Text;ui.summary.slot.primary;Primary;Primário;
 UI Text;ui.summary.slot.survival;Survival;Sobrevivência;
 UI Text;ui.summary.slot.ultimate;Ultimate;Ultimate;
 UI Text;ui.skill.slow;Slow;Lentidão;
+UI Text;ui.shop.now;Now: {0};Agora: {0};
+UI Text;ui.shop.next;Next: {0};Próximo: {0};
+UI Text;ui.shop.refund_confirm;Click again to refund;Clique de novo para reembolsar;
+UI Text;ui.shop.level;Lv {0}/{1};Nv {0}/{1};
+UI Text;ui.menu.upgrades;Upgrades;Upgrades;
 Content;card.item_affliction_heart.title;Affliction Heart;Coração da Aflição;
 Content;card.item_affliction_heart.desc;"Every 8 damage-over-time ticks (Bleed, Burn, Poison), counting all enemies together, the enemy hit by the 8th tick explodes and deals {0} of your primary attack damage around it
 +{1} max HP";"A cada 8 ticks de sangramento, queimadura ou veneno, somando todos os inimigos, o inimigo do 8º tick explode e causa {0} do dano do seu ataque primário em volta
@@ -1398,3 +1403,5 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +30% de Tamanho das Espadas da Tempestade
 +2 Espadas da Tempestade
 +1 Ricochete da Espada";
+Content;shop.perm_signature.title;Legendary Weapon;Arma Lendária;
+Content;shop.perm_signature.desc;"Strengthens every hero's weapon, per level: Ranger +1 arrow · Mage +10% flame area · Barbarian: Awakened Blades +1 sword ricochet, Earthquake +5% size · Druid: Verdant Grace +1 vine, Primal Fury +5% bear size · Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang · Cleric +1 Holy Bolt · Paladin +1 Hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.";"Fortalece a arma de cada herói, por nível: Ranger +1 flecha · Mage +10% de área da chama · Barbarian: Lâminas Despertas +1 ricochete da espada, Terremoto +5% de tamanho · Druid: Verdant +1 vinha, Fúria Primal +5% de tamanho do urso · Rogue: Bombardeiro +1 bomba, Dançarino de Lâminas +1 bumerangue · Cleric +1 Raio Sagrado · Paladin +1 Martelo · Gunslinger +1 bala (Fogo Infernal: +1 leque) · Assassin +1 lâmina · Blood Mage +1 projétil de sangue.";

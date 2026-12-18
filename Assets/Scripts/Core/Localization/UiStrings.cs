@@ -148,6 +148,12 @@ public static class UiStrings
     // Loja permanente
     public static readonly LocString ShopHeader = new("ui.shop.header", "Permanent Upgrades");
     public static readonly LocString ShopRefund = new("ui.shop.refund", "Refund All Upgrades");
+    // Loja geral (2026-12-18)
+    public static readonly LocString ShopNow = new("ui.shop.now", "Now: {0}");
+    public static readonly LocString ShopNext = new("ui.shop.next", "Next: {0}");
+    public static readonly LocString ShopRefundConfirm = new("ui.shop.refund_confirm", "Click again to refund");
+    public static readonly LocString ShopLevel = new("ui.shop.level", "Lv {0}/{1}");
+    public static readonly LocString MenuUpgrades = new("ui.menu.upgrades", "Upgrades");
 
     // Carregamento e Controles
     public static readonly LocString Loading = new("ui.loading.generic", "Loading...");
