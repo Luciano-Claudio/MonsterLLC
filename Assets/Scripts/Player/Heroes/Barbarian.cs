@@ -9,6 +9,11 @@ public class Barbarian : HeroController, ICloneHero
     // (MeleeEnemyController.GetHitboxForFacing, Seção 22): o GameObject nunca vira, só a
     // animação muda, então o trigger certo depende de onde a mira apontava quando o golpe
     // começou (congelada em AimDirection enquanto isAttacking, ver HeroController).
+    [Header("Lâminas Despertas — espada arremessada (2026-12-18)")]
+    [SerializeField] private GameObject swordProjectilePrefab;          // SwordThrow.prefab (RicochetProjectile)
+    [SerializeField] private RuntimeAnimatorController bladesAnimator; // override: attack/walk_attack = arremesso
+    private RuntimeAnimatorController baseAnimator;
+
     [Header("Ataque primário — golpe no chão (GDD Seção 17.1)")]
     [SerializeField] private Collider2D attackHitboxNE;
     [SerializeField] private Collider2D attackHitboxNW;
@@ -194,6 +199,7 @@ public class Barbarian : HeroController, ICloneHero
     protected override void Awake()
     {
         base.Awake();
+        if (animator != null) baseAnimator = animator.runtimeAnimatorController;
         baseMoveSpeed = stats.moveSpeed;
 
         baseKnockbackForce = knockbackForce;
@@ -381,6 +387,7 @@ public class Barbarian : HeroController, ICloneHero
         if (attackHitFired) return;
         attackHitFired = true;
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
+        if (blades) { ThrowSword(transform.position, RawAimDirection); return; }
 
         var (hitbox, facingDirection) = GetHitboxForFacing();
         if (hitbox == null) return;
@@ -477,6 +484,12 @@ public class Barbarian : HeroController, ICloneHero
     // Clone (carta): o golpe do herói no hitbox do clone, virado para onde o clone olha.
     public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
     {
+        if (blades)
+        {
+            Vector2 from = clone.transform.position;
+            ThrowSword(from, target != null ? (Vector2)target.transform.position - from : clone.Facing);
+            return;
+        }
         var hitbox = clone.HitboxForFacing;
         if (hitbox == null) return;
         Vector2 f = clone.Facing;
@@ -501,6 +514,20 @@ public class Barbarian : HeroController, ICloneHero
         HeroActionFx.Cloud(clone.transform.position);
         return true;
     }
+
+    // Lâminas Despertas ranged (2026-12-18): a espada vai teleguiada ao monstro da tela mais na mira, ricocheteia
+    // (100% do dano em cada) e some no último acerto. Várias podem voar juntas (ritmo normal do ataque).
+    private void ThrowSword(Vector2 origin, Vector2 aim)
+    {
+        if (swordProjectilePrefab == null) return;
+        var first = RicochetProjectile.PickFirst(origin, aim);
+        Vector2 fallback = origin + (aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.down) * BarbarianSpecRules.SwordFallbackDistance;
+        var obj = Instantiate(swordProjectilePrefab, origin, Quaternion.identity, HeroController.HerosContainer);
+        if (!obj.TryGetComponent<RicochetProjectile>(out var sword)) { Destroy(obj); return; }
+        sword.Launch(null, first, fallback, SwordHitsNow, PrimaryHitDamage(), 0f,
+            BarbarianSpecRules.SwordSpeed(secondaryAbilityRemaining > 0f), CardAbility.Primary, null);
+    }
+    private int SwordHitsNow => BarbarianSpecRules.SwordHits(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.SizeLevel);
 
     // Arma Desperta (carta 2026-12-10): o golpe do companheiro leva o efeito da especialização — Sede de
     // Sangue sangra (mesma % e duração do golpe do herói); Terremoto abre a Rachadura no pé do companheiro, na direção
@@ -688,9 +715,12 @@ public class Barbarian : HeroController, ICloneHero
     // ultimate/movimento continuam funcionando normalmente durante o buff. Não cancelável
     // (sem override de CancelSecondaryAbility) — roda até secondaryAbilityDuration acabar.
     // Auto Play — golpe corpo a corpo (hitboxes de raio 1,5 a ~1,4 do centro); Fúria sempre que tiver 2+ monstros perto ou chefe.
-    protected override float AutoPlayPrimaryRange => 3f * Mathf.Abs(transform.localScale.x); // 🔢 hitboxes crescem com o corpo (tamanho)
+    protected override float AutoPlayPrimaryRange => blades ? AutoPlayRules.CapRange(AutoPlayRules.ScanRadius) // espada: a tela inteira
+        : 3f * Mathf.Abs(transform.localScale.x); // 🔢 hitboxes crescem com o corpo (tamanho)
     protected override bool ShiftUsesAim => false; // Fúria é buff, sem mira
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.BarbarianWantsFury(autoScan.CloseCount, autoScan.BossNear);
+    protected override bool AutoPlayWantsShift() => blades
+        ? AutoPlayRules.BarbarianBladesWantsFury(AutoScanCount, autoScan.BossOnScreen)
+        : AutoPlayRules.BarbarianWantsFury(autoScan.CloseCount, autoScan.BossNear);
 
     protected override void UseSecondaryAbility()
     {
@@ -843,6 +873,7 @@ public class Barbarian : HeroController, ICloneHero
         if (slot == 0)
         {
             lines.Add(new SkillStatLine(UiStrings.SkillDamage, LargeNumberFormatter.Format(PrimaryHitDamage())));
+            if (blades) lines.Add(new SkillStatLine(UiStrings.SkillCount, SwordHitsNow.ToString())); // monstros por espada
             if (!blades)
             {
                 lines.Add(new SkillStatLine(UiStrings.SkillArea, SkillTooltipRules.Percent(GroundCrackAreaFactor())));
@@ -862,6 +893,13 @@ public class Barbarian : HeroController, ICloneHero
     {
         blades = spec != null && spec.id == BarbarianSpecRules.BladesId;
         specApplied = spec != null;
+        // Loja "Força Bárbara" (perm_size): nas Lâminas vira +1 acerto da espada por nível; o tamanho fica só no Terremoto.
+        ShopSizeApplies = !blades;
+        if (animator != null && baseAnimator != null)
+        {
+            animator.runtimeAnimatorController = blades && bladesAnimator != null ? bladesAnimator : baseAnimator;
+            RefreshActionSpeedMultiplier(); // trocar de controller reseta os parâmetros
+        }
     }
 
     private void RecomputeEsquerda()

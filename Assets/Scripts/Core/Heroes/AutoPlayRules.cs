@@ -56,6 +56,8 @@ public static class AutoPlayRules
     public static bool ShouldUseUltimate(int nearCount, bool bossNear) => bossNear || nearCount >= UltCrowdCount;
 
     public static bool BarbarianWantsFury(int near, bool bossNear) => bossNear || near >= 2; // 🔢 "sempre no cooldown"
+    // Lâminas Despertas ranged (2026-12-18): Fúria acelera as espadas arremessadas — chefe na tela ou 5+ na tela.
+    public static bool BarbarianBladesWantsFury(int onScreen, bool bossOnScreen) => bossOnScreen || onScreen >= 5; // 🔢
     // Rework do Ranger (2026-12-14): Camuflagem saiu. Crimson estoura a Sangria com muitos sangrando ou ferido;
     // Beastmaster assobia (Rugido) com gente perto, ou para chamar o urso que ainda não veio.
     public static bool RangerWantsSangria(int bleeding, float healthFraction) =>

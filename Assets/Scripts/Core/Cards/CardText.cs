@@ -71,7 +71,8 @@ public static class CardText
         || s == CardStat.EmberCap || s == CardStat.PhoenixCount || s == CardStat.FlockCount // Mage: brasas / Fênix
         || s == CardStat.FungusTargets // Druid: inimigos por fungo
         || s == CardStat.ShurikenTargets || s == CardStat.GiantBombShards || s == CardStat.RollBombPairs // Rogue: alvos / estilhaços / pares
-        || s == CardStat.FireJumps; // Cleric: pulos do fogo
+        || s == CardStat.FireJumps // Cleric: pulos do fogo
+        || s == CardStat.PetCount; // carta "Mais Pets"
 
     private static bool IsRegenTable(CardStat s) =>
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;

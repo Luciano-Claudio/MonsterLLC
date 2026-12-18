@@ -28,7 +28,7 @@ public static class BloodMageRules
     public const float ShiftTempSeconds = 20f;         // 🔢
     public const float UltTempSeconds = 10f;           // 🔢
     public const int UltTemps = 5;                     // 🔢 invocados pela Ultimate
-    public const int MaxTemps = 10;                    // 🔢 vivos ao mesmo tempo (horda grande = lag)
+    public const int MaxTemps = PetRules.MaxMiniPets;  // vivos ao mesmo tempo: 8 como todo mini pet (2026-12-18; era 10)
     public const float UltTempRing = 1.5f;             // 🔢 raio em volta do herói
     public const int MaxProjectiles = 10;              // 1 + carta (4) + loja Sangue (5) — nada se perde (usuário, 2026-12-12); leque de 15° como o martelo do Paladin
 

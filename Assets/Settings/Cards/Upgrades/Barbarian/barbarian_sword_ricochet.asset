@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
+  m_Name: barbarian_sword_ricochet
+  m_EditorClassIdentifier: Core::CardDefinition
+  id: barbarian_sword_ricochet
+  kind: 1
+  title: Ricochet Blade
+  description: +{0} Sword Ricochet
+  icon: {fileID: -6818370970675748683, guid: 2ffd9d306e9cd584c8bff1add180b80e, type: 3}
+  ability: 1
+  stat: 12
+  valuePerLevel: 1
+  maxLevel: 5
+  offerWeight: 1
+  baseValue: 0
+  healthPerLevel: 0
+  heroId: Barbarian
+  requiredTags: 0
+  excludedTags: 16
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

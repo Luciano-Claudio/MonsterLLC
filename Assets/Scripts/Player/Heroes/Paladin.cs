@@ -51,7 +51,6 @@ public class Paladin : HeroController, ICloneHero
     private const float AvengerThrowFallback = 0.6f;         // 🔢 sem o evento da animação, o escudo sai mesmo assim
     private bool avengerPending;
     private float avengerPendingTimer;
-    private static readonly List<Vector2> avengerPositions = new();
 
     // ===================== Secundária (Shift) — shield bash =====================
     [Header("Habilidade Secundária (Shift) — shield bash (4 triggers cardeais simultâneos)")]
@@ -99,7 +98,7 @@ public class Paladin : HeroController, ICloneHero
         isAegis = PaladinRules.AegisFor(spec.id) ?? isAegis;
         ResetBubble();
         PaladinSkyHammer.ClearAll();
-        PaladinAvengerShield.ClearAll();
+        RicochetProjectile.ClearAll();
         avengerPending = false;
     }
 
@@ -345,24 +344,20 @@ public class Paladin : HeroController, ICloneHero
     {
         avengerPending = false;
         Vector2 hero = transform.position;
-        hitTargets.Clear();
-        hitTargets.AddRange(PetController.EnemiesOnScreen()); // alcance = a tela inteira
-        avengerPositions.Clear();
-        foreach (var e in hitTargets) avengerPositions.Add(e.transform.position);
         Vector2 aim = RawAimDirection;
-        int first = PaladinRules.AvengerFirstTarget(avengerPositions, hero, aim, float.PositiveInfinity);
+        var first = RicochetProjectile.PickFirst(hero, aim); // alcance = a tela inteira
         Vector2 fallback = hero + (aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.down) * PaladinRules.AvengerFallbackDistance;
 
         if (avengerShieldPrefab == null) { isUsingSecondaryAbility = false; return; }
         Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
         var obj = Instantiate(avengerShieldPrefab, hero, Quaternion.identity, HeroController.HerosContainer);
-        var shield = obj.GetComponent<PaladinAvengerShield>();
+        var shield = obj.GetComponent<RicochetProjectile>();
         float damage = stats.damage * shieldBashDamageMultiplier * ShiftDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage);
         int hits = PaladinRules.AvengerHits(Cards.Sum(CardAbility.Shift, CardStat.ProjectileCount));
         float stun = PaladinRules.AvengerStun + Cards.Sum(CardAbility.Shift, CardStat.StunDuration);
         if (shield == null) { Destroy(obj); isUsingSecondaryAbility = false; return; }
-        shield.Launch(transform, first >= 0 ? hitTargets[first] : null, fallback, hits, damage, stun, PaladinRules.AvengerSpeed,
-            enemyLayerMask, () => isUsingSecondaryAbility = false);
+        shield.Launch(transform, first, fallback, hits, damage, stun, PaladinRules.AvengerSpeed, CardAbility.Shift,
+            () => isUsingSecondaryAbility = false);
     }
 
     // Animation Event único — os 4 triggers disparam juntos (GDD: "simultaneamente"), não
@@ -566,7 +561,7 @@ public class Paladin : HeroController, ICloneHero
     {
         if (shieldActive) HideBubble();
         PaladinSkyHammer.ClearAll();
-        PaladinAvengerShield.ClearAll();
+        RicochetProjectile.ClearAll();
         avengerPending = false;
     }
 }

@@ -5,12 +5,13 @@ using UnityEngine;
 public static class PackRules
 {
     public const float IntervalSeconds = 240f;
-    public const int MaxPets = 4;
+    public const int MaxPets = 8;     // semana da build (2026-12-18): 4 da carta "Mais Pets" + 4 da Matilha
+    public const int MaxPackPets = 4; // 🔢 a Matilha sozinha dá no máximo +4
 
     public static int ExtraPets(bool hasPack, float secondsSincePicked, int otherPets, int maxPets = MaxPets)
     {
         if (!hasPack) return 0;
         int earned = 1 + Mathf.FloorToInt(Mathf.Max(0f, secondsSincePicked) / IntervalSeconds);
-        return Mathf.Min(earned, Mathf.Max(0, maxPets - otherPets));
+        return Mathf.Min(Mathf.Min(earned, MaxPackPets), Mathf.Max(0, maxPets - otherPets));
     }
 }

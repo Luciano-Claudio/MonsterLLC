@@ -898,8 +898,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: "You start with a floating sword that fights on its own. More swords,
-      more damage \u2014 no bleeding."
+    m_Localized: 'You throw your sword at the enemies: it never misses, ricochets
+      between them and vanishes after the last hit. Your floating swords count as
+      pets.'
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -1074,12 +1075,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325574
-    m_Localized: Size
+    m_Localized: Barbarian Might
     m_Metadata:
       m_Items: []
   - m_Id: 1177325575
-    m_Localized: Your hero grows 5% bigger per level (up to +15%), and so do the
-      attacks that grow with the body.
+    m_Localized: 'Awakened Blades: your thrown sword hits +1 enemy per level (up
+      to +3). Earthquake: your hero grows 5% bigger per level (up to +15%), and so
+      do the attacks that grow with the body.'
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
@@ -1185,7 +1187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
-    m_Localized: Gain 1 extra pet now and 1 more every 4 minutes, up to 4 pets
+    m_Localized: Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets)
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176644
@@ -1839,11 +1841,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827253538816
-    m_Localized: Sword Swing
+    m_Localized: Sword Throw
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: Swings the sword at the enemies in front of you.
+    m_Localized: 'Throws a spinning homing sword: it deals 100% damage to an enemy
+      and ricochets to the next ones, then vanishes. Starts hitting 1 enemy.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1851,8 +1854,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: For a few seconds you deal more damage and move faster, your floating
-      swords attack 50% faster, and every sword hit heals you for each enemy it strikes.
+    m_Localized: For a few seconds you deal more damage and move faster, your thrown
+      swords fly twice as fast, your floating swords attack 50% faster, and every
+      sword hit heals you for each enemy it strikes.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -3769,6 +3773,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3978945249447936
     m_Localized: +{0} Shield Ricochet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136113668096
+    m_Localized: Ricochet Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028224
+    m_Localized: +{0} Sword Ricochet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028225
+    m_Localized: More Pets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028226
+    m_Localized: +{0} Pet (up to 4)
     m_Metadata:
       m_Items: []
   references:

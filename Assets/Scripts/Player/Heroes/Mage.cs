@@ -964,7 +964,7 @@ public class Mage : HeroController, ICloneHero
         LightFlashPool.Flash(at, LightFlashPool.Fire, 4f, 1f, 0.4f);
         Sfx.Play(SoundId.PetPhoenixSummon);
         if (petSummoner == null || petSummoner.PetPrefab == null) return;
-        int n = MageSpecRules.Flock(HeroController.Cards.Sum(CardAbility.None, CardStat.FlockCount));
+        int n = PetRules.MiniPets(MageSpecRules.Flock(HeroController.Cards.Sum(CardAbility.None, CardStat.FlockCount)));
         for (int i = 0; i < n; i++)
         {
             var pet = petSummoner.SpawnTemporary(petSummoner.PetPrefab, transform, MageSpecRules.RingPoint(at, i, n, MageSpecRules.RebirthRing),

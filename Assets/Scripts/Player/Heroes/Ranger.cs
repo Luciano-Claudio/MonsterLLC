@@ -412,7 +412,7 @@ public class Ranger : HeroController, ICloneHero
         HeroActionFx.Cloud(at);
         Sfx.Play(SoundId.PetVanish);
         if (petSummoner == null || wolfPrefab == null) return;
-        int wolves = RangerSpecRules.Wolves(HeroController.Cards.Sum(CardAbility.None, CardStat.WolfCount));
+        int wolves = PetRules.MiniPets(RangerSpecRules.Wolves(HeroController.Cards.Sum(CardAbility.None, CardStat.WolfCount)));
         for (int i = 0; i < wolves; i++)
         {
             Vector2 pos = at + Random.insideUnitCircle * 1.2f;

@@ -14,13 +14,19 @@ public class BarbarianSpecRulesTests
 
     [Test] public void Stone_skin_percent() => Assert.AreEqual(20f, BarbarianSpecRules.StoneSkinPercent(0.2f), 1e-3f);
 
-    [Test] public void Blade_count_starts_one_caps_five_tank_none()
-    {
-        Assert.AreEqual(1, BarbarianSpecRules.BladeCount(true, 0));
-        Assert.AreEqual(5, BarbarianSpecRules.BladeCount(true, 4));
-        Assert.AreEqual(5, BarbarianSpecRules.BladeCount(true, 9));
-        Assert.AreEqual(0, BarbarianSpecRules.BladeCount(false, 4));
-    }
-
     [Test] public void Blade_damage() => Assert.AreEqual(2f, BarbarianSpecRules.BladeDamage(1f), 1e-4f);
+    // Lâminas Despertas ranged (2026-12-18): espada arremessada acerta 1 + cartas + loja; Fúria = voa 2x mais rápido.
+    [Test] public void Sword_hits_start_at_one()
+    {
+        Assert.AreEqual(1, BarbarianSpecRules.SwordHits(0f, 0));
+        Assert.AreEqual(4, BarbarianSpecRules.SwordHits(2f, 1));
+    }
+    [Test] public void Sword_faster_in_fury() => Assert.AreEqual(2f * BarbarianSpecRules.SwordSpeed(false), BarbarianSpecRules.SwordSpeed(true), 1e-4f);
+    // Ranged: a Fúria não espera monstro colado — sai com chefe na tela ou 5+ na tela.
+    [Test] public void Blades_fury_by_screen()
+    {
+        Assert.IsTrue(AutoPlayRules.BarbarianBladesWantsFury(5, false));
+        Assert.IsFalse(AutoPlayRules.BarbarianBladesWantsFury(4, false));
+        Assert.IsTrue(AutoPlayRules.BarbarianBladesWantsFury(0, true));
+    }
 }

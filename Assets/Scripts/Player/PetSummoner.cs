@@ -33,7 +33,9 @@ public class PetSummoner : MonoBehaviour
     // Pets extras além de petCount: Segunda Fênix (perk do Mage, metade do dano) + Matilha (carta, dano cheio, 2026-12-08).
     public int HalfDamageExtras { get; set; }
     public int PackExtras { get; private set; }
-    public int ExtraPets => HalfDamageExtras + PackExtras;
+    // Semana da build (2026-12-18): carta "Mais Pets" leva os fixos de petCount até PetRules.MaxCardPets.
+    public int CardExtras { get; private set; }
+    public int ExtraPets => CardExtras + HalfDamageExtras + PackExtras;
     public int WantedCount => petCount + ExtraPets;
 
     // Pet de índice `index` é da Segunda Fênix? Desde 2026-12-12 todo pet fixo bate 100% (Mage não usa mais para dano).
@@ -42,10 +44,17 @@ public class PetSummoner : MonoBehaviour
     // Matilha: recalculada todo frame (barato) — a conferência de pets nota a mudança de WantedCount sozinha.
     private void Update()
     {
+        CardExtras = hasPet ? PetRules.FixedPets(petCount, HeroController.Cards.Level(CardAbility.None, CardStat.PetCount)) - petCount : 0;
+        PackExtras = hasPet ? PackExtrasFor(petCount + CardExtras + HalfDamageExtras) : 0;
+    }
+
+    // Matilha (2026-12-08) para quem tem pets fora do PetSummoner (espadas do Barbarian Lâminas, 2026-12-18).
+    public static int PackExtrasFor(int otherPets)
+    {
         var cards = HeroCards.Instance;
-        bool hasPack = hasPet && cards != null && cards.PackPickedAt >= 0f;
+        bool hasPack = cards != null && cards.PackPickedAt >= 0f;
         float since = hasPack && DayTimer.Instance != null ? DayTimer.Instance.RunElapsed - cards.PackPickedAt : 0f;
-        PackExtras = PackRules.ExtraPets(hasPack, since, petCount + HalfDamageExtras);
+        return PackRules.ExtraPets(hasPack, since, otherPets);
     }
     public int BasePetCount => petCount;
     public GameObject PetPrefab => petPrefab; // Revoada do Mage (2026-12-14): Fênix temporárias do mesmo prefab

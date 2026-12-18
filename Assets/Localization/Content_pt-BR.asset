@@ -842,8 +842,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: "Voc\xEA come\xE7a com uma espada flutuante que luta sozinha. Mais
-      espadas, mais dano \u2014 sem sangramento."
+    m_Localized: "Voc\xEA arremessa a espada nos inimigos: ela nunca erra, ricocheteia
+      entre eles e some depois do \xFAltimo acerto. Suas espadas flutuantes contam
+      como pets."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -1022,12 +1023,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325574
-    m_Localized: Tamanho
+    m_Localized: "For\xE7a B\xE1rbara"
     m_Metadata:
       m_Items: []
   - m_Id: 1177325575
-    m_Localized: "Seu her\xF3i fica 5% maior por n\xEDvel (at\xE9 +15%), e os ataques
-      que crescem junto com o corpo tamb\xE9m."
+    m_Localized: "L\xE2minas Despertas: a espada arremessada acerta +1 inimigo por
+      n\xEDvel (at\xE9 +3). Terremoto: seu her\xF3i fica 5% maior por n\xEDvel (at\xE9
+      +15%), e os ataques que crescem junto com o corpo tamb\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
@@ -1114,8 +1116,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
-    m_Localized: "+1 pet a cada 4 min, at\xE9 4 pets. Come\xE7a j\xE1 com 1 pet a
-      mais"
+    m_Localized: "+1 pet a cada 4 min, at\xE9 +4 pets. Come\xE7a j\xE1 com 1 pet
+      a mais"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176644
@@ -1744,11 +1746,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827253538816
-    m_Localized: Golpe de Espada
+    m_Localized: Arremesso de Espada
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: "Golpeia com a espada os inimigos \xE0 sua frente."
+    m_Localized: "Arremessa uma espada girat\xF3ria teleguiada: causa 100% do dano
+      em um inimigo e ricocheteia para os pr\xF3ximos, depois some. Come\xE7a acertando
+      1 inimigo."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1757,8 +1761,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093250
     m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido,
-      suas espadas flutuantes atacam 50% mais r\xE1pido e cada golpe de espada cura
-      voc\xEA por inimigo atingido."
+      suas espadas arremessadas voam 2x mais r\xE1pido, suas espadas flutuantes atacam
+      50% mais r\xE1pido e cada golpe de espada cura voc\xEA por inimigo atingido."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -3628,6 +3632,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3978945249447936
     m_Localized: +{0} Ricochete do Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136113668096
+    m_Localized: Espada Ricocheteante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028224
+    m_Localized: +{0} Ricochete da Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028225
+    m_Localized: Mais Pets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028226
+    m_Localized: "+{0} Pet (at\xE9 4)"
     m_Metadata:
       m_Items: []
   references:

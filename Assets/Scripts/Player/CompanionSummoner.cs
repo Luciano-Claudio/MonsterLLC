@@ -26,8 +26,8 @@ public class CompanionSummoner : MonoBehaviour
         if (!GameplayGate.IsActive || hero == null || !HeroCards.RunOpeningDone || HealthSystem.IsDead(hero.stats.health)) return;
         weapons.RemoveAll(w => w == null);
         int level = HeroController.Cards.Level(CardAbility.None, CardStat.AwakenedWeapon);
-        // Lâminas Despertas (rework 2026-12-12): começa com 1 espada, até 5; no Terremoto, nenhuma.
-        int want = hero is Barbarian barb ? BarbarianSpecRules.BladeCount(barb.IsBlades, level) : CompanionRules.WeaponCount(level);
+        // Lâminas Despertas: as espadas são pets (2026-12-18) — 1 + carta "Mais Pets" (até 4) + Matilha (até 8); no Terremoto, nenhuma.
+        int want = hero is Barbarian barb ? BladesWanted(barb.IsBlades) : CompanionRules.WeaponCount(level);
         while (weaponPrefab != null && weapons.Count < want) weapons.Add(Spawn(weaponPrefab));
         while (weapons.Count > want)
         {
@@ -37,6 +37,13 @@ public class CompanionSummoner : MonoBehaviour
         }
         TuneBlades();
         UpdateClone();
+    }
+
+    private static int BladesWanted(bool blades)
+    {
+        if (!blades) return 0;
+        int fixedPets = PetRules.FixedPets(1, HeroController.Cards.Level(CardAbility.None, CardStat.PetCount));
+        return fixedPets + PetSummoner.PackExtrasFor(fixedPets);
     }
 
     // Dano (Lâminas Afiadas) e velocidade (Fúria) das espadas: reaplica só quando muda ou nasce espada nova.

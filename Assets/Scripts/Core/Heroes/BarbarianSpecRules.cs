@@ -16,7 +16,6 @@ public static class BarbarianSpecRules
 
     public const float BladeShare = 0.6f;                // 🔢 dano de cada espada = 60% do herói (era 40%)
     public const float FuryBladeSpeed = 1.5f;            // 🔢 espadas 50% mais rápidas na Fúria
-    public const int MaxBlades = 5;                      // 1 de início + 4 da carta Arma Desperta
 
     public static float SlowFraction(float cardSlow, bool bossOrMini)
     {
@@ -26,7 +25,15 @@ public static class BarbarianSpecRules
 
     public static float StoneSkinPercent(float cardSum) => Mathf.Max(0f, cardSum) * 100f;
 
-    public static int BladeCount(bool blades, int cardLevel) => blades ? Mathf.Min(1 + Mathf.Max(0, cardLevel), MaxBlades) : 0;
-
     public static float BladeDamage(float cardSum) => 1f + Mathf.Max(0f, cardSum);
+
+    // Lâminas Despertas ranged (2026-12-18, usuário): o primário arremessa a espada (RicochetProjectile), teleguiada,
+    // 100% do dano em cada monstro; começa acertando 1, + carta "Espada Ricocheteante" + loja (Força Bárbara). Não volta:
+    // some depois do último acerto. Na Fúria voa 2x mais rápido.
+    public const int SwordBaseHits = 1;          // 🔢
+    public const float SwordBaseSpeed = 15f;     // 🔢 mesma do Escudo do Vingador
+    public const float FurySwordSpeed = 2f;      // 🔢
+    public const float SwordFallbackDistance = 6f; // 🔢 tela vazia: voa até aqui na mira e some
+    public static int SwordHits(float cardSum, int shopLevel) => SwordBaseHits + Mathf.Max(0, Mathf.RoundToInt(cardSum)) + Mathf.Max(0, shopLevel);
+    public static float SwordSpeed(bool fury) => SwordBaseSpeed * (fury ? FurySwordSpeed : 1f);
 }

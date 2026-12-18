@@ -18,13 +18,14 @@ public class PackRulesTests
         Assert.AreEqual(3, PackRules.ExtraPets(true, 480f, 1));
     }
 
+    // Semana da build (2026-12-18): a Matilha dá até +4 por conta própria, teto 8 no total (4 da carta + 4 da Matilha).
     [Test]
-    public void Teto_4_contando_os_outros()
+    public void Matilha_da_no_maximo_4()
     {
-        Assert.AreEqual(3, PackRules.ExtraPets(true, 9999f, 1));
-        Assert.AreEqual(2, PackRules.ExtraPets(true, 9999f, 2), "base + Segunda Fênix");
+        Assert.AreEqual(4, PackRules.ExtraPets(true, 9999f, 1));
+        Assert.AreEqual(4, PackRules.ExtraPets(true, 9999f, 4), "carta no máximo + Matilha cheia = 8");
     }
 
     [Test]
-    public void Ja_com_4_nao_ganha() => Assert.AreEqual(0, PackRules.ExtraPets(true, 9999f, 4));
+    public void Teto_8_contando_os_outros() => Assert.AreEqual(3, PackRules.ExtraPets(true, 9999f, 5));
 }

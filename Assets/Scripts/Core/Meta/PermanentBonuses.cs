@@ -21,6 +21,7 @@ public static class PermanentBonuses
     public static float XpFactor { get; private set; } = 1f;
     public static float GoldFactor { get; private set; } = 1f;
     public static float SizeFactor { get; private set; } = 1f;
+    public static int SizeLevel { get; private set; } // Força Bárbara nas Lâminas: +1 acerto da espada por nível
     public static float FlameAreaFactor { get; private set; } = 1f;
     public static float HordeFactor { get; private set; } = 1f;
     public static float EnemyFactor { get; private set; } = 1f;
@@ -87,6 +88,7 @@ public static class PermanentBonuses
         XpFactor = Up(PermanentStat.Xp) + curseAdd;
         GoldFactor = Up(PermanentStat.Gold) + curseAdd;
         SizeFactor = Up(PermanentStat.Size);
+        SizeLevel = L(PermanentStat.Size);
         FlameAreaFactor = Up(PermanentStat.FlameArea);
         HordeFactor = curse;
         EnemyFactor = 1f + CurseEnemyPerLevel * CurseLevel;

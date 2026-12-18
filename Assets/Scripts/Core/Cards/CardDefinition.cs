@@ -58,7 +58,8 @@ public enum CardStat { Damage, Area, Cooldown, AnimSpeed, MoveSpeed, Magnet, Max
     // Rework do Rogue (2026-12-14): alvos por shuriken, bombinhas da bomba gigante, pares de mini bombas da Cambalhota
     ShurikenTargets, GiantBombShards, RollBombPairs,
     // Rework do Cleric (2026-12-14): pulos do fogo, teto de cura do estouro, raio da órbita, dano dos orbes, cura do Santuário
-    FireJumps, MarkHeal, OrbitRadius, OrbDamage, SanctuaryHeal }
+    FireJumps, MarkHeal, OrbitRadius, OrbDamage, SanctuaryHeal,
+    PetCount } // semana da build (2026-12-18): carta "Mais Pets" de todo herói de pet (1 → 4 fixos)
 public enum CardAbility { None, Primary, Shift, Ultimate }
 // Tipo da carta (muda fundo, rótulo e cor no Cards_Popup): Item = vendedor; Upgrade/Stat = baú;
 // subir de nível pode trazer os 3. Stat = os atributos (etapa 4).

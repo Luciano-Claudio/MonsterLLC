@@ -1,13 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Escudo do Vingador — Shift do Julgamento (2026-12-18, pedido do usuário; arte AvengerShield do usuário).
-// Teleguiado: vai até o 1º alvo, acerta (dano do Shift + Stun), pula para o monstro mais perto ainda não atingido e,
-// sem ninguém por perto ou sem ricochetes, volta para o Paladin. Nunca erra: alvo morto no caminho → troca de alvo.
-// Sem alvo nenhum no arremesso: voa até `point` e volta. Ao voltar chama onReturn (o Paladin arma a recarga).
-public class PaladinAvengerShield : MonoBehaviour
+// Projétil teleguiado que ricocheteia (2026-12-18, pedidos do usuário). Era o PaladinAvengerShield; o mesmo .meta (guid)
+// segue no prefab do escudo.
+// - Escudo do Vingador (Shift do Julgamento): acerta, atordoa e VOLTA para o Paladin (onDone arma a recarga).
+// - Espada arremessada (primário das Lâminas Despertas): acerta e SOME depois do último acerto (home nulo).
+// Vai até o 1º alvo, acerta, pula para o monstro da tela mais perto ainda não atingido. Nunca erra: alvo morto no caminho
+// → troca de alvo. Sem ninguém na tela: voa até `point` e volta (ou some).
+public class RicochetProjectile : MonoBehaviour
 {
-    public static readonly List<PaladinAvengerShield> Alive = new();
+    public static readonly List<RicochetProjectile> Alive = new();
 
     private const float HitDistance = 0.5f; // 🔢
     private const float MaxLife = 10f;      // 🔢 rede de segurança
@@ -17,9 +19,10 @@ public class PaladinAvengerShield : MonoBehaviour
     private Vector2? point;
     private int hitsLeft;
     private float damage, stun, speed, life;
-    private LayerMask enemyLayer;
+    private CardAbility ability;
+    private CloneSource source;
     private bool returning;
-    private System.Action onReturn;
+    private System.Action onDone;
     private readonly HashSet<EnemyController> struck = new();
 
     private static readonly List<EnemyController> found = new();
@@ -28,8 +31,9 @@ public class PaladinAvengerShield : MonoBehaviour
 
     public int HitsDone { get; private set; }
 
+    // home nulo = não volta (some no último acerto). stun 0 = sem Stun.
     public void Launch(Transform home, EnemyController first, Vector2 fallbackPoint, int hits, float damage, float stun,
-        float speed, LayerMask enemyLayer, System.Action onReturn)
+        float speed, CardAbility ability, System.Action onDone)
     {
         this.home = home;
         target = first;
@@ -38,8 +42,20 @@ public class PaladinAvengerShield : MonoBehaviour
         this.damage = damage;
         this.stun = stun;
         this.speed = speed;
-        this.enemyLayer = enemyLayer;
-        this.onReturn = onReturn;
+        this.ability = ability;
+        this.onDone = onDone;
+        source = CloneSource.Current; // clone da carta: o acerto conta para ele
+    }
+
+    // 1º alvo entre os monstros da tela: o mais alinhado com a mira (sem mira, o mais perto). Nulo = ninguém.
+    public static EnemyController PickFirst(Vector2 from, Vector2 aim)
+    {
+        found.Clear();
+        found.AddRange(PetController.EnemiesOnScreen());
+        positions.Clear();
+        foreach (var e in found) positions.Add(e.transform.position);
+        int i = PaladinRules.AvengerFirstTarget(positions, from, aim, float.PositiveInfinity);
+        return i >= 0 ? found[i] : null;
     }
 
     private void OnEnable() => Alive.Add(this);
@@ -70,7 +86,7 @@ public class PaladinAvengerShield : MonoBehaviour
             return;
         }
 
-        if (home == null) { Finish(); return; }
+        if (home == null) { Finish(); return; } // espada: some depois do último acerto
         if (MoveTo(home.position, dt)) Finish();
     }
 
@@ -86,9 +102,9 @@ public class PaladinAvengerShield : MonoBehaviour
     {
         struck.Add(enemy);
         HitsDone++;
-        Sfx.Play(SoundId.PaladinShieldBash); // som provisório
-        HeroDamage.Direct(enemy, damage, CardAbility.Shift);
-        if (enemy == null || enemy.IsDead) return;
+        if (ability == CardAbility.Shift) Sfx.Play(SoundId.PaladinShieldBash); // som provisório (a espada não toca: muitas no ar)
+        HeroDamage.Direct(enemy, damage, ability, from: source);
+        if (stun <= 0f || enemy == null || enemy.IsDead) return;
         var status = enemy.GetComponent<StatusEffectController>();
         if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, stun, 0f);
     }
@@ -111,20 +127,20 @@ public class PaladinAvengerShield : MonoBehaviour
 
     private void Finish()
     {
-        var cb = onReturn;
-        onReturn = null;
+        var cb = onDone;
+        onDone = null;
         Destroy(gameObject);
         cb?.Invoke();
     }
 
-    // Morte/troca de spec: some sem chamar o retorno (quem chama zera o Shift).
+    // Morte/troca de spec: some sem chamar o fim (quem chama zera o Shift).
     public static void ClearAll()
     {
         for (int i = Alive.Count - 1; i >= 0; i--)
         {
             var s = Alive[i];
             if (s == null) continue;
-            s.onReturn = null;
+            s.onDone = null;
             Destroy(s.gameObject);
         }
         Alive.Clear();
