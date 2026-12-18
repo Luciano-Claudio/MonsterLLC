@@ -15,9 +15,9 @@ MonoBehaviour:
   id: badlands_paladin_judgment_shift
   kind: 1
   title: Badlands Rebuke
-  description: '-40% Shield Bash cooldown
+  description: '-40% Avenger''s Shield cooldown
 
-    +1s Shield Bash stun'
+    +2 Shield Ricochets'
   icon: {fileID: -4319964538140293128, guid: 83f916ef8fd82de4a8d277152d67469d, type: 3}
   ability: 2
   stat: 0
@@ -37,6 +37,6 @@ MonoBehaviour:
     stat: 2
     value: 0.4
   - ability: 2
-    stat: 95
-    value: 1
+    stat: 12
+    value: 2
   exclusiveMap: Badlands

@@ -16,19 +16,19 @@ MonoBehaviour:
   heroId: Paladin
   slot: 1
   displayName: Judgment
-  description: Your hammers knock enemies back and stun them. Your Ultimate drops
-    a hammer from the sky.
+  description: Your hammers knock enemies back and stun them. Your Shift throws a
+    ricocheting shield and your Ultimate drops a hammer from the sky.
   icon: {fileID: 1569442689, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 16
   skillNames:
   - Hammer Throw
-  - Shield Bash
+  - Avenger's Shield
   - Sky Hammer
   skillDescriptions:
   - Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly
     stuns them, up to 2 times per enemy.
-  - 'Bashes all around with the shield: pushes enemies back and stuns them. Immune
-    to damage during the bash.'
+  - 'Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets
+    to the next one, then comes back to you. Hits 3 enemies.'
   - A clone drops a giant hammer from the sky where you aim. On auto, it falls on
     the boss or the biggest horde. It pulls every enemy on screen to the center,
     then crushes and stuns them.

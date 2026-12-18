@@ -51,6 +51,47 @@ public static class PaladinRules
     }
 
     // 1 + cartas "+1 Martelo" + loja "Martelos".
+    // Égide (2026-12-18, usuário): "melee-ranged" — o martelo voa pouco. O Julgamento mantém o alcance do prefab.
+    public const float AegisHammerRange = 4f; // 🔢 + raio da explosão (2) ≈ 6
+    public static float HammerRange(bool aegis, float baseRange) => aegis ? Mathf.Min(baseRange, AegisHammerRange) : baseRange;
+
+    // Escudo do Vingador (Shift do Julgamento, 2026-12-18): teleguiado, quica de monstro em monstro e volta ao Paladin.
+    public const int AvengerBaseHits = 3;        // 🔢 + cartas "Ricochete"
+    public const float AvengerStun = 1f;         // 🔢 dobro do martelo (0,5 s)
+    public const float AvengerSpeed = 15f;       // 🔢 mesma do bumerangue
+    public const float AvengerRange = 10f;       // 🔢 procura do 1º alvo (a partir do herói)
+    public const float AvengerBounceRange = 8f;  // 🔢 procura do próximo (a partir do monstro atingido)
+    public static int AvengerHits(float cardBonus) => AvengerBaseHits + Mathf.Max(0, Mathf.RoundToInt(cardBonus));
+
+    // 1º alvo: dentro do alcance, o mais alinhado com a mira (empate → o mais perto). Sem mira: o mais perto. -1 = ninguém.
+    public static int AvengerFirstTarget(IReadOnlyList<Vector2> enemies, Vector2 hero, Vector2 aim, float range)
+    {
+        bool hasAim = aim.sqrMagnitude > 0.0001f;
+        Vector2 a = hasAim ? aim.normalized : Vector2.zero;
+        int best = -1; float bestDot = float.NegativeInfinity, bestDist = float.PositiveInfinity;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            Vector2 d = enemies[i] - hero; float dist = d.magnitude;
+            if (dist > range) continue;
+            float dot = hasAim && dist > 0.0001f ? Vector2.Dot(d / dist, a) : 0f;
+            if (dot > bestDot + 0.0001f || (Mathf.Abs(dot - bestDot) <= 0.0001f && dist < bestDist)) { best = i; bestDot = dot; bestDist = dist; }
+        }
+        return best;
+    }
+
+    // Próximo ricochete: o mais perto que ainda não foi atingido, dentro do alcance. -1 = volta para o Paladin.
+    public static int AvengerNextTarget(IReadOnlyList<Vector2> enemies, IReadOnlyList<bool> struck, Vector2 from, float range)
+    {
+        int best = -1; float bestDist = range * range;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (struck[i]) continue;
+            float d = (enemies[i] - from).sqrMagnitude;
+            if (d <= bestDist) { best = i; bestDist = d; }
+        }
+        return best;
+    }
+
     public static int HammerCount(float cardHammers, int shopLevel) =>
         1 + Mathf.Max(0, Mathf.RoundToInt(cardHammers)) + Mathf.Max(0, shopLevel);
 

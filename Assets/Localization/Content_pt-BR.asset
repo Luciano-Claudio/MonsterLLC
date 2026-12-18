@@ -2274,8 +2274,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: "Seus martelos empurram e atordoam os inimigos. Sua Ultimate derruba
-      um martelo do c\xE9u."
+    m_Localized: "Seus martelos empurram e atordoam os inimigos. O Shift arremessa
+      um escudo que ricocheteia e a Ultimate derruba um martelo do c\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2287,8 +2287,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349764
-    m_Localized: "Golpeia em volta com o escudo: empurra os inimigos e os atordoa.
-      Fica imune a dano durante o golpe. D\xE1 1 carga de escudo."
+    m_Localized: "Golpeia em volta com o escudo: empurra os inimigos, os atordoa
+      e tamb\xE9m arremessa seus martelos. Fica imune a dano durante o golpe. D\xE1
+      1 carga de escudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2300,12 +2301,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
-    m_Localized: Golpe de Escudo
+    m_Localized: Escudo do Vingador
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349772
-    m_Localized: 'Golpeia em volta com o escudo: empurra os inimigos e os atordoa.
-      Fica imune a dano durante o golpe.'
+    m_Localized: "Arremessa um escudo teleguiado que nunca erra: acerta um inimigo,
+      atordoa e ricocheteia para o pr\xF3ximo, depois volta para voc\xEA. Acerta
+      3 inimigos."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349773
@@ -2313,7 +2315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349762
-    m_Localized: Arremessa um martelo que explode no impacto.
+    m_Localized: "Arremessa um martelo a curta dist\xE2ncia que explode no impacto."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
@@ -2369,7 +2371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069825
-    m_Localized: -{0} de Cooldown do Golpe de Escudo
+    m_Localized: -{0} de Cooldown do Escudo
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069826
@@ -2385,7 +2387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069829
-    m_Localized: +{0}s de Atordoamento do Golpe de Escudo
+    m_Localized: +{0}s de Atordoamento do Escudo
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069836
@@ -2499,10 +2501,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875528
-    m_Localized: '-40% de cooldown do Golpe de Escudo
+    m_Localized: '-40% de cooldown do Escudo do Vingador
 
-      +1s de atordoamento
-      do Golpe de Escudo'
+      +2 Ricochetes do
+      Escudo'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875529
@@ -3618,6 +3620,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2724940875599872
     m_Localized: "+{0} de Tamanho do Martelo do C\xE9u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945215893504
+    m_Localized: Escudo Ricocheteante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945249447936
+    m_Localized: +{0} Ricochete do Escudo
     m_Metadata:
       m_Items: []
   references:

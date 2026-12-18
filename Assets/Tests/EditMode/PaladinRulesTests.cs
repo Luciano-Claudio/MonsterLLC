@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using NUnit.Framework;
 
@@ -44,4 +45,35 @@ public class PaladinRulesTests
         Assert.AreEqual(crowd, PaladinRules.SkyHammerTarget(null, null, crowd, front));
         Assert.AreEqual(front, PaladinRules.SkyHammerTarget(null, null, null, front));
     }
+    // Escudo do Vingador (Shift do Julgamento, 2026-12-18): 3 monstros + cartas, 1 s de Stun.
+    [Test] public void Avenger_hits_three_plus_cards()
+    {
+        Assert.AreEqual(3, PaladinRules.AvengerHits(0f));
+        Assert.AreEqual(5, PaladinRules.AvengerHits(2f));
+        Assert.AreEqual(1f, PaladinRules.AvengerStun, 1e-4f);
+    }
+    // 1º alvo: o mais na direção da mira, dentro do alcance; sem mira, o mais perto.
+    [Test] public void Avenger_first_target_follows_aim()
+    {
+        var e = new List<Vector2> { new Vector2(2f, 0f), new Vector2(0f, 5f), new Vector2(0f, 50f) };
+        Assert.AreEqual(1, PaladinRules.AvengerFirstTarget(e, Vector2.zero, Vector2.up, 10f));
+        Assert.AreEqual(0, PaladinRules.AvengerFirstTarget(e, Vector2.zero, Vector2.zero, 10f));
+        Assert.AreEqual(-1, PaladinRules.AvengerFirstTarget(new List<Vector2> { new Vector2(0f, 50f) }, Vector2.zero, Vector2.up, 10f));
+    }
+    // Ricochete: o mais perto que ainda não foi atingido, dentro do alcance; ninguém → -1 (volta).
+    [Test] public void Avenger_next_target_skips_struck()
+    {
+        var e = new List<Vector2> { new Vector2(1f, 0f), new Vector2(3f, 0f), new Vector2(30f, 0f) };
+        var struck = new List<bool> { true, false, false };
+        Assert.AreEqual(1, PaladinRules.AvengerNextTarget(e, struck, Vector2.zero, 8f));
+        struck[1] = true;
+        Assert.AreEqual(-1, PaladinRules.AvengerNextTarget(e, struck, Vector2.zero, 8f));
+    }
+    // Égide (2026-12-18): martelo de alcance curto; Julgamento mantém o alcance longo.
+    [Test] public void Aegis_hammer_range_is_short()
+    {
+        Assert.Less(PaladinRules.HammerRange(true, 10f), 10f);
+        Assert.AreEqual(10f, PaladinRules.HammerRange(false, 10f), 1e-4f);
+    }
+    [Test] public void Auto_avenger_with_anyone_in_range() { Assert.IsFalse(AutoPlayRules.PaladinWantsAvenger(0)); Assert.IsTrue(AutoPlayRules.PaladinWantsAvenger(1)); }
 }

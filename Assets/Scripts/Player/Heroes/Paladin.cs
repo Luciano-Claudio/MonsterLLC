@@ -44,6 +44,15 @@ public class Paladin : HeroController, ICloneHero
     private const float SkyHammerSearchDistance = 30f;     // 🔢 "a tela inteira" para achar o maior grupo
     private int shownIconSpec = -1;
 
+    // ===================== Judgment — Escudo do Vingador (Shift, 2026-12-18) =====================
+    // Sai na mesma animação do ataque (que anda junto); o escudo quica e volta, e só então a recarga arma.
+    [SerializeField] private GameObject avengerShieldPrefab; // AvengerShield.prefab
+    [SerializeField] private Sprite avengerShiftIcon;        // AvengerShield_0
+    private const float AvengerThrowFallback = 0.6f;         // 🔢 sem o evento da animação, o escudo sai mesmo assim
+    private bool avengerPending;
+    private float avengerPendingTimer;
+    private static readonly List<Vector2> avengerPositions = new();
+
     // ===================== Secundária (Shift) — shield bash =====================
     [Header("Habilidade Secundária (Shift) — shield bash (4 triggers cardeais simultâneos)")]
     [SerializeField] private Collider2D shieldBashHitboxN;
@@ -90,6 +99,8 @@ public class Paladin : HeroController, ICloneHero
         isAegis = PaladinRules.AegisFor(spec.id) ?? isAegis;
         ResetBubble();
         PaladinSkyHammer.ClearAll();
+        PaladinAvengerShield.ClearAll();
+        avengerPending = false;
     }
 
     // O Paladin nasce sem bolha; só o Shift e a Ultimate dão cargas. Trocar de spec volta a esse estado (domain reload
@@ -124,6 +135,7 @@ public class Paladin : HeroController, ICloneHero
         if (want == shownIconSpec) return;
         shownIconSpec = want;
         GameEvents.ActionIconOverrideChanged(2, want == 1 ? skyHammerUltIcon : null);
+        GameEvents.ActionIconOverrideChanged(1, want == 1 ? avengerShiftIcon : null);
     }
 
     // Judgment: Ultimate pelo clone, que nasce ao lado do herói (não no meio dos monstros).
@@ -147,7 +159,13 @@ public class Paladin : HeroController, ICloneHero
             }
         }
 
-        if (isUsingSecondaryAbility)
+        if (avengerPending)
+        {
+            avengerPendingTimer += Time.deltaTime;
+            if (avengerPendingTimer >= AvengerThrowFallback) ThrowAvenger();
+        }
+
+        if (isUsingSecondaryAbility && isAegis) // Judgment: o Shift dura o voo do escudo (rede própria no escudo)
         {
             shieldBashElapsed += Time.deltaTime;
             if (shieldBashElapsed >= maxShieldBashDuration)
@@ -175,6 +193,7 @@ public class Paladin : HeroController, ICloneHero
     {
         if (hammerThrowFired) return;
         hammerThrowFired = true;
+        if (avengerPending) { ThrowAvenger(); return; }
 
         HeroDamage.BeginPrimaryAttack();
         Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
@@ -186,6 +205,7 @@ public class Paladin : HeroController, ICloneHero
     private int HammerCount => PaladinRules.HammerCount(Cards.Sum(CardAbility.Primary, CardStat.ProjectileCount), PermanentBonuses.PaladinHammerLevel);
     private float HammerSpeed => hammerSpeed * Cards.GetOwn(CardAbility.Primary, CardStat.ProjectileSpeed);
     private float HammerRadius => hammerExplosionRadius * Cards.Get(CardAbility.Primary, CardStat.Area);
+    private float HammerRangeNow => PaladinRules.HammerRange(isAegis, hammerMaxRange); // Égide: alcance curto
     private float HammerKnockback => PaladinRules.PrimaryKnockback(Cards.GetOwn(CardAbility.Primary, CardStat.Knockback));
 
     private void LaunchHammers(Vector2 origin, Vector2 aim, int count)
@@ -202,7 +222,7 @@ public class Paladin : HeroController, ICloneHero
         // Dano cheio por martelo, sem dividir reserva — mesmo critério dos 8 projéteis da
         // Ultimate do Barbarian (mais martelos = mais dano total, não o mesmo dano mais fraco).
         if (obj.TryGetComponent<PaladinHammer>(out var hammer))
-            hammer.Launch(dir, EffectsBaseDamage, enemyLayerMask, HammerSpeed, hammerMaxRange, HammerRadius, !isAegis, HammerKnockback);
+            hammer.Launch(dir, EffectsBaseDamage, enemyLayerMask, HammerSpeed, HammerRangeNow, HammerRadius, !isAegis, HammerKnockback);
     }
 
     // Leque de ângulos a partir da direção da mira. 1 = só 0° (reto). A partir de 2, abre em
@@ -294,6 +314,7 @@ public class Paladin : HeroController, ICloneHero
     protected override void UseSecondaryAbility()
     {
         ReleasePendingBlades();
+        if (!isAegis) { StartAvengerThrow(); return; }
         AddShieldCharges(PaladinRules.ShiftCharges);
         // Como Mage/Rogue/Cleric: bloqueia o primário (e a Ultimate) durante o golpe — sem isso o ataque automático
         // entrava pelo Any State, cortava o golpe e o fim dele nunca chegava (rede de segurança).
@@ -306,7 +327,44 @@ public class Paladin : HeroController, ICloneHero
 
     // Imune a dano durante a animação inteira (GDD) — reaproveita a flag que o próprio
     // HeroController já liga/desliga ao redor da Habilidade Secundária.
-    protected override bool IsDamageImmune => isUsingSecondaryAbility;
+    protected override bool IsDamageImmune => isUsingSecondaryAbility && isAegis; // o Escudo do Vingador não deixa imune
+
+    // Julgamento: a mesma animação do ataque (com o "andando" do walk_attack, não para o herói). O escudo sai no
+    // AnimationHammerThrowEvent (ou na rede de AvengerThrowFallback) e o primário fica livre assim que a animação acaba.
+    private void StartAvengerThrow()
+    {
+        isAttacking = true;
+        actionElapsed = 0f;
+        hammerThrowFired = false;
+        avengerPending = true;
+        avengerPendingTimer = 0f;
+        AnimatorTrigger("AttackTrigger");
+    }
+
+    private void ThrowAvenger()
+    {
+        avengerPending = false;
+        Vector2 hero = transform.position;
+        int count = Physics2D.OverlapCircle(hero, PaladinRules.AvengerRange, ContactFilter2D.noFilter, OverlapBuffer);
+        EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
+        for (int i = hitTargets.Count - 1; i >= 0; i--) if (hitTargets[i].IsDead) hitTargets.RemoveAt(i);
+        avengerPositions.Clear();
+        foreach (var e in hitTargets) avengerPositions.Add(e.transform.position);
+        Vector2 aim = RawAimDirection;
+        int first = PaladinRules.AvengerFirstTarget(avengerPositions, hero, aim, PaladinRules.AvengerRange);
+        Vector2 fallback = hero + (aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.down) * PaladinRules.AvengerRange * 0.6f;
+
+        if (avengerShieldPrefab == null) { isUsingSecondaryAbility = false; return; }
+        Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
+        var obj = Instantiate(avengerShieldPrefab, hero, Quaternion.identity, HeroController.HerosContainer);
+        var shield = obj.GetComponent<PaladinAvengerShield>();
+        float damage = stats.damage * shieldBashDamageMultiplier * ShiftDamageMultiplier * CentralDamageMultiplier * Cards.Get(CardAbility.Shift, CardStat.Damage);
+        int hits = PaladinRules.AvengerHits(Cards.Sum(CardAbility.Shift, CardStat.ProjectileCount));
+        float stun = PaladinRules.AvengerStun + Cards.Sum(CardAbility.Shift, CardStat.StunDuration);
+        if (shield == null) { Destroy(obj); isUsingSecondaryAbility = false; return; }
+        shield.Launch(transform, first >= 0 ? hitTargets[first] : null, fallback, hits, damage, stun, PaladinRules.AvengerSpeed,
+            enemyLayerMask, () => isUsingSecondaryAbility = false);
+    }
 
     // Animation Event único — os 4 triggers disparam juntos (GDD: "simultaneamente"), não
     // escolhido pela mira como o golpe do Barbarian.
@@ -322,6 +380,11 @@ public class Paladin : HeroController, ICloneHero
         ApplyShieldBashHit(shieldBashHitboxS, damage);
         ApplyShieldBashHit(shieldBashHitboxE, damage);
         ApplyShieldBashHit(shieldBashHitboxW, damage);
+
+        // Égide (2026-12-18, usuário): no dano do golpe, também sai um primário (os martelos, com as cartas).
+        HeroDamage.BeginPrimaryAttack();
+        Sfx.Play(SoundId.PaladinHammerThrow); // som provisório
+        LaunchHammers(transform.position, RawAimDirection, HammerCount);
     }
 
     private void ApplyShieldBashHit(Collider2D hitbox, float damage)
@@ -406,7 +469,7 @@ public class Paladin : HeroController, ICloneHero
     }
 
     // ===================== Auto Play + clone (ativação 2026-12-11) =====================
-    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(hammerMaxRange + HammerRadius); // explosão no fim do voo
+    protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(HammerRangeNow + HammerRadius); // explosão no fim do voo
     // Judgment (2026-12-15, usuário): o martelo pega a tela toda, então vale chefe OU mais de 10 monstros na tela. A regra
     // geral (6 colados no herói) quase nunca batia, porque o próprio Paladin segura a horda longe.
     protected override bool AutoPlayWantsUltimate() =>
@@ -416,8 +479,17 @@ public class Paladin : HeroController, ICloneHero
     protected override bool AutoPlayWantsShift()
     {
         bashReachTimer -= Time.deltaTime;
-        if (bashReachTimer <= 0f) { bashReachTimer = AutoPlayRules.ScanInterval; bashReachCount = CountInBashReach(); }
-        return AutoPlayRules.PaladinWantsBash(bashReachCount);
+        if (bashReachTimer <= 0f) { bashReachTimer = AutoPlayRules.ScanInterval; bashReachCount = isAegis ? CountInBashReach() : CountInAvengerRange(); }
+        return isAegis ? AutoPlayRules.PaladinWantsBash(bashReachCount) : AutoPlayRules.PaladinWantsAvenger(bashReachCount);
+    }
+
+    private int CountInAvengerRange()
+    {
+        int count = Physics2D.OverlapCircle(transform.position, PaladinRules.AvengerRange, ContactFilter2D.noFilter, OverlapBuffer);
+        EnemyController.CollectDistinct(OverlapBuffer, count, hitTargets);
+        int alive = 0;
+        foreach (var e in hitTargets) if (!e.IsDead) alive++;
+        return alive;
     }
 
     private float bashReachTimer;
@@ -492,12 +564,14 @@ public class Paladin : HeroController, ICloneHero
 
     public bool CloneShift(CloneSource s, PetController clone) => false; // golpe de escudo é do corpo do Paladin
 
-    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(hammerMaxRange + HammerRadius);
+    public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(HammerRangeNow + HammerRadius);
 
     // Morte encerra a run: a bolha só some (antes reativava — regra da época em que a morte repetia o dia).
     protected override void OnHeroDeath()
     {
         if (shieldActive) HideBubble();
         PaladinSkyHammer.ClearAll();
+        PaladinAvengerShield.ClearAll();
+        avengerPending = false;
     }
 }

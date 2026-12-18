@@ -84,6 +84,8 @@ public static class AutoPlayRules
     public static bool MageWantsTeleport(int near) => near >= 4; // 🔢
     // Paladin (2026-12-11): golpe de escudo (Stun + empurrão em volta) com 3+ monstros dentro do alcance do golpe.
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
+    // Julgamento (2026-12-18): o Escudo do Vingador é teleguiado e nunca erra — sai com qualquer monstro no alcance.
+    public static bool PaladinWantsAvenger(int inRange) => inRange >= 1;
     public static bool GunslingerWantsShift(int near) => near >= 3; // 🔢 o recuo tira o herói do meio
     public static bool AssassinShadowWantsShift(int near) => near >= 3; // 🔢 cercado → teleporta e deixa a sombra explosiva
     // Blood Mage (2026-12-12): Sacrifício suga com vida baixa e a horda sangrando; Invocador suga sempre que dá (cria Elemental).

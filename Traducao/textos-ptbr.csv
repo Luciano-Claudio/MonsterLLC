@@ -971,17 +971,17 @@ Content;shop.perm_cleric_faith.desc;+1 Holy Bolt per level (up to +5).;+1 Raio S
 Content;spec.paladin_divine_aegis.name;Divine Aegis;Égide Divina;
 Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each charge adds 1/4 of your current HP to a bubble that absorbs damage.;O Golpe de Escudo e a Ultimate dão cargas de escudo. Cada carga soma 1/4 da sua vida atual numa bolha que absorve dano.;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Arremesso de Martelo;
-Content;skill.paladin_divine_aegis.0.desc;Throws a hammer that explodes on impact.;Arremessa um martelo que explode no impacto.;
+Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;Arremessa um martelo a curta distância que explode no impacto.;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Golpe de Escudo;
-Content;skill.paladin_divine_aegis.1.desc;Bashes all around with the shield: pushes enemies back and stuns them. Immune to damage during the bash. Gives 1 shield charge.;Golpeia em volta com o escudo: empurra os inimigos e os atordoa. Fica imune a dano durante o golpe. Dá 1 carga de escudo.;
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";"Golpeia em volta com o escudo: empurra os inimigos, os atordoa e também arremessa seus martelos. Fica imune a dano durante o golpe. Dá 1 carga de escudo.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Espadas Giratórias;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";"Invoca espadas que giram em volta de você, acertando todo inimigo que tocam. Dá 2 cargas de escudo.";
 Content;spec.paladin_judgment.name;Judgment;Julgamento;
-Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Ultimate drops a hammer from the sky.;Seus martelos empurram e atordoam os inimigos. Sua Ultimate derruba um martelo do céu.;
+Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Shift throws a ricocheting shield and your Ultimate drops a hammer from the sky.;Seus martelos empurram e atordoam os inimigos. O Shift arremessa um escudo que ricocheteia e a Ultimate derruba um martelo do céu.;
 Content;skill.paladin_judgment.0.name;Hammer Throw;Arremesso de Martelo;
 Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Arremessa um martelo que explode no impacto. Todo acerto empurra os inimigos e os atordoa por pouco tempo, até 2 vezes por inimigo.";
-Content;skill.paladin_judgment.1.name;Shield Bash;Golpe de Escudo;
-Content;skill.paladin_judgment.1.desc;Bashes all around with the shield: pushes enemies back and stuns them. Immune to damage during the bash.;Golpeia em volta com o escudo: empurra os inimigos e os atordoa. Fica imune a dano durante o golpe.;
+Content;skill.paladin_judgment.1.name;Avenger's Shield;Escudo do Vingador;
+Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";"Arremessa um escudo teleguiado que nunca erra: acerta um inimigo, atordoa e ricocheteia para o próximo, depois volta para você. Acerta 3 inimigos.";
 Content;skill.paladin_judgment.2.name;Sky Hammer;Martelo do Céu;
 Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim. On auto, it falls on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";"Um clone solta um martelo gigante do céu onde você mirar. No automático, ele cai no chefe ou na maior horda. Ele puxa todos os inimigos da tela para o centro e depois esmaga e atordoa.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Martelo das Badlands;
@@ -1007,9 +1007,9 @@ Content;card.badlands_paladin_judgment_primary.desc;"+50% Hammer Throw damage
 -40% de cooldown do Arremesso de Martelo
 +50% de empurrão do Arremesso de Martelo";
 Content;card.badlands_paladin_judgment_shift.title;Badlands Rebuke;Repreensão das Badlands;
-Content;card.badlands_paladin_judgment_shift.desc;"-40% Shield Bash cooldown
-+1s Shield Bash stun";"-40% de cooldown do Golpe de Escudo
-+1s de atordoamento do Golpe de Escudo";
+Content;card.badlands_paladin_judgment_shift.desc;"-40% Avenger's Shield cooldown
++2 Shield Ricochets";"-40% de cooldown do Escudo do Vingador
++2 Ricochetes do Escudo";
 Content;card.badlands_paladin_judgment_ultimate.title;Badlands Tribunal;Tribunal das Badlands;
 Content;card.badlands_paladin_judgment_ultimate.desc;"+50% Sky Hammer damage
 -40% Ultimate energy cost
@@ -1017,11 +1017,11 @@ Content;card.badlands_paladin_judgment_ultimate.desc;"+50% Sky Hammer damage
 -40% de custo de energia da Ultimate
 +30% de tamanho do Martelo do Céu";
 Content;card.paladin_bash_cooldown.title;Shield Drill;Treino de Escudo;
-Content;card.paladin_bash_cooldown.desc;-{0} Shield Bash Cooldown;-{0} de Cooldown do Golpe de Escudo;
+Content;card.paladin_bash_cooldown.desc;-{0} Shield Cooldown;-{0} de Cooldown do Escudo;
 Content;card.paladin_bash_knockback.title;Heavy Shield;Escudo Pesado;
 Content;card.paladin_bash_knockback.desc;+{0} Shield Bash Knockback;+{0} de Empurrão do Golpe de Escudo;
 Content;card.paladin_bash_stun.title;Ringing Blow;Golpe Atordoante;
-Content;card.paladin_bash_stun.desc;+{0}s Shield Bash Stun;+{0}s de Atordoamento do Golpe de Escudo;
+Content;card.paladin_bash_stun.desc;+{0}s Shield Stun;+{0}s de Atordoamento do Escudo;
 Content;card.paladin_blade_damage.title;Sharpened Blades;Espadas Afiadas;
 Content;card.paladin_blade_damage.desc;+{0} Orbiting Blades Damage;+{0} de Dano das Espadas Giratórias;
 Content;card.paladin_blade_duration.title;Lasting Blades;Espadas Duradouras;
@@ -1368,3 +1368,5 @@ Content;card.paladin_sky_hammer_area.title;Wider Impact;Impacto Amplo;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;+{0} de Tamanho do Martelo do Céu;
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;Martelo Mais Pesado;
 Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;+{0} de Dano do Martelo do Céu;
+Content;card.paladin_avenger_ricochet.title;Ricochet Shield;Escudo Ricocheteante;
+Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;+{0} Ricochete do Escudo;

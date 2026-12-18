@@ -2374,7 +2374,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349762
-    m_Localized: Throws a hammer that explodes on impact.
+    m_Localized: Throws a hammer a short distance that explodes on impact.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349763
@@ -2383,7 +2383,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349764
     m_Localized: 'Bashes all around with the shield: pushes enemies back and stuns
-      them. Immune to damage during the bash. Gives 1 shield charge.'
+      them, and also throws your hammers. Immune to damage during the bash. Gives
+      1 shield charge.'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2400,8 +2401,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: Your hammers knock enemies back and stun them. Your Ultimate drops
-      a hammer from the sky.
+    m_Localized: Your hammers knock enemies back and stun them. Your Shift throws
+      a ricocheting shield and your Ultimate drops a hammer from the sky.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2414,12 +2415,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
-    m_Localized: Shield Bash
+    m_Localized: Avenger's Shield
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349772
-    m_Localized: 'Bashes all around with the shield: pushes enemies back and stuns
-      them. Immune to damage during the bash.'
+    m_Localized: 'Throws a homing shield that never misses: it hits an enemy, stuns
+      it and ricochets to the next one, then comes back to you. Hits 3 enemies.'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349773
@@ -2486,9 +2487,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875528
-    m_Localized: '-40% Shield Bash cooldown
+    m_Localized: '-40% Avenger''s Shield cooldown
 
-      +1s Shield Bash stun'
+      +2 Shield Ricochets'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875529
@@ -2509,7 +2510,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069825
-    m_Localized: -{0} Shield Bash Cooldown
+    m_Localized: -{0} Shield Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069826
@@ -2525,7 +2526,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069829
-    m_Localized: +{0}s Shield Bash Stun
+    m_Localized: +{0}s Shield Stun
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069830
@@ -3760,6 +3761,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2724940875599874
     m_Localized: +{0} Sky Hammer Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945215893504
+    m_Localized: Ricochet Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945249447936
+    m_Localized: +{0} Shield Ricochet
     m_Metadata:
       m_Items: []
   references:
