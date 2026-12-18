@@ -12,9 +12,9 @@ using UnityEngine.UI;
 // mesma coisa que o Esc faria na tela em que estão, de propósito (botão visível = mesmo atalho).
 public class MainMenuNavigationUI : MonoBehaviour
 {
-    // Loja permanente (2026-11-27): clicar num herói abre o Select_Confirm (Play / Upgrade); Upgrade abre o
-    // Stats_Painel. Esc: Select_Confirm -> fecha; Stats_Painel -> lista de heróis.
-    private enum MenuState { Main, Credits, Settings, HeroSelect, HeroConfirm, Stats, MapSelect }
+    // Loja geral (2026-12-18): o botão Upgrades do menu principal abre o Stats_Painel (loja da conta);
+    // Esc/Voltar nele -> menu principal. Clicar num herói vai direto pros mapas (o Select_Confirm não aparece mais).
+    private enum MenuState { Main, Credits, Settings, HeroSelect, Stats, MapSelect }
 
     [Tooltip("Vida base/ataque base/história por herói, pro popup de hover do Hero Select (GDD Deadline 8.1, Seção 6).")]
     [SerializeField] private HeroDisplayTableSO heroDisplayTable;
@@ -30,7 +30,6 @@ public class MainMenuNavigationUI : MonoBehaviour
     private GameObject selectConfirm;
     private GameObject statsPanel;
     private PermanentShopUI shop;
-    private Button upgradeButton;
 
     private MenuState state = MenuState.Main;
     private string selectedHero;
@@ -44,14 +43,8 @@ public class MainMenuNavigationUI : MonoBehaviour
         herosPanel = transform.Find("Heros_Painel").gameObject;
         mapPanel = transform.Find("Map_Painel").gameObject;
         selectConfirm = herosPanel.transform.Find("Select_Confirm")?.gameObject;
-        statsPanel = herosPanel.transform.Find("Stats_Painel")?.gameObject;
+        statsPanel = transform.Find("Stats_Painel")?.gameObject;
         if (statsPanel != null) shop = statsPanel.GetComponent<PermanentShopUI>() ?? statsPanel.AddComponent<PermanentShopUI>();
-        if (selectConfirm != null)
-        {
-            upgradeButton = selectConfirm.transform.Find("Upgrade")?.GetComponent<Button>();
-            upgradeButton?.onClick.AddListener(OpenStats);
-            selectConfirm.transform.Find("Play_Game")?.GetComponent<Button>()?.onClick.AddListener(OpenMapSelect);
-        }
         statsPanel?.transform.Find("Background/Back_To_Hero_Painel")?.GetComponent<Button>()?.onClick.AddListener(GoBack);
 
         // Etapas 1+2 (spec 5.1): a run é de uma vez só — sem Continue. O botão fica escondido
@@ -59,6 +52,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         var continueButton = menuButtons.transform.Find("Continue");
         if (continueButton != null) continueButton.gameObject.SetActive(false);
         WireButton(menuButtons.transform, "New_Game", OpenHeroSelect);
+        if (menuButtons.transform.Find("Upgrades") != null) WireButton(menuButtons.transform, "Upgrades", OpenStats);
         WireButton(menuButtons.transform, "Settings", OpenSettings);
         WireButton(menuButtons.transform, "Credits", OpenCredits);
         WireButton(menuButtons.transform, "Exit", QuitGame);
@@ -131,6 +125,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         settingsPanel.SetActive(active == settingsPanel);
         herosPanel.SetActive(active == herosPanel);
         mapPanel.SetActive(active == mapPanel);
+        if (statsPanel != null) statsPanel.SetActive(active == statsPanel);
     }
 
     private void ShowMainMenu()
@@ -157,25 +152,13 @@ public class MainMenuNavigationUI : MonoBehaviour
         selectedHero = null;
         ShowOnly(herosPanel);
         if (selectConfirm != null) selectConfirm.SetActive(false);
-        if (statsPanel != null) statsPanel.SetActive(false);
     }
 
-    // Card do herói -> Select_Confirm (Play / Upgrade). Sem Select_Confirm na cena: direto pro mapa (como antes).
+    // Card do herói -> direto pra escolha de mapa.
     private void OnHeroChosen(string heroKey)
     {
         selectedHero = heroKey;
-        if (selectConfirm == null) { OpenMapSelect(); return; }
-        state = MenuState.HeroConfirm;
-        var catalog = PermanentUpgradeCatalog.Load();
-        var entry = catalog != null ? catalog.Find(heroKey) : null;
-        var icon = selectConfirm.transform.Find("Icon_Hero")?.GetComponent<Image>();
-        var iconSprite = entry == null ? null : entry.confirmIcon != null ? entry.confirmIcon : entry.heroImage;
-        if (icon != null && iconSprite != null) icon.sprite = iconSprite;
-        var label = selectConfirm.transform.Find("Hero_Name")?.GetComponent<TMPro.TMP_Text>();
-        if (label != null) label.text = heroKey;
-        if (upgradeButton != null) upgradeButton.interactable = true; // loja geral (2026-12-18)
-        if (statsPanel != null) statsPanel.SetActive(false);
-        selectConfirm.SetActive(true);
+        OpenMapSelect();
     }
 
     private void OpenMapSelect()
@@ -187,19 +170,10 @@ public class MainMenuNavigationUI : MonoBehaviour
 
     private void OpenStats()
     {
-        if (statsPanel == null || shop == null || string.IsNullOrEmpty(selectedHero)) return;
-        if (selectConfirm != null) selectConfirm.SetActive(false);
+        if (statsPanel == null || shop == null) return;
         state = MenuState.Stats;
-        statsPanel.SetActive(true);
-        shop.Open(selectedHero);
-    }
-
-    private void CloseHeroOverlays()
-    {
-        if (selectConfirm != null) selectConfirm.SetActive(false);
-        if (statsPanel != null) statsPanel.SetActive(false);
-        state = MenuState.HeroSelect;
-        selectedHero = null;
+        ShowOnly(statsPanel);
+        shop.Open();
     }
 
     private void OnWorldChosen(string map)
@@ -216,11 +190,8 @@ public class MainMenuNavigationUI : MonoBehaviour
             case MenuState.Credits:
             case MenuState.Settings:
             case MenuState.HeroSelect:
-                ShowMainMenu();
-                break;
-            case MenuState.HeroConfirm:
             case MenuState.Stats:
-                CloseHeroOverlays(); // fica na lista de heróis
+                ShowMainMenu();
                 break;
             case MenuState.MapSelect:
                 OpenHeroSelect(); // já reseta selectedHero e reabre o Heros_Painel
