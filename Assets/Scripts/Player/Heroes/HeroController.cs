@@ -288,7 +288,13 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // DamageReductionPercent (World Perks, incondicional), os dois se acumulam.
     protected virtual float GetConditionalDamageReductionPercent() => 0f;
     public float CurrentMoveSpeed => EffectiveMoveSpeed; // pet acompanha o herói (PetTargetRules.Speed)
-    private float EffectiveMoveSpeed => stats.moveSpeed * MoveSpeedMultiplier * Cards.Get(CardAbility.None, CardStat.MoveSpeed) * CardSpeedFactor;
+    private float EffectiveMoveSpeed => stats.moveSpeed * MoveSpeedMultiplier * Cards.Get(CardAbility.None, CardStat.MoveSpeed) * CardSpeedFactor * HeroMoveSpeedFactor;
+    // Bônus de velocidade do próprio herói enquanto uma ação dele dura (Coruja do Druid). Padrão 1.
+    protected virtual float HeroMoveSpeedFactor => 1f;
+    // Ações em que o herói anda mesmo fora do estado "Walk" (transformação da Coruja). Padrão: nenhuma.
+    protected virtual bool MovesDuringCurrentAction => false;
+    // Golpe sofrido só pisca (sem a animação de dano), como durante um ataque — formas com arte própria (Coruja).
+    protected virtual bool HitOnlyFlashes => false;
 
     // Catálogo de cartas — buffs temporários de velocidade (Golden Momentum, Adrenaline Rush, Critical
     // Fever, Blood Frenzy). Somam entre si.
@@ -1109,7 +1115,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Animação de dano não trava mais o movimento (pedido do usuário 2026-12-11): o corpo segue na animação
         // de dano e desliza junto (sem gêmeo "_Walk").
         bool inDamageState = animator != null && (isReactingToDamage || AnimatorStateCheck.IsInState(animator, "Damage"));
-        bool canMove = AttackWalkSwap.CanMove(wantsToMove, AnimatorStateCheck.IsInState(animator, "Walk"), attackMoveAllowed, isTrapped, inDamageState);
+        bool canMove = AttackWalkSwap.CanMove(wantsToMove, AnimatorStateCheck.IsInState(animator, "Walk") || MovesDuringCurrentAction, attackMoveAllowed, isTrapped, inDamageState);
         IsAttackWalking = canMove && attackMoveAllowed;
         float moveSpeed = attackMoveAllowed ? EffectiveMoveSpeed * moveSpeedMultiplierDuringPrimaryAttack : EffectiveMoveSpeed;
         // D9.4 — andando contra a horda, empurra os monstros da frente e anda mais devagar.
@@ -1687,7 +1693,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // isTrapped: sem Trapped -> Damage no grafo, um DamageTrigger disparado preso ficaria armado e só
         // dispararia (fora de hora) quando o Trapped terminasse. DoT/aura também toca a animação (2026-12-11);
         // o herói anda durante ela.
-        switch (HeroHitReactionRules.For(isAttacking, isTrapped, isReactingToDamage))
+        switch (HeroHitReactionRules.For(isAttacking || HitOnlyFlashes, isTrapped, isReactingToDamage))
         {
             case HeroHitReaction.Flash: TriggerDamageFlash(); break;
             case HeroHitReaction.Accelerate: AccelerateDamageReaction(); break;

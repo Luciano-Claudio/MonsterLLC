@@ -72,11 +72,12 @@ public class AutoPlayRulesTests
         Assert.IsFalse(AutoPlayRules.RangerWantsRoar(near: 2, bearAlive: true));
     }
 
-    [Test] public void Druid_owl_only_when_hurt_and_pressed()
+    // Semana da build (2026-12-18, usuário): a Coruja cura e ataca — sai com vida em 50% ou menos OU com muitos monstros perto.
+    [Test] public void Druid_owl_when_half_health_or_crowded()
     {
-        Assert.IsTrue(AutoPlayRules.DruidWantsOwl(healthFraction: 0.3f, near: 3));
-        Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.5f, near: 10), "HP alto: não foge");
-        Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.05f, near: 0), "Druid não se cura: sem caso de vida crítica sozinho");
+        Assert.IsTrue(AutoPlayRules.DruidWantsOwl(healthFraction: 0.5f, near: 0), "50% de vida: cura");
+        Assert.IsTrue(AutoPlayRules.DruidWantsOwl(healthFraction: 1f, near: AutoPlayRules.DruidOwlCrowd), "muitos perto: foge");
+        Assert.IsFalse(AutoPlayRules.DruidWantsOwl(healthFraction: 0.51f, near: AutoPlayRules.DruidOwlCrowd - 1));
     }
 
     // Cleric (2026-12-11): Reza (cura) quando a vida cai a 60% ou menos.

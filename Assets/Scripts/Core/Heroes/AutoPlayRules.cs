@@ -67,7 +67,9 @@ public static class AutoPlayRules
     public const float DruidFeralBaseRange = 3f;    // 🔢 alcance da garra (~2,9) no tamanho 1
     public const int DruidLeavesScreenCount = 10;   // 🔢 Folhas pegam a tela inteira: precisa da tela cheia
     // Coruja = fuga (intocável), como a Camuflagem — mas sem o caso de vida crítica (o Druid não se cura).
-    public static bool DruidWantsOwl(float healthFraction, int near) => healthFraction < 0.4f && near >= 3; // 🔢
+    // Semana da build (2026-12-18, usuário): a Coruja cura e ataca — vida em 50% ou menos OU muitos colados (fugir).
+    public const int DruidOwlCrowd = 4; // 🔢 mesmo "muitos" do teleporte do Mage
+    public static bool DruidWantsOwl(float healthFraction, int near) => healthFraction <= 0.5f || near >= DruidOwlCrowd; // 🔢
     // Rugido = buff (redução de dano + veneno nos golpes), como a Fúria do Barbarian: quase sempre ligado.
     public static bool DruidWantsRoar(int near, bool bossNear) => BarbarianWantsFury(near, bossNear);
     public static bool DruidWantsLeaves(int onScreen, bool bossNear) => bossNear || onScreen >= DruidLeavesScreenCount;

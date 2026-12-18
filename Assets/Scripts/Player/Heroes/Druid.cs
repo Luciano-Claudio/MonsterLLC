@@ -198,6 +198,8 @@ public class Druid : HeroController, ICloneHero
     {
         if (!GameplayGate.IsActive) return;
 
+        // Vinhas da Coruja: solta o "resolvendo" 1 quadro depois, pra base ver a transição e armar a recarga.
+        if (owlVinePending) { owlVinePending = false; isAttackResolving = false; }
         base.Update();
         ApplyCurrentColliderShape(); // mira pode mudar a qualquer frame — reaplica o espelhamento sempre
 
@@ -292,6 +294,7 @@ public class Druid : HeroController, ICloneHero
 
     protected override void PrimaryAttack()
     {
+        if (InOwlTrip) { OwlVines(); return; }
         if (isAttacking) return;
 
         if (isElkForm) { StartElkClawAttack(); return; }
@@ -307,6 +310,21 @@ public class Druid : HeroController, ICloneHero
     // verdade acontece depois, no Animation Event DA PRÓPRIA VINHA (Vine.AnimationVineHitEvent),
     // quando a animação dela chega no frame em que "aperta" o alvo. Duas fases, dois eventos,
     // em dois objetos diferentes — não é um hit instantâneo daqui.
+    // Semana da build (2026-12-18): a Coruja não pausa o primário — as vinhas brotam nos monstros perto, sem a
+    // animação humana (a arte é da coruja), no mesmo ritmo (recarga) do ataque.
+    private bool owlVinePending;
+    private bool InOwlTrip => isUsingSecondaryAbility && !isElkForm;
+    private void OwlVines()
+    {
+        HeroDamage.BeginPrimaryAttack();
+        SpawnVinesOn(EnemiesNear(transform.position), VineCountFor(false));
+        owlVinePending = true;
+    }
+    protected override float HeroMoveSpeedFactor => isOwlForm || InOwlTrip ? DruidRules.OwlSpeedFactor : 1f;
+    protected override bool MovesDuringCurrentAction => InOwlTrip; // anda também no transformar-em e no voltar
+    protected override bool HitOnlyFlashes => InOwlTrip;           // sem animação de dano humana em cima da coruja
+    protected override float HeroRegenPercentPerSecond => isOwlForm ? DruidRules.OwlRegenPerSecond : 0f;
+
     public void AnimationVineSummonEvent()
     {
         if (vineHitFired) return;
@@ -873,7 +891,7 @@ public class Druid : HeroController, ICloneHero
     // estava a caminho não pode contar enquanto o Druid está escondido/em transição.
     // D9.1: a imunidade do Shift vale só pra Coruja (Floresta). O Shift do urso (Rugido) usa
     // isUsingSecondaryAbility pro buff inteiro e dá REDUÇÃO de dano, não imunidade.
-    protected override bool IsDamageImmune => isTransformImmune || (isUsingSecondaryAbility && !isElkForm);
+    protected override bool IsDamageImmune => isTransformImmune; // Coruja não é mais imune (2026-12-18)
 
     // GDD: morrer DURANTE a transformação é a única exceção — pula a conversão proporcional e
     // segue o fluxo universal de morte (stats.maxHealth já volta a ser o humano aqui, embora a
@@ -885,6 +903,7 @@ public class Druid : HeroController, ICloneHero
     {
         roarRemaining = 0f;
         DruidFungus.ClearAll();
+        if (InOwlTrip) ForceEndOwl(); // 2026-12-18: a Coruja não é mais imune — dá pra morrer voando
         if (!isElkForm) return;
 
         // Mesmo critério do EndRoll do Rogue — morrer no meio da cabeçada não pode deixar o
@@ -929,8 +948,7 @@ public class Druid : HeroController, ICloneHero
         // — a Coruja bloqueia SÓ ataque (GDD), então isAttacking nunca vira false até o fim;
         // o movimento continua livre porque o gate de movimento do HeroController.Update() é
         // por nome de estado do Animator, não por isAttacking (ver Seção 0, item 8 / Seção 5).
-        isAttacking = true;
-        actionElapsed = 0f;
+        // 2026-12-18: isAttacking fica false — o primário continua (vinhas) durante a viagem inteira.
 
         // Coruja é reposicionamento — sem tirar a colisão com monstro, o Druid continuaria
         // empurrando/travando neles (sem levar dano, mas preso do mesmo jeito), o que anula a
@@ -950,7 +968,6 @@ public class Druid : HeroController, ICloneHero
         isOwlForm = true;
         owlElapsed = 0f;
         fungusTimer = 0f;
-        IsPlayerUntargetable = true;
     }
 
     // Rework 2026-12-14: a Coruja (Verdant) solta 1 fungo a cada FungusInterval onde está; acima do teto o mais velho some.
@@ -992,15 +1009,29 @@ public class Druid : HeroController, ICloneHero
     private void EndOwlForm()
     {
         isOwlForm = false;
-        IsPlayerUntargetable = false;
         AnimatorTrigger("OwlTransformEndTrigger");
         Sfx.Play(SoundId.DruidOwl);
+    }
+
+    // Sem imunidade (2026-12-18), Prisão/Stun e morte podem cortar a viagem: o Animator pula pro Trapped/Die e o
+    // evento de fim nunca chega. Encerra na hora (colisão com monstro de volta, recarga arma), como o teleporte do Mage.
+    protected override bool SecondaryEndsByAnimation => !isElkForm;
+    protected override float SecondaryAbilityMaxTrip => OwlDuration() + 3f; // 🔢 start + voo + end, com folga
+    protected override void InterruptSecondaryAbility(bool byTrap)
+    {
+        if (isElkForm) { base.InterruptSecondaryAbility(byTrap); return; }
+        ForceEndOwl();
+    }
+    private void ForceEndOwl()
+    {
+        isOwlForm = false;
+        isUsingSecondaryAbility = false;
+        Physics2D.IgnoreLayerCollision(gameObject.layer, LayerMask.NameToLayer("Enemy"), false);
     }
 
     // Animation Event no fim do clipe "end" (coruja virando herói de novo).
     public void AnimationOwlEndEvent()
     {
-        isAttacking = false;
         isUsingSecondaryAbility = false;
         Physics2D.IgnoreLayerCollision(gameObject.layer, LayerMask.NameToLayer("Enemy"), false);
     }

@@ -6,6 +6,9 @@ public static class DruidRules
     public const string SpecVerdantGrace = "druid_verdant_grace"; // Floresta (humano: vinhas, Coruja, Folhas)
     public const string SpecPrimalFury = "druid_primal_fury";     // Feral (urso: garra, Rugido, Cabeçada)
     public const float SizePerLevel = 0.05f; // 🔢
+    // Coruja (semana da build, 2026-12-18): sem imunidade nem invisibilidade; cura 10% da vida em 5 s e voa 30% mais rápido.
+    public const float OwlRegenPerSecond = 0.02f; // 🔢 fração da vida máxima por segundo (5 s = 10%)
+    public const float OwlSpeedFactor = 1.3f;     // 🔢
 
     // Vinhas por ataque: base + cartas (ProjectileCount, arredondado) + loja (só na Floresta).
     public static int VineCount(int baseCount, float cardProjectiles, int permanentLevel, bool feral) =>
