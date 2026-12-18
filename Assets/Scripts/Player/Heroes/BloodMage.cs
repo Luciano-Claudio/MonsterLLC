@@ -332,21 +332,14 @@ public class BloodMage : HeroController, ICloneHero
 
     protected override void UseSecondaryAbility()
     {
-        isAttacking = true; // channel sem movimento — só durante a animação de sugar
-        actionElapsed = 0f;
+        // Semana da build (2026-12-18, usuário): sugar não trava mais o primário nem o andar — sem a animação do corpo,
+        // o efeito sai na hora (orbs de sangue voltam até o Blood Mage onde ele estiver).
         extractHitFired = false;
-
-        // Pose travada numa das 4 diagonais — mesmo critério do RollAimX/Y da Cambalhota / da
-        // reza do Cleric.
-        if (animator != null)
-        {
-            Vector2 pose = DirectionUtility.SnapTo4Diagonals(RawAimDirection);
-            animator.SetFloat("ExtractAimX", pose.x);
-            animator.SetFloat("ExtractAimY", pose.y);
-        }
-
-        AnimatorTrigger("SecondaryAbilityTrigger");
+        AnimationExtractBloodEvent();
+        LightFlashPool.Flash(transform.position, SuckFlashColor, 2f, 0.6f, 0.3f);
+        isUsingSecondaryAbility = false; // arma a recarga no próximo Update() da base
     }
+    private static readonly Color SuckFlashColor = new(0.8f, 0.1f, 0.15f, 1f);
 
     // Animation Event, no fim da reza — acerta até extractTargetCount monstros vivos mais
     // próximos (nunca repete, mesmo critério da vinha do Druid) e solta 1 orb de sangue por
@@ -500,11 +493,11 @@ public class BloodMage : HeroController, ICloneHero
     {
         Heal(healAmount);
         Sfx.Play(SoundId.BloodOrbArrive); // várias orbes juntas = minInterval do SoundLibrary segura
-
-        if (isAttacking || consumeCooldownRemaining > 0f) return;
-
-        isAttacking = true;
-        AnimatorTrigger("ConsumeBloodTrigger");
+        // Semana da build (2026-12-18, usuário): o Shift não interrompe o andar nem o primário — a animação de consumir
+        // sangue (que travava o Blood Mage) saiu; fica uma piscada de cura.
+        if (consumeCooldownRemaining > 0f) return;
+        consumeCooldownRemaining = consumeBloodCooldown;
+        GetComponent<StatusEffectController>()?.FlashStatus(StatusEffectType.Heal, 0.3f);
     }
 
     // Animation Event, no fim do clipe "consume_blood".

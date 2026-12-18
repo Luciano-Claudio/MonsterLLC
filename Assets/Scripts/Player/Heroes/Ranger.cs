@@ -617,15 +617,13 @@ public class Ranger : HeroController, ICloneHero
         isUsingSecondaryAbility = false;
     }
 
-    // Rugido: o mesmo assobio de chamar o urso (summonpet). O efeito sai no AnimationSummonPetEvent.
+    // Rugido: o urso provoca na hora (semana da build, 2026-12-18, usuário: Shift não trava o primário) — sem o assobio
+    // do corpo, o Ranger segue andando e atirando.
     private void Whistle()
     {
-        isAttacking = true;
-        actionElapsed = 0f;
-        whistleForShift = true;
-        ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "Assobio Rápido"
         Sfx.Play(SoundId.RangerSummon);
-        AnimatorTrigger("SummonPetTrigger");
+        StartRoar();
+        isUsingSecondaryAbility = false; // arma a recarga no próximo Update() da base
     }
 
     private void EndWhistleShift()

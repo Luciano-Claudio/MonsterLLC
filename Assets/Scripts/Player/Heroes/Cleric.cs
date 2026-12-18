@@ -441,22 +441,9 @@ public class Cleric : HeroController, ICloneHero
 
     protected override void UseSecondaryAbility()
     {
-        isAttacking = true; // bloqueia primário/ultimate durante a reza inteira
-        actionElapsed = 0f;
-
-        // Correção: a GDD original dizia "4 direções (N/E/S/W)" cardeal, mas a arte real da
-        // Reza é diagonal (NE/NW/SE/SW) — mesmo caso da Cambalhota do Rogue (Sprint 22).
-        // RawAimDirection já está fresco aqui: TryUseSecondaryAbility() (base) força a
-        // releitura da mira antes de chamar este método.
-        Vector2 prayDirection = DirectionUtility.SnapTo4Diagonals(RawAimDirection);
-        if (animator != null)
-        {
-            animator.SetFloat("PrayDirX", prayDirection.x);
-            animator.SetFloat("PrayDirY", prayDirection.y);
-        }
-
-        ApplyAbilityAnimSpeed(CardAbility.Shift); // carta "+Velocidade da Reza"
-        AnimatorTrigger("HealTrigger");
+        // Semana da build (2026-12-18, usuário): a Reza não trava mais o primário nem o andar — sem a animação de reza do
+        // corpo; o efeito (marcas que explodem / ondas de cura do ClericShiftEffect) roda sozinho.
+        isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
 
         // Julgamento: sem o efeito de cura da Reza — o Cleric reza e, no meio da reza, as marcas explodem.
         if (isPenance)
