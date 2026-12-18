@@ -129,4 +129,14 @@ public static class AssassinRules
         executor && bladeIndex > 0 ? ExecutorExtraBladeFactor : 1f;
 
     public static int ShadowsToRemove(int alive, int adding, int max) => Mathf.Max(0, alive + adding - max);
+
+    // Clone Ninja (2026-12-18, usuário): o primário sai de um clone (o Assassin nunca para nem some). Depois de atacar,
+    // o clone fica NinjaLingerSeconds no lugar como isca de monstro comum e golpeia quem encosta.
+    public const float NinjaLingerSeconds = 2f;   // 🔢
+    public const float NinjaStrikeInterval = 0.5f; // 🔢
+    public const float NinjaStrikeShare = 0.2f;    // 🔢 × dano do ataque
+    public const float NinjaTouchRadius = 0.8f;    // 🔢 mesmo encosto da sombra
+    public const int MaxNinjas = 6;                // 🔢 vivos ao mesmo tempo (o mais velho some)
+    public static float NinjaStrike(float attackDamage) => attackDamage * NinjaStrikeShare;
+    public static int NinjasToRemove(int alive, int adding) => Mathf.Max(0, alive + adding - MaxNinjas);
 }

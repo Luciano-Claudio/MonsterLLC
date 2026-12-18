@@ -63,6 +63,12 @@ public class Assassin : HeroController, ICloneHero
     [SerializeField] private float maxActionDuration = 3f; // 🔢 ajustável
     private float actionElapsed;
 
+    // Clone Ninja (2026-12-18, usuário): o primário sai de um clone preto no lugar do Assassin, que nunca para nem some
+    // (antes, com ataque rápido, ficava 100% parado). Sem prefab = jeito antigo (o próprio Assassin ataca).
+    [SerializeField] private GameObject ninjaClonePrefab;
+    private AssassinNinjaClone currentNinja;
+    private bool ninjaPending;
+
     // ===================== Ultimate — forma sombria =====================
     [Header("Ultimate — forma sombria (GDD Seção 17.9)")]
     [SerializeField] private RuntimeAnimatorController shadowAnimatorController; // substitui TODAS as animações durante a forma sombria
@@ -117,6 +123,7 @@ public class Assassin : HeroController, ICloneHero
         base.Awake();
         humanController = animator != null ? animator.runtimeAnimatorController : null;
         AssassinShadow.ClearAll(); // herói novo (início de run): nenhuma sombra da run anterior
+        AssassinNinjaClone.ClearAll();
         bodySpriteRenderer = GetComponent<SpriteRenderer>();
     }
 
@@ -124,6 +131,8 @@ public class Assassin : HeroController, ICloneHero
     {
         if (!GameplayGate.IsActive) return;
         base.Update();
+
+        if (ninjaPending && currentNinja == null) FinishNinjaAttack(); // clone sumiu sem avisar: nunca prende o primário
 
         if (isAttacking)
         {
@@ -178,6 +187,8 @@ public class Assassin : HeroController, ICloneHero
         isAttacking = false;
         isAttackResolving = false;
         isUsingSecondaryAbility = false;
+        currentNinja = null;
+        ninjaPending = false;
     }
 
     // ===================== Primário =====================
@@ -185,6 +196,8 @@ public class Assassin : HeroController, ICloneHero
     protected override void PrimaryAttack()
     {
         if (isAttacking) return;
+
+        if (ninjaClonePrefab != null) { StartNinjaAttack(); return; }
 
         isAttacking = true;
         actionElapsed = 0f;
@@ -209,7 +222,52 @@ public class Assassin : HeroController, ICloneHero
 
         isDashInvisible = true;
         if (bodySpriteRenderer != null) bodySpriteRenderer.enabled = false;
+        LaunchBlades(transform.position);
+    }
 
+    // ===================== Clone Ninja (2026-12-18) =====================
+    // O primário não usa isAttacking (o Assassin anda e mira livre); isAttackResolving segura o próximo ataque até o
+    // clone terminar o attack_end — mesmo ritmo de antes, inclusive na forma sombria (sem cooldown).
+    private void StartNinjaAttack()
+    {
+        isThousandBladesVariant = isStealthActive;
+        HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
+        dashDirection = RawAimDirection;
+        float speed = animator != null ? animator.GetFloat("ActionSpeedMultiplier") : 1f;
+        float strike = AssassinRules.NinjaStrike(stats.damage * CentralDamageMultiplier * Cards.Get(CardAbility.Primary, CardStat.Damage));
+        currentNinja = AssassinNinjaClone.Spawn(ninjaClonePrefab, this, transform.position, dashDirection, isThousandBladesVariant,
+            Mathf.Abs(transform.localScale.x), speed, strike, enemyLayerMask);
+        ninjaPending = true;
+        if (currentNinja == null) FinishNinjaAttack();
+    }
+
+    // AssassinNinjaClone.AnimationDashStartEndEvent: as lâminas saem do clone, com as regras de cada especialização.
+    public void LaunchNinjaBlades(AssassinNinjaClone ninja, Vector2 origin, Vector2 aim, bool thousand)
+    {
+        if (ninja != currentNinja) { ninja.BladesReturned(); return; }
+        dashDirection = aim;
+        isThousandBladesVariant = thousand;
+        LaunchBlades(origin);
+        if (activeDashProjectiles.Count == 0) ninja.BladesReturned();
+    }
+
+    public void OnNinjaAttackDone(AssassinNinjaClone ninja)
+    {
+        if (ninja == currentNinja) FinishNinjaAttack();
+    }
+
+    private void FinishNinjaAttack()
+    {
+        currentNinja = null;
+        ninjaPending = false;
+        isAttackResolving = false; // só aqui o cooldown real começa a contar (Seção 53 do GDD)
+        isThousandBladesVariant = false;
+    }
+
+    protected override bool CanAimDuringPrimaryAttack => ninjaClonePrefab != null;
+
+    private void LaunchBlades(Vector2 origin)
+    {
         GameObject prefab = isThousandBladesVariant ? thousandBladesProjectilePrefab : dashProjectilePrefab;
         if (prefab == null) return;
 
@@ -227,7 +285,7 @@ public class Assassin : HeroController, ICloneHero
         AssassinRules.ShadowBladeLayout(blades, dashFanAngleStep, BladeReach, radius, dashAngles, dashReaches);
         // Executor: a 1ª lâmina vai na mira; cada extra caça o monstro mais ferido no alcance (sem repetir).
         // Sem vítima sobrando, a extra sai no ângulo do leque de hoje.
-        var victims = isExecutor && blades > 1 ? FindVictims(transform.position, speed * DashStartClipSeconds) : null;
+        var victims = isExecutor && blades > 1 ? FindVictims(origin, speed * DashStartClipSeconds) : null;
         int victimIndex = 0;
         if (isExecutor) Sfx.Play(SoundId.AssassinThrust);
         for (int i = 0; i < dashAngles.Count; i++)
@@ -238,12 +296,12 @@ public class Assassin : HeroController, ICloneHero
             {
                 if (i > 0 && victims != null && victimIndex < victims.Count) victim = victims[victimIndex++];
                 dir = i == 0 ? dashDirection
-                    : victim != null ? ((Vector2)(victim.transform.position - transform.position)).normalized
+                    : victim != null ? ((Vector2)victim.transform.position - origin).normalized
                     : RotateDegrees(dashDirection, dashAngles[i]);
             }
             else dir = RotateDegrees(dashDirection, dashAngles[i]);
 
-            var obj = Instantiate(prefab, transform.position, Quaternion.identity, HeroController.HerosContainer);
+            var obj = Instantiate(prefab, origin, Quaternion.identity, HeroController.HerosContainer);
             var projectile = obj.GetComponent<AssassinDashProjectile>();
             // Dano CHEIO por projétil, sem dividir entre eles — mesmo critério do martelo do
             // Paladin/leque do Blood Mage.
@@ -383,8 +441,9 @@ public class Assassin : HeroController, ICloneHero
     // ÚLTIMO da leva voltar (dashProjectileCount > 1 pode ter vários viajando juntos).
     public void OnDashProjectileReturned(AssassinDashProjectile projectile)
     {
-        activeDashProjectiles.Remove(projectile);
-        if (activeDashProjectiles.Count > 0) return;
+        // Só as lâminas da leva atual (as do clone da carta também chamam aqui e não reaparecem ninguém).
+        if (!activeDashProjectiles.Remove(projectile) || activeDashProjectiles.Count > 0) return;
+        if (currentNinja != null) { currentNinja.BladesReturned(); return; }
 
         isDashInvisible = false;
         if (bodySpriteRenderer != null) bodySpriteRenderer.enabled = true;
@@ -513,6 +572,7 @@ public class Assassin : HeroController, ICloneHero
             ClearStealthIcons();
         }
         AssassinShadow.ClearAll();
+        AssassinNinjaClone.ClearAll();
         stealthEndPending = false; // sem isso, o respawn (isAttacking volta a false) dispararia um EndStealthForm() póstumo
         ForceEndAction();
     }

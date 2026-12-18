@@ -52,4 +52,14 @@ public class AssassinRulesTests
         Assert.AreEqual(0.5f, AssassinRules.BladeDamageFactor(true, 7), 1e-4f);
         Assert.AreEqual(1f, AssassinRules.BladeDamageFactor(false, 3), 1e-4f);
     }
+
+    // Clone Ninja (2026-12-18, usuário): o primário sai de um clone; depois de atacar ele fica 2 s, chama os monstros
+    // comuns e golpeia quem encosta com 20% do dano a cada 0,5 s; no máximo 6 vivos (o mais velho some).
+    [Test] public void Ninja_strike_twenty_percent() => Assert.AreEqual(20f, AssassinRules.NinjaStrike(100f), 1e-4f);
+
+    [Test] public void Ninjas_cap_six()
+    {
+        Assert.AreEqual(0, AssassinRules.NinjasToRemove(5, 1));
+        Assert.AreEqual(1, AssassinRules.NinjasToRemove(6, 1));
+    }
 }
