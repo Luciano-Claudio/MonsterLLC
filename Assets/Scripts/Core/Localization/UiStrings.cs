@@ -161,6 +161,33 @@ public static class UiStrings
     public static readonly LocString LoadingWorld = new("ui.loading.world", "Generating world...");
     public static readonly LocString LoadingEntities = new("ui.loading.entities", "Loading entities...");
     public static readonly LocString LoadingShop = new("ui.loading.shop", "Reopening shop...");
+    // UI fase 2 (2026-12-18): etapas do loading (✓/●/○) e dicas que trocam a cada 5 s.
+    public static readonly LocString LoadingStepScene = new("ui.loading.step_scene", "Loading scene");
+    public static readonly LocString LoadingStepHero = new("ui.loading.step_hero", "Creating hero");
+    public static readonly LocString LoadingStepWorld = new("ui.loading.step_world", "Generating world");
+    public static readonly LocString LoadingStepEnter = new("ui.loading.step_enter", "Entering world");
+    public static readonly LocString LoadingRandomMap = new("ui.loading.random_map", "Random map");
+    public static readonly LocString Tip01 = new("ui.tip.01", "Auto Play uses your attack, Shift and Ultimate for you. You only need to move.");
+    public static readonly LocString Tip02 = new("ui.tip.02", "Each hero has 2 specializations: you pick one at the start of every run.");
+    public static readonly LocString Tip03 = new("ui.tip.03", "The gold you collect stays with you after the run. Spend it in Upgrades.");
+    public static readonly LocString Tip04 = new("ui.tip.04", "Upgrades count for every hero.");
+    public static readonly LocString Tip05 = new("ui.tip.05", "The Legendary Weapon strengthens each hero's weapon in a different way.");
+    public static readonly LocString Tip06 = new("ui.tip.06", "The Random map gives +50% gold.");
+    public static readonly LocString Tip07 = new("ui.tip.07", "In the Badlands, monsters and bosses have +50% health.");
+    public static readonly LocString Tip08 = new("ui.tip.08", "In Dreadwood, healing is halved and monsters are faster.");
+    public static readonly LocString Tip09 = new("ui.tip.09", "In The Void it is always night.");
+    public static readonly LocString Tip10 = new("ui.tip.10", "A maxed upgrade can be turned off without losing it.");
+    public static readonly LocString Tip11 = new("ui.tip.11", "Refunding your upgrades returns 100% of the gold.");
+    public static readonly LocString Tip12 = new("ui.tip.12", "Every new level lets you choose a card.");
+    public static readonly LocString Tip13 = new("ui.tip.13", "Reroll swaps the cards you are offered.");
+    public static readonly LocString Tip14 = new("ui.tip.14", "Pets hunt across the whole screen.");
+    public static readonly LocString Tip15 = new("ui.tip.15", "Magnet pulls what monsters drop from farther away.");
+    public static readonly LocString Tip16 = new("ui.tip.16", "The Revival upgrade gives you a second chance in the run.");
+    public static readonly LocString Tip17 = new("ui.tip.17", "Keep moving: standing still lets the horde surround you.");
+    public static readonly LocString Tip18 = new("ui.tip.18", "Each hero plays very differently. Try them all!");
+    public static readonly LocString Tip19 = new("ui.tip.19", "Esc (or Start on the controller) pauses the game.");
+    public static readonly LocString Tip20 = new("ui.tip.20", "Each map has its own rule: read it before choosing.");
+    public static readonly LocString[] LoadingTips = { Tip01, Tip02, Tip03, Tip04, Tip05, Tip06, Tip07, Tip08, Tip09, Tip10, Tip11, Tip12, Tip13, Tip14, Tip15, Tip16, Tip17, Tip18, Tip19, Tip20 };
     public static readonly LocString ControlsPressKey = new("ui.controls.press_key", "Press a key or mouse button.\nEsc cancels.");
     public static readonly LocString ControlsPressButton = new("ui.controls.press_button", "Press a controller button.\nEsc cancels.");
 
