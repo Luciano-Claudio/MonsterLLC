@@ -11,6 +11,24 @@ public static class UiStrings
     public static readonly LocString SummaryTabHealing = new("ui.summary.tab.healing", "Healing");
     public static readonly LocString SummaryTabHealth = new("ui.summary.tab.health", "Health");
     public static readonly LocString SummaryTabBuild = new("ui.summary.tab.build", "Build");
+    // UI fase 3 (2026-12-18): aba Status da pausa (ficha do herói) e botão Build.
+    public static readonly LocString SummaryTabStatus = new("ui.summary.tab.status", "Status");
+    public static readonly LocString PauseBuild = new("ui.pause.build", "Build");
+    public static readonly LocString PauseBack = new("ui.pause.back", "Back");
+    public static readonly LocString StatMaxHealth = new("ui.stat.max_health", "Max health");
+    public static readonly LocString StatDamage = new("ui.stat.damage", "Damage");
+    public static readonly LocString StatCritChance = new("ui.stat.crit_chance", "Critical chance");
+    public static readonly LocString StatCritDamage = new("ui.stat.crit_damage", "Critical damage");
+    public static readonly LocString StatReduction = new("ui.stat.reduction", "Damage reduction");
+    public static readonly LocString StatRegen = new("ui.stat.regen", "Regeneration");
+    public static readonly LocString StatSpeed = new("ui.stat.speed", "Speed");
+    public static readonly LocString StatArea = new("ui.stat.area", "Area");
+    public static readonly LocString StatCooldown = new("ui.stat.cooldown", "Cooldown");
+    public static readonly LocString StatProjectiles = new("ui.stat.projectiles", "Projectiles");
+    public static readonly LocString StatMagnet = new("ui.stat.magnet", "Magnet");
+    public static readonly LocString StatXp = new("ui.stat.xp", "XP");
+    public static readonly LocString StatGold = new("ui.stat.gold", "Gold");
+    public static readonly LocString StatLifesteal = new("ui.stat.lifesteal", "Lifesteal");
     public static readonly LocString SummaryHero = new("ui.summary.hero", "Hero");
     public static readonly LocString SummaryMap = new("ui.summary.map", "Map");
     public static readonly LocString SummaryLevel = new("ui.summary.level", "Level");

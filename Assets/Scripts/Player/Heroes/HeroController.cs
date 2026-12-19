@@ -1584,11 +1584,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // nunca substitui — por isso os 2 "if" separados, não um só somado antes do clamp.
         // Etapa 3: Iron Plate/Iron Will (cartas DamageTaken) somam com a de Mundo, com teto (RunSettings).
         // Balanceamento ×10 (spec 5): cada redução vale sobre o que sobra, sem teto (antes: soma com teto de 75%).
-        reductionParts.Clear();
-        reductionParts.Add(DamageReductionPercent / 100f);
-        foreach (var (_, value) in HeroStateCardEffects.ExtraReductionParts) reductionParts.Add(value);
-        reductionParts.Add(PermanentBonuses.ArmorAdd); // loja permanente (Armor)
-        float reductionFactor = HeroDamageRules.ReductionFactor(reductionParts) * Cards.Remainder(CardAbility.None, CardStat.DamageTaken);
+        float reductionFactor = CardReductionFactor;
         if (reductionFactor < 1f)
         {
             float before = amount;
@@ -1870,6 +1866,8 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Regeneração própria do herói (fração da vida máxima por segundo), somada à da loja/cartas — mesmo teto e mesmo
     // texto a cada 2 s. Ex.: Benediction do Cleric (2026-12-11). Default: nada.
     protected virtual float HeroRegenPercentPerSecond => 0f;
+    // Bônus de chance de crítico que o próprio herói soma nos golpes (Gunslinger Deadeye) — a aba Status mostra igual.
+    public virtual float CritChanceBonus => 0f;
 
     private void UpdateHpRegen()
     {
@@ -1882,10 +1880,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         float max = EffectiveMaxHealth;
         float map = MapRun.Modifiers.healMultiplier;
         float healed = 0f;
-        float regen = HealRules.ShopRegenPercent(PermanentBonuses.RegenLevel)
-            + HealRules.RegenPercent(Cards.Level(CardAbility.None, CardStat.Regen)) * map
-            + HpRegenPercentPerSecond / 100f
-            + HeroRegenPercentPerSecond;
+        float regen = RegenPercentPerSecond;
         if (regen > 0f) using (StatSource.Push(StatSource.Regen)) healed += HealContinuous(max * regen * dt);
         healed += WindowRegen(CardRunState.CrimsonWindow, CardStat.Lifesteal, max * map * dt);
         healed += WindowRegen(CardRunState.VitalWindow, CardStat.VitalBond, max * map * dt);
@@ -1937,6 +1932,27 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     // Resumo da run: a redução somada (Mundo + cartas DamageTaken + cartas de estado + loja) divide o evitado
     // na proporção de cada parte (RunStatsRules.SplitProportional).
     private static readonly List<float> reductionParts = new();
+
+    // Fator do golpe recebido (perks de Mundo + efeitos de carta ligados + loja + cartas de dano recebido). Um ponto só:
+    // o TakeDamage usa isto e a aba Status da pausa também (UI fase 3, 2026-12-18).
+    public float CardReductionFactor
+    {
+        get
+        {
+            reductionParts.Clear();
+            reductionParts.Add(DamageReductionPercent / 100f);
+            foreach (var (_, value) in HeroStateCardEffects.ExtraReductionParts) reductionParts.Add(value);
+            reductionParts.Add(PermanentBonuses.ArmorAdd); // loja permanente (Armor)
+            return HeroStatSheet.DamageTakenFactor(reductionParts, Cards.Remainder(CardAbility.None, CardStat.DamageTaken));
+        }
+    }
+
+    // Regeneração contínua (% da vida máxima por segundo) — a mesma do tick de cura e da aba Status.
+    public float RegenPercentPerSecond => HeroStatSheet.RegenPercent(PermanentBonuses.RegenLevel,
+        Cards.Level(CardAbility.None, CardStat.Regen), MapRun.Modifiers.healMultiplier, HpRegenPercentPerSecond, HeroRegenPercentPerSecond);
+
+    // Recarga do ataque básico (perks × loja × cartas), a mesma do SetPrimaryCooldownMultiplier.
+    public float PrimaryCooldownMultiplier => attackCooldown != null ? attackCooldown.DurationMultiplier : 1f;
     private static readonly List<string> reductionSources = new();
     private static readonly List<float> reductionWeights = new();
     private void RecordSummedReduction(float avoided)

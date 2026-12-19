@@ -131,6 +131,7 @@ public class Gunslinger : HeroController, ICloneHero
     // Só ApplySpecialization muda isto (domain reload OFF: a spec de um run não vaza para o próximo).
     private bool isDeadeye = true;
     public bool IsDeadeye => isDeadeye;
+    public override float CritChanceBonus => isDeadeye ? GunslingerRules.DeadeyeCritBonus : 0f; // mesmo bônus do tiro (aba Status)
 
     protected override void ApplySpecialization(SpecializationDefinition spec)
     {
@@ -168,7 +169,7 @@ public class Gunslinger : HeroController, ICloneHero
         if (bullet == null) { HeroProjectilePool.Release(obj); return; }
         bool fire = !isDeadeye;
         bullet.Launch(dir, damage, ability, BulletSpeed, range > 0f ? range : BulletRange, pierce, forceCrit,
-            isDeadeye ? GunslingerRules.DeadeyeCritBonus : 0f, fire, fire && patch ? PatchSecondsNow : 0f,
+            CritChanceBonus, fire, fire && patch ? PatchSecondsNow : 0f,
             FlameTrailRules.PatchScaleAt(1) * PatchScaleFactor, from);
         if (lockOn != null) bullet.LockOn(lockOn);
     }
