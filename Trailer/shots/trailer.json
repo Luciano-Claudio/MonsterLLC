@@ -1,0 +1,52 @@
+{ "lang": "en", "shots": [
+  { "name": "t01_mage_immolation_ashlands", "hero": "Mage", "map": "Ashlands", "spec": "mage_immolation",
+    "runAt": 1000, "level": 45, "maxUpgrades": true, "shopMax": true, "ultAt": 5,
+    "cards": ["item_cinder_halo:max", "item_meteor_call:max", "item_flame_trail:max", "item_last_ember:max",
+              "stat_elemental_supremacy:max", "stat_relentless_casting:max", "stat_critical_fever:max"], "duration": 12 },
+  { "name": "t02_mage_immolation_boss_cartas", "hero": "Mage", "map": "Ashlands", "spec": "mage_immolation",
+    "runAt": 1000, "level": 45, "maxUpgrades": true, "shopMax": true, "boss": "Balrog", "bossAt": 1, "cardScreenAt": 8,
+    "cards": ["item_cinder_halo:max", "item_meteor_call:max", "item_flame_trail:max",
+              "stat_elemental_supremacy:max", "stat_critical_fever:max"], "duration": 14 },
+
+  { "name": "t03_ranger_crimson_heartlands", "hero": "Ranger", "map": "Heartlands", "spec": "ranger_crimson_arrow",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 6,
+    "cards": ["item_shattered_fortune:max", "item_windpiercer_charm:max", "item_deadeye_lens:max", "item_predators_eye:max",
+              "stat_critical_fever:max", "stat_ricochet_fate:max", "stat_overkill:max"], "duration": 12 },
+  { "name": "t04_ranger_crimson_badlands_boss", "hero": "Ranger", "map": "Badlands", "spec": "ranger_crimson_arrow",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "boss": "Spider_Queen", "bossAt": 1, "ultAt": 7,
+    "cards": ["item_shattered_fortune:max", "item_windpiercer_charm:max", "item_deadeye_lens:max",
+              "stat_critical_fever:max", "stat_ricochet_fate:max"], "duration": 12 },
+
+  { "name": "t05_paladin_judgment_badlands", "hero": "Paladin", "map": "Badlands", "spec": "paladin_judgment",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 2, "ultEvery": 4,
+    "cards": ["item_clone:max", "item_gravity_core:max", "item_razor_crown:max", "stat_final_judgment:max", "stat_crowd_breaker:max"], "duration": 12 },
+  { "name": "t06_paladin_judgment_noite_boss", "hero": "Paladin", "map": "Heartlands", "spec": "paladin_judgment",
+    "runAt": 600, "night": true, "level": 38, "maxUpgrades": true, "shopMax": true, "boss": "Dragon", "bossAt": 1, "ultAt": 5,
+    "cards": ["item_clone:max", "item_gravity_core:max", "stat_final_judgment:max"], "duration": 12 },
+
+  { "name": "t07_ranger_beastmaster_dreadwood_noite", "hero": "Ranger", "map": "Dreadwood", "spec": "ranger_beastmaster",
+    "runAt": 600, "night": true, "level": 38, "maxUpgrades": true, "shopMax": true, "ultAt": 4,
+    "cards": ["item_primal_bond:max", "item_echo_fang:max", "item_vital_bond:max", "stat_pack:max", "stat_shared_fury:max"], "duration": 12 },
+
+  { "name": "t08_rogue_blade_dancer_heartlands", "hero": "Rogue", "map": "Heartlands", "spec": "rogue_bloodletter",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 3, "ultEvery": 5,
+    "cards": ["item_clone:max", "item_windpiercer_charm:max", "item_echo_fang:max", "stat_ricochet_fate:max", "stat_critical_fever:max"], "duration": 12 },
+  { "name": "t09_rogue_blade_dancer_boss", "hero": "Rogue", "map": "Ashlands", "spec": "rogue_bloodletter",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "boss": "Lich", "bossAt": 1, "ultAt": 6,
+    "cards": ["item_clone:max", "item_windpiercer_charm:max", "stat_ricochet_fate:max"], "duration": 12 },
+
+  { "name": "t10_druid_fury_dreadwood_avatar", "hero": "Druid", "map": "Dreadwood", "spec": "druid_primal_fury",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 8,
+    "cards": ["item_avatar:max", "item_thornwake_armor:max", "item_colossus_heart:max", "item_gravebound_plate:max",
+              "stat_brute_mass:max", "stat_moving_fortress:max"], "duration": 16 },
+  { "name": "t11_druid_fury_noite_boss", "hero": "Druid", "map": "Badlands", "spec": "druid_primal_fury",
+    "runAt": 600, "night": true, "level": 38, "maxUpgrades": true, "shopMax": true, "boss": "Undead_Dragon", "bossAt": 1,
+    "cards": ["item_avatar:max", "item_thornwake_armor:max", "stat_brute_mass:max"], "duration": 14 },
+
+  { "name": "t12_cleric_benediction_ult", "hero": "Cleric", "map": "Heartlands", "spec": "cleric_benediction",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 1, "ultEvery": 3,
+    "cards": ["item_auto_ultimate:max", "item_ultimate_fan:max", "item_ultimate_shatter:max", "stat_relentless_casting:max"], "duration": 12 },
+  { "name": "t13_cleric_benediction_noite_boss", "hero": "Cleric", "map": "Dreadwood", "spec": "cleric_benediction",
+    "runAt": 600, "night": true, "level": 38, "maxUpgrades": true, "shopMax": true, "boss": "Spectre", "bossAt": 1, "ultAt": 2, "ultEvery": 3,
+    "cards": ["item_auto_ultimate:max", "item_ultimate_fan:max", "item_ultimate_shatter:max"], "duration": 12 }
+] }

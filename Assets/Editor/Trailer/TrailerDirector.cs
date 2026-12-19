@@ -31,9 +31,34 @@ public static class TrailerDirector
         public float warmup = 20f;   // segundos de jogo antes de gravar (a horda chega, as cartas aparecem); 3x acelerado
         public float duration = 8f;  // segundos gravados
         public bool still;           // herói parado (sem andar)
-        public bool menu;            // grava a tela inicial (logo) em vez de uma run
+        public bool menu;            // grava a tela inicial (logo) em vez de uma run: sem botões/toggles/ouro + PNG
+        public bool maxUpgrades;     // todas as cartas de upgrade do herói (que a especialização aceita) no nível máximo
+        public float cardScreenAt = -1f; // segundos de gravação: sobe de nível e mostra a tela de cartas (-1 = não)
+        public float cardHold = 2.5f;    // segundos com a tela de cartas parada antes de escolher
+        public float ultAt = -1f;    // segundos de gravação: enche a Ultimate (o Auto Play solta) (-1 = não)
+        public float ultEvery;       // repete a cada N s (0 = uma vez)
+        public bool shopMax;         // loja permanente cheia (só no perfil de teste; Maldição fica 0)
     }
-    [Serializable] class ShotList { public Shot[] shots; }
+    [Serializable] class ShotList { public string lang = "en"; public Shot[] shots; }
+    [Serializable] class Saved { public bool tutorial; public float[] auto; public float[] volume; }
+
+    // O que a gravação muda e precisa voltar. Guardado em arquivo: se a gravação for cortada no meio (Play parado),
+    // TrailerRestore devolve ao sair do Play.
+    public const string RestoreFile = "Temp/trailer-restore.json";
+    static readonly DisplayOption[] AutoOpts = { DisplayOption.AutoAttack, DisplayOption.AutoUltimate, DisplayOption.AutoShift };
+
+    public static void RestoreIfPending()
+    {
+        PermanentGold.UseFileForTests(null);
+        if (!File.Exists(RestoreFile)) return;
+        var saved = JsonUtility.FromJson<Saved>(File.ReadAllText(RestoreFile));
+        TutorialPrefs.Enabled = saved.tutorial;
+        for (int i = 0; i < AutoOpts.Length && i < saved.auto.Length; i++) DisplaySettings.Set(AutoOpts[i], saved.auto[i]);
+        if (saved.volume != null)
+            for (int i = 0; i < saved.volume.Length; i++) AudioVolumeSettings.Set((VolumeChannel)i, saved.volume[i]);
+        File.Delete(RestoreFile);
+        Debug.Log("[Trailer] opções devolvidas (tutorial=" + saved.tutorial + ").");
+    }
 
     public const string Root = "Trailer";
     static readonly BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
@@ -43,14 +68,15 @@ public static class TrailerDirector
         if (!Application.isPlaying) return "precisa estar em Play (Main_Menu)";
         string path = Path.Combine(Root, "shots", list + ".json");
         if (!File.Exists(path)) return "lista não existe: " + path;
-        var shots = JsonUtility.FromJson<ShotList>(File.ReadAllText(path)).shots;
+        var listData = JsonUtility.FromJson<ShotList>(File.ReadAllText(path));
+        var shots = listData.shots;
         var host = new GameObject("[TrailerHost]");
         UnityEngine.Object.DontDestroyOnLoad(host);
-        host.AddComponent<UnityEngine.UI.LayoutElement>().StartCoroutine(RunAll(list, shots));
+        host.AddComponent<UnityEngine.UI.LayoutElement>().StartCoroutine(RunAll(list, shots, listData.lang));
         return "started";
     }
 
-    static IEnumerator RunAll(string list, Shot[] shots)
+    static IEnumerator RunAll(string list, Shot[] shots, string lang)
     {
         string outDir = Path.Combine(Root, "Recordings");
         Directory.CreateDirectory(outDir);
@@ -60,12 +86,26 @@ public static class TrailerDirector
         Application.LogCallback onLog = (m, st, t) => { if (t == LogType.Error || t == LogType.Exception) errors.Add(m.Split('\n')[0]); };
         Application.logMessageReceived += onLog;
 
+        if (!File.Exists(RestoreFile)) // arquivo antigo = gravação anterior cortada: os valores dele são os verdadeiros
+        {
+            var saved = new Saved { tutorial = TutorialPrefs.Enabled, auto = new float[AutoOpts.Length] };
+            for (int i = 0; i < AutoOpts.Length; i++) saved.auto[i] = DisplaySettings.Get(AutoOpts[i]);
+            saved.volume = new float[3];
+            for (int i = 0; i < 3; i++) saved.volume[i] = AudioVolumeSettings.Get((VolumeChannel)i);
+            File.WriteAllText(RestoreFile, JsonUtility.ToJson(saved));
+        }
         PermanentGold.UseFileForTests("Temp/trailer-profile.json");
-        bool tutorialWas = TutorialPrefs.Enabled;
         TutorialPrefs.Enabled = false;
-        var autoOpts = new[] { DisplayOption.AutoAttack, DisplayOption.AutoUltimate, DisplayOption.AutoShift };
-        var autoWas = new float[3];
-        for (int i = 0; i < 3; i++) { autoWas[i] = DisplaySettings.Get(autoOpts[i]); DisplaySettings.Set(autoOpts[i], 1f); }
+        for (int i = 0; i < AutoOpts.Length; i++) DisplaySettings.Set(AutoOpts[i], 1f);
+        // Só efeitos: sem a música do jogo (a do trailer entra na montagem), ataques e master em 100%.
+        AudioVolumeSettings.Set(VolumeChannel.Master, 1f);
+        AudioVolumeSettings.Set(VolumeChannel.Music, 0f);
+        AudioVolumeSettings.Set(VolumeChannel.Sfx, 1f);
+        // Idioma só nesta sessão de Play (não grava a preferência do jogador).
+        var localeWas = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale;
+        var locale = string.IsNullOrEmpty(lang) ? null : UnityEngine.Localization.Settings.LocalizationSettings.AvailableLocales.GetLocale(lang);
+        if (locale != null) UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale = locale;
+        yield return new WaitForSecondsRealtime(1f);
 
         foreach (var shot in shots)
         {
@@ -87,9 +127,8 @@ public static class TrailerDirector
             yield return new WaitForSecondsRealtime(4f);
         }
 
-        for (int i = 0; i < 3; i++) DisplaySettings.Set(autoOpts[i], autoWas[i]);
-        TutorialPrefs.Enabled = tutorialWas;
-        PermanentGold.UseFileForTests(null);
+        if (localeWas != null) UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale = localeWas;
+        RestoreIfPending();
         Application.logMessageReceived -= onLog;
         log.AppendLine("erros=" + errors.Count + (errors.Count > 0 ? " | " + string.Join(" | ", errors.GetRange(0, Math.Min(8, errors.Count))) : ""));
         log.AppendLine("DONE");
@@ -102,10 +141,21 @@ public static class TrailerDirector
         for (float w = 0; menu == null && w < 30f; w += Time.unscaledDeltaTime) { yield return null; menu = UnityEngine.Object.FindAnyObjectByType<MainMenuUI>(); }
         if (menu == null) { steps.Append(" sem menu"); yield break; }
         yield return new WaitForSecondsRealtime(1f);
+        SetShop(s.shopMax); // perfil de teste: cheia ou zerada (cada tomada igual, não importa a anterior)
         if (s.menu)
         {
+            // Só o logo + cenário: some com botões, toggles e o contador de ouro (só nesta cena carregada; nada é salvo).
+            foreach (var sel in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Selectable>(FindObjectsSortMode.None))
+                if (sel != null) sel.gameObject.SetActive(false);
+            foreach (var t in UnityEngine.Object.FindObjectsByType<RectTransform>(FindObjectsSortMode.None))
+                if (t != null && t.name.IndexOf("Gold", StringComparison.OrdinalIgnoreCase) >= 0) t.gameObject.SetActive(false);
             TrailerCapture.Start(file);
-            for (int f = 0; f < Mathf.RoundToInt(s.duration * 60f); f++) yield return null;
+            int total = Mathf.RoundToInt(s.duration * 60f);
+            for (int f = 0; f < total; f++)
+            {
+                if (f == total / 2) ScreenCapture.CaptureScreenshot(file + ".png");
+                yield return null;
+            }
             TrailerCapture.Stop();
             steps.Append(" menu ok " + file + ".mp4");
             yield break;
@@ -137,12 +187,28 @@ public static class TrailerDirector
             foreach (var entry in s.cards)
             {
                 var parts = entry.Split(':');
-                int lv = parts.Length > 1 ? int.Parse(parts[1]) : 1;
-                CardDefinition card = null;
-                foreach (var c in catalog.cards) if (c != null && c.id == parts[0]) { card = c; break; }
+                var card = FindCard(catalog, parts[0]);
                 if (card == null) { steps.Append(" carta?" + parts[0]); continue; }
+                int lv = parts.Length < 2 ? 1 : parts[1] == "max" ? card.maxLevel : int.Parse(parts[1]);
                 for (int i = 0; i < lv; i++) HeroCards.Instance.Grant(card);
             }
+        if (s.maxUpgrades)
+        {
+            int n = 0; string heroId = hero.GetType().Name;
+            for (int pass = 0; pass < 2; pass++) // 2 passadas: carta que pede outra carta entra na 2ª
+                foreach (var c in catalog.cards)
+                {
+                    if (c == null || c.kind != CardKind.Upgrade || c.heroId != heroId) continue;
+                    if (!CardRules.TagsAllow(c.requiredTags, c.excludedTags, RunSpecialization.Tags)) continue;
+                    if (!string.IsNullOrEmpty(c.requiresCardId))
+                    {
+                        var req = FindCard(catalog, c.requiresCardId);
+                        if (req == null || HeroCards.Instance.LevelOf(req) < c.requiresCardLevel) continue;
+                    }
+                    while (HeroCards.Instance.LevelOf(c) < c.maxLevel) { HeroCards.Instance.Grant(c); if (pass == 0) n++; }
+                }
+            steps.Append(" upgrades=" + n);
+        }
         steps.Append($" relógio={at:0}s nível={(MainMenuUI.CurrentRun != null ? MainMenuUI.CurrentRun.level : 0)}");
 
         // Aquecimento (tempo de jogo), depois grava.
@@ -158,8 +224,23 @@ public static class TrailerDirector
         steps.Append(" gravando");
         bool bossDone = string.IsNullOrEmpty(s.boss);
         int frames = Mathf.RoundToInt(s.duration * 60f);
+        int cardFrame = s.cardScreenAt >= 0f ? Mathf.RoundToInt(s.cardScreenAt * 60f) : -1;
+        int releaseFrame = cardFrame + Mathf.RoundToInt(s.cardHold * 60f);
         for (int f = 0; f < frames; f++)
         {
+            if (f == cardFrame && HeroLevel.Instance != null)
+            {
+                holdCards = true;
+                GameEvents.XpCollected((int)Math.Min(int.MaxValue, HeroLevel.Instance.XpToNext));
+                steps.Append(" cartas");
+            }
+            if (f == releaseFrame) holdCards = false;
+            if (s.ultAt >= 0f && f >= s.ultAt * 60f)
+            {
+                int since = f - Mathf.RoundToInt(s.ultAt * 60f);
+                int every = Mathf.RoundToInt(s.ultEvery * 60f);
+                if (since == 0 || (every > 0 && since % every == 0)) hero.AddUltimateEnergyPercent(100f);
+            }
             if (!bossDone && f >= s.bossAt * 60f)
             {
                 bossDone = true;
@@ -171,10 +252,30 @@ public static class TrailerDirector
             yield return null;
         }
         TrailerCapture.Stop();
+        holdCards = false;
         steps.Append(" ok " + file + ".mp4");
     }
 
+    static CardDefinition FindCard(CardCatalog catalog, string id)
+    {
+        foreach (var c in catalog.cards) if (c != null && c.id == id) return c;
+        return null;
+    }
+
+    static void SetShop(bool full)
+    {
+        foreach (var d in PermanentUpgradeCatalog.Load().Shop)
+        {
+            if (d == null) continue;
+            var lv = PermanentGold.GetOrAddLevel(d.id);
+            lv.disabled = false;
+            lv.level = full && d.stat != PermanentStat.Curse ? d.maxLevel : 0;
+        }
+    }
+
     // Telas de escolha que aparecerem: especialização pelo id, cartas = a 1ª.
+    static bool holdCards;
+
     static void Resolve(string specId)
     {
         var dir = TutorialDirector.Instance;
@@ -189,7 +290,7 @@ public static class TrailerDirector
             spec.PressSlot(slot);
         }
         var cs = CardScreenUI.Find();
-        if (cs != null && cs.IsVisible)
+        if (cs != null && cs.IsVisible && !holdCards)
         {
             if (cs.IsConfirming) typeof(CardScreenUI).GetMethod("ConfirmChoice", F).Invoke(cs, null);
             else cs.PressSlot(0);
