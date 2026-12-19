@@ -6,6 +6,7 @@
 #   ampliados 3x (neighbor) — o mesmo pixel do jogo. Logo = "HEROSHATTER" no meio, sobre a tomada escurecida.
 # - Som: música + som do jogo por baixo (gameVolume), loudness final -14 LUFS.
 # - Saída: H.264 High, yuv420p, 1920x1080, 60 fps, AAC estéreo 48 kHz — formato aceito pela Steam.
+#   + cópia "-previa-vscode.mp4" com áudio Opus (o player do VS Code não toca AAC e fica mudo).
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
@@ -118,6 +119,10 @@ def main(path):
              "-t", f"{total:.4f}", out]
     print(f"{len(shots)} tomadas, compasso {bar:.3f}s, total {total:.2f}s -> {out}")
     subprocess.run(args, check=True)
+    # Prévia pro player do VS Code (o Chromium dele não toca AAC): mesmo vídeo, áudio Opus. O final da Steam é o AAC.
+    preview = os.path.splitext(out)[0] + "-previa-vscode.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-c:v", "copy", "-c:a", "libopus", "-b:a", "192k", preview], check=True)
+    print("prévia (VS Code):", preview)
 
 if __name__ == "__main__":
     main(sys.argv[1])

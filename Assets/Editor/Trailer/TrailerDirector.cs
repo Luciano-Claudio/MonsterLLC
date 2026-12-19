@@ -28,6 +28,7 @@ public static class TrailerDirector
         public string[] cards;       // "id" ou "id:nível"
         public string boss;          // nome do BossDefinition_<boss> (vazio = sem)
         public float bossAt = 1f;    // segundos de gravação até o boss aparecer
+        public bool bossNear;        // boss nasce a 8 do herói (debugFixedSpawn do Editor) em vez de longe/fora da tela
         public float warmup = 20f;   // segundos de jogo antes de gravar (a horda chega, as cartas aparecem); 3x acelerado
         public float duration = 8f;  // segundos gravados
         public bool still;           // herói parado (sem andar)
@@ -245,7 +246,12 @@ public static class TrailerDirector
             {
                 bossDone = true;
                 var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BossDefinitionSO>("Assets/Settings/BossDefinitions/BossDefinition_" + s.boss + ".asset");
-                var b = def != null && WorldBossSpawnManager.Instance != null ? WorldBossSpawnManager.Instance.SpawnExtraBoss(def) : null;
+                var mgr = WorldBossSpawnManager.Instance;
+                var near = mgr != null ? typeof(WorldBossSpawnManager).GetField("debugFixedSpawn", F) : null;
+                bool nearWas = near != null && (bool)near.GetValue(mgr);
+                if (near != null && s.bossNear) near.SetValue(mgr, true);
+                var b = def != null && mgr != null ? mgr.SpawnExtraBoss(def) : null;
+                if (near != null) near.SetValue(mgr, nearWas);
                 steps.Append(" boss=" + (b != null ? b.name : "falhou"));
             }
             Tick(hero, mover, s);

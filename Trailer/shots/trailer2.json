@@ -1,0 +1,124 @@
+{
+  "lang": "en",
+  "shots": [
+    {
+      "name": "t14_barbarian_blades_heartlands",
+      "hero": "Barbarian",
+      "map": "Heartlands",
+      "spec": "barbarian_bloodlust",
+      "runAt": 900,
+      "level": 42,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "ultAt": 4,
+      "ultEvery": 5,
+      "cards": [
+        "item_razor_crown:max",
+        "item_windpiercer_charm:max",
+        "item_echo_fang:max",
+        "stat_ricochet_fate:max",
+        "stat_critical_fever:max"
+      ],
+      "duration": 12
+    },
+    {
+      "name": "t15_gunslinger_hellfire_badlands",
+      "hero": "Gunslinger",
+      "map": "Badlands",
+      "spec": "gunslinger_hellfire",
+      "runAt": 900,
+      "level": 42,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "ultAt": 4,
+      "ultEvery": 5,
+      "cards": [
+        "item_searing_bite:max",
+        "item_flame_trail:max",
+        "item_cinder_halo:max",
+        "stat_critical_fever:max",
+        "stat_elemental_supremacy:max"
+      ],
+      "duration": 12
+    },
+    {
+      "name": "t16_assassin_shadow_ashlands",
+      "hero": "Assassin",
+      "map": "Ashlands",
+      "spec": "assassin_shadow",
+      "runAt": 900,
+      "level": 42,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "ultAt": 3,
+      "ultEvery": 5,
+      "cards": [
+        "item_clone:max",
+        "item_executioners_mark:max",
+        "item_windpiercer_charm:max",
+        "stat_critical_fever:max",
+        "stat_overkill:max"
+      ],
+      "duration": 12
+    },
+    {
+      "name": "t17_bloodmage_summoner_dreadwood",
+      "hero": "BloodMage",
+      "map": "Dreadwood",
+      "spec": "bloodmage_summoner",
+      "runAt": 900,
+      "level": 42,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "ultAt": 4,
+      "ultEvery": 5,
+      "cards": [
+        "item_primal_bond:max",
+        "item_crimson_pact:max",
+        "item_vital_bond:max",
+        "stat_pack:max",
+        "stat_shared_fury:max"
+      ],
+      "duration": 12
+    },
+    {
+      "name": "t18_barbarian_vs_dragon",
+      "hero": "Barbarian",
+      "map": "Heartlands",
+      "spec": "barbarian_bloodlust",
+      "runAt": 700,
+      "level": 40,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "boss": "Dragon",
+      "bossAt": 0.5,
+      "ultAt": 6,
+      "cards": [
+        "item_razor_crown:max",
+        "stat_ricochet_fate:max"
+      ],
+      "duration": 12,
+      "bossNear": true
+    },
+    {
+      "name": "t19_mage_vs_divine_god",
+      "hero": "Mage",
+      "map": "Ashlands",
+      "spec": "mage_immolation",
+      "runAt": 1400,
+      "level": 50,
+      "maxUpgrades": true,
+      "shopMax": true,
+      "boss": "Divine_God",
+      "bossAt": 0.5,
+      "ultAt": 7,
+      "cards": [
+        "item_cinder_halo:max",
+        "item_meteor_call:max",
+        "item_flame_trail:max",
+        "stat_elemental_supremacy:max"
+      ],
+      "duration": 14
+    }
+  ]
+}
