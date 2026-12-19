@@ -1,0 +1,11 @@
+{ "shots": [
+  { "name": "poc1_barbarian_laminas_heartlands", "hero": "Barbarian", "map": "Heartlands", "spec": "barbarian_bloodlust",
+    "runAt": 150, "level": 9, "cards": ["barbarian_sword_ricochet:2", "barbarian_sharp_blades:2", "item_stormstep_boots"],
+    "duration": 8 },
+  { "name": "poc2_mage_pacto_ashlands", "hero": "Mage", "map": "Ashlands", "spec": "mage_phoenix_pact",
+    "runAt": 420, "level": 22, "cards": ["item_meteor_call:3", "item_cinder_halo:3", "mage_pet_attack_speed:2", "mage_bigger_flock:2", "mage_pet_size:2"],
+    "duration": 8 },
+  { "name": "poc3_ranger_beastmaster_dreadwood_noite_boss", "hero": "Ranger", "map": "Dreadwood", "spec": "ranger_beastmaster",
+    "runAt": 300, "night": true, "level": 18, "cards": ["ranger_bigger_pack:2", "ranger_marked_prey:2", "stat_pack", "item_avatar"],
+    "boss": "Cave_Troll", "bossAt": 1, "duration": 10 }
+] }

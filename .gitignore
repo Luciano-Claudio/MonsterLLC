@@ -26,6 +26,9 @@
 
 # Recordings can get excessive in size
 /[Rr]ecordings/
+# Trailer: gravações brutas e vídeos montados (pesados; ficam só no disco)
+/Trailer/Recordings/
+/Trailer/Output/
 
 # Uncomment this line if you wish to ignore the asset store tools plugin
 # /[Aa]ssets/AssetStoreTools*

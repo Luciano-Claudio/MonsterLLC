@@ -1,0 +1,16 @@
+{
+  "output": "trailer-poc.mp4",
+  "music": "Assets/Sound/Music/Run1.ogg",
+  "musicIn": 0.270,
+  "bpm": 92.01,
+  "xfadeFrames": 8,
+  "gameVolume": 0.35,
+  "musicVolume": 1.0,
+  "musicFadeOut": 2.5,
+  "shots": [
+    { "clip": "poc2_mage_pacto_ashlands", "in": 0.5, "bars": 2 },
+    { "clip": "poc1_barbarian_laminas_heartlands", "in": 1.0, "bars": 2 },
+    { "clip": "poc3_ranger_beastmaster_dreadwood_noite_boss", "in": 1.5, "bars": 3 },
+    { "clip": "logo_menu", "in": 1.0, "bars": 2, "crop": [960, 540, 480, 0], "gameVolume": 0, "fadeOut": 1.5 }
+  ]
+}
