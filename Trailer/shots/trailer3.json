@@ -1,0 +1,9 @@
+{ "lang": "en", "shots": [
+  { "name": "t20_gunslinger_hellfire_void", "hero": "Gunslinger", "map": "TheVoid", "spec": "gunslinger_hellfire",
+    "runAt": 900, "level": 42, "maxUpgrades": true, "shopMax": true, "ultAt": 4, "ultEvery": 5,
+    "cards": ["item_searing_bite:max", "item_flame_trail:max", "item_cinder_halo:max", "stat_critical_fever:max", "stat_elemental_supremacy:max"], "duration": 12 },
+  { "name": "t21_ranger_crimson_vs_divine_god_tier10", "hero": "Ranger", "map": "Badlands", "spec": "ranger_crimson_arrow",
+    "runAt": 1479, "level": 50, "maxUpgrades": true, "shopMax": true, "ultAt": 7,
+    "cards": ["item_shattered_fortune:max", "item_windpiercer_charm:max", "item_deadeye_lens:max", "item_predators_eye:max",
+              "stat_critical_fever:max", "stat_ricochet_fate:max", "stat_overkill:max"], "duration": 14 }
+] }

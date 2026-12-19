@@ -181,7 +181,15 @@ public static class TrailerDirector
             while (t < 1500f && timer.Schedule.IsNight(t - 1f)) t += 1f; // garante pegar a virada (dia → noite)
             at = Mathf.Max(0f, t - 2f);
         }
-        if (at > 0f && timer != null) typeof(DayTimer).GetProperty("RunElapsed").SetValue(timer, at);
+        if (at > 0f && timer != null)
+        {
+            typeof(DayTimer).GetProperty("RunElapsed").SetValue(timer, at);
+            // Bosses que já deviam ter nascido contam como enfrentados (senão nascem todos juntos ao adiantar o
+            // relógio). O próximo do cronograma nasce sozinho na hora dele (ex.: Divine God aos 25:00).
+            var slots = typeof(WorldBossSpawnManager).GetField("spawnedSlots", F);
+            if (slots != null && WorldBossSpawnManager.Instance != null && timer.Schedule != null)
+                slots.SetValue(WorldBossSpawnManager.Instance, timer.Schedule.SlotsDueBy(at));
+        }
         if (s.level > 0 && MainMenuUI.CurrentRun != null) MainMenuUI.CurrentRun.level = s.level;
         var catalog = CardCatalog.Load();
         if (s.cards != null)
