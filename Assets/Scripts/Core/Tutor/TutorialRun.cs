@@ -11,6 +11,8 @@ public enum TutorialTip // só acrescentar no fim
 public class TutorialRun
 {
     public const float NightWaitSeconds = 3f;
+    // Boss que nasce até esse tanto antes da noite conta como boss da noite (explica os dois juntos).
+    public const float NightSoonSeconds = 15f;
 
     private readonly HashSet<TutorialTip> used = new HashSet<TutorialTip>();
     private readonly Queue<TutorialTip> toasts = new Queue<TutorialTip>();

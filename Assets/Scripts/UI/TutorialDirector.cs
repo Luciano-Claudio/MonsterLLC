@@ -134,7 +134,8 @@ public class TutorialDirector : MonoBehaviour
         if (bosses == null || bosses.Count == 0 || bosses[0] == null || mode != Mode.None) return;
         bool god = false;
         foreach (var b in bosses) if (b != null && b.GetComponent<DivineGodController>() != null) { god = true; break; }
-        bool night = DayTimer.Instance != null && DayTimer.Instance.IsNight;
+        var timer = DayTimer.Instance; // noite agora ou começando já já (o 1º boss casa com a 1ª noite)
+        bool night = timer != null && (timer.IsNight || (timer.Schedule != null && timer.Schedule.IsNight(timer.RunElapsed + TutorialRun.NightSoonSeconds)));
         var pages = run.BossAppeared(god, night);
         if (pages.Count == 0) return;
         bossPages.Clear();
