@@ -182,11 +182,14 @@ public class Gunslinger : HeroController, ICloneHero
     private readonly Burst heroBurst = new(), cloneBurst = new();
     private readonly List<bool> assistDoomed = new();
 
-    // 1º tiro: mira assistida (onde o jogador/Auto Play aponta). Seguintes: GunslingerRules.NextBurstTarget.
-    private EnemyController BurstTarget(Burst burst, Vector2 origin, Vector2 aim, float damage)
+    // 1º tiro: mira assistida (onde o jogador/Auto Play aponta); Shift automático = boss no alcance primeiro.
+    // Seguintes: GunslingerRules.NextBurstTarget (o mesmo se ainda vai sobrar vida, senão o vivo mais perto).
+    // Vale pros dois (2026-12-19): Deadeye e Hellfire só mudam alcance, fogo no chão e balas por tiro.
+    private EnemyController BurstTarget(Burst burst, Vector2 origin, Vector2 aim, float damage, bool shift = false)
     {
         EnemyController target;
-        if (burst.Shots == 0) target = AimAssistTarget(origin, aim);
+        if (burst.Shots == 0 && shift && ShiftSource == AbilitySource.Auto) { int i = ShiftTargetIndex(); target = i >= 0 ? assistEnemies[i] : null; }
+        else if (burst.Shots == 0) target = AimAssistTarget(origin, aim);
         else
         {
             CollectAssistEnemies(origin);
@@ -220,8 +223,15 @@ public class Gunslinger : HeroController, ICloneHero
             FireBullet(origin, dir, damage, CardAbility.Primary, GunslingerRules.DeadeyePierce(Cards.Sum(CardAbility.Primary, CardStat.Pierce)), false, 1f, from, lockOn: target);
             return true;
         }
-        MuzzleFx(origin, aim, SoundId.GunslingerFan);
-        FireFan(origin, aim, GunslingerRules.PelletDamage(damage), CardAbility.Primary, from);
+        // Hellfire: o leque mira no alvo da rajada, como a bala do Deadeye (antes saíam todos na mesma direção).
+        var fanBurst = from == null ? heroBurst : cloneBurst;
+        float pellet = GunslingerRules.PelletDamage(damage);
+        var fanTarget = BurstTarget(fanBurst, origin, aim, pellet * GunslingerRules.FanPellets);
+        if (fanTarget == null && fanBurst.HealthLeft.Count > 0) return false;
+        Vector2 fanDir = fanTarget != null ? ((Vector2)fanTarget.transform.position - origin).normalized : aim;
+        MuzzleFx(origin, fanDir, SoundId.GunslingerFan);
+        if (from == null) SetGunAimDirection(fanDir);
+        FireFan(origin, fanDir, pellet, CardAbility.Primary, from);
         return true;
     }
 
@@ -423,14 +433,6 @@ public class Gunslinger : HeroController, ICloneHero
         if (shiftQueued && !isAttacking) TryPrimaryAttack();
     }
 
-    // Auto Play: boss no alcance leva o tiro; senão o monstro mais perto. Jogador: a mira dele.
-    private Vector2 ShiftAim()
-    {
-        if (ShiftSource != AbilitySource.Auto) return RawAimDirection;
-        int pick = ShiftTargetIndex();
-        return pick >= 0 ? (assistPositions[pick] - (Vector2)transform.position).normalized : RawAimDirection;
-    }
-
     private readonly List<bool> assistIsBoss = new();
     private int ShiftTargetIndex()
     {
@@ -440,12 +442,17 @@ public class Gunslinger : HeroController, ICloneHero
         return AutoPlayRules.GunslingerShiftTarget(transform.position, assistPositions, assistIsBoss, BulletRange);
     }
 
+    // 1º tiro da rajada: entra na conta da rajada (heroBurst), então o 2º tiro vai no mesmo monstro se ele ainda
+    // sobreviver, senão num vivo perto. Auto Play: boss no alcance primeiro; jogador: a mira dele.
     private void FireShiftBurst()
     {
-        Vector2 baseDirection = ShiftAim();
+        float damage = AbilityDamage(CardAbility.Shift) * shiftDamageMultiplier;
+        int pellets = shiftPelletCount + Mathf.RoundToInt(Cards.Sum(CardAbility.Shift, CardStat.ProjectileCount));
+        float total = isDeadeye ? damage * GunslingerRules.ChargedShotMultiplier : damage * pellets;
+        var target = BurstTarget(heroBurst, transform.position, RawAimDirection, total, shift: true);
+        Vector2 baseDirection = target != null ? ((Vector2)target.transform.position - (Vector2)transform.position).normalized : RawAimDirection;
         SetGunAimDirection(baseDirection);
 
-        float damage = AbilityDamage(CardAbility.Shift) * shiftDamageMultiplier;
         MuzzleFx(transform.position, baseDirection, isDeadeye ? SoundId.GunslingerChargedShot : SoundId.GunslingerFan);
         if (isDeadeye)
         {
@@ -454,7 +461,6 @@ public class Gunslinger : HeroController, ICloneHero
         }
         else
         {
-            int pellets = shiftPelletCount + Mathf.RoundToInt(Cards.Sum(CardAbility.Shift, CardStat.ProjectileCount));
             for (int i = 0; i < pellets; i++)
             {
                 Vector2 dir = pellets <= 1 ? baseDirection : RotateDegrees(baseDirection, RandomShotDeviation());
