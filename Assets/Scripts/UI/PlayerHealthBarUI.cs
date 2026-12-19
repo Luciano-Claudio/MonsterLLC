@@ -27,7 +27,6 @@ public class PlayerHealthBarUI : MonoBehaviour
     private void Awake()
     {
         visibility = gameObject.AddComponent<CanvasGroup>();
-        ActiveEffectsBarUI.Attach((RectTransform)transform, valueLabel != null ? valueLabel.font : null); // UI fase 3: efeitos ligados sob a vida
     }
 
     private void OnEnable() => GameEvents.OnHealthChanged += UpdateHealth;
