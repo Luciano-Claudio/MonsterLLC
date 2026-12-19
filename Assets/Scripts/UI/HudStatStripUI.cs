@@ -6,12 +6,11 @@ using UnityEngine.UI;
 // UI fase 4 (2026-12-18 — docs/superpowers/specs/2026-12-18-ui-fase4-hud-valores-design.md): chips (ícone + número) dos
 // valores que o jogador não vê em outro lugar, logo acima da vida. Número ao vivo (armadura sobe e desce com
 // Multidão etc.), pisca quando melhora; hover = popup com cada fonte (HudStatSources).
-// Posto na cena em UI_On_Game/Hud_Stats (eval ui-fase4-hud). ÍCONES: troque no Inspector (índice = HudStat).
-// O GridLayoutGroup do próprio objeto arruma os chips de baixo para cima; chip escondido não deixa buraco.
+// Posto na cena em UI_On_Game/Hud_Stats com os 13 chips JÁ na cena (Stat_Damage, Stat_Armor...): para trocar um ícone,
+// selecione Hud_Stats/Stat_<valor>/Icon e mude o Source Image. Tamanho/espaço dos chips: GridLayoutGroup do Hud_Stats.
+// Chip que faltar na cena é criado em Play (sem ícone). Chip escondido não deixa buraco (o Grid ignora inativos).
 public class HudStatStripUI : MonoBehaviour
 {
-    [Tooltip("Um ícone por valor, na ordem do enum HudStat: Damage, CritChance, CritDamage, Armor, Shield, Cooldown, MoveSpeed, Area, Regen, Lifesteal, Magnet, Xp, Gold.")]
-    [SerializeField] private Sprite[] icons = new Sprite[13];
     [SerializeField] private Sprite chipBackground;
     [SerializeField] private float chipBackgroundPixelsPerUnit = 2.9f;
     [SerializeField] private TMP_FontAsset font;
@@ -39,35 +38,48 @@ public class HudStatStripUI : MonoBehaviour
         group = GetComponent<CanvasGroup>();
         if (group == null) group = gameObject.AddComponent<CanvasGroup>();
         chips = new Chip[HudStats.Order.Length];
-        for (int i = 0; i < chips.Length; i++) chips[i] = NewChip(HudStats.Order[i]);
+        for (int i = 0; i < chips.Length; i++)
+        {
+            var stat = HudStats.Order[i];
+            var found = transform.Find(ChipName(stat));
+            var root = found != null ? found.gameObject : BuildChip(transform, stat, null, font, fontMaterial, iconSize, fontSize, chipBackground, chipBackgroundPixelsPerUnit);
+            var hover = root.GetComponent<HudStatHoverUI>();
+            if (hover == null) hover = root.AddComponent<HudStatHoverUI>();
+            hover.Setup(stat);
+            var value = root.transform.Find("Value");
+            chips[i] = new Chip { stat = stat, root = root, value = value != null ? value.GetComponent<TMP_Text>() : root.GetComponentInChildren<TMP_Text>(true) };
+            root.SetActive(false);
+        }
     }
 
-    private Chip NewChip(HudStat stat)
+    public static string ChipName(HudStat stat) => "Stat_" + stat;
+
+    // Monta um chip (fundo + Icon + Value). Usado em Play para chip que faltar e pela eval que põe os chips na cena.
+    public static GameObject BuildChip(Transform parent, HudStat stat, Sprite iconSprite, TMP_FontAsset font, Material fontMaterial,
+        float iconSize, float fontSize, Sprite chipBackground, float chipBackgroundPixelsPerUnit)
     {
-        var chip = new Chip { stat = stat };
-        chip.root = new GameObject("Stat_" + stat, typeof(RectTransform), typeof(Image));
-        chip.root.transform.SetParent(transform, false);
-        var bg = chip.root.GetComponent<Image>();
+        var root = new GameObject(ChipName(stat), typeof(RectTransform), typeof(Image));
+        root.transform.SetParent(parent, false);
+        var bg = root.GetComponent<Image>();
         if (chipBackground != null) { bg.sprite = chipBackground; bg.type = Image.Type.Sliced; bg.pixelsPerUnitMultiplier = chipBackgroundPixelsPerUnit; }
         else bg.color = new Color(0.08f, 0.05f, 0.04f, 0.72f);
         bg.raycastTarget = true; // recebe o hover
 
         var icon = new GameObject("Icon", typeof(RectTransform), typeof(Image));
         var irt = (RectTransform)icon.transform;
-        irt.SetParent(chip.root.transform, false);
+        irt.SetParent(root.transform, false);
         irt.anchorMin = irt.anchorMax = irt.pivot = new Vector2(0f, 0.5f);
         irt.anchoredPosition = new Vector2(6f, 0f);
         irt.sizeDelta = new Vector2(iconSize, iconSize);
         var img = icon.GetComponent<Image>();
-        int index = (int)stat;
-        img.sprite = icons != null && index < icons.Length ? icons[index] : null;
+        img.sprite = iconSprite;
         img.preserveAspect = true;
         img.raycastTarget = false;
         if (img.sprite == null) img.color = new Color(1f, 1f, 1f, 0f);
 
         var text = new GameObject("Value", typeof(RectTransform));
         var trt = (RectTransform)text.transform;
-        trt.SetParent(chip.root.transform, false);
+        trt.SetParent(root.transform, false);
         trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
         trt.offsetMin = new Vector2(iconSize + 10f, 0f); trt.offsetMax = new Vector2(-6f, 0f);
         var tmp = text.AddComponent<TextMeshProUGUI>();
@@ -78,11 +90,9 @@ public class HudStatStripUI : MonoBehaviour
         tmp.alignment = TextAlignmentOptions.MidlineLeft;
         tmp.color = Normal;
         tmp.raycastTarget = false;
-        chip.value = tmp;
-
-        chip.root.AddComponent<HudStatHoverUI>().Setup(stat);
-        chip.root.SetActive(false);
-        return chip;
+        tmp.text = "+0%"; // exemplo no Editor; em Play vira o valor de verdade
+        root.AddComponent<HudStatHoverUI>().Setup(stat);
+        return root;
     }
 
     private void Update()
@@ -136,36 +146,4 @@ public class HudStatStripUI : MonoBehaviour
         HudStat.Xp => v.xp,
         _ => v.gold,
     };
-}
-
-// Hover de um chip: popup com o nome, o valor de agora e as fontes. Some junto se o chip sumir.
-public class HudStatHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
-{
-    private HudStat stat;
-    private bool showing;
-
-    public void Setup(HudStat stat) => this.stat = stat;
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        var popup = PopupController.Instance;
-        var hero = HeroController.Instance;
-        if (popup == null || hero == null) return;
-        var values = HeroStatSnapshot.Of(hero);
-        string value = values != null ? HudStats.Value(stat, values.Value, hero.ShieldAmount) : null;
-        // Total no título ("Armadura  32%"); a linha "Value" do popup simples fica escondida (valueText null).
-        string title = Loc.Ui(HudStats.Label(stat)) + (value != null ? "  <color=#FFD966>" + value + "</color>" : "");
-        popup.ShowSimple(gameObject, title, HudStatSources.Text(HudStatSources.Lines(stat, hero)));
-        showing = true;
-    }
-
-    public void OnPointerExit(PointerEventData eventData) => Hide();
-    private void OnDisable() => Hide();
-
-    private void Hide()
-    {
-        if (!showing) return;
-        showing = false;
-        PopupController.Instance?.Hide();
-    }
 }
