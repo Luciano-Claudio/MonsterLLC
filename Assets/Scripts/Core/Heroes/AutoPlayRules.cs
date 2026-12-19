@@ -88,7 +88,22 @@ public static class AutoPlayRules
     public static bool PaladinWantsBash(int surround) => surround >= 3; // 🔢
     // Julgamento (2026-12-18): o Escudo do Vingador é teleguiado e nunca erra — sai com qualquer monstro no alcance.
     public static bool PaladinWantsAvenger(int inRange) => inRange >= 1;
-    public static bool GunslingerWantsShift(int near) => near >= 3; // 🔢 o recuo tira o herói do meio
+    // Shift do Gunslinger (2026-12-19): 1º tiro a mais na próxima rajada. Sai quando há monstro no alcance da bala;
+    // o boss (ou mini-chefe) no alcance leva o tiro, senão o monstro mais perto. -1 = ninguém no alcance.
+    public static int GunslingerShiftTarget(Vector2 origin, IReadOnlyList<Vector2> positions, IReadOnlyList<bool> isBoss, float range)
+    {
+        int best = -1; bool bestBoss = false; float bestSqr = float.MaxValue, rangeSqr = range * range;
+        for (int i = 0; i < positions.Count; i++)
+        {
+            float d = (positions[i] - origin).sqrMagnitude;
+            if (d > rangeSqr) continue;
+            bool boss = i < isBoss.Count && isBoss[i];
+            if (best >= 0 && bestBoss && !boss) continue;
+            if (best >= 0 && bestBoss == boss && d >= bestSqr) continue;
+            best = i; bestBoss = boss; bestSqr = d;
+        }
+        return best;
+    }
     public static bool AssassinShadowWantsShift(int near) => near >= 3; // 🔢 cercado → teleporta e deixa a sombra explosiva
     // Blood Mage (2026-12-12): Sacrifício suga com vida baixa e a horda sangrando; Invocador suga sempre que dá (cria Elemental).
     public static bool BloodSacrificeWantsShift(float healthFraction, int bleedingOnScreen) => healthFraction < 0.6f && bleedingOnScreen >= 3; // 🔢

@@ -31,6 +31,8 @@ public static class GunslingerRules
 
     // +1 projétil (cartas e loja) = +1 bala no Deadeye, +1 leque inteiro no Hellfire (usuário, opção B).
     public static int Volleys(float cardProjectiles, int shopLevel) => 1 + Mathf.RoundToInt(cardProjectiles) + Mathf.Max(0, shopLevel);
+    // Shift (2026-12-19): o 1º tiro da próxima rajada do primário é o do Shift — a rajada ganha 1 tiro.
+    public static int ShotsWithShift(int volleys, bool shift) => volleys + (shift ? 1 : 0);
 
     public static int UltimateShots(int cardLevel) => cardLevel <= 0 ? 5 : cardLevel == 1 ? 8 : 12;
 

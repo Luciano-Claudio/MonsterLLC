@@ -172,7 +172,30 @@ public class AutoPlayRulesTests
     [Test] public void Assassin_shadow_teleports_when_crowded() { Assert.IsTrue(AutoPlayRules.AssassinShadowWantsShift(3)); Assert.IsFalse(AutoPlayRules.AssassinShadowWantsShift(2)); }
     [Test] public void Blood_sacrifice_drains_when_low_and_bleeding() { Assert.IsTrue(AutoPlayRules.BloodSacrificeWantsShift(0.5f, 3)); Assert.IsFalse(AutoPlayRules.BloodSacrificeWantsShift(0.7f, 5)); Assert.IsFalse(AutoPlayRules.BloodSacrificeWantsShift(0.5f, 2)); }
     [Test] public void Blood_summoner_drains_with_enemy_in_range() { Assert.IsTrue(AutoPlayRules.BloodSummonerWantsShift(true)); Assert.IsFalse(AutoPlayRules.BloodSummonerWantsShift(false)); }
-    [Test] public void Gunslinger_recoils_when_crowded() { Assert.IsTrue(AutoPlayRules.GunslingerWantsShift(3)); Assert.IsFalse(AutoPlayRules.GunslingerWantsShift(2)); }
+    // Shift do Gunslinger (2026-12-19): sai com monstro no alcance da bala; boss no alcance tem prioridade no tiro.
+    [Test] public void Gunslinger_shift_targets_nearest_in_range()
+    {
+        var pos = new List<Vector2> { new(9f, 0f), new(3f, 0f), new(20f, 0f) };
+        var boss = new List<bool> { false, false, false };
+        Assert.AreEqual(1, AutoPlayRules.GunslingerShiftTarget(Vector2.zero, pos, boss, 10f));
+    }
+    [Test] public void Gunslinger_shift_prefers_boss_in_range()
+    {
+        var pos = new List<Vector2> { new(2f, 0f), new(8f, 0f) };
+        var boss = new List<bool> { false, true };
+        Assert.AreEqual(1, AutoPlayRules.GunslingerShiftTarget(Vector2.zero, pos, boss, 10f));
+    }
+    [Test] public void Gunslinger_shift_ignores_boss_out_of_range()
+    {
+        var pos = new List<Vector2> { new(2f, 0f), new(15f, 0f) };
+        var boss = new List<bool> { false, true };
+        Assert.AreEqual(0, AutoPlayRules.GunslingerShiftTarget(Vector2.zero, pos, boss, 10f));
+    }
+    [Test] public void Gunslinger_shift_waits_without_enemy_in_range()
+    {
+        var pos = new List<Vector2> { new(12f, 0f) };
+        Assert.AreEqual(-1, AutoPlayRules.GunslingerShiftTarget(Vector2.zero, pos, new List<bool> { true }, 10f));
+    }
     [Test] public void Paladin_bashes_when_surrounded() { Assert.IsTrue(AutoPlayRules.PaladinWantsBash(3)); Assert.IsFalse(AutoPlayRules.PaladinWantsBash(2)); }
     [Test] public void Auto_ability_ignores_the_mouse() => Assert.IsFalse(AutoPlayRules.ReadsPlayerAim(AbilitySource.Auto));
     [Test] public void Player_ability_reads_the_mouse() => Assert.IsTrue(AutoPlayRules.ReadsPlayerAim(AbilitySource.Player));

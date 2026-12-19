@@ -1477,7 +1477,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Só checa (IsReady), não consome mais aqui — o timer é armado depois, no Update(),
         // quando a habilidade termina de verdade (ver comentário lá e em AttackCooldown.Start()).
         if (!secondaryAbilityCooldown.IsReady) return;
-        if (isAttacking) CutPrimaryForShift();
+        if (isAttacking && ShiftCutsPrimary) CutPrimaryForShift();
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
         ShiftSource = source;
@@ -1486,6 +1486,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         OnShiftUsed?.Invoke(this); // catálogo de cartas
         UseSecondaryAbility();
     }
+
+    // Gunslinger (2026-12-19): o Shift vira o 1º tiro da próxima rajada — não corta a rajada em andamento.
+    protected virtual bool ShiftCutsPrimary => true;
 
     // Shift no meio do ataque básico: corta o primário do mesmo jeito que a Prisão corta (cada herói já trata
     // isAttacking zerado por fora) — o cooldown do primário começa já, e a animação do Shift entra pelo Any State.

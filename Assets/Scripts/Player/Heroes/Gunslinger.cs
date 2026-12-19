@@ -9,7 +9,7 @@ public class Gunslinger : HeroController, ICloneHero
     // Tree de 8 direções), em vez de 15 clipes de Attack bakeados + giro fixo de 8 direções na
     // Ultimate + chicote dedicado no Shift. activeAction decide qual lógica os 2 Animation Events
     // compartilhados (AnimationShotFireEvent/AnimationAttackEndEvent) devem executar.
-    private enum ActiveAction { None, Primary, Ultimate, Shift }
+    private enum ActiveAction { None, Primary, Ultimate } // Shift: 1º tiro da rajada do primário (2026-12-19)
     private ActiveAction activeAction = ActiveAction.None;
 
     // D9.1 — Attack_Start/Attack_Shoot/Attack_End são compartilhados pelo primário, pela
@@ -72,7 +72,7 @@ public class Gunslinger : HeroController, ICloneHero
     private Vector2 currentUltimateDirection;
 
     // ===================== Habilidade Secundária (Shift) — rajada de pelotas + recuo (rework 2026-10-30) =====================
-    // Substitui o chicote antigo. 1 tiro visual só (attack_shoot roda 1x, sem loop), mas solta
+    // Desde 2026-12-19 é o 1º tiro da próxima rajada do primário (ver UseSecondaryAbility). Solta
     // shiftPelletCount tiros de uma vez (mesmo cone de imprecisão do primário) e empurra o
     // próprio Gunslinger pra trás (impulso físico real, respeita colisão — ver UpdateRecoil).
     [Header("Habilidade Secundária (Shift) — rajada de pelotas + recuo")]
@@ -82,10 +82,6 @@ public class Gunslinger : HeroController, ICloneHero
     [SerializeField] private float shiftRecoilDuration = 0.15f; // 🔢 ajustável — por quanto tempo o impulso dura
     private float recoilRemaining;
     private Vector2 recoilVelocity;
-    // Bug "Shift em loop sem recuo" (2026-12-14): Shift no fim do primário — no crossfade, o evento de fim do clipe
-    // ANTIGO chegava depois e zerava o Shift (activeAction = None): o tiro do Shift ficava em loop sem rajada nem
-    // recuo. O fim do Shift só vale depois que a rajada dele saiu.
-    private bool shiftBurstFired;
 
     // ===================== Passiva — monstros dropam 2x mais loot =====================
     [Header("Passiva — loot em dobro (requer patch em HeroController.cs/EnemyController.cs)")]
@@ -278,6 +274,7 @@ public class Gunslinger : HeroController, ICloneHero
             actionElapsed += Time.deltaTime;
             if (actionElapsed >= maxActionDuration) ForceEndAction();
         }
+        UpdateShiftQueue();
 
         // Recuo do Shift — velocidade real no Rigidbody2D, reaplicada todo frame enquanto durar
         // (base.Update() já zera rb.linearVelocity neste mesmo frame por não estar em "Walk" —
@@ -296,7 +293,6 @@ public class Gunslinger : HeroController, ICloneHero
         Debug.LogWarning("[Gunslinger] Animation Event de fim de ação nunca chegou — forçando fim (verifique o Animator Controller).");
         isAttacking = false;
         isAttackResolving = false;
-        isUsingSecondaryAbility = false;
         activeAction = ActiveAction.None;
     }
 
@@ -318,7 +314,10 @@ public class Gunslinger : HeroController, ICloneHero
         activeAction = ActiveAction.Primary;
         primaryWalkAllowed = true;
         shotsFiredThisAction = 0;
-        shotsRequiredThisAction = PrimaryVolleys; // +1 projétil = +1 bala (Deadeye) / +1 leque inteiro (Hellfire)
+        // Shift na fila: a rajada ganha 1 tiro, o 1º, que é o do Shift.
+        shiftInVolley = shiftQueued && isUsingSecondaryAbility;
+        shiftQueued = false;
+        shotsRequiredThisAction = GunslingerRules.ShotsWithShift(PrimaryVolleys, shiftInVolley); // +1 projétil = +1 bala (Deadeye) / +1 leque inteiro (Hellfire)
         lastShotFireFrame = -1;
         heroBurst.Clear();
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
@@ -402,24 +401,49 @@ public class Gunslinger : HeroController, ICloneHero
 
     // ===================== Secundária (Shift) — rajada de pelotas + recuo =====================
 
+    // Shift (2026-12-19, pedido do usuário): primário e Shift têm a mesma animação, então o Shift vira o 1º tiro da
+    // próxima rajada do primário (pelotas/tiro carregado + recuo) e a rajada segue normal. Rajada em andamento não é
+    // cortada: o Shift espera a próxima, que começa sem esperar a recarga do primário. A recarga do Shift arma quando
+    // o tiro dele sai (isUsingSecondaryAbility = false).
+    private bool shiftQueued, shiftInVolley;
+    protected override bool ShiftCutsPrimary => false;
+    protected override bool ShiftUsesAim => false; // a mira do tiro é lida na hora em que ele sai
+    protected override bool IsAttackCooldownBypassed() => shiftQueued;
+
     protected override void UseSecondaryAbility()
     {
-        isAttacking = true; // trava tudo durante start+shoot+end (mesmo padrão do shield bash do Paladin)
-        actionElapsed = 0f;
-        activeAction = ActiveAction.Shift;
-        primaryWalkAllowed = false;
-        lastShotFireFrame = -1;
-        shiftBurstFired = false;
-        // Gatilho de fim pendurado do primário pularia o tiro do Shift (sem rajada e sem recuo).
-        if (animator != null) animator.ResetTrigger("AttackEndTrigger");
+        shiftQueued = true;
+        if (!isAttacking) TryPrimaryAttack();
+    }
 
-        SetGunAimDirection(RawAimDirection);
-        AnimatorTrigger("SecondaryAbilityTrigger"); // AnyState -> Attack_Start (compartilhado com Primário/Ultimate)
+    private void UpdateShiftQueue()
+    {
+        if (!isUsingSecondaryAbility) { shiftQueued = false; shiftInVolley = false; return; } // morte/reset zeram o Shift
+        if (shiftInVolley && !isAttacking) { shiftInVolley = false; shiftQueued = true; } // rajada cortada antes do tiro
+        if (shiftQueued && !isAttacking) TryPrimaryAttack();
+    }
+
+    // Auto Play: boss no alcance leva o tiro; senão o monstro mais perto. Jogador: a mira dele.
+    private Vector2 ShiftAim()
+    {
+        if (ShiftSource != AbilitySource.Auto) return RawAimDirection;
+        int pick = ShiftTargetIndex();
+        return pick >= 0 ? (assistPositions[pick] - (Vector2)transform.position).normalized : RawAimDirection;
+    }
+
+    private readonly List<bool> assistIsBoss = new();
+    private int ShiftTargetIndex()
+    {
+        CollectAssistEnemies(transform.position);
+        assistIsBoss.Clear();
+        foreach (var e in assistEnemies) assistIsBoss.Add(e.IsBoss || e.IsMiniBoss);
+        return AutoPlayRules.GunslingerShiftTarget(transform.position, assistPositions, assistIsBoss, BulletRange);
     }
 
     private void FireShiftBurst()
     {
-        Vector2 baseDirection = RawAimDirection;
+        Vector2 baseDirection = ShiftAim();
+        SetGunAimDirection(baseDirection);
 
         float damage = AbilityDamage(CardAbility.Shift) * shiftDamageMultiplier;
         MuzzleFx(transform.position, baseDirection, isDeadeye ? SoundId.GunslingerChargedShot : SoundId.GunslingerFan);
@@ -458,7 +482,14 @@ public class Gunslinger : HeroController, ICloneHero
         switch (activeAction)
         {
             case ActiveAction.Primary:
-                if (FirePrimaryVolley(transform.position, RawAimDirection)) shotsFiredThisAction++;
+                if (shiftInVolley)
+                {
+                    shiftInVolley = false;
+                    FireShiftBurst();
+                    isUsingSecondaryAbility = false; // arma a recarga do Shift no próximo Update() da base
+                    shotsFiredThisAction++;
+                }
+                else if (FirePrimaryVolley(transform.position, RawAimDirection)) shotsFiredThisAction++;
                 else shotsFiredThisAction = shotsRequiredThisAction; // ninguém vivo no alcance: encerra a rajada
                 if (shotsFiredThisAction >= shotsRequiredThisAction) AnimatorTrigger("AttackEndTrigger");
                 break;
@@ -468,22 +499,14 @@ public class Gunslinger : HeroController, ICloneHero
                 shotsFiredThisAction++;
                 if (shotsFiredThisAction >= shotsRequiredThisAction) AnimatorTrigger("AttackEndTrigger");
                 break;
-
-            case ActiveAction.Shift:
-                shiftBurstFired = true;
-                FireShiftBurst();
-                AnimatorTrigger("AttackEndTrigger"); // sempre 1 tiro só — corta o loop na hora
-                break;
         }
     }
 
     // Chamado no fim do clipe attack_end — fecha a ação atual, seja ela qual for.
     public void AnimationAttackEndEvent()
     {
-        if (activeAction == ActiveAction.Shift && !shiftBurstFired) return; // fim atrasado da ação anterior
         isAttacking = false;
         isAttackResolving = false; // só tem efeito real se activeAction era Primary — nos outros já estava false (Seção 53 do GDD)
-        if (activeAction == ActiveAction.Shift) isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
         activeAction = ActiveAction.None;
     }
 
@@ -511,19 +534,38 @@ public class Gunslinger : HeroController, ICloneHero
     protected override bool UltimateCloneIsArea => !isDeadeye; // Hellfire gira em volta (área); Deadeye mira
     protected override float AutoPlayPrimaryRange => AutoPlayRules.CapRange(BulletRange);
     public override float ClonePrimaryRange(CloneSource s, float cloneScale) => AutoPlayRules.CapRange(BulletRange);
-    protected override bool AutoPlayWantsShift() => AutoPlayRules.GunslingerWantsShift(autoScan.SurroundCount);
+    protected override bool AutoPlayWantsShift() => ShiftTargetIndex() >= 0;
+    protected override Vector2 AutoPlayShiftAim() { int i = ShiftTargetIndex(); return i >= 0 ? assistPositions[i] - (Vector2)transform.position : RawAimDirection; }
 
     // Deadeye: mira no monstro com mais monstros atrás em linha (aproveita a perfuração). Hellfire: o mais perto.
     protected override int AutoPlayPickTargetIndex(IReadOnlyList<Vector2> positions) =>
         isDeadeye ? GunslingerRules.BestLineTarget(transform.position, positions, BulletRange, 0.5f) : -1;
 
+    // Bug do clone (2026-12-19): soltava a rajada inteira no mesmo quadro e já voltava a atacar — com cartas de +bala,
+    // um monte de tiros seguidos, bem mais que o herói. Agora 1 tiro por vez no ritmo do clipe de tiro do herói, e o
+    // clone fica "atacando" até o último sair (a recarga dele só conta depois, como no herói).
     public void CloneAttack(CloneSource s, PetController clone, EnemyController target)
     {
-        if (target == null) return;
-        Vector2 origin = clone.transform.position;
-        Vector2 aim = ((Vector2)target.transform.position - origin).normalized;
+        if (target == null || clone == null) return;
+        clone.BeginWaitForReturn();
+        StartCoroutine(CloneVolleys(s, clone, target));
+    }
+
+    private IEnumerator CloneVolleys(CloneSource s, PetController clone, EnemyController target)
+    {
         cloneBurst.Clear();
-        for (int i = 0; i < PrimaryVolleys; i++) if (!FirePrimaryVolley(origin, aim, s)) break;
+        int volleys = PrimaryVolleys;
+        for (int i = 0; i < volleys; i++)
+        {
+            if (clone == null || clone.IsGone) yield break;
+            Vector2 origin = clone.transform.position;
+            Vector2 aim = target != null && !target.IsDead ? ((Vector2)target.transform.position - origin).normalized : clone.Facing;
+            bool fired;
+            using (CloneSource.Enter(s)) fired = FirePrimaryVolley(origin, aim, s);
+            if (!fired) break;
+            if (i < volleys - 1) yield return new WaitForSeconds(CloneShotInterval);
+        }
+        if (clone != null) clone.EndWaitForReturn("AttackEndTrigger");
     }
 
     // A Ultimate inteira sai do clone: os tiros em sequência (como a do herói), da posição em que ele está.
@@ -552,10 +594,10 @@ public class Gunslinger : HeroController, ICloneHero
         {
             if (clone != null) origin = clone.transform.position;
             FireUltimateShot(origin, i, s);
-            yield return new WaitForSeconds(CloneUltShotInterval);
+            yield return new WaitForSeconds(CloneShotInterval);
         }
     }
-    private const float CloneUltShotInterval = 0.12f; // 🔢 ritmo dos tiros da Ultimate do clone
+    private const float CloneShotInterval = 0.12f; // 🔢 ritmo dos tiros do clone (rajada e Ultimate) ≈ clipe de tiro do herói
 
     public bool CloneShift(CloneSource s, PetController clone) => false;
 }

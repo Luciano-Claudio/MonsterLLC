@@ -9,6 +9,8 @@ public class GunslingerRulesTests
     [Test] public void Fan_sums_one_and_half_bullets() { Assert.AreEqual(12f, GunslingerRules.PelletDamage(40f), 1e-4f); Assert.AreEqual(60f, GunslingerRules.PelletDamage(40f) * GunslingerRules.FanPellets, 1e-4f); }
     [Test] public void Fan_angles() { Assert.AreEqual(-20f, GunslingerRules.FanAngle(0, 5, 40f), 1e-4f); Assert.AreEqual(0f, GunslingerRules.FanAngle(2, 5, 40f), 1e-4f); Assert.AreEqual(20f, GunslingerRules.FanAngle(4, 5, 40f), 1e-4f); Assert.AreEqual(0f, GunslingerRules.FanAngle(0, 1, 40f), 1e-4f); }
     [Test] public void Volleys() { Assert.AreEqual(1, GunslingerRules.Volleys(0f, 0)); Assert.AreEqual(9, GunslingerRules.Volleys(3f, 5)); }
+    // Shift = 1º tiro a mais na próxima rajada do primário (2026-12-19).
+    [Test] public void Shift_adds_first_shot_to_volley() { Assert.AreEqual(4, GunslingerRules.ShotsWithShift(3, true)); Assert.AreEqual(3, GunslingerRules.ShotsWithShift(3, false)); }
     [Test] public void Ultimate_shots() { Assert.AreEqual(5, GunslingerRules.UltimateShots(0)); Assert.AreEqual(8, GunslingerRules.UltimateShots(1)); Assert.AreEqual(12, GunslingerRules.UltimateShots(2)); Assert.AreEqual(12, GunslingerRules.UltimateShots(4)); }
     [Test] public void Pierce() { Assert.AreEqual(3, GunslingerRules.DeadeyePierce(0f)); Assert.AreEqual(5, GunslingerRules.DeadeyePierce(2f)); }
     [Test] public void Hellfire_shorter_and_slower() { Assert.AreEqual(5f, GunslingerRules.Range(false, 10f), 1e-4f); Assert.AreEqual(10f, GunslingerRules.Range(true, 10f), 1e-4f); Assert.AreEqual(1.5f, GunslingerRules.Cooldown(false, 1f), 1e-4f); Assert.AreEqual(1f, GunslingerRules.Cooldown(true, 1f), 1e-4f); }
