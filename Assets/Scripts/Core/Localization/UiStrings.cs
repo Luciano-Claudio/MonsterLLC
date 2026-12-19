@@ -29,6 +29,17 @@ public static class UiStrings
     public static readonly LocString StatXp = new("ui.stat.xp", "XP");
     public static readonly LocString StatGold = new("ui.stat.gold", "Gold");
     public static readonly LocString StatLifesteal = new("ui.stat.lifesteal", "Lifesteal");
+    // UI fase 4 (2026-12-18): chips do HUD e as fontes do popup.
+    public static readonly LocString StatArmor = new("ui.stat.armor", "Armor");
+    public static readonly LocString StatShield = new("ui.stat.shield", "Shield");
+    public static readonly LocString SourceBase = new("ui.source.base", "Base");
+    public static readonly LocString SourceShop = new("ui.source.shop", "Upgrades");
+    public static readonly LocString SourceSpec = new("ui.source.spec", "Specialization");
+    public static readonly LocString SourceWorld = new("ui.source.world", "World perks");
+    public static readonly LocString SourceHero = new("ui.source.hero", "Hero");
+    public static readonly LocString SourceActive = new("ui.source.active", "{0} (active now)");
+    public static readonly LocString SourceNone = new("ui.source.none", "No bonus yet");
+    public static readonly LocString SourceShield = new("ui.source.shield", "Absorbs damage before your health");
     public static readonly LocString SummaryHero = new("ui.summary.hero", "Hero");
     public static readonly LocString SummaryMap = new("ui.summary.map", "Map");
     public static readonly LocString SummaryLevel = new("ui.summary.level", "Level");
