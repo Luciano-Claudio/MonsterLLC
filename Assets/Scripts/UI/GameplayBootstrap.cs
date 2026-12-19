@@ -41,11 +41,11 @@ public class GameplayBootstrap : MonoBehaviour
         switch (GameStateManager.Instance.CurrentState)
         {
             case GameState.MapSelect: // acabou de vir de um New Game
-                LoadingScreenUI.Instance?.SetStatus(Loc.Ui(UiStrings.LoadingWorld));
+                LoadingScreenUI.Instance?.SetStep(LoadingStep.Hero);
                 SpawnHero(MainMenuUI.CurrentRun.hero);
 
-                LoadingScreenUI.Instance?.SetStatus(Loc.Ui(UiStrings.LoadingEntities));
-                DayTimer.Instance.StartRun(); // etapas 1+2 — início da run de 25 min
+                DayTimer.Instance.StartRun();
+                LoadingScreenUI.Instance?.SetStep(LoadingStep.World); // etapas 1+2 — início da run de 25 min
                 // GameState.Gameplay só é setado DEPOIS do mundo/câmera assentarem (dentro da
                 // coroutine) — achado real do usuário: setar aqui liberava GameplayGate.IsActive
                 // (travamento de ação real do HeroController) antes da tela de loading sumir,
@@ -95,6 +95,7 @@ public class GameplayBootstrap : MonoBehaviour
         while (ChunkTerrainGenerator.Instance != null && !ChunkTerrainGenerator.Instance.IsInitialAreaReady)
             yield return null;
 
+        LoadingScreenUI.Instance?.SetStep(LoadingStep.Enter);
         for (int i = 0; i < 5; i++) yield return null; // folga pro Cinemachine Brain assentar
 
         // Só AGORA libera GameplayGate.IsActive (travamento de ação real do HeroController,

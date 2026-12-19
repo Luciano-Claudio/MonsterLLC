@@ -31,6 +31,9 @@ public class MainMenuUI : MonoBehaviour
     {
         // Card Random (2026-12-08): sorteia o mapa aqui; a run guarda o sorteado + a marca de Random (gold +50%).
         map = MapCatalog.ResolveRunMap(map, UnityEngine.Random.value, out bool randomMap);
+        // UI fase 2: topo do loading = herói + mapa (Random não revela o sorteado).
+        LoadingScreenUI.Instance?.SetHeader(HeroDisplayName(heroName),
+            randomMap ? Loc.Ui(UiStrings.LoadingRandomMap) : MapCatalog.DisplayName(map));
         LoadGameplayScene(() =>
         {
             GameStateManager.Instance.SetState(GameState.ModeSelect);
@@ -98,6 +101,14 @@ public class MainMenuUI : MonoBehaviour
     // setup roda só depois que a tela já estiver visível na tela (ver comentário em
     // LoadingScreenUI.LoadSceneRoutine). Só cai no caminho direto (sem tela, setup na hora) se
     // ela não existir por algum motivo, pra nunca travar a troca de cena por falta dela.
+    // Nome traduzido do herói pela chave dos cards do menu ("BloodMage" -> "txt.blood_mage").
+    public static string HeroDisplayName(string heroKey)
+    {
+        if (string.IsNullOrEmpty(heroKey)) return "";
+        string snake = System.Text.RegularExpressions.Regex.Replace(heroKey, "(?<=[a-z])([A-Z])", "_$1").ToLowerInvariant();
+        return Loc.Ui("txt." + snake, System.Text.RegularExpressions.Regex.Replace(heroKey, "(?<=[a-z])([A-Z])", " $1"));
+    }
+
     private static void LoadGameplayScene(System.Action setup)
     {
         if (LoadingScreenUI.Instance != null)

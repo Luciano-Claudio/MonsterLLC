@@ -38,6 +38,66 @@ public class LoadingScreenUI : MonoBehaviour
     [SerializeField] private float contentLeftFraction = 13f / 112f;
     [SerializeField] private float contentRightFraction = 99f / 112f;
 
+    // UI fase 2 (2026-12-18, docs/superpowers/specs/2026-12-18-ui-fase2-selecao-loading-design.md): herói e mapa no
+    // topo, as 4 etapas com ✓/●/○ e uma dica que troca a cada 5 s. Achados pelo nome: Title, Subtitle,
+    // Steps/Step_0..3, Tip.
+    private TMP_Text titleText, subtitleText, tipText;
+    private readonly TMP_Text[] stepRows = new TMP_Text[LoadingSteps.Count];
+    private LoadingStep step = LoadingStep.Scene;
+    private int tipIndex = -1;
+    private float nextTipAt;
+    private bool wired;
+
+    private static readonly LocString[] StepLabels =
+        { UiStrings.LoadingStepScene, UiStrings.LoadingStepHero, UiStrings.LoadingStepWorld, UiStrings.LoadingStepEnter };
+
+    private void Wire()
+    {
+        if (wired) return;
+        wired = true;
+        titleText = transform.Find("Title")?.GetComponent<TMP_Text>();
+        subtitleText = transform.Find("Subtitle")?.GetComponent<TMP_Text>();
+        tipText = transform.Find("Tip")?.GetComponent<TMP_Text>();
+        for (int i = 0; i < stepRows.Length; i++) stepRows[i] = transform.Find($"Steps/Step_{i}")?.GetComponent<TMP_Text>();
+    }
+
+    // Quem começa a run diz o herói e o mapa (Random = "Mapa aleatório", não revela o sorteado).
+    public void SetHeader(string title, string subtitle)
+    {
+        Wire();
+        if (titleText != null) titleText.text = title;
+        if (subtitleText != null) subtitleText.text = subtitle;
+    }
+
+    // Etapa atual (nunca volta) e o quanto dela já foi (0..1): atualiza a lista e a barra (cada etapa = 1/4).
+    public void SetStep(LoadingStep next, float progress01 = 0f)
+    {
+        Wire();
+        step = LoadingSteps.Advance(step, next);
+        float p = next == step ? progress01 : 1f;
+        SetFill(LoadingSteps.Overall(step, p));
+        for (int i = 0; i < stepRows.Length; i++)
+        {
+            if (stepRows[i] == null) continue;
+            var row = (LoadingStep)i;
+            stepRows[i].text = $"{LoadingSteps.Mark(row, step)}  {Loc.Ui(StepLabels[i])}";
+            stepRows[i].alpha = row > step ? 0.45f : 1f;
+        }
+    }
+
+    private void ShowNextTip()
+    {
+        var tips = UiStrings.LoadingTips;
+        tipIndex = LoadingTips.Next(tipIndex, tips.Length, UnityEngine.Random.value);
+        if (tipText != null && tips.Length > 0) tipText.text = Loc.Ui(tips[tipIndex]);
+        nextTipAt = Time.unscaledTime + LoadingTips.SecondsPerTip;
+    }
+
+    private void Update()
+    {
+        if (IsShowing && Time.unscaledTime >= nextTipAt) ShowNextTip();
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -60,8 +120,10 @@ public class LoadingScreenUI : MonoBehaviour
         // em GameObject inativo (erro real: "Coroutine couldn't be started because the game
         // object is inactive"). O resto (os 2 frames de espera) fica dentro da coroutine.
         if (root != null) root.SetActive(true);
-        SetFill(0f);
+        step = LoadingStep.Scene;
+        SetStep(LoadingStep.Scene, 0f);
         SetStatus(Loc.Ui(UiStrings.Loading));
+        ShowNextTip();
 
         StartCoroutine(LoadSceneRoutine(sceneName, preLoadSetup));
     }
@@ -106,11 +168,11 @@ public class LoadingScreenUI : MonoBehaviour
         // normaliza isso pra 0..1 "de verdade" em vez de parar visualmente em 90%.
         while (operation.progress < 0.9f)
         {
-            SetFill(Mathf.Clamp01(operation.progress / 0.9f));
+            SetStep(LoadingStep.Scene, operation.progress / 0.9f);
             yield return null;
         }
 
-        SetFill(1f);
+        SetStep(LoadingStep.Scene, 1f);
         SetStatus(Loc.Ui(UiStrings.LoadingEnter));
 
         // Tempo mínimo de tela de loading, pra não "flashar" em cenas pequenas — puramente
