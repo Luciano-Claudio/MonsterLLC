@@ -13,6 +13,13 @@ public static class PopupRichText
     public const string SafeColor = "#2E7D32";    // mapa sem debuff
     public const string MutedColor = "#8A7A94";   // separador
 
+    // Cor clara no fundo claro do popup some (2026-12-19, valores dourados dos chips do HUD): vai com o material de
+    // contorno preto (Resources/Fonts & Materials/ChakraPetch - Dark Outline), só naquele trecho.
+    public const string GoldColor = "#FFD966";
+    public const string DarkOutlineMaterial = "ChakraPetch - Dark Outline";
+    public static string Outlined(string text, string color = GoldColor) =>
+        $"<material=\"{DarkOutlineMaterial}\"><color={color}>{text}</color></material>";
+
     public static string HeroStats(int baseHp, float baseDamage, System.Func<LocString, string> tr = null) =>
         $"<color={HpColor}>{UiStrings.HeroBaseHp.In(tr)}</color> <b>{baseHp}</b>   <color={MutedColor}>|</color>   " +
         $"<color={AttackColor}>{UiStrings.HeroBaseAttack.In(tr)}</color> <b>{baseDamage.ToString("0.##", CultureInfo.InvariantCulture)}</b>";

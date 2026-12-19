@@ -74,8 +74,18 @@ public class TutorialOverlayUI : MonoBehaviour
         return local + Size * root.pivot; // pivô → canto inferior esquerdo
     }
 
-    public bool PointerOverSkip(Vector2 screen) =>
-        skipButton != null && skipButton.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(skipButton, screen, UiCamera);
+    // Área de clique maior que o texto (2026-12-19: "Pular" tem só 28 px de altura e o clique que errava por pouco
+    // caía no cartão = "Próximo"; parecia que o botão não funcionava).
+    // Em cima só 6 px: o botão "Próximo" fica logo acima (8 px de distância) e o "Pular" é checado primeiro.
+    private const float SkipHitPadding = 16f, SkipHitPaddingTop = 6f;
+    public bool PointerOverSkip(Vector2 screen)
+    {
+        if (skipButton == null || !skipButton.gameObject.activeInHierarchy) return false;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(skipButton, screen, UiCamera, out var local)) return false;
+        var r = skipButton.rect;
+        return local.x >= r.xMin - SkipHitPadding && local.x <= r.xMax + SkipHitPadding
+            && local.y >= r.yMin - SkipHitPadding && local.y <= r.yMax + SkipHitPaddingTop;
+    }
 
     // hole null = tela toda escura e cartão no centro.
     public void ShowCard(string text, string counter, string next, string skip, Rect? hole)

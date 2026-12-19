@@ -96,7 +96,7 @@ public static class HudStatSources
         return lines;
     }
 
-    // Texto do popup: "Nome ........ valor" por linha, valor em dourado.
+    // Texto do popup: "Nome ........ valor" por linha, valor em dourado com contorno preto.
     public static string Text(List<(string name, string value)> lines)
     {
         var sb = new System.Text.StringBuilder();
@@ -104,7 +104,7 @@ public static class HudStatSources
         {
             if (sb.Length > 0) sb.Append('\n');
             sb.Append(name);
-            if (!string.IsNullOrEmpty(value)) sb.Append("  <color=#FFD966>").Append(value).Append("</color>");
+            if (!string.IsNullOrEmpty(value)) sb.Append("  ").Append(PopupRichText.Outlined(value));
         }
         return sb.ToString();
     }

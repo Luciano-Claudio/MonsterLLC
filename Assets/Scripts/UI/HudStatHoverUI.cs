@@ -17,7 +17,7 @@ public class HudStatHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         var values = HeroStatSnapshot.Of(hero);
         string value = values != null ? HudStats.Value(stat, values.Value, hero.ShieldAmount) : null;
         // Total no título ("Armadura  32%"); a linha "Value" do popup simples fica escondida (valueText null).
-        string title = Loc.Ui(HudStats.Label(stat)) + (value != null ? "  <color=#FFD966>" + value + "</color>" : "");
+        string title = Loc.Ui(HudStats.Label(stat)) + (value != null ? "  " + PopupRichText.Outlined(value) : "");
         popup.ShowSimple(gameObject, title, HudStatSources.Text(HudStatSources.Lines(stat, hero)));
         showing = true;
     }
