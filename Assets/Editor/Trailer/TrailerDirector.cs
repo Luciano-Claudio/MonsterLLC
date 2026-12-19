@@ -38,6 +38,7 @@ public static class TrailerDirector
         public float cardHold = 2.5f;    // segundos com a tela de cartas parada antes de escolher
         public float ultAt = -1f;    // segundos de gravação: enche a Ultimate (o Auto Play solta) (-1 = não)
         public float ultEvery;       // repete a cada N s (0 = uma vez)
+        public float cloneAt = -1f;  // segundos de gravação: o clone da carta Clone nasce na hora (-1 = espera normal)
         public bool shopMax;         // loja permanente cheia (só no perfil de teste; Maldição fica 0)
     }
     [Serializable] class ShotList { public string lang = "en"; public Shot[] shots; }
@@ -249,6 +250,14 @@ public static class TrailerDirector
                 int since = f - Mathf.RoundToInt(s.ultAt * 60f);
                 int every = Mathf.RoundToInt(s.ultEvery * 60f);
                 if (since == 0 || (every > 0 && since % every == 0)) hero.AddUltimateEnergyPercent(100f);
+            }
+            if (s.cloneAt >= 0f && f == Mathf.RoundToInt(s.cloneAt * 60f))
+            {
+                // Clone: força a espera da carta a vencer (cloneTimer = 999) — nasce no próximo Update do CompanionSummoner.
+                var summoner = hero.GetComponent<CompanionSummoner>();
+                var cloneTimerField = typeof(CompanionSummoner).GetField("cloneTimer", F);
+                if (summoner != null && cloneTimerField != null) { cloneTimerField.SetValue(summoner, 999f); steps.Append(" clone"); }
+                else steps.Append(" clone=falhou");
             }
             if (!bossDone && f >= s.bossAt * 60f)
             {
