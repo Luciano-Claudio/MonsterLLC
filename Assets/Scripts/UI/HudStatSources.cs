@@ -51,6 +51,15 @@ public static class HudStatSources
                 Cards(lines, CardAbility.None, CardStat.MoveSpeed, v => HeroStatSheet.Signed(v));
                 Shop(lines, PermanentBonuses.MoveSpeedFactor);
                 World(lines, HeroController.MoveSpeedMultiplier);
+                if (!Mathf.Approximately(hero.HeroAbilitySpeedFactor, 1f))
+                    lines.Add((string.Format(Loc.Ui(UiStrings.SourceActive), Loc.Ui(UiStrings.SourceHero)), HeroStatSheet.Signed(hero.HeroAbilitySpeedFactor - 1f)));
+                if (t != null)
+                {
+                    if (CardRunState.SpeedBuffRemaining > 0f) Active(lines, CardStat.GoldenMomentum, t.goldenMomentumBonus);
+                    if (CardRunState.AdrenalineRemaining > 0f) Active(lines, CardStat.AdrenalineRush, t.adrenalineBonus);
+                    if (cards.Sum(CardAbility.None, CardStat.CriticalFever) > 0f && CardRunState.FeverStacks > 0) Active(lines, CardStat.CriticalFever, CardRunState.FeverStacks * t.feverPerStack);
+                    if (CardRunState.BloodFrenzyRemaining > 0f) Active(lines, CardStat.BloodFrenzy, t.bloodFrenzyBonus);
+                }
                 break;
             case HudStat.Area:
                 Cards(lines, CardAbility.Primary, CardStat.Area, v => HeroStatSheet.Signed(v));
@@ -124,6 +133,13 @@ public static class HudStatSources
             int level = card != null && HeroCards.Instance != null ? HeroCards.Instance.LevelOf(card) : 0;
             if (level > 0) lines.Add((CardName(id), HeroStatSheet.PerSecond(HealRules.RegenPercent(level) * map)));
         }
+    }
+
+    // Buff de carta ligado agora: "Nome Lv 1/1 (ligado agora)  +20%".
+    private static void Active(List<(string, string)> lines, CardStat stat, float bonus)
+    {
+        var card = CardSources.CardFor(stat);
+        lines.Add((string.Format(Loc.Ui(UiStrings.SourceActive), card != null ? CardName(card.id) : stat.ToString()), HeroStatSheet.Signed(bonus)));
     }
 
     private static void Shop(List<(string, string)> lines, float factor)

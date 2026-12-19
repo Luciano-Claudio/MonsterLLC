@@ -18,7 +18,7 @@ public static class HeroStatSnapshot
             critMultiplier = HeroDamageRules.CritMultiplier(cards.Sum(CardAbility.None, CardStat.CritDamage)),                  // HeroDamage.Direct
             damageTaken = hero.CardReductionFactor,                                                 // HeroController.TakeDamage
             regenPerSecond = hero.RegenPercentPerSecond,                                            // tick de regeneração
-            speed = hero.stats.moveSpeed > 0f ? hero.CurrentMoveSpeed / hero.stats.moveSpeed : 1f,  // EffectiveMoveSpeed
+            speed = hero.BaseMoveSpeed > 0f ? hero.CurrentMoveSpeed / hero.BaseMoveSpeed : 1f,      // EffectiveMoveSpeed (inclui Shift/alce/buffs)
             area = cards.Get(CardAbility.Primary, CardStat.Area),
             cooldown = hero.PrimaryCooldownMultiplier,                                              // SetPrimaryCooldownMultiplier
             projectiles = Mathf.RoundToInt(cards.Sum(CardAbility.Primary, CardStat.ProjectileCount)),

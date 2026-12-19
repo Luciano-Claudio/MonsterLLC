@@ -291,6 +291,11 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
     private float EffectiveMoveSpeed => stats.moveSpeed * MoveSpeedMultiplier * Cards.Get(CardAbility.None, CardStat.MoveSpeed) * CardSpeedFactor * HeroMoveSpeedFactor;
     // Bônus de velocidade do próprio herói enquanto uma ação dele dura (Coruja do Druid). Padrão 1.
     protected virtual float HeroMoveSpeedFactor => 1f;
+    // Velocidade natural do herói, sem o que uma habilidade muda direto em stats.moveSpeed (Shift do Barbarian, alce
+    // do Druid). O chip de Velocidade do HUD divide por isto para o bônus do Shift aparecer (UI fase 4, 2026-12-18).
+    public virtual float BaseMoveSpeed => stats.moveSpeed;
+    // Quanto a habilidade do herói acelera AGORA (1 = nada): Shift do Barbarian, alce do Druid, Coruja.
+    public float HeroAbilitySpeedFactor => (BaseMoveSpeed > 0f ? stats.moveSpeed / BaseMoveSpeed : 1f) * HeroMoveSpeedFactor;
     // Ações em que o herói anda mesmo fora do estado "Walk" (transformação da Coruja). Padrão: nenhuma.
     protected virtual bool MovesDuringCurrentAction => false;
     // Golpe sofrido só pisca (sem a animação de dano), como durante um ataque — formas com arte própria (Coruja).

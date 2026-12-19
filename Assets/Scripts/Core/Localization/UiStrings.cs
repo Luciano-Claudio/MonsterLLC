@@ -36,7 +36,7 @@ public static class UiStrings
     public static readonly LocString SourceShop = new("ui.source.shop", "Upgrades");
     public static readonly LocString SourceSpec = new("ui.source.spec", "Specialization");
     public static readonly LocString SourceWorld = new("ui.source.world", "World perks");
-    public static readonly LocString SourceHero = new("ui.source.hero", "Hero");
+    public static readonly LocString SourceHero = new("ui.source.hero", "Hero ability");
     public static readonly LocString SourceActive = new("ui.source.active", "{0} (active now)");
     public static readonly LocString SourceNone = new("ui.source.none", "No bonus yet");
     public static readonly LocString SourceShield = new("ui.source.shield", "Absorbs damage before your health");

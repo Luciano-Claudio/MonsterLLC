@@ -94,6 +94,7 @@ public class Druid : HeroController, ICloneHero
     private bool isElkForm;
     private bool isTransformImmune; // só true durante os clipes de transformar-em/transformar-de-volta
     private float humanMaxHealth, humanDamage, humanMoveSpeed;
+    public override float BaseMoveSpeed => humanMoveSpeed > 0f ? humanMoveSpeed : stats.moveSpeed; // alce muda stats.moveSpeed
     private bool elkClawHitFired;
     private readonly List<EnemyController> elkClawTargets = new();
 

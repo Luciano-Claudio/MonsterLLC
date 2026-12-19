@@ -109,6 +109,7 @@ public class Barbarian : HeroController, ICloneHero
     [SerializeField] private float secondaryAbilityDuration = 5f; // 🔢 ajustável
     private float secondaryAbilityRemaining;
     private float baseMoveSpeed;
+    public override float BaseMoveSpeed => baseMoveSpeed > 0f ? baseMoveSpeed : stats.moveSpeed; // Shift muda stats.moveSpeed
 
     // Perks de Direita (GDD Seção 10, R10 — mesmo critério: infra agora, valores neutros).
     [Header("Perks de Direita — infra (default neutro)")]
