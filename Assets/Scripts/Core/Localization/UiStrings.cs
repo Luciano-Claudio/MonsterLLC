@@ -228,7 +228,15 @@ public static class UiStrings
     public static readonly LocString SummaryContinue = new("ui.summary.continue", "Continue");
 
     // Tutor (docs/superpowers/specs/2026-12-09-tutor-design.md): falas curtas do líder da guild.
-    public static readonly LocString TutorIntro = new("ui.tutor.intro", "These portal trips always make people queasy... You okay? Hi, I'm the Tutor. You can turn my tips off now, or put up with me explaining everything all run. Want the tips?");
+    // Tutorial novo (docs/superpowers/specs/2026-12-18-tutorial-design.md): passos do começo da run.
+    public static readonly LocString TutorialStepAuto = new("ui.tutorial.step_auto", "Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.");
+    public static readonly LocString TutorialStepSkills = new("ui.tutorial.step_skills", "These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.");
+    public static readonly LocString TutorialStepChips = new("ui.tutorial.step_chips", "Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.");
+    public static readonly LocString TutorialStepBuild = new("ui.tutorial.step_build", "Level up and pick a card. Your items and attributes show up here. You just move and survive!");
+    public static readonly LocString TutorialNext = new("ui.tutorial.next", "Next");
+    public static readonly LocString TutorialGo = new("ui.tutorial.go", "Let's go!");
+    public static readonly LocString TutorialSkip = new("ui.tutorial.skip", "Skip tutorial");
+    public static readonly LocString TutorialToggle = new("ui.tutorial.toggle", "Tutorial");
     public static readonly LocString TutorMapHeartlands = new("ui.tutor.map_heartlands", "Let's see where that drunk wizard sent you... Heartlands. It's calm here, no dimensional shifts. Monsters are still aggressive, but this world is pretty easy. Enjoy it.");
     public static readonly LocString TutorMapBadlands = new("ui.tutor.map_badlands", "Let's see where that drunk wizard sent you... Badlands. I hate this filthy desert. Monsters here are much tougher, so take a MEGA card.");
     public static readonly LocString TutorMapDreadwood = new("ui.tutor.map_dreadwood", "Let's see where that drunk wizard sent you... Dreadwood. This place scares me. Watch out: monsters are faster and healing is weaker. Grab a Stat card to make it easier.");
@@ -245,5 +253,4 @@ public static class UiStrings
     public static readonly LocString TutorLowHealth = new("ui.tutor.low_health", "You look awful. Eat the meat monsters drop.");
     public static readonly LocString TutorVoidEvent = new("ui.tutor.void_event", "Hear that ticking? Something's coming.");
     public static readonly LocString TutorDivineGod = new("ui.tutor.divine_god", "The Divine God. Kill it and the run is yours.");
-    public static readonly LocString TutorSkip = new("ui.tutor.skip", "Press any key to skip ->");
 }

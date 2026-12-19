@@ -1,22 +1,22 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 
-// Tutor: falas curtas (pedido do usuário), uma por assunto; a do mapa depende do mapa sorteado.
+// Tutorial: avisos curtos (falas revisadas pelo usuário), passos do começo e a fala do mapa sorteado.
 public class TutorLinesTests
 {
     private static readonly string[] Maps = { "Heartlands", "Badlands", "Dreadwood", "Ashlands", "TheVoid" };
 
-    private static TutorTopic[] All => (TutorTopic[])System.Enum.GetValues(typeof(TutorTopic));
+    private static TutorialTip[] All => (TutorialTip[])System.Enum.GetValues(typeof(TutorialTip));
 
     [Test]
-    public void Every_topic_has_a_line()
+    public void Every_tip_has_a_short_line()
     {
         foreach (var t in All)
         {
-            if (t == TutorTopic.Map) continue;
-            var line = TutorLines.For(t, "Heartlands");
+            var line = TutorLines.For(t);
             StringAssert.StartsWith("ui.tutor.", line.Key, t.ToString());
             Assert.IsFalse(string.IsNullOrWhiteSpace(line.English), t.ToString());
+            Assert.LessOrEqual(line.English.Length, 120, t.ToString());
         }
     }
 
@@ -26,28 +26,34 @@ public class TutorLinesTests
         var keys = new HashSet<string>();
         foreach (var m in Maps)
         {
-            var line = TutorLines.For(TutorTopic.Map, m);
+            var line = TutorLines.Map(m);
             StringAssert.StartsWith("ui.tutor.map_", line.Key);
             keys.Add(line.Key);
         }
         Assert.AreEqual(5, keys.Count);
-        Assert.AreEqual(TutorLines.For(TutorTopic.Map, "Heartlands").Key, TutorLines.For(TutorTopic.Map, null).Key);
-        Assert.AreEqual(TutorLines.For(TutorTopic.Map, "Heartlands").Key, TutorLines.For(TutorTopic.Map, "???").Key);
+        Assert.AreEqual(TutorLines.Map("Heartlands").Key, TutorLines.Map(null).Key);
+        Assert.AreEqual(TutorLines.Map("Heartlands").Key, TutorLines.Map("???").Key);
     }
 
     [Test]
-    public void Lines_are_short()
+    public void Opening_starts_with_auto_play_and_ends_with_the_map()
     {
-        foreach (var t in All)
-        foreach (var m in Maps)
-            Assert.LessOrEqual(TutorLines.For(t, m).English.Length, 200, $"{t}/{m}");
+        var steps = TutorialSteps.Opening;
+        Assert.AreEqual(5, steps.Count);
+        Assert.AreEqual(TutorialTarget.AutoToggles, steps[0].target);
+        Assert.AreEqual(TutorialTarget.SkillButtons, steps[1].target);
+        Assert.AreEqual(TutorialTarget.StatChips, steps[2].target);
+        Assert.AreEqual(TutorialTarget.BuildStrip, steps[3].target);
+        Assert.AreEqual(TutorialTarget.None, steps[4].target);
+        for (int i = 0; i < 4; i++) StringAssert.StartsWith("ui.tutorial.", steps[i].text.Key);
+        Assert.IsNull(steps[4].text.Key, "o último passo usa a fala do mapa (TutorLines.Map)");
     }
 
     [Test]
-    public void Void_skips_the_night_line()
+    public void Void_has_endless_night()
     {
-        Assert.IsTrue(TutorLines.SkipNight("TheVoid"));
-        Assert.IsFalse(TutorLines.SkipNight("Heartlands"));
-        Assert.IsFalse(TutorLines.SkipNight(null));
+        Assert.IsTrue(TutorLines.EndlessNight("TheVoid"));
+        Assert.IsFalse(TutorLines.EndlessNight("Heartlands"));
+        Assert.IsFalse(TutorLines.EndlessNight(null));
     }
 }

@@ -115,6 +115,7 @@ public class BossEncounterCameraController : MonoBehaviour
             idle.Follow = boss;
             idle.Priority = revealCameraPriority + i + 1; // sempre maior que o passo anterior, pra garantir o blend pro alvo novo
             yield return new WaitForSecondsRealtime(bossRevealHoldDuration);
+            while (TutorialHold.Camera) yield return null; // tutorial explicando o boss: a câmera fica nele
 
             (active, idle) = (idle, active);
         }

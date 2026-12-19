@@ -1,33 +1,48 @@
-// Tutor: qual fala vai para cada assunto. A do mapa depende do mapa sorteado (o Random fala o mapa que saiu).
+using System.Collections.Generic;
+
+// Tutorial: textos dos avisos (as falas curtas revisadas pelo usuário), dos passos do começo e do mapa.
 public static class TutorLines
 {
-    public static LocString For(TutorTopic topic, string map) => topic switch
+    public static LocString For(TutorialTip tip) => tip switch
     {
-        TutorTopic.Intro => UiStrings.TutorIntro,
-        TutorTopic.Map => MapLine(map),
-        TutorTopic.Cards => UiStrings.TutorCards,
-        TutorTopic.Merchant => UiStrings.TutorMerchant,
-        TutorTopic.Chest => UiStrings.TutorChest,
-        TutorTopic.Boss => UiStrings.TutorBoss,
-        TutorTopic.Night => UiStrings.TutorNight,
-        TutorTopic.UltimateReady => UiStrings.TutorUltimate,
-        TutorTopic.RerollDie => UiStrings.TutorReroll,
-        TutorTopic.MiniBoss => UiStrings.TutorMiniBoss,
-        TutorTopic.LowHealth => UiStrings.TutorLowHealth,
-        TutorTopic.VoidEvent => UiStrings.TutorVoidEvent,
-        TutorTopic.DivineGod => UiStrings.TutorDivineGod,
-        _ => UiStrings.TutorIntro,
+        TutorialTip.Cards => UiStrings.TutorCards,
+        TutorialTip.Merchant => UiStrings.TutorMerchant,
+        TutorialTip.Chest => UiStrings.TutorChest,
+        TutorialTip.UltimateReady => UiStrings.TutorUltimate,
+        TutorialTip.RerollDie => UiStrings.TutorReroll,
+        TutorialTip.MiniBoss => UiStrings.TutorMiniBoss,
+        TutorialTip.LowHealth => UiStrings.TutorLowHealth,
+        TutorialTip.VoidEvent => UiStrings.TutorVoidEvent,
+        TutorialTip.Night => UiStrings.TutorNight,
+        TutorialTip.Boss => UiStrings.TutorBoss,
+        TutorialTip.DivineGod => UiStrings.TutorDivineGod,
+        _ => UiStrings.TutorBoss,
     };
 
-    // No The Void é sempre noite: a fala da noite não faz sentido lá.
-    public static bool SkipNight(string map) => map == "TheVoid";
+    // No The Void é sempre noite: a noite não é explicada lá.
+    public static bool EndlessNight(string map) => map == "TheVoid";
 
-    private static LocString MapLine(string map) => map switch
+    public static LocString Map(string map) => map switch
     {
         "Badlands" => UiStrings.TutorMapBadlands,
         "Dreadwood" => UiStrings.TutorMapDreadwood,
         "Ashlands" => UiStrings.TutorMapAshlands,
         "TheVoid" => UiStrings.TutorMapVoid,
         _ => UiStrings.TutorMapHeartlands,
+    };
+}
+
+public enum TutorialTarget { None, AutoToggles, SkillButtons, StatChips, BuildStrip }
+
+// Os 5 passos do começo da run. O último (None) mostra a fala do mapa no centro.
+public static class TutorialSteps
+{
+    public static readonly IReadOnlyList<(TutorialTarget target, LocString text)> Opening = new[]
+    {
+        (TutorialTarget.AutoToggles, UiStrings.TutorialStepAuto),
+        (TutorialTarget.SkillButtons, UiStrings.TutorialStepSkills),
+        (TutorialTarget.StatChips, UiStrings.TutorialStepChips),
+        (TutorialTarget.BuildStrip, UiStrings.TutorialStepBuild),
+        (TutorialTarget.None, default(LocString)),
     };
 }
