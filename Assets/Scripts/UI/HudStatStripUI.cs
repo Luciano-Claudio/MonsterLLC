@@ -49,7 +49,7 @@ public class HudStatStripUI : MonoBehaviour
         chip.root.transform.SetParent(transform, false);
         var bg = chip.root.GetComponent<Image>();
         if (chipBackground != null) { bg.sprite = chipBackground; bg.type = Image.Type.Sliced; bg.pixelsPerUnitMultiplier = chipBackgroundPixelsPerUnit; }
-        else bg.color = new Color(0f, 0f, 0f, 0.5f);
+        else bg.color = new Color(0.08f, 0.05f, 0.04f, 0.72f);
         bg.raycastTarget = true; // recebe o hover
 
         var icon = new GameObject("Icon", typeof(RectTransform), typeof(Image));
@@ -153,7 +153,9 @@ public class HudStatHoverUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (popup == null || hero == null) return;
         var values = HeroStatSnapshot.Of(hero);
         string value = values != null ? HudStats.Value(stat, values.Value, hero.ShieldAmount) : null;
-        popup.ShowSimple(gameObject, Loc.Ui(HudStats.Label(stat)), HudStatSources.Text(HudStatSources.Lines(stat, hero)), value);
+        // Total no título ("Armadura  32%"); a linha "Value" do popup simples fica escondida (valueText null).
+        string title = Loc.Ui(HudStats.Label(stat)) + (value != null ? "  <color=#FFD966>" + value + "</color>" : "");
+        popup.ShowSimple(gameObject, title, HudStatSources.Text(HudStatSources.Lines(stat, hero)));
         showing = true;
     }
 
