@@ -31,6 +31,9 @@ public class MainMenuNavigationUI : MonoBehaviour
     private GameObject statsPanel;
     private PermanentShopUI shop;
 
+    private HeroCardHoverUI firstHero;
+    private WorldCardHoverUI firstWorld;
+
     private MenuState state = MenuState.Main;
     private string selectedHero;
     private PlayerControls controls;
@@ -90,31 +93,53 @@ public class MainMenuNavigationUI : MonoBehaviour
     // isso GetComponentsInChildren, não Find direto. A chave do herói (p.ex. "BloodMage") sai
     // do nome do card raiz, removendo o sufixo "_Card" e os "_" (== nome da classe C# do
     // herói, mesma convenção do heroToSpawn/availableHeroes em MainMenuUI).
+    // UI fase 2 (2026-12-18): cards em Hero_Grid (sem rolagem) e painel fixo Detail_Panel à direita.
     private void WireHeroCards()
     {
-        var content = herosPanel.transform.Find("Heros_Scroll_View/Viewport/Content");
+        var content = herosPanel.transform.Find("Hero_Grid") ?? herosPanel.transform.Find("Heros_Scroll_View/Viewport/Content");
+        var panel = DetailPanelOf(herosPanel);
         foreach (var button in content.GetComponentsInChildren<Button>(true))
         {
-            string heroKey = button.transform.parent.name.Replace("_Card", "").Replace("_", "");
+            var card = button.transform.parent;
+            string heroKey = card.name.Replace("_Card", "").Replace("_", "");
             button.onClick.AddListener(() => OnHeroChosen(heroKey));
 
             var hover = button.gameObject.AddComponent<HeroCardHoverUI>();
-            hover.Setup(heroKey, heroDisplayTable);
+            hover.Setup(heroKey, heroDisplayTable, panel, card.GetComponent<Image>()?.sprite,
+                card.Find("Icon")?.GetComponent<Image>()?.sprite, CardLabel(card));
+            if (firstHero == null) firstHero = hover;
         }
+    }
+
+    // Nome embaixo do card: o TMP que não está dentro do botão "Card".
+    private static TMPro.TMP_Text CardLabel(Transform card)
+    {
+        foreach (Transform c in card) { var t = c.GetComponent<TMPro.TMP_Text>(); if (t != null) return t; }
+        return null;
+    }
+
+    private static MenuDetailPanelUI DetailPanelOf(GameObject screen)
+    {
+        var t = screen.transform.Find("Detail_Panel");
+        if (t == null) return null;
+        return t.GetComponent<MenuDetailPanelUI>() ?? t.gameObject.AddComponent<MenuDetailPanelUI>();
     }
 
     // 2026-12-05: cada card é um mapa (Heartlands, Badlands, Dreadwood, Ashlands, The_Void) — a chave sai do
     // nome do card (MapCatalog.KeyFromCardName) e vai pro clique (bioma do mapa) e pro popup de hover.
     private void WireWorldCards()
     {
-        var content = mapPanel.transform.Find("Map_Scroll_View/Viewport/Content");
+        var content = mapPanel.transform.Find("Map_Grid") ?? mapPanel.transform.Find("Map_Scroll_View/Viewport/Content");
+        var panel = DetailPanelOf(mapPanel);
         foreach (var button in content.GetComponentsInChildren<Button>(true))
         {
-            string worldKey = MapCatalog.KeyFromCardName(button.transform.parent.name);
+            var card = button.transform.parent;
+            string worldKey = MapCatalog.KeyFromCardName(card.name);
             button.onClick.AddListener(() => OnWorldChosen(worldKey));
 
             var hover = button.gameObject.AddComponent<WorldCardHoverUI>();
-            hover.Setup(worldKey, worldDisplayTable);
+            hover.Setup(worldKey, worldDisplayTable, panel, card.GetComponent<Image>()?.sprite);
+            if (firstWorld == null) firstWorld = hover;
         }
     }
 
@@ -152,6 +177,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         selectedHero = null;
         ShowOnly(herosPanel);
         if (selectConfirm != null) selectConfirm.SetActive(false);
+        firstHero?.Present();
     }
 
     // Card do herói -> direto pra escolha de mapa.
@@ -166,6 +192,7 @@ public class MainMenuNavigationUI : MonoBehaviour
         if (selectConfirm != null) selectConfirm.SetActive(false);
         state = MenuState.MapSelect;
         ShowOnly(mapPanel);
+        firstWorld?.Present();
     }
 
     private void OpenStats()
