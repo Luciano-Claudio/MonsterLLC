@@ -77,4 +77,9 @@ public class CardTextTests
     }
 
     [Test] public void Level_text() => Assert.AreEqual("Lv 3/5", CardText.LevelText(3, 5));
+
+    // UI fase 3 (2026-12-18): carta já tida mostra "atual → novo" na tela de cartas; carta nova, o ganho do 1º nível.
+    [Test] public void Offer_new_card_shows_next_level_gain() => Assert.AreEqual("10%", CardText.OfferValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 0, Frost, Cinder));
+    [Test] public void Offer_owned_card_shows_current_to_next() => Assert.AreEqual("<color=#FFD966>15% → 20%</color>", CardText.OfferValue(Card(CardStat.BlastChance, 0.05f, 0.05f), 2, Frost, Cinder));
+    [Test] public void Offer_owned_card_with_same_value_has_no_arrow() => Assert.AreEqual("25%", CardText.OfferValue(Card(CardStat.CinderHalo, 1f), 1, Frost, Cinder));
 }

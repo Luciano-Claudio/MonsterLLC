@@ -58,6 +58,16 @@ public static class CardText
         return Percent(d.baseValue + d.valuePerLevel * level);
     }
 
+    // UI fase 3 (2026-12-18): tela de cartas. Carta nova = ganho do 1º nível; carta já tida = "atual → novo" em dourado
+    // (valor que não muda por nível, ex.: queimadura do Halo de Brasas, fica só o número).
+    public static string OfferValue(CardDefinition d, int currentLevel, float[] frostByLevel, float cinderFactor)
+    {
+        if (currentLevel <= 0) return NextLevelValue(d, currentLevel, frostByLevel, cinderFactor);
+        string now = CurrentValue(d, currentLevel, frostByLevel, cinderFactor);
+        string next = CurrentValue(d, currentLevel + 1, frostByLevel, cinderFactor);
+        return now == next ? now : $"<color=#FFD966>{now} → {next}</color>";
+    }
+
     // descriptionTemplate: a descrição já traduzida (Loc.CardDescription); null = a do asset (inglês).
     public static string Owned(CardDefinition d, int level, float[] frostByLevel, float cinderFactor, string descriptionTemplate = null) =>
         string.Format(descriptionTemplate ?? d.description ?? "", CurrentValue(d, level, frostByLevel, cinderFactor), Percent(Mathf.Pow(1f + d.healthPerLevel, Mathf.Max(1, level)) - 1f));

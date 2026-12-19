@@ -60,7 +60,7 @@ public class CardSlotUI : MonoBehaviour
 
     // Ganho do próximo nível (regra em CardText, compartilhada com o popup de hover do HUD).
     private static string ValueText(CardDefinition d, int currentLevel) =>
-        CardText.NextLevelValue(d, currentLevel, RunSettings.Current.frostChanceByLevel, RunSettings.Current.cinderBurnDamagePerSecondFactor);
+        CardText.OfferValue(d, currentLevel, RunSettings.Current.frostChanceByLevel, RunSettings.Current.cinderBurnDamagePerSecondFactor);
 
     // Clique ou tecla 1/2/3 (CardScreenUI).
     public void Click()
