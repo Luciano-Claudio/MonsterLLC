@@ -379,7 +379,7 @@ public class Barbarian : HeroController, ICloneHero
         attackHitFired = false;
         ApplyAbilityAnimSpeed(CardAbility.Primary); // volta pro valor base (o Shift/Ultimate podem ter acelerado)
         AnimatorTrigger("AttackTrigger");
-        Sfx.Play(SoundId.BarbarianSwing); // sistema de som
+        if (!blades) Sfx.Play(SoundId.BarbarianSwing); // Lâminas: o som sai quando a espada é lançada (evento abaixo)
     }
 
     // Animation Event, no frame exato em que a espada toca o chão.
@@ -388,7 +388,7 @@ public class Barbarian : HeroController, ICloneHero
         if (attackHitFired) return;
         attackHitFired = true;
         HeroDamage.BeginPrimaryAttack(); // catálogo de cartas: novo ataque primário
-        if (blades) { ThrowSword(transform.position, RawAimDirection); return; }
+        if (blades) { Sfx.Play(SoundId.BarbarianSwing); ThrowSword(transform.position, RawAimDirection); return; }
 
         var (hitbox, facingDirection) = GetHitboxForFacing();
         if (hitbox == null) return;
