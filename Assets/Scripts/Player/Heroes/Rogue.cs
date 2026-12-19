@@ -444,13 +444,37 @@ public class Rogue : HeroController, ICloneHero
         EndRoll();
     }
 
-    private void EndRoll()
+    // attack = false só na morte (nada sai de um Rogue morto).
+    private void EndRoll(bool attack = true)
     {
         if (!isRolling) return; // evita chamar 2x (evento real + timeout de segurança)
         isRolling = false;
         isAttacking = false;
         isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
         Physics2D.IgnoreLayerCollision(gameObject.layer, LayerMask.NameToLayer("Enemy"), false);
+        if (attack) RollLandingAttack();
+    }
+
+    // Cambalhota que ataca (2026-12-19, usuário): no fim da rolagem o Dançarino solta o leque de bumerangues do
+    // primário (vão e voltam sozinhos, sem mexer no primário em andamento) e o Bombardeiro, 1 bomba maior onde cai.
+    private void RollLandingAttack()
+    {
+        if (isBombardier)
+        {
+            if (bombPrefab == null) return;
+            float size = RogueRules.RollLandingBombSize;
+            SpawnBomb(transform.position, rollDirection, EffectsBaseDamage * RogueRules.RollLandingBombDamageMultiplier,
+                RogueRules.RollLandingBombRadius / size, CardAbility.Shift, null, size,
+                RogueRules.RollLandingBombDistance / RogueRules.RollLandingBombFuse, RogueRules.RollLandingBombDistance);
+            return;
+        }
+        Vector2 aim = RawAimDirection;
+        if (AutoAttackOn && autoScan.HasTarget)
+        {
+            Vector2 to = AutoTargetPosition - (Vector2)transform.position;
+            if (to.sqrMagnitude > 0.0001f) aim = to.normalized;
+        }
+        LaunchBoomerangs(transform, transform.position, aim, null);
     }
 
     // A Cambalhota é imune a dano a viagem inteira.
@@ -459,7 +483,7 @@ public class Rogue : HeroController, ICloneHero
     // Morrer no meio da Cambalhota: EndRoll religa a colisão com monstros. Lâminas no ar somem.
     protected override void OnHeroDeath()
     {
-        EndRoll();
+        EndRoll(attack: false);
         ClearBlades();
     }
 
@@ -493,6 +517,17 @@ public class Rogue : HeroController, ICloneHero
         }
         return AutoPlayRules.BestClusterIndex(positions, transform.position, AutoPlayRules.CapRange(AutoPlayPrimaryRange),
             RogueRules.BoomerangCatchRadius * 3f);
+    }
+
+    // Cambalhota (2026-12-19, usuário): cercado (3+ colados), rola para o lado com MENOS monstros — mesma conta
+    // do teleporte do Mage. O ataque do fim (bumerangues/bomba) mira no alvo do Auto Play.
+    protected override bool AutoPlayWantsShift() => AutoPlayRules.RogueWantsRoll(autoScan.SurroundCount);
+    protected override Vector2 AutoPlayShiftAim()
+    {
+        Vector2 pos = transform.position;
+        Vector2 fallback = MoveInput.sqrMagnitude > 0.0001f ? MoveInput.normalized : -RawAimDirection;
+        Vector2 escape = AutoPlayRules.EscapeDirection(pos, autoScan.SurroundCenter, fallback);
+        return AutoPlayRules.SafestDirection(pos, AutoScanPositions, RogueRules.RollAutoRange, escape) * RogueRules.RollAutoRange;
     }
 
     // Bomba gigante (2026-12-15, usuário: a mesma regra do Paladin): chefe ou mais de 10 monstros na tela.

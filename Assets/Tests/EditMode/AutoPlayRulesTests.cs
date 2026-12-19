@@ -123,6 +123,12 @@ public class AutoPlayRulesTests
         Assert.IsTrue(AutoPlayRules.MageWantsTeleport(near: 4));
     }
 
+    [Test] public void Rogue_rolls_when_surrounded()
+    {
+        Assert.IsFalse(AutoPlayRules.RogueWantsRoll(surround: 2));
+        Assert.IsTrue(AutoPlayRules.RogueWantsRoll(surround: 3));
+    }
+
     [Test] public void Escape_points_away_from_the_crowd()
     {
         Vector2 d = AutoPlayRules.EscapeDirection(Vector2.zero, new Vector2(2f, 0f), Vector2.up);

@@ -105,6 +105,8 @@ public static class AutoPlayRules
         return best;
     }
     public static bool AssassinShadowWantsShift(int near) => near >= 3; // 🔢 cercado → teleporta e deixa a sombra explosiva
+    // Rogue (2026-12-19): cercado, rola para o lado mais vazio (a Cambalhota ataca no fim — bumerangues/bomba).
+    public static bool RogueWantsRoll(int surround) => surround >= 3; // 🔢
     // Blood Mage (2026-12-12): Sacrifício suga com vida baixa e a horda sangrando; Invocador suga sempre que dá (cria Elemental).
     public static bool BloodSacrificeWantsShift(float healthFraction, int bleedingOnScreen) => healthFraction < 0.6f && bleedingOnScreen >= 3; // 🔢
     public static bool BloodSummonerWantsShift(bool enemyInRange) => enemyInRange;

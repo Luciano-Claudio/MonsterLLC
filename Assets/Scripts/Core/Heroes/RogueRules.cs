@@ -118,6 +118,11 @@ public static class RogueRules
     // Bombardeiro: Cambalhota solta pares de mini bombas dos lados da trajetória.
     public const int RollBombBasePairs = 3;                                              // 🔢
     public const float RollBombSideOffset = 1.5f, RollBombFuse = 0.5f, RollBombRadius = 1.5f; // 🔢
+    // Cambalhota que ataca (2026-12-19): Bombardeiro solta 1 bomba maior onde cai (raio no mundo, dano × base).
+    public const float RollLandingBombDamageMultiplier = 2f, RollLandingBombRadius = 2.5f, RollLandingBombSize = 2f; // 🔢
+    public const float RollLandingBombFuse = 0.3f, RollLandingBombDistance = 0.5f;                                   // 🔢
+    // Auto Play: alcance aproximado da Cambalhota (rollSpeed 12 × clipe ~0,35 s), para escolher o lado mais vazio.
+    public const float RollAutoRange = 4f; // 🔢
     public static int RollBombPairs(float cardSum) => RollBombBasePairs + Mathf.RoundToInt(Mathf.Max(0f, cardSum));
 
     // Pares espalhados ao longo da Cambalhota: o par n sai na fração (n + 0,5) / pares da duração.
