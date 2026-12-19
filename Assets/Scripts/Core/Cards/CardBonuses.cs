@@ -24,6 +24,9 @@ public class CardBonuses
     private static readonly List<(string cardId, float value)> NoContributions = new();
     private readonly List<(string cardId, float factor)> healthFactors = new();
     public IReadOnlyList<(string cardId, float factor)> HealthFactors => healthFactors; // upgrades de vida (multiplicam)
+    // UI fase 4 (2026-12-18): o fator de dano de cada carta (popup do chip de Dano no HUD).
+    private readonly List<(string cardId, CardAbility ability, float factor)> damageFactors = new();
+    public IReadOnlyList<(string cardId, CardAbility ability, float factor)> DamageFactors => damageFactors;
 
     public CardBonuses() => Reset();
 
@@ -37,6 +40,7 @@ public class CardBonuses
         healthGrowth = 1f;
         contributions.Clear();
         healthFactors.Clear();
+        damageFactors.Clear();
     }
 
     public void Recompute(IReadOnlyList<CardDefinition> pool, IReadOnlyDictionary<string, int> owned)
@@ -63,7 +67,12 @@ public class CardBonuses
                 healthMultiplier *= factor;
                 healthFactors.Add((card.id, factor));
             }
-            else if (card.Multiplicative) damageMultiplier[a] *= Mathf.Pow(card.valuePerLevel, level);
+            else if (card.Multiplicative)
+            {
+                float factor = Mathf.Pow(card.valuePerLevel, level);
+                damageMultiplier[a] *= factor;
+                if (card.stat == CardStat.Damage) damageFactors.Add((card.id, card.ability, factor));
+            }
             else
             {
                 AddAdditive(card.id, a * StatCount + (int)card.stat, card.baseValue + card.valuePerLevel * level);
@@ -112,7 +121,12 @@ public class CardBonuses
         {
             int a = (int)b.ability, i = a * StatCount + (int)b.stat;
             levels[i] += level;
-            if (b.stat == CardStat.Damage) damageMultiplier[a] *= Mathf.Pow(b.value, level);
+            if (b.stat == CardStat.Damage)
+            {
+                float factor = Mathf.Pow(b.value, level);
+                damageMultiplier[a] *= factor;
+                damageFactors.Add((card.id, b.ability, factor));
+            }
             else { AddAdditive(card.id, i, b.value * level); Stack(i, b.value, level); }
         }
     }
