@@ -73,9 +73,9 @@ public class LoadingScreenUI : MonoBehaviour
     public void SetStep(LoadingStep next, float progress01 = 0f)
     {
         Wire();
+        if (next < step) return; // etapa atrasada não mexe na lista nem na barra
         step = LoadingSteps.Advance(step, next);
-        float p = next == step ? progress01 : 1f;
-        SetFill(LoadingSteps.Overall(step, p));
+        SetFill(LoadingSteps.Overall(step, progress01));
         for (int i = 0; i < stepRows.Length; i++)
         {
             if (stepRows[i] == null) continue;
