@@ -12,7 +12,7 @@ using UnityEngine.UI;
 // faria estando no Settings — de propósito (botão visível = mesmo atalho).
 public class PauseMenuUI : MonoBehaviour
 {
-    private enum MenuState { Closed, Menu, Settings }
+    private enum MenuState { Closed, Menu, Settings, Build }
 
     private GameObject menuEscPanel;
     private GameObject settingsPanel;
@@ -32,6 +32,7 @@ public class PauseMenuUI : MonoBehaviour
         WireButton(menuEscPanel.transform, "Settings", OpenSettings);
         WireButton(menuEscPanel.transform, "Main_Menu", GoToMainMenu);
         WireButton(menuEscPanel.transform, "Exit", QuitGame);
+        CreateBuildButton();
 
         WireButton(settingsPanel.transform, "Close", OpenMenu);
 
@@ -67,7 +68,8 @@ public class PauseMenuUI : MonoBehaviour
                 CloseMenu();
                 break;
             case MenuState.Settings:
-                OpenMenu(); // já fecha o Settings e reabre o Menu_Esc
+            case MenuState.Build:
+                OpenMenu(); // já fecha o Settings/Build e reabre o Menu_Esc
                 break;
         }
     }
@@ -86,6 +88,7 @@ public class PauseMenuUI : MonoBehaviour
         IsOpen = true;
         menuEscPanel.SetActive(true);
         settingsPanel.SetActive(false);
+        HideBuild();
 
         // Só pausa de verdade na transição Closed -> Menu — vindo do Settings já está pausado,
         // chamar de novo não quebra nada (TimeManager.Pause() é idempotente), mas não precisa.
@@ -98,6 +101,7 @@ public class PauseMenuUI : MonoBehaviour
         IsOpen = false;
         menuEscPanel.SetActive(false);
         settingsPanel.SetActive(false);
+        HideBuild();
 
         // Despausa aqui, não só reagindo ao Esc — clicar em "Resume" com o mouse precisa
         // despausar igual, já que esse é o único jeito de fechar o menu a partir dele.
@@ -110,6 +114,45 @@ public class PauseMenuUI : MonoBehaviour
         state = MenuState.Settings;
         menuEscPanel.SetActive(false);
         settingsPanel.SetActive(true);
+    }
+
+    // UI fase 3 (2026-12-18): botão "Build" (clonado do "Settings", logo acima dele — o Menu_Esc tem
+    // VerticalLayoutGroup) abre a janela do resumo da run AO VIVO com a aba Status (RunSummaryScreen.ShowLive).
+    // Montado por código: a _TestScene não é salva por este trabalho.
+    private RunSummaryScreen summary;
+
+    private void CreateBuildButton()
+    {
+        var settings = menuEscPanel.transform.Find("Settings");
+        if (settings == null || menuEscPanel.transform.Find("Build") != null) return;
+        var clone = Instantiate(settings.gameObject, menuEscPanel.transform);
+        clone.name = "Build";
+        clone.transform.SetSiblingIndex(settings.GetSiblingIndex());
+        var button = clone.GetComponent<Button>();
+        button.onClick = new Button.ButtonClickedEvent(); // nada herdado do Settings
+        button.onClick.AddListener(OpenBuild);
+        var loc = clone.GetComponentInChildren<LocalizedStaticText>(true);
+        if (loc != null) loc.Setup(UiStrings.PauseBuild.Key, UiStrings.PauseBuild.English);
+        else
+        {
+            var label = clone.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (label != null) label.text = Loc.Ui(UiStrings.PauseBuild);
+        }
+    }
+
+    private void OpenBuild()
+    {
+        if (summary == null) summary = FindAnyObjectByType<RunSummaryScreen>(FindObjectsInactive.Include);
+        if (summary == null) return;
+        state = MenuState.Build;
+        menuEscPanel.SetActive(false);
+        settingsPanel.SetActive(false);
+        summary.ShowLive(OpenMenu); // "Voltar" da janela = Esc: volta pro Menu_Esc
+    }
+
+    private void HideBuild()
+    {
+        if (summary != null && summary.IsLive) summary.HideLive();
     }
 
     private static void GoToMainMenu() => RunExit.ToMainMenu(); // D9.5 — mesma saída limpa da morte (ver RunExit)

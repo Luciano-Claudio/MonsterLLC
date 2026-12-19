@@ -46,8 +46,126 @@ public class RunSummaryScreen : MonoBehaviour
     private RunSummaryContext context;
     private readonly List<GameObject> spawned = new();
 
+    // UI fase 3 (2026-12-18): modo ao vivo — o botão Build da pausa abre esta janela com os números da run até agora
+    // e uma aba Status na frente (LiveSummaryTabs). Usa o painel de vitória; título e botão voltam ao normal no HideLive.
+    private bool live;
+    private System.Action onLiveClose;
+    private Button statusTab;
+    private TMP_Text statusLabel, liveTitle, liveBackLabel;
+    private string savedTitle, savedBackLabel;
+    public bool IsLive => live;
+
+    public void ShowLive(System.Action onClose)
+    {
+        var timer = DayTimer.Instance;
+        context = new RunSummaryContext
+        {
+            won = false,
+            seconds = timer != null ? timer.RunElapsed : 0f,
+            bossesKilled = WorldBossSpawnManager.Instance != null ? WorldBossSpawnManager.Instance.BossesKilled : 0,
+            totalBosses = timer != null && timer.Schedule != null ? timer.Schedule.SlotCount : 25,
+            hero = HeroController.Instance,
+            run = MainMenuUI.CurrentRun,
+        };
+        live = true;
+        onLiveClose = onClose;
+        var p = victory;
+        Fill(p, context.seconds);
+        EnterLiveLook(p);
+        if (gameOver.panel != null) gameOver.panel.SetActive(false);
+        if (p.panel != null) p.panel.SetActive(true);
+        (root != null ? root : gameObject).SetActive(true);
+        WireTabs(p);
+        SelectTab(p, 0);
+        // Controle: o botão Build que estava em foco sumiu junto com a pausa — o foco vai pra aba Status.
+        if (statusTab != null && UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(statusTab.gameObject);
+    }
+
+    public void HideLive()
+    {
+        if (!live) return;
+        live = false;
+        LeaveLiveLook(victory);
+        if (victory.panel != null) victory.panel.SetActive(false);
+        (root != null ? root : gameObject).SetActive(false);
+        onLiveClose = null;
+    }
+
+    private void CloseLive() { var close = onLiveClose; HideLive(); close?.Invoke(); }
+
+    // Título "Build", botão "Voltar" (fecha em vez de ir pro menu) e a aba Status clonada da 1ª aba, na frente.
+    private void EnterLiveLook(ResultPanel p)
+    {
+        var background = p.panel != null ? p.panel.transform.Find("Background") : null;
+        liveTitle = background != null ? background.Find("Text (TMP)")?.GetComponent<TMP_Text>() : null;
+        if (liveTitle != null) { savedTitle = liveTitle.text; liveTitle.text = Loc.Ui(UiStrings.PauseBuild); }
+        if (p.backButton != null)
+        {
+            p.backButton.onClick.RemoveListener(RunExit.ToMainMenu);
+            p.backButton.onClick.AddListener(CloseLive);
+            liveBackLabel = p.backButton.GetComponentInChildren<TMP_Text>(true);
+            if (liveBackLabel != null) { savedBackLabel = liveBackLabel.text; liveBackLabel.text = Loc.Ui(UiStrings.PauseBack); }
+        }
+        if (statusTab == null && p.tabButtons.Length > 0 && p.tabButtons[0] != null)
+        {
+            var clone = Instantiate(p.tabButtons[0].gameObject, p.tabButtons[0].transform.parent);
+            clone.name = "Tab_Status";
+            clone.transform.SetSiblingIndex(p.tabButtons[0].transform.GetSiblingIndex());
+            statusTab = clone.GetComponent<Button>();
+            statusLabel = clone.GetComponentInChildren<TMP_Text>(true);
+        }
+        if (statusTab != null) statusTab.gameObject.SetActive(true);
+    }
+
+    private void LeaveLiveLook(ResultPanel p)
+    {
+        if (liveTitle != null && savedTitle != null) liveTitle.text = savedTitle;
+        if (p.backButton != null)
+        {
+            p.backButton.onClick.RemoveListener(CloseLive);
+            p.backButton.onClick.RemoveListener(RunExit.ToMainMenu);
+            p.backButton.onClick.AddListener(RunExit.ToMainMenu);
+        }
+        if (liveBackLabel != null && savedBackLabel != null) liveBackLabel.text = savedBackLabel;
+        if (statusTab != null) statusTab.gameObject.SetActive(false);
+    }
+
+    // Botões/rótulos das abas como aparecem agora: ao vivo, Status + as do resumo.
+    private Button[] Buttons(ResultPanel p)
+    {
+        if (!live || statusTab == null) return p.tabButtons;
+        var all = new Button[p.tabButtons.Length + 1];
+        all[0] = statusTab;
+        System.Array.Copy(p.tabButtons, 0, all, 1, p.tabButtons.Length);
+        return all;
+    }
+
+    private TMP_Text[] Labels(ResultPanel p)
+    {
+        if (!live || statusTab == null) return p.tabLabels;
+        var all = new TMP_Text[p.tabLabels.Length + 1];
+        all[0] = statusLabel;
+        System.Array.Copy(p.tabLabels, 0, all, 1, p.tabLabels.Length);
+        return all;
+    }
+
+    private LocString TabName(int tab) => live && statusTab != null ? LiveSummaryTabs.Name(tab, RunSummaryTabs.TabName) : RunSummaryTabs.TabName(tab);
+
+    private List<RunSummaryEntry> Entries(int tab)
+    {
+        if (!live || statusTab == null) return RunSummaryTabs.Build(tab, context);
+        if (!LiveSummaryTabs.IsStatus(tab)) return RunSummaryTabs.Build(LiveSummaryTabs.SummaryTab(tab), context);
+        var list = new List<RunSummaryEntry>();
+        foreach (var (name, value) in LiveSummaryTabs.StatusRows(HeroStatSnapshot.Of(context.hero), Loc.Ui))
+            list.Add(RunSummaryEntry.Row(name, value));
+        if (list.Count == 0) list.Add(RunSummaryEntry.Note(RunSummaryTabs.Empty));
+        return list;
+    }
+
     public void Show(bool won, float secondsSurvived, int bossesKilled, int totalBosses)
     {
+        if (live) HideLive(); // fim da run com o Build aberto: volta o painel ao normal antes
         context = new RunSummaryContext
         {
             won = won,
@@ -80,26 +198,29 @@ public class RunSummaryScreen : MonoBehaviour
     private void WireTabs(ResultPanel p)
     {
         EnsureWheelTarget(p.scroll);
-        for (int i = 0; i < p.tabButtons.Length; i++)
+        var buttons = Buttons(p);
+        var labels = Labels(p);
+        for (int i = 0; i < buttons.Length; i++)
         {
             int tab = i;
-            var button = p.tabButtons[i];
+            var button = buttons[i];
             if (button == null) continue;
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => SelectTab(p, tab));
-            if (i < p.tabLabels.Length && p.tabLabels[i] != null) p.tabLabels[i].text = Loc.Ui(RunSummaryTabs.TabName(i));
+            if (i < labels.Length && labels[i] != null) labels[i].text = Loc.Ui(TabName(i));
         }
     }
 
     private void SelectTab(ResultPanel p, int tab)
     {
-        for (int i = 0; i < p.tabLabels.Length; i++)
-            if (p.tabLabels[i] != null) p.tabLabels[i].color = i == tab ? TabOn : TabOff;
+        var labels = Labels(p);
+        for (int i = 0; i < labels.Length; i++)
+            if (labels[i] != null) labels[i].color = i == tab ? TabOn : TabOff;
         if (p.content == null || context == null) return;
 
         foreach (var go in spawned) if (go != null) Destroy(go);
         spawned.Clear();
-        foreach (var e in RunSummaryTabs.Build(tab, context)) spawned.Add(Spawn(p, e));
+        foreach (var e in Entries(tab)) spawned.Add(Spawn(p, e));
         LayoutRebuilder.ForceRebuildLayoutImmediate(p.content);
         if (p.scroll != null) p.scroll.verticalNormalizedPosition = 1f;
     }
