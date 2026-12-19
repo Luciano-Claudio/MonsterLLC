@@ -6,11 +6,12 @@ using UnityEngine.UI;
 // UI fase 3 (2026-12-18 — docs/superpowers/specs/2026-12-18-ui-fase3-info-run-design.md): ícones pequenos logo abaixo
 // da barra de vida, só dos efeitos condicionais LIGADOS agora, cada um com o número atual (ex.: armadura por monstro
 // perto "12%"). Hover mostra a carta (HudCardHoverUI). Montada por código (a _TestScene não é salva) — o
-// PlayerHealthBarUI chama Attach no Awake. Fase 4 (HUD limpo) pode mudar o lugar.
+// PlayerHealthBarUI chama Attach no Awake. Fica à DIREITA da barra de vida (logo abaixo já é o painel de itens).
+// Fase 4 (HUD limpo) pode mudar o lugar.
 public class ActiveEffectsBarUI : MonoBehaviour
 {
     private const int MaxSlots = 6;
-    private const float IconSize = 40f, Spacing = 10f, LabelHeight = 24f, Refresh = 0.25f;
+    private const float IconSize = 56f, Spacing = 12f, LabelHeight = 30f, Refresh = 0.25f, GapFromBar = 70f;
 
     private class Slot { public GameObject root; public Image icon; public TMP_Text label; public CardDefinition card; }
 
@@ -22,9 +23,9 @@ public class ActiveEffectsBarUI : MonoBehaviour
         var go = new GameObject("Active_Effects", typeof(RectTransform));
         var rt = (RectTransform)go.transform;
         rt.SetParent(healthBar, false);
-        rt.anchorMin = rt.anchorMax = new Vector2(0f, 0f);
-        rt.pivot = new Vector2(0f, 1f);
-        rt.anchoredPosition = new Vector2(0f, -6f);
+        rt.anchorMin = rt.anchorMax = new Vector2(1f, 0.5f);
+        rt.pivot = new Vector2(0f, 0.5f);
+        rt.anchoredPosition = new Vector2(GapFromBar, 0f);
         rt.sizeDelta = new Vector2(MaxSlots * (IconSize + Spacing), IconSize + LabelHeight);
         var layout = go.AddComponent<HorizontalLayoutGroup>();
         layout.spacing = Spacing;
@@ -64,7 +65,7 @@ public class ActiveEffectsBarUI : MonoBehaviour
         lrt.anchoredPosition = Vector2.zero;
         var label = labelGo.AddComponent<TextMeshProUGUI>();
         if (font != null) label.font = font;
-        label.fontSize = 20f;
+        label.fontSize = 26f;
         label.alignment = TextAlignmentOptions.Center;
         label.color = new Color(1f, 0.85f, 0.4f);
         label.raycastTarget = false;

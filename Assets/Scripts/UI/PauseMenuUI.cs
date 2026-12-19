@@ -131,13 +131,12 @@ public class PauseMenuUI : MonoBehaviour
         var button = clone.GetComponent<Button>();
         button.onClick = new Button.ButtonClickedEvent(); // nada herdado do Settings
         button.onClick.AddListener(OpenBuild);
+        // O LocalizedStaticText só troca texto que ainda é o inglês original: põe o inglês novo antes de trocar a chave.
+        var label = clone.GetComponentInChildren<TMPro.TMP_Text>(true);
+        if (label != null) label.text = UiStrings.PauseBuild.English;
         var loc = clone.GetComponentInChildren<LocalizedStaticText>(true);
         if (loc != null) loc.Setup(UiStrings.PauseBuild.Key, UiStrings.PauseBuild.English);
-        else
-        {
-            var label = clone.GetComponentInChildren<TMPro.TMP_Text>(true);
-            if (label != null) label.text = Loc.Ui(UiStrings.PauseBuild);
-        }
+        else if (label != null) label.text = Loc.Ui(UiStrings.PauseBuild);
     }
 
     private void OpenBuild()
