@@ -17,7 +17,7 @@ MonoBehaviour:
   slot: 1
   displayName: Benediction
   description: Divine orbs circle you and hunt enemies, and your Ultimate raises
-    a giant Sanctuary. You slowly heal over time.
+    a giant Sanctuary. You also regenerate 1% of your max HP per second.
   icon: {fileID: -4319964538140293128, guid: 45345afaee9d3ab499ef9c5a43fa24a1, type: 3}
   tags: 66
   skillNames:
@@ -29,4 +29,4 @@ MonoBehaviour:
     an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.
   - Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.
   - A clone prays and raises a giant Sanctuary that hits every enemy on screen and
-    heals you.
+    heals 10% of your max HP.

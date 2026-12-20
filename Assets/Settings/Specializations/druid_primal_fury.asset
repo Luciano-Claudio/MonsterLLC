@@ -27,7 +27,7 @@ MonoBehaviour:
   skillDescriptions:
   - As a bear, slashes the enemies in front of you with heavy claws.
   - Roars, pulling nearby enemies close to you and stunning them, and heals 3% of
-    your max HP for each enemy stunned (up to 5). For a few seconds you take less
-    damage.
+    your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.
   - Charges toward your aim, immune to damage. Where you stop, it drags in enemies
-    from far around and stuns them, and a quake stays on the ground, damaging them.
+    from far around and stuns them, and leaves a crack in the ground that damages
+    them.

@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;+{0} dimension
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;Pazienza arcana;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} costo in energia dell'Ulti;
 Content;card.ranger_pet_attack_speed.title;Bear Fury;Furia dell'orso;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear Attack Speed;+{0} velocità d'attacco dell'Orso;
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} velocità d'attacco dell'Orso;
 Content;card.ranger_pet_cooldown.title;Pack Instinct;Istinto del branco;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear Attacks;-{0} cooldown d'attacco dell'Orso;
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} cooldown d'attacco dell'Orso;
 Content;card.ranger_pet_size.title;Dire Bear;Orso feroce;
-Content;card.ranger_pet_size.desc;+{0} Bear Size and Attack Area;+{0} dimensioni dell'Orso;
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} dimensioni dell'Orso;
 Content;card.ranger_primary_area.title;Heavy Arrows;Frecce pesanti;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;+{0} dimensioni delle frecce;
 Content;card.ranger_primary_cooldown.title;Quick Draw;Tiro rapido;
@@ -673,7 +673,7 @@ Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Scaglia dardi di sangue, prosciuga i nemici per curarsi e sprigiona un anello di sangue che si allarga. Il Sacrificio costa i suoi stessi HP, l'Evocatore comanda Elementali del sangue.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Frusta i nemici con un serpente di fuoco che li marchia e fa esplodere i marchi, oppure comanda sfere divine che danno la caccia all'orda ed erige un Santuario che cura.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Combatte con rampicanti velenosi e si trasforma in un Gufo che cura e lascia cadere funghi cacciatori, oppure diventa un orso che travolge l'orda.";
-Content;hero.Gunslinger.story;"Passive: all monsters drop double loot. Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Passiva: tutti i mostri lasciano il doppio del loot. Spara veloci proiettili perforanti di fucile (Tiratore Scelto) o un ventaglio di pallettoni infuocati (Fuoco Infernale), e l'Ulti scatena una raffica di colpi.";
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Passiva: tutti i mostri lasciano il doppio del loot. Spara veloci proiettili perforanti di fucile (Tiratore Scelto) o un ventaglio di pallettoni infuocati (Fuoco Infernale), e l'Ulti scatena una raffica di colpi.";
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Sputa un cono di fuoco seguendo la mira e si teletrasporta per sfuggire all'orda. Diffonde bruciature e le fa esplodere, oppure combatte insieme a fenici che rinascono esplodendo.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";"Lancia martelli esplosivi. Si protegge con cariche di scudo e spade orbitanti, oppure lancia uno scudo che rimbalza e fa cadere un martello gigante dal cielo.";
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";"Caccia da lontano con l'arco. Fa sanguinare i nemici e fa esplodere il sangue, oppure marchia la preda per un orso e un branco di lupi.";
@@ -781,7 +781,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;+{0} dimensioni dei r
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;Vegetazione selvaggia;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;+{0} rampicante;
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;Volo lungo;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration;+{0} durata del Gufo;
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} durata del Gufo;
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;Ali instancabili;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;-{0} cooldown del Gufo;
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;Foglie rapide;
@@ -791,25 +791,25 @@ Content;card.druid_forest_ultimate_cooldown.desc;-{0} Leaves Energy Cost;-{0} co
 Content;card.badlands_druid_feral_primary.title;Badlands Claws;Artigli delle Badlands;
 Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
-+30% Size";"+50% danni degli Artigli
++30% Bear size";"+50% danni degli Artigli
 -40% cooldown degli Artigli
 +30% dimensioni";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Ruggito delle Badlands;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
-+30% Roar duration
-+30% Size";"-40% cooldown del Ruggito
++30% Roar pull radius and damage reduction duration
++30% Bear size";"-40% cooldown del Ruggito
 +30% durata del Ruggito
 +30% dimensioni";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Carica delle Badlands;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
-+30% Size";"+50% danni della Testata
++30% Bear size";"+50% danni della Testata
 -40% costo in energia della Testata
 +30% dimensioni";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;Frenesia;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;-{0} cooldown degli Artigli;
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;Ruggito infinito;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Duration and Pull Radius;+{0} durata e raggio di attrazione del Ruggito;
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} durata e raggio di attrazione del Ruggito;
 Content;card.druid_feral_shift_cooldown.title;Short Temper;Caratteraccio;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;-{0} cooldown del Ruggito;
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;Orso alla carica;
@@ -817,7 +817,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Pazienza selvaggia;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} costo in energia della Testata;
 Content;card.druid_feral_size.title;Great Bear;Grande orso;
-Content;card.druid_feral_size.desc;+{0} Bear Size (body and claws);+{0} dimensioni dell'orso (corpo e artigli);
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";+{0} dimensioni dell'orso (corpo e artigli);
 Content;shop.perm_druid_nature.title;Wild Growth;Crescita selvaggia;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Grazia della Foresta: +1 rampicante per livello (fino a +5). Furia Primordiale: +5% dimensioni dell'orso per livello (fino a +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Scossa di assestamento;
@@ -939,13 +939,13 @@ Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing 
 Content;skill.druid_primal_fury.0.name;Claws;Artigli;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";"In forma d'orso, squarcia i nemici davanti a te con artigli pesanti.";
 Content;skill.druid_primal_fury.1.name;Roar;Ruggito;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds you take less damage.";"Ruggisce, attira i nemici vicini verso di te e li stordisce. Recuperi il 3% dei tuoi HP max per ogni nemico stordito (fino a 5). Per qualche secondo subisci meno danni.";
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Ruggisce, attira i nemici vicini verso di te e li stordisce. Recuperi il 3% dei tuoi HP max per ogni nemico stordito (fino a 5). Per qualche secondo subisci meno danni.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Testata;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";"Carichi nella direzione della mira, immune ai danni. Dove ti fermi, trascini verso di te i nemici anche da lontano e li stordisci. Il terreno continua a tremare e a infliggere loro danni.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Carichi nella direzione della mira, immune ai danni. Dove ti fermi, trascini verso di te i nemici anche da lontano e li stordisci. Il terreno continua a tremare e a infliggere loro danni.";
 Content;skill.druid_verdant_grace.0.name;Vines;Rampicanti;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Dal terreno intorno a te spuntano rampicanti che feriscono leggermente i nemici che toccano, ma li avvelenano parecchio.";
 Content;skill.druid_verdant_grace.1.name;Owl;Gufo;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: 30% faster and heals 10% of your max HP while flying. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back.";"Ti trasformi in un gufo: sei più veloce del 30% e recuperi il 10% dei tuoi HP max mentre voli. I tuoi rampicanti continuano ad attaccare, e il gufo lascia cadere funghi che danno la caccia ai nemici e li avvelenano. Premi di nuovo per tornare normale.";
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Ti trasformi in un gufo: sei più veloce del 30% e recuperi il 10% dei tuoi HP max mentre voli. I tuoi rampicanti continuano ad attaccare, e il gufo lascia cadere funghi che danno la caccia ai nemici e li avvelenano. Premi di nuovo per tornare normale.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Foglie;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Una tempesta di foglie colpisce i nemici sullo schermo e li avvelena parecchio.;
 Content;skill.mage_immolation.0.name;Flamethrower;Lanciafiamme;
@@ -985,30 +985,30 @@ Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage a
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Bomba gigante;
 Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Lancia una bomba gigante nella direzione della mira. Esplode in un'area enorme e si divide in 6 bombe più piccole tutto intorno.;
 Content;spec.cleric_benediction.name;Benediction;Benedizione;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You slowly heal over time.";"Delle sfere divine ti girano intorno e danno la caccia ai nemici, e la tua Ulti erige un Santuario gigante. Ti curi lentamente nel tempo.";
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Delle sfere divine ti girano intorno e danno la caccia ai nemici, e la tua Ulti erige un Santuario gigante. Ti curi lentamente nel tempo.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Sfere divine;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";"Delle sfere ti girano intorno e feriscono i nemici che toccano. Quando attacchi, ogni sfera insegue un nemico, rimbalza su altri 2 vicini (100% / 75% / 50% dei danni) e poi torna da te.";
 Content;skill.cleric_benediction.1.name;Prayer;Preghiera;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Prega e ti cura del 10% dei tuoi HP max in 4 ondate. Puoi usarla anche camminando.;
 Content;skill.cleric_benediction.2.name;Sanctuary;Santuario;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals you.;Un clone prega ed erige un Santuario gigante che colpisce tutti i nemici sullo schermo e ti cura.;
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;Un clone prega ed erige un Santuario gigante che colpisce tutti i nemici sullo schermo e ti cura.;
 Content;spec.cleric_penance.name;Penance;Penitenza;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;Il tuo bastone scaglia un serpente di fuoco che salta tra i nemici e li marchia. La Preghiera e l'Ulti fanno esplodere i marchi.;
 Content;skill.cleric_penance.0.name;Fire Whip;Frusta di fuoco;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips from enemy to enemy, burning and marking each one. The first takes full damage, the others half.";"Un serpente di fuoco esce dal tuo bastone e frusta un nemico dopo l'altro, bruciando e marchiando ognuno. Il primo subisce danni pieni, gli altri la metà.";
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Un serpente di fuoco esce dal tuo bastone e frusta un nemico dopo l'altro, bruciando e marchiando ognuno. Il primo subisce danni pieni, gli altri la metà.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Preghiera del giudizio;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals you a little.;Prega e fa esplodere tutti i marchi sullo schermo: il nemico resta paralizzato e subisce danni per 1 s. Ogni esplosione ti cura un po'.;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Prega e fa esplodere tutti i marchi sullo schermo: il nemico resta paralizzato e subisce danni per 1 s. Ogni esplosione ti cura un po'.;
 Content;skill.cleric_penance.2.name;Judgment;Giudizio;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage over time. Each explosion heals you a little.;Un clone marchia tutti i nemici sullo schermo e fa esplodere i marchi: restano paralizzati e subiscono danni nel tempo. Ogni esplosione ti cura un po'.;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Un clone marchia tutti i nemici sullo schermo e fa esplodere i marchi: restano paralizzati e subiscono danni nel tempo. Ogni esplosione ti cura un po'.;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Benedizione delle Badlands;
-Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage
+Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
 +2 Orbs";"+50% danni delle sfere
 -40% cooldown dell'attacco
 +2 sfere";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Devozione delle Badlands;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"-40% cooldown della Preghiera
++30% Prayer speed (heals sooner)";"-40% cooldown della Preghiera
 +30% velocità della Preghiera";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Santuario delle Badlands;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
@@ -1017,29 +1017,29 @@ Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 Content;card.badlands_cleric_penance_primary.title;Badlands Fire Whip;Frusta di fuoco delle Badlands;
 Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 -40% Fire Snake cooldown
-+2s Fire duration";"+50% danni del Serpente di fuoco
++2s Burn duration";"+50% danni del Serpente di fuoco
 -40% cooldown del Serpente di fuoco
 +2 s durata del fuoco";
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Preghiera delle Badlands;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"-40% cooldown della Preghiera
++30% Prayer speed (marks explode sooner)";"-40% cooldown della Preghiera
 +30% velocità della Preghiera";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Verdetto delle Badlands;
-Content;card.badlands_cleric_penance_ultimate.desc;"+50% Judgment damage
+Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Judgment duration";"+50% danni del Giudizio
++30% Ultimate duration";"+50% danni del Giudizio
 -40% costo in energia dell'Ulti
 +30% durata del Giudizio";
 Content;card.cleric_cooldown.title;Swift Faith;Fede rapida;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;-{0} cooldown dell'attacco;
 Content;card.cleric_fire_duration.title;Lasting Embers;Braci durature;
-Content;card.cleric_fire_duration.desc;+{0}s Fire Duration;+{0} s durata del fuoco;
+Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} s durata del fuoco;
 Content;card.cleric_prayer_area.title;Wide Orbit;Orbita ampia;
 Content;card.cleric_prayer_area.desc;+{0} Orbit Size;+{0} dimensioni dell'orbita;
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;Preghiera furiosa;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;+{0} danni dell'Ulti;
 Content;card.cleric_prayer_duration.title;Long Judgment;Lungo giudizio;
-Content;card.cleric_prayer_duration.desc;+{0} Judgment Duration;+{0} durata del Giudizio;
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} durata del Giudizio;
 Content;card.cleric_projectile_speed.title;Swift Light;Luce rapida;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;+{0} velocità del Serpente di fuoco / delle sfere;
 Content;card.cleric_projectiles.title;Holy Volley;Raffica sacra;
@@ -1047,9 +1047,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;+{0} Serpente di fuoc
 Content;card.cleric_range.title;Far Sight;Vista acuta;
 Content;card.cleric_range.desc;+{0} Attack Range;+{0} portata dell'attacco;
 Content;card.cleric_regen.title;Blessed Aura;Aura benedetta;
-Content;card.cleric_regen.desc;Regenerate {0} of your max HP per second;Rigeneri {0} dei tuoi HP max al secondo;
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Rigeneri {0} dei tuoi HP max al secondo;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Preghiera rapida;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed;+{0} velocità della Preghiera;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);+{0} velocità della Preghiera;
 Content;card.cleric_shift_cooldown.title;Devout;Devozione;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} cooldown della Preghiera;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Preghiera paziente;
@@ -1139,13 +1139,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;-{0} costo
 Content;shop.perm_paladin_hammers.title;Hammers;Martelli;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;+1 martello per livello (fino a +5).;
 Content;spec.gunslinger_deadeye.name;Deadeye;Tiratore Scelto;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through enemies and crit more often.;I tuoi proiettili trapassano i nemici e fanno critico più spesso.;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;I tuoi proiettili trapassano i nemici e fanno critico più spesso.;
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;Colpo perforante;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;Spara proiettili veloci che trapassano i nemici.;
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;Colpo caricato;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;Aggiunge un colpo enorme all'inizio della tua prossima raffica. Trapassa tutto in linea retta e ti spinge indietro.;
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;Occhio di falco;
-Content;skill.gunslinger_deadeye.2.desc;Fires shots that never miss the nearest enemy. Every shot is a critical hit.;Spara colpi che non mancano mai il nemico più vicino. Ogni colpo è critico.;
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";Spara colpi che non mancano mai il nemico più vicino. Ogni colpo è critico.;
 Content;spec.gunslinger_hellfire.name;Hellfire;Fuoco Infernale;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;Spara da vicino un ventaglio di pallettoni infuocati che incendia il terreno.;
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;Rosata infernale;
@@ -1187,7 +1187,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;+{0} danni 
 Content;card.gunslinger_cooldown.title;Quick Draw;Grilletto veloce;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;-{0} cooldown del primario;
 Content;card.gunslinger_patch_duration.title;Lingering Flames;Fiamme persistenti;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration;+{0} s durata del fuoco a terra;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} s durata del fuoco a terra;
 Content;card.gunslinger_pierce.title;Armor Piercer;Perforacorazze;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;+{0} nemico trapassato per proiettile;
 Content;card.gunslinger_primary_damage.title;Hollow Points;Proiettili a punta cava;
@@ -1197,7 +1197,7 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} p
 Content;card.gunslinger_range.title;Long Barrel;Canna lunga;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} gittata dei proiettili;
 Content;card.gunslinger_recoil.title;Big Kick;Bel rinculo;
-Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;+{0} rinculo della Sopravvivenza;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} rinculo della Sopravvivenza;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Ricarica rapida;
 Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} cooldown della Sopravvivenza;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Scarica rovente;
@@ -1211,7 +1211,7 @@ Content;card.gunslinger_ult_cost_hellfire.desc;-{0} Ultimate Energy Cost;-{0} co
 Content;card.gunslinger_ult_damage.title;Final Round;Ultimo proiettile;
 Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;+{0} danni dell'Ulti;
 Content;card.gunslinger_ult_shots.title;Bullet Storm;Tempesta di proiettili;
-Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);Più colpi dell'Ulti (5 > 8 > 12);
+Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Più colpi dell'Ulti (5 > 8 > 12);
 Content;shop.perm_gunslinger_bullets.title;Bullets;Proiettili;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 proiettile per livello, fino a +5 (Fuoco Infernale: +1 ventaglio).";
 Content;spec.assassin_executor.name;Executor;Carnefice;
@@ -1433,7 +1433,7 @@ Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} danni degli A
 Content;card.druid_feral_thick_hide.title;Thick Hide;Pelle spessa;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;+{0} riduzione danni;
 Content;card.druid_forest_spores.title;Spores;Spore;
-Content;card.druid_forest_spores.desc;+{0} Enemies per Fungus;+{0} nemici per fungo;
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} nemici per fungo;
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;Filo tagliente;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;+{0} danni del boomerang;
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;Più shuriken;
@@ -1445,13 +1445,13 @@ Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;+{0} schegge de
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Scia esplosiva;
 Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;+{0} bombe per lato della Rotolata;
 Content;card.cleric_fire_jumps.title;Spreading Fire;Fuoco dilagante;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Jumps;+{0} salti del fuoco;
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} salti del fuoco;
 Content;card.cleric_mark_heal.title;Merciful Judgment;Giudizio misericordioso;
-Content;card.cleric_mark_heal.desc;+{0} Max Healing from Exploding Marks;+{0} cure max dai marchi che esplodono;
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} cure max dai marchi che esplodono;
 Content;card.cleric_orb_damage.title;Radiant Orbs;Sfere radiose;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} danni da contatto delle sfere;
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;Terreno benedetto;
-Content;card.cleric_sanctuary_heal.desc;+{0} Sanctuary Healing;+{0} cure del Santuario;
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;+{0} cure del Santuario;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;Impatto più ampio;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;+{0} dimensioni del Martello celeste;
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;Martello più pesante;

@@ -571,7 +571,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193281
-    m_Localized: "+{0} de \xC1rea da Rachadura"
+    m_Localized: "+{0} de \xC1rea da Fenda"
     m_Metadata:
       m_Items: []
   - m_Id: 980193282
@@ -755,7 +755,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359111
-    m_Localized: +{0} de Velocidade de Ataque do Urso
+    m_Localized: +{0} de Velocidade de Ataque do Urso e dos Lobos
     m_Metadata:
       m_Items: []
   - m_Id: 1009553408
@@ -763,7 +763,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} de Espera Entre os Ataques do Urso
+    m_Localized: -{0} de Espera Entre os Ataques do Urso e dos Lobos
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: "+{0} de Tamanho e \xC1rea de Ataque do Urso"
+    m_Localized: "+{0} de Tamanho e \xC1rea de Ataque do Urso e dos Lobos"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -1078,9 +1078,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: "Passiva: todos os monstros dropam o dobro de loot. Atira balas
-      r\xE1pidas: um rifle que atravessa (Tiro Certeiro) ou um leque de fogo de escopeta
-      (Fogo Infernal), e a Ultimate solta uma chuva de tiros."
+    m_Localized: "Atira balas r\xE1pidas: um rifle que atravessa (Tiro Certeiro)
+      ou um leque de fogo de escopeta (Fogo Infernal), e a Ultimate solta uma chuva
+      de tiros."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1340,7 +1340,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781905111584769
-    m_Localized: "+{0} de Dura\xE7\xE3o da Coruja"
+    m_Localized: "+{0} de Dura\xE7\xE3o da Coruja (cura por mais tempo)"
     m_Metadata:
       m_Items: []
   - m_Id: 781905891725312
@@ -1377,7 +1377,7 @@ MonoBehaviour:
       -40% de cooldown da Garra
 
       +30%
-      de Tamanho'
+      de tamanho do Urso'
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093184
@@ -1385,8 +1385,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093185
-    m_Localized: "-40% de cooldown do Rugido\n+30% de dura\xE7\xE3o do Rugido\n+30%
-      de Tamanho"
+    m_Localized: "-40% de cooldown do Rugido\n+30% de raio do pux\xE3o e dura\xE7\xE3o
+      da redu\xE7\xE3o de dano do Rugido\n+30% de tamanho do Urso"
     m_Metadata:
       m_Items: []
   - m_Id: 781909800816640
@@ -1395,7 +1395,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 781909800816641
     m_Localized: "+50% de dano da Cabe\xE7ada\n-40% de custo de energia da Cabe\xE7ada\n+30%
-      de Tamanho"
+      de tamanho do Urso"
     m_Metadata:
       m_Items: []
   - m_Id: 781910614511616
@@ -1411,7 +1411,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: "+{0} de Dura\xE7\xE3o e Raio do Rugido"
+    m_Localized: "+{0} de Raio do Pux\xE3o e Dura\xE7\xE3o da Redu\xE7\xE3o de Dano
+      do Rugido"
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1443,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} de Tamanho do Urso (corpo e garras)
+    m_Localized: +{0} de Tamanho do Urso (corpo, garras e fenda)
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1460,7 +1461,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 811996893974528
-    m_Localized: "+{0} de Dura\xE7\xE3o da Rachadura"
+    m_Localized: "+{0} de Dura\xE7\xE3o da Fenda"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496390811648
@@ -1929,9 +1930,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: "Vira uma coruja: 30% mais r\xE1pida e cura 10% do HP m\xE1ximo
-      enquanto voa. As vinhas continuam atacando, e a coruja solta fungos que ca\xE7am
-      e envenenam os inimigos. Aperte de novo para voltar."
+    m_Localized: "Vira uma coruja por 5s: 30% mais r\xE1pida e cura 2% do HP m\xE1ximo
+      por segundo. As vinhas continuam atacando, e a coruja solta fungos que ca\xE7am
+      e envenenam os inimigos. Aperte de novo para voltar antes."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1958,8 +1959,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093262
     m_Localized: "Ruge, puxando os inimigos pr\xF3ximos para perto de voc\xEA e atordoando-os,
-      e cura 3% do HP m\xE1ximo por inimigo atordoado (at\xE9 5). Por alguns segundos
-      voc\xEA recebe menos dano."
+      e cura 3% do HP m\xE1ximo por inimigo atordoado (at\xE9 5). Voc\xEA recebe
+      50% menos dano por 5s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093263
@@ -1968,8 +1969,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093264
     m_Localized: "Avan\xE7a na dire\xE7\xE3o da mira, imune a dano. Onde voc\xEA
-      para, puxa os inimigos de longe e os atordoa, e um tremor fica no ch\xE3o causando
-      dano."
+      para, puxa os inimigos de longe e os atordoa, e deixa uma fenda no ch\xE3o
+      que causa dano."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093295
@@ -2041,7 +2042,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950592
     m_Localized: "Orbes divinos giram ao seu redor e ca\xE7am os inimigos, e a Ultimate
-      ergue um Santu\xE1rio gigante. Voc\xEA se cura aos poucos."
+      ergue um Santu\xE1rio gigante. Voc\xEA tamb\xE9m regenera 1% do HP m\xE1ximo
+      por segundo."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2054,7 +2056,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950604
     m_Localized: "Reza e explode todas as marcas na tela: o inimigo fica paralisado
-      e recebe dano por 1 s. Cada explos\xE3o cura um pouco."
+      e recebe dano por 1s. Cada explos\xE3o cura 0,5% do HP m\xE1ximo (at\xE9 10%
+      por uso)."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
@@ -2079,8 +2082,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: Uma cobra de fogo sai do cajado e chicoteia de inimigo em inimigo,
-      queimando e marcando cada um. O primeiro leva o dano cheio, os outros metade.
+    m_Localized: "Uma cobra de fogo sai do cajado e chicoteia at\xE9 4 inimigos,
+      queimando por 3s e deixando uma marca que fica at\xE9 explodir. O primeiro
+      leva o dano cheio, os outros metade."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950594
@@ -2091,12 +2095,13 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950606
     m_Localized: "Um clone marca todos os inimigos na tela e explode as marcas: ficam
-      paralisados e recebem dano ao longo do tempo. Cada explos\xE3o cura um pouco."
+      paralisados e recebem dano por 4s. Cada explos\xE3o cura 0,5% do HP m\xE1ximo
+      (at\xE9 10% por uso)."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950598
     m_Localized: "Um clone reza e ergue um Santu\xE1rio gigante que acerta todos
-      os inimigos na tela e cura voc\xEA."
+      os inimigos na tela e cura 10% do seu HP m\xE1ximo."
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586007
@@ -2144,7 +2149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: "+{0} de Dura\xE7\xE3o do Julgamento"
+    m_Localized: "+{0} de Dura\xE7\xE3o da Ultimate (paralisia e dano)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586001
@@ -2184,7 +2189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} de Velocidade da Reza
+    m_Localized: "+{0} de Velocidade da Reza (cura ou explode as marcas mais r\xE1pido)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585997
@@ -2192,7 +2197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585998
-    m_Localized: "+{0}s de Dura\xE7\xE3o do Fogo"
+    m_Localized: "+{0}s de Dura\xE7\xE3o da Queimadura"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586011
@@ -2200,7 +2205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586012
-    m_Localized: "Regenera {0} do seu HP m\xE1ximo por segundo"
+    m_Localized: "+{0} do seu HP m\xE1ximo regenerado por segundo"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
@@ -2209,7 +2214,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1531164060585990
     m_Localized: "+50% de dano da Cobra de Fogo\n-40% de cooldown da Cobra de Fogo\n+2s
-      de dura\xE7\xE3o do Fogo"
+      de dura\xE7\xE3o da Queimadura"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
@@ -2219,7 +2224,8 @@ MonoBehaviour:
   - m_Id: 1531164060585992
     m_Localized: '-40% de cooldown da Reza
 
-      +30% de velocidade da Reza'
+      +30% de velocidade da Reza (as
+      marcas explodem antes)'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2227,8 +2233,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: "+50% de dano do Julgamento\n-40% de custo de energia da Ultimate\n+30%
-      de dura\xE7\xE3o do Julgamento"
+    m_Localized: "+50% de dano da Ultimate\n-40% de custo de energia da Ultimate\n+30%
+      de dura\xE7\xE3o da Ultimate"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2236,12 +2242,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% de dano dos Orbes
+    m_Localized: '+50% de dano dos Orbes (girando e no ataque)
 
-      -40% de cooldown do Ataque
+      -40% de cooldown
+      do Ataque
 
-      +2
-      Orbes'
+      +2 Orbes'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2249,9 +2255,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: '-40% de cooldown da Reza
-
-      +30% de velocidade da Reza'
+    m_Localized: "-40% de cooldown da Reza\n+30% de velocidade da Reza (cura mais
+      r\xE1pido)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2541,7 +2546,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919168
-    m_Localized: "Suas balas atravessam inimigos e acertam cr\xEDtico com mais frequ\xEAncia."
+    m_Localized: "Suas balas atravessam 3 inimigos e t\xEAm +10% de chance de cr\xEDtico."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919175
@@ -2576,7 +2581,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919174
     m_Localized: "Dispara tiros que nunca erram o inimigo mais perto. Todo tiro \xE9
-      cr\xEDtico."
+      cr\xEDtico, at\xE9 em bosses."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919177
@@ -2642,7 +2647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: "+{0} de Recuo da Sobreviv\xEAncia"
+    m_Localized: "+{0} de Dist\xE2ncia do Recuo da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897869
@@ -2666,7 +2671,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: Mais tiros na Ultimate (5 > 8 > 12)
+    m_Localized: A Ultimate dispara mais vezes (5 > 8 > 12)
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897891
@@ -2698,7 +2703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: "+{0}s de Dura\xE7\xE3o da Po\xE7a de Fogo"
+    m_Localized: "+{0}s de Dura\xE7\xE3o da Po\xE7a de Fogo (todas as habilidades)"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897877
@@ -3526,7 +3531,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2408460774576132
-    m_Localized: +{0} Inimigos por Fungo
+    m_Localized: "+{0} inimigo envenenado por fungo (come\xE7a com 3)"
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
@@ -3574,7 +3579,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329728
-    m_Localized: +{0} Pulos do Fogo
+    m_Localized: "+{0} Pulo da Cobra de Fogo (come\xE7a com 3)"
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329729
@@ -3582,7 +3587,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329730
-    m_Localized: "+{0} de Cura M\xE1xima das Marcas Explodidas"
+    m_Localized: "+{0} do HP m\xE1ximo no limite de cura das marcas explodidas (come\xE7a
+      em 10%)"
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329731
@@ -3598,7 +3604,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329734
-    m_Localized: "+{0} de Cura do Santu\xE1rio"
+    m_Localized: "O Santu\xE1rio cura +{0} do seu HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 2724940875599873

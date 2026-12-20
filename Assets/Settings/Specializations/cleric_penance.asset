@@ -25,9 +25,11 @@ MonoBehaviour:
   - Judgment Prayer
   - Judgment
   skillDescriptions:
-  - A fire snake leaves your staff and whips from enemy to enemy, burning and marking
-    each one. The first takes full damage, the others half.
+  - A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s
+    and leaving a mark that stays until it explodes. The first takes full damage,
+    the others half.
   - 'Prays and makes every mark on screen explode: the enemy is paralyzed and takes
-    damage for 1s. Each explosion heals you a little.'
+    damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).'
   - 'A clone marks every enemy on screen and makes the marks explode: they are paralyzed
-    and take damage over time. Each explosion heals you a little.'
+    and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per
+    use).'

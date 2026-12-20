@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;火球爆炸�
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;奥术耐心;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.ranger_pet_attack_speed.title;Bear Fury;熊之狂怒;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear Attack Speed;熊的攻速 +{0};
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;熊的攻速 +{0};
 Content;card.ranger_pet_cooldown.title;Pack Instinct;兽群本能;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear Attacks;熊的攻击冷却 -{0};
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;熊的攻击冷却 -{0};
 Content;card.ranger_pet_size.title;Dire Bear;恐怖巨熊;
-Content;card.ranger_pet_size.desc;+{0} Bear Size and Attack Area;熊的体型 +{0};
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;熊的体型 +{0};
 Content;card.ranger_primary_area.title;Heavy Arrows;重箭;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;箭矢大小 +{0};
 Content;card.ranger_primary_cooldown.title;Quick Draw;快速拉弓;
@@ -673,7 +673,7 @@ Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";发射血箭，汲取敌人的生命来治疗自己，并砸出不断扩大的血环。「血祭」消耗自身生命发动攻击，「召唤师」指挥血元素作战。;
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";用火蛇抽打敌人，留下印记并将其引爆，或者指挥圣球猎杀怪群，召唤能为你回复生命的圣所。;
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";用毒藤战斗，变身猫头鹰回复生命并投下会追击敌人的真菌，或者化身巨熊碾碎怪群。;
-Content;hero.Gunslinger.story;"Passive: all monsters drop double loot. Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";被动：所有怪物的掉落物翻倍。使用步枪发射高速穿透子弹（神射手），或用霰弹枪呈扇形发射燃烧弹丸（地狱火），大招倾泻弹幕。;
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";被动：所有怪物的掉落物翻倍。使用步枪发射高速穿透子弹（神射手），或用霰弹枪呈扇形发射燃烧弹丸（地狱火），大招倾泻弹幕。;
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";喷出跟随瞄准方向的锥形火焰，用传送逃离怪群。让燃烧蔓延再引爆，或者与在爆炸中涅槃的凤凰并肩作战。;
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";投掷会爆炸的战锤。用护盾充能和环绕之剑保护自己，或者掷出弹射的盾牌，从天上砸下巨锤。;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";用弓从远处狩猎。让敌人流血再引爆鲜血，或者标记猎物，交给熊和狼群。;
@@ -781,7 +781,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;藤蔓大小 +{0};
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;疯长;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;藤蔓 +{0};
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;长途飞行;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration;猫头鹰持续时间 +{0};
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);猫头鹰持续时间 +{0};
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;不息之翼;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;猫头鹰冷却 -{0};
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;疾风飞叶;
@@ -791,25 +791,25 @@ Content;card.druid_forest_ultimate_cooldown.desc;-{0} Leaves Energy Cost;飞叶�
 Content;card.badlands_druid_feral_primary.title;Badlands Claws;Badlands利爪;
 Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
-+30% Size";"利爪伤害 +50%
++30% Bear size";"利爪伤害 +50%
 利爪冷却 -40%
 体型 +30%";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Badlands咆哮;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
-+30% Roar duration
-+30% Size";"咆哮冷却 -40%
++30% Roar pull radius and damage reduction duration
++30% Bear size";"咆哮冷却 -40%
 咆哮持续时间 +30%
 体型 +30%";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Badlands践踏;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
-+30% Size";"头槌伤害 +50%
++30% Bear size";"头槌伤害 +50%
 头槌能量消耗 -40%
 体型 +30%";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;狂乱;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;利爪冷却 -{0};
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;无尽咆哮;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Duration and Pull Radius;咆哮持续时间和拉拽范围 +{0};
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;咆哮持续时间和拉拽范围 +{0};
 Content;card.druid_feral_shift_cooldown.title;Short Temper;暴脾气;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;咆哮冷却 -{0};
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;冲锋之熊;
@@ -817,7 +817,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;野性耐心;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;头槌能量消耗 -{0};
 Content;card.druid_feral_size.title;Great Bear;巨熊;
-Content;card.druid_feral_size.desc;+{0} Bear Size (body and claws);熊的体型 +{0}（身体和利爪）;
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";熊的体型 +{0}（身体和利爪）;
 Content;shop.perm_druid_nature.title;Wild Growth;野性生长;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;翠绿恩泽：每级藤蔓 +1（最多 +5）。原始狂怒：每级熊的体型 +5%（最高 +25%）。;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;余震;
@@ -939,13 +939,13 @@ Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing 
 Content;skill.druid_primal_fury.0.name;Claws;利爪;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";熊形态下，用利爪狠狠撕裂前方的敌人。;
 Content;skill.druid_primal_fury.1.name;Roar;咆哮;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds you take less damage.";发出咆哮，把附近的敌人拉到身边并使其眩晕，每震晕一名敌人回复3%生命上限（最多计算5名）。数秒内你受到的伤害降低。;
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";发出咆哮，把附近的敌人拉到身边并使其眩晕，每震晕一名敌人回复3%生命上限（最多计算5名）。数秒内你受到的伤害降低。;
 Content;skill.druid_primal_fury.2.name;Headbutt;头槌;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";朝瞄准方向冲锋，期间免疫伤害。停下时将大范围内的敌人拉到身边并使其眩晕，地面留下持续造成伤害的震荡。;
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";朝瞄准方向冲锋，期间免疫伤害。停下时将大范围内的敌人拉到身边并使其眩晕，地面留下持续造成伤害的震荡。;
 Content;skill.druid_verdant_grace.0.name;Vines;藤蔓;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";藤蔓从你周围破土而出，对碰到的敌人造成少量伤害，并施加高伤害的中毒效果。;
 Content;skill.druid_verdant_grace.1.name;Owl;猫头鹰;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: 30% faster and heals 10% of your max HP while flying. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back.";变身猫头鹰：移速提高30%，飞行期间回复10%生命上限。藤蔓会继续攻击，猫头鹰会投下追击敌人并使其中毒的真菌。再按一次变回原形。;
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";变身猫头鹰：移速提高30%，飞行期间回复10%生命上限。藤蔓会继续攻击，猫头鹰会投下追击敌人并使其中毒的真菌。再按一次变回原形。;
 Content;skill.druid_verdant_grace.2.name;Leaves;飞叶;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;飞叶风暴席卷屏幕上的敌人，使其受到高额中毒伤害。;
 Content;skill.mage_immolation.0.name;Flamethrower;火焰喷射;
@@ -985,30 +985,30 @@ Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage a
 Content;skill.rogue_bombardier.2.name;Giant Bomb;巨型炸弹;
 Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;朝瞄准方向投出一颗巨型炸弹，造成大范围爆炸，并碎裂成6颗小炸弹散落四周。;
 Content;spec.cleric_benediction.name;Benediction;赐福;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You slowly heal over time.";圣球环绕着你并猎杀敌人，大招召唤巨大的圣所。你会持续缓慢回复生命。;
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";圣球环绕着你并猎杀敌人，大招召唤巨大的圣所。你会持续缓慢回复生命。;
 Content;skill.cleric_benediction.0.name;Divine Orbs;圣球;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";圣球环绕着你，伤害碰到的敌人。你攻击时，每颗圣球会追击一名敌人，再弹射到附近另外2名（100% / 75% / 50%伤害），然后飞回。;
 Content;skill.cleric_benediction.1.name;Prayer;祈祷;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;祈祷时分4次共回复生命上限的10%。可以边走边施放。;
 Content;skill.cleric_benediction.2.name;Sanctuary;圣所;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals you.;分身祈祷并召唤巨大的圣所，对屏幕上的所有敌人造成伤害并为你回复生命。;
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;分身祈祷并召唤巨大的圣所，对屏幕上的所有敌人造成伤害并为你回复生命。;
 Content;spec.cleric_penance.name;Penance;苦修;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;你的法杖甩出火蛇，在敌人之间跳跃并留下印记。祈祷和大招会引爆印记。;
 Content;skill.cleric_penance.0.name;Fire Whip;火蛇之鞭;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips from enemy to enemy, burning and marking each one. The first takes full damage, the others half.";火蛇从法杖中窜出，接连抽打一个又一个敌人，灼烧并标记他们。第一个受到全额伤害，其余受到一半伤害。;
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";火蛇从法杖中窜出，接连抽打一个又一个敌人，灼烧并标记他们。第一个受到全额伤害，其余受到一半伤害。;
 Content;skill.cleric_penance.1.name;Judgment Prayer;审判祷言;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals you a little.;进行祈祷，引爆屏幕上的所有印记：敌人被麻痹，并在1秒内持续受到伤害。每次引爆都会为你回复少量生命。;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;进行祈祷，引爆屏幕上的所有印记：敌人被麻痹，并在1秒内持续受到伤害。每次引爆都会为你回复少量生命。;
 Content;skill.cleric_penance.2.name;Judgment;审判;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage over time. Each explosion heals you a little.;分身标记屏幕上的所有敌人并引爆印记：敌人被麻痹并持续受到伤害。每次引爆都会为你回复少量生命。;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;分身标记屏幕上的所有敌人并引爆印记：敌人被麻痹并持续受到伤害。每次引爆都会为你回复少量生命。;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Badlands祝福;
-Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage
+Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
 +2 Orbs";"圣球伤害 +50%
 攻击冷却 -40%
 圣球 +2";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Badlands虔诚;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"祈祷冷却 -40%
++30% Prayer speed (heals sooner)";"祈祷冷却 -40%
 祈祷速度 +30%";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Badlands圣所;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
@@ -1017,29 +1017,29 @@ Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 Content;card.badlands_cleric_penance_primary.title;Badlands Fire Whip;Badlands火蛇;
 Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 -40% Fire Snake cooldown
-+2s Fire duration";"火蛇伤害 +50%
++2s Burn duration";"火蛇伤害 +50%
 火蛇冷却 -40%
 燃烧持续时间 +2秒";
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Badlands祷言;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"祈祷冷却 -40%
++30% Prayer speed (marks explode sooner)";"祈祷冷却 -40%
 祈祷速度 +30%";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Badlands裁决;
-Content;card.badlands_cleric_penance_ultimate.desc;"+50% Judgment damage
+Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Judgment duration";"审判伤害 +50%
++30% Ultimate duration";"审判伤害 +50%
 大招能量消耗 -40%
 审判持续时间 +30%";
 Content;card.cleric_cooldown.title;Swift Faith;迅捷信仰;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;攻击冷却 -{0};
 Content;card.cleric_fire_duration.title;Lasting Embers;长燃余烬;
-Content;card.cleric_fire_duration.desc;+{0}s Fire Duration;燃烧持续时间 +{0}秒;
+Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;燃烧持续时间 +{0}秒;
 Content;card.cleric_prayer_area.title;Wide Orbit;广阔轨道;
 Content;card.cleric_prayer_area.desc;+{0} Orbit Size;环绕范围 +{0};
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;愤怒祷言;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;大招伤害 +{0};
 Content;card.cleric_prayer_duration.title;Long Judgment;漫长审判;
-Content;card.cleric_prayer_duration.desc;+{0} Judgment Duration;审判持续时间 +{0};
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);审判持续时间 +{0};
 Content;card.cleric_projectile_speed.title;Swift Light;迅捷之光;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;火蛇/圣球速度 +{0};
 Content;card.cleric_projectiles.title;Holy Volley;神圣齐射;
@@ -1047,9 +1047,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;火蛇/圣球 +{0};
 Content;card.cleric_range.title;Far Sight;远见;
 Content;card.cleric_range.desc;+{0} Attack Range;攻击距离 +{0};
 Content;card.cleric_regen.title;Blessed Aura;祝福光环;
-Content;card.cleric_regen.desc;Regenerate {0} of your max HP per second;每秒回复生命上限的{0};
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;每秒回复生命上限的{0};
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;快速祈祷;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed;祈祷速度 +{0};
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);祈祷速度 +{0};
 Content;card.cleric_shift_cooldown.title;Devout;虔诚之心;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;祈祷冷却 -{0};
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;耐心祷言;
@@ -1139,13 +1139,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;大招能�
 Content;shop.perm_paladin_hammers.title;Hammers;战锤;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;每级战锤 +1（最多 +5）。;
 Content;spec.gunslinger_deadeye.name;Deadeye;神射手;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through enemies and crit more often.;你的子弹会穿透敌人，暴击更频繁。;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;你的子弹会穿透敌人，暴击更频繁。;
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;穿透射击;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;发射能穿透敌人的高速子弹。;
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;蓄力射击;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;下一轮射击开始时额外打出一发巨型子弹，穿透直线上的一切，并把你向后推开。;
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;死亡之眼;
-Content;skill.gunslinger_deadeye.2.desc;Fires shots that never miss the nearest enemy. Every shot is a critical hit.;连续射击最近的敌人，弹无虚发，每一发都是暴击。;
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";连续射击最近的敌人，弹无虚发，每一发都是暴击。;
 Content;spec.gunslinger_hellfire.name;Hellfire;地狱火;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;近距离呈扇形发射燃烧弹丸，点燃地面。;
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;地狱火散射;
@@ -1187,7 +1187,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;蓄力射�
 Content;card.gunslinger_cooldown.title;Quick Draw;拔枪神速;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;普攻冷却 -{0};
 Content;card.gunslinger_patch_duration.title;Lingering Flames;余火;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration;燃烧地面持续时间 +{0}秒;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);燃烧地面持续时间 +{0}秒;
 Content;card.gunslinger_pierce.title;Armor Piercer;穿甲弹;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;每发子弹多穿透{0}名敌人;
 Content;card.gunslinger_primary_damage.title;Hollow Points;空尖弹;
@@ -1197,7 +1197,7 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);子弹
 Content;card.gunslinger_range.title;Long Barrel;长枪管;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;子弹射程 +{0};
 Content;card.gunslinger_recoil.title;Big Kick;强力后坐;
-Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;生存技能后坐距离 +{0};
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;生存技能后坐距离 +{0};
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;快速装填;
 Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.gunslinger_shift_damage.title;Scorching Blast;灼热爆裂;
@@ -1211,7 +1211,7 @@ Content;card.gunslinger_ult_cost_hellfire.desc;-{0} Ultimate Energy Cost;大招�
 Content;card.gunslinger_ult_damage.title;Final Round;最后一发;
 Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;大招伤害 +{0};
 Content;card.gunslinger_ult_shots.title;Bullet Storm;弹幕风暴;
-Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);大招射击次数增加（5 > 8 > 12）;
+Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);大招射击次数增加（5 > 8 > 12）;
 Content;shop.perm_gunslinger_bullets.title;Bullets;子弹;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";每级子弹 +1，最多 +5（地狱火：扇形弹幕数量 +1）。;
 Content;spec.assassin_executor.name;Executor;处决者;
@@ -1433,7 +1433,7 @@ Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;利爪伤害 +{0};
 Content;card.druid_feral_thick_hide.title;Thick Hide;厚皮;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;减伤 +{0};
 Content;card.druid_forest_spores.title;Spores;孢子;
-Content;card.druid_forest_spores.desc;+{0} Enemies per Fungus;每颗真菌命中的敌人 +{0};
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);每颗真菌命中的敌人 +{0};
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;锋利刀刃;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;回旋镖伤害 +{0};
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;更多手里剑;
@@ -1445,13 +1445,13 @@ Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;巨型炸弹分
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;爆炸轨迹;
 Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;翻滚时两侧的炸弹各 +{0};
 Content;card.cleric_fire_jumps.title;Spreading Fire;蔓延之火;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Jumps;火蛇跳跃次数 +{0};
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);火蛇跳跃次数 +{0};
 Content;card.cleric_mark_heal.title;Merciful Judgment;慈悲审判;
-Content;card.cleric_mark_heal.desc;+{0} Max Healing from Exploding Marks;引爆印记的治疗上限 +{0};
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);引爆印记的治疗上限 +{0};
 Content;card.cleric_orb_damage.title;Radiant Orbs;璀璨圣球;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;圣球接触伤害 +{0};
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;祝福之地;
-Content;card.cleric_sanctuary_heal.desc;+{0} Sanctuary Healing;圣所治疗量 +{0};
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;圣所治疗量 +{0};
 Content;card.paladin_sky_hammer_area.title;Wider Impact;冲击扩大;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;天降神锤大小 +{0};
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;加重神锤;

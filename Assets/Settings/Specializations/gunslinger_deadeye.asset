@@ -16,7 +16,7 @@ MonoBehaviour:
   heroId: Gunslinger
   slot: 0
   displayName: Deadeye
-  description: Your bullets pierce through enemies and crit more often.
+  description: Your bullets pierce through 3 enemies and have +10% crit chance.
   icon: {fileID: -7008412969330441016, guid: 3922e90d20cda49409987af8834ebae2, type: 3}
   tags: 2
   skillNames:
@@ -27,4 +27,5 @@ MonoBehaviour:
   - Fires fast bullets that pierce through enemies.
   - Adds one huge shot to the start of your next volley. It pierces everything in
     a line and knocks you back.
-  - Fires shots that never miss the nearest enemy. Every shot is a critical hit.
+  - Fires shots that never miss the nearest enemy. Every shot is a critical hit,
+    even on bosses.

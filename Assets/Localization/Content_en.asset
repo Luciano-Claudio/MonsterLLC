@@ -811,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359111
-    m_Localized: +{0} Bear Attack Speed
+    m_Localized: +{0} Bear and Wolf Attack Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1009553408
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} Wait Between Bear Attacks
+    m_Localized: -{0} Wait Between Bear and Wolf Attacks
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: +{0} Bear Size and Attack Area
+    m_Localized: +{0} Bear and Wolf Size and Attack Area
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -1129,9 +1129,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: 'Passive: all monsters drop double loot. Fires fast bullets: a piercing
-      rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes
-      a barrage of shots.'
+    m_Localized: 'Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun
+      fan (Hellfire), and the Ultimate unleashes a barrage of shots.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1414,7 +1413,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781905111584769
-    m_Localized: +{0} Owl Duration
+    m_Localized: +{0} Owl Duration (heals for longer)
     m_Metadata:
       m_Items: []
   - m_Id: 781905891725312
@@ -1450,7 +1449,7 @@ MonoBehaviour:
 
       -40% Claw cooldown
 
-      +30% Size'
+      +30% Bear size'
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093184
@@ -1460,9 +1459,10 @@ MonoBehaviour:
   - m_Id: 781909008093185
     m_Localized: '-40% Roar cooldown
 
-      +30% Roar duration
+      +30% Roar pull radius and damage reduction
+      duration
 
-      +30% Size'
+      +30% Bear size'
     m_Metadata:
       m_Items: []
   - m_Id: 781909800816640
@@ -1475,7 +1475,7 @@ MonoBehaviour:
       -40% Headbutt energy cost
 
       +30%
-      Size'
+      Bear size'
     m_Metadata:
       m_Items: []
   - m_Id: 781910614511616
@@ -1491,7 +1491,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: +{0} Roar Duration and Pull Radius
+    m_Localized: +{0} Roar Pull Radius and Damage Reduction Duration
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1523,7 +1523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} Bear Size (body and claws)
+    m_Localized: +{0} Bear Size (body, claws and Ground Crack)
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1925,8 +1925,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093262
     m_Localized: Roars, pulling nearby enemies close to you and stunning them, and
-      heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds
-      you take less damage.
+      heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less
+      damage for 5s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093263
@@ -1935,8 +1935,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093264
     m_Localized: Charges toward your aim, immune to damage. Where you stop, it drags
-      in enemies from far around and stuns them, and a quake stays on the ground,
-      damaging them.
+      in enemies from far around and stuns them, and leaves a crack in the ground
+      that damages them.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1953,9 +1953,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: 'Turns into an owl: 30% faster and heals 10% of your max HP while
-      flying. Your vines keep attacking, and the owl drops fungi that hunt enemies
-      and poison them. Press again to turn back.'
+    m_Localized: 'Turns into an owl for 5s: 30% faster and heals 2% of your max HP
+      per second. Your vines keep attacking, and the owl drops fungi that hunt enemies
+      and poison them. Press again to turn back early.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -2134,7 +2134,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950592
     m_Localized: Divine orbs circle you and hunt enemies, and your Ultimate raises
-      a giant Sanctuary. You slowly heal over time.
+      a giant Sanctuary. You also regenerate 1% of your max HP per second.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
@@ -2162,7 +2162,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950598
     m_Localized: A clone prays and raises a giant Sanctuary that hits every enemy
-      on screen and heals you.
+      on screen and heals 10% of your max HP.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
@@ -2179,8 +2179,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: A fire snake leaves your staff and whips from enemy to enemy, burning
-      and marking each one. The first takes full damage, the others half.
+    m_Localized: A fire snake leaves your staff and whips up to 4 enemies, burning
+      them for 3s and leaving a mark that stays until it explodes. The first takes
+      full damage, the others half.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
@@ -2189,7 +2190,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950604
     m_Localized: 'Prays and makes every mark on screen explode: the enemy is paralyzed
-      and takes damage for 1s. Each explosion heals you a little.'
+      and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10%
+      per use).'
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
@@ -2198,7 +2200,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950606
     m_Localized: 'A clone marks every enemy on screen and makes the marks explode:
-      they are paralyzed and take damage over time. Each explosion heals you a little.'
+      they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your
+      max HP (up to 10% per use).'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2206,11 +2209,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% Orb damage
+    m_Localized: '+50% Orb damage (circling and attacking)
 
       -40% Attack cooldown
 
-      +2 Orbs'
+      +2
+      Orbs'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2220,7 +2224,7 @@ MonoBehaviour:
   - m_Id: 1531164060585986
     m_Localized: '-40% Prayer cooldown
 
-      +30% Prayer speed'
+      +30% Prayer speed (heals sooner)'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2243,7 +2247,7 @@ MonoBehaviour:
       -40% Fire Snake cooldown
 
       +2s
-      Fire duration'
+      Burn duration'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
@@ -2253,7 +2257,7 @@ MonoBehaviour:
   - m_Id: 1531164060585992
     m_Localized: '-40% Prayer cooldown
 
-      +30% Prayer speed'
+      +30% Prayer speed (marks explode sooner)'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2261,12 +2265,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: '+50% Judgment damage
+    m_Localized: '+50% Ultimate damage
 
       -40% Ultimate energy cost
 
       +30%
-      Judgment duration'
+      Ultimate duration'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
@@ -2282,7 +2286,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585998
-    m_Localized: +{0}s Fire Duration
+    m_Localized: +{0}s Burn Duration
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
@@ -2306,7 +2310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: +{0} Judgment Duration
+    m_Localized: +{0} Ultimate Duration (paralysis and damage)
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586005
@@ -2338,7 +2342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586012
-    m_Localized: Regenerate {0} of your max HP per second
+    m_Localized: +{0} of your max HP regenerated per second
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586013
@@ -2346,7 +2350,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} Prayer Speed
+    m_Localized: +{0} Prayer Speed (heals or explodes marks sooner)
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -2659,7 +2663,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919168
-    m_Localized: Your bullets pierce through enemies and crit more often.
+    m_Localized: Your bullets pierce through 3 enemies and have +10% crit chance.
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919169
@@ -2685,7 +2689,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919174
     m_Localized: Fires shots that never miss the nearest enemy. Every shot is a critical
-      hit.
+      hit, even on bosses.
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919175
@@ -2810,7 +2814,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: +{0}s Fire Patch Duration
+    m_Localized: +{0}s Fire Patch Duration (all abilities)
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897875
@@ -2850,7 +2854,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} Survival Recoil
+    m_Localized: +{0} Survival Recoil Distance
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2906,7 +2910,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: More Ultimate shots (5 > 8 > 12)
+    m_Localized: Your Ultimate fires more times (5 > 8 > 12)
     m_Metadata:
       m_Items: []
   - m_Id: 1659065330339840
@@ -3690,7 +3694,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2408460774576132
-    m_Localized: +{0} Enemies per Fungus
+    m_Localized: +{0} enemy poisoned per fungus (starts at 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
@@ -3738,7 +3742,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329728
-    m_Localized: +{0} Fire Jumps
+    m_Localized: +{0} Fire Snake Jump (starts at 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329729
@@ -3746,7 +3750,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329730
-    m_Localized: +{0} Max Healing from Exploding Marks
+    m_Localized: +{0} of max HP to the healing limit of exploding marks (starts at
+      10%)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329731
@@ -3762,7 +3767,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329734
-    m_Localized: +{0} Sanctuary Healing
+    m_Localized: Sanctuary heals +{0} of your max HP
     m_Metadata:
       m_Items: []
   - m_Id: 2724940846239744

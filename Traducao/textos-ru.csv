@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;+{0} к раз
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;Чародейское терпение;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;card.ranger_pet_attack_speed.title;Bear Fury;Ярость медведя;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear Attack Speed;+{0} к скорости атаки медведя;
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} к скорости атаки медведя;
 Content;card.ranger_pet_cooldown.title;Pack Instinct;Инстинкт стаи;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear Attacks;-{0} к перезарядке атаки медведя;
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} к перезарядке атаки медведя;
 Content;card.ranger_pet_size.title;Dire Bear;Лютый медведь;
-Content;card.ranger_pet_size.desc;+{0} Bear Size and Attack Area;+{0} к размеру медведя;
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} к размеру медведя;
 Content;card.ranger_primary_area.title;Heavy Arrows;Тяжёлые стрелы;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;+{0} к размеру стрел;
 Content;card.ranger_primary_cooldown.title;Quick Draw;Быстрый выстрел;
@@ -673,7 +673,7 @@ Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Стреляет сгустками крови, поглощает жизнь врагов, чтобы лечиться, и выпускает растущее кольцо крови. «Жертва» платит своими HP, «Призыватель» командует кровавыми элементалями.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Хлещет врагов огненной змеёй, которая ставит на них метки, и взрывает эти метки. Или командует божественными сферами, которые охотятся на орду, и возводит святилище, которое лечит.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Сражается ядовитыми лозами и превращается в сову, которая лечит и сбрасывает грибы-охотники. Или становится медведем и крушит орду.";
-Content;hero.Gunslinger.story;"Passive: all monsters drop double loot. Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Пассивно: со всех монстров падает вдвое больше лута. Стреляет быстрыми пробивающими пулями («Снайпер») или веером горящей дроби («Адское пламя»), а ульта обрушивает шквал выстрелов.";
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Пассивно: со всех монстров падает вдвое больше лута. Стреляет быстрыми пробивающими пулями («Снайпер») или веером горящей дроби («Адское пламя»), а ульта обрушивает шквал выстрелов.";
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Выдыхает конус огня, который следует за прицелом, и телепортируется, чтобы уйти от орды. Разносит огонь по врагам и взрывает горение или сражается вместе с фениксами, которые перерождаются со взрывом.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";Бросает взрывающиеся молоты. Защищается зарядами щита и кружащими мечами или бросает рикошетящий щит и обрушивает с неба гигантский молот.;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";Охотится издалека с луком. Вызывает кровотечение и взрывает кровь или помечает добычу для медведя и волчьей стаи.;
@@ -781,7 +781,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;+{0} к размер�
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;Буйная поросль;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;+{0} к числу лоз;
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;Долгий полёт;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration;+{0} к длительности совы;
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} к длительности совы;
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;Неугомонные крылья;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;-{0} к перезарядке совы;
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;Быстрые листья;
@@ -791,25 +791,25 @@ Content;card.druid_forest_ultimate_cooldown.desc;-{0} Leaves Energy Cost;-{0} к
 Content;card.badlands_druid_feral_primary.title;Badlands Claws;Когти Badlands;
 Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
-+30% Size";"+50% к урону когтей
++30% Bear size";"+50% к урону когтей
 -40% к перезарядке когтей
 +30% к размеру";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Рёв Badlands;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
-+30% Roar duration
-+30% Size";"-40% к перезарядке рёва
++30% Roar pull radius and damage reduction duration
++30% Bear size";"-40% к перезарядке рёва
 +30% к длительности рёва
 +30% к размеру";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Натиск Badlands;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
-+30% Size";"+50% к урону удара головой
++30% Bear size";"+50% к урону удара головой
 -40% к затратам энергии удара головой
 +30% к размеру";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;Неистовство;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;-{0} к перезарядке когтей;
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;Бесконечный рёв;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Duration and Pull Radius;+{0} к длительности рёва и радиусу притяжения;
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} к длительности рёва и радиусу притяжения;
 Content;card.druid_feral_shift_cooldown.title;Short Temper;Крутой нрав;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;-{0} к перезарядке рёва;
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;Медведь-таран;
@@ -817,7 +817,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Дикое терпение;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} к затратам энергии удара головой;
 Content;card.druid_feral_size.title;Great Bear;Большой медведь;
-Content;card.druid_feral_size.desc;+{0} Bear Size (body and claws);+{0} к размеру медведя (тело и когти);
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";+{0} к размеру медведя (тело и когти);
 Content;shop.perm_druid_nature.title;Wild Growth;Дикий рост;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Благодать леса: +1 лоза за уровень (до +5). Первобытная ярость: +5% к размеру медведя за уровень (до +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Подземные толчки;
@@ -939,13 +939,13 @@ Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing 
 Content;skill.druid_primal_fury.0.name;Claws;Когти;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";В облике медведя рвёшь врагов перед собой тяжёлыми когтями.;
 Content;skill.druid_primal_fury.1.name;Roar;Рёв;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds you take less damage.";"Ревёшь, притягиваешь к себе врагов рядом и оглушаешь их. Восстанавливаешь 3% макс. HP за каждого оглушённого врага (до 5). Несколько секунд получаешь меньше урона.";
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Ревёшь, притягиваешь к себе врагов рядом и оглушаешь их. Восстанавливаешь 3% макс. HP за каждого оглушённого врага (до 5). Несколько секунд получаешь меньше урона.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Удар головой;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";"Мчишься в сторону прицела, неуязвимый для урона. Там, где остановишься, притягиваешь врагов даже издалека и оглушаешь их, а земля продолжает трястись и наносить им урон.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Мчишься в сторону прицела, неуязвимый для урона. Там, где остановишься, притягиваешь врагов даже издалека и оглушаешь их, а земля продолжает трястись и наносить им урон.";
 Content;skill.druid_verdant_grace.0.name;Vines;Лозы;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Вокруг тебя из земли вырываются лозы. Они слабо ранят задетых врагов, но сильно их отравляют.";
 Content;skill.druid_verdant_grace.1.name;Owl;Сова;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: 30% faster and heals 10% of your max HP while flying. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back.";"Превращаешься в сову: ты быстрее на 30% и в полёте восстанавливаешь 10% макс. HP. Лозы продолжают атаковать, а сова сбрасывает грибы, которые охотятся на врагов и отравляют их. Нажми ещё раз, чтобы вернуться в свой облик.";
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Превращаешься в сову: ты быстрее на 30% и в полёте восстанавливаешь 10% макс. HP. Лозы продолжают атаковать, а сова сбрасывает грибы, которые охотятся на врагов и отравляют их. Нажми ещё раз, чтобы вернуться в свой облик.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Листья;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Буря листьев бьёт врагов на экране и сильно их отравляет.;
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
@@ -985,30 +985,30 @@ Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage a
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Гигантская бомба;
 Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Бросаешь гигантскую бомбу в сторону прицела. Она взрывается на огромной площади и разлетается вокруг на 6 бомб поменьше.;
 Content;spec.cleric_benediction.name;Benediction;Благословение;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You slowly heal over time.";"Вокруг тебя кружат божественные сферы и охотятся на врагов, а ульта возводит огромное святилище. Ты постепенно восстанавливаешь HP.";
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Вокруг тебя кружат божественные сферы и охотятся на врагов, а ульта возводит огромное святилище. Ты постепенно восстанавливаешь HP.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Божественные сферы;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";"Сферы кружат вокруг тебя и ранят врагов, которых касаются. Когда ты атакуешь, каждая сфера летит за врагом, отскакивает ещё к 2 врагам рядом (100% / 75% / 50% урона) и возвращается.";
 Content;skill.cleric_benediction.1.name;Prayer;Молитва;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Молишься и восстанавливаешь 10% макс. HP за 4 волны. Можно применять на ходу.;
 Content;skill.cleric_benediction.2.name;Sanctuary;Святилище;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals you.;"Клон молится и возводит огромное святилище, которое бьёт всех врагов на экране и лечит тебя.";
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;"Клон молится и возводит огромное святилище, которое бьёт всех врагов на экране и лечит тебя.";
 Content;spec.cleric_penance.name;Penance;Покаяние;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;"Твой посох выпускает огненную змею, которая прыгает между врагами и ставит на них метки. Молитва и ульта взрывают метки.";
 Content;skill.cleric_penance.0.name;Fire Whip;Огненный хлыст;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips from enemy to enemy, burning and marking each one. The first takes full damage, the others half.";"Огненная змея вылетает из посоха и хлещет врагов одного за другим, поджигая и помечая каждого. Первый получает полный урон, остальные половину.";
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Огненная змея вылетает из посоха и хлещет врагов одного за другим, поджигая и помечая каждого. Первый получает полный урон, остальные половину.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Молитва правосудия;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals you a little.;Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв немного лечит тебя.;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв немного лечит тебя.;
 Content;skill.cleric_penance.2.name;Judgment;Правосудие;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage over time. Each explosion heals you a little.;Клон помечает всех врагов на экране и взрывает метки: враги парализованы и получают периодический урон. Каждый взрыв немного лечит тебя.;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Клон помечает всех врагов на экране и взрывает метки: враги парализованы и получают периодический урон. Каждый взрыв немного лечит тебя.;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Благодать Badlands;
-Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage
+Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
 +2 Orbs";"+50% к урону сфер
 -40% к перезарядке атаки
 +2 сферы";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Набожность Badlands;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"-40% к перезарядке молитвы
++30% Prayer speed (heals sooner)";"-40% к перезарядке молитвы
 +30% к скорости молитвы";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Святилище Badlands;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
@@ -1017,29 +1017,29 @@ Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 Content;card.badlands_cleric_penance_primary.title;Badlands Fire Whip;Огненный хлыст Badlands;
 Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 -40% Fire Snake cooldown
-+2s Fire duration";"+50% к урону огненной змеи
++2s Burn duration";"+50% к урону огненной змеи
 -40% к перезарядке огненной змеи
 +2 с к длительности огня";
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Молитва Badlands;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
-+30% Prayer speed";"-40% к перезарядке молитвы
++30% Prayer speed (marks explode sooner)";"-40% к перезарядке молитвы
 +30% к скорости молитвы";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Вердикт Badlands;
-Content;card.badlands_cleric_penance_ultimate.desc;"+50% Judgment damage
+Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Judgment duration";"+50% к урону правосудия
++30% Ultimate duration";"+50% к урону правосудия
 -40% к затратам энергии ульты
 +30% к длительности правосудия";
 Content;card.cleric_cooldown.title;Swift Faith;Быстрая вера;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;-{0} к перезарядке атаки;
 Content;card.cleric_fire_duration.title;Lasting Embers;Негаснущие угли;
-Content;card.cleric_fire_duration.desc;+{0}s Fire Duration;+{0} с к длительности огня;
+Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} с к длительности огня;
 Content;card.cleric_prayer_area.title;Wide Orbit;Широкая орбита;
 Content;card.cleric_prayer_area.desc;+{0} Orbit Size;+{0} к размеру орбиты;
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;Гневная молитва;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;+{0} к урону ульты;
 Content;card.cleric_prayer_duration.title;Long Judgment;Долгое правосудие;
-Content;card.cleric_prayer_duration.desc;+{0} Judgment Duration;+{0} к длительности правосудия;
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} к длительности правосудия;
 Content;card.cleric_projectile_speed.title;Swift Light;Быстрый свет;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;+{0} к скорости огненной змеи / сфер;
 Content;card.cleric_projectiles.title;Holy Volley;Святой залп;
@@ -1047,9 +1047,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;+{0} к числу о
 Content;card.cleric_range.title;Far Sight;Дальний взор;
 Content;card.cleric_range.desc;+{0} Attack Range;+{0} к дальности атаки;
 Content;card.cleric_regen.title;Blessed Aura;Благословенная аура;
-Content;card.cleric_regen.desc;Regenerate {0} of your max HP per second;Ты восстанавливаешь {0} макс. HP в секунду;
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Ты восстанавливаешь {0} макс. HP в секунду;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Быстрая молитва;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed;+{0} к скорости молитвы;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);+{0} к скорости молитвы;
 Content;card.cleric_shift_cooldown.title;Devout;Набожность;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} к перезарядке молитвы;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Терпеливая молитва;
@@ -1139,13 +1139,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;-{0} к з
 Content;shop.perm_paladin_hammers.title;Hammers;Молоты;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;+1 молот за уровень (до +5).;
 Content;spec.gunslinger_deadeye.name;Deadeye;Снайпер;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through enemies and crit more often.;Твои пули пробивают врагов насквозь и чаще наносят критический урон.;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;Твои пули пробивают врагов насквозь и чаще наносят критический урон.;
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;Пробивной выстрел;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;"Стреляешь быстрыми пулями, которые пробивают врагов насквозь.";
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;Заряженный выстрел;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;Твой следующий залп начинается с дополнительного огромного выстрела. Он пробивает всё на одной линии и отталкивает тебя назад.;
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;Меткий глаз;
-Content;skill.gunslinger_deadeye.2.desc;Fires shots that never miss the nearest enemy. Every shot is a critical hit.;"Выпускаешь пули, которые всегда попадают в ближайшего врага. Каждый выстрел критический.";
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";"Выпускаешь пули, которые всегда попадают в ближайшего врага. Каждый выстрел критический.";
 Content;spec.gunslinger_hellfire.name;Hellfire;Адское пламя;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;"Стреляешь вблизи веером горящей дроби, которая поджигает землю.";
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;Адский веер;
@@ -1187,7 +1187,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;+{0} к у�
 Content;card.gunslinger_cooldown.title;Quick Draw;Быстрый курок;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;-{0} к перезарядке основной атаки;
 Content;card.gunslinger_patch_duration.title;Lingering Flames;Стойкое пламя;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration;+{0} с к длительности огня на земле;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} с к длительности огня на земле;
 Content;card.gunslinger_pierce.title;Armor Piercer;Бронебойные пули;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;"+{0} к числу врагов, которых пробивает пуля";
 Content;card.gunslinger_primary_damage.title;Hollow Points;Экспансивные пули;
@@ -1197,7 +1197,7 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} �
 Content;card.gunslinger_range.title;Long Barrel;Длинный ствол;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} к дальности пуль;
 Content;card.gunslinger_recoil.title;Big Kick;Сильная отдача;
-Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;+{0} к отдаче от навыка выживания;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} к отдаче от навыка выживания;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Быстрая перезарядка;
 Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Жгучий залп;
@@ -1211,7 +1211,7 @@ Content;card.gunslinger_ult_cost_hellfire.desc;-{0} Ultimate Energy Cost;-{0} к
 Content;card.gunslinger_ult_damage.title;Final Round;Последняя пуля;
 Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;+{0} к урону ульты;
 Content;card.gunslinger_ult_shots.title;Bullet Storm;Шквал пуль;
-Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);Больше выстрелов ульты (5 > 8 > 12);
+Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Больше выстрелов ульты (5 > 8 > 12);
 Content;shop.perm_gunslinger_bullets.title;Bullets;Пули;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 пуля за уровень, до +5 (Адское пламя: +1 веер).";
 Content;spec.assassin_executor.name;Executor;Палач;
@@ -1433,7 +1433,7 @@ Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} к урону
 Content;card.druid_feral_thick_hide.title;Thick Hide;Толстая шкура;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;+{0} к снижению урона;
 Content;card.druid_forest_spores.title;Spores;Споры;
-Content;card.druid_forest_spores.desc;+{0} Enemies per Fungus;+{0} к числу врагов на гриб;
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} к числу врагов на гриб;
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;Острый край;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;+{0} к урону бумеранга;
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;Больше сюрикенов;
@@ -1445,13 +1445,13 @@ Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;+{0} к чис�
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Взрывной след;
 Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;+{0} к числу бомб с каждой стороны переката;
 Content;card.cleric_fire_jumps.title;Spreading Fire;Расползающийся огонь;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Jumps;+{0} к числу прыжков огня;
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} к числу прыжков огня;
 Content;card.cleric_mark_heal.title;Merciful Judgment;Милосердное правосудие;
-Content;card.cleric_mark_heal.desc;+{0} Max Healing from Exploding Marks;+{0} к макс. лечению от взрыва меток;
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} к макс. лечению от взрыва меток;
 Content;card.cleric_orb_damage.title;Radiant Orbs;Сияющие сферы;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} к урону сфер при касании;
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;Освящённая земля;
-Content;card.cleric_sanctuary_heal.desc;+{0} Sanctuary Healing;+{0} к лечению от святилища;
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;+{0} к лечению от святилища;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;Широкий удар;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;+{0} к размеру небесного молота;
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;Тяжёлый молот;

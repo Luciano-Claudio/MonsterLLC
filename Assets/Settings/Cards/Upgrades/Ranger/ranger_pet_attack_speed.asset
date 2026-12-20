@@ -15,13 +15,20 @@ MonoBehaviour:
   id: ranger_pet_attack_speed
   kind: 1
   title: Bear Fury
-  description: +{0} Bear Attack Speed
+  description: +{0} Bear and Wolf Attack Speed
   icon: {fileID: -489545029, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 0
   stat: 14
   valuePerLevel: 0.1
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Ranger
   requiredTags: 8
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 
