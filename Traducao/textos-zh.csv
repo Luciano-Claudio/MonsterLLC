@@ -339,7 +339,7 @@ UI Text;ui.source.world;World perks;世界加成;
 UI Text;ui.source.hero;Hero ability;英雄能力;
 UI Text;ui.source.active;{0} (active now);{0}（生效中）;
 UI Text;ui.source.none;No bonus yet;暂无加成;
-UI Text;ui.source.shield;Absorbs damage before your HP;先由护盾吸收伤害，再扣除生命;
+UI Text;ui.source.shield;Absorbs damage before your HP;护盾优先吸收伤害，护盾耗尽后才会扣除生命;
 UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";你的英雄会自动战斗！这3个勾选框控制普攻、Shift和大招的自动释放。想自己放哪个，就取消勾选哪个。;
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;这些是你的技能。按下技能下方的按键即可手动释放。击杀怪物会为大招充能。;
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";这里是你的隐藏属性：暴击、护甲、速度等等。把鼠标移到某一项上，就能看到哪些卡牌提供了加成。;
@@ -844,7 +844,7 @@ Content;card.barbarian_awakened_weapon.title;Awakened Weapon;觉醒武器;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);觉醒武器 +{0}：又一把剑漂浮在你身边，自动战斗（60%伤害）;
 Content;card.item_lodestone.title;Lodestone;磁石;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled
-+{1} max HP";"你的投射物和藤蔓像磁铁一样把附近敌人吸过去（范围和力度随等级提升）。对Boss无效
++{1} max HP";"你的投射物和藤蔓像磁铁一样将附近敌人吸向自身（范围和力度随等级提升）。对Boss无效
 生命上限 +{1}";
 Content;card.item_auto_ultimate.title;Auto Ultimate;自动大招;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate for free every {0}s
@@ -943,7 +943,7 @@ Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to y
 Content;skill.druid_primal_fury.2.name;Headbutt;头槌;
 Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";朝瞄准方向冲锋，期间免疫伤害。停下时将大范围内的敌人拉到身边并使其眩晕，地面留下持续造成伤害的震荡。;
 Content;skill.druid_verdant_grace.0.name;Vines;藤蔓;
-Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";藤蔓从你周围破土而出，对碰到的敌人造成少量伤害，并使其中毒，持续受到高额伤害。;
+Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";藤蔓从你周围破土而出，对碰到的敌人造成少量伤害，并施加高伤害的中毒效果。;
 Content;skill.druid_verdant_grace.1.name;Owl;猫头鹰;
 Content;skill.druid_verdant_grace.1.desc;"Turns into an owl: 30% faster and heals 10% of your max HP while flying. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back.";变身猫头鹰：移速提高30%，飞行期间回复10%生命上限。藤蔓会继续攻击，猫头鹰会投下追击敌人并使其中毒的真菌。再按一次变回原形。;
 Content;skill.druid_verdant_grace.2.name;Leaves;飞叶;
