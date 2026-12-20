@@ -41,9 +41,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: "Sangramento, queimadura e veneno acumulam no mesmo inimigo, mas
-      cada ac\xFAmulo causa 50% do dano. S\xE3o 2 ac\xFAmulos no n\xEDvel 1 e +1
-      por n\xEDvel\n+{1} de HP m\xE1ximo"
+    m_Localized: "Sangramento, queimadura e veneno acumulam stacks no mesmo inimigo,
+      mas cada stack causa 50% do dano: 2 stacks no n\xEDvel 1 e +1 por n\xEDvel\n+{1}
+      de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 921473024
-    m_Localized: "Placa do T\xFAmulo"
+    m_Localized: "Armadura do T\xFAmulo"
     m_Metadata:
       m_Items: []
   - m_Id: 921473025
@@ -382,7 +382,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: "A cada 5 abates: +1% de dano at\xE9 o fim da partida (at\xE9 +100%)"
+    m_Localized: "A cada 5 abates: +1% de dano at\xE9 o fim da run (at\xE9 +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 955027460
@@ -425,8 +425,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416065
-    m_Localized: "O mercador aparece mais 1 vez nesta partida, e o primeiro reroll
-      em cada mercador sai de gra\xE7a"
+    m_Localized: "O mercador aparece mais 1 vez nesta run, e o primeiro reroll em
+      cada mercador sai de gra\xE7a"
     m_Metadata:
       m_Items: []
   - m_Id: 963416066
@@ -533,7 +533,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998979
-    m_Localized: "Aparece 1 ba\xFA a mais nesta partida, e o primeiro reroll em cada
+    m_Localized: "Aparece 1 ba\xFA a mais nesta run, e o primeiro reroll em cada
       ba\xFA sai de gra\xE7a"
     m_Metadata:
       m_Items: []
@@ -582,7 +582,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
-    m_Localized: "F\xFAria Ligeira"
+    m_Localized: "F\xFAria Veloz"
     m_Metadata:
       m_Items: []
   - m_Id: 980193285
@@ -598,7 +598,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 984387584
-    m_Localized: "Trov\xE3o Ligeiro"
+    m_Localized: "Trov\xE3o Veloz"
     m_Metadata:
       m_Items: []
   - m_Id: 984387585
@@ -658,7 +658,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992776197
-    m_Localized: "+{0} de Vida M\xE1xima"
+    m_Localized: "+{0} de HP M\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 992776198
@@ -710,7 +710,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
-    m_Localized: Lampejo Ligeiro
+    m_Localized: Lampejo Veloz
     m_Metadata:
       m_Items: []
   - m_Id: 1001164801
@@ -782,7 +782,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1013747712
-    m_Localized: "Saque R\xE1pido"
+    m_Localized: "Puxada R\xE1pida"
     m_Metadata:
       m_Items: []
   - m_Id: 1013747713
@@ -814,7 +814,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Saque Ligeiro
+    m_Localized: Facas Velozes
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -853,7 +853,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1089245187
     m_Localized: "Seu golpe racha o ch\xE3o: quem fica na fenda anda devagar e o
-      golpe atordoa. Voc\xEA recebe 30% menos dano e tem 50% mais vida."
+      golpe atordoa. Voc\xEA recebe 30% menos dano e tem 50% mais HP."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -861,8 +861,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245189
-    m_Localized: "Suas chamas queimam forte. O teleporte detona toda queima em volta,
-      e quem morre queimando deixa brasas orbitando voc\xEA."
+    m_Localized: "Suas chamas queimam forte. O teleporte detona todas as queimaduras
+      em volta, e quem morre queimando deixa brasas orbitando voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -888,7 +888,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: "Suas flechas acumulam Sangramento. O Shift estoura todo sangramento
+    m_Localized: "Suas flechas acumulam Sangramento. O Shift estoura todos os sangramentos
       da tela e o sangue cura voc\xEA."
     m_Metadata:
       m_Items: []
@@ -959,7 +959,7 @@ MonoBehaviour:
   - m_Id: 1168936963
     m_Localized: "Por n\xEDvel: +10% de chance de bosses droparem um Item de Atributo
       (de 10% at\xE9 50%), mais Dados de Reroll e +10% de chance de ter 1 ba\xFA
-      e 1 mercador a mais em cada partida."
+      e 1 mercador a mais em cada run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -972,7 +972,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
-    m_Localized: "Vida M\xE1xima"
+    m_Localized: "HP M\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1173131265
@@ -1010,7 +1010,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: "Comece cada partida com 1 reroll a mais por n\xEDvel (at\xE9 6)."
+    m_Localized: "Comece cada run com 1 reroll a mais por n\xEDvel (at\xE9 6)."
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1018,8 +1018,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325573
-    m_Localized: Uma vez por partida, um golpe que te mataria te traz de volta com
-      50% de HP e 2s de invulnerabilidade.
+    m_Localized: Uma vez por run, um golpe que te mataria te traz de volta com 50%
+      de HP e 2s de invulnerabilidade.
     m_Metadata:
       m_Items: []
   - m_Id: 1177325574
@@ -1054,9 +1054,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: "Passiva: quanto menos vida, mais dano, at\xE9 3x. Os golpes no
-      ch\xE3o deixam o solo queimando, e a Ultimate dispara proj\xE9teis para todos
-      os lados."
+    m_Localized: "Passiva: quanto menos vida, mais dano, at\xE9 3x. Racha o ch\xE3o
+      com a espada para deixar a horda lenta e atordoada, ou arremessa espadas que
+      ricocheteiam entre os inimigos."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1066,9 +1066,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434435
-    m_Localized: "Lan\xE7a proj\xE9teis de luz teleguiados nos inimigos pr\xF3ximos.
-      Reza para se curar em ondas r\xE1pidas, e a Ultimate Ora\xE7\xE3o amaldi\xE7oa
-      a \xE1rea em volta."
+    m_Localized: "Chicoteia os inimigos com uma cobra de fogo que deixa marcas e
+      explode todas elas, ou comanda orbes divinos que ca\xE7am a horda e ergue um
+      Santu\xE1rio que cura."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434436
@@ -1078,19 +1078,20 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1244434437
     m_Localized: "Passiva: todos os monstros dropam o dobro de loot. Atira balas
-      r\xE1pidas: um rifle que atravessa (Deadeye) ou um leque de fogo de escopeta
-      (Hellfire), e a Ultimate solta uma chuva de tiros."
+      r\xE1pidas: um rifle que atravessa (Tiro Certeiro) ou um leque de fogo de escopeta
+      (Fogo Infernal), e a Ultimate solta uma chuva de tiros."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
-    m_Localized: "Comanda um pet F\xEAnix, que volta todo dia. Dispara uma chama
-      que persegue os inimigos, e a Ultimate lan\xE7a uma bola de fogo que explode
-      e queima."
+    m_Localized: "Solta um cone de fogo que segue a mira e teleporta para fugir da
+      horda. Espalha queimaduras e as detona, ou luta ao lado de f\xEAnix que renascem
+      explodindo."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434439
-    m_Localized: "Arremessa martelos que explodem, d\xE1 um golpe de escudo que atordoa
-      quem est\xE1 em volta, e a Ultimate invoca espadas que giram em volta dele."
+    m_Localized: "Arremessa martelos que explodem. Se protege com cargas de escudo
+      e espadas girat\xF3rias, ou arremessa um escudo que ricocheteia e derruba um
+      martelo gigante do c\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434440
@@ -1099,8 +1100,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434441
-    m_Localized: "Passiva: ganha 4x de energia da Ultimate por abate. Deixa uma \xE1rea
-      que pulsa e causa dano enquanto anda, e rola com imunidade total a dano."
+    m_Localized: "Passiva: o Dan\xE7arino de L\xE2minas ganha 4x de energia da Ultimate
+      por abate. Luta com bumerangues e shurikens ou com bombas, e rola imune a dano,
+      atacando onde a cambalhota termina."
     m_Metadata:
       m_Items: []
   - m_Id: 345924411625472
@@ -1143,8 +1145,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176641
-    m_Localized: "Seus pets acertarem um inimigo: regenera {0} do HP m\xE1ximo por
-      segundo por 3s\n+{1} de HP m\xE1ximo"
+    m_Localized: "Quando seus pets acertam um inimigo, voc\xEA regenera {0} do HP
+      m\xE1ximo por segundo por 3s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 445468575043584
@@ -1349,7 +1351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781906650894336
-    m_Localized: Folhas Ligeiras
+    m_Localized: Folhas Velozes
     m_Metadata:
       m_Items: []
   - m_Id: 781906650894337
@@ -1466,7 +1468,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496424366080
     m_Localized: "A cada {0}s, puxa os inimigos pr\xF3ximos at\xE9 voc\xEA (o raio
-      cresce a cada n\xEDvel). Chefes n\xE3o s\xE3o puxados / +{1} de vida m\xE1x."
+      cresce a cada n\xEDvel). Bosses n\xE3o s\xE3o puxados\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1475,7 +1477,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496428560385
     m_Localized: "A cada 30s, vira um gigante (4x o tamanho, +50% de dano, -50% de
-      dano recebido) por {0}s / +{1} de vida m\xE1x."
+      dano recebido) por {0}s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754688
@@ -1484,7 +1486,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496432754689
     m_Localized: "A cada {0}s, um clone de fuma\xE7a seu aparece por 8s (+2s por
-      n\xEDvel) com seus ataques, cartas e Ultimate / +{1} de vida m\xE1x."
+      n\xEDvel) com seus ataques, cartas e Ultimate\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1493,8 +1495,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496441143297
     m_Localized: "Andando, voc\xEA deixa fogo no ch\xE3o que queima os inimigos com
-      {0} do seu dano por segundo. O fogo cresce e dura mais a cada n\xEDvel / +{1}
-      de vida m\xE1x."
+      {0} do seu dano por segundo. O fogo cresce e dura mais a cada n\xEDvel\n+{1}
+      de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1502,8 +1504,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697729
-    m_Localized: "Cada 5% de vida m\xE1x. acima da vida inicial d\xE1 +1% de dano
-      (at\xE9 +100%)"
+    m_Localized: "Cada 5% de HP m\xE1ximo acima do HP inicial d\xE1 +1% de dano (at\xE9
+      +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029376
@@ -1521,8 +1523,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1131936586960896
     m_Localized: "Seus proj\xE9teis e vinhas puxam os inimigos pr\xF3ximos como um
-      \xEDm\xE3 (o raio e a for\xE7a crescem a cada n\xEDvel). Chefes n\xE3o s\xE3o
-      puxados / +{1} de vida m\xE1x."
+      \xEDm\xE3 (o raio e a for\xE7a crescem a cada n\xEDvel). Bosses n\xE3o s\xE3o
+      puxados\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1530,12 +1532,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: "Solta a Ultimate de gra\xE7a a cada {0}s / +{1} de vida m\xE1x."
+    m_Localized: "Solta a Ultimate de gra\xE7a a cada {0}s\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: "Acertos da Ultimate soltam 3 estilha\xE7os com {0} do dano / +{1}
-      de vida m\xE1x."
+    m_Localized: "Acertos da Ultimate soltam 3 estilha\xE7os com {0} do dano\n+{1}
+      de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124865
@@ -1543,7 +1545,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124864
-    m_Localized: "+{0} proj\xE9til da Ultimate em leque / +{1} de vida m\xE1x."
+    m_Localized: "+{0} proj\xE9til da Ultimate em leque\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
@@ -1816,8 +1818,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: "Estoura de uma vez todo sangramento da tela. Cada inimigo sangrando
-      solta um orb de sangue que cura voc\xEA."
+    m_Localized: "Estoura de uma vez todos os sangramentos da tela. Cada inimigo
+      sangrando solta um orbe de sangue que cura voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -1870,8 +1872,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: "Teleporta na dire\xE7\xE3o da mira. Na chegada, toda queima em
-      volta detona de uma vez e o fogo se espalha."
+    m_Localized: "Teleporta na dire\xE7\xE3o da mira. Na chegada, todas as queimaduras
+      em volta detonam de uma vez e o fogo se espalha."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1924,9 +1926,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: "Vira uma coruja: 30% mais r\xE1pida e cura 10% da vida enquanto
-      voa. As vinhas continuam atacando, e a coruja solta fungos que ca\xE7am e envenenam
-      os inimigos. Aperte de novo para voltar."
+    m_Localized: "Vira uma coruja: 30% mais r\xE1pida e cura 10% do HP m\xE1ximo
+      enquanto voa. As vinhas continuam atacando, e a coruja solta fungos que ca\xE7am
+      e envenenam os inimigos. Aperte de novo para voltar."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1981,7 +1983,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093298
-    m_Localized: "Rola na dire\xE7\xE3o da mira, imune a dano e atravessando os inimigos."
+    m_Localized: "Rola na dire\xE7\xE3o da mira, imune a dano e atravessando os inimigos.
+      Onde voc\xEA para, lan\xE7a seus bumerangues."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093299
@@ -2008,7 +2011,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093304
     m_Localized: "Rola na dire\xE7\xE3o da mira, imune a dano e atravessando os inimigos,
-      soltando mini bombas dos dois lados."
+      soltando mini bombas dos dois lados e uma bomba maior onde voc\xEA para."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093305
@@ -2098,11 +2101,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586008
-    m_Localized: +{0} Raio Sagrado / Orbe
+    m_Localized: +{0} Cobra de Fogo / Orbe
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
-    m_Localized: "F\xE9 Ligeira"
+    m_Localized: "F\xE9 Veloz"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585996
@@ -2122,7 +2125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586006
-    m_Localized: +{0} de Velocidade do Raio Sagrado / Orbes
+    m_Localized: +{0} de Velocidade da Cobra de Fogo / Orbes
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
@@ -2198,11 +2201,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
-    m_Localized: Raio das Badlands
+    m_Localized: Chicote de Fogo das Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585990
-    m_Localized: "+50% de dano do Raio Sagrado\n-40% de cooldown do Raio Sagrado\n+2s
+    m_Localized: "+50% de dano da Cobra de Fogo\n-40% de cooldown da Cobra de Fogo\n+2s
       de dura\xE7\xE3o do Fogo"
     m_Metadata:
       m_Items: []
@@ -2261,7 +2264,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1532185080008704
-    m_Localized: "+1 Raio Sagrado por n\xEDvel (at\xE9 +5)."
+    m_Localized: "+1 Cobra de Fogo (B\xEAn\xE7\xE3o: +1 Orbe) por n\xEDvel (at\xE9
+      +5)."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363081601024
@@ -2270,7 +2274,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349760
     m_Localized: "O Golpe de Escudo e a Ultimate d\xE3o cargas de escudo. Cada carga
-      soma 1/4 da sua vida atual numa bolha que absorve dano."
+      soma 1/4 do seu HP atual numa bolha que absorve dano."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2334,7 +2338,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349774
     m_Localized: "Um clone solta um martelo gigante do c\xE9u onde voc\xEA mirar.
-      No autom\xE1tico, ele cai no chefe ou na maior horda. Ele puxa todos os inimigos
+      No autom\xE1tico, ele cai no boss ou na maior horda. Ele puxa todos os inimigos
       da tela para o centro e depois esmaga e atordoa."
     m_Metadata:
       m_Items: []
@@ -2558,8 +2562,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919172
-    m_Localized: "Dispara um tiro enorme que atravessa tudo em linha reta e te joga
-      para tr\xE1s."
+    m_Localized: "Sua pr\xF3xima rajada come\xE7a com um tiro enorme a mais, que
+      atravessa tudo em linha reta e te joga para tr\xE1s."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919173
@@ -2585,7 +2589,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919180
-    m_Localized: "Dispara uma rajada de balas incendi\xE1rias e te joga para tr\xE1s."
+    m_Localized: "Sua pr\xF3xima rajada come\xE7a com uma explos\xE3o a mais de balas
+      incendi\xE1rias, que te joga para tr\xE1s."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919181
@@ -2601,7 +2606,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897880
-    m_Localized: '+{0} Bala (Hellfire: +{0} leque)'
+    m_Localized: '+{0} Bala (Fogo Infernal: +{0} leque)'
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897871
@@ -2610,14 +2615,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1658523547897872
     m_Localized: "-{0} de Cooldown do Prim\xE1rio"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1658523547897867
-    m_Localized: Carga Quente
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1658523547897868
-    m_Localized: +{0} de Velocidade da Bala
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897881
@@ -2697,7 +2694,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: "+{0}s de Dura\xE7\xE3o da Pocinha de Fogo"
+    m_Localized: "+{0}s de Dura\xE7\xE3o da Po\xE7a de Fogo"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897877
@@ -2709,7 +2706,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897895
-    m_Localized: Rodada Final
+    m_Localized: "\xDAltima Bala"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897896
@@ -2759,7 +2756,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1658523547897862
     m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\n+1s
-      de dura\xE7\xE3o da Pocinha de Fogo"
+      de dura\xE7\xE3o da Po\xE7a de Fogo"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897863
@@ -2787,7 +2784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1659065359699968
-    m_Localized: "+1 Bala por n\xEDvel, at\xE9 +5 (Hellfire: +1 leque)."
+    m_Localized: "+1 Bala por n\xEDvel, at\xE9 +5 (Fogo Infernal: +1 leque)."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584229601280
@@ -2809,7 +2806,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
-    m_Localized: Estocada Executora
+    m_Localized: Estocada do Carrasco
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
@@ -2824,8 +2821,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544324
-    m_Localized: "Teleporta para tr\xE1s do inimigo mirado e golpeia. Se matar, a
-      recarga zera."
+    m_Localized: "Teleporta para tr\xE1s do inimigo mirado e golpeia. Se matar, o
+      cooldown zera."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544325
@@ -2833,7 +2830,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: "Fica invis\xEDvel e ataca sem recarga. Todo golpe \xE9 cr\xEDtico.
+    m_Localized: "Fica invis\xEDvel e ataca sem cooldown. Todo golpe \xE9 cr\xEDtico.
       Bosses e mini bosses ainda te enxergam."
     m_Metadata:
       m_Items: []
@@ -2860,7 +2857,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: "Fica invis\xEDvel e ataca sem recarga. Suas sombras golpeiam os
+    m_Localized: "Fica invis\xEDvel e ataca sem cooldown. Suas sombras golpeiam os
       inimigos por perto. Bosses e mini bosses ainda te enxergam."
     m_Metadata:
       m_Items: []
@@ -2873,7 +2870,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689091
-    m_Localized: "M\xE3os Ligeiras"
+    m_Localized: "M\xE3os Velozes"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689092
@@ -2957,7 +2954,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "Executa monstros com at\xE9 +{0} a mais de vida"
+    m_Localized: "Executa monstros com at\xE9 +{0} a mais de HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689103
@@ -3030,7 +3027,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1913054189883407
     m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nMini
-      bosses com menos de 10% de vida s\xE3o executados"
+      bosses com menos de 10% de HP s\xE3o executados"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883408
@@ -3116,7 +3113,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014914
     m_Localized: "Dispara proj\xE9teis de sangue que fazem os inimigos sangrar. Cada
-      disparo custa um pouco da sua vida \u2014 nunca abaixo de 10%."
+      disparo custa um pouco do seu HP \u2014 nunca abaixo de 10%."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3240,7 +3237,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} de custo de vida por disparo
+    m_Localized: -{0} de custo de HP por disparo
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3337,7 +3334,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719424
     m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nDisparos
-      n\xE3o custam vida abaixo de 50% de vida"
+      n\xE3o custam HP quando voc\xEA est\xE1 abaixo de 50%"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3450,7 +3447,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128706
-    m_Localized: +{0} Pilhas de Sangramento
+    m_Localized: "+{0} Stacks M\xE1ximos de Sangramento"
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323008
@@ -3458,7 +3455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} de Cura por Orb
+    m_Localized: +{0} de Cura por Orbe
     m_Metadata:
       m_Items: []
   - m_Id: 2354984270991360
@@ -3698,13 +3695,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4208662690959360
-    m_Localized: "Fortalece a arma de cada her\xF3i, por n\xEDvel: Ranger +1 flecha
-      \xB7 Mage +10% de \xE1rea da chama \xB7 Barbarian: L\xE2minas Despertas +1
-      ricochete da espada, Terremoto +5% de tamanho \xB7 Druid: Verdant +1 vinha,
-      F\xFAria Primal +5% de tamanho do urso \xB7 Rogue: Bombardeiro +1 bomba, Dan\xE7arino
-      de L\xE2minas +1 bumerangue \xB7 Cleric +1 Raio Sagrado \xB7 Paladin +1 Martelo
-      \xB7 Gunslinger +1 bala (Fogo Infernal: +1 leque) \xB7 Assassin +1 l\xE2mina
-      \xB7 Blood Mage +1 proj\xE9til de sangue."
+    m_Localized: "Fortalece a arma de cada her\xF3i, por n\xEDvel: Arqueiro +1 flecha
+      \xB7 Mago +10% de \xE1rea da chama \xB7 B\xE1rbaro: L\xE2minas Despertas +1
+      ricochete da espada, Terremoto +5% de tamanho \xB7 Druida: Gra\xE7a Verdejante
+      +1 vinha, F\xFAria Primal +5% de tamanho do urso \xB7 Ladino: Bombardeiro +1
+      bomba, Dan\xE7arino de L\xE2minas +1 bumerangue \xB7 Cl\xE9rigo +1 Cobra de
+      Fogo (B\xEAn\xE7\xE3o: +1 Orbe) \xB7 Paladino +1 Martelo \xB7 Pistoleiro +1
+      bala (Fogo Infernal: +1 leque) \xB7 Assassino +1 l\xE2mina \xB7 Mago de Sangue
+      +1 proj\xE9til de sangue."
     m_Metadata:
       m_Items: []
   references:

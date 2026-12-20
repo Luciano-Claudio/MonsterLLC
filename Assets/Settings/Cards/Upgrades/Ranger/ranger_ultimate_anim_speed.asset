@@ -14,14 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::CardDefinition
   id: ranger_ultimate_anim_speed
   kind: 1
-  title: Quick Draw
+  title: Swift Knives
   description: +{0} Ultimate Animation Speed
   icon: {fileID: -1965174527, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 3
   stat: 3
   valuePerLevel: 0.1
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Ranger
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

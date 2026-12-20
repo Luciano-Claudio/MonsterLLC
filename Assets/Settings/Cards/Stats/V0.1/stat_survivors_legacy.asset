@@ -15,14 +15,21 @@ MonoBehaviour:
   id: stat_survivors_legacy
   kind: 2
   title: Survivor's Legacy
-  description: Each boss or mini-boss you kill gives +5% Ultimate energy gain (up
+  description: Each boss or mini boss you kill gives +5% Ultimate energy gain (up
     to +50%). Killing a boss instantly fills 25% of your Ultimate
   icon: {fileID: -450143490, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 47
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

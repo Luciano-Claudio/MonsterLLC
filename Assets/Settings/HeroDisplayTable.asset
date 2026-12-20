@@ -21,8 +21,9 @@ MonoBehaviour:
   - heroKey: Barbarian
     baseHp: 600
     baseDamage: 40
-    story: 'Passive: deals up to 3x damage the lower health drops. Ground slams burn
-      the floor over time, and the Ultimate fires projectiles in every direction.'
+    story: 'Passive: the lower the health, the more damage, up to 3x. Splits the
+      ground with the sword to slow and stun the horde, or throws swords that ricochet
+      between enemies.'
   - heroKey: BloodMage
     baseHp: 260
     baseDamage: 40
@@ -31,8 +32,8 @@ MonoBehaviour:
   - heroKey: Cleric
     baseHp: 320
     baseDamage: 40
-    story: Fires homing bolts of light at nearby enemies. Prays to heal in quick
-      waves, and the Prayer Ultimate curses the surrounding area.
+    story: Whips enemies with a fire snake that marks them and makes the marks explode,
+      or commands divine orbs that hunt the horde and raises a Sanctuary that heals.
   - heroKey: Druid
     baseHp: 360
     baseDamage: 40
@@ -47,13 +48,14 @@ MonoBehaviour:
   - heroKey: Mage
     baseHp: 240
     baseDamage: 40
-    story: Commands a Phoenix pet, resummoned every day. Fires a tracking flame attack,
-      and the Ultimate hurls an explosive, burning fireball.
+    story: Breathes a cone of fire that follows the aim and teleports to escape the
+      horde. Spreads burns and detonates them, or fights alongside phoenixes that
+      are reborn in explosions.
   - heroKey: Paladin
     baseHp: 500
     baseDamage: 40
-    story: Throws exploding hammers, bashes with the shield to stun everyone around,
-      and the Ultimate summons orbiting swords.
+    story: Throws exploding hammers. Protects with shield charges and orbiting swords,
+      or throws a ricocheting shield and drops a giant hammer from the sky.
   - heroKey: Ranger
     baseHp: 300
     baseDamage: 30
@@ -62,5 +64,6 @@ MonoBehaviour:
   - heroKey: Rogue
     baseHp: 280
     baseDamage: 40
-    story: 'Passive: gains 4x Ultimate energy per kill. Leaves a damaging pulse area
-      while free to move, and rolls with full damage immunity.'
+    story: 'Passive: the Blade Dancer gains 4x Ultimate energy per kill. Fights with
+      boomerangs and shurikens or with bombs, and rolls immune to damage, attacking
+      where the roll ends.'

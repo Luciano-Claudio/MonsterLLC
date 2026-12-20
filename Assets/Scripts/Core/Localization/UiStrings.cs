@@ -46,7 +46,7 @@ public static class UiStrings
     public static readonly LocString SummaryTimeLabel = new("ui.summary.time_label", "Time");
     public static readonly LocString SummaryGold = new("ui.summary.gold", "Gold earned");
     public static readonly LocString SummaryKills = new("ui.summary.kills", "Monsters killed");
-    public static readonly LocString SummaryMiniBosses = new("ui.summary.mini_bosses", "Mini-bosses killed");
+    public static readonly LocString SummaryMiniBosses = new("ui.summary.mini_bosses", "Mini bosses killed");
     public static readonly LocString SummaryBossesKilled = new("ui.summary.bosses_killed", "Bosses killed");
     public static readonly LocString SummaryTotalDamage = new("ui.summary.total_damage", "Total damage");
     public static readonly LocString SummaryDps = new("ui.summary.dps", "Damage per second");
@@ -63,7 +63,7 @@ public static class UiStrings
     public static readonly LocString SummaryFinalHealth = new("ui.summary.final_health", "Final max health");
     public static readonly LocString SummaryEscapes = new("ui.summary.escapes", "Escaped death");
     public static readonly LocString SummaryChests = new("ui.summary.chests", "Chests opened");
-    public static readonly LocString SummaryVendors = new("ui.summary.vendors", "Vendors visited");
+    public static readonly LocString SummaryVendors = new("ui.summary.vendors", "Merchants visited");
     public static readonly LocString SummaryRerolls = new("ui.summary.rerolls", "Rerolls used");
     public static readonly LocString SummaryCardsPicked = new("ui.summary.cards_picked", "Cards picked");
     public static readonly LocString SummaryItems = new("ui.summary.items", "Items");
@@ -78,7 +78,7 @@ public static class UiStrings
     public static readonly LocString SummaryBase = new("ui.summary.base", "Base");
     public static readonly LocString SummaryRegen = new("ui.summary.regen", "Regeneration");
     public static readonly LocString SummaryPickup = new("ui.summary.pickup", "Meat");
-    public static readonly LocString SummaryBlink = new("ui.summary.blink", "Blink");
+    public static readonly LocString SummaryBlink = new("ui.summary.blink", "Invulnerable after a hit");
     // Botão da habilidade no resumo final: "Salto (Ultimate)" (2026-12-11).
     public static readonly LocString SummarySlotPrimary = new("ui.summary.slot.primary", "Primary");
     public static readonly LocString SummarySlotSurvival = new("ui.summary.slot.survival", "Survival");
@@ -122,7 +122,7 @@ public static class UiStrings
     public static readonly LocString KindUpgrade = new("txt.upgrade", "Upgrade");
 
     // HUD
-    public static readonly LocString XpLevel = new("ui.xp.level", "LVL: {0}");
+    public static readonly LocString XpLevel = new("ui.xp.level", "LV: {0}");
     public static readonly LocString XpMax = new("ui.xp.max", "MAX");
     public static readonly LocString ToggleOn = new("ui.toggle.on", "On");
     public static readonly LocString ToggleOff = new("ui.toggle.off", "Off");

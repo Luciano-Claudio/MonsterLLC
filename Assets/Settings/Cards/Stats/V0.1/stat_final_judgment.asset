@@ -15,13 +15,20 @@ MonoBehaviour:
   id: stat_final_judgment
   kind: 2
   title: Final Judgment
-  description: Your Ultimate deals +30% damage to bosses and mini-bosses
+  description: Your Ultimate deals +30% damage to bosses and mini bosses
   icon: {fileID: 323578777, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 68
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

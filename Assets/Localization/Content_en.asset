@@ -449,7 +449,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027461
-    m_Localized: Your Ultimate deals +30% damage to bosses and mini-bosses
+    m_Localized: Your Ultimate deals +30% damage to bosses and mini bosses
     m_Metadata:
       m_Items: []
   - m_Id: 955027462
@@ -572,7 +572,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: Each boss or mini-boss you kill gives +5% Ultimate energy gain (up
+    m_Localized: Each boss or mini boss you kill gives +5% Ultimate energy gain (up
       to +50%). Killing a boss instantly fills 25% of your Ultimate
     m_Metadata:
       m_Items: []
@@ -598,7 +598,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998981
-    m_Localized: Each boss or mini-boss you kill gives +5% damage against bosses
+    m_Localized: Each boss or mini boss you kill gives +5% damage against bosses
       (up to +100%). Every boss that appears is marked for 10s and takes +25% damage
       from everything
     m_Metadata:
@@ -714,7 +714,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 992776197
-    m_Localized: +{0} Max Health
+    m_Localized: +{0} Max HP
     m_Metadata:
       m_Items: []
   - m_Id: 992776198
@@ -870,7 +870,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Quick Draw
+    m_Localized: Swift Knives
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -909,7 +909,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1089245187
     m_Localized: 'Your swing splits the ground: enemies in the crack are slowed and
-      the hit stuns them. You take 30% less damage and have 50% more life.'
+      the hit stuns them. You take 30% less damage and have 50% more HP.'
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -1026,7 +1026,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
-    m_Localized: Max Health
+    m_Localized: Max HP
     m_Metadata:
       m_Items: []
   - m_Id: 1173131265
@@ -1106,8 +1106,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: 'Passive: deals up to 3x damage the lower health drops. Ground slams
-      burn the floor over time, and the Ultimate fires projectiles in every direction.'
+    m_Localized: 'Passive: the lower the health, the more damage, up to 3x. Splits
+      the ground with the sword to slow and stun the horde, or throws swords that
+      ricochet between enemies.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1116,8 +1117,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434435
-    m_Localized: Fires homing bolts of light at nearby enemies. Prays to heal in
-      quick waves, and the Prayer Ultimate curses the surrounding area.
+    m_Localized: Whips enemies with a fire snake that marks them and makes the marks
+      explode, or commands divine orbs that hunt the horde and raises a Sanctuary
+      that heals.
     m_Metadata:
       m_Items: []
   - m_Id: 1244434436
@@ -1132,13 +1134,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
-    m_Localized: Commands a Phoenix pet, resummoned every day. Fires a tracking flame
-      attack, and the Ultimate hurls an explosive, burning fireball.
+    m_Localized: Breathes a cone of fire that follows the aim and teleports to escape
+      the horde. Spreads burns and detonates them, or fights alongside phoenixes
+      that are reborn in explosions.
     m_Metadata:
       m_Items: []
   - m_Id: 1244434439
-    m_Localized: Throws exploding hammers, bashes with the shield to stun everyone
-      around, and the Ultimate summons orbiting swords.
+    m_Localized: Throws exploding hammers. Protects with shield charges and orbiting
+      swords, or throws a ricocheting shield and drops a giant hammer from the sky.
     m_Metadata:
       m_Items: []
   - m_Id: 1244434440
@@ -1147,8 +1150,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434441
-    m_Localized: 'Passive: gains 4x Ultimate energy per kill. Leaves a damaging pulse
-      area while free to move, and rolls with full damage immunity.'
+    m_Localized: 'Passive: the Blade Dancer gains 4x Ultimate energy per kill. Fights
+      with boomerangs and shurikens or with bombs, and rolls immune to damage, attacking
+      where the roll ends.'
     m_Metadata:
       m_Items: []
   - m_Id: 345924411625472
@@ -1176,8 +1180,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176641
-    m_Localized: 'Your pets hitting an enemy: regenerate {0} of your max HP per second
-      for 3s
+    m_Localized: 'When your pets hit an enemy, regenerate {0} of your max HP per
+      second for 3s
 
       +{1} max HP'
     m_Metadata:
@@ -1543,8 +1547,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496424366080
-    m_Localized: Every {0}s, pull nearby enemies to you (the radius grows each level).
-      Bosses are not pulled / +{1} max HP
+    m_Localized: 'Every {0}s, pull nearby enemies to you (the radius grows each level).
+      Bosses are not pulled
+
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1552,8 +1558,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560385
-    m_Localized: Every 30s, become a giant (4x size, +50% damage, -50% damage taken)
-      for {0}s / +{1} max HP
+    m_Localized: 'Every 30s, become a giant (4x size, +50% damage, -50% damage taken)
+      for {0}s
+
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754688
@@ -1561,8 +1569,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754689
-    m_Localized: Every {0}s, a smoke clone of you appears for 8s (+2s per level)
-      with your attacks, cards and Ultimate / +{1} max HP
+    m_Localized: 'Every {0}s, a smoke clone of you appears for 8s (+2s per level)
+      with your attacks, cards and Ultimate
+
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1570,9 +1580,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143297
-    m_Localized: Walking leaves fire on the ground that burns enemies for {0} of
-      your damage per second. The fire grows and lasts longer each level / +{1} max
-      HP
+    m_Localized: 'Walking leaves fire on the ground that burns enemies for {0} of
+      your damage per second. The fire grows and lasts longer each level
+
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1597,9 +1609,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: Your projectiles and vines pull nearby enemies toward them like
-      a magnet (radius and strength grow each level). Bosses are not pulled / +{1}
-      max HP
+    m_Localized: 'Your projectiles and vines pull nearby enemies toward them like
+      a magnet (radius and strength grow each level). Bosses are not pulled
+
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1607,7 +1621,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: Casts your Ultimate for free every {0}s / +{1} max HP
+    m_Localized: 'Casts your Ultimate for free every {0}s
+
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
@@ -1615,7 +1631,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124864
-    m_Localized: +{0} Ultimate projectile in a fan / +{1} max HP
+    m_Localized: '+{0} Ultimate projectile in a fan
+
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124865
@@ -1623,8 +1641,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: Ultimate hits burst into 3 shards with {0} of the damage / +{1}
-      max HP
+    m_Localized: 'Ultimate hits burst into 3 shards with {0} of the damage
+
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1181420440293376
@@ -1807,14 +1827,6 @@ MonoBehaviour:
     m_Localized: +{0} Shuriken Damage
     m_Metadata:
       m_Items: []
-  - m_Id: 1187222861418518
-    m_Localized: Endless Pulse
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1187222861418519
-    m_Localized: +{0} Pulse Duration
-    m_Metadata:
-      m_Items: []
   - m_Id: 1187222861418520
     m_Localized: Swift Roll
     m_Metadata:
@@ -1937,7 +1949,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: 'Turns into an owl: 30% faster and heals 10% of your health while
+    m_Localized: 'Turns into an owl: 30% faster and heals 10% of your max HP while
       flying. Your vines keep attacking, and the owl drops fungi that hunt enemies
       and poison them. Press again to turn back.'
     m_Metadata:
@@ -2073,6 +2085,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093298
     m_Localized: Rolls toward your aim, immune to damage and passing through enemies.
+      Where you stop, throws your boomerangs.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093299
@@ -2099,7 +2112,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093304
     m_Localized: Rolls toward your aim, immune to damage and passing through enemies,
-      dropping small bombs on both sides.
+      dropping small bombs on both sides and a bigger one where you stop.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093305
@@ -2131,7 +2144,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950595
-    m_Localized: Pray
+    m_Localized: Prayer
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950596
@@ -2154,7 +2167,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950600
     m_Localized: Your staff whips a fire snake that jumps between enemies and marks
-      them. Pray and your Ultimate make the marks explode.
+      them. Your Prayer and your Ultimate make the marks explode.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2201,9 +2214,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: '-40% Pray cooldown
+    m_Localized: '-40% Prayer cooldown
 
-      +30% Pray speed'
+      +30% Prayer speed'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2217,26 +2230,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
-    m_Localized: Badlands Bolt
+    m_Localized: Badlands Fire Whip
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585990
-    m_Localized: '+50% Holy Bolt damage
+    m_Localized: '+50% Fire Snake damage
 
-      -40% Holy Bolt cooldown
+      -40% Fire Snake cooldown
 
       +2s
       Fire duration'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
-    m_Localized: Badlands Pray
+    m_Localized: Badlands Prayer
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585992
-    m_Localized: '-40% Pray cooldown
+    m_Localized: '-40% Prayer cooldown
 
-      +30% Pray speed'
+      +30% Prayer speed'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2297,7 +2310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586006
-    m_Localized: +{0} Holy Bolt / Orb Speed
+    m_Localized: +{0} Fire Snake / Orb Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586007
@@ -2305,7 +2318,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586008
-    m_Localized: +{0} Holy Bolt / Orb
+    m_Localized: +{0} Fire Snake / Orb
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586009
@@ -2325,11 +2338,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586013
-    m_Localized: Quick Pray
+    m_Localized: Quick Prayer
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} Pray Speed
+    m_Localized: +{0} Prayer Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -2337,7 +2350,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586016
-    m_Localized: -{0} Pray Cooldown
+    m_Localized: -{0} Prayer Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586017
@@ -2361,7 +2374,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1532185080008704
-    m_Localized: +1 Holy Bolt per level (up to +5).
+    m_Localized: '+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363081601024
@@ -2658,8 +2671,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919172
-    m_Localized: Fires one huge shot that pierces everything in a line and knocks
-      you back.
+    m_Localized: Adds one huge shot to the start of your next volley. It pierces
+      everything in a line and knocks you back.
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919173
@@ -2694,7 +2707,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919180
-    m_Localized: Fires a burst of burning pellets and knocks you back.
+    m_Localized: Adds a blast of burning pellets to the start of your next volley.
+      It knocks you back.
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919181
@@ -2769,14 +2783,6 @@ MonoBehaviour:
     m_Localized: '+50% Ultimate damage
 
       -40% Ultimate energy cost'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1658523547897867
-    m_Localized: Hot Load
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1658523547897868
-    m_Localized: +{0} Bullet Speed
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897869
@@ -2917,7 +2923,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
-    m_Localized: Executing Thrust
+    m_Localized: Executioner's Thrust
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
@@ -3025,7 +3031,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: Executes monsters under +{0} more health
+    m_Localized: Executes monsters under +{0} more HP
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3150,7 +3156,7 @@ MonoBehaviour:
       -40% Primary cooldown
 
       Mini bosses
-      under 10% health are executed'
+      under 10% HP are executed'
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883408
@@ -3235,7 +3241,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014914
     m_Localized: "Fires blood bolts that make enemies bleed. Each shot costs a little
-      of your life \u2014 never below 10%."
+      of your HP \u2014 never below 10%."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3301,7 +3307,7 @@ MonoBehaviour:
       -40% Primary cooldown
 
       Shots cost
-      no life below 50% health'
+      no HP while you are below 50%'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3414,7 +3420,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} life cost per shot
+    m_Localized: -{0} HP cost per shot
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913740
@@ -3845,9 +3851,9 @@ MonoBehaviour:
     m_Localized: "Strengthens every hero's weapon, per level: Ranger +1 arrow \xB7
       Mage +10% flame area \xB7 Barbarian: Awakened Blades +1 sword ricochet, Earthquake
       +5% size \xB7 Druid: Verdant Grace +1 vine, Primal Fury +5% bear size \xB7
-      Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang \xB7 Cleric +1 Holy Bolt
-      \xB7 Paladin +1 Hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin
-      +1 blade \xB7 Blood Mage +1 blood bolt."
+      Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang \xB7 Cleric +1 Fire Snake
+      (Benediction: +1 Orb) \xB7 Paladin +1 Hammer \xB7 Gunslinger +1 bullet (Hellfire:
+      +1 fan) \xB7 Assassin +1 blade \xB7 Blood Mage +1 blood bolt."
     m_Metadata:
       m_Items: []
   references:
