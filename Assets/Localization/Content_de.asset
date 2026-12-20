@@ -1,0 +1,3706 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Content_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: f471eeb629d21264793da77ba9c8341b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 892112896
+    m_Localized: Herz des Leidens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695808
+    m_Localized: "Alle 8 Ticks von Blutung, Verbrennung oder Gift, \xFCber alle Gegner
+      zusammengez\xE4hlt, explodiert der Gegner, der den 8. Tick abbekommt, und f\xFCgt
+      allen um sich herum {0} deines Prim\xE4rangriffsschadens zu\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695809
+    m_Localized: Aschesanduhr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695810
+    m_Localized: "Blutung, Verbrennung und Gift halten {0} l\xE4nger an\n+{1} max.
+      HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695811
+    m_Localized: "Schmelztiegel der F\xE4ule"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695812
+    m_Localized: 'Blutung, Verbrennung und Gift stacken auf demselben Gegner, aber
+      jeder Stack macht nur 50% Schaden: 2 Stacks auf Level 1, +1 Stack pro Level
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890112
+    m_Localized: Gluthalo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890113
+    m_Localized: "Flammen kreisen um dich und setzen Gegner, die sie ber\xFChren,
+      in Brand: {0} deines Schadens pro Sekunde\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890114
+    m_Localized: Kolossherz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890115
+    m_Localized: "Dein Held wird {0} gr\xF6\xDFer, ebenso die Fl\xE4che all deiner
+      Angriffe\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890116
+    m_Localized: Blutroter Pakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890117
+    m_Localized: 'Wenn du einen Gegner triffst, regenerierst du 3 s lang {0} deiner
+      max. HP pro Sekunde
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890118
+    m_Localized: Verfluchtes Diadem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890119
+    m_Localized: 'Ticks von Blutung, Verbrennung und Gift erhalten {0} Krit-Chance
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890120
+    m_Localized: "Linse des Scharfsch\xFCtzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890121
+    m_Localized: "+{0} Krit-Chance f\xFCr alle direkten Angriffe (Prim\xE4r, Shift
+      und Ulti)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890122
+    m_Localized: Echozahn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890123
+    m_Localized: "Jeder 4. Treffer des Prim\xE4rangriffs wiederholt {0} seines Schadens
+      am selben Gegner\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084416
+    m_Localized: Ewiges Herz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084417
+    m_Localized: 'Du regenerierst {0} deiner max. HP pro Sekunde
+
+      +{1} max.
+      HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278720
+    m_Localized: Mal des Henkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278721
+    m_Localized: 'Direkte Angriffe machen +{0} Schaden an Gegnern unter 30% HP
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278722
+    m_Localized: Frostamulett
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278723
+    m_Localized: "Treffer und Schaden \xFCber Zeit (DoTs, Fl\xE4chen, Explosionen)
+      frieren Gegner mit {0} Chance 1 s lang ein (Bosse: 0.5 s)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278724
+    m_Localized: Goldene Hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278725
+    m_Localized: '+{0} Reichweite beim Goldsammeln und erhaltenes Gold
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473024
+    m_Localized: "Grabesr\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473025
+    m_Localized: "+{0} Schadensreduktion pro Gegner in deiner N\xE4he (bis zu 10
+      Gegner)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473026
+    m_Localized: Gravitationskern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473027
+    m_Localized: "Deine Projektile sind {0} gr\xF6\xDFer und treffen dadurch leichter\n+{1}
+      max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473028
+    m_Localized: Letzte Glut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473029
+    m_Localized: "Einmal alle 2 Minuten \xFCberlebst du einen t\xF6dlichen Treffer
+      mit {0} deiner max. HP und bist 2 s lang unverwundbar\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473030
+    m_Localized: Siegel des Heilers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473031
+    m_Localized: '+{0} auf erhaltene Heilung und Schilde
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667328
+    m_Localized: Seuchenbote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667329
+    m_Localized: "Wenn ein Gegner mit Blutung, Verbrennung oder Gift stirbt, springt
+      der Effekt mit {0} Chance auf bis zu 2 Gegner in der N\xE4he \xFCber\n+{1}
+      max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667330
+    m_Localized: "Auge des J\xE4gers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667331
+    m_Localized: "Deine Projektile verfolgen den n\xE4chsten Gegner (+1 Suchreichweite
+      pro Level). Nach einem Kill verfolgen sie den n\xE4chsten\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667332
+    m_Localized: Urzeitliches Band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667333
+    m_Localized: "Dein Begleiter (Ph\xF6nix oder B\xE4r) erh\xE4lt +{0} Schaden,
+      +5% Angriffstempo und +5% Gr\xF6\xDFe\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861632
+    m_Localized: Klingenkrone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861633
+    m_Localized: 'Kritische Treffer machen +{0} Schaden
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861634
+    m_Localized: Festmahl des Sensenmanns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861635
+    m_Localized: "Wenn du einen Gegner t\xF6test, heilst du dich sofort um {0} deiner
+      max. HP (h\xF6chstens einmal pro Sekunde)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861636
+    m_Localized: "Zerbrochenes Gl\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861637
+    m_Localized: "Kritische Treffer haben {0} Chance, den Gegner noch einmal f\xFCr
+      50% des kritischen Schadens zu treffen\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861638
+    m_Localized: Zersplittertes Prisma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861639
+    m_Localized: 'Treffende Projektile haben {0} Chance, sich in 2 seitliche Splitter
+      mit je 40% des Schadens zu teilen
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055936
+    m_Localized: Seelenofen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055937
+    m_Localized: 'Kills geben {0} mehr Ulti-Energie
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055938
+    m_Localized: Fluch des Herrschers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055939
+    m_Localized: "Treffer des Prim\xE4rangriffs machen Bonusschaden in H\xF6he von
+      {0} der max. HP des Gegners (super gegen Bosse)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055940
+    m_Localized: Sturmstiefel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055941
+    m_Localized: '+{0} Lauftempo
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250240
+    m_Localized: "Dornenr\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250241
+    m_Localized: "Wenn dich ein Gegner trifft, verschie\xDFt du Dornen im Kreis (4
+      auf Level 1, +2 pro Level). Jeder macht Schaden in H\xF6he von {0} deiner max.
+      HP\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250242
+    m_Localized: Kelch der Quelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250243
+    m_Localized: 'Shift heilt dich um {0} deiner max. HP (einmal alle 10 s)
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250244
+    m_Localized: Amulett des Windbrechers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250245
+    m_Localized: 'Deine Projektile fliegen {0} schneller und {0} weiter
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250246
+    m_Localized: Verdorrtes Auge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250247
+    m_Localized: 'Direkte Angriffe machen +{0} Schaden an Gegnern mit Blutung, Verbrennung
+      oder Gift
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942444544
+    m_Localized: Adrenalinschub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638848
+    m_Localized: "Wenn deine HP unter 25% fallen, l\xF6st du eine Schockwelle aus,
+      die Gegner in der N\xE4he wegst\xF6\xDFt und 1.5 s lang bet\xE4ubt, und erh\xE4ltst
+      4 s lang +40% Lauftempo (20 s Cooldown)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638849
+    m_Localized: Ernte des Leidens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638850
+    m_Localized: Alle 20 Ticks von Blutung, Verbrennung oder Gift, die du verursachst,
+      geben +2% Ulti-Energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638851
+    m_Localized: Blutrausch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638852
+    m_Localized: "Wenn du mit weniger als 40% HP einen Gegner t\xF6test, erh\xE4ltst
+      du 4 s lang +25% Schaden und +25% Lauftempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638853
+    m_Localized: Sammlerinstinkt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638854
+    m_Localized: "Verdoppelt die Reichweite deines XP-Magneten. Mit Magnetische Anziehung
+      auf Level 10 fliegt der gesamte Loot der Map (XP-Kristalle und Goldm\xFCnzen)
+      aus jeder Entfernung zu dir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638855
+    m_Localized: Kritisches Fieber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638856
+    m_Localized: Jeder kritische Treffer gibt 4 s lang +2% Schaden und +2% Lauftempo.
+      Bis zu 10-mal stapelbar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833152
+    m_Localized: Massenbrecher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833153
+    m_Localized: "Wenn ein Prim\xE4rangriff 3 oder mehr Gegner trifft, macht der
+      n\xE4chste +40% Schaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833154
+    m_Localized: "Gef\xE4hrlicher Handel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833155
+    m_Localized: "Du erh\xE4ltst +30% XP, erleidest aber +15% Schaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833156
+    m_Localized: Echo des Todes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833157
+    m_Localized: "Gegner, die an Blutung, Verbrennung oder Gift sterben, explodieren
+      und f\xFCgen allen um sich herum 50% deines Prim\xE4rangriffsschadens zu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027456
+    m_Localized: "Elementare \xDCberlegenheit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027457
+    m_Localized: "Dein Prim\xE4rangriff macht +25% Schaden an Gegnern mit Blutung,
+      Verbrennung oder Gift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027458
+    m_Localized: Endloser Hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027459
+    m_Localized: "Alle 5 Kills: +1% Schaden f\xFCr den Rest des Runs (bis zu +100%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027460
+    m_Localized: "J\xFCngstes Gericht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027461
+    m_Localized: Deine Ulti macht +30% Schaden an Bossen und Minibossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027462
+    m_Localized: Letztes Gefecht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027463
+    m_Localized: 'Unter 30% HP: +20% Schadensreduktion und +20% Schaden'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221760
+    m_Localized: Goldener Schwung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221761
+    m_Localized: "Loot einsammeln gibt 2 s lang +20% Lauftempo. Alle 50 eingesammelten
+      Drops markiert ein goldener Impuls bis zu 10 Gegner in der N\xE4he: Markierte
+      Gegner lassen immer eine Goldm\xFCnze fallen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221762
+    m_Localized: Gierige Seele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221763
+    m_Localized: 'Alle 25 Kills: permanentes Bonusgold'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416064
+    m_Localized: "Fl\xFCstern des H\xE4ndlers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416065
+    m_Localized: "Der H\xE4ndler taucht in diesem Run 1-mal \xF6fter auf, und dein
+      erster Reroll bei jedem H\xE4ndler ist gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416066
+    m_Localized: Wandelnde Festung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416067
+    m_Localized: "Wenn du 1.5 s ohne Pause l\xE4ufst, erleidest du 15% weniger Schaden,
+      solange du weiterl\xE4ufst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416068
+    m_Localized: Overkill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416069
+    m_Localized: "Wenn ein direkter Treffer einen Gegner t\xF6tet, treffen 50% des
+      \xFCbersch\xFCssigen Schadens den n\xE4chsten Gegner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610368
+    m_Localized: "Fokus des J\xE4gers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610369
+    m_Localized: "Jeder weitere Treffer des Prim\xE4rangriffs in Folge am selben
+      Gegner macht +5% Schaden (bis zu +50%). Ein Zielwechsel setzt den Bonus zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610370
+    m_Localized: "Unerm\xFCdliches Zaubern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610371
+    m_Localized: "Jeder Treffer des Prim\xE4rangriffs verk\xFCrzt den Shift-Cooldown
+      um 0.25 s (bis zu 1.5 s pro Sekunde)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610372
+    m_Localized: Unaufhaltsamer Schwung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610373
+    m_Localized: "Wenn du 2 s ohne Pause l\xE4ufst, macht dein n\xE4chster Prim\xE4rangriff
+      +50% Schaden mit +30% Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610374
+    m_Localized: "Schicksal des Querschl\xE4gers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610375
+    m_Localized: "Deine Projektile prallen einmal zu einem weiteren Gegner in der
+      N\xE4he ab und machen dort 60% Schaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804672
+    m_Localized: Narben der Schlacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804673
+    m_Localized: 'Jedes Mal, wenn dich ein Gegner trifft: 4 s lang +3% Schadensreduktion.
+      Bis zu 5-mal stapelbar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804674
+    m_Localized: Schildbatterie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804675
+    m_Localized: "Wenn deine Blase zerbricht, erh\xE4ltst du 20% Ulti-Energie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804676
+    m_Localized: Seelenband
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804677
+    m_Localized: "Shift gibt 10% Ulti-Energie und l\xE4sst Blitze auf bis zu 8 Gegner
+      in der N\xE4he einschlagen (Bosse zuerst), die sie kurz bet\xE4uben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804678
+    m_Localized: "Verm\xE4chtnis des \xDCberlebenden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804679
+    m_Localized: "Jeder get\xF6tete Boss oder Miniboss gibt +5% Ulti-Energiegewinn
+      (bis zu +50%). Ein get\xF6teter Boss f\xFCllt sofort 25% deiner Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998976
+    m_Localized: Tribut des Titanen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998977
+    m_Localized: "Alle 25 Kills: +1% max. HP und +1% Gr\xF6\xDFe (bis zu +50%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998978
+    m_Localized: "Schatzgesp\xFCr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998979
+    m_Localized: In diesem Run erscheint 1 Truhe mehr, und dein erster Reroll an
+      jeder Truhe ist gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998980
+    m_Localized: "Troph\xE4enj\xE4ger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998981
+    m_Localized: "Jeder get\xF6tete Boss oder Miniboss gibt +5% Schaden gegen Bosse
+      (bis zu +100%). Jeder Boss, der auftaucht, ist 10 s lang markiert und erleidet
+      +25% Schaden aus allen Quellen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998982
+    m_Localized: Ungebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998983
+    m_Localized: "T\xF6te 15 Gegner in Folge, ohne Schaden zu erleiden, und erhalte
+      8 s lang einen Schild in H\xF6he von 20% deiner max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998984
+    m_Localized: Festmahl des Kriegers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998985
+    m_Localized: "Einen Boss zu t\xF6ten heilt 25% deiner max. HP und gibt dir 10
+      s lang einen Schild in H\xF6he von 15% deiner max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193280
+    m_Localized: Breiter Riss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193281
+    m_Localized: "+{0} Bodenriss-Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193282
+    m_Localized: "Unerm\xFCdliche Hiebe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193283
+    m_Localized: -{0} Hieb-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193284
+    m_Localized: Schnelle Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193285
+    m_Localized: +{0} Tempo und Dauer der Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193286
+    m_Localized: Zweiter Atem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193287
+    m_Localized: -{0} Raserei-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387584
+    m_Localized: Schneller Donner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387585
+    m_Localized: +{0} Animationstempo der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581888
+    m_Localized: Riesenklingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581889
+    m_Localized: "+{0} Gr\xF6\xDFe der Donnerklinge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581890
+    m_Localized: Aufgestaute Wut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581891
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581892
+    m_Localized: Donnersturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581893
+    m_Localized: +{0} Donnerklinge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581894
+    m_Localized: Magnetische Anziehung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581895
+    m_Localized: +{0} Reichweite des XP-Magneten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776192
+    m_Localized: "Gro\xDFe Schritte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776193
+    m_Localized: +{0} Lauftempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776194
+    m_Localized: Rohe Kraft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776195
+    m_Localized: +{0} Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776196
+    m_Localized: Eiserne Konstitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776197
+    m_Localized: +{0} max. HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776198
+    m_Localized: "Ph\xF6nixwut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776199
+    m_Localized: "+{0} Angriffstempo des Ph\xF6nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970496
+    m_Localized: "Ph\xF6nixhast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970497
+    m_Localized: "-{0} Angriffs-Cooldown des Ph\xF6nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970498
+    m_Localized: "Gro\xDFer Ph\xF6nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970499
+    m_Localized: "+{0} Gr\xF6\xDFe des Ph\xF6nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970500
+    m_Localized: Lauffeuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970501
+    m_Localized: "+{0} Flammengr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970502
+    m_Localized: Neu entfacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970503
+    m_Localized: -{0} Flammen-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970504
+    m_Localized: Anhaltende Flammen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970505
+    m_Localized: "+{0} Flammenzyklus. Level 10: endlos, solange du gedr\xFCckt h\xE4ltst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164800
+    m_Localized: Schneller Teleport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164801
+    m_Localized: +{0} Teleport-Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164802
+    m_Localized: Meister des Teleports
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164803
+    m_Localized: -{0} Teleport-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359104
+    m_Localized: Schnelles Wirken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359105
+    m_Localized: +{0} Zaubertempo der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359106
+    m_Localized: "Gro\xDFer Feuerball"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359107
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe des Feuerballs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359108
+    m_Localized: Arkane Geduld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359109
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359110
+    m_Localized: "B\xE4renwut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359111
+    m_Localized: "+{0} Angriffstempo des B\xE4ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553408
+    m_Localized: Rudelinstinkt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553409
+    m_Localized: "-{0} Angriffs-Cooldown des B\xE4ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553410
+    m_Localized: "Schreckensb\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553411
+    m_Localized: "+{0} Gr\xF6\xDFe des B\xE4ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553412
+    m_Localized: Schwere Pfeile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553413
+    m_Localized: "+{0} Pfeilgr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747712
+    m_Localized: Schnellschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747713
+    m_Localized: -{0} Schuss-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747714
+    m_Localized: Mehrfachschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747715
+    m_Localized: +{0} Pfeil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942016
+    m_Localized: Schneller Pfiff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942017
+    m_Localized: +{0} Pfeiftempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942018
+    m_Localized: "Hast des J\xE4gers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942019
+    m_Localized: -{0} Shift-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942020
+    m_Localized: Schnelle Messer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942021
+    m_Localized: +{0} Animationstempo der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942022
+    m_Localized: Breite Messer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942023
+    m_Localized: "+{0} Messergr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136320
+    m_Localized: "Geduld des J\xE4gers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136321
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245184
+    m_Localized: Erwachte Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245185
+    m_Localized: "Du wirfst dein Schwert auf die Gegner: Es verfehlt nie, prallt
+      zwischen ihnen hin und her und verschwindet nach dem letzten Treffer. Deine
+      schwebenden Schwerter z\xE4hlen als Begleiter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245186
+    m_Localized: Erdbeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245187
+    m_Localized: "Dein Hieb spaltet den Boden: Gegner im Riss werden verlangsamt
+      und der Treffer bet\xE4ubt sie. Du erleidest 30% weniger Schaden und hast 50%
+      mehr HP."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245188
+    m_Localized: Feuersbrunst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245189
+    m_Localized: "Deine Flammen brennen stark. Der Teleport l\xE4sst alle Verbrennungen
+      um dich herum explodieren, und Gegner, die brennend sterben, hinterlassen Glut,
+      die um dich kreist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439488
+    m_Localized: "Ph\xF6nixpakt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439489
+    m_Localized: "Deine Ph\xF6nixe machen den Gro\xDFteil deines Schadens. Der Teleport
+      l\xE4sst sie in Explosionen wiedergeboren werden, und deine Ulti ruft einen
+      ganzen Schwarm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439490
+    m_Localized: Bestienmeister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439491
+    m_Localized: "Dein Pfeil markiert die Beute und dein B\xE4r jagt sie. Pfeife,
+      damit der B\xE4r Gegner provoziert, oder ruf das Rudel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439492
+    m_Localized: Blutroter Pfeil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439493
+    m_Localized: "Deine Pfeile stacken Blutung. Shift l\xE4sst alle Blutungen auf
+      dem Bildschirm explodieren und das Blut heilt dich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354048
+    m_Localized: "R\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354049
+    m_Localized: Verringert erlittenen Schaden um 2% pro Level (bis zu 10%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548352
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548353
+    m_Localized: "Verringert den Cooldown von Prim\xE4rangriff und Shift um 20% pro
+      Level (bis zu 60%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548354
+    m_Localized: Fluch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548355
+    m_Localized: "Pro Level: 20% mehr Monster, und du erh\xE4ltst +20% XP, Gold,
+      max. HP und Lauftempo. Monster erhalten +10% HP, Tempo und Schaden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742656
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742657
+    m_Localized: "Erh\xF6ht deinen gesamten Schaden um 20% pro Level (bis zu +100%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742658
+    m_Localized: "Flammenfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742659
+    m_Localized: "Erh\xF6ht die Fl\xE4che der Flamme deines Prim\xE4rangriffs um
+      10% pro Level (bis zu +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742660
+    m_Localized: Gier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742661
+    m_Localized: "Du erh\xE4ltst 10% mehr Gold pro Level (bis zu +50%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936960
+    m_Localized: Wachstum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936961
+    m_Localized: "Du erh\xE4ltst 5% mehr XP pro Level (bis zu +25%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936962
+    m_Localized: "Gl\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936963
+    m_Localized: "Pro Level: +10% Chance, dass Bosse ein Stat-Item fallen lassen
+      (10% bis 50%), mehr Reroll-W\xFCrfel und +10% Chance auf 1 zus\xE4tzliche Truhe
+      und 1 zus\xE4tzlichen H\xE4ndler pro Run."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936964
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936965
+    m_Localized: "Erh\xF6ht die Reichweite, aus der du Loot anziehst, um 20% pro
+      Level (bis zu +60%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131264
+    m_Localized: Max. HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131265
+    m_Localized: "Erh\xF6ht deine max. HP um 20% pro Level (bis zu +100%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131266
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131267
+    m_Localized: "Erh\xF6ht dein Lauftempo um 5% pro Level (bis zu +15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131268
+    m_Localized: Mehrfachschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131269
+    m_Localized: "Dein Prim\xE4rangriff verschie\xDFt 1 Pfeil mehr pro Level (bis
+      zu +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325568
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325569
+    m_Localized: Du regenerierst 0.5% / 0.8% / 1.2% deiner max. HP pro Sekunde (je
+      nach Level)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325570
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325571
+    m_Localized: Du startest jeden Run mit 1 Reroll mehr pro Level (bis zu 6).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325572
+    m_Localized: Wiederbelebung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325573
+    m_Localized: "Einmal pro Run belebt dich ein t\xF6dlicher Treffer mit 50% HP
+      wieder und du bist 2 s lang unverwundbar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325574
+    m_Localized: Macht des Barbaren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325575
+    m_Localized: "Erwachte Schwerter: Dein geworfenes Schwert trifft pro Level +1
+      Gegner (bis zu +3). Erdbeben: Dein Held wird pro Level 5% gr\xF6\xDFer (bis
+      zu +15%), ebenso die Angriffe, die mit dem K\xF6rper wachsen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519872
+    m_Localized: Ulti-Aufladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519873
+    m_Localized: "Du erh\xE4ltst 10% mehr Ulti-Energie pro Level (bis zu +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519874
+    m_Localized: Ulti-Kosten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519875
+    m_Localized: Deine Ulti braucht 5% weniger Energie pro Level (bis zu 15%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434432
+    m_Localized: "Schl\xE4gt aus dem Schatten zu, mit zur\xFCckkehrenden Klingen
+      und kurzen Teleports. Ulti: wird unsichtbar, aber Bosse und Minibosse sehen
+      ihn trotzdem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434433
+    m_Localized: "Passiv: Je weniger HP, desto mehr Schaden, bis zu 3x. Spaltet mit
+      dem Schwert den Boden, um die Horde zu verlangsamen und zu bet\xE4uben, oder
+      wirft Schwerter, die zwischen Gegnern abprallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434434
+    m_Localized: "Verschie\xDFt Blutgeschosse, saugt Gegner aus, um sich zu heilen,
+      und entfesselt einen wachsenden Ring aus Blut. Opferung zahlt mit dem eigenen
+      Leben, der Beschw\xF6rer befehligt Blutelementare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434435
+    m_Localized: "Peitscht Gegner mit einer Feuerschlange, die sie markiert, und
+      l\xE4sst die Male explodieren, oder befehligt g\xF6ttliche Kugeln, die die
+      Horde jagen, und errichtet ein Heiligtum, das heilt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434436
+    m_Localized: "K\xE4mpft mit giftigen Ranken und verwandelt sich in eine Eule,
+      die heilt und jagende Pilze fallen l\xE4sst, oder wird zum B\xE4ren, der die
+      Horde zermalmt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434437
+    m_Localized: "Passiv: Alle Monster lassen doppelt so viel Loot fallen. Feuert
+      schnelle, durchschlagende Gewehrkugeln (Scharfsch\xFCtze) oder einen F\xE4cher
+      aus brennendem Schrot (H\xF6llenfeuer), und die Ulti entfesselt einen Kugelhagel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434438
+    m_Localized: "Speit einen Feuerkegel, der dem Zielen folgt, und teleportiert
+      sich, um der Horde zu entkommen. Verbreitet Verbrennungen und l\xE4sst sie
+      explodieren, oder k\xE4mpft an der Seite von Ph\xF6nixen, die in Explosionen
+      wiedergeboren werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434439
+    m_Localized: "Wirft explodierende H\xE4mmer. Sch\xFCtzt sich mit Schildladungen
+      und kreisenden Schwertern, oder wirft einen abprallenden Schild und l\xE4sst
+      einen riesigen Hammer vom Himmel fallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434440
+    m_Localized: "Jagt aus der Ferne mit dem Bogen. L\xE4sst Gegner bluten und das
+      Blut explodieren, oder markiert die Beute f\xFCr einen B\xE4ren und ein Wolfsrudel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434441
+    m_Localized: "Passiv: Der Klingent\xE4nzer erh\xE4lt 4x so viel Ulti-Energie
+      pro Kill. K\xE4mpft mit Bumerangs und Shurikens oder mit Bomben. Seine Rolle
+      macht ihn immun gegen Schaden und endet mit einem Angriff."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924411625472
+    m_Localized: Riesenstatur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924453568512
+    m_Localized: "+{0} Gr\xF6\xDFe (K\xF6rper, Hieb und Bodenriss)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790678622208
+    m_Localized: "Gl\xFChender Biss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790707982336
+    m_Localized: "Die Treffer deines Begleiters verursachen 3 s lang seinen Schaden
+      \xFCber Zeit (Ph\xF6nix: Feuer; B\xE4r und Blutelementar: Blutung) in H\xF6he
+      von {0} des Trefferschadens pro Sekunde\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176640
+    m_Localized: Lebensband
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176641
+    m_Localized: 'Wenn deine Begleiter einen Gegner treffen, regenerierst du 3 s
+      lang {0} deiner max. HP pro Sekunde
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176642
+    m_Localized: Rudel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176643
+    m_Localized: "Du erh\xE4ltst sofort 1 weiteren Begleiter und alle 4 Minuten 1
+      mehr (bis zu +4 Begleiter)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176644
+    m_Localized: Geteilte Wut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176645
+    m_Localized: Deine Ulti gibt deinen Begleitern 5 s lang +50% Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468575043584
+    m_Localized: Badlands-Hieb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403712
+    m_Localized: "+50% Hiebschaden\n-40% Hieb-Cooldown\n+30% Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403713
+    m_Localized: Badlands-Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403714
+    m_Localized: "+50% Raserei-Schaden\n-40% Raserei-Cooldown\n+30% Tempo und Dauer
+      der Raserei\n+30% Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403715
+    m_Localized: Badlands-Donner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403716
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\n+30% Gr\xF6\xDFe
+      der Donnerklinge\n+2 Donnerklingen\n+30% Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403717
+    m_Localized: Badlands-Flamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403718
+    m_Localized: "+50% Flammenschaden\n-40% Flammen-Cooldown\n+30% Flammengr\xF6\xDFe\n+1
+      Flammenzyklus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403719
+    m_Localized: Badlands-Teleport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403720
+    m_Localized: '-40% Teleport-Cooldown
+
+      +30% Teleport-Tempo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403721
+    m_Localized: Badlands-Feuerball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403722
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\n+30% Explosionsgr\xF6\xDFe
+      des Feuerballs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598016
+    m_Localized: Badlands-Schuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598017
+    m_Localized: "+50% Schussschaden\n-40% Schuss-Cooldown\n+30% Pfeilgr\xF6\xDFe\n+2
+      Pfeile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598018
+    m_Localized: Badlands-Instinkt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598019
+    m_Localized: -50% Shift-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598020
+    m_Localized: Badlands-Messer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598021
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\n+30% Messergr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687418314100736
+    m_Localized: Meteorruf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687418343460864
+    m_Localized: "Alle 8 s fallen {0} Meteore auf die n\xE4chsten Gegner, machen
+      100% deines Schadens und bet\xE4uben sie 1 s lang\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827446321152
+    m_Localized: Segen des Waldes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827488264192
+    m_Localized: "Du k\xE4mpfst in Menschengestalt: giftige Ranken, eine Eule, die
+      jagende Pilze fallen l\xE4sst, und giftige Bl\xE4tter. Gift- und Heilkarten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827991580672
+    m_Localized: Urwut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827991580673
+    m_Localized: "Du bist den ganzen Run lang der B\xE4r: schwere Klauen, Gebr\xFCll
+      und ein Kopfsto\xDF, der Gegner zu dir zieht. Tank- und Gr\xF6\xDFenkarten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781900439130112
+    m_Localized: Badlands-Dornen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781900481073152
+    m_Localized: "+50% Rankenschaden\n-40% Ranken-Cooldown\n+30% Rankengr\xF6\xDFe\n+2
+      Ranken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781901257019392
+    m_Localized: Badlands-Eule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781901257019393
+    m_Localized: '-40% Eulen-Cooldown
+
+      +30% Eulendauer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902003605504
+    m_Localized: "Badlands-Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902003605505
+    m_Localized: "+50% Bl\xE4tterschaden\n-40% Energiekosten der Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902762774528
+    m_Localized: Schnelles Wachstum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902762774529
+    m_Localized: -{0} Ranken-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781903521943552
+    m_Localized: Dicke Wurzeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781903521943553
+    m_Localized: "+{0} Rankengr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781904281112576
+    m_Localized: Wildwuchs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781904281112577
+    m_Localized: +{0} Ranke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905111584768
+    m_Localized: Langer Flug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905111584769
+    m_Localized: +{0} Eulendauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905891725312
+    m_Localized: "Rastlose Fl\xFCgel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905891725313
+    m_Localized: -{0} Eulen-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781906650894336
+    m_Localized: "Schnelle Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781906650894337
+    m_Localized: "+{0} Animationstempo der Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781907464589312
+    m_Localized: Geduld der Natur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781907464589313
+    m_Localized: "-{0} Energiekosten der Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781908240535552
+    m_Localized: Badlands-Klauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781908240535553
+    m_Localized: "+50% Klauenschaden\n-40% Klauen-Cooldown\n+30% Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909008093184
+    m_Localized: "Badlands-Gebr\xFCll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909008093185
+    m_Localized: "-40% Gebr\xFCll-Cooldown\n+30% Dauer des Gebr\xFClls\n+30% Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909800816640
+    m_Localized: Badlands-Stampede
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909800816641
+    m_Localized: "+50% Kopfsto\xDFschaden\n-40% Energiekosten des Kopfsto\xDFes\n+30%
+      Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781910614511616
+    m_Localized: Tobsucht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781910614511617
+    m_Localized: -{0} Klauen-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912137043968
+    m_Localized: "Endloses Gebr\xFCll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912137043969
+    m_Localized: "+{0} Dauer und Sogradius des Gebr\xFClls"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912925573120
+    m_Localized: "J\xE4hzorn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912925573121
+    m_Localized: "-{0} Gebr\xFCll-Cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781913693130752
+    m_Localized: "St\xFCrmender B\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781913693130753
+    m_Localized: "+{0} Animationstempo des Kopfsto\xDFes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915286966272
+    m_Localized: Wilde Geduld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915286966273
+    m_Localized: "-{0} Energiekosten des Kopfsto\xDFes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915999997952
+    m_Localized: "Gro\xDFer B\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915999997953
+    m_Localized: "+{0} Gr\xF6\xDFe des B\xE4ren (K\xF6rper und Klauen)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783831286976512
+    m_Localized: Wildes Wachstum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783831324725248
+    m_Localized: "Segen des Waldes: +1 Ranke pro Level (bis zu +5). Urwut: +5% B\xE4rengr\xF6\xDFe
+      pro Level (bis zu +25%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 811996856225792
+    m_Localized: Nachbeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 811996893974528
+    m_Localized: +{0} Dauer des Bodenrisses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496390811648
+    m_Localized: Abgrund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496424366080
+    m_Localized: "Alle {0} s ziehst du Gegner in der N\xE4he zu dir (der Radius w\xE4chst
+      mit jedem Level). Bosse werden nicht angezogen\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496428560384
+    m_Localized: Avatar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496428560385
+    m_Localized: "Alle 30 s wirst du f\xFCr {0} s zum Riesen (4x Gr\xF6\xDFe, +50%
+      Schaden, -50% erlittener Schaden)\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496432754688
+    m_Localized: Klon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496432754689
+    m_Localized: "Alle {0} s erscheint f\xFCr 8 s (+2 s pro Level) ein Rauchklon
+      von dir mit deinen Angriffen, Karten und deiner Ulti\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496441143296
+    m_Localized: Flammenspur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496441143297
+    m_Localized: "Beim Laufen hinterl\xE4sst du Feuer am Boden, das Gegner f\xFCr
+      {0} deines Schadens pro Sekunde verbrennt. Das Feuer wird mit jedem Level gr\xF6\xDFer
+      und h\xE4lt l\xE4nger an\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496474697728
+    m_Localized: Rohe Masse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496474697729
+    m_Localized: "Je 5% max. HP \xFCber deinen Start-HP geben +1% Schaden (bis zu
+      +100%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496525029376
+    m_Localized: Erwachte Waffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496525029377
+    m_Localized: "+{0} Erwachte Waffe: Ein weiteres Schwert schwebt neben dir und
+      k\xE4mpft von allein (60% Schaden)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131936549212160
+    m_Localized: Magnetstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131936586960896
+    m_Localized: "Deine Projektile und Ranken ziehen Gegner in der N\xE4he wie ein
+      Magnet an (Radius und St\xE4rke wachsen mit jedem Level). Bosse werden nicht
+      angezogen\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154225537847296
+    m_Localized: Auto-Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154225567207424
+    m_Localized: 'Setzt alle {0} s gratis deine Ulti ein
+
+      +{1} max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853495570432
+    m_Localized: "Ulti-F\xE4cher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124864
+    m_Localized: "+{0} Ulti-Projektil im F\xE4cher\n+{1} max. HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124865
+    m_Localized: Splitternde Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124866
+    m_Localized: 'Ulti-Treffer zerspringen in 3 Splitter mit {0} des Schadens
+
+      +{1}
+      max. HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420440293376
+    m_Localized: "Klingent\xE4nzer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847808
+    m_Localized: "Ein Bumerang, der zur\xFCckkommt, und Shurikens, die Gegner jagen.
+      Projektilkarten wirken bei beiden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847809
+    m_Localized: Sprengmeister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847810
+    m_Localized: "Alles explodiert: Bomben in einem wachsenden F\xE4cher, eine Riesenbombe,
+      die zersplittert, und eine Rolle, die Bomben fallen l\xE4sst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222827864064
+    m_Localized: Badlands-Bumerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224192
+    m_Localized: '+50% Bumerangschaden
+
+      -40% Bumerang-Cooldown
+
+      +2 Bumerangs'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224193
+    m_Localized: Badlands-Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224194
+    m_Localized: '-40% Rollen-Cooldown
+
+      +30% Tempo der Rolle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224195
+    m_Localized: Badlands-Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224196
+    m_Localized: '+50% Shuriken-Schaden
+
+      -40% Energiekosten der Shurikens
+
+      +2
+      Shurikens'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224197
+    m_Localized: Badlands-Bombardement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224198
+    m_Localized: "+50% Bombenschaden\n-40% Bomben-Cooldown\n+30% Explosionsgr\xF6\xDFe
+      der Bomben\n+2 Bomben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224199
+    m_Localized: Badlands-Purzelbaum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224200
+    m_Localized: '-40% Rollen-Cooldown
+
+      +30% Tempo der Rolle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224201
+    m_Localized: Badlands-Riesenbombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224202
+    m_Localized: "+50% Schaden der Riesenbombe\n-40% Energiekosten der Riesenbombe\n+30%
+      Explosionsgr\xF6\xDFe der Riesenbombe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418496
+    m_Localized: "Gro\xDFe Explosion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418497
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Bomben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418498
+    m_Localized: Schnelle Finger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418499
+    m_Localized: -{0} Bomben-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418500
+    m_Localized: Bombensack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418501
+    m_Localized: +{0} Bombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418502
+    m_Localized: Schneller Wurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418503
+    m_Localized: +{0} Wurftempo der Riesenbombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418504
+    m_Localized: "Gro\xDFer Rumms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418505
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Riesenbombe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418506
+    m_Localized: Kurze Lunte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418507
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418508
+    m_Localized: Extra-Bumerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418509
+    m_Localized: +{0} Bumerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418510
+    m_Localized: Schneller Bumerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418511
+    m_Localized: -{0} Bumerang-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418512
+    m_Localized: "Gro\xDFe Reichweite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418513
+    m_Localized: +{0} Bumerang-Reichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418514
+    m_Localized: Schneller Regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418515
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418516
+    m_Localized: Scharfe Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418517
+    m_Localized: +{0} Shuriken-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418520
+    m_Localized: Schnelle Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418521
+    m_Localized: +{0} Tempo der Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418522
+    m_Localized: Flink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418523
+    m_Localized: -{0} Rollen-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1188031049273344
+    m_Localized: Sprengstoff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1188031078633472
+    m_Localized: "Sprengmeister: +1 Bombe pro Level (bis zu +5). Klingent\xE4nzer:
+      +1 Bumerang pro Level (bis zu +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827253538816
+    m_Localized: Schwertwurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093248
+    m_Localized: "Wirft ein wirbelndes, zielsuchendes Schwert: Es macht 100% Schaden
+      an einem Gegner, prallt zu den n\xE4chsten ab und verschwindet dann. Anfangs
+      trifft es 1 Gegner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093249
+    m_Localized: Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093250
+    m_Localized: "Ein paar Sekunden lang machst du mehr Schaden und bist schneller,
+      deine geworfenen Schwerter fliegen doppelt so schnell, deine schwebenden Schwerter
+      greifen 50% schneller an, und jeder Schwerttreffer heilt dich f\xFCr jeden
+      getroffenen Gegner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093251
+    m_Localized: Schwertsturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093252
+    m_Localized: "Dein Klon wirft einen F\xE4cher aus zielsuchenden Schwertern, die
+      jeweils zwischen 3 Gegnern abprallen, und deine schwebenden Schwerter fliegen
+      mit los und kommen zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093253
+    m_Localized: Spaltender Hieb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093254
+    m_Localized: "Schl\xE4gt mit dem Schwert zu und spaltet den Boden vor dir. Getroffene
+      Gegner werden bet\xE4ubt, und der Riss verlangsamt und verletzt alle, die darauf
+      stehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093255
+    m_Localized: Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093256
+    m_Localized: "Ein paar Sekunden lang machst du mehr Schaden und bist schneller,
+      und jeder Schwerttreffer heilt dich f\xFCr jeden getroffenen Gegner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093257
+    m_Localized: Sprung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093258
+    m_Localized: "Springt hoch und schmettert auf den Boden. Dabei fliegen Klingen
+      in alle Richtungen, die Gegner zur\xFCcksto\xDFen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093259
+    m_Localized: Klauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093260
+    m_Localized: "Zerfetzt als B\xE4r die Gegner vor dir mit schweren Klauen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093261
+    m_Localized: "Gebr\xFCll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093262
+    m_Localized: "Br\xFCllt, zieht Gegner in der N\xE4he zu dir und bet\xE4ubt sie.
+      Heilt dich um 3% deiner max. HP pro bet\xE4ubtem Gegner (bis zu 5). Ein paar
+      Sekunden lang erleidest du weniger Schaden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093263
+    m_Localized: "Kopfsto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093264
+    m_Localized: "Du st\xFCrmst in Zielrichtung und bist dabei immun gegen Schaden.
+      Wo du anh\xE4ltst, ziehst du Gegner aus gro\xDFer Entfernung zu dir und bet\xE4ubst
+      sie, und ein Beben am Boden f\xFCgt ihnen weiter Schaden zu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093265
+    m_Localized: Ranken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093266
+    m_Localized: "Um dich herum brechen Ranken aus dem Boden. Sie verletzen ber\xFChrte
+      Gegner nur leicht, vergiften sie aber stark."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093267
+    m_Localized: Eule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093268
+    m_Localized: "Du verwandelst dich in eine Eule: 30% schneller, und du heilst
+      im Flug 10% deiner max. HP. Deine Ranken greifen weiter an, und die Eule l\xE4sst
+      Pilze fallen, die Gegner jagen und vergiften. Dr\xFCcke nochmal, um dich zur\xFCckzuverwandeln."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093269
+    m_Localized: "Bl\xE4tter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093270
+    m_Localized: "Ein Bl\xE4ttersturm trifft die Gegner auf dem Bildschirm und vergiftet
+      sie stark."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093271
+    m_Localized: Flammenwerfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093272
+    m_Localized: 'Speit einen Feuerkegel, der deinem Zielen folgt. Das Feuer brennt
+      stark: Gegner brennen 4 Sekunden lang.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093273
+    m_Localized: "Entz\xFCndung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093274
+    m_Localized: Teleportiert dich in Zielrichtung. Bei der Ankunft explodieren alle
+      Verbrennungen um dich herum auf einmal und das Feuer breitet sich aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093275
+    m_Localized: Feuerball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093276
+    m_Localized: "Wirft einen Feuerball, der beim Aufprall explodiert und eine Feuerspur
+      hinterl\xE4sst, die jeden verbrennt, der dar\xFCberl\xE4uft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093277
+    m_Localized: Flammenwerfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093278
+    m_Localized: "Speit einen Feuerkegel, der deinem Zielen folgt. Deine Ph\xF6nixe
+      machen den Gro\xDFteil deines Schadens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093279
+    m_Localized: Wiedergeburt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093280
+    m_Localized: "Teleportiert dich in Zielrichtung. Deine Ph\xF6nixe verschwinden
+      mit dir und werden um dich herum wiedergeboren, jeder mit einer Explosion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093281
+    m_Localized: Schwarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093282
+    m_Localized: "Ein Klon ruft einen Schwarm Ph\xF6nixe, die ein paar Sekunden lang
+      an deiner Seite k\xE4mpfen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093283
+    m_Localized: Pfeil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093284
+    m_Localized: "Schie\xDFt Pfeile in Zielrichtung. Der Pfeil markiert die Beute:
+      Dein B\xE4r jagt sie und trifft sie h\xE4rter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093285
+    m_Localized: "Gebr\xFCll"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093286
+    m_Localized: "Du pfeifst und dein B\xE4r provoziert ein paar Sekunden lang Gegner
+      in der N\xE4he. Hast du keinen B\xE4ren, ruft der Pfiff einen herbei."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093287
+    m_Localized: Rudel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093288
+    m_Localized: "Ein Klon pfeift und ruft ein Wolfsrudel, das ein paar Sekunden
+      lang an deiner Seite k\xE4mpft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093289
+    m_Localized: Blutroter Pfeil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093290
+    m_Localized: "Schie\xDFt blutrote Pfeile, die 2 Gegner durchbohren. Blutung stackt
+      bis zu 5-mal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093291
+    m_Localized: Aderlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093292
+    m_Localized: "L\xE4sst alle Blutungen auf dem Bildschirm auf einmal explodieren.
+      Jeder blutende Gegner l\xE4sst eine Blutkugel fallen, die dich heilt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093293
+    m_Localized: Messerwirbel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093294
+    m_Localized: Dreht sich und wirft Messer in alle Richtungen. Sie lassen Gegner
+      bluten und bleiben am Boden liegen, wo sie jeden verletzen, der darauftritt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093295
+    m_Localized: Bumerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093296
+    m_Localized: "Wirft einen Bumerang in Zielrichtung, der Gegner auf dem Hin- und
+      R\xFCckweg schneidet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093297
+    m_Localized: Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093298
+    m_Localized: "Du rollst in Zielrichtung durch Gegner hindurch und bist dabei
+      immun gegen Schaden. Wo du anh\xE4ltst, wirfst du deine Bumerangs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093299
+    m_Localized: Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093300
+    m_Localized: "Ein Klon wirft einen Regen aus Shurikens, die Gegner jagen. Jeder
+      trifft 3 von ihnen und kommt zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093301
+    m_Localized: Bomben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093302
+    m_Localized: "Wirft einen F\xE4cher aus Bomben in Zielrichtung. Jede verursacht
+      Fl\xE4chenschaden. Projektilkarten wirken auch hier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093303
+    m_Localized: Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093304
+    m_Localized: "Du rollst in Zielrichtung durch Gegner hindurch und bist dabei
+      immun gegen Schaden. Auf beiden Seiten l\xE4sst du kleine Bomben fallen und
+      eine gr\xF6\xDFere dort, wo du anh\xE4ltst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093305
+    m_Localized: Riesenbombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093306
+    m_Localized: "Wirft eine Riesenbombe in Zielrichtung. Sie explodiert auf einer
+      riesigen Fl\xE4che und zersplittert in 6 kleinere Bomben um sie herum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504326590464
+    m_Localized: Segnung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950592
+    m_Localized: "G\xF6ttliche Kugeln kreisen um dich und jagen Gegner, und deine
+      Ulti errichtet ein riesiges Heiligtum. Du heilst dich langsam mit der Zeit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950593
+    m_Localized: "G\xF6ttliche Kugeln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950594
+    m_Localized: "Kugeln kreisen um dich und verletzen Gegner, die sie ber\xFChren.
+      Wenn du angreifst, verfolgt jede Kugel einen Gegner, springt zu 2 weiteren
+      in der N\xE4he (100% / 75% / 50% Schaden) und kommt dann zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950595
+    m_Localized: Gebet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950596
+    m_Localized: Betet und heilt dich in 4 Wellen um 10% deiner max. HP. Geht auch
+      im Laufen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950597
+    m_Localized: Heiligtum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950598
+    m_Localized: Ein Klon betet und errichtet ein riesiges Heiligtum, das alle Gegner
+      auf dem Bildschirm trifft und dich heilt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950599
+    m_Localized: "Bu\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950600
+    m_Localized: Dein Stab schleudert eine Feuerschlange, die zwischen Gegnern springt
+      und sie markiert. Dein Gebet und deine Ulti lassen die Male explodieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950601
+    m_Localized: Feuerpeitsche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950602
+    m_Localized: "Eine Feuerschlange schie\xDFt aus deinem Stab und peitscht von
+      Gegner zu Gegner, verbrennt und markiert jeden. Der erste bekommt vollen Schaden,
+      die anderen die H\xE4lfte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950603
+    m_Localized: Gebet des Urteils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950604
+    m_Localized: "Betet und l\xE4sst alle Male auf dem Bildschirm explodieren: Der
+      Gegner ist gel\xE4hmt und erleidet 1 s lang Schaden. Jede Explosion heilt dich
+      ein wenig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950605
+    m_Localized: Urteil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950606
+    m_Localized: "Ein Klon markiert alle Gegner auf dem Bildschirm und l\xE4sst die
+      Male explodieren: Sie sind gel\xE4hmt und erleiden Schaden \xFCber Zeit. Jede
+      Explosion heilt dich ein wenig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164031225856
+    m_Localized: Badlands-Segen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585984
+    m_Localized: '+50% Kugelschaden
+
+      -40% Angriffs-Cooldown
+
+      +2 Kugeln'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585985
+    m_Localized: Badlands-Andacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585986
+    m_Localized: '-40% Gebets-Cooldown
+
+      +30% Gebetstempo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585987
+    m_Localized: Badlands-Heiligtum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585988
+    m_Localized: '+80% Schaden des Heiligtums
+
+      -40% Energiekosten der Ulti'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585989
+    m_Localized: Badlands-Feuerpeitsche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585990
+    m_Localized: '+50% Schaden der Feuerschlange
+
+      -40% Cooldown der Feuerschlange
+
+      +2
+      s Feuerdauer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585991
+    m_Localized: Badlands-Gebet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585992
+    m_Localized: '-40% Gebets-Cooldown
+
+      +30% Gebetstempo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585993
+    m_Localized: Badlands-Richtspruch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585994
+    m_Localized: '+50% Schaden des Urteils
+
+      -40% Energiekosten der Ulti
+
+      +30%
+      Dauer des Urteils'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585995
+    m_Localized: Schneller Glaube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585996
+    m_Localized: -{0} Angriffs-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585997
+    m_Localized: Anhaltende Glut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585998
+    m_Localized: +{0} s Feuerdauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585999
+    m_Localized: Weite Umlaufbahn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586000
+    m_Localized: "+{0} Gr\xF6\xDFe der Umlaufbahn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586001
+    m_Localized: Zorniges Gebet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586002
+    m_Localized: +{0} Ulti-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586003
+    m_Localized: Langes Urteil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586004
+    m_Localized: +{0} Dauer des Urteils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586005
+    m_Localized: Schnelles Licht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586006
+    m_Localized: +{0} Tempo der Feuerschlange / Kugeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586007
+    m_Localized: Heilige Salve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586008
+    m_Localized: +{0} Feuerschlange / Kugel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586009
+    m_Localized: Weitblick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586010
+    m_Localized: +{0} Angriffsreichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586011
+    m_Localized: Gesegnete Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586012
+    m_Localized: Du regenerierst {0} deiner max. HP pro Sekunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586013
+    m_Localized: Schnelles Gebet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586014
+    m_Localized: +{0} Gebetstempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586015
+    m_Localized: Fromm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586016
+    m_Localized: -{0} Gebets-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586017
+    m_Localized: Geduldiges Gebet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586018
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586019
+    m_Localized: "Inbr\xFCnstiges Gebet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586020
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1532185046454272
+    m_Localized: Glaube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1532185080008704
+    m_Localized: '+1 Feuerschlange (Segnung: +1 Kugel) pro Level (bis zu +5).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363081601024
+    m_Localized: "G\xF6ttliche \xC4gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349760
+    m_Localized: "Schildsto\xDF und deine Ulti geben Schildladungen. Jede Ladung
+      f\xFCgt einer Blase, die Schaden abf\xE4ngt, 1/4 deiner aktuellen HP hinzu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349761
+    m_Localized: Hammerwurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349762
+    m_Localized: Wirft einen Hammer auf kurze Distanz, der beim Aufprall explodiert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349763
+    m_Localized: "Schildsto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349764
+    m_Localized: "Schl\xE4gt mit dem Schild rundherum zu: st\xF6\xDFt Gegner zur\xFCck,
+      bet\xE4ubt sie und wirft auch deine H\xE4mmer. W\xE4hrenddessen bist du immun
+      gegen Schaden. Gibt 1 Schildladung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349765
+    m_Localized: Kreisende Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349766
+    m_Localized: "Beschw\xF6rt Schwerter, die um dich kreisen und jeden Gegner treffen,
+      den sie ber\xFChren. Gibt 2 Schildladungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349767
+    m_Localized: Urteil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349768
+    m_Localized: "Deine H\xE4mmer sto\xDFen Gegner zur\xFCck und bet\xE4uben sie.
+      Dein Shift wirft einen abprallenden Schild und deine Ulti l\xE4sst einen Hammer
+      vom Himmel fallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349769
+    m_Localized: Hammerwurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349770
+    m_Localized: "Wirft einen Hammer, der beim Aufprall explodiert. Jeder Treffer
+      st\xF6\xDFt Gegner zur\xFCck und bet\xE4ubt sie kurz, bis zu 2-mal pro Gegner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349771
+    m_Localized: "Schild des R\xE4chers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349772
+    m_Localized: "Wirft einen zielsuchenden Schild, der nie verfehlt: Er trifft einen
+      Gegner, bet\xE4ubt ihn, prallt zum n\xE4chsten ab und kehrt dann zu dir zur\xFCck.
+      Trifft 3 Gegner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349773
+    m_Localized: Himmelshammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349774
+    m_Localized: "Ein Klon l\xE4sst dort, wohin du zielst, einen riesigen Hammer
+      vom Himmel fallen. Im Automatikmodus trifft er den Boss oder die gr\xF6\xDFte
+      Horde. Er zieht alle Gegner auf dem Bildschirm in die Mitte, zermalmt und bet\xE4ubt
+      sie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059251515392
+    m_Localized: Badlands-Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875520
+    m_Localized: "+50% Hammerschaden\n-40% Hammer-Cooldown\n+2 H\xE4mmer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875521
+    m_Localized: Badlands-Bollwerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875522
+    m_Localized: "-40% Schildsto\xDF-Cooldown\n+1 s Bet\xE4ubung durch Schildsto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875523
+    m_Localized: Badlands-Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875524
+    m_Localized: '+50% Schaden der Kreisenden Schwerter
+
+      -40% Energiekosten
+      der Ulti
+
+      +30% Dauer der Kreisenden Schwerter'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875525
+    m_Localized: Badlands-Richtspruch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875526
+    m_Localized: '+50% Hammerschaden
+
+      -40% Hammer-Cooldown
+
+      +50% Knockback
+      des Hammers'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875527
+    m_Localized: Badlands-Tadel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875528
+    m_Localized: "-40% Cooldown von Schild des R\xE4chers\n+2 Abpraller des Schilds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875529
+    m_Localized: Badlands-Tribunal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875530
+    m_Localized: "+50% Schaden des Himmelshammers\n-40% Energiekosten der Ulti\n+30%
+      Gr\xF6\xDFe des Himmelshammers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069824
+    m_Localized: Schildtraining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069825
+    m_Localized: -{0} Schild-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069826
+    m_Localized: Schwerer Schild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069827
+    m_Localized: "+{0} Knockback von Schildsto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069828
+    m_Localized: "Dr\xF6hnender Schlag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069829
+    m_Localized: "+{0} s Bet\xE4ubung durch den Schild"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069830
+    m_Localized: "Gesch\xE4rfte Schwerter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069831
+    m_Localized: +{0} Schaden der Kreisenden Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069832
+    m_Localized: Ausdauernde Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069833
+    m_Localized: +{0} Dauer der Kreisenden Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069834
+    m_Localized: Wirbelnder Stahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069835
+    m_Localized: +{0} Tempo der Kreisenden Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069836
+    m_Localized: Schwerterchor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069837
+    m_Localized: Doppelt so viele Kreisende Schwerter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069838
+    m_Localized: "Gr\xF6\xDFere \xC4gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069839
+    m_Localized: +{0} Schild pro Ladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069840
+    m_Localized: Schneller Wurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069841
+    m_Localized: -{0} Hammer-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069842
+    m_Localized: Wuchtiger Einschlag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069843
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe des Hammers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069844
+    m_Localized: Schneller Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069845
+    m_Localized: +{0} Hammertempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069846
+    m_Localized: Hammerhagel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069847
+    m_Localized: +{0} Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069848
+    m_Localized: Schweres Urteil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069849
+    m_Localized: +{0} Knockback des Hammers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069850
+    m_Localized: "Hymne der \xC4gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069851
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069852
+    m_Localized: Hymne des Urteils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069853
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587387292225536
+    m_Localized: "H\xE4mmer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587387304808448
+    m_Localized: +1 Hammer pro Level (bis zu +5).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412821364736
+    m_Localized: "Scharfsch\xFCtze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919168
+    m_Localized: "Deine Kugeln durchschlagen Gegner und treffen \xF6fter kritisch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919169
+    m_Localized: Durchschlagschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919170
+    m_Localized: Feuert schnelle Kugeln, die Gegner durchschlagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919171
+    m_Localized: Aufgeladener Schuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919172
+    m_Localized: "Deine n\xE4chste Salve beginnt mit einem zus\xE4tzlichen, gewaltigen
+      Schuss. Er durchschl\xE4gt alles in einer Linie und st\xF6\xDFt dich zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919173
+    m_Localized: Todesblick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919174
+    m_Localized: "Feuert Sch\xFCsse, die den n\xE4chsten Gegner nie verfehlen. Jeder
+      Schuss ist ein kritischer Treffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919175
+    m_Localized: "H\xF6llenfeuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919176
+    m_Localized: "Feuert aus n\xE4chster N\xE4he einen F\xE4cher aus brennendem Schrot,
+      der den Boden in Brand setzt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919177
+    m_Localized: "H\xF6llenf\xE4cher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919178
+    m_Localized: "Feuert aus n\xE4chster N\xE4he einen F\xE4cher aus brennendem Schrot.
+      Wo er landet, f\xE4ngt der Boden Feuer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919179
+    m_Localized: "Explosiver R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919180
+    m_Localized: "Deine n\xE4chste Salve beginnt mit einer zus\xE4tzlichen Ladung
+      brennendem Schrot, die dich zur\xFCckst\xF6\xDFt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919181
+    m_Localized: Feuerring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919182
+    m_Localized: "Dreht sich im Kreis und feuert brennende F\xE4cher in alle Richtungen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523493371904
+    m_Localized: Badlands-Gewehr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897856
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\n+1 durchschlagener
+      Gegner pro Kugel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897857
+    m_Localized: Badlands-Ladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897858
+    m_Localized: '-40% Shift-Cooldown
+
+      +50% Schaden des Aufgeladenen Schusses'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897859
+    m_Localized: Badlands-Todesblick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897860
+    m_Localized: '+50% Ulti-Schaden
+
+      -40% Energiekosten der Ulti'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897861
+    m_Localized: Badlands-Inferno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897862
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\n+1 s Dauer der
+      Feuerfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897863
+    m_Localized: Badlands-Schrotladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897864
+    m_Localized: "-40% Shift-Cooldown\n+4 Schrotkugeln bei Explosiver R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897865
+    m_Localized: Badlands-Feuerring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897866
+    m_Localized: '+50% Ulti-Schaden
+
+      -40% Energiekosten der Ulti'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897869
+    m_Localized: "\xDCberladung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897870
+    m_Localized: +{0} Schaden des Aufgeladenen Schusses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897871
+    m_Localized: Schnell gezogen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897872
+    m_Localized: "-{0} Prim\xE4r-Cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897873
+    m_Localized: Schwelende Flammen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897874
+    m_Localized: "+{0} s Dauer der Feuerfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897875
+    m_Localized: Panzerbrecher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897876
+    m_Localized: +{0} durchschlagener Gegner pro Kugel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897877
+    m_Localized: Hohlspitzmunition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897878
+    m_Localized: "+{0} Prim\xE4rschaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897879
+    m_Localized: Extra-Lauf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897880
+    m_Localized: "+{0} Kugel (H\xF6llenfeuer: +{0} F\xE4cher)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897881
+    m_Localized: Langer Lauf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897882
+    m_Localized: +{0} Kugelreichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897883
+    m_Localized: "Ordentlicher R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897884
+    m_Localized: "+{0} R\xFCcksto\xDF beim Shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897885
+    m_Localized: Schnelles Nachladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897886
+    m_Localized: -{0} Shift-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897887
+    m_Localized: Sengende Ladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897888
+    m_Localized: "+{0} Schaden von Explosiver R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897889
+    m_Localized: Grober Schrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897890
+    m_Localized: "+{0} Schrotkugeln bei Explosiver R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897891
+    m_Localized: Ruhige Hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897892
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897893
+    m_Localized: "H\xF6llische Wut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897894
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897895
+    m_Localized: Letzte Kugel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897896
+    m_Localized: +{0} Ulti-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897897
+    m_Localized: Kugelhagel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897898
+    m_Localized: "Mehr Ulti-Sch\xFCsse (5 > 8 > 12)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1659065330339840
+    m_Localized: Kugeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1659065359699968
+    m_Localized: "+1 Kugel pro Level, bis zu +5 (H\xF6llenfeuer: +1 F\xE4cher)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584229601280
+    m_Localized: Henker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544320
+    m_Localized: Deine Klingen durchbohren Gegner in gerader Linie, jagen die am
+      schwersten Verwundeten und richten die Schwachen hin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544321
+    m_Localized: "Sto\xDF des Henkers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544322
+    m_Localized: "St\xF6\xDFt Klingen in gerader Linie durch Gegner. Zus\xE4tzliche
+      Klingen jagen die am schwersten Verwundeten. Schwache Gegner werden hingerichtet.
+      Ein Ninja-Klon greift an deiner Stelle an und bleibt dann 2 s, um Gegner in
+      der N\xE4he anzulocken und zu treffen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544323
+    m_Localized: Meucheln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544324
+    m_Localized: "Teleportiert dich hinter den anvisierten Gegner und schl\xE4gt
+      zu. Ein Kill setzt den Cooldown zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544325
+    m_Localized: Schattengestalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544326
+    m_Localized: Du wirst unsichtbar und greifst ohne Cooldown an. Jeder Treffer
+      ist kritisch. Bosse und Minibosse sehen dich trotzdem.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544327
+    m_Localized: Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544328
+    m_Localized: "Deine Klingen hinterlassen Schatten, die die Horde anlocken, und
+      dein Teleport hinterl\xE4sst einen, der explodiert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544329
+    m_Localized: Schattenkreis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544330
+    m_Localized: "Wirft Klingen um dich herum. Wo eine Klinge liegen bleibt, lockt
+      ein Schatten die Horde an. Ein Ninja-Klon greift an deiner Stelle an und bleibt
+      dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544331
+    m_Localized: Explosiver Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544332
+    m_Localized: "Teleportiert dich und l\xE4sst einen Schatten zur\xFCck, der explodiert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544333
+    m_Localized: Schattengestalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544334
+    m_Localized: "Du wirst unsichtbar und greifst ohne Cooldown an. Deine Schatten
+      treffen Gegner in der N\xE4he. Bosse und Minibosse sehen dich trotzdem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054156328960
+    m_Localized: Messer in der Wunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689088
+    m_Localized: +{0} Meuchelschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689089
+    m_Localized: Extra-Klinge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689090
+    m_Localized: +{0} Klinge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689091
+    m_Localized: "Schnelle H\xE4nde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689092
+    m_Localized: "-{0} Prim\xE4r-Cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689093
+    m_Localized: Schwachstelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689094
+    m_Localized: +{0} Krit-Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689095
+    m_Localized: "Riesent\xF6ter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689096
+    m_Localized: +{0} Schaden an Bossen und Minibossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689097
+    m_Localized: "Gnadensto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689098
+    m_Localized: +{0} auf die HP-Schwelle, unter der Monster hingerichtet werden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689099
+    m_Localized: Weite Explosion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689100
+    m_Localized: "+{0} Fl\xE4che des Explosiven Schattens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689101
+    m_Localized: Instabiler Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689102
+    m_Localized: +{0} Schaden des Explosiven Schattens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689103
+    m_Localized: Durch und durch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689104
+    m_Localized: "+{0} durchbohrter Gegner pro Sto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689105
+    m_Localized: "Gesch\xE4rfte Klinge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689106
+    m_Localized: "+{0} Prim\xE4rschaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689107
+    m_Localized: "Gro\xDFe Reichweite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689108
+    m_Localized: +{0} Klingenreichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689109
+    m_Localized: Zwillingsschatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689110
+    m_Localized: +{0} Schatten pro Klinge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689111
+    m_Localized: Bleibender Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689112
+    m_Localized: +{0} s Schattendauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883392
+    m_Localized: Kalter Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883393
+    m_Localized: "Schatten frieren Monster, die sie ber\xFChren, kurz ein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883394
+    m_Localized: Schneller Schritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883395
+    m_Localized: -{0} Shift-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883396
+    m_Localized: Weiter Schritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883397
+    m_Localized: +{0} Teleport-Reichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883398
+    m_Localized: Geduldiger Killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883399
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883400
+    m_Localized: Innere Finsternis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883401
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883402
+    m_Localized: Nachtschrecken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883403
+    m_Localized: +{0} Ulti-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883404
+    m_Localized: Tiefe Schatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883405
+    m_Localized: +{0} s Dauer der Schattengestalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883406
+    m_Localized: Badlands-Guillotine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883407
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nMinibosse unter
+      10% HP werden hingerichtet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883408
+    m_Localized: Badlands-Hinterhalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883409
+    m_Localized: '+50% Meuchelschaden
+
+      Teleport hat 2 Ladungen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883410
+    m_Localized: Badlands-Schnitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883411
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nJede Hinrichtung
+      in Schattengestalt verl\xE4ngert sie um +1 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883412
+    m_Localized: Badlands-Phantom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883413
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nWenn ein Schatten
+      verblasst, trifft er das n\xE4chste Monster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883414
+    m_Localized: "Badlands-K\xF6der"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883415
+    m_Localized: "-40% Shift-Cooldown\nDer Teleport hinterl\xE4sst 3 Explosive Schatten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883416
+    m_Localized: Badlands-Finsternis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883417
+    m_Localized: '+50% Ulti-Schaden
+
+      -40% Energiekosten der Ulti
+
+      Schatten
+      explodieren, wenn die Schattengestalt endet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533822230528
+    m_Localized: Klingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533859979264
+    m_Localized: Dein Angriff wirft 1 Klinge mehr pro Level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256065654784
+    m_Localized: Opferung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014912
+    m_Localized: "Jeder Schuss kostet dich Blut und l\xE4sst Gegner bluten. Saug
+      alle Gegner auf dem Bildschirm aus, um dich zu heilen: Blutende geben dir viel
+      mehr HP zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014913
+    m_Localized: Blutpreis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014914
+    m_Localized: Feuert Blutgeschosse, die Gegner bluten lassen. Jeder Schuss kostet
+      ein paar HP, bringt dich aber nie unter 10%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014915
+    m_Localized: Massenaussaugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014916
+    m_Localized: Saugt alle Gegner auf dem Bildschirm aus. Heilt dich pro Gegner
+      ein wenig und bei blutenden stark.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014917
+    m_Localized: Blutring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014918
+    m_Localized: "Springt hoch und entfesselt einen Blutring, der in 3 Stufen w\xE4chst.
+      Jeder getroffene Gegner f\xE4ngt an zu bluten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014919
+    m_Localized: "Beschw\xF6rer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014920
+    m_Localized: "Du startest mit einem Blutelementar. Saugst du einen Gegner aus,
+      entsteht ein weiterer, und deine Ulti beschw\xF6rt eine ganze Gruppe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014921
+    m_Localized: Blutgeschoss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014922
+    m_Localized: "Feuert Blutgeschosse im F\xE4cher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014923
+    m_Localized: "Aussaugen und Beschw\xF6ren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014924
+    m_Localized: "Saugt den n\xE4chsten Gegner aus, heilt dich stark und erschafft
+      an seiner Stelle einen tempor\xE4ren Blutelementar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014925
+    m_Localized: Blutring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014926
+    m_Localized: "Springt hoch und entfesselt einen Blutring, der in 3 Stufen w\xE4chst,
+      und beschw\xF6rt tempor\xE4re Blutelementare um dich herum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364162359296
+    m_Localized: Badlands-Martyrium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719424
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nSch\xFCsse kosten
+      keine HP, solange du unter 50% bist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719425
+    m_Localized: Badlands-Blutsturz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719426
+    m_Localized: "+50% Shift-Schaden\n-40% Shift-Cooldown\nEinen blutenden Gegner
+      auszusaugen \xFCbertr\xE4gt die Blutung auf Gegner in seiner N\xE4he"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719427
+    m_Localized: Badlands-Blutbad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719428
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nDer Ring heilt
+      dich um 1% f\xFCr jeden blutenden Gegner, den er trifft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719429
+    m_Localized: Badlands-Ernte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719430
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nBlutgeschosse,
+      die t\xF6ten, beschw\xF6ren einen tempor\xE4ren Elementar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719431
+    m_Localized: Badlands-Brut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719432
+    m_Localized: "+50% Shift-Schaden\n-40% Shift-Cooldown\nDer Shift beschw\xF6rt
+      2 Elementare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719433
+    m_Localized: Badlands-Blutexplosion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719434
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nTempor\xE4re Elementare
+      zerplatzen in Blut, wenn sie verschwinden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913728
+    m_Localized: Offene Wunden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913729
+    m_Localized: +{0} Blutungsschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913730
+    m_Localized: Langsame Gerinnung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913731
+    m_Localized: +{0} s Blutungsdauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913732
+    m_Localized: Schnelles Wirken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913733
+    m_Localized: "-{0} Prim\xE4r-Cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913734
+    m_Localized: Tiefes Aussaugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913735
+    m_Localized: +{0} Shift-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913736
+    m_Localized: Blutmahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913737
+    m_Localized: +{0} Shift-Heilung durch blutende Gegner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913738
+    m_Localized: Billiges Blut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913739
+    m_Localized: -{0} HP-Kosten pro Schuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913740
+    m_Localized: Elementarwut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913741
+    m_Localized: +{0} Angriffstempo des Elementars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913742
+    m_Localized: Elementarhast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913743
+    m_Localized: -{0} Angriffs-Cooldown des Elementars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913744
+    m_Localized: "Gro\xDFer Elementar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913745
+    m_Localized: "+{0} Gr\xF6\xDFe des Elementars"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913746
+    m_Localized: Dickes Blut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913747
+    m_Localized: "+{0} Prim\xE4rschaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913748
+    m_Localized: Blutsalve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913749
+    m_Localized: +{0} Blutgeschoss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913750
+    m_Localized: Lange Ader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913751
+    m_Localized: +{0} Reichweite der Blutgeschosse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913752
+    m_Localized: Durst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913753
+    m_Localized: -{0} Shift-Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913754
+    m_Localized: Bluthorde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913755
+    m_Localized: +{0} von der Ulti beschworener Elementar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913756
+    m_Localized: Wilde Brut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913757
+    m_Localized: "+{0} Schaden tempor\xE4rer Elementare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913758
+    m_Localized: Ausdauerndes Blut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913759
+    m_Localized: "+{0} s Dauer tempor\xE4rer Elementare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913760
+    m_Localized: Lebensblut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913761
+    m_Localized: +{0} Shift-Heilung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913762
+    m_Localized: Weiter Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913763
+    m_Localized: "+{0} Ulti-Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108032
+    m_Localized: "M\xE4rtyrer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108033
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108034
+    m_Localized: Blutpakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108035
+    m_Localized: -{0} Energiekosten der Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108036
+    m_Localized: Blutflut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108037
+    m_Localized: +{0} Ulti-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000673313689600
+    m_Localized: Blut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000673338855424
+    m_Localized: Dein Angriff feuert 1 Blutgeschoss mehr pro Level.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017034509258752
+    m_Localized: Mehr Stacheln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017034542813184
+    m_Localized: +{0} Stachelring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687761715200
+    m_Localized: "L\xE4hmender Riss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269632
+    m_Localized: +{0} Verlangsamung durch den Riss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269633
+    m_Localized: Scharfer Stahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269634
+    m_Localized: +{0} Schwertschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269635
+    m_Localized: Steinhaut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269636
+    m_Localized: -{0} erlittener Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984270991360
+    m_Localized: "Gr\xF6\xDFeres Rudel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128704
+    m_Localized: "+{0} W\xF6lfe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128705
+    m_Localized: Blutsturz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128706
+    m_Localized: +{0} max. Blutungs-Stacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128707
+    m_Localized: Markierte Beute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128708
+    m_Localized: +{0} Schaden an markierter Beute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128709
+    m_Localized: Scharfe Pfeile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128710
+    m_Localized: "+{0} Prim\xE4rschaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323008
+    m_Localized: Gieriger Aderlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323009
+    m_Localized: +{0} Heilung pro Kugel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420311924736
+    m_Localized: "Gr\xF6\xDFerer Schwarm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284864
+    m_Localized: "+{0} Ph\xF6nixe im Schwarm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284865
+    m_Localized: Lebendige Glut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284866
+    m_Localized: "+{0} max. Glutst\xFCcke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284867
+    m_Localized: "Ph\xF6nixnest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284868
+    m_Localized: "+{0} Ph\xF6nixe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284869
+    m_Localized: Sengende Flammen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284870
+    m_Localized: "+{0} Prim\xE4rschaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284871
+    m_Localized: "Gierige Entz\xFCndung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284872
+    m_Localized: "+{0} Schaden der Entz\xFCndung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460741021696
+    m_Localized: Scharfe Klauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576128
+    m_Localized: +{0} Klauenschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576129
+    m_Localized: Dickes Fell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576130
+    m_Localized: +{0} Schadensreduktion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576131
+    m_Localized: Sporen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576132
+    m_Localized: +{0} Gegner pro Pilz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957839966208
+    m_Localized: Scharfe Kante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326336
+    m_Localized: +{0} Bumerangschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326337
+    m_Localized: Mehr Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326338
+    m_Localized: +{0} Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326339
+    m_Localized: Abprallende Klinge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326340
+    m_Localized: +{0} Gegner pro Shuriken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326341
+    m_Localized: Mehr Splitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326342
+    m_Localized: +{0} Splitter der Riesenbombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326343
+    m_Localized: Explosive Spur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326344
+    m_Localized: +{0} Bomben auf jeder Seite der Rolle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196670775296
+    m_Localized: "\xDCbergreifendes Feuer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329728
+    m_Localized: "+{0} Feuerspr\xFCnge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329729
+    m_Localized: "Gn\xE4diges Urteil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329730
+    m_Localized: +{0} max. Heilung durch explodierende Male
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329731
+    m_Localized: Strahlende Kugeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329732
+    m_Localized: "+{0} Ber\xFChrungsschaden der Kugeln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329733
+    m_Localized: Gesegneter Boden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329734
+    m_Localized: +{0} Heilung durch das Heiligtum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940846239744
+    m_Localized: "Gr\xF6\xDFerer Einschlag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599872
+    m_Localized: "+{0} Gr\xF6\xDFe des Himmelshammers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599873
+    m_Localized: Schwererer Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599874
+    m_Localized: +{0} Schaden des Himmelshammers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945215893504
+    m_Localized: Abprallender Schild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945249447936
+    m_Localized: +{0} Abpraller des Schilds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136113668096
+    m_Localized: Abprallendes Schwert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028224
+    m_Localized: +{0} Abpraller des Schwerts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028225
+    m_Localized: Mehr Begleiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028226
+    m_Localized: +{0} Begleiter (bis zu 4)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283577659392
+    m_Localized: Badlands-Wurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825216
+    m_Localized: '+50% Wurfschaden
+
+      -40% Wurf-Cooldown
+
+      +1 Abpraller
+      des Schwerts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825217
+    m_Localized: Badlands-Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825218
+    m_Localized: '+50% Raserei-Schaden
+
+      -40% Raserei-Cooldown
+
+      +30% Tempo
+      und Dauer der Raserei
+
+      +1 Abpraller des Schwerts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825219
+    m_Localized: Badlands-Sturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825220
+    m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\n+30% Gr\xF6\xDFe
+      der Sturmschwerter\n+2 Sturmschwerter\n+1 Abpraller des Schwerts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4208662678376448
+    m_Localized: "Legend\xE4re Waffe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4208662690959360
+    m_Localized: "Verst\xE4rkt die Waffe jedes Helden, pro Level: Waldl\xE4ufer +1
+      Pfeil \xB7 Magier +10% Flammenfl\xE4che \xB7 Barbar: Erwachte Schwerter +1
+      Abpraller des Schwerts, Erdbeben +5% Gr\xF6\xDFe \xB7 Druide: Segen des Waldes
+      +1 Ranke, Urwut +5% B\xE4rengr\xF6\xDFe \xB7 Schurke: Sprengmeister +1 Bombe,
+      Klingent\xE4nzer +1 Bumerang \xB7 Kleriker +1 Feuerschlange (Segnung: +1 Kugel)
+      \xB7 Paladin +1 Hammer \xB7 Revolverheld +1 Kugel (H\xF6llenfeuer: +1 F\xE4cher)
+      \xB7 Assassine +1 Klinge \xB7 Blutmagier +1 Blutgeschoss."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

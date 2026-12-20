@@ -1,0 +1,1507 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI Text_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: c57e068027eace74688c68195fcd21bb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 24559742394077184
+    m_Localized: Neues Spiel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742507323392
+    m_Localized: Optionen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742511517696
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742511517697
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712000
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712001
+    m_Localized: Anzeige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712002
+    m_Localized: Steuerung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906304
+    m_Localized: "Gesamtlautst\xE4rke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906305
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906306
+    m_Localized: Effekte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906307
+    m_Localized: "Zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906308
+    m_Localized: Design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100608
+    m_Localized: Helligkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100609
+    m_Localized: Kontrast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100610
+    m_Localized: "S\xE4ttigung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100611
+    m_Localized: Max. FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100612
+    m_Localized: Max. Kamera-Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100613
+    m_Localized: Vollbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100614
+    m_Localized: Aktion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294912
+    m_Localized: "Prim\xE4rangriff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294913
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294914
+    m_Localized: "\xDCberlebensskill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294915
+    m_Localized: Nach oben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294916
+    m_Localized: Nach unten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294917
+    m_Localized: Nach links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294918
+    m_Localized: Nach rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294919
+    m_Localized: Interagieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294921
+    m_Localized: "Men\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559766708457472
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559766708457473
+    m_Localized: "Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005574070272
+    m_Localized: "\xDCberleben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005628596224
+    m_Localized: 'Gesamt:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005653762050
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488271998685184
+    m_Localized: Klassisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628224
+    m_Localized: Kristall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628225
+    m_Localized: Gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628226
+    m_Localized: Smaragd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628227
+    m_Localized: Silber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272044822528
+    m_Localized: V-Sync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272044822529
+    m_Localized: AUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016833
+    m_Localized: VOLLBILD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016834
+    m_Localized: Tastatur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016835
+    m_Localized: Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016840
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405441
+    m_Localized: ESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405443
+    m_Localized: "W\xE4hle deinen Helden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405444
+    m_Localized: Barbar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405445
+    m_Localized: "Waldl\xE4ufer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405446
+    m_Localized: Magier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405447
+    m_Localized: Druide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405448
+    m_Localized: Schurke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405449
+    m_Localized: Kleriker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405450
+    m_Localized: Paladin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405451
+    m_Localized: Revolverheld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405452
+    m_Localized: Assassine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599744
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599745
+    m_Localized: Held verbessern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599746
+    m_Localized: Spielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599747
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599748
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599749
+    m_Localized: Verteidigung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599750
+    m_Localized: HP-Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599751
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599752
+    m_Localized: "Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599753
+    m_Localized: Ulti-Aufladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599754
+    m_Localized: Ulti-Energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599755
+    m_Localized: Lauftempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599756
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599757
+    m_Localized: XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599758
+    m_Localized: "Gl\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794048
+    m_Localized: Fluch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794049
+    m_Localized: Wiederbelebung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794050
+    m_Localized: Mehrfachschuss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988352
+    m_Localized: "Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988353
+    m_Localized: Helden-Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988354
+    m_Localized: Alle Upgrades verkaufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988356
+    m_Localized: Kaufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988357
+    m_Localized: Aktiv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988358
+    m_Localized: "W\xE4hle deine Map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988359
+    m_Localized: Heartlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988360
+    m_Localized: Empfohlen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988361
+    m_Localized: Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988362
+    m_Localized: Dreadwood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988363
+    m_Localized: Ashlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988364
+    m_Localized: The Void
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182656
+    m_Localized: Entwickelt von
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182657
+    m_Localized: Luciano Claudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182658
+    m_Localized: Game Design & Programmierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182659
+    m_Localized: Grafik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182660
+    m_Localized: Weitere Grafikbearbeitung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376960
+    m_Localized: Soundeffekte & Ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376961
+    m_Localized: "Danke f\xFCrs Spielen!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376962
+    m_Localized: "L\xE4dt..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008064
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008065
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008066
+    m_Localized: Skills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008067
+    m_Localized: "Prim\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008068
+    m_Localized: "W\xE4hle eine Karte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008069
+    m_Localized: Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202370
+    m_Localized: Stat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202375
+    m_Localized: "[1] [2] [3] oder klicken zum Ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202376
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202377
+    m_Localized: ITEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202378
+    m_Localized: STATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202379
+    m_Localized: "Auswahl best\xE4tigen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202381
+    m_Localized: Ja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202382
+    m_Localized: Nein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202383
+    m_Localized: "W\xE4hle deine Spezialisierung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273978396673
+    m_Localized: "W\xE4hle eine Spezialisierung, um zu starten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785280
+    m_Localized: Game Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785281
+    m_Localized: "\xDCberlebenszeit:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785282
+    m_Localized: "Zum Men\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785283
+    m_Localized: Sieg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490043995656192
+    m_Localized: NEU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016320
+    m_Localized: "Lvl. {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016321
+    m_Localized: "Lvl. {0} \u2192 MAX"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016322
+    m_Localized: Lvl. {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016323
+    m_Localized: 'Deine Wahl: {0} (Lvl. {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016324
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016325
+    m_Localized: 'LVL.: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016326
+    m_Localized: MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016327
+    m_Localized: An
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016328
+    m_Localized: Aus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016329
+    m_Localized: 'Basis-HP:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016330
+    m_Localized: 'Basisangriff:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016331
+    m_Localized: Passiv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016332
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016333
+    m_Localized: Keine Debuffs. Ein normaler Run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016334
+    m_Localized: 'Debuffs:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016335
+    m_Localized: Monster haben {0} HP und Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016336
+    m_Localized: Monster haben {0} HP und {1} Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016337
+    m_Localized: Monster und Bosse sind {0} schneller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016338
+    m_Localized: Karten und Fleisch heilen {0} weniger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016339
+    m_Localized: Loot am Boden verschwindet nach {0}, wenn du ihn nicht einsammelst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016340
+    m_Localized: Es ist immer Nacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016341
+    m_Localized: Permanente Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016342
+    m_Localized: Alles erstatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016343
+    m_Localized: "L\xE4dt..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016344
+    m_Localized: Welt wird betreten...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016345
+    m_Localized: Welt wird generiert...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016346
+    m_Localized: Objekte werden geladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016347
+    m_Localized: "Shop wird wieder ge\xF6ffnet..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016348
+    m_Localized: "Dr\xFCcke eine Taste oder Maustaste.\nEsc zum Abbrechen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016349
+    m_Localized: "Dr\xFCcke eine Taste am Controller.\nEsc zum Abbrechen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016350
+    m_Localized: Sieg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016351
+    m_Localized: Niederlage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016352
+    m_Localized: 'Zeit: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016353
+    m_Localized: 'Bosse: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016354
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35886721173065728
+    m_Localized: UPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932914976591872
+    m_Localized: Monster und Bosse haben {0} HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146304
+    m_Localized: 'Boni:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146305
+    m_Localized: "Zu Beginn des Runs w\xE4hlst du 1 von 3 exklusiven MEGA-Karten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146306
+    m_Localized: "Zu Beginn des Runs w\xE4hlst du eine Stat-Karte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146307
+    m_Localized: "Zuf\xE4llig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146308
+    m_Localized: "Du spielst auf einer zuf\xE4lligen Map und bekommst {0} Gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146309
+    m_Localized: "Zuf\xE4llig: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35963823775846400
+    m_Localized: "In deiner N\xE4he fallen Karten vom Himmel. Schnapp dir eine, um
+      eine Karte zu w\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35963823805206528
+    m_Localized: Monster rennen zur Karte. Wer sie erwischt, wird zum Miniboss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138713325568
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491392
+    m_Localized: ANZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491393
+    m_Localized: Einheit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491394
+    m_Localized: Zwischensumme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972225633652736
+    m_Localized: "W\xE4hrend des Runs passieren zuf\xE4llige Events. Manche helfen
+      dir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972225663012864
+    m_Localized: Andere machen dir den Run schwerer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915760238592
+    m_Localized: Frost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598720
+    m_Localized: "S\xE4uberung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598721
+    m_Localized: Ulti bereit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598722
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598723
+    m_Localized: Himmelstruhe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598724
+    m_Localized: Raserei
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598725
+    m_Localized: Gratis-Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598726
+    m_Localized: Doppeltes Gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598727
+    m_Localized: Festmahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598728
+    m_Localized: Schrumpfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598729
+    m_Localized: Doppelboss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598730
+    m_Localized: Flinke Monster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598731
+    m_Localized: Riesen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598732
+    m_Localized: Keine Heilung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598733
+    m_Localized: Aufstieg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598734
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598735
+    m_Localized: Meteorschauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598736
+    m_Localized: Teleport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598737
+    m_Localized: Roulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598738
+    m_Localized: 'Roulette: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194906970820608
+    m_Localized: "Von diesen Portalreisen wird einem immer schlecht... Alles okay?
+      Hi, ich bin der Tutor. Du kannst meine Tipps jetzt abschalten oder es aushalten,
+      dass ich dir den ganzen Run lang alles erkl\xE4re. Willst du die Tipps?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180736
+    m_Localized: "Mal sehen, wohin dich dieser betrunkene Magier geschickt hat...
+      Heartlands. Hier ist es ruhig, keine Dimensionsverschiebungen. Die Monster
+      sind trotzdem aggressiv, aber diese Welt ist ziemlich leicht. Genie\xDF es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180737
+    m_Localized: "Mal sehen, wohin dich dieser betrunkene Magier geschickt hat...
+      Badlands. Ich hasse diese dreckige W\xFCste. Die Monster hier sind viel z\xE4her,
+      also nimm dir eine MEGA-Karte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180738
+    m_Localized: "Mal sehen, wohin dich dieser betrunkene Magier geschickt hat...
+      Dreadwood. Dieser Ort ist mir unheimlich. Pass auf: Die Monster sind schneller
+      und Heilung ist schw\xE4cher. Nimm dir eine Stat-Karte, dann wird's leichter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180739
+    m_Localized: "Mal sehen, wohin dich dieser betrunkene Magier geschickt hat...
+      Ashlands. Hei\xDF, hei\xDF, hei\xDF. Keine Ahnung, wie man es hier aush\xE4lt.
+      Hier fallen Karten vom Himmel. Versuch, sie dir vor den Monstern zu schnappen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180740
+    m_Localized: "Mal sehen, wohin dich dieser betrunkene Magier geschickt hat...
+      The Void?! F\xFCr mich ist das der schlimmste Ort und der lustigste zugleich...
+      Hier herrscht ewige Nacht, und aus dem Nichts passieren zuf\xE4llige Dinge.
+      Viel Gl\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180741
+    m_Localized: "W\xE4hle EINE Karte. Upgrades verst\xE4rken deine Skills, Stats
+      verst\xE4rken dich, und Items bringen neue Tricks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180742
+    m_Localized: Ein Freund von mir hat dir ein paar Sachen mitgebracht. Folge dem
+      Pfeil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180743
+    m_Localized: Eine Truhe! Vielleicht ist Loot drin... vielleicht ist es ein Mimic.
+      Vorsicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180744
+    m_Localized: "Ein Boss! Mach ihn schnell platt, mit der Zeit wird er immer w\xFCtender."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180745
+    m_Localized: "Es wird Nacht. Dunkler f\xFCr dich, nicht f\xFCr sie. Und nachts
+      kommen noch mehr von ihnen. Pass auf!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180746
+    m_Localized: Ulti bereit! Zeig ihnen, wer der Boss ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180747
+    m_Localized: "Ein Reroll-W\xFCrfel! Damit tauschst du Karten aus, die dir nicht
+      gefallen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180748
+    m_Localized: "Ein Miniboss. Z\xE4her als der Rest, lass dich nicht in die Enge
+      treiben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180749
+    m_Localized: Du siehst furchtbar aus. Iss das Fleisch, das die Monster fallen
+      lassen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180750
+    m_Localized: "H\xF6rst du das Ticken? Da kommt was."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180751
+    m_Localized: "Der Divine God. T\xF6te ihn und der Run geh\xF6rt dir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36196748287053824
+    m_Localized: "Beliebige Taste zum \xDCberspringen ->"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937793101824
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684736
+    m_Localized: "Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684737
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684738
+    m_Localized: Energiekosten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684739
+    m_Localized: Dauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684740
+    m_Localized: Anzahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684741
+    m_Localized: "Prim\xE4rangriff"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684742
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684743
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36714810002149376
+    m_Localized: Schaden pro Sekunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190782676992
+    m_Localized: "\xDCbersicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231424
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231425
+    m_Localized: Verteidigung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231426
+    m_Localized: Heilung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231427
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231428
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231429
+    m_Localized: Held
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231430
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231431
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231432
+    m_Localized: Zeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231433
+    m_Localized: Erhaltenes Gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231434
+    m_Localized: "Get\xF6tete Monster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231435
+    m_Localized: "Get\xF6tete Minibosse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231436
+    m_Localized: "Get\xF6tete Bosse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231437
+    m_Localized: Gesamtschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231438
+    m_Localized: Schaden pro Sekunde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231439
+    m_Localized: "H\xE4rtester Treffer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231440
+    m_Localized: Kritische Treffer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425728
+    m_Localized: Erlittener Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425729
+    m_Localized: Eingesteckte Treffer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425730
+    m_Localized: "H\xE4rtester eingesteckter Treffer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425731
+    m_Localized: Hat dir am meisten wehgetan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425732
+    m_Localized: Verhinderter Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425733
+    m_Localized: Gesamte Heilung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425734
+    m_Localized: Verschwendete Heilung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425735
+    m_Localized: Basis-HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425736
+    m_Localized: Max. HP am Ende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425737
+    m_Localized: Dem Tod entkommen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425738
+    m_Localized: "Ge\xF6ffnete Truhen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425739
+    m_Localized: "Besuchte H\xE4ndler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425740
+    m_Localized: Benutzte Rerolls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425741
+    m_Localized: "Gew\xE4hlte Karten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425742
+    m_Localized: Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425743
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425744
+    m_Localized: Stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425745
+    m_Localized: "Lvl. {0} \xB7 Minute {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425746
+    m_Localized: In diesem Run gibt's hier nichts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425747
+    m_Localized: Sonstiges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425748
+    m_Localized: Basis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425749
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425750
+    m_Localized: Fleisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425751
+    m_Localized: Perks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425752
+    m_Localized: Begleiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425753
+    m_Localized: Klon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425754
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425755
+    m_Localized: "R\xFCstung (Shop)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425756
+    m_Localized: HP (Shop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425757
+    m_Localized: Wiederbelebung (Shop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425758
+    m_Localized: Meteorschauer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425759
+    m_Localized: Verbrennung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425760
+    m_Localized: Blutung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425761
+    m_Localized: Gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425762
+    m_Localized: Schock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425763
+    m_Localized: Krankheit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425764
+    m_Localized: Natur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954124369920
+    m_Localized: Hat den Run gecarryt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954153730048
+    m_Localized: Nach Quelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954153730049
+    m_Localized: Shop-Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36811936472272896
+    m_Localized: Unverwundbar nach einem Treffer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36811936505827328
+    m_Localized: One-Shot-Schutz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37006587867205632
+    m_Localized: Blutmagier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930544472064
+    m_Localized: "Prim\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930578026496
+    m_Localized: "\xDCberleben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930578026497
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37533501459566592
+    m_Localized: Verlangsamung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705622536192
+    m_Localized: 'Jetzt: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673536
+    m_Localized: "N\xE4chstes: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673537
+    m_Localized: Zum Erstatten nochmal klicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673538
+    m_Localized: Lvl. {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673539
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898336894976
+    m_Localized: Szene wird geladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449408
+    m_Localized: Held wird erstellt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449409
+    m_Localized: Welt wird generiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449410
+    m_Localized: Welt wird betreten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449411
+    m_Localized: "Zuf\xE4llige Map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449412
+    m_Localized: "Auto Play setzt Angriff, Shift und Ulti f\xFCr dich ein. Du musst
+      dich nur noch bewegen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449413
+    m_Localized: "Jeder Held hat 2 Spezialisierungen: Zu Beginn jedes Runs w\xE4hlst
+      du eine davon."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449414
+    m_Localized: "Das gesammelte Gold beh\xE4ltst du auch nach dem Run. Gib es f\xFCr
+      Upgrades aus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449415
+    m_Localized: "Upgrades gelten f\xFCr alle Helden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449416
+    m_Localized: "Die Legend\xE4re Waffe verst\xE4rkt die Waffe jedes Helden auf
+      andere Weise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449417
+    m_Localized: "Die Map Zuf\xE4llig gibt +50% Gold."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449418
+    m_Localized: In den Badlands haben Monster und Bosse +50% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449419
+    m_Localized: In Dreadwood wird Heilung halbiert und die Monster sind schneller.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449420
+    m_Localized: In The Void ist es immer Nacht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449421
+    m_Localized: Ein maximiertes Upgrade kannst du ausschalten, ohne es zu verlieren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449422
+    m_Localized: "Wenn du dir deine Upgrades erstatten l\xE4sst, bekommst du 100%
+      des Goldes zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449423
+    m_Localized: "Bei jedem Level-up w\xE4hlst du eine Karte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449424
+    m_Localized: Reroll tauscht die angebotenen Karten aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449425
+    m_Localized: Begleiter jagen auf dem ganzen Bildschirm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449426
+    m_Localized: "Der Magnet zieht Drops aus gr\xF6\xDFerer Entfernung an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449427
+    m_Localized: Das Upgrade Wiederbelebung gibt dir im Run eine zweite Chance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449428
+    m_Localized: 'Bleib in Bewegung: Wenn du stehen bleibst, umzingelt dich die Horde.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449429
+    m_Localized: Jeder Held spielt sich ganz anders. Probier sie alle aus!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449430
+    m_Localized: Esc (oder Start am Controller) pausiert das Spiel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449431
+    m_Localized: "Jede Map hat ihre eigene Regel: Lies sie, bevor du w\xE4hlst."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535791624192
+    m_Localized: Status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790016
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790017
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790018
+    m_Localized: Max. HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790019
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790020
+    m_Localized: Krit-Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790021
+    m_Localized: Kritischer Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790022
+    m_Localized: Schadensreduktion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790023
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790024
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790025
+    m_Localized: "Fl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790026
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790027
+    m_Localized: Projektile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790028
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790029
+    m_Localized: XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790030
+    m_Localized: Gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790031
+    m_Localized: Lebensraub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496937132032
+    m_Localized: "R\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686464
+    m_Localized: Schild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686465
+    m_Localized: Basis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686466
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686467
+    m_Localized: Spezialisierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686468
+    m_Localized: Welt-Perks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686469
+    m_Localized: "Heldenf\xE4higkeit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686470
+    m_Localized: '{0} (gerade aktiv)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686471
+    m_Localized: Noch kein Bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686472
+    m_Localized: "F\xE4ngt Schaden ab, bevor du HP verlierst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015282454528
+    m_Localized: "Dein Held k\xE4mpft automatisch! Mit diesen 3 K\xE4stchen schaltest
+      du Prim\xE4r, \xDCberleben und Ulti auf Automatik oder nicht. Schalte eins
+      aus, um den Skill selbst zu benutzen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203264
+    m_Localized: "Das sind deine Skills. Mit der Taste unter jedem Skill setzt du
+      ihn selbst ein. Die Ulti l\xE4dt sich auf, wenn du Monster t\xF6test."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203265
+    m_Localized: "Deine versteckten Stats: Krit, R\xFCstung, Tempo und mehr. Fahr
+      mit der Maus dar\xFCber, um zu sehen, welche Karten den Bonus geben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203266
+    m_Localized: "Steig im Level auf und w\xE4hle eine Karte. Deine Items und Stats
+      siehst du hier. Du musst nur laufen und \xFCberleben!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203267
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203268
+    m_Localized: Los geht's!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203269
+    m_Localized: "Tutorial \xFCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203270
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555767296000
+    m_Localized: A / Kreuz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555826016256
+    m_Localized: Y / Dreieck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210560
+    m_Localized: B / Kreis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210561
+    m_Localized: X / Quadrat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210562
+    m_Localized: Steuerkreuz oben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210563
+    m_Localized: Steuerkreuz unten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210564
+    m_Localized: Steuerkreuz links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210565
+    m_Localized: Steuerkreuz rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210566
+    m_Localized: Linker Stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210567
+    m_Localized: Rechter Stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210568
+    m_Localized: Linksklick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210569
+    m_Localized: Rechtsklick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210570
+    m_Localized: Mausrad-Klick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210571
+    m_Localized: Leertaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210572
+    m_Localized: Shift links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210573
+    m_Localized: Shift rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210574
+    m_Localized: Strg links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210575
+    m_Localized: Strg rechts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210576
+    m_Localized: Alt links
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210577
+    m_Localized: Alt rechts
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
