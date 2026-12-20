@@ -587,7 +587,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;火焰大小 +{0};
 Content;card.mage_primary_cooldown.title;Rekindle;重燃;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;火焰冷却 -{0};
 Content;card.mage_primary_duration.title;Lasting Flames;不灭之焰;
-Content;card.mage_primary_duration.desc;+{0} flame cycle. Level 10: endless while held;喷火次数 +{0}。10级：按住即可无限喷火;
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;喷火次数 +{0}。10级：按住即可无限喷火;
 Content;card.mage_shift_anim_speed.title;Swift Blink;迅捷闪现;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;传送速度 +{0};
 Content;card.mage_shift_cooldown.title;Blink Mastery;闪现精通;
@@ -614,7 +614,7 @@ Content;card.ranger_shift_anim_speed.title;Quick Whistle;急促口哨;
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;口哨速度 +{0};
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;猎人疾行;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
-Content;card.ranger_ultimate_anim_speed.title;Swift Knives;迅捷飞刀;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;迅捷飞刀;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.ranger_ultimate_area.title;Broad Blades;宽刃飞刀;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;飞刀大小 +{0};
@@ -625,9 +625,9 @@ Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and 
 Content;spec.barbarian_earthquake.name;Earthquake;地震;
 Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";挥砍会劈裂大地：裂缝中的敌人被减速，被砍中的敌人会眩晕。受到的伤害 -30%，生命上限 +50%。;
 Content;spec.mage_immolation.name;Immolation;烈焰焚身;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers orbiting you.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下环绕你的余烬。;
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下环绕你的余烬。;
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;凤凰契约;
-Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport makes them reborn in explosions, and your Ultimate calls a flock.";凤凰就是你的伤害来源。传送让它们在爆炸中涅槃，大招召来一群凤凰。;
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";凤凰就是你的伤害来源。传送让它们在爆炸中涅槃，大招召来一群凤凰。;
 Content;spec.ranger_beastmaster.name;Beastmaster;兽王;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";你的箭会标记猎物，你的熊会追杀它。吹口哨让熊嘲讽敌人，或者召来狼群。;
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;猩红之箭;
@@ -720,7 +720,7 @@ Content;card.badlands_mage_primary.title;Badlands Flame;Badlands烈焰;
 Content;card.badlands_mage_primary.desc;"+50% Flame damage
 -40% Flame cooldown
 +30% Flame size
-+1 flame cycle";"火焰伤害 +50%
++1 flame cycle (0.75s of fire)";"火焰伤害 +50%
 火焰冷却 -40%
 火焰大小 +30%
 喷火次数 +1";
@@ -859,7 +859,7 @@ Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shard
 +{1} max HP";"大招命中时迸出3枚碎片，每枚造成原伤害的{0}
 生命上限 +{1}";
 Content;spec.rogue_bloodletter.name;Blade Dancer;刃舞者;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;会飞回的回旋镖和追踪敌人的手里剑。投射物卡牌对两者都有效。;
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;会飞回的回旋镖和追踪敌人的手里剑。投射物卡牌对两者都有效。;
 Content;spec.rogue_bombardier.name;Bombardier;爆破手;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";一切都会爆炸：数量越来越多的扇形炸弹、会碎裂的巨型炸弹，以及沿途丢炸弹的翻滚。;
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Badlands回旋镖;
@@ -870,7 +870,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 回旋镖 +2";
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Badlands翻滚;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"翻滚冷却 -40%
++30% Roll speed and distance";"翻滚冷却 -40%
 翻滚速度 +30%";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Badlands手里剑;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
@@ -888,7 +888,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 炸弹 +2";
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Badlands滚雷;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"翻滚冷却 -40%
++30% Roll speed and distance";"翻滚冷却 -40%
 翻滚速度 +30%";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Badlands巨型炸弹;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
@@ -897,7 +897,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 巨型炸弹能量消耗 -40%
 巨型炸弹爆炸范围 +30%";
 Content;card.rogue_bomb_area.title;Big Blast;大爆炸;
-Content;card.rogue_bomb_area.desc;+{0} Bomb Explosion Size;炸弹爆炸范围 +{0};
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;炸弹爆炸范围 +{0};
 Content;card.rogue_bomb_cooldown.title;Quick Hands;手脚麻利;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;炸弹冷却 -{0};
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;炸弹背包;
@@ -905,7 +905,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;炸弹 +{0};
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;快速投掷;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;巨型炸弹投掷速度 +{0};
 Content;card.rogue_bomb_ult_area.title;Big Boom;轰隆巨响;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size;巨型炸弹爆炸范围 +{0};
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);巨型炸弹爆炸范围 +{0};
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;短引线;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.rogue_pulse_area.title;Extra Boomerang;额外回旋镖;
@@ -919,7 +919,7 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;大招能�
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;锋利手里剑;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;手里剑伤害 +{0};
 Content;card.rogue_shift_anim_speed.title;Swift Roll;迅捷翻滚;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed;翻滚速度 +{0};
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;翻滚速度 +{0};
 Content;card.rogue_shift_cooldown.title;Nimble;身手敏捷;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;翻滚冷却 -{0};
 Content;shop.perm_rogue_explosives.title;Explosives;爆破物;
@@ -951,25 +951,25 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;火焰喷射;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;喷出跟随瞄准方向的锥形火焰。火势猛烈：敌人会燃烧4秒。;
 Content;skill.mage_immolation.1.name;Combustion;爆燃;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burn around you detonates at once and the fire spreads.";朝瞄准方向传送。传送后，周围敌人身上的燃烧效果同时引爆，火焰继续蔓延。;
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";朝瞄准方向传送。传送后，周围敌人身上的燃烧效果同时引爆，火焰继续蔓延。;
 Content;skill.mage_immolation.2.name;Fireball;火球;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;投出火球，命中时爆炸，并留下一道火焰，灼烧踩上去的敌人。;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;火焰喷射;
-Content;skill.mage_phoenix_pact.0.desc;Breathes a cone of fire that follows your aim. Your phoenixes are your real damage.;喷出跟随瞄准方向的锥形火焰。凤凰才是你真正的伤害来源。;
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";喷出跟随瞄准方向的锥形火焰。凤凰才是你真正的伤害来源。;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;涅槃;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your phoenixes vanish with you and are reborn around you, each one exploding.";朝瞄准方向传送。凤凰随你一同消失，再在你身边涅槃，每只都会引发爆炸。;
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";朝瞄准方向传送。凤凰随你一同消失，再在你身边涅槃，每只都会引发爆炸。;
 Content;skill.mage_phoenix_pact.2.name;Flock;凤凰群;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls a flock of phoenixes that fight by your side for a few seconds.;分身召来一群凤凰，与你并肩作战数秒。;
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身召来一群凤凰，与你并肩作战数秒。;
 Content;skill.ranger_beastmaster.0.name;Arrow;箭矢;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it and hits it harder.;朝瞄准方向射箭。箭会标记猎物：你的熊会追杀它，并对它造成更高伤害。;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;朝瞄准方向射箭。箭会标记猎物：你的熊会追杀它，并对它造成更高伤害。;
 Content;skill.ranger_beastmaster.1.name;Roar;咆哮;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";吹口哨：你的熊嘲讽附近敌人数秒。如果没有熊，就召来一只。;
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";吹口哨：你的熊嘲讽附近敌人数秒。如果没有熊，就召来一只。;
 Content;skill.ranger_beastmaster.2.name;Pack;兽群;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls a pack of wolves that fight by your side for a few seconds.;分身吹响口哨，召来狼群，与你并肩作战数秒。;
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;分身吹响口哨，召来狼群，与你并肩作战数秒。;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;猩红之箭;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up to 5 times.;射出猩红之箭，穿透2名敌人。流血最多叠加5层。;
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;射出猩红之箭，穿透2名敌人。流血最多叠加5层。;
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;放血;
-Content;skill.ranger_crimson_arrow.1.desc;Detonates every bleed on screen at once. Each bleeding enemy drops a blood orb that heals you.;同时引爆屏幕上所有敌人的流血。每个流血的敌人都会掉落一颗治疗你的血珠。;
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";同时引爆屏幕上所有敌人的流血。每个流血的敌人都会掉落一颗治疗你的血珠。;
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;飞刀旋舞;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;旋转着向四面八方掷出飞刀，使敌人流血。飞刀会留在地上，伤害踩到的敌人。;
 Content;skill.rogue_bloodletter.0.name;Boomerang;回旋镖;
@@ -977,13 +977,13 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;翻滚;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";朝瞄准方向翻滚，免疫伤害并穿过敌人。停下时掷出回旋镖。;
 Content;skill.rogue_bloodletter.2.name;Shurikens;手里剑;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them and comes back.";分身洒出一阵追踪敌人的手里剑，每枚命中3名敌人后飞回。;
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";分身洒出一阵追踪敌人的手里剑，每枚命中3名敌人后飞回。;
 Content;skill.rogue_bombardier.0.name;Bombs;炸弹;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";朝瞄准方向扇形投出炸弹，每颗都会造成范围爆炸。投射物卡牌对炸弹有效。;
 Content;skill.rogue_bombardier.1.name;Roll;翻滚;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";朝瞄准方向翻滚，免疫伤害并穿过敌人，沿途向两侧丢下小炸弹，停下时再留下一颗更大的。;
 Content;skill.rogue_bombardier.2.name;Giant Bomb;巨型炸弹;
-Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;朝瞄准方向投出一颗巨型炸弹，造成大范围爆炸，并碎裂成6颗小炸弹散落四周。;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";朝瞄准方向投出一颗巨型炸弹，造成大范围爆炸，并碎裂成6颗小炸弹散落四周。;
 Content;spec.cleric_benediction.name;Benediction;赐福;
 Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";圣球环绕着你并猎杀敌人，大招召唤巨大的圣所。你会持续缓慢回复生命。;
 Content;skill.cleric_benediction.0.name;Divine Orbs;圣球;
@@ -1059,21 +1059,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;大招能量
 Content;shop.perm_cleric_faith.title;Faith;信仰;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;每级火蛇 +1（赐福：圣球 +1），最多 +5。;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;神圣庇护;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each charge adds 1/4 of your current HP to a bubble that absorbs damage.;盾击和大招提供护盾充能。每层充能增加相当于你当前生命1/4的护盾值，护盾可吸收伤害。;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;盾击和大招提供护盾充能。每层充能增加相当于你当前生命1/4的护盾值，护盾可吸收伤害。;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;飞锤;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;近距离投出战锤，命中时爆炸。;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;盾击;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";用盾牌猛击四周：击退敌人并使其眩晕，同时投出战锤。盾击期间免疫伤害。提供1层护盾充能。;
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";用盾牌猛击四周：击退敌人并使其眩晕，同时投出战锤。盾击期间免疫伤害。提供1层护盾充能。;
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;环绕之剑;
-Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";召唤环绕你的剑，命中碰到的每个敌人。提供2层护盾充能。;
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";召唤环绕你的剑，命中碰到的每个敌人。提供2层护盾充能。;
 Content;spec.paladin_judgment.name;Judgment;审判;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;你的战锤会击退并震晕敌人。生存技能掷出弹射的盾牌，大招从天上砸下巨锤。;
 Content;skill.paladin_judgment.0.name;Hammer Throw;飞锤;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";投出命中时爆炸的战锤。每次命中都会击退敌人并使其短暂眩晕，每名敌人最多2次。;
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";投出命中时爆炸的战锤。每次命中都会击退敌人并使其短暂眩晕，每名敌人最多2次。;
 Content;skill.paladin_judgment.1.name;Avenger's Shield;复仇者之盾;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";掷出从不落空的追踪盾牌：命中一名敌人，使其眩晕，再弹射到下一名，最后飞回你手中。可命中3名敌人。;
 Content;skill.paladin_judgment.2.name;Sky Hammer;天降神锤;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim. On auto, it falls on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";分身在你瞄准的位置从天上砸下巨锤。自动释放时，会砸向Boss或最密集的怪群。它把屏幕上的所有敌人拉向中心，再将其碾压并震晕。;
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";分身在你瞄准的位置从天上砸下巨锤。自动释放时，会砸向Boss或最密集的怪群。它把屏幕上的所有敌人拉向中心，再将其碾压并震晕。;
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Badlands战锤;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1119,9 +1119,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;环绕之
 Content;card.paladin_blade_speed.title;Whirling Steel;旋风钢刃;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;环绕之剑速度 +{0};
 Content;card.paladin_blades.title;Blade Choir;剑之合唱;
-Content;card.paladin_blades.desc;Double the Orbiting Blades;环绕之剑数量翻倍;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);环绕之剑数量翻倍;
 Content;card.paladin_bubble_size.title;Greater Aegis;强效庇护;
-Content;card.paladin_bubble_size.desc;+{0} Shield per Charge;每层充能的护盾量 +{0};
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;每层充能的护盾量 +{0};
 Content;card.paladin_cooldown.title;Quick Throw;快速投掷;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;飞锤冷却 -{0};
 Content;card.paladin_hammer_area.title;Heavy Impact;沉重冲击;
@@ -1413,21 +1413,21 @@ Content;card.ranger_bigger_pack.desc;+{0} Wolves;狼 +{0};
 Content;card.ranger_hemorrhage.title;Hemorrhage;大出血;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;流血叠加上限 +{0}层;
 Content;card.ranger_marked_prey.title;Marked Prey;锁定猎物;
-Content;card.ranger_marked_prey.desc;+{0} Damage on Marked Prey;对被标记猎物的伤害 +{0};
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;对被标记猎物的伤害 +{0};
 Content;card.ranger_primary_damage.title;Sharp Arrows;利箭;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;贪婪放血;
-Content;card.ranger_voracious_bloodletting.desc;+{0} Heal per Orb;每颗血珠的治疗量 +{0};
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);每颗血珠的治疗量 +{0};
 Content;card.mage_bigger_flock.title;Bigger Flock;壮大凤凰群;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;凤凰群中的凤凰数量 +{0};
 Content;card.mage_living_embers.title;Living Embers;活化余烬;
-Content;card.mage_living_embers.desc;+{0} Max Embers;余烬上限 +{0};
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);余烬上限 +{0};
 Content;card.mage_phoenix_nest.title;Phoenix Nest;凤凰之巢;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;凤凰 +{0};
 Content;card.mage_primary_damage.title;Searing Flames;灼热烈焰;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.mage_voracious_combustion.title;Voracious Combustion;贪婪爆燃;
-Content;card.mage_voracious_combustion.desc;+{0} Combustion Damage;爆燃伤害 +{0};
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);爆燃伤害 +{0};
 Content;card.druid_feral_primary_damage.title;Sharp Claws;锋利爪牙;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;利爪伤害 +{0};
 Content;card.druid_feral_thick_hide.title;Thick Hide;厚皮;
@@ -1441,9 +1441,9 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;手里剑 +{0};
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;弹射之刃;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;每枚手里剑命中的敌人 +{0};
 Content;card.rogue_bomb_giant_shards.title;More Shards;更多碎片;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;巨型炸弹分裂出的小炸弹 +{0};
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;巨型炸弹分裂出的小炸弹 +{0};
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;爆炸轨迹;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;翻滚时两侧的炸弹各 +{0};
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);翻滚时两侧的炸弹各 +{0};
 Content;card.cleric_fire_jumps.title;Spreading Fire;蔓延之火;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);火蛇跳跃次数 +{0};
 Content;card.cleric_mark_heal.title;Merciful Judgment;慈悲审判;

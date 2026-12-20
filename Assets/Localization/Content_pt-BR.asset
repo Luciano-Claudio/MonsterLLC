@@ -707,7 +707,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} ciclo de chama. No n\xEDvel 10, dura enquanto voc\xEA segurar"
+    m_Localized: "+{0} ciclo de chama (0,75s de fogo cada). No n\xEDvel 10, dura
+      enquanto voc\xEA atacar"
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -815,7 +816,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Facas Velozes
+    m_Localized: "Pressa do Ca\xE7ador"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -863,7 +864,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1089245189
     m_Localized: "Suas chamas queimam forte. O teleporte detona todas as queimaduras
-      em volta, e quem morre queimando deixa brasas orbitando voc\xEA."
+      em volta, e quem morre queimando deixa brasas que orbitam voc\xEA por 5s e
+      queimam quem encostar."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -871,8 +873,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: "Suas f\xEAnix s\xE3o o seu dano. O teleporte faz elas renascerem
-      explodindo, e a Ultimate chama uma revoada."
+    m_Localized: "Voc\xEA come\xE7a com uma f\xEAnix que causa 250% do seu dano.
+      O teleporte faz suas f\xEAnix renascerem explodindo, e a Ultimate chama uma
+      revoada."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -1228,7 +1231,7 @@ MonoBehaviour:
       +30%
       de Tamanho da Chama
 
-      +1 ciclo de chama'
+      +1 ciclo de chama (0,75s de fogo)'
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403719
@@ -1561,7 +1564,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1181420473847808
     m_Localized: "Um bumerangue que volta e shurikens que ca\xE7am os inimigos. Cartas
-      de proj\xE9til valem nos dois."
+      de proj\xE9til valem nos dois. Voc\xEA ganha 4x de energia da Ultimate por
+      abate."
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1591,9 +1595,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224194
-    m_Localized: '-40% de cooldown da Cambalhota
-
-      +30% de velocidade da Cambalhota'
+    m_Localized: "-40% de cooldown da Cambalhota\n+30% de velocidade e dist\xE2ncia
+      da Cambalhota"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
@@ -1623,9 +1626,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224200
-    m_Localized: '-40% de cooldown da Cambalhota
-
-      +30% de velocidade da Cambalhota'
+    m_Localized: "-40% de cooldown da Cambalhota\n+30% de velocidade e dist\xE2ncia
+      da Cambalhota"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
@@ -1674,7 +1676,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
-    m_Localized: "+{0} de Tamanho da Explos\xE3o da Bomba Gigante"
+    m_Localized: "+{0} de Tamanho da Explos\xE3o da Bomba Gigante (e das bombas menores)"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418502
@@ -1698,7 +1700,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418497
-    m_Localized: "+{0} de Tamanho da Explos\xE3o da Bomba"
+    m_Localized: "+{0} de Tamanho da Explos\xE3o das Bombas do Prim\xE1rio"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418498
@@ -1738,7 +1740,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418521
-    m_Localized: +{0} de Velocidade da Cambalhota
+    m_Localized: "+{0} de Velocidade e Dist\xE2ncia da Cambalhota"
     m_Metadata:
       m_Items: []
   - m_Id: 1188031049273344
@@ -1813,8 +1815,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093290
-    m_Localized: "Atira flechas carmesim que atravessam 2 inimigos. O Sangramento
-      acumula at\xE9 5 vezes."
+    m_Localized: "Atira flechas carmesim que atravessam 2 inimigos e fazem sangrar
+      por 4s. O Sangramento acumula at\xE9 5 vezes."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093291
@@ -1822,8 +1824,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: "Estoura de uma vez todos os sangramentos da tela. Cada inimigo
-      sangrando solta um orbe de sangue que cura voc\xEA."
+    m_Localized: "Estoura todos os sangramentos da tela, causando de uma vez o dano
+      que faltava. Cada inimigo sangrando solta um orbe de sangue que voa at\xE9
+      voc\xEA e cura 1% do HP m\xE1ximo (at\xE9 20 orbes)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -1840,8 +1843,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. A flecha marca a presa:
-      o urso ca\xE7a ela e bate mais forte."
+    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. A flecha marca um inimigo
+      por 5s: o urso e os lobos ca\xE7am ele e causam 50% mais dano nele."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -1849,8 +1852,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: 'Assobio: o urso provoca os inimigos perto por alguns segundos.
-      Sem urso, chama um.'
+    m_Localized: "Assobio: por 4s, os inimigos comuns perto do urso atacam ele em
+      vez de voc\xEA. Sem urso, chama um."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -1858,8 +1861,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093288
-    m_Localized: Um clone assobia e chama uma matilha de lobos que luta do seu lado
-      por alguns segundos.
+    m_Localized: Um clone assobia e chama 3 lobos que lutam do seu lado por 10s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093271
@@ -1876,8 +1878,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: "Teleporta na dire\xE7\xE3o da mira. Na chegada, todas as queimaduras
-      em volta detonam de uma vez e o fogo se espalha."
+    m_Localized: "Teleporta na dire\xE7\xE3o da mira. Na chegada, quem est\xE1 queimando
+      em volta explode, leva 150% do dano que a queimadura ainda ia causar e espalha
+      o fogo para quem est\xE1 ao lado."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1894,8 +1897,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: "Solta um cone de fogo que segue a mira. As suas f\xEAnix s\xE3o
-      o seu dano de verdade."
+    m_Localized: "Solta um cone de fogo que segue a mira, com metade do dano. Cartas
+      de Dano do Prim\xE1rio tamb\xE9m fortalecem as suas f\xEAnix."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -1903,8 +1906,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093280
-    m_Localized: "Teleporta na dire\xE7\xE3o da mira. As suas f\xEAnix somem junto
-      e renascem em volta de voc\xEA, cada uma explodindo."
+    m_Localized: "Teleporta na dire\xE7\xE3o da mira. As suas f\xEAnix permanentes
+      somem junto e renascem em volta de voc\xEA, cada uma explodindo."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093281
@@ -1912,8 +1915,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093282
-    m_Localized: "Um clone chama uma revoada de f\xEAnix que luta do seu lado por
-      alguns segundos."
+    m_Localized: "Um clone chama 2 f\xEAnix tempor\xE1rias que explodem ao chegar
+      e lutam do seu lado por 10s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1996,8 +1999,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093300
-    m_Localized: "Um clone arremessa uma chuva de shurikens que ca\xE7am os inimigos;
-      cada uma acerta 3 e volta."
+    m_Localized: "Um clone arremessa 8 shurikens que ca\xE7am os inimigos; cada uma
+      acerta 3 inimigos diferentes e volta."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093301
@@ -2024,7 +2027,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093306
     m_Localized: "Arremessa uma bomba gigante na dire\xE7\xE3o da mira. Ela explode
-      numa \xE1rea enorme e se estilha\xE7a em 6 bombas menores ao redor."
+      numa \xE1rea enorme e se estilha\xE7a em 6 bombas menores ao redor, cada uma
+      com 25% do dano dela."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
@@ -2281,8 +2285,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: "O Golpe de Escudo e a Ultimate d\xE3o cargas de escudo. Cada carga
-      soma 1/4 do seu HP atual numa bolha que absorve dano."
+    m_Localized: "O Golpe de Escudo e a Ultimate d\xE3o cargas de escudo. Cada uma
+      soma 25% do HP atual numa bolha que absorve dano at\xE9 quebrar (limite: seu
+      HP m\xE1ximo)."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2304,9 +2309,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349764
-    m_Localized: "Golpeia em volta com o escudo: empurra os inimigos, os atordoa
-      e tamb\xE9m arremessa seus martelos. Fica imune a dano durante o golpe. D\xE1
-      1 carga de escudo."
+    m_Localized: "Golpeia em volta com o escudo: empurra e atordoa os inimigos e
+      arremessa os mesmos martelos do ataque prim\xE1rio. Fica imune a dano durante
+      o golpe. D\xE1 1 carga de escudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2336,19 +2341,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: "Arremessa um martelo que explode no impacto. Todo acerto empurra
-      os inimigos e os atordoa por pouco tempo, at\xE9 2 vezes por inimigo."
+    m_Localized: "Arremessa um martelo que explode no impacto e empurra os inimigos
+      em todo acerto. Tamb\xE9m atordoa por pouco tempo, mas s\xF3 2 vezes por inimigo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349766
-    m_Localized: "Invoca espadas que giram em volta de voc\xEA, acertando todo inimigo
-      que tocam. D\xE1 2 cargas de escudo."
+    m_Localized: "Invoca 2 espadas que giram em volta de voc\xEA por 8s, acertando
+      todo inimigo que tocam. D\xE1 2 cargas de escudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: "Um clone solta um martelo gigante do c\xE9u onde voc\xEA mirar.
-      No autom\xE1tico, ele cai no boss ou na maior horda. Ele puxa todos os inimigos
-      da tela para o centro e depois esmaga e atordoa."
+    m_Localized: "Um clone solta um martelo gigante do c\xE9u onde voc\xEA mirar
+      (no autom\xE1tico, no boss ou na maior horda). Ele puxa todos os inimigos comuns
+      da tela para o centro, depois esmaga e atordoa quem estiver embaixo."
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069846
@@ -2412,7 +2417,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069837
-    m_Localized: "Dobra as Espadas Girat\xF3rias"
+    m_Localized: "Dobra as Espadas Girat\xF3rias (2 > 4 > 8)"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069834
@@ -2460,7 +2465,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} de Escudo por Carga
+    m_Localized: Cargas de escudo {0} mais fortes
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069848
@@ -3451,7 +3456,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} de Cura por Orbe
+    m_Localized: "+{0} do HP m\xE1ximo de cura por orbe (come\xE7a em 1%)"
     m_Metadata:
       m_Items: []
   - m_Id: 2354984270991360
@@ -3467,7 +3472,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128708
-    m_Localized: +{0} de Dano na Presa Marcada
+    m_Localized: +{0} de Dano do Urso e dos Lobos na Presa Marcada
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284869
@@ -3483,7 +3488,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284872
-    m_Localized: "+{0} de Dano da Combust\xE3o"
+    m_Localized: "+{0} no dano da Combust\xE3o (come\xE7a em 150%)"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284865
@@ -3491,7 +3496,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284866
-    m_Localized: "+{0} Brasas no M\xE1ximo"
+    m_Localized: "+{0} Brasas no M\xE1ximo (come\xE7a em 8)"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284867
@@ -3563,7 +3568,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326342
-    m_Localized: "+{0} Estilha\xE7os da Bomba Gigante"
+    m_Localized: +{0} Bombas Menores da Bomba Gigante
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326343
@@ -3571,7 +3576,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326344
-    m_Localized: +{0} Bombas de cada lado da Cambalhota
+    m_Localized: "+{0} Bomba de cada lado da Cambalhota (come\xE7a com 3)"
     m_Metadata:
       m_Items: []
   - m_Id: 2683196670775296

@@ -17,7 +17,7 @@ MonoBehaviour:
   slot: 0
   displayName: Blade Dancer
   description: A boomerang that comes back and shurikens that hunt enemies. Projectile
-    cards work on both.
+    cards work on both. You gain 4x Ultimate energy per kill.
   icon: {fileID: -7008412969330441016, guid: c1805d192a1259b48b08d28809111fce, type: 3}
   tags: 2050
   skillNames:
@@ -29,5 +29,5 @@ MonoBehaviour:
     way back.
   - Rolls toward your aim, immune to damage and passing through enemies. Where you
     stop, throws your boomerangs.
-  - A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them
+  - A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies
     and comes back.

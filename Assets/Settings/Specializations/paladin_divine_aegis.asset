@@ -16,8 +16,9 @@ MonoBehaviour:
   heroId: Paladin
   slot: 0
   displayName: Divine Aegis
-  description: Shield Bash and your Ultimate give shield charges. Each charge adds
-    1/4 of your current HP to a bubble that absorbs damage.
+  description: 'Shield Bash and your Ultimate give shield charges. Each one adds
+    25% of your current HP to a bubble that absorbs damage until it breaks (limit:
+    your max HP).'
   icon: {fileID: -1464060631, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 48
   skillNames:
@@ -26,7 +27,8 @@ MonoBehaviour:
   - Orbiting Blades
   skillDescriptions:
   - Throws a hammer a short distance that explodes on impact.
-  - 'Bashes all around with the shield: pushes enemies back and stuns them, and also
-    throws your hammers. Immune to damage during the bash. Gives 1 shield charge.'
-  - Summons swords that orbit around you, hitting every enemy they touch. Gives 2
-    shield charges.
+  - 'Bashes all around with the shield: pushes enemies back, stuns them and throws
+    the same hammers as your primary attack. Immune to damage during the bash. Gives
+    1 shield charge.'
+  - Summons 2 swords that orbit around you for 8s, hitting every enemy they touch.
+    Gives 2 shield charges.

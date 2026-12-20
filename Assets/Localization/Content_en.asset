@@ -763,7 +763,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: '+{0} flame cycle. Level 10: endless while held'
+    m_Localized: '+{0} flame cycle (0.75s of fire each). Level 10: endless while
+      attacking'
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -871,7 +872,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Swift Knives
+    m_Localized: Hunter's Rush
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -919,7 +920,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1089245189
     m_Localized: Your flames burn hard. Teleport detonates every burn around you,
-      and enemies that die burning leave embers orbiting you.
+      and enemies that die burning leave embers that orbit you for 5s and set others
+      on fire.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -927,8 +929,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: Your phoenixes are your damage. Teleport makes them reborn in explosions,
-      and your Ultimate calls a flock.
+    m_Localized: You start with a phoenix that deals 250% of your damage. Teleport
+      makes your phoenixes reborn in explosions, and your Ultimate calls a flock.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -1258,7 +1260,7 @@ MonoBehaviour:
       +30% Flame
       size
 
-      +1 flame cycle'
+      +1 flame cycle (0.75s of fire)'
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403719
@@ -1657,7 +1659,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1181420473847808
     m_Localized: A boomerang that comes back and shurikens that hunt enemies. Projectile
-      cards work on both.
+      cards work on both. You gain 4x Ultimate energy per kill.
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1689,7 +1691,7 @@ MonoBehaviour:
   - m_Id: 1187222857224194
     m_Localized: '-40% Roll cooldown
 
-      +30% Roll speed'
+      +30% Roll speed and distance'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
@@ -1727,7 +1729,7 @@ MonoBehaviour:
   - m_Id: 1187222857224200
     m_Localized: '-40% Roll cooldown
 
-      +30% Roll speed'
+      +30% Roll speed and distance'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
@@ -1748,7 +1750,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418497
-    m_Localized: +{0} Bomb Explosion Size
+    m_Localized: +{0} Primary Bomb Explosion Size
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418498
@@ -1780,7 +1782,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
-    m_Localized: +{0} Giant Bomb Explosion Size
+    m_Localized: +{0} Giant Bomb Explosion Size (smaller bombs too)
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418506
@@ -1836,7 +1838,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418521
-    m_Localized: +{0} Roll Speed
+    m_Localized: +{0} Roll Speed and Distance
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418522
@@ -1980,8 +1982,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Teleports toward your aim. On arrival, every burn around you detonates
-      at once and the fire spreads.
+    m_Localized: Teleports toward your aim. On arrival, every burning enemy around
+      you explodes, taking 150% of the burn damage it still had left, and the fire
+      spreads to enemies next to it.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1998,8 +2001,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: Breathes a cone of fire that follows your aim. Your phoenixes are
-      your real damage.
+    m_Localized: Breathes a cone of fire that follows your aim, dealing half damage.
+      Cards that raise your Primary Damage also strengthen your phoenixes.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -2007,8 +2010,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093280
-    m_Localized: Teleports toward your aim. Your phoenixes vanish with you and are
-      reborn around you, each one exploding.
+    m_Localized: Teleports toward your aim. Your permanent phoenixes vanish with
+      you and are reborn around you, each one exploding.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093281
@@ -2016,8 +2019,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093282
-    m_Localized: A clone calls a flock of phoenixes that fight by your side for a
-      few seconds.
+    m_Localized: A clone calls 2 temporary phoenixes that explode as they arrive
+      and fight by your side for 10s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093283
@@ -2025,8 +2028,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: 'Shoots arrows toward your aim. The arrow marks the prey: your bear
-      hunts it and hits it harder.'
+    m_Localized: 'Shoots arrows toward your aim. The arrow marks one enemy for 5s:
+      your bear and wolves hunt it and deal 50% more damage to it.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -2034,8 +2037,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: 'Whistle: your bear taunts nearby enemies for a few seconds. With
-      no bear, it calls one.'
+    m_Localized: 'Whistle: for 4s, common enemies near your bear attack it instead
+      of you. With no bear, it calls one.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -2043,8 +2046,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093288
-    m_Localized: A clone whistles and calls a pack of wolves that fight by your side
-      for a few seconds.
+    m_Localized: A clone whistles and calls 3 wolves that fight by your side for
+      10s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093289
@@ -2052,8 +2055,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093290
-    m_Localized: Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up
-      to 5 times.
+    m_Localized: Shoots crimson arrows that pierce 2 enemies and make them bleed
+      for 4s. Bleeding stacks up to 5 times.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093291
@@ -2061,8 +2064,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: Detonates every bleed on screen at once. Each bleeding enemy drops
-      a blood orb that heals you.
+    m_Localized: Detonates every bleed on screen, dealing all the damage it had left
+      at once. Each bleeding enemy drops a blood orb that flies to you and heals
+      1% of your max HP (up to 20 orbs).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -2097,8 +2101,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093300
-    m_Localized: A clone throws a rain of shurikens that hunt enemies; each one hits
-      3 of them and comes back.
+    m_Localized: A clone throws 8 shurikens that hunt enemies; each one hits 3 different
+      enemies and comes back.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093301
@@ -2125,7 +2129,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093306
     m_Localized: Throws a giant bomb toward your aim. It explodes in a huge area
-      and shatters into 6 smaller bombs around it.
+      and shatters into 6 smaller bombs around it, each with 25% of its damage.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504326590464
@@ -2390,8 +2394,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: Shield Bash and your Ultimate give shield charges. Each charge adds
-      1/4 of your current HP to a bubble that absorbs damage.
+    m_Localized: 'Shield Bash and your Ultimate give shield charges. Each one adds
+      25% of your current HP to a bubble that absorbs damage until it breaks (limit:
+      your max HP).'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2407,9 +2412,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349764
-    m_Localized: 'Bashes all around with the shield: pushes enemies back and stuns
-      them, and also throws your hammers. Immune to damage during the bash. Gives
-      1 shield charge.'
+    m_Localized: 'Bashes all around with the shield: pushes enemies back, stuns them
+      and throws the same hammers as your primary attack. Immune to damage during
+      the bash. Gives 1 shield charge.'
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2417,8 +2422,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349766
-    m_Localized: Summons swords that orbit around you, hitting every enemy they touch.
-      Gives 2 shield charges.
+    m_Localized: Summons 2 swords that orbit around you for 8s, hitting every enemy
+      they touch. Gives 2 shield charges.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2435,8 +2440,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: Throws a hammer that explodes on impact. Every hit knocks enemies
-      back and briefly stuns them, up to 2 times per enemy.
+    m_Localized: Throws a hammer that explodes on impact and knocks enemies back
+      on every hit. It also stuns briefly, but only 2 times per enemy.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
@@ -2453,9 +2458,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: A clone drops a giant hammer from the sky where you aim. On auto,
-      it falls on the boss or the biggest horde. It pulls every enemy on screen to
-      the center, then crushes and stuns them.
+    m_Localized: A clone drops a giant hammer from the sky where you aim (on auto,
+      on the boss or the biggest horde). It pulls every common enemy on screen to
+      the center, then crushes and stuns whoever is under it.
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2583,7 +2588,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069837
-    m_Localized: Double the Orbiting Blades
+    m_Localized: Double the Orbiting Blades (2 > 4 > 8)
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069838
@@ -2591,7 +2596,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} Shield per Charge
+    m_Localized: Shield charges are {0} stronger
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069840
@@ -3614,7 +3619,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128708
-    m_Localized: +{0} Damage on Marked Prey
+    m_Localized: +{0} Bear and Wolf Damage on Marked Prey
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128709
@@ -3630,7 +3635,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} Heal per Orb
+    m_Localized: +{0} of max HP healed per orb (starts at 1%)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736
@@ -3646,7 +3651,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284866
-    m_Localized: +{0} Max Embers
+    m_Localized: +{0} Max Embers (starts at 8)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284867
@@ -3670,7 +3675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284872
-    m_Localized: +{0} Combustion Damage
+    m_Localized: +{0} to Combustion damage (starts at 150%)
     m_Metadata:
       m_Items: []
   - m_Id: 2408460741021696
@@ -3726,7 +3731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326342
-    m_Localized: +{0} Giant Bomb Shards
+    m_Localized: +{0} Smaller Bombs from the Giant Bomb
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326343
@@ -3734,7 +3739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326344
-    m_Localized: +{0} Bombs on each side of the Roll
+    m_Localized: +{0} Bomb on each side of the Roll (starts at 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196670775296

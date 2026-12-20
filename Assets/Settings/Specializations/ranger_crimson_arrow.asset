@@ -25,8 +25,10 @@ MonoBehaviour:
   - Bloodletting
   - Knife Spin
   skillDescriptions:
-  - Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up to 5 times.
-  - Detonates every bleed on screen at once. Each bleeding enemy drops a blood orb
-    that heals you.
+  - Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding
+    stacks up to 5 times.
+  - Detonates every bleed on screen, dealing all the damage it had left at once.
+    Each bleeding enemy drops a blood orb that flies to you and heals 1% of your
+    max HP (up to 20 orbs).
   - Spins and throws knives in every direction. They make enemies bleed and stay
     on the ground hurting whoever steps on them.

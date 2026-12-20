@@ -15,13 +15,20 @@ MonoBehaviour:
   id: mage_primary_duration
   kind: 1
   title: Lasting Flames
-  description: '+{0} flame cycle. Level 10: endless while held'
+  description: '+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking'
   icon: {fileID: 1340738018, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 1
   stat: 73
   valuePerLevel: 1
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Mage
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

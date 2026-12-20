@@ -25,9 +25,8 @@ MonoBehaviour:
   - Roar
   - Pack
   skillDescriptions:
-  - 'Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it
-    and hits it harder.'
-  - 'Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it
-    calls one.'
-  - A clone whistles and calls a pack of wolves that fight by your side for a few
-    seconds.
+  - 'Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and
+    wolves hunt it and deal 50% more damage to it.'
+  - 'Whistle: for 4s, common enemies near your bear attack it instead of you. With
+    no bear, it calls one.'
+  - A clone whistles and calls 3 wolves that fight by your side for 10s.

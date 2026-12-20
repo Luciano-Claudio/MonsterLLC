@@ -15,16 +15,18 @@ MonoBehaviour:
   id: rogue_shift_anim_speed
   kind: 1
   title: Swift Roll
-  description: +{0} Roll Speed
+  description: +{0} Roll Speed and Distance
   icon: {fileID: -4319964538140293128, guid: 2e9c1c80d95ce2941bd02a55433cbaf0, type: 3}
   ability: 2
   stat: 3
   valuePerLevel: 0.1
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Rogue
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

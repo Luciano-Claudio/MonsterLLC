@@ -17,7 +17,8 @@ MonoBehaviour:
   slot: 0
   displayName: Immolation
   description: Your flames burn hard. Teleport detonates every burn around you, and
-    enemies that die burning leave embers orbiting you.
+    enemies that die burning leave embers that orbit you for 5s and set others on
+    fire.
   icon: {fileID: 1340738018, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 2049
   skillNames:
@@ -27,7 +28,8 @@ MonoBehaviour:
   skillDescriptions:
   - 'Breathes a cone of fire that follows your aim. The fire burns hard: enemies
     burn for 4 seconds.'
-  - Teleports toward your aim. On arrival, every burn around you detonates at once
-    and the fire spreads.
+  - Teleports toward your aim. On arrival, every burning enemy around you explodes,
+    taking 150% of the burn damage it still had left, and the fire spreads to enemies
+    next to it.
   - Throws a fireball that explodes on impact and leaves a trail of fire that burns
     whoever walks over it.

@@ -587,7 +587,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} de tamaño de la llama;
 Content;card.mage_primary_cooldown.title;Rekindle;Reavivar;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} de cooldown de la llama;
 Content;card.mage_primary_duration.title;Lasting Flames;Llamas duraderas;
-Content;card.mage_primary_duration.desc;+{0} flame cycle. Level 10: endless while held;+{0} ciclo de llama. En el nivel 10 no se apaga mientras mantengas presionado;
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;+{0} ciclo de llama. En el nivel 10 no se apaga mientras mantengas presionado;
 Content;card.mage_shift_anim_speed.title;Swift Blink;Teletransporte veloz;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} de velocidad del teletransporte;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Maestría del teletransporte;
@@ -614,7 +614,7 @@ Content;card.ranger_shift_anim_speed.title;Quick Whistle;Silbido rápido;
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} de velocidad del silbido;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Prisa del cazador;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown de Supervivencia;
-Content;card.ranger_ultimate_anim_speed.title;Swift Knives;Cuchillos veloces;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Cuchillos veloces;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} de velocidad de animación de la Ulti;
 Content;card.ranger_ultimate_area.title;Broad Blades;Cuchillos anchos;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} de tamaño del cuchillo;
@@ -625,9 +625,9 @@ Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and 
 Content;spec.barbarian_earthquake.name;Earthquake;Terremoto;
 Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";Tu golpe parte el suelo: los enemigos sobre la grieta se mueven más lento y el golpe los aturde. Recibes 30% menos de daño y tienes 50% más de vida.;
 Content;spec.mage_immolation.name;Immolation;Inmolación;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers orbiting you.";"Tus llamas queman fuerte. El teletransporte detona todas las quemaduras a tu alrededor, y los enemigos que mueren quemados dejan brasas que giran en torno a ti.";
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Tus llamas queman fuerte. El teletransporte detona todas las quemaduras a tu alrededor, y los enemigos que mueren quemados dejan brasas que giran en torno a ti.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Pacto del fénix;
-Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport makes them reborn in explosions, and your Ultimate calls a flock.";"Tus fénix son tu principal fuente de daño. El teletransporte los hace renacer con una explosión, y tu Ulti llama a una bandada.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Tus fénix son tu principal fuente de daño. El teletransporte los hace renacer con una explosión, y tu Ulti llama a una bandada.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Señor de las bestias;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Tu flecha marca a la presa y tu oso la caza. Silba para que el oso provoque a los enemigos, o llama a la manada.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Flecha carmesí;
@@ -720,7 +720,7 @@ Content;card.badlands_mage_primary.title;Badlands Flame;Llama de las Badlands;
 Content;card.badlands_mage_primary.desc;"+50% Flame damage
 -40% Flame cooldown
 +30% Flame size
-+1 flame cycle";"+50% de daño de la llama
++1 flame cycle (0.75s of fire)";"+50% de daño de la llama
 -40% de cooldown de la llama
 +30% de tamaño de la llama
 +1 ciclo de llama";
@@ -859,7 +859,7 @@ Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shard
 +{1} max HP";"Los golpes de la Ulti sueltan 3 fragmentos con {0} del daño
 +{1} de vida máxima";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Danzante de cuchillas;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;Un búmeran que vuelve y shurikens que cazan enemigos. Las cartas de proyectil sirven para los dos.;
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;Un búmeran que vuelve y shurikens que cazan enemigos. Las cartas de proyectil sirven para los dos.;
 Content;spec.rogue_bombardier.name;Bombardier;Bombardero;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";"Todo explota: bombas en un abanico que crece, una bomba gigante que se fragmenta y una voltereta que suelta bombas.";
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Búmeran de las Badlands;
@@ -870,7 +870,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 +2 búmeranes";
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Voltereta de las Badlands;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"-40% de cooldown de la voltereta
++30% Roll speed and distance";"-40% de cooldown de la voltereta
 +30% de velocidad de la voltereta";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Shurikens de las Badlands;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
@@ -888,7 +888,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 +2 bombas";
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Voltereta de las Badlands;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"-40% de cooldown de la voltereta
++30% Roll speed and distance";"-40% de cooldown de la voltereta
 +30% de velocidad de la voltereta";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Bomba gigante de las Badlands;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
@@ -897,7 +897,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% de costo de energía de la bomba gigante
 +30% de tamaño de la explosión de la bomba gigante";
 Content;card.rogue_bomb_area.title;Big Blast;Gran explosión;
-Content;card.rogue_bomb_area.desc;+{0} Bomb Explosion Size;+{0} de tamaño de la explosión de la bomba;
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} de tamaño de la explosión de la bomba;
 Content;card.rogue_bomb_cooldown.title;Quick Hands;Manos rápidas;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;-{0} de cooldown de la bomba;
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;Bolsa de bombas;
@@ -905,7 +905,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;+{0} bomba;
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;Lanzamiento rápido;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;+{0} de velocidad de lanzamiento de la bomba gigante;
 Content;card.rogue_bomb_ult_area.title;Big Boom;Gran estallido;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size;+{0} de tamaño de la explosión de la bomba gigante;
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} de tamaño de la explosión de la bomba gigante;
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;Mecha corta;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de costo de energía de la Ulti;
 Content;card.rogue_pulse_area.title;Extra Boomerang;Búmeran extra;
@@ -919,7 +919,7 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de cos
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;Shurikens afilados;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;+{0} de daño de los shurikens;
 Content;card.rogue_shift_anim_speed.title;Swift Roll;Voltereta veloz;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed;+{0} de velocidad de la voltereta;
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} de velocidad de la voltereta;
 Content;card.rogue_shift_cooldown.title;Nimble;Ágil;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} de cooldown de la voltereta;
 Content;shop.perm_rogue_explosives.title;Explosives;Explosivos;
@@ -951,25 +951,25 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Lanzallamas;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Lanza un cono de fuego que sigue tu mira. El fuego quema fuerte: los enemigos arden durante 4 segundos.;
 Content;skill.mage_immolation.1.name;Combustion;Combustión;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burn around you detonates at once and the fire spreads.";"Te teletransportas hacia donde apuntas. Al llegar, todas las quemaduras a tu alrededor detonan a la vez y el fuego se propaga.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Te teletransportas hacia donde apuntas. Al llegar, todas las quemaduras a tu alrededor detonan a la vez y el fuego se propaga.";
 Content;skill.mage_immolation.2.name;Fireball;Bola de fuego;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;Lanza una bola de fuego que explota al impactar y deja un rastro de fuego que quema a quien lo pise.;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Lanzallamas;
-Content;skill.mage_phoenix_pact.0.desc;Breathes a cone of fire that follows your aim. Your phoenixes are your real damage.;Lanza un cono de fuego que sigue tu mira. Tus fénix son tu principal fuente de daño.;
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";Lanza un cono de fuego que sigue tu mira. Tus fénix son tu principal fuente de daño.;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;Renacer;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your phoenixes vanish with you and are reborn around you, each one exploding.";"Te teletransportas hacia donde apuntas. Tus fénix desaparecen contigo y renacen a tu alrededor, cada uno con una explosión.";
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Te teletransportas hacia donde apuntas. Tus fénix desaparecen contigo y renacen a tu alrededor, cada uno con una explosión.";
 Content;skill.mage_phoenix_pact.2.name;Flock;Bandada;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls a flock of phoenixes that fight by your side for a few seconds.;Un clon llama a una bandada de fénix que pelea a tu lado durante unos segundos.;
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;Un clon llama a una bandada de fénix que pelea a tu lado durante unos segundos.;
 Content;skill.ranger_beastmaster.0.name;Arrow;Flecha;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it and hits it harder.;Dispara flechas hacia donde apuntas. La flecha marca a la presa: tu oso la caza y le pega más fuerte.;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Dispara flechas hacia donde apuntas. La flecha marca a la presa: tu oso la caza y le pega más fuerte.;
 Content;skill.ranger_beastmaster.1.name;Roar;Rugido;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Silbas y tu oso provoca a los enemigos cercanos durante unos segundos. Si no tienes oso, el silbido llama a uno.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Silbas y tu oso provoca a los enemigos cercanos durante unos segundos. Si no tienes oso, el silbido llama a uno.";
 Content;skill.ranger_beastmaster.2.name;Pack;Manada;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls a pack of wolves that fight by your side for a few seconds.;Un clon silba y llama a una manada de lobos que pelea a tu lado durante unos segundos.;
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;Un clon silba y llama a una manada de lobos que pelea a tu lado durante unos segundos.;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Flecha carmesí;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up to 5 times.;Dispara flechas carmesí que atraviesan a 2 enemigos. El Sangrado se acumula hasta 5 veces.;
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;Dispara flechas carmesí que atraviesan a 2 enemigos. El Sangrado se acumula hasta 5 veces.;
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;Sangría;
-Content;skill.ranger_crimson_arrow.1.desc;Detonates every bleed on screen at once. Each bleeding enemy drops a blood orb that heals you.;Detona a la vez todos los sangrados de la pantalla. Cada enemigo que sangra suelta un orbe de sangre que te cura.;
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";Detona a la vez todos los sangrados de la pantalla. Cada enemigo que sangra suelta un orbe de sangre que te cura.;
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;Giro de cuchillos;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;"Gira y lanza cuchillos en todas direcciones. Hacen sangrar a los enemigos y se quedan en el suelo, dañando a quien los pise.";
 Content;skill.rogue_bloodletter.0.name;Boomerang;Búmeran;
@@ -977,13 +977,13 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;Voltereta;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Rueda hacia donde apuntas, inmune al daño y atravesando enemigos. Donde te detienes, lanzas tus búmeranes.";
 Content;skill.rogue_bloodletter.2.name;Shurikens;Shurikens;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them and comes back.";"Un clon lanza una lluvia de shurikens que cazan enemigos; cada uno golpea a 3 y vuelve.";
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Un clon lanza una lluvia de shurikens que cazan enemigos; cada uno golpea a 3 y vuelve.";
 Content;skill.rogue_bombardier.0.name;Bombs;Bombas;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";"Lanza bombas en abanico hacia donde apuntas; cada una explota en área. Las cartas de proyectil sirven para ellas.";
 Content;skill.rogue_bombardier.1.name;Roll;Voltereta;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Rueda hacia donde apuntas, inmune al daño y atravesando enemigos, soltando bombas pequeñas a ambos lados y una más grande donde te detienes.";
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Bomba gigante;
-Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Lanza una bomba gigante hacia donde apuntas. Explota en un área enorme y se divide en 6 bombas más pequeñas a su alrededor.;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";Lanza una bomba gigante hacia donde apuntas. Explota en un área enorme y se divide en 6 bombas más pequeñas a su alrededor.;
 Content;spec.cleric_benediction.name;Benediction;Bendición;
 Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Orbes divinos giran a tu alrededor y cazan enemigos, y tu Ulti levanta un Santuario gigante. Te curas poco a poco.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Orbes divinos;
@@ -1059,21 +1059,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;-{0} de cost
 Content;shop.perm_cleric_faith.title;Faith;Fe;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;+1 serpiente de fuego (Bendición: +1 orbe) por nivel (hasta +5).;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;Égida divina;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each charge adds 1/4 of your current HP to a bubble that absorbs damage.;El Golpe de escudo y la Ulti dan cargas de escudo. Cada carga suma 1/4 de tu vida actual a una burbuja que absorbe daño.;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;El Golpe de escudo y la Ulti dan cargas de escudo. Cada carga suma 1/4 de tu vida actual a una burbuja que absorbe daño.;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Lanzar martillo;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;Lanza un martillo a corta distancia que explota al impactar.;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Golpe de escudo;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";"Golpea a tu alrededor con el escudo: empuja y aturde a los enemigos, y además lanza tus martillos. Eres inmune al daño durante el golpe. Da 1 carga de escudo.";
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Golpea a tu alrededor con el escudo: empuja y aturde a los enemigos, y además lanza tus martillos. Eres inmune al daño durante el golpe. Da 1 carga de escudo.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Espadas giratorias;
-Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";Invoca espadas que giran a tu alrededor y golpean a todo enemigo que tocan. Da 2 cargas de escudo.;
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";Invoca espadas que giran a tu alrededor y golpean a todo enemigo que tocan. Da 2 cargas de escudo.;
 Content;spec.paladin_judgment.name;Judgment;Juicio;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;Tus martillos empujan y aturden a los enemigos. La habilidad de supervivencia lanza un escudo que rebota y la Ulti deja caer un martillo del cielo.;
 Content;skill.paladin_judgment.0.name;Hammer Throw;Lanzar martillo;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Lanza un martillo que explota al impactar. Cada golpe empuja a los enemigos y los aturde un momento, hasta 2 veces por enemigo.";
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Lanza un martillo que explota al impactar. Cada golpe empuja a los enemigos y los aturde un momento, hasta 2 veces por enemigo.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Escudo vengador;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";"Lanza un escudo teledirigido que nunca falla: golpea a un enemigo, lo aturde, rebota hacia el siguiente y luego vuelve a ti. Golpea a 3 enemigos.";
 Content;skill.paladin_judgment.2.name;Sky Hammer;Martillo celestial;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim. On auto, it falls on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";"Un clon deja caer un martillo gigante del cielo donde apuntas. En automático, cae sobre el jefe o sobre la horda más grande. Atrae a todos los enemigos en pantalla hacia el centro y luego los aplasta y los aturde.";
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Un clon deja caer un martillo gigante del cielo donde apuntas. En automático, cae sobre el jefe o sobre la horda más grande. Atrae a todos los enemigos en pantalla hacia el centro y luego los aplasta y los aturde.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Martillo de las Badlands;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1119,9 +1119,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;+{0} de d
 Content;card.paladin_blade_speed.title;Whirling Steel;Torbellino de acero;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;+{0} de velocidad de las Espadas giratorias;
 Content;card.paladin_blades.title;Blade Choir;Coro de espadas;
-Content;card.paladin_blades.desc;Double the Orbiting Blades;Duplica las Espadas giratorias;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Duplica las Espadas giratorias;
 Content;card.paladin_bubble_size.title;Greater Aegis;Égida mayor;
-Content;card.paladin_bubble_size.desc;+{0} Shield per Charge;+{0} de escudo por carga;
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;+{0} de escudo por carga;
 Content;card.paladin_cooldown.title;Quick Throw;Lanzamiento rápido;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;-{0} de cooldown del martillo;
 Content;card.paladin_hammer_area.title;Heavy Impact;Impacto pesado;
@@ -1413,21 +1413,21 @@ Content;card.ranger_bigger_pack.desc;+{0} Wolves;+{0} lobos;
 Content;card.ranger_hemorrhage.title;Hemorrhage;Hemorragia;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;+{0} acumulaciones máximas de Sangrado;
 Content;card.ranger_marked_prey.title;Marked Prey;Presa marcada;
-Content;card.ranger_marked_prey.desc;+{0} Damage on Marked Prey;+{0} de daño a la presa marcada;
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} de daño a la presa marcada;
 Content;card.ranger_primary_damage.title;Sharp Arrows;Flechas afiladas;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} de daño del ataque principal;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Sangría voraz;
-Content;card.ranger_voracious_bloodletting.desc;+{0} Heal per Orb;+{0} de curación por orbe;
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} de curación por orbe;
 Content;card.mage_bigger_flock.title;Bigger Flock;Bandada más grande;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} fénix en la bandada;
 Content;card.mage_living_embers.title;Living Embers;Brasas vivas;
-Content;card.mage_living_embers.desc;+{0} Max Embers;+{0} brasas como máximo;
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} brasas como máximo;
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Nido de fénix;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} fénix;
 Content;card.mage_primary_damage.title;Searing Flames;Llamas abrasadoras;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} de daño del ataque principal;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Combustión voraz;
-Content;card.mage_voracious_combustion.desc;+{0} Combustion Damage;+{0} de daño de la Combustión;
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} de daño de la Combustión;
 Content;card.druid_feral_primary_damage.title;Sharp Claws;Garras afiladas;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} de daño de las garras;
 Content;card.druid_feral_thick_hide.title;Thick Hide;Piel gruesa;
@@ -1441,9 +1441,9 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;+{0} shurikens;
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;Cuchilla de rebote;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;+{0} enemigos por shuriken;
 Content;card.rogue_bomb_giant_shards.title;More Shards;Más fragmentos;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;+{0} fragmentos de la bomba gigante;
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} fragmentos de la bomba gigante;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Rastro explosivo;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;+{0} bombas a cada lado de la voltereta;
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} bombas a cada lado de la voltereta;
 Content;card.cleric_fire_jumps.title;Spreading Fire;Fuego expansivo;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} saltos del fuego;
 Content;card.cleric_mark_heal.title;Merciful Judgment;Juicio piadoso;

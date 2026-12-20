@@ -25,10 +25,10 @@ MonoBehaviour:
   - Avenger's Shield
   - Sky Hammer
   skillDescriptions:
-  - Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly
-    stuns them, up to 2 times per enemy.
+  - Throws a hammer that explodes on impact and knocks enemies back on every hit.
+    It also stuns briefly, but only 2 times per enemy.
   - 'Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets
     to the next one, then comes back to you. Hits 3 enemies.'
-  - A clone drops a giant hammer from the sky where you aim. On auto, it falls on
-    the boss or the biggest horde. It pulls every enemy on screen to the center,
-    then crushes and stuns them.
+  - A clone drops a giant hammer from the sky where you aim (on auto, on the boss
+    or the biggest horde). It pulls every common enemy on screen to the center, then
+    crushes and stuns whoever is under it.

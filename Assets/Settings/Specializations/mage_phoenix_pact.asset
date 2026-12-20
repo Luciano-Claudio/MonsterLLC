@@ -16,8 +16,8 @@ MonoBehaviour:
   heroId: Mage
   slot: 1
   displayName: Phoenix Pact
-  description: Your phoenixes are your damage. Teleport makes them reborn in explosions,
-    and your Ultimate calls a flock.
+  description: You start with a phoenix that deals 250% of your damage. Teleport
+    makes your phoenixes reborn in explosions, and your Ultimate calls a flock.
   icon: {fileID: 1567942000, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 8
   skillNames:
@@ -25,7 +25,9 @@ MonoBehaviour:
   - Rebirth
   - Flock
   skillDescriptions:
-  - Breathes a cone of fire that follows your aim. Your phoenixes are your real damage.
-  - Teleports toward your aim. Your phoenixes vanish with you and are reborn around
-    you, each one exploding.
-  - A clone calls a flock of phoenixes that fight by your side for a few seconds.
+  - Breathes a cone of fire that follows your aim, dealing half damage. Cards that
+    raise your Primary Damage also strengthen your phoenixes.
+  - Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn
+    around you, each one exploding.
+  - A clone calls 2 temporary phoenixes that explode as they arrive and fight by
+    your side for 10s.

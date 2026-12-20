@@ -587,7 +587,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} к размеру пл�
 Content;card.mage_primary_cooldown.title;Rekindle;Новая искра;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} к перезарядке пламени;
 Content;card.mage_primary_duration.title;Lasting Flames;Негаснущее пламя;
-Content;card.mage_primary_duration.desc;+{0} flame cycle. Level 10: endless while held;"+{0} к числу циклов пламени. Уровень 10: горит без конца, пока держишь кнопку";
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} к числу циклов пламени. Уровень 10: горит без конца, пока держишь кнопку";
 Content;card.mage_shift_anim_speed.title;Swift Blink;Быстрый телепорт;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} к скорости телепорта;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Мастер телепорта;
@@ -614,7 +614,7 @@ Content;card.ranger_shift_anim_speed.title;Quick Whistle;Быстрый свис
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} к скорости свиста;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Проворство охотника;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
-Content;card.ranger_ultimate_anim_speed.title;Swift Knives;Быстрые ножи;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Быстрые ножи;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} к скорости анимации ульты;
 Content;card.ranger_ultimate_area.title;Broad Blades;Широкие лезвия;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} к размеру ножей;
@@ -625,9 +625,9 @@ Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and 
 Content;spec.barbarian_earthquake.name;Earthquake;Землетрясение;
 Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";"Твой взмах раскалывает землю: удар оглушает врагов, а разлом их замедляет. Ты получаешь на 30% меньше урона, и у тебя на 50% больше HP.";
 Content;spec.mage_immolation.name;Immolation;Испепеление;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers orbiting you.";"Твоё пламя сильно жжёт. Телепорт взрывает горение у всех врагов вокруг, а горящие враги, умирая, оставляют угли, которые кружат вокруг тебя.";
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Твоё пламя сильно жжёт. Телепорт взрывает горение у всех врагов вокруг, а горящие враги, умирая, оставляют угли, которые кружат вокруг тебя.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Пакт феникса;
-Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport makes them reborn in explosions, and your Ultimate calls a flock.";"Основной урон наносят твои фениксы. При телепорте они перерождаются со взрывом, а ульта призывает целую стаю.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Основной урон наносят твои фениксы. При телепорте они перерождаются со взрывом, а ульта призывает целую стаю.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Повелитель зверей;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Твоя стрела помечает добычу, и медведь на неё охотится. Свистни, чтобы медведь отвлёк врагов на себя, или позови стаю.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Багровая стрела;
@@ -720,7 +720,7 @@ Content;card.badlands_mage_primary.title;Badlands Flame;Пламя Badlands;
 Content;card.badlands_mage_primary.desc;"+50% Flame damage
 -40% Flame cooldown
 +30% Flame size
-+1 flame cycle";"+50% к урону пламени
++1 flame cycle (0.75s of fire)";"+50% к урону пламени
 -40% к перезарядке пламени
 +30% к размеру пламени
 +1 цикл пламени";
@@ -859,7 +859,7 @@ Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shard
 +{1} max HP";"Попадания ульты выпускают 3 осколка, каждый наносит {0} урона
 +{1} к макс. HP";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Танцор клинков;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;"Бумеранг, который возвращается, и сюрикены, которые охотятся на врагов. Карты снарядов действуют на то и другое.";
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;"Бумеранг, который возвращается, и сюрикены, которые охотятся на врагов. Карты снарядов действуют на то и другое.";
 Content;spec.rogue_bombardier.name;Bombardier;Подрывник;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";"Взрывается всё: растущий веер бомб, гигантская бомба, которая разлетается на части, и перекат, из которого сыплются бомбы.";
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Бумеранг Badlands;
@@ -870,7 +870,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 +2 бумеранга";
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Перекат Badlands;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"-40% к перезарядке переката
++30% Roll speed and distance";"-40% к перезарядке переката
 +30% к скорости переката";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Сюрикены Badlands;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
@@ -888,7 +888,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 +2 бомбы";
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Кувырок Badlands;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
-+30% Roll speed";"-40% к перезарядке переката
++30% Roll speed and distance";"-40% к перезарядке переката
 +30% к скорости переката";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Гигантская бомба Badlands;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
@@ -897,7 +897,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% к затратам энергии гигантской бомбы
 +30% к размеру взрыва гигантской бомбы";
 Content;card.rogue_bomb_area.title;Big Blast;Большой взрыв;
-Content;card.rogue_bomb_area.desc;+{0} Bomb Explosion Size;+{0} к размеру взрыва бомб;
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} к размеру взрыва бомб;
 Content;card.rogue_bomb_cooldown.title;Quick Hands;Быстрые пальцы;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;-{0} к перезарядке бомб;
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;Мешок бомб;
@@ -905,7 +905,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;+{0} к числу бомб;
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;Быстрый бросок;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;+{0} к скорости броска гигантской бомбы;
 Content;card.rogue_bomb_ult_area.title;Big Boom;Большой бабах;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size;+{0} к размеру взрыва гигантской бомбы;
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} к размеру взрыва гигантской бомбы;
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;Короткий фитиль;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;card.rogue_pulse_area.title;Extra Boomerang;Ещё один бумеранг;
@@ -919,7 +919,7 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к з�
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;Острые сюрикены;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;+{0} к урону сюрикенов;
 Content;card.rogue_shift_anim_speed.title;Swift Roll;Быстрый перекат;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed;+{0} к скорости переката;
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} к скорости переката;
 Content;card.rogue_shift_cooldown.title;Nimble;Ловкач;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} к перезарядке переката;
 Content;shop.perm_rogue_explosives.title;Explosives;Взрывчатка;
@@ -951,25 +951,25 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;"Выдыхаешь конус огня, который следует за прицелом. Огонь жжёт сильно: враги горят 4 секунды.";
 Content;skill.mage_immolation.1.name;Combustion;Воспламенение;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burn around you detonates at once and the fire spreads.";"Телепортируешься в сторону прицела. После телепорта горение у всех врагов вокруг взрывается разом, и огонь перекидывается дальше.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Телепортируешься в сторону прицела. После телепорта горение у всех врагов вокруг взрывается разом, и огонь перекидывается дальше.";
 Content;skill.mage_immolation.2.name;Fireball;Огненный шар;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;"Бросаешь огненный шар, который взрывается при попадании и оставляет огненный след, обжигающий всех, кто по нему пройдёт.";
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Огнемёт;
-Content;skill.mage_phoenix_pact.0.desc;Breathes a cone of fire that follows your aim. Your phoenixes are your real damage.;"Выдыхаешь конус огня, который следует за прицелом. Основной урон наносят твои фениксы.";
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";"Выдыхаешь конус огня, который следует за прицелом. Основной урон наносят твои фениксы.";
 Content;skill.mage_phoenix_pact.1.name;Rebirth;Перерождение;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your phoenixes vanish with you and are reborn around you, each one exploding.";"Телепортируешься в сторону прицела. Фениксы исчезают вместе с тобой и перерождаются вокруг тебя, каждый со взрывом.";
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Телепортируешься в сторону прицела. Фениксы исчезают вместе с тобой и перерождаются вокруг тебя, каждый со взрывом.";
 Content;skill.mage_phoenix_pact.2.name;Flock;Стая фениксов;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls a flock of phoenixes that fight by your side for a few seconds.;"Клон призывает стаю фениксов, которые несколько секунд сражаются рядом с тобой.";
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;"Клон призывает стаю фениксов, которые несколько секунд сражаются рядом с тобой.";
 Content;skill.ranger_beastmaster.0.name;Arrow;Стрела;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it and hits it harder.;Стреляешь в сторону прицела. Стрела помечает добычу: медведь охотится на неё и бьёт сильнее.;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Стреляешь в сторону прицела. Стрела помечает добычу: медведь охотится на неё и бьёт сильнее.;
 Content;skill.ranger_beastmaster.1.name;Roar;Рёв;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Свистишь, и медведь на несколько секунд отвлекает врагов рядом на себя. Если медведя нет, свист призовёт его.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Свистишь, и медведь на несколько секунд отвлекает врагов рядом на себя. Если медведя нет, свист призовёт его.";
 Content;skill.ranger_beastmaster.2.name;Pack;Стая;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls a pack of wolves that fight by your side for a few seconds.;"Клон свистит и призывает волчью стаю, которая несколько секунд сражается рядом с тобой.";
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;"Клон свистит и призывает волчью стаю, которая несколько секунд сражается рядом с тобой.";
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Багровая стрела;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies. Bleeding stacks up to 5 times.;"Стреляешь багровыми стрелами, которые пробивают 2 врагов. Кровотечение накапливается до 5 стаков.";
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;"Стреляешь багровыми стрелами, которые пробивают 2 врагов. Кровотечение накапливается до 5 стаков.";
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;Кровопускание;
-Content;skill.ranger_crimson_arrow.1.desc;Detonates every bleed on screen at once. Each bleeding enemy drops a blood orb that heals you.;"Разом взрываешь кровотечение у всех врагов на экране. Из каждого кровоточащего врага выпадает сфера крови, которая тебя лечит.";
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";"Разом взрываешь кровотечение у всех врагов на экране. Из каждого кровоточащего врага выпадает сфера крови, которая тебя лечит.";
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;Вихрь ножей;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;"Кружишься и бросаешь ножи во все стороны. Они вызывают кровотечение и остаются на земле, раня всех, кто на них наступит.";
 Content;skill.rogue_bloodletter.0.name;Boomerang;Бумеранг;
@@ -977,13 +977,13 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;Перекат;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Перекатываешься в сторону прицела сквозь врагов, неуязвимый для урона. Там, где остановишься, бросаешь бумеранги.";
 Content;skill.rogue_bloodletter.2.name;Shurikens;Сюрикены;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them and comes back.";"Клон обрушивает дождь сюрикенов, которые охотятся на врагов. Каждый поражает 3 врагов и возвращается.";
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Клон обрушивает дождь сюрикенов, которые охотятся на врагов. Каждый поражает 3 врагов и возвращается.";
 Content;skill.rogue_bombardier.0.name;Bombs;Бомбы;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";Бросаешь веер бомб в сторону прицела. Каждая взрывается и наносит урон по области. Карты снарядов действуют и на них.;
 Content;skill.rogue_bombardier.1.name;Roll;Перекат;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Перекатываешься в сторону прицела сквозь врагов, неуязвимый для урона. По обе стороны сыплются маленькие бомбы, а там, где остановишься, падает бомба побольше.";
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Гигантская бомба;
-Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Бросаешь гигантскую бомбу в сторону прицела. Она взрывается на огромной площади и разлетается вокруг на 6 бомб поменьше.;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";Бросаешь гигантскую бомбу в сторону прицела. Она взрывается на огромной площади и разлетается вокруг на 6 бомб поменьше.;
 Content;spec.cleric_benediction.name;Benediction;Благословение;
 Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Вокруг тебя кружат божественные сферы и охотятся на врагов, а ульта возводит огромное святилище. Ты постепенно восстанавливаешь HP.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Божественные сферы;
@@ -1059,21 +1059,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;-{0} к за
 Content;shop.perm_cleric_faith.title;Faith;Вера;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;+1 огненная змея (Благословение: +1 сфера) за уровень (до +5).;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;Божественная эгида;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each charge adds 1/4 of your current HP to a bubble that absorbs damage.;Удар щитом и ульта дают заряды щита. Каждый заряд увеличивает прочность защитного пузыря на 1/4 твоих текущих HP. Пузырь поглощает урон.;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;Удар щитом и ульта дают заряды щита. Каждый заряд увеличивает прочность защитного пузыря на 1/4 твоих текущих HP. Пузырь поглощает урон.;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Бросок молота;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;"Бросаешь на небольшое расстояние молот, который взрывается при попадании.";
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Удар щитом;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";"Бьёшь щитом вокруг себя: отбрасываешь и оглушаешь врагов, а заодно бросаешь молоты. Во время удара ты неуязвим для урона. Даёт 1 заряд щита.";
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Бьёшь щитом вокруг себя: отбрасываешь и оглушаешь врагов, а заодно бросаешь молоты. Во время удара ты неуязвим для урона. Даёт 1 заряд щита.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Кружащие мечи;
-Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";"Призываешь мечи, которые кружат вокруг тебя и бьют каждого врага, которого касаются. Даёт 2 заряда щита.";
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";"Призываешь мечи, которые кружат вокруг тебя и бьют каждого врага, которого касаются. Даёт 2 заряда щита.";
 Content;spec.paladin_judgment.name;Judgment;Правосудие;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;"Твои молоты отбрасывают и оглушают врагов. Навык выживания бросает рикошетящий щит, а ульта обрушивает молот с неба.";
 Content;skill.paladin_judgment.0.name;Hammer Throw;Бросок молота;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Бросаешь молот, который взрывается при попадании. Каждый удар отбрасывает врагов и ненадолго оглушает, до 2 раз на врага.";
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Бросаешь молот, который взрывается при попадании. Каждый удар отбрасывает врагов и ненадолго оглушает, до 2 раз на врага.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Щит мстителя;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";"Бросаешь самонаводящийся щит, который никогда не промахивается: он бьёт врага, оглушает его, отскакивает к следующему и возвращается к тебе. Поражает 3 врагов.";
 Content;skill.paladin_judgment.2.name;Sky Hammer;Небесный молот;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim. On auto, it falls on the boss or the biggest horde. It pulls every enemy on screen to the center, then crushes and stuns them.";"Клон обрушивает с неба гигантский молот туда, куда ты целишься. В авторежиме молот падает на босса или самую большую орду. Он стягивает к центру всех врагов на экране, а затем сокрушает и оглушает их.";
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Клон обрушивает с неба гигантский молот туда, куда ты целишься. В авторежиме молот падает на босса или самую большую орду. Он стягивает к центру всех врагов на экране, а затем сокрушает и оглушает их.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Молот Badlands;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1119,9 +1119,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;+{0} к �
 Content;card.paladin_blade_speed.title;Whirling Steel;Вихрь стали;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;+{0} к скорости кружащих мечей;
 Content;card.paladin_blades.title;Blade Choir;Хор мечей;
-Content;card.paladin_blades.desc;Double the Orbiting Blades;Вдвое больше кружащих мечей;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Вдвое больше кружащих мечей;
 Content;card.paladin_bubble_size.title;Greater Aegis;Большая эгида;
-Content;card.paladin_bubble_size.desc;+{0} Shield per Charge;+{0} к прочности щита за заряд;
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;+{0} к прочности щита за заряд;
 Content;card.paladin_cooldown.title;Quick Throw;Быстрый бросок;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;-{0} к перезарядке броска молота;
 Content;card.paladin_hammer_area.title;Heavy Impact;Мощный удар;
@@ -1413,21 +1413,21 @@ Content;card.ranger_bigger_pack.desc;+{0} Wolves;+{0} к числу волков
 Content;card.ranger_hemorrhage.title;Hemorrhage;Кровоизлияние;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;+{0} к макс. стакам кровотечения;
 Content;card.ranger_marked_prey.title;Marked Prey;Помеченная добыча;
-Content;card.ranger_marked_prey.desc;+{0} Damage on Marked Prey;+{0} к урону по помеченной добыче;
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} к урону по помеченной добыче;
 Content;card.ranger_primary_damage.title;Sharp Arrows;Острые стрелы;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Жадное кровопускание;
-Content;card.ranger_voracious_bloodletting.desc;+{0} Heal per Orb;+{0} к лечению за сферу;
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} к лечению за сферу;
 Content;card.mage_bigger_flock.title;Bigger Flock;Большая стая фениксов;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} к числу фениксов в стае;
 Content;card.mage_living_embers.title;Living Embers;Живые угли;
-Content;card.mage_living_embers.desc;+{0} Max Embers;+{0} к макс. числу углей;
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} к макс. числу углей;
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Гнездо фениксов;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} к числу фениксов;
 Content;card.mage_primary_damage.title;Searing Flames;Жгучее пламя;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Жадное воспламенение;
-Content;card.mage_voracious_combustion.desc;+{0} Combustion Damage;+{0} к урону воспламенения;
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} к урону воспламенения;
 Content;card.druid_feral_primary_damage.title;Sharp Claws;Острые когти;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} к урону когтей;
 Content;card.druid_feral_thick_hide.title;Thick Hide;Толстая шкура;
@@ -1441,9 +1441,9 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;+{0} к числу �
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;Рикошетящее лезвие;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;+{0} к числу врагов на сюрикен;
 Content;card.rogue_bomb_giant_shards.title;More Shards;Больше осколков;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Giant Bomb Shards;+{0} к числу осколков гигантской бомбы;
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} к числу осколков гигантской бомбы;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Взрывной след;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bombs on each side of the Roll;+{0} к числу бомб с каждой стороны переката;
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} к числу бомб с каждой стороны переката;
 Content;card.cleric_fire_jumps.title;Spreading Fire;Расползающийся огонь;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} к числу прыжков огня;
 Content;card.cleric_mark_heal.title;Merciful Judgment;Милосердное правосудие;
