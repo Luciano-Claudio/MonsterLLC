@@ -610,7 +610,27 @@ public class Ranger : HeroController, ICloneHero
     // Fantasmas no herói enquanto o urso provoca.
     public override bool ShiftFxActive => roarRemaining > 0f;
 
-    protected override bool HasShiftTarget() => !isCrimson || CollectBleedingOnScreen(sangriaTargets) > 0;
+    // Sem alvo o Shift não é consumido. Sangria: alguém sangrando na tela. Rugido (2026-12-19, usuário): algum monstro na
+    // tela — ou o urso morto, porque aí o Rugido serve para chamá-lo de volta.
+    protected override bool HasShiftTarget()
+    {
+        if (isCrimson) return CollectBleedingOnScreen(sangriaTargets) > 0;
+        if (isBeastmaster) return LivingBear() == null || AnyEnemyOnScreen();
+        return true;
+    }
+
+    private bool AnyEnemyOnScreen()
+    {
+        WorldSpawnUtility.GetViewExtents(out Vector2 viewCenter, out float halfW, out float halfH);
+        AutoPlayRules.SetView(halfW, halfH);
+        foreach (var hit in Physics2D.OverlapCircleAll(viewCenter, AutoPlayRules.ScanRadius))
+        {
+            if (!hit.CompareTag("Enemy")) continue;
+            var enemy = hit.GetComponent<EnemyController>();
+            if (enemy != null && !enemy.IsDead && AutoPlayRules.OnScreen((Vector2)enemy.transform.position - viewCenter)) return true;
+        }
+        return false;
+    }
 
     protected override void UseSecondaryAbility()
     {
