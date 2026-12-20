@@ -340,7 +340,7 @@ UI Text;ui.source.hero;Hero ability;Heldenfähigkeit;
 UI Text;ui.source.active;{0} (active now);{0} (gerade aktiv);
 UI Text;ui.source.none;No bonus yet;Noch kein Bonus;
 UI Text;ui.source.shield;Absorbs damage before your HP;"Fängt Schaden ab, bevor du HP verlierst";
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Dein Held kämpft automatisch! Mit diesen 3 Kästchen schaltest du die Automatik für Primär, Überleben und Ulti ein oder aus. Entferne ein Häkchen, um den Skill selbst einzusetzen.";
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Dein Held kämpft automatisch! Mit diesen 3 Kästchen schaltest du die Automatik für Primär, Überlebensskill und Ulti ein oder aus. Entferne ein Häkchen, um den Skill selbst einzusetzen.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;"Das sind deine Skills. Mit der Taste unter jedem Skill setzt du ihn selbst ein. Die Ulti lädt sich auf, wenn du Monster tötest.";
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";"Deine versteckten Stats: Krit, Rüstung, Tempo und mehr. Fahr mit der Maus darüber, um zu sehen, welche Karten den Bonus geben.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;Steig im Level auf und wähle eine Karte. Deine Items und Stats siehst du hier. Du musst nur laufen und überleben!;
@@ -398,7 +398,7 @@ Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, 
 +{1} max. HP";
 Content;card.item_deadeye_lens.title;Deadeye Lens;Linse des Scharfschützen;
 Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Survival and Ultimate)
-+{1} max HP";"+{0} Krit-Chance für alle direkten Angriffe (Primär, Überleben und Ulti)
++{1} max HP";"+{0} Krit-Chance für alle direkten Angriffe (Primär, Überlebensskill und Ulti)
 +{1} max. HP";
 Content;card.item_echo_fang.title;Echo Fang;Echozahn;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
