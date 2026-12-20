@@ -9,13 +9,13 @@ public static class UiStrings
     public static readonly LocString SummaryTabDamage = new("ui.summary.tab.damage", "Damage");
     public static readonly LocString SummaryTabDefense = new("ui.summary.tab.defense", "Defense");
     public static readonly LocString SummaryTabHealing = new("ui.summary.tab.healing", "Healing");
-    public static readonly LocString SummaryTabHealth = new("ui.summary.tab.health", "Health");
+    public static readonly LocString SummaryTabHealth = new("ui.summary.tab.health", "HP");
     public static readonly LocString SummaryTabBuild = new("ui.summary.tab.build", "Build");
     // UI fase 3 (2026-12-18): aba Status da pausa (ficha do herói) e botão Build.
     public static readonly LocString SummaryTabStatus = new("ui.summary.tab.status", "Status");
     public static readonly LocString PauseBuild = new("ui.pause.build", "Build");
     public static readonly LocString PauseBack = new("ui.pause.back", "Back");
-    public static readonly LocString StatMaxHealth = new("ui.stat.max_health", "Max health");
+    public static readonly LocString StatMaxHealth = new("ui.stat.max_health", "Max HP");
     public static readonly LocString StatDamage = new("ui.stat.damage", "Damage");
     public static readonly LocString StatCritChance = new("ui.stat.crit_chance", "Critical chance");
     public static readonly LocString StatCritDamage = new("ui.stat.crit_damage", "Critical damage");
@@ -39,7 +39,7 @@ public static class UiStrings
     public static readonly LocString SourceHero = new("ui.source.hero", "Hero ability");
     public static readonly LocString SourceActive = new("ui.source.active", "{0} (active now)");
     public static readonly LocString SourceNone = new("ui.source.none", "No bonus yet");
-    public static readonly LocString SourceShield = new("ui.source.shield", "Absorbs damage before your health");
+    public static readonly LocString SourceShield = new("ui.source.shield", "Absorbs damage before your HP");
     public static readonly LocString SummaryHero = new("ui.summary.hero", "Hero");
     public static readonly LocString SummaryMap = new("ui.summary.map", "Map");
     public static readonly LocString SummaryLevel = new("ui.summary.level", "Level");
@@ -59,8 +59,8 @@ public static class UiStrings
     public static readonly LocString SummaryAvoided = new("ui.summary.avoided", "Damage prevented");
     public static readonly LocString SummaryHealed = new("ui.summary.healed", "Total healed");
     public static readonly LocString SummaryWasted = new("ui.summary.wasted", "Wasted healing");
-    public static readonly LocString SummaryBaseHealth = new("ui.summary.base_health", "Base health");
-    public static readonly LocString SummaryFinalHealth = new("ui.summary.final_health", "Final max health");
+    public static readonly LocString SummaryBaseHealth = new("ui.summary.base_health", "Base HP");
+    public static readonly LocString SummaryFinalHealth = new("ui.summary.final_health", "Final max HP");
     public static readonly LocString SummaryEscapes = new("ui.summary.escapes", "Escaped death");
     public static readonly LocString SummaryChests = new("ui.summary.chests", "Chests opened");
     public static readonly LocString SummaryVendors = new("ui.summary.vendors", "Merchants visited");
@@ -89,7 +89,7 @@ public static class UiStrings
     public static readonly LocString SummaryClone = new("ui.summary.clone", "Clone");
     public static readonly LocString SummaryShop = new("ui.summary.shop", "Shop");
     public static readonly LocString SummaryShopArmor = new("ui.summary.shop_armor", "Armor (shop)");
-    public static readonly LocString SummaryShopHealth = new("ui.summary.shop_health", "Health (shop)");
+    public static readonly LocString SummaryShopHealth = new("ui.summary.shop_health", "HP (shop)");
     public static readonly LocString SummaryShopRevival = new("ui.summary.shop_revival", "Revival (shop)");
     public static readonly LocString SummaryMeteors = new("ui.summary.meteors", "Meteor shower");
     public static readonly LocString SummaryDotFire = new("ui.summary.dot.fire", "Burn");
@@ -144,7 +144,7 @@ public static class UiStrings
     public static readonly LocString MapBonusStatCard = new("ui.map.bonus_stat_card", "Start the run choosing a stat card");
     // The Void (entrega 3): nomes dos eventos, mostrados no The_Void_Timer_Event depois da contagem.
     public static readonly LocString VoidFreeze = new("ui.void.freeze", "Freeze");
-    public static readonly LocString VoidClear = new("ui.void.clear", "Clear");
+    public static readonly LocString VoidClear = new("ui.void.clear", "Purge");
     public static readonly LocString VoidUltimateCharge = new("ui.void.ultimate_charge", "Ultimate Charged");
     public static readonly LocString VoidMagnet = new("ui.void.magnet", "Magnet");
     public static readonly LocString VoidSkyChest = new("ui.void.sky_chest", "Sky Chest");
@@ -157,7 +157,7 @@ public static class UiStrings
     public static readonly LocString VoidSwift = new("ui.void.swift", "Swift");
     public static readonly LocString VoidGiants = new("ui.void.giants", "Giants");
     public static readonly LocString VoidNoHeal = new("ui.void.no_heal", "No Healing");
-    public static readonly LocString VoidPromotion = new("ui.void.promotion", "Promotion");
+    public static readonly LocString VoidPromotion = new("ui.void.promotion", "Ascension");
     public static readonly LocString VoidRegen = new("ui.void.regen", "Regeneration");
     public static readonly LocString VoidMeteors = new("ui.void.meteors", "Meteor Shower");
     public static readonly LocString VoidTeleport = new("ui.void.teleport", "Teleport");
@@ -202,7 +202,7 @@ public static class UiStrings
     public static readonly LocString Tip04 = new("ui.tip.04", "Upgrades count for every hero.");
     public static readonly LocString Tip05 = new("ui.tip.05", "The Legendary Weapon strengthens each hero's weapon in a different way.");
     public static readonly LocString Tip06 = new("ui.tip.06", "The Random map gives +50% gold.");
-    public static readonly LocString Tip07 = new("ui.tip.07", "In the Badlands, monsters and bosses have +50% health.");
+    public static readonly LocString Tip07 = new("ui.tip.07", "In the Badlands, monsters and bosses have +50% HP.");
     public static readonly LocString Tip08 = new("ui.tip.08", "In Dreadwood, healing is halved and monsters are faster.");
     public static readonly LocString Tip09 = new("ui.tip.09", "In The Void it is always night.");
     public static readonly LocString Tip10 = new("ui.tip.10", "A maxed upgrade can be turned off without losing it.");
