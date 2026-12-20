@@ -1477,6 +1477,7 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         // Só checa (IsReady), não consome mais aqui — o timer é armado depois, no Update(),
         // quando a habilidade termina de verdade (ver comentário lá e em AttackCooldown.Start()).
         if (!secondaryAbilityCooldown.IsReady) return;
+        if (!HasShiftTarget()) return; // antes de tudo: não corta o primário, não dispara cartas de Shift, não gasta a recarga
         if (isAttacking && ShiftCutsPrimary) CutPrimaryForShift();
         if (AutoPlayRules.ReadsPlayerAim(source)) ReadPlayerAim();
         else ApplyAim(autoAim);
@@ -1486,6 +1487,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         OnShiftUsed?.Invoke(this); // catálogo de cartas
         UseSecondaryAbility();
     }
+
+    // Shift que precisa de monstro (sugar do Blood Mage, Sangria do Ranger): false = o Shift não sai nem é consumido.
+    protected virtual bool HasShiftTarget() => true;
 
     // Shift instantâneo (Cleric, Blood Mage, Rugido do Ranger): começa e termina na mesma chamada, então o Update() nunca
     // vê a transição ligado → desligado e a recarga não armava (bug real, 2026-12-19: o Auto Play refazia o Shift todo

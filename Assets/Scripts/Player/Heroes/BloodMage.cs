@@ -330,6 +330,14 @@ public class BloodMage : HeroController, ICloneHero
 
     // ===================== Secundária (Shift) — extração de sangue =====================
 
+    // Sem monstro para sugar (Sacrifício: na tela; Invocador: no alcance), o Shift não é consumido (2026-12-19, usuário).
+    protected override bool HasShiftTarget()
+    {
+        if (isSacrifice) CollectOnScreen(extractTargets);
+        else FindNearestLivingEnemies(1, extractTargets);
+        return extractTargets.Count > 0;
+    }
+
     protected override void UseSecondaryAbility()
     {
         // Semana da build (2026-12-18, usuário): sugar não trava mais o primário nem o andar — sem a animação do corpo,

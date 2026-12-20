@@ -610,6 +610,8 @@ public class Ranger : HeroController, ICloneHero
     // Fantasmas no herói enquanto o urso provoca.
     public override bool ShiftFxActive => roarRemaining > 0f;
 
+    protected override bool HasShiftTarget() => !isCrimson || CollectBleedingOnScreen(sangriaTargets) > 0;
+
     protected override void UseSecondaryAbility()
     {
         if (isCrimson) { Sangria(); return; }
