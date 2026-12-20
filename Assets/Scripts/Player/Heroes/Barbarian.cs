@@ -527,6 +527,15 @@ public class Barbarian : HeroController, ICloneHero
         if (!obj.TryGetComponent<RicochetProjectile>(out var sword)) { Destroy(obj); return; }
         sword.Launch(null, first, fallback, SwordHitsNow, PrimaryHitDamage(), 0f,
             BarbarianSpecRules.SwordSpeed(secondaryAbilityRemaining > 0f), CardAbility.Primary, null);
+        if (CloneSource.Current == null) sword.OnHit = HealFromThrownSword; // só a espada do herói cura (a do clone não)
+    }
+
+    // Fúria (2026-12-20): a espada arremessada cura 3% da vida máxima por inimigo, até 3 por arremesso — o mesmo do golpe.
+    private void HealFromThrownSword(int hit)
+    {
+        if (this == null || secondaryAbilityRemaining <= 0f || HealthSystem.IsDead(stats.health)) return;
+        float heal = ShiftHealRules.PerThrownHit(EffectiveMaxHealth, hit);
+        if (heal > 0f) using (StatSource.Push(StatSource.Skill(1))) Heal(heal);
     }
     // Tempestade de Espadas (Ultimate do Lâminas, 2026-12-18): leque de espadas em volta de quem lança, cada uma teleguiada
     // a um monstro da tela, com o dano da Ultimate em cada acerto; as espadas flutuantes se lançam junto e voltam.
@@ -791,8 +800,10 @@ public class Barbarian : HeroController, ICloneHero
     private bool IsTank => specApplied && !blades;
     // Lâminas Despertas (DPS): espadas mais rápidas na Fúria e mais fortes com Lâminas Afiadas (CompanionSummoner aplica).
     public bool IsBlades => blades;
-    public float BladeActionSpeed => blades && secondaryAbilityRemaining > 0f ? BarbarianSpecRules.FuryBladeSpeed : 1f;
-    public float BladeDamageMultiplier => BarbarianSpecRules.BladeDamage(Cards.Sum(CardAbility.None, CardStat.BladeDamage));
+    private static float BladeBond => Cards.Sum(CardAbility.None, CardStat.PetBond); // Elo Primal
+    public float BladeActionSpeed => BarbarianSpecRules.BladeSpeed(blades && secondaryAbilityRemaining > 0f, BladeBond);
+    public float BladeSizeMultiplier => BarbarianSpecRules.BladeSize(BladeBond);
+    public float BladeDamageMultiplier => BarbarianSpecRules.BladeDamage(Cards.Sum(CardAbility.None, CardStat.BladeDamage), BladeBond);
     private bool specApplied;
 
     // Lentidão da Rachadura (comum / boss) com a carta Fenda Pesada.
@@ -838,11 +849,9 @@ public class Barbarian : HeroController, ICloneHero
     // avatarDaFuriaUncapSteps (#30) remove o teto por completo, só durante o Shift.
     private int GetPassiveDamageSteps()
     {
-        float hpLostPercent = (1f - stats.health / stats.maxHealth) * 100f;
-        int steps = Mathf.FloorToInt(hpLostPercent / 10f);
-
-        if (avatarDaFuriaUncapSteps && secondaryAbilityRemaining > 0f) return Mathf.Max(0, steps);
-        return Mathf.Clamp(steps, 0, 8 + passiveDamageStepCapBonus);
+        // Vida máxima EFETIVA (2026-12-20): com a base, cartas/loja de vida atrasavam ou zeravam a passiva.
+        bool uncapped = avatarDaFuriaUncapSteps && secondaryAbilityRemaining > 0f;
+        return BarbarianSpecRules.PassiveSteps(stats.health, EffectiveMaxHealth, uncapped ? int.MaxValue : 8 + passiveDamageStepCapBonus);
     }
 
     // passiveDamagePerStepBonus (#17-19) é ABSOLUTO — soma direto ao 0.25f base, não é um % dele

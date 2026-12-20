@@ -80,16 +80,16 @@ public class CompanionSummoner : MonoBehaviour
         return fixedPets + PetSummoner.PackExtrasFor(fixedPets);
     }
 
-    // Dano (Lâminas Afiadas) e velocidade (Fúria) das espadas: reaplica só quando muda ou nasce espada nova.
-    private float lastBladeSpeed = -1f, lastBladeDamage = -1f;
+    // Dano (Lâminas Afiadas, Elo Primal), tamanho (Elo Primal) e velocidade (Fúria, Elo Primal) das espadas: reaplica só quando muda ou nasce espada nova.
+    private float lastBladeSpeed = -1f, lastBladeDamage = -1f, lastBladeSize = -1f;
     private int lastBladeCount = -1;
     private void TuneBlades()
     {
         if (!(hero is Barbarian barb)) return;
-        float speed = barb.BladeActionSpeed, damage = barb.BladeDamageMultiplier;
-        if (speed == lastBladeSpeed && damage == lastBladeDamage && weapons.Count == lastBladeCount) return;
-        lastBladeSpeed = speed; lastBladeDamage = damage; lastBladeCount = weapons.Count;
-        foreach (var w in weapons) if (w != null) w.ApplyMultipliers(Mathf.Abs(w.transform.localScale.x), speed, 1f, damage);
+        float speed = barb.BladeActionSpeed, damage = barb.BladeDamageMultiplier, size = barb.BladeSizeMultiplier;
+        if (speed == lastBladeSpeed && damage == lastBladeDamage && size == lastBladeSize && weapons.Count == lastBladeCount) return;
+        lastBladeSpeed = speed; lastBladeDamage = damage; lastBladeSize = size; lastBladeCount = weapons.Count;
+        foreach (var w in weapons) if (w != null) w.ApplyMultipliers(size, speed, 1f, damage);
     }
 
     // Clone: a cada CloneCooldown(nível) s de jogo, 1 clone por CloneDuration(nível) s. Nasce com a forma atual do herói

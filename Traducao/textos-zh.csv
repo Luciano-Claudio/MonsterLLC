@@ -377,7 +377,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"流血、燃烧和中毒的持续时间延长{0}
 生命上限 +{1}";
 Content;card.item_blight_crucible.title;Blight Crucible;疫病熔炉;
-Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) stack on the same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack per level
+Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
 +{1} max HP";"流血、燃烧和中毒可以在同一敌人身上叠加，但每层只造成50%伤害：1级可叠2层，每级 +1层
 生命上限 +{1}";
 Content;card.item_cinder_halo.title;Cinder Halo;余烬光环;
@@ -445,7 +445,7 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 +{1} max HP";"你的投射物会追踪最近的敌人（每级搜索范围 +1），击杀后继续追踪下一个
 生命上限 +{1}";
 Content;card.item_primal_bond.title;Primal Bond;原始羁绊;
-Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and +5% size
+Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
 +{1} max HP";"你的宠物（凤凰或熊）伤害 +{0}，攻速 +5%，体型 +5%
 生命上限 +{1}";
 Content;card.item_razor_crown.title;Razor Crown;利刃王冠;
@@ -610,8 +610,6 @@ Content;card.ranger_primary_cooldown.title;Quick Draw;快速拉弓;
 Content;card.ranger_primary_cooldown.desc;-{0} Shot Cooldown;射击冷却 -{0};
 Content;card.ranger_primary_projectiles.title;Multishot;多重射击;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;箭矢 +{0};
-Content;card.ranger_shift_anim_speed.title;Quick Whistle;急促口哨;
-Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;口哨速度 +{0};
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;猎人疾行;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;迅捷飞刀;
@@ -669,7 +667,7 @@ Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per l
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;大招消耗;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;每级使大招所需能量减少5%（最高15%）。;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";从暗影中出击，使用会飞回的刀刃和短距离传送。大招：隐身，但Boss和小Boss仍能看到你。;
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";被动：生命越低，伤害越高，最高3倍。用剑劈裂大地，减速并震晕怪群，或者掷出在敌人之间弹射的剑。;
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";被动：生命越低，伤害越高，最高3倍。用剑劈裂大地，减速并震晕怪群，或者掷出在敌人之间弹射的剑。;
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";发射血箭，汲取敌人的生命来治疗自己，并砸出不断扩大的血环。「血祭」消耗自身生命发动攻击，「召唤师」指挥血元素作战。;
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";用火蛇抽打敌人，留下印记并将其引爆，或者指挥圣球猎杀怪群，召唤能为你回复生命的圣所。;
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";用毒藤战斗，变身猫头鹰回复生命并投下会追击敌人的真菌，或者化身巨熊碾碎怪群。;
@@ -681,7 +679,7 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;巨人体格;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";体型 +{0}（身体、挥砍和地裂）;
 Content;card.item_searing_bite.title;Searing Bite;灼热撕咬;
-Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time for 3s (Phoenix: Fire; Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
 +{1} max HP";"宠物的攻击附加3秒持续伤害（凤凰：燃烧；熊和血元素：流血），每秒造成该次攻击伤害的{0}
 生命上限 +{1}";
 Content;card.item_vital_bond.title;Vital Bond;生命羁绊;
@@ -927,7 +925,7 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;掷剑;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";掷出一把旋转的追踪剑：对敌人造成100%伤害，并在敌人之间弹射，最后消失。初始可命中1名敌人。;
 Content;skill.barbarian_bloodlust.1.name;Fury;狂怒;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and every sword hit heals you for each enemy it strikes.";数秒内你的伤害和移速提高，掷出的剑飞行速度翻倍，漂浮的剑攻速提高50%，剑每次攻击都会按命中的敌人数量治疗你。;
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";数秒内你的伤害和移速提高，掷出的剑飞行速度翻倍，漂浮的剑攻速提高50%，剑每次攻击都会按命中的敌人数量治疗你。;
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;剑刃风暴;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";你的分身扇形掷出追踪剑，每把在3名敌人之间弹射；漂浮的剑也一齐飞出，再回到你身边。;
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;裂地斩;
@@ -1049,7 +1047,7 @@ Content;card.cleric_range.desc;+{0} Attack Range;攻击距离 +{0};
 Content;card.cleric_regen.title;Blessed Aura;祝福光环;
 Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;每秒回复生命上限的{0};
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;快速祈祷;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);祈祷速度 +{0};
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);祈祷速度 +{0};
 Content;card.cleric_shift_cooldown.title;Devout;虔诚之心;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;祈祷冷却 -{0};
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;耐心祷言;
@@ -1488,3 +1486,11 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 剑的弹射 +1";
 Content;shop.perm_signature.title;Legendary Weapon;传奇武器;
 Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;强化每个英雄的武器，每级效果：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：觉醒之剑 剑的弹射 +1，地震 体型 +5% · 德鲁伊：翠绿恩泽 藤蔓 +1，原始狂怒 熊的体型 +5% · 盗贼：爆破手 炸弹 +1，刃舞者 回旋镖 +1 · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
+Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;card.badlands_ranger_pack.desc;"+3 Wolves
+-40% Ultimate energy cost";"+3 Wolves
+-40% Ultimate energy cost";
+Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
+-40% Ultimate energy cost";"+3 Flock Phoenixes
+-40% Ultimate energy cost";

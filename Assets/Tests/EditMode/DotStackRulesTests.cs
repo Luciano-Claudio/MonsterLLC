@@ -79,13 +79,43 @@ public class DotStackRulesTests
         Assert.AreEqual(1, Count(StatusEffectType.Bleeding));
     }
 
+    // 2026-12-20: só as pilhas EXTRAS da Blight Crucible dão 50%; as da base (1, ou 3/5 das specs de DoT) seguem inteiras.
+    private float TotalDps() { float t = 0f; foreach (var s in stacks) t += s.damagePerSecond; return t; }
+
+    private void ApplyBase(float duration, float dps, int baseStacks, int extra)
+        => DotStackRules.Apply(stacks, StatusEffectType.Poison, duration, duration, dps, baseStacks + extra, ref order, 1f, baseStacks);
+
     [Test]
-    public void Blight_stacks_deal_half_damage_each()
+    public void Blight_only_halves_the_extra_stacks()
     {
-        // nerf 2026-11-30 (pedido do usuário): com a carta, cada pilha dá 50% — 2 pilhas = 100%, 6 = 300%.
-        Assert.AreEqual(1f, DotStackRules.DotDamageMultiplier(0), 1e-4f);
-        Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(1), 1e-4f);
-        Assert.AreEqual(0.5f, DotStackRules.DotDamageMultiplier(5), 1e-4f);
+        for (int i = 0; i < 4; i++) ApplyBase(3f, 10f, 3, 1);
+        Assert.AreEqual(35f, TotalDps(), 1e-4f); // 3 inteiras + 1 de 50%
+    }
+
+    [Test]
+    public void Blight_total_stays_the_same_when_stacks_are_replaced()
+    {
+        for (int i = 0; i < 11; i++) ApplyBase(3f, 10f, 1, 2);
+        Assert.AreEqual(3, Count(StatusEffectType.Poison));
+        Assert.AreEqual(20f, TotalDps(), 1e-4f); // 1 inteira + 2 de 50%
+    }
+
+    [Test]
+    public void New_stack_is_full_again_after_the_base_one_expires()
+    {
+        ApplyBase(1f, 10f, 1, 1);
+        ApplyBase(5f, 10f, 1, 1);
+        DotStackRules.Advance(stacks, 2f); // sobrou só a extra
+        ApplyBase(5f, 10f, 1, 1);
+        Assert.AreEqual(15f, TotalDps(), 1e-4f);
+    }
+
+    [Test]
+    public void Extra_stack_remembers_its_full_damage()
+    {
+        ApplyBase(3f, 10f, 1, 1);
+        ApplyBase(3f, 10f, 1, 1);
+        foreach (var s in stacks) Assert.AreEqual(10f, s.FullDps, 1e-4f); // Arauto da Praga repassa o dano cheio
     }
 
     // Rework do Ranger (2026-12-14): Sangria estoura o que ainda faltava do sangramento.

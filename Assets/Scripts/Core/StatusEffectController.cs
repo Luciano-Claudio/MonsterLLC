@@ -101,10 +101,6 @@ public class StatusEffectController : MonoBehaviour
         return max;
     }
 
-    // Quanto um DoT de damagePerSecond vai valer depois de aplicado (mesma conta de ApplyStatusEffect).
-    public float EffectiveDps(float damagePerSecond) =>
-        UseHeroDotModifiers && DealsDamage(damagePerSecond) ? damagePerSecond * DotModifiers.DamageMultiplier : damagePerSecond;
-
     public bool IsEffectActive(StatusEffectType type)
     {
         for (int i = 0; i < activeEffects.Count; i++)
@@ -151,7 +147,7 @@ public class StatusEffectController : MonoBehaviour
             int found = -1;
             for (int j = 0; j < into.Count; j++) if (into[j].type == s.type) { found = j; break; }
             if (found < 0) into.Add(s);
-            else if (s.damagePerSecond > into[found].damagePerSecond) into[found] = s;
+            else if (s.FullDps > into[found].FullDps) into[found] = s;
         }
     }
     private string currentVisualState = "Empty"; // evita Play() repetido todo tick reiniciando o clipe do zero
@@ -266,8 +262,8 @@ public class StatusEffectController : MonoBehaviour
     public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond) =>
         ApplyStatusEffect(type, duration, damagePerSecond, 1);
 
-    // Rework do Ranger (2026-12-14): DoT com pilha máxima própria (Crimson Arrow = 5 + Hemorragia). Vale o MAIOR entre a
-    // pilha própria e a das cartas gerais (Blight Crucible); o multiplicador de dano das cartas continua valendo.
+    // Rework do Ranger (2026-12-14): DoT com pilha máxima própria (Crimson Arrow = 5 + Hemorragia). A base é
+    // a MAIOR entre a pilha própria e a da especialização; a Blight Crucible soma as extras por cima (50% do dano).
     public void ApplyStatusEffect(StatusEffectType type, float duration, float damagePerSecond, int ownMaxStacks)
     {
         if (IsImmuneTo(type)) return;
@@ -278,10 +274,10 @@ public class StatusEffectController : MonoBehaviour
         }
 
         bool heroDot = UseHeroDotModifiers && DealsDamage(damagePerSecond);
-        int maxStacks = heroDot ? System.Math.Max(ownMaxStacks, DotModifiers.MaxStacks) : 1;
+        int baseStacks = heroDot ? System.Math.Max(ownMaxStacks, DotModifiers.BaseStacks) : 1;
+        int maxStacks = heroDot ? baseStacks + DotModifiers.ExtraStacks : 1;
         float finalDuration = heroDot ? duration * DotModifiers.DurationMultiplier : duration;
-        float finalDps = heroDot ? damagePerSecond * DotModifiers.DamageMultiplier : damagePerSecond;
-        DotStackRules.Apply(activeEffects, type, finalDuration, duration, finalDps, maxStacks, ref applyOrder, tickInterval);
+        DotStackRules.Apply(activeEffects, type, finalDuration, duration, damagePerSecond, maxStacks, ref applyOrder, tickInterval, baseStacks);
         UpdateVisual();
     }
 

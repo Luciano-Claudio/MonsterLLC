@@ -132,7 +132,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3c7b63cc7a38c429ec85f12400475a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PetController
-  chaseRadius: 6
   leashDistance: 2.5
   moveSpeed: 3.5
   contactRange: 1
@@ -144,7 +143,7 @@ MonoBehaviour:
   biteEffect: 1
   damage: 2
   heroDamageShare: 0.6
-  petCardsApply: 0
+  petCardsApply: 1
   attackRange: 0
   StatSourceId: pet
 --- !u!1 &7600000000000010

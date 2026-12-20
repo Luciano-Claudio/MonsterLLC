@@ -26,6 +26,10 @@ public class BloodMageProjectile : MonoBehaviour
     private CloneSource source;   // clone que lançou (nulo = herói)
     // Invocador (mega KillSummon): avisado quando o acerto mata.
     public System.Action<EnemyController> OnKill;
+    // Cartas de projétil (2026-12-20) — mesmo padrão do ClericProjectile; filhos nunca geram filhos.
+    private bool isChild;
+    private EnemyController steerTarget;
+    private float launchSpeed, launchDistance;
 
     // Ver PhysicsUtility — sem Rigidbody2D, o trigger deste projétil às vezes nunca disparava
     // (tunelamento, bug crítico reportado pelo usuário, 2026-10-25).
@@ -42,9 +46,15 @@ public class BloodMageProjectile : MonoBehaviour
         hitDamage = fullHitDamage;
         remainingReserve = reserve;
         enemyLayerMask = layerMask;
-        speed = projectileSpeed;
-        maxDistance = maxTravelDistance;
+        launchSpeed = projectileSpeed; launchDistance = maxTravelDistance;
+        speed = projectileSpeed * ProjectileCards.SpeedFactor;              // Windpiercer
+        maxDistance = maxTravelDistance * ProjectileCards.SpeedFactor;
+        if (!isChild) transform.localScale *= ProjectileCards.SizeFactor;  // Gravity Core
+        ApplyRotation();
+    }
 
+    private void ApplyRotation()
+    {
         // Sprite de referência nasce apontando pra "cima" (N, +Y) — mesma técnica do
         // PaladinHammer/RangerArrow/MageFireball.
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
@@ -55,6 +65,9 @@ public class BloodMageProjectile : MonoBehaviour
     {
         if (!GameplayGate.IsActive) return;
         if (impacted) return;
+
+        var steered = ProjectileCards.Steer(transform.position, direction, ref steerTarget, Time.deltaTime); // Predator's Eye
+        if (steered != direction) { direction = steered; ApplyRotation(); }
 
         float step = speed * Time.deltaTime;
         transform.position += (Vector3)(direction * step);
@@ -80,9 +93,35 @@ public class BloodMageProjectile : MonoBehaviour
         var hit = HeroDamage.Direct(enemy, damageDealt, ability, from: source);
         BloodMageBleed.Apply(enemy, hit.damage, bleedFraction, bleedSeconds);
         if (hit.killed) OnKill?.Invoke(enemy);
+        SpawnCardChildren(enemy, damageDealt);
         remainingReserve -= damageDealt;
 
         if (remainingReserve <= 0f) Impact();
+    }
+
+    private void SpawnCardChildren(EnemyController hit, float damageDealt)
+    {
+        if (isChild || damageDealt <= 0f) return;
+        var t = RunSettings.Current;
+        if (ProjectileCards.SplitChance > 0f && Random.value < ProjectileCards.SplitChance) // Shattered Prism
+        {
+            SpawnChild(ProjectileCards.Rotate(direction, 45f), damageDealt * t.shardDamagePercent, hit);
+            SpawnChild(ProjectileCards.Rotate(direction, -45f), damageDealt * t.shardDamagePercent, hit);
+        }
+        if (!ProjectileCards.Ricochet) return; // Ricochet Fate
+        var next = ProjectileCards.RicochetTarget(transform.position, hit);
+        if (next != null) SpawnChild((Vector2)(next.transform.position - transform.position), damageDealt * t.ricochetDamagePercent, hit);
+    }
+
+    private void SpawnChild(Vector2 dir, float damage, EnemyController origin)
+    {
+        var obj = Instantiate(gameObject, transform.position, Quaternion.identity, transform.parent);
+        obj.transform.localScale = transform.localScale;
+        var child = obj.GetComponent<BloodMageProjectile>();
+        child.isChild = true;
+        child.hitEnemies.Add(origin); // não acerta de novo quem gerou a cópia
+        child.OnKill = OnKill;
+        child.Launch(dir, damage, damage, enemyLayerMask, launchSpeed, launchDistance, ability, bleedFraction, bleedSeconds, source);
     }
 
     private void Impact()

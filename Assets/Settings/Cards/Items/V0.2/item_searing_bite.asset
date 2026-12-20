@@ -15,11 +15,10 @@ MonoBehaviour:
   id: item_searing_bite
   kind: 0
   title: Searing Bite
-  description: 'Your pet''s hits apply its damage over time for 3s (Phoenix: Fire;
-    Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
+  description: 'Your pets'' hits apply damage over time for 3s (Phoenix: Fire; other
+    pets: Bleeding), dealing {0} of the hit per second
 
-    +{1}
-    max HP'
+    +{1} max HP'
   icon: {fileID: 402161368, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 0
   stat: 77
@@ -30,7 +29,7 @@ MonoBehaviour:
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 8
-  excludedTags: 0
+  excludedTags: 2048
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

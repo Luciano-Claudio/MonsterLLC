@@ -25,7 +25,14 @@ public static class BarbarianSpecRules
 
     public static float StoneSkinPercent(float cardSum) => Mathf.Max(0f, cardSum) * 100f;
 
-    public static float BladeDamage(float cardSum) => 1f + Mathf.Max(0f, cardSum);
+    // bond = Elo Primal (soma da carta): dano cheio, metade em tamanho e velocidade — mesma conta dos outros pets.
+    public static float BladeDamage(float cardSum, float bond = 0f) => (1f + Mathf.Max(0f, cardSum)) * (1f + Mathf.Max(0f, bond));
+    public static float BladeSize(float bond) => 1f + Mathf.Max(0f, bond) * 0.5f;
+    public static float BladeSpeed(bool fury, float bond) => (fury ? FuryBladeSpeed : 1f) * (1f + Mathf.Max(0f, bond) * 0.5f);
+
+    // Passiva: 1 passo a cada 10% da vida máxima EFETIVA perdida, até maxSteps.
+    public static int PassiveSteps(float health, float maxHealth, int maxSteps) =>
+        maxHealth <= 0f ? 0 : Mathf.Clamp(Mathf.FloorToInt((1f - health / maxHealth) * 10f + 0.0001f), 0, maxSteps);
 
     // Lâminas Despertas ranged (2026-12-18, usuário): o primário arremessa a espada (RicochetProjectile), teleguiada,
     // 100% do dano em cada monstro; começa acertando 1, + carta "Espada Ricocheteante" + loja (Força Bárbara). Não volta:

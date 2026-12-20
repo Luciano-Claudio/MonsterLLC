@@ -41,9 +41,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: "Sangramento, queimadura e veneno acumulam stacks no mesmo inimigo,
-      mas cada stack causa 50% do dano: 2 stacks no n\xEDvel 1 e +1 por n\xEDvel\n+{1}
-      de HP m\xE1ximo"
+    m_Localized: "Sangramento, queimadura e veneno acumulam +1 stack por n\xEDvel
+      no mesmo inimigo. Os stacks extras causam 50% do dano\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -194,8 +193,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667333
-    m_Localized: "Seu pet (F\xEAnix ou Urso) ganha +{0} de dano, +5% de velocidade
-      de ataque e +5% de tamanho\n+{1} de HP m\xE1ximo"
+    m_Localized: "Seus pets ganham +{0} de dano e metade disso em velocidade de ataque
+      e tamanho\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 929861632
@@ -799,12 +798,14 @@ MonoBehaviour:
     m_Localized: +{0} Flecha
     m_Metadata:
       m_Items: []
-  - m_Id: 1017942016
-    m_Localized: "Assobio R\xE1pido"
+  - m_Id: 4720253719056384
+    m_Localized: '+3 Lobos
+
+      -40% de Custo de Energia da Ultimate'
     m_Metadata:
       m_Items: []
-  - m_Id: 1017942017
-    m_Localized: +{0} de Velocidade do Assobio
+  - m_Id: 4720253689696256
+    m_Localized: Matilha das Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1017942018
@@ -1061,9 +1062,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: "Passiva: quanto menos HP, mais dano, at\xE9 3x. Racha o ch\xE3o
-      com a espada para deixar a horda lenta e atordoada, ou arremessa espadas que
-      ricocheteiam entre os inimigos."
+    m_Localized: "Passiva: quanto menos HP, mais dano, at\xE9 3x com 20% de HP. Racha
+      o ch\xE3o com a espada para deixar a horda lenta e atordoada, ou arremessa
+      espadas que ricocheteiam entre os inimigos."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1141,9 +1142,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: "Os golpes do seu pet aplicam o dano cont\xEDnuo dele por 3s (F\xEAnix:
-      Fogo; Urso e Elemental de Sangue: Sangramento), causando {0} do golpe por segundo\n+{1}
-      de HP m\xE1ximo"
+    m_Localized: "Os golpes dos seus pets aplicam dano cont\xEDnuo por 3s (F\xEAnix:
+      Fogo; outros pets: Sangramento), causando {0} do golpe por segundo\n+{1} de
+      HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1772,7 +1773,8 @@ MonoBehaviour:
   - m_Id: 1221827287093250
     m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido,
       suas espadas arremessadas voam 2x mais r\xE1pido, suas espadas flutuantes atacam
-      50% mais r\xE1pido e cada golpe de espada cura voc\xEA por inimigo atingido."
+      50% mais r\xE1pido e cada espada que voc\xEA arremessa cura 3% do HP m\xE1ximo
+      por inimigo atingido (at\xE9 3 inimigos)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -2196,7 +2198,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: "+{0} de Velocidade da Reza (cura ou explode as marcas mais r\xE1pido)"
+    m_Localized: "+{0} de Velocidade da Reza (cura mais r\xE1pido)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585997
@@ -3707,6 +3709,14 @@ MonoBehaviour:
       \xB7 Cl\xE9rigo +1 Cobra de Fogo (B\xEAn\xE7\xE3o: +1 Orbe) \xB7 Paladino +1
       martelo \xB7 Pistoleiro +1 bala (Fogo Infernal: +1 leque) \xB7 Assassino +1
       l\xE2mina \xB7 Mago de Sangue +1 proj\xE9til de sangue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4720253719056385
+    m_Localized: Revoada das Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4720253719056386
+    m_Localized: "+3 F\xEAnix na Revoada\n-40% de Custo de Energia da Ultimate"
     m_Metadata:
       m_Items: []
   references:

@@ -377,7 +377,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"Sanguinamento, Bruciatura e Veleno durano {0} in più
 +{1} HP max";
 Content;card.item_blight_crucible.title;Blight Crucible;Crogiolo della piaga;
-Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) stack on the same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack per level
+Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
 +{1} max HP";"Sanguinamento, Bruciatura e Veleno si accumulano sullo stesso nemico, ma ogni stack infligge il 50% dei danni: 2 stack al livello 1, +1 stack per livello
 +{1} HP max";
 Content;card.item_cinder_halo.title;Cinder Halo;Aureola di braci;
@@ -445,7 +445,7 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 +{1} max HP";"I tuoi proiettili inseguono il nemico più vicino (+1 raggio di ricerca per livello). Dopo un'uccisione, ne inseguono un altro
 +{1} HP max";
 Content;card.item_primal_bond.title;Primal Bond;Legame primordiale;
-Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and +5% size
+Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
 +{1} max HP";"Il tuo pet (Fenice o Orso) ottiene +{0} danni, +5% velocità d'attacco e +5% dimensioni
 +{1} HP max";
 Content;card.item_razor_crown.title;Razor Crown;Corona di lame;
@@ -610,8 +610,6 @@ Content;card.ranger_primary_cooldown.title;Quick Draw;Tiro rapido;
 Content;card.ranger_primary_cooldown.desc;-{0} Shot Cooldown;-{0} cooldown del tiro;
 Content;card.ranger_primary_projectiles.title;Multishot;Colpi multipli;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} freccia;
-Content;card.ranger_shift_anim_speed.title;Quick Whistle;Fischio rapido;
-Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} velocità del fischio;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Rapidità del cacciatore;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} cooldown della Sopravvivenza;
 Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Coltelli rapidi;
@@ -669,7 +667,7 @@ Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per l
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Costo Ulti;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;La tua Ulti richiede il 5% di energia in meno per livello (fino al 15%).;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Colpisce dall'ombra con lame che tornano indietro e brevi teletrasporti. Ulti: diventa invisibile, ma boss e miniboss lo vedono lo stesso.";
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Passiva: meno HP ha, più danni fa, fino a 3x. Spacca il terreno con la spada per rallentare e stordire l'orda, oppure lancia spade che rimbalzano tra i nemici.";
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Passiva: meno HP ha, più danni fa, fino a 3x. Spacca il terreno con la spada per rallentare e stordire l'orda, oppure lancia spade che rimbalzano tra i nemici.";
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Scaglia dardi di sangue, prosciuga i nemici per curarsi e sprigiona un anello di sangue che si allarga. Il Sacrificio costa i suoi stessi HP, l'Evocatore comanda Elementali del sangue.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Frusta i nemici con un serpente di fuoco che li marchia e fa esplodere i marchi, oppure comanda sfere divine che danno la caccia all'orda ed erige un Santuario che cura.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Combatte con rampicanti velenosi e si trasforma in un Gufo che cura e lascia cadere funghi cacciatori, oppure diventa un orso che travolge l'orda.";
@@ -681,7 +679,7 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;Stazza da gigante;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} dimensioni (corpo, fendente e crepa)";
 Content;card.item_searing_bite.title;Searing Bite;Morso rovente;
-Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time for 3s (Phoenix: Fire; Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
 +{1} max HP";"I colpi del tuo pet infliggono anche danni nel tempo per 3 s (Fenice: Fuoco; Orso ed Elementale del sangue: Sanguinamento), pari a {0} dei danni del colpo al secondo
 +{1} HP max";
 Content;card.item_vital_bond.title;Vital Bond;Legame vitale;
@@ -927,7 +925,7 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Lancio della spada;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Lancia una spada rotante a ricerca: infligge il 100% dei danni a un nemico, rimbalza sui successivi e poi svanisce. All'inizio colpisce 1 nemico.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Furia;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and every sword hit heals you for each enemy it strikes.";"Per qualche secondo infliggi più danni e sei più veloce, le spade che lanci volano al doppio della velocità, le spade fluttuanti attaccano il 50% più in fretta e ogni colpo di spada ti cura per ogni nemico colpito.";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Per qualche secondo infliggi più danni e sei più veloce, le spade che lanci volano al doppio della velocità, le spade fluttuanti attaccano il 50% più in fretta e ogni colpo di spada ti cura per ogni nemico colpito.";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Tempesta di spade;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Il tuo clone lancia un ventaglio di spade a ricerca, ognuna rimbalza tra 3 nemici, e le tue spade fluttuanti partono tutte insieme e poi tornano.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Colpo spaccaterra;
@@ -1049,7 +1047,7 @@ Content;card.cleric_range.desc;+{0} Attack Range;+{0} portata dell'attacco;
 Content;card.cleric_regen.title;Blessed Aura;Aura benedetta;
 Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Rigeneri {0} dei tuoi HP max al secondo;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Preghiera rapida;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);+{0} velocità della Preghiera;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} velocità della Preghiera;
 Content;card.cleric_shift_cooldown.title;Devout;Devozione;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} cooldown della Preghiera;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Preghiera paziente;
@@ -1488,3 +1486,11 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +1 rimbalzo della spada";
 Content;shop.perm_signature.title;Legendary Weapon;Arma leggendaria;
 Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;"Potenzia l'arma di ogni eroe, per livello: Ranger +1 freccia · Mago +10% area della fiamma · Barbaro: Spade Risvegliate +1 rimbalzo della spada, Terremoto +5% dimensioni · Druido: Grazia della Foresta +1 rampicante, Furia Primordiale +5% dimensioni dell'orso · Ladro: Bombardiere +1 bomba, Danzatore di Lame +1 boomerang · Chierico +1 Serpente di fuoco (Benedizione: +1 sfera) · Paladino +1 martello · Pistolero +1 proiettile (Fuoco Infernale: +1 ventaglio) · Assassino +1 lama · Mago del Sangue +1 dardo di sangue.";
+Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;card.badlands_ranger_pack.desc;"+3 Wolves
+-40% Ultimate energy cost";"+3 Wolves
+-40% Ultimate energy cost";
+Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
+-40% Ultimate energy cost";"+3 Flock Phoenixes
+-40% Ultimate energy cost";

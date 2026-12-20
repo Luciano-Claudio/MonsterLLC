@@ -10,17 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f6f6a18f93b924e9c36772046a4b54, type: 3}
-  m_Name: ranger_shift_anim_speed
+  m_Name: badlands_ranger_pack
   m_EditorClassIdentifier: Core::CardDefinition
-  id: ranger_shift_anim_speed
+  id: badlands_ranger_pack
   kind: 1
-  title: Quick Whistle
-  description: +{0} Whistle Speed
-  icon: {fileID: 142621221, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
-  ability: 2
-  stat: 3
-  valuePerLevel: 0.1
-  maxLevel: 10
+  title: Badlands Pack
+  description: '+3 Wolves
+
+    -40% Ultimate energy cost'
+  icon: {fileID: -924598941573296639, guid: 625d7854a35e952468de3ff4f1d23913, type: 3}
+  ability: 3
+  stat: 2
+  valuePerLevel: 0.4
+  maxLevel: 1
   offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
@@ -30,5 +32,11 @@ MonoBehaviour:
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
-  bonuses: []
-  exclusiveMap: 
+  bonuses:
+  - ability: 0
+    stat: 132
+    value: 3
+  - ability: 3
+    stat: 2
+    value: 0.4
+  exclusiveMap: Badlands

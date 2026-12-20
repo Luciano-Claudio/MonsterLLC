@@ -36,8 +36,8 @@ public class DotCardEffects : MonoBehaviour
         var cards = HeroController.Cards;
         int blight = Mathf.RoundToInt(cards.Sum(CardAbility.None, CardStat.DotStacks));
         var hero = HeroController.Instance;
-        DotModifiers.MaxStacks = DotStackRules.MaxStacks(blight, hero != null ? hero.SpecDotStacks : 1);
-        DotModifiers.DamageMultiplier = DotStackRules.DotDamageMultiplier(blight);
+        DotModifiers.BaseStacks = hero != null ? Mathf.Max(1, hero.SpecDotStacks) : 1;
+        DotModifiers.ExtraStacks = Mathf.Max(0, blight);
         DotModifiers.DurationMultiplier = 1f + cards.Sum(CardAbility.None, CardStat.DotDuration);
         DotModifiers.CritChance = cards.Sum(CardAbility.None, CardStat.DotCrit);
         DotModifiers.CritMultiplier = HeroDamageRules.CritMultiplier(cards.Sum(CardAbility.None, CardStat.CritDamage));
@@ -77,9 +77,9 @@ public class DotCardEffects : MonoBehaviour
             {
                 var other = nearby[i].GetComponent<StatusEffectController>();
                 if (other == null) continue;
-                // dps já tem os bônus da 1ª aplicação; repassa sem aplicar o bônus de dano de novo.
+                // Repassa o dano cheio: no vizinho a pilha pode cair numa vaga inteira ou extra.
                 foreach (var s in strongest)
-                    other.ApplyStatusEffect(s.type, s.baseDuration, s.damagePerSecond / Mathf.Max(0.0001f, DotModifiers.DamageMultiplier));
+                    other.ApplyStatusEffect(s.type, s.baseDuration, s.FullDps);
                 // O DoT "pula" para o vizinho: o status espalhado aparece nele por um instante. Só na posição (não
                 // filho): o vizinho costuma morrer logo e levaria o efeito junto, tirando-o da fila.
                 if (strongest.Count > 0) CardVfx.PlayStatus(strongest[0].type, other.transform.position, null, t.plagueVfxSeconds);

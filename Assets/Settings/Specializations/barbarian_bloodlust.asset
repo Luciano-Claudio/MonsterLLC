@@ -28,7 +28,7 @@ MonoBehaviour:
   - Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet
     you gain hits one more enemy, also for 100%.
   - For a few seconds you deal more damage and move faster, your thrown swords fly
-    twice as fast, your floating swords attack 50% faster, and every sword hit heals
-    you for each enemy it strikes.
+    twice as fast, your floating swords attack 50% faster, and each sword you throw
+    heals you for 3% of max HP per enemy hit (up to 3 enemies).
   - Your clone throws a fan of homing swords, each ricocheting between 3 enemies,
     and your floating swords launch together and come back.

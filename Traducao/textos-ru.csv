@@ -377,7 +377,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"Кровотечение, горение и яд длятся дольше на {0}
 +{1} к макс. HP";
 Content;card.item_blight_crucible.title;Blight Crucible;Тигель порчи;
-Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) stack on the same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack per level
+Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
 +{1} max HP";"Кровотечение, горение и яд стакаются на одном враге, но каждый стак наносит 50% урона: 2 стака на уровне 1, +1 стак за уровень
 +{1} к макс. HP";
 Content;card.item_cinder_halo.title;Cinder Halo;Ореол углей;
@@ -445,7 +445,7 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 +{1} max HP";"Твои снаряды преследуют ближайшего врага (+1 к радиусу поиска за уровень). После убийства они летят к следующему
 +{1} к макс. HP";
 Content;card.item_primal_bond.title;Primal Bond;Первобытная связь;
-Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and +5% size
+Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
 +{1} max HP";"Твой питомец (феникс или медведь) получает +{0} к урону, +5% к скорости атаки и +5% к размеру
 +{1} к макс. HP";
 Content;card.item_razor_crown.title;Razor Crown;Корона лезвий;
@@ -610,8 +610,6 @@ Content;card.ranger_primary_cooldown.title;Quick Draw;Быстрый выстр�
 Content;card.ranger_primary_cooldown.desc;-{0} Shot Cooldown;-{0} к перезарядке выстрела;
 Content;card.ranger_primary_projectiles.title;Multishot;Мультивыстрел;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} к числу стрел;
-Content;card.ranger_shift_anim_speed.title;Quick Whistle;Быстрый свист;
-Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} к скорости свиста;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Проворство охотника;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Быстрые ножи;
@@ -669,7 +667,7 @@ Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per l
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Цена ульты;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;Твоей ульте нужно на 5% меньше энергии за уровень (до 15%).;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Бьёт из тени клинками, которые возвращаются, и телепортируется на короткие расстояния. Ульта: становится невидимым, но боссы и мини-боссы всё равно его видят.";
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Пассивно: чем меньше HP, тем больше урон, до 3x. Раскалывает землю мечом, чтобы замедлить и оглушить орду, или бросает мечи, которые отскакивают от врага к врагу.";
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Пассивно: чем меньше HP, тем больше урон, до 3x. Раскалывает землю мечом, чтобы замедлить и оглушить орду, или бросает мечи, которые отскакивают от врага к врагу.";
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Стреляет сгустками крови, поглощает жизнь врагов, чтобы лечиться, и выпускает растущее кольцо крови. «Жертва» платит своими HP, «Призыватель» командует кровавыми элементалями.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Хлещет врагов огненной змеёй, которая ставит на них метки, и взрывает эти метки. Или командует божественными сферами, которые охотятся на орду, и возводит святилище, которое лечит.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Сражается ядовитыми лозами и превращается в сову, которая лечит и сбрасывает грибы-охотники. Или становится медведем и крушит орду.";
@@ -681,7 +679,7 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;Стать гиганта;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} к размеру (тело, взмах и разлом)";
 Content;card.item_searing_bite.title;Searing Bite;Жгучий укус;
-Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time for 3s (Phoenix: Fire; Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
 +{1} max HP";"Удары питомца накладывают на 3 с эффект периодического урона (феникс: горение; медведь и кровавый элементаль: кровотечение): {0} урона удара в секунду
 +{1} к макс. HP";
 Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
@@ -927,7 +925,7 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Бросок меча;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч: он наносит врагу 100% урона, отскакивает к следующим и исчезает. Сначала поражает 1 врага.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Ярость;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and every sword hit heals you for each enemy it strikes.";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый удар мечом лечит тебя за каждого задетого врага.";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый удар мечом лечит тебя за каждого задетого врага.";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Буря мечей;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Твой клон бросает веер самонаводящихся мечей, каждый отскакивает между 3 врагами, а парящие мечи разом вылетают и возвращаются.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Раскол земли;
@@ -1049,7 +1047,7 @@ Content;card.cleric_range.desc;+{0} Attack Range;+{0} к дальности ат
 Content;card.cleric_regen.title;Blessed Aura;Благословенная аура;
 Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Ты восстанавливаешь {0} макс. HP в секунду;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Быстрая молитва;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals or explodes marks sooner);+{0} к скорости молитвы;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} к скорости молитвы;
 Content;card.cleric_shift_cooldown.title;Devout;Набожность;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} к перезарядке молитвы;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Терпеливая молитва;
@@ -1488,3 +1486,11 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +1 рикошет меча";
 Content;shop.perm_signature.title;Legendary Weapon;Легендарка;
 Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;"Усиливает оружие каждого героя, за уровень: Следопыт +1 стрела · Маг +10% к области пламени · Варвар: Пробуждённые мечи +1 рикошет меча, Землетрясение +5% к размеру · Друид: Благодать леса +1 лоза, Первобытная ярость +5% к размеру медведя · Разбойник: Подрывник +1 бомба, Танцор клинков +1 бумеранг · Жрец +1 огненная змея (Благословение: +1 сфера) · Паладин +1 молот · Стрелок +1 пуля (Адское пламя: +1 веер) · Ассасин +1 клинок · Маг крови +1 сгусток крови.";
+Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;card.badlands_ranger_pack.desc;"+3 Wolves
+-40% Ultimate energy cost";"+3 Wolves
+-40% Ultimate energy cost";
+Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
+-40% Ultimate energy cost";"+3 Flock Phoenixes
+-40% Ultimate energy cost";

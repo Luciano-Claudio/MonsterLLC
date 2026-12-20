@@ -10,6 +10,8 @@ public class StatusStack
     public float baseDuration;    // duração antes dos bônus (Plague Herald repassa a duração cheia)
     public float damagePerSecond;
     public long order;            // ordem de aplicação (menor = mais antiga)
+    public bool extra;            // pilha extra da Blight Crucible (50% do dano)
+    public float FullDps => extra ? damagePerSecond / DotStackRules.BlightStackDamage : damagePerSecond; // Plague Herald repassa isto
     public AttackCooldown tick;
 }
 
@@ -23,20 +25,21 @@ public static class DotStackRules
     public const int DotSpecBaseStacks = 3; // 🔢
     public static int MaxStacks(int blightLevel, int baseStacks) => System.Math.Max(1, baseStacks) + System.Math.Max(0, blightLevel);
 
-    // ... mas com a carta cada pilha dá só 50% do dano: 2 pilhas = 100% (igual a sem a carta), 6 pilhas = 300%.
+    // ... mas só as pilhas EXTRAS da carta dão 50% (2026-12-20; antes todas davam, e a carta cortava o dano de quem já
+    // tinha 3 ou 5 pilhas). Cada pilha ocupa uma vaga inteira (as `baseStacks` primeiras) ou extra; a substituta herda a vaga.
     public const float BlightStackDamage = 0.5f; // 🔢
-    public static float DotDamageMultiplier(int blightLevel) => blightLevel >= 1 ? BlightStackDamage : 1f;
 
     public static StatusStack Apply(List<StatusStack> stacks, StatusEffectType type, float duration, float baseDuration,
-        float damagePerSecond, int maxStacks, ref long order, float tickInterval)
+        float damagePerSecond, int maxStacks, ref long order, float tickInterval, int baseStacks = int.MaxValue)
     {
-        int count = 0;
+        int count = 0, full = 0;
         StatusStack oldest = null;
         for (int i = 0; i < stacks.Count; i++)
         {
             var s = stacks[i];
             if (s.type != type) continue;
             count++;
+            if (!s.extra) full++;
             if (oldest == null || s.order < oldest.order) oldest = s;
         }
 
@@ -45,14 +48,16 @@ public static class DotStackRules
         {
             oldest.remaining = duration;
             oldest.baseDuration = baseDuration;
-            oldest.damagePerSecond = damagePerSecond;
+            oldest.damagePerSecond = oldest.extra ? damagePerSecond * BlightStackDamage : damagePerSecond;
             oldest.order = order;
             return oldest;
         }
 
+        bool extra = full >= System.Math.Max(1, baseStacks);
         var stack = new StatusStack
         {
-            type = type, remaining = duration, baseDuration = baseDuration, damagePerSecond = damagePerSecond,
+            type = type, remaining = duration, baseDuration = baseDuration, 
+            damagePerSecond = extra ? damagePerSecond * BlightStackDamage : damagePerSecond, extra = extra,
             order = order, tick = new AttackCooldown(tickInterval),
         };
         stacks.Add(stack);
@@ -88,14 +93,14 @@ public static class DotStackRules
 // para quem marcou UseHeroDotModifiers (inimigos) — DOT que o herói recebe não muda.
 public static class DotModifiers
 {
-    public static int MaxStacks = 1;
+    public static int BaseStacks = 1;  // da especialização
+    public static int ExtraStacks;     // da Blight Crucible (50% do dano)
     public static float DurationMultiplier = 1f;
-    public static float DamageMultiplier = 1f;
     public static float CritChance;
     public static float CritMultiplier = 2f;
 
     public static void Reset()
     {
-        MaxStacks = 1; DurationMultiplier = 1f; DamageMultiplier = 1f; CritChance = 0f; CritMultiplier = 2f;
+        BaseStacks = 1; ExtraStacks = 0; DurationMultiplier = 1f; CritChance = 0f; CritMultiplier = 2f;
     }
 }

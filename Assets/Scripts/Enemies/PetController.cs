@@ -585,7 +585,7 @@ public class PetController : MonoBehaviour
             {
                 var status = enemy.GetComponent<StatusEffectController>();
                 float biteDps = PetHitRules.BiteDps(finalDamage, searing);
-                if (status != null && PetHitRules.ShouldApplyBite(status.StrongestDps(biteEffect), status.EffectiveDps(biteDps)))
+                if (status != null && PetHitRules.ShouldApplyBite(status.StrongestDps(biteEffect), biteDps))
                     status.ApplyStatusEffect(biteEffect, PetHitRules.BiteDuration, biteDps);
             }
         }

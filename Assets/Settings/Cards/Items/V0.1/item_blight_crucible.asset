@@ -15,20 +15,22 @@ MonoBehaviour:
   id: item_blight_crucible
   kind: 0
   title: Blight Crucible
-  description: 'Your damage-over-time effects (Bleed, Burn, Poison) stack on the
-    same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack per
-    level
+  description: 'Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more
+    time per level on the same enemy. The extra stacks deal 50% damage
 
-    +{1} max HP'
+    +{1}
+    max HP'
   icon: {fileID: 335041756, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
   stat: 24
   valuePerLevel: 1
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 1
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

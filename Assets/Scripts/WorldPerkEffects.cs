@@ -73,7 +73,7 @@ public static class WorldPerkEffects
 
         // Faro de Saque (GDD: "chance/quantidade de drop de loot +8%/rank") — os 2 efeitos
         // juntos, mesma magnitude. Quantidade reaproveita o multiplicador que já existe
-        // (HeroController.LootMultiplier, mesmo usado pela passiva do Gunslinger).
+        // (HeroController.LootMultiplier).
         int faroSaque = PerkState.GetRank(WorldPerkIds.FaroSaque);
         float lootBonusPercent = faroSaque * 8f;
         HeroController.LootMultiplier = 1f + lootBonusPercent / 100f;

@@ -2033,7 +2033,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
             // pra long. RollQuantity() abaixo resolve isso sem perder a precisão do float em
             // ranges gigantes.
             long baseQuantity = RollQuantity(entry.minQuantity, entry.maxQuantity);
-            // HeroController.LootMultiplier — passiva de sorte do Gunslinger (Sprint 28, GDD
+            // HeroController.LootMultiplier — era a passiva do Gunslinger (removida; Sprint 28, GDD
             // Seção 17.8), default 1 = sem efeito em nenhum outro herói. Aplicado em TODO
             // material, não só Monster Essence. Math.Round em double (não Mathf.RoundToInt,
             // que devolve int e reintroduziria o mesmo teto de 2,1 bilhões aqui).

@@ -83,10 +83,6 @@ public class Gunslinger : HeroController, ICloneHero
     private float recoilRemaining;
     private Vector2 recoilVelocity;
 
-    // ===================== Passiva — monstros dropam 2x mais loot =====================
-    [Header("Passiva — loot em dobro (requer patch em HeroController.cs/EnemyController.cs)")]
-    [SerializeField] private float lootMultiplier = 2f; // 🔢 GDD: "2x mais loot", ajustável
-
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -268,10 +264,7 @@ public class Gunslinger : HeroController, ICloneHero
     protected override void Awake()
     {
         base.Awake();
-        // Passiva: sempre ativa, sem gatilho/duração — seta o multiplicador global de loot uma
-        // vez e nunca mais toca nisso (só existe 1 herói jogável por vez, mesmo critério de
-        // HeroController.IsPlayerUntargetable).
-        LootMultiplier = lootMultiplier;
+        // Sem passiva (usuário, 2026-12-20): a de loot em dobro não tinha efeito, porque o jogo não tem mais loot.
     }
 
     protected override void Update()

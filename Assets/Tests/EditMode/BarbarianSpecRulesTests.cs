@@ -38,6 +38,33 @@ public class BarbarianSpecRulesTests
         Assert.AreEqual(8, BarbarianSpecRules.StormSwords(3f));
     }
 
+    // 2026-12-20: Elo Primal vale para as espadas flutuantes — +100% dano, metade disso em tamanho e velocidade.
+    [Test] public void Primal_bond_boosts_floating_swords()
+    {
+        Assert.AreEqual(4f, BarbarianSpecRules.BladeDamage(1f, 1f), 1e-4f); // Lâminas Afiadas x2, Elo x2
+        Assert.AreEqual(1.5f, BarbarianSpecRules.BladeSize(1f), 1e-4f);
+        Assert.AreEqual(1.5f, BarbarianSpecRules.BladeSpeed(false, 1f), 1e-4f);
+        Assert.AreEqual(2.25f, BarbarianSpecRules.BladeSpeed(true, 1f), 1e-4f);
+        Assert.AreEqual(1f, BarbarianSpecRules.BladeSpeed(false, 0f), 1e-4f);
+    }
+
+    // Passiva: conta sobre a vida máxima de verdade (cartas + loja), não a base.
+    [Test] public void Passive_uses_real_max_health()
+    {
+        Assert.AreEqual(0, BarbarianSpecRules.PassiveSteps(1200f, 1200f, 8));
+        Assert.AreEqual(5, BarbarianSpecRules.PassiveSteps(600f, 1200f, 8));
+        Assert.AreEqual(8, BarbarianSpecRules.PassiveSteps(120f, 1200f, 8));
+        Assert.AreEqual(0, BarbarianSpecRules.PassiveSteps(700f, 600f, 8));
+    }
+
+    // Fúria: cada espada arremessada cura 3% por inimigo, até 3 por arremesso.
+    [Test] public void Fury_sword_heals_up_to_three_hits()
+    {
+        Assert.AreEqual(30f, ShiftHealRules.PerThrownHit(1000f, 1), 1e-3f);
+        Assert.AreEqual(30f, ShiftHealRules.PerThrownHit(1000f, 3), 1e-3f);
+        Assert.AreEqual(0f, ShiftHealRules.PerThrownHit(1000f, 4), 1e-3f);
+    }
+
     [Test] public void Storm_hits_start_at_three()
     {
         Assert.AreEqual(3, BarbarianSpecRules.StormHits(0f, 0));

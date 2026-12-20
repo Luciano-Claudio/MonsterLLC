@@ -5,6 +5,9 @@ using UnityEngine;
 // segue no prefab do escudo.
 // - Escudo do Vingador (Shift do Julgamento): acerta, atordoa e VOLTA para o Paladin (onDone arma a recarga).
 // - Espada arremessada (primário das Lâminas Despertas): acerta e SOME depois do último acerto (home nulo).
+// Cartas de projétil (2026-12-20), só na espada: Núcleo de Gravidade (maior), Perfura-Vento (mais rápida), Olho do Predador
+// (matou → persegue outro perto sem gastar o acerto, 1x por arremesso), Prisma Estilhaçado (2 espadas-estilhaço) e Destino do
+// Ricochete (1 pulo a mais no fim). Estilhaços nunca geram outros nem curam.
 // Vai até o 1º alvo, acerta, pula para o monstro da tela mais perto ainda não atingido. Nunca erra: alvo morto no caminho
 // → troca de alvo. Sem ninguém na tela: voa até `point` e volta (ou some).
 public class RicochetProjectile : MonoBehaviour
@@ -24,6 +27,10 @@ public class RicochetProjectile : MonoBehaviour
     private bool returning;
     private System.Action onDone;
     private readonly HashSet<EnemyController> struck = new();
+    private bool isChild, freeChaseUsed, fateUsed;
+    private float reach = HitDistance;
+    private Vector2 travel; // direção do último passo (estilhaços saem a ±45° dela)
+    public System.Action<int> OnHit; // nº do acerto deste arremesso (1, 2, 3...)
 
     private static readonly List<EnemyController> found = new();
     private static readonly List<Vector2> positions = new();
@@ -37,6 +44,7 @@ public class RicochetProjectile : MonoBehaviour
     private static readonly Color SwordSteel = new(0.8f, 0.85f, 0.95f, 0.75f);
     private PixelTrail trail;
     private bool IsShield => ability == CardAbility.Shift;
+    private bool UsesCards => !IsShield && !isChild;
 
     // home nulo = não volta (some no último acerto). stun 0 = sem Stun.
     public void Launch(Transform home, EnemyController first, Vector2 fallbackPoint, int hits, float damage, float stun,
@@ -52,6 +60,13 @@ public class RicochetProjectile : MonoBehaviour
         this.ability = ability;
         this.onDone = onDone;
         source = CloneSource.Current; // clone da carta: o acerto conta para ele
+        if (UsesCards)
+        {
+            transform.localScale *= ProjectileCards.SizeFactor;
+            reach = HitDistance * ProjectileCards.SizeFactor;
+            this.speed *= ProjectileCards.SpeedFactor;
+            if (point.HasValue) point = (Vector2)transform.position + (point.Value - (Vector2)transform.position) * ProjectileCards.SpeedFactor;
+        }
         trail = IsShield ? new PixelTrail(ShieldGold, 0.02f, 0.25f, 0f, 2) : new PixelTrail(SwordSteel, 0.03f, 0.15f, 0f);
     }
 
@@ -87,9 +102,8 @@ public class RicochetProjectile : MonoBehaviour
             if (target == null) { returning = true; return; }
             if (MoveTo(target.transform.position, dt))
             {
-                Hit(target);
-                hitsLeft--;
-                target = hitsLeft > 0 ? Next() : null;
+                bool killed = Hit(target);
+                target = NextAfterHit(killed);
                 if (target == null) returning = true;
             }
             return;
@@ -103,20 +117,67 @@ public class RicochetProjectile : MonoBehaviour
     {
         Vector2 pos = transform.position;
         Vector2 next = Vector2.MoveTowards(pos, to, speed * dt);
+        if (next != pos) travel = next - pos;
         transform.position = new Vector3(next.x, next.y, transform.position.z);
-        return (to - next).sqrMagnitude <= HitDistance * HitDistance;
+        return (to - next).sqrMagnitude <= reach * reach;
     }
 
-    private void Hit(EnemyController enemy)
+    private EnemyController NextAfterHit(bool killed)
+    {
+        // Olho do Predador: matou → vai atrás de outro dentro do raio da carta sem gastar o acerto.
+        if (UsesCards && killed && !freeChaseUsed && ProjectileCards.HomingRadius > 0f)
+        {
+            var near = Next(ProjectileCards.HomingRadius);
+            if (near != null) { freeChaseUsed = true; return near; }
+        }
+        if (--hitsLeft > 0) return Next();
+        // Destino do Ricochete: mais 1 pulo, para um inimigo próximo, com 60% do dano.
+        if (!UsesCards || fateUsed || !ProjectileCards.Ricochet) return null;
+        var t = RunSettings.Current;
+        var last = Next(t.ricochetRange);
+        if (last == null) return null;
+        fateUsed = true;
+        damage *= t.ricochetDamagePercent;
+        hitsLeft = 1;
+        return last;
+    }
+
+    private void SpawnShards(EnemyController hit)
+    {
+        if (!UsesCards || ProjectileCards.SplitChance <= 0f || Random.value >= ProjectileCards.SplitChance) return;
+        Vector2 dir = travel.sqrMagnitude > 0.0001f ? travel.normalized : Vector2.down;
+        SpawnShard(ProjectileCards.Rotate(dir, 45f), hit);
+        SpawnShard(ProjectileCards.Rotate(dir, -45f), hit);
+    }
+
+    private void SpawnShard(Vector2 dir, EnemyController hit)
+    {
+        Vector2 at = transform.position;
+        var obj = Instantiate(gameObject, transform.position, Quaternion.identity, transform.parent);
+        obj.transform.localScale = transform.localScale;
+        var shard = obj.GetComponent<RicochetProjectile>();
+        shard.isChild = true;
+        shard.Launch(null, null, at + dir * BarbarianSpecRules.SwordFallbackDistance, 1, damage * RunSettings.Current.shardDamagePercent, 0f, speed, ability, null);
+        shard.source = source;
+        shard.reach = reach;
+        shard.struck.Add(hit);
+        shard.target = shard.NextAlong(dir);
+        if (shard.target != null) shard.point = null;
+    }
+
+    private bool Hit(EnemyController enemy)
     {
         struck.Add(enemy);
         HitsDone++;
         ImpactFx(enemy != null ? (Vector2)enemy.transform.position : (Vector2)transform.position);
         if (ability == CardAbility.Shift) Sfx.Play(SoundId.PaladinShieldBash); // som provisório (a espada não toca: muitas no ar)
-        HeroDamage.Direct(enemy, damage, ability, from: source);
-        if (stun <= 0f || enemy == null || enemy.IsDead) return;
+        bool killed = HeroDamage.Direct(enemy, damage, ability, from: source).killed;
+        OnHit?.Invoke(HitsDone);
+        SpawnShards(enemy);
+        if (stun <= 0f || enemy == null || enemy.IsDead) return killed;
         var status = enemy.GetComponent<StatusEffectController>();
         if (status != null) status.ApplyStatusEffect(StatusEffectType.Stun, stun, 0f);
+        return killed;
     }
 
     private void ImpactFx(Vector2 at)
@@ -129,11 +190,39 @@ public class RicochetProjectile : MonoBehaviour
         else PixelBurstPool.Burst(at, 6, Vector2.up, 360f, 3.5f, 0f, 0.2f, SwordSteel, front: true);
     }
 
-    // Monstro vivo mais perto ainda não atingido, em qualquer lugar da tela.
-    private EnemyController Next()
+    // Monstro vivo mais perto ainda não atingido, em qualquer lugar da tela (ou até maxRange).
+    private EnemyController Next(float maxRange = float.PositiveInfinity)
+    {
+        CollectCandidates();
+        int pick = PaladinRules.AvengerNextTarget(positions, struckFlags, transform.position, maxRange);
+        return pick >= 0 ? found[pick] : null;
+    }
+
+    // Estilhaço: o monstro ainda não atingido mais alinhado com o lado para onde ele sai (no meio círculo da frente).
+    private EnemyController NextAlong(Vector2 dir)
+    {
+        CollectCandidates();
+        Vector2 at = transform.position;
+        int best = -1;
+        float bestDot = 0f;
+        for (int i = 0; i < found.Count; i++)
+        {
+            if (struckFlags[i]) continue;
+            float dot = Vector2.Dot((positions[i] - at).normalized, dir);
+            if (dot > bestDot) { bestDot = dot; best = i; }
+        }
+        return best >= 0 ? found[best] : null;
+    }
+
+    private static void FillFound()
     {
         found.Clear();
         found.AddRange(PetController.EnemiesOnScreen());
+    }
+
+    private void CollectCandidates()
+    {
+        FillFound();
         positions.Clear();
         struckFlags.Clear();
         for (int i = 0; i < found.Count; i++)
@@ -141,8 +230,6 @@ public class RicochetProjectile : MonoBehaviour
             positions.Add(found[i].transform.position);
             struckFlags.Add(found[i].IsDead || struck.Contains(found[i]));
         }
-        int pick = PaladinRules.AvengerNextTarget(positions, struckFlags, transform.position, float.PositiveInfinity);
-        return pick >= 0 ? found[pick] : null;
     }
 
     private void Finish()

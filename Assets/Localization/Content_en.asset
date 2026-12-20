@@ -46,11 +46,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: 'Your damage-over-time effects (Bleed, Burn, Poison) stack on the
-      same enemy, but each stack deals 50% damage: 2 stacks at level 1, +1 stack
-      per level
+    m_Localized: 'Your damage-over-time effects (Bleed, Burn, Poison) can stack 1
+      more time per level on the same enemy. The extra stacks deal 50% damage
 
-      +{1} max HP'
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -231,8 +231,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667333
-    m_Localized: 'Your pet (Phoenix or Bear) gets +{0} damage, +5% attack speed and
-      +5% size
+    m_Localized: 'Your pets get +{0} damage, plus half of that as attack speed and
+      size
 
       +{1} max HP'
     m_Metadata:
@@ -855,12 +855,14 @@ MonoBehaviour:
     m_Localized: +{0} Arrow
     m_Metadata:
       m_Items: []
-  - m_Id: 1017942016
-    m_Localized: Quick Whistle
+  - m_Id: 4720253719056384
+    m_Localized: '+3 Wolves
+
+      -40% Ultimate energy cost'
     m_Metadata:
       m_Items: []
-  - m_Id: 1017942017
-    m_Localized: +{0} Whistle Speed
+  - m_Id: 4720253689696256
+    m_Localized: Badlands Pack
     m_Metadata:
       m_Items: []
   - m_Id: 1017942018
@@ -1110,9 +1112,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: 'Passive: the lower the HP, the more damage, up to 3x. Splits the
-      ground with the sword to slow and stun the horde, or throws swords that ricochet
-      between enemies.'
+    m_Localized: 'Passive: the lower the HP, the more damage, up to 3x at 20% HP.
+      Splits the ground with the sword to slow and stun the horde, or throws swords
+      that ricochet between enemies.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1171,11 +1173,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: 'Your pet''s hits apply its damage over time for 3s (Phoenix: Fire;
-      Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
+    m_Localized: 'Your pets'' hits apply damage over time for 3s (Phoenix: Fire;
+      other pets: Bleeding), dealing {0} of the hit per second
 
-      +{1}
-      max HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1874,8 +1875,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093250
     m_Localized: For a few seconds you deal more damage and move faster, your thrown
-      swords fly twice as fast, your floating swords attack 50% faster, and every
-      sword hit heals you for each enemy it strikes.
+      swords fly twice as fast, your floating swords attack 50% faster, and each
+      sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -2355,7 +2356,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} Prayer Speed (heals or explodes marks sooner)
+    m_Localized: +{0} Prayer Speed (heals sooner)
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -3871,6 +3872,16 @@ MonoBehaviour:
       +1 boomerang) \xB7 Cleric +1 Fire Snake (Benediction: +1 Orb) \xB7 Paladin
       +1 hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin +1 blade
       \xB7 Blood Mage +1 blood bolt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4720253719056385
+    m_Localized: Badlands Flock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4720253719056386
+    m_Localized: '+3 Flock Phoenixes
+
+      -40% Ultimate energy cost'
     m_Metadata:
       m_Items: []
   references:
