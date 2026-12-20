@@ -61,8 +61,6 @@ public class PermanentShopUI : MonoBehaviour
             refundLabel = sell.GetComponentInChildren<TMP_Text>(true);
             DisarmRefund();
         }
-        var header = transform.Find("Background/Text (TMP)")?.GetComponent<TMP_Text>();
-        if (header != null) header.text = Loc.Ui(UiStrings.ShopHeader);
     }
 
     private void OnEnable() => GameEvents.OnPermanentGoldChanged += HandleGoldChanged;
@@ -74,6 +72,8 @@ public class PermanentShopUI : MonoBehaviour
     {
         Wire();
         DisarmRefund();
+        var header = transform.Find("Background/Text (TMP)")?.GetComponent<TMP_Text>();
+        if (header != null) header.text = Loc.Ui(UiStrings.ShopHeader); // a cada abertura: o idioma pode ter mudado
         var catalog = PermanentUpgradeCatalog.Load();
         upgrades = catalog != null ? new List<PermanentUpgradeDefinition>(catalog.Shop) : new List<PermanentUpgradeDefinition>();
 
