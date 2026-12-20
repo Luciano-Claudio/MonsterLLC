@@ -482,7 +482,7 @@ Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in 
 +{1} к макс. HP";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Чаша источника;
 Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
-+{1} max HP";"Навык выживания восстанавливает {0} макс. HP (раз в 10 с)
++{1} max HP";"При использовании навыка выживания восстанавливаешь {0} макс. HP (не чаще 1 раза в 10 с)
 +{1} к макс. HP";
 Content;card.item_windpiercer_charm.title;Windpiercer Charm;Амулет ветра;
 Content;card.item_windpiercer_charm.desc;"Your projectiles fly {0} faster and reach {0} farther
@@ -521,7 +521,7 @@ Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movemen
 Content;card.stat_greedbound_soul.title;Greedbound Soul;Жадная душа;
 Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;Каждые 25 убийств: бонусное постоянное золото;
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;Шёпот торговца;
-Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";"В этом забеге торговец появится на 1 раз больше, а первый реролл у каждого торговца бесплатный";
+Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";+1 визит торговца в этом забеге. Первый реролл у каждого торговца бесплатный;
 Content;card.stat_moving_fortress.title;Moving Fortress;Ходячая крепость;
 Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"После 1.5 с бега без остановки: +15% к снижению урона, пока продолжаешь двигаться";
 Content;card.stat_overkill.title;Overkill;Оверкилл;
@@ -671,7 +671,7 @@ Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Стреляет сгустками крови, поглощает жизнь врагов, чтобы лечиться, и выпускает растущее кольцо крови. «Жертва» платит своими HP, «Призыватель» командует кровавыми элементалями.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Хлещет врагов огненной змеёй, которая ставит на них метки, и взрывает эти метки. Или командует божественными сферами, которые охотятся на орду, и возводит святилище, которое лечит.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Сражается ядовитыми лозами и превращается в сову, которая лечит и сбрасывает грибы-охотники. Или становится медведем и крушит орду.";
-Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Стреляет быстрыми пробивающими пулями («Снайпер») или веером горящей дроби («Адское пламя»), а ульта обрушивает шквал выстрелов.";
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Стреляет быстрыми пробивающими пулями из винтовки («Снайпер») или веером горящей дроби из дробовика («Адское пламя»), а ульта обрушивает шквал выстрелов.";
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Выдыхает конус огня, который следует за прицелом, и телепортируется, чтобы уйти от орды. Разносит огонь по врагам и взрывает горение или сражается вместе с фениксами, которые перерождаются со взрывом.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";Бросает взрывающиеся молоты. Защищается зарядами щита и кружащими мечами или бросает рикошетящий щит и обрушивает с неба гигантский молот.;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";Охотится издалека с луком. Вызывает кровотечение и взрывает кровь или помечает добычу для медведя и волчьей стаи.;
@@ -923,7 +923,7 @@ Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} к перезар
 Content;shop.perm_rogue_explosives.title;Explosives;Взрывчатка;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;Подрывник: +1 бомба за уровень (до +5). Танцор клинков: +1 бумеранг за уровень (до +5).;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Бросок меча;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч, который наносит 100% урона 1 врагу. Каждый полученный отскок поражает ещё одного врага, тоже на 100%.";
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч, который наносит 100% урона 1 врагу. Каждый дополнительный рикошет поражает ещё одного врага и тоже наносит 100% урона.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Ярость;
 Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь на 50% больше урона, двигаешься на 50% быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый брошенный меч восстанавливает 3% макс. HP за поражённого врага (до 3 врагов).";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Буря мечей;
@@ -949,7 +949,7 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;"Выдыхаешь конус огня, который следует за прицелом. Огонь жжёт сильно: враги горят 4 секунды.";
 Content;skill.mage_immolation.1.name;Combustion;Воспламенение;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Телепортируешься в сторону прицела. После телепорта каждый горящий враг вокруг взрывается: горение заканчивается, враг получает 150% оставшегося от него урона, а враги рядом, которые ещё не горели, загораются на 4 с.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Телепортируешься в сторону прицела. После телепорта каждый горящий враг вокруг взрывается: горение заканчивается, враг получает 150% оставшегося урона от горения, а негорящие враги рядом загораются на 4 с.";
 Content;skill.mage_immolation.2.name;Fireball;Огненный шар;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;"Бросаешь огненный шар, который взрывается при попадании и оставляет огненный след, обжигающий всех, кто по нему пройдёт.";
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Огнемёт;
@@ -959,7 +959,7 @@ Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanen
 Content;skill.mage_phoenix_pact.2.name;Flock;Стая фениксов;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;"Клон призывает 2 временных фениксов, которые появляются со взрывом и 10 с сражаются рядом с тобой.";
 Content;skill.ranger_beastmaster.0.name;Arrow;Стрела;
-Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";"Стреляешь в сторону прицела. Стрелы помечают только одного врага за раз, на 5 с: медведь и волки охотятся на него и наносят ему на 50% больше урона.";
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";Стреляешь в сторону прицела. Стрелы помечают врага на 5 с (одновременно — только одного): медведь и волки охотятся на него и наносят ему на 50% больше урона.;
 Content;skill.ranger_beastmaster.1.name;Roar;Рёв;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Свистишь, и 4 с обычные враги рядом с медведем атакуют его, а не тебя. Если медведя нет, свист призовёт его.";
 Content;skill.ranger_beastmaster.2.name;Pack;Стая;
@@ -1415,7 +1415,7 @@ Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{
 Content;card.ranger_primary_damage.title;Sharp Arrows;Острые стрелы;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Жадное кровопускание;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} макс. HP к лечению за сферу (изначально 1%);
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);Лечение от каждой сферы: +{0} от макс. HP (изначально 1%);
 Content;card.mage_bigger_flock.title;Bigger Flock;Большая стая фениксов;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} к числу фениксов в стае;
 Content;card.mage_living_embers.title;Living Embers;Живые угли;
@@ -1445,7 +1445,7 @@ Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (star
 Content;card.cleric_fire_jumps.title;Spreading Fire;Расползающийся огонь;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} к числу прыжков огненной змеи (изначально 3);
 Content;card.cleric_mark_heal.title;Merciful Judgment;Милосердное правосудие;
-Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} макс. HP к пределу лечения от взрыва меток (изначально 10%);
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);Предел лечения от взрыва меток: +{0} от макс. HP (изначально 10%);
 Content;card.cleric_orb_damage.title;Radiant Orbs;Сияющие сферы;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} к урону сфер при касании;
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;Освящённая земля;
