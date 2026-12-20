@@ -24,6 +24,7 @@ public static class L10nSpreadsheet
         { "fr", ("Traducao/textos-fr.csv", "Francês") },
         { "de", ("Traducao/textos-de.csv", "Alemão") },
         { "it", ("Traducao/textos-it.csv", "Italiano") },
+        { "ru", ("Traducao/textos-ru.csv", "Russo") },
     };
     private static readonly string[] Tables = { Loc.UiTable, Loc.ContentTable };
 
@@ -41,6 +42,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Exportar planilha (italiano)")]
     public static void ExportItalianMenu() => ExportAndReveal("it");
+
+    [MenuItem("Tools/Localization/Exportar planilha (russo)")]
+    public static void ExportRussianMenu() => ExportAndReveal("ru");
 
     private static void ExportAndReveal(string locale)
     {
@@ -62,6 +66,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Importar planilha (italiano)")]
     public static void ImportItalianMenu() => Debug.Log(Import("it"));
+
+    [MenuItem("Tools/Localization/Importar planilha (russo)")]
+    public static void ImportRussianMenu() => Debug.Log(Import("ru"));
 
     public static string Export(string locale = "pt-BR")
     {
