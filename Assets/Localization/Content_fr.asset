@@ -1169,7 +1169,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176642
-    m_Localized: Meute
+    m_Localized: Meute grandissante
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
@@ -1479,7 +1479,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496424366080
     m_Localized: "Toutes les {0} s, tu attires les ennemis proches vers toi (le rayon
-      grandit \xE0 chaque niveau). Les boss ne sont pas attir\xE9s\n+{1} de PV max"
+      grandit \xE0 chaque niveau). Les boss et les mini-boss ne sont pas attir\xE9s\n+{1}
+      de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1773,10 +1774,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: "Pendant quelques secondes, tu fais plus de d\xE9g\xE2ts et tu vas
-      plus vite, tes \xE9p\xE9es lanc\xE9es volent deux fois plus vite, tes \xE9p\xE9es
-      flottantes attaquent 50% plus vite, et chaque \xE9p\xE9e lanc\xE9e te rend
-      3% de tes PV max par ennemi touch\xE9 (jusqu'\xE0 3 ennemis)."
+    m_Localized: "Pendant quelques secondes, tu fais 50% de d\xE9g\xE2ts en plus,
+      tu vas 50% plus vite, tes \xE9p\xE9es lanc\xE9es volent deux fois plus vite,
+      tes \xE9p\xE9es flottantes attaquent 50% plus vite, et chaque \xE9p\xE9e lanc\xE9e
+      te rend 3% de tes PV max par ennemi touch\xE9 (jusqu'\xE0 3 ennemis)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -3111,9 +3112,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014912
-    m_Localized: "Chaque tir te co\xFBte du sang et fait saigner les ennemis. Draine
-      tous les ennemis \xE0 l'\xE9cran pour te soigner\_: ceux qui saignent te rendent
-      beaucoup plus de PV."
+    m_Localized: "Chaque attaque te co\xFBte du sang et fait saigner les ennemis.
+      Draine tous les ennemis \xE0 l'\xE9cran pour te soigner\_: ceux qui saignent
+      te rendent beaucoup plus de PV."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014913
@@ -3508,7 +3509,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284868
-    m_Localized: "+{0} ph\xE9nix"
+    m_Localized: "+{0} ph\xE9nix permanents"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284869

@@ -340,7 +340,7 @@ UI Text;ui.source.hero;Hero ability;Способность героя;
 UI Text;ui.source.active;{0} (active now);{0} (сейчас активно);
 UI Text;ui.source.none;No bonus yet;Бонусов пока нет;
 UI Text;ui.source.shield;Absorbs damage before your HP;"Поглощает урон, прежде чем ты потеряешь HP";
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Твой герой сражается сам! Этими 3 галочками включается и выключается автоматика для атаки, навыка выживания и ульты. Сними галочку, чтобы применять навык вручную.";
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off if you'd rather use it yourself.";"Твой герой сражается сам! Этими 3 галочками включается и выключается автоматика для атаки, навыка выживания и ульты. Сними галочку, если хочешь применять навык вручную.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;"Это твои навыки. Нажми клавишу под навыком, чтобы применить его вручную. Ульта заряжается, когда ты убиваешь монстров.";
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Твои скрытые статы: крит, броня, скорость и другие. Наведи мышь на любой, чтобы увидеть, откуда берутся бонусы.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;Получай уровни и выбирай карты. Здесь видны твои предметы и статы. Просто двигайся и выживай!;
@@ -686,7 +686,7 @@ Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"Когда твои питомцы бьют врага, ты восстанавливаешь {0} макс. HP в секунду в течение 3 с (не стакается)
 +{1} к макс. HP";
-Content;card.stat_pack.title;Pack;Стая;
+Content;card.stat_pack.title;Growing Pack;Растущая стая;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);Сразу даёт 1 дополнительного питомца и ещё 1 каждые 4 минуты (до +4 питомцев);
 Content;card.stat_shared_fury.title;Shared Fury;Общая ярость;
 Content;card.stat_shared_fury.desc;Using your Ultimate gives your pets +50% damage for 5s;Ульта даёт твоим питомцам +50% к урону на 5 с;
@@ -821,8 +821,8 @@ Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5).
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Подземные толчки;
 Content;card.druid_feral_ultimate_duration.desc;+{0} Ground Crack Duration;+{0} к длительности разлома;
 Content;card.item_abyss.title;Abyss;Бездна;
-Content;card.item_abyss.desc;"Every {0}s, pull nearby enemies to you (the radius grows each level). Bosses are not pulled
-+{1} max HP";"Каждые {0} с притягивает к тебе врагов рядом (радиус растёт с каждым уровнем). На боссов не действует
+Content;card.item_abyss.desc;"Every {0}s, pull nearby enemies to you (the radius grows each level). Bosses and mini bosses are not pulled
++{1} max HP";"Каждые {0} с притягивает к тебе врагов рядом (радиус растёт с каждым уровнем). На боссов и мини-боссов не действует
 +{1} к макс. HP";
 Content;card.item_avatar.title;Avatar;Аватар;
 Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, -50% damage taken) for {0}s
@@ -925,7 +925,7 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Бросок меча;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч, который наносит 100% урона 1 врагу. Каждый полученный отскок поражает ещё одного врага, тоже на 100%.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Ярость;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый брошенный меч восстанавливает 3% макс. HP за поражённого врага (до 3 врагов).";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь на 50% больше урона, двигаешься на 50% быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый брошенный меч восстанавливает 3% макс. HP за поражённого врага (до 3 врагов).";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Буря мечей;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Твой клон бросает веер самонаводящихся мечей, каждый отскакивает между 3 врагами, а парящие мечи разом вылетают и возвращаются.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Раскол земли;
@@ -941,11 +941,11 @@ Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to y
 Content;skill.druid_primal_fury.2.name;Headbutt;Удар головой;
 Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Мчишься в сторону прицела, неуязвимый для урона. Там, где остановишься, притягиваешь врагов даже издалека и оглушаешь их, а в земле остаётся разлом, который наносит им урон.";
 Content;skill.druid_verdant_grace.0.name;Vines;Лозы;
-Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Вокруг тебя из земли вырываются лозы. Они слабо ранят задетых врагов, но сильно их отравляют.";
+Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, dealing light damage to the enemies they touch and applying a strong poison.";"Вокруг тебя из земли вырываются лозы. Они слабо ранят задетых врагов, но сильно их отравляют.";
 Content;skill.druid_verdant_grace.1.name;Owl;Сова;
 Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Превращаешься в сову на 5 с: ты быстрее на 30% и восстанавливаешь 2% макс. HP в секунду. Лозы продолжают атаковать, а сова сбрасывает грибы, которые охотятся на врагов и отравляют их. Нажми ещё раз, чтобы вернуться в свой облик раньше.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Листья;
-Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Буря листьев бьёт врагов на экране и сильно их отравляет.;
+Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and applies a strong poison.;Буря листьев бьёт врагов на экране и сильно их отравляет.;
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;"Выдыхаешь конус огня, который следует за прицелом. Огонь жжёт сильно: враги горят 4 секунды.";
 Content;skill.mage_immolation.1.name;Combustion;Воспламенение;
@@ -1303,7 +1303,7 @@ Shadows explode when Shadow Form ends";"+50% к урону ульты
 Content;shop.perm_assassin_blades.title;Blades;Клинки;
 Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level.;Твоя атака бросает на 1 клинок больше за уровень.;
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Жертва;
-Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;"Каждый выстрел стоит тебе крови и вызывает у врагов кровотечение. Поглощай жизнь всех врагов на экране, чтобы лечиться: кровоточащие дают намного больше HP.";
+Content;spec.bloodmage_sacrifice.desc;Every attack costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;"Каждая атака стоит тебе крови и вызывает у врагов кровотечение. Поглощай жизнь всех врагов на экране, чтобы лечиться: кровоточащие дают намного больше HP.";
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Цена крови;
 Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;"Стреляешь сгустками крови, которые вызывают кровотечение. Каждая атака стоит 5% макс. HP. Атаковать нельзя, если после этого останется меньше 10%.";
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Массовое поглощение;
@@ -1421,7 +1421,7 @@ Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} к числу фе
 Content;card.mage_living_embers.title;Living Embers;Живые угли;
 Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} к макс. числу углей (изначально 8);
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Гнездо фениксов;
-Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} к числу фениксов;
+Content;card.mage_phoenix_nest.desc;+{0} permanent Phoenixes;+{0} к числу постоянных фениксов;
 Content;card.mage_primary_damage.title;Searing Flames;Жгучее пламя;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Жадное воспламенение;

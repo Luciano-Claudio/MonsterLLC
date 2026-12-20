@@ -1142,7 +1142,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176642
-    m_Localized: Manada
+    m_Localized: Manada creciente
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
@@ -1448,7 +1448,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496424366080
     m_Localized: "Cada {0} s atraes a los enemigos cercanos hacia ti (el radio crece
-      con cada nivel). Los jefes no son atra\xEDdos\n+{1} de vida m\xE1xima"
+      con cada nivel). Los jefes y minijefes no son atra\xEDdos\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1739,10 +1739,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: "Durante unos segundos haces m\xE1s da\xF1o y te mueves m\xE1s r\xE1pido,
-      las espadas que lanzas vuelan al doble de velocidad, tus espadas flotantes
-      atacan 50% m\xE1s r\xE1pido y cada espada que lanzas cura 3% de tu vida m\xE1xima
-      por enemigo golpeado (hasta 3 enemigos)."
+    m_Localized: "Durante unos segundos haces 50% m\xE1s de da\xF1o, te mueves 50%
+      m\xE1s r\xE1pido, las espadas que lanzas vuelan al doble de velocidad, tus
+      espadas flotantes atacan 50% m\xE1s r\xE1pido y cada espada que lanzas cura
+      3% de tu vida m\xE1xima por enemigo golpeado (hasta 3 enemigos)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -3077,8 +3077,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014912
-    m_Localized: "Cada disparo te cuesta sangre y deja a los enemigos sangrando.
-      Drena toda la pantalla para curarte, y mucho m\xE1s si est\xE1n sangrando."
+    m_Localized: "Cada ataque te cuesta sangre y deja a los enemigos sangrando. Drena
+      toda la pantalla para curarte, y mucho m\xE1s si est\xE1n sangrando."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014913
@@ -3469,7 +3469,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284868
-    m_Localized: "+{0} f\xE9nix"
+    m_Localized: "+{0} f\xE9nix permanentes"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284869

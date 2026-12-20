@@ -229,7 +229,7 @@ public static class UiStrings
 
     // Tutor (docs/superpowers/specs/2026-12-09-tutor-design.md): falas curtas do líder da guild.
     // Tutorial novo (docs/superpowers/specs/2026-12-18-tutorial-design.md): passos do começo da run.
-    public static readonly LocString TutorialStepAuto = new("ui.tutorial.step_auto", "Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.");
+    public static readonly LocString TutorialStepAuto = new("ui.tutorial.step_auto", "Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off if you'd rather use it yourself.");
     public static readonly LocString TutorialStepSkills = new("ui.tutorial.step_skills", "These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.");
     public static readonly LocString TutorialStepChips = new("ui.tutorial.step_chips", "Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.");
     public static readonly LocString TutorialStepBuild = new("ui.tutorial.step_build", "Level up and pick a card. Your items and attributes show up here. You just move and survive!");

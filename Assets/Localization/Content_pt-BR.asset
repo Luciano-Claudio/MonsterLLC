@@ -1122,7 +1122,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176642
-    m_Localized: Matilha
+    m_Localized: Matilha Crescente
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
@@ -1477,7 +1477,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496424366080
     m_Localized: "A cada {0}s, puxa os inimigos pr\xF3ximos at\xE9 voc\xEA (o raio
-      cresce a cada n\xEDvel). Bosses n\xE3o s\xE3o puxados\n+{1} de HP m\xE1ximo"
+      cresce a cada n\xEDvel). Bosses e mini bosses n\xE3o s\xE3o puxados\n+{1} de
+      HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496428560384
@@ -1771,10 +1772,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido,
-      suas espadas arremessadas voam 2x mais r\xE1pido, suas espadas flutuantes atacam
-      50% mais r\xE1pido e cada espada que voc\xEA arremessa cura 3% do HP m\xE1ximo
-      por inimigo atingido (at\xE9 3 inimigos)."
+    m_Localized: "Por alguns segundos voc\xEA causa 50% mais dano, anda 50% mais
+      r\xE1pido, suas espadas arremessadas voam 2x mais r\xE1pido, suas espadas flutuantes
+      atacam 50% mais r\xE1pido e cada espada que voc\xEA arremessa cura 3% do HP
+      m\xE1ximo por inimigo atingido (at\xE9 3 inimigos)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1929,8 +1930,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093266
-    m_Localized: "Vinhas brotam do ch\xE3o ao seu redor, ferindo de leve os inimigos
-      que tocam e envenenando forte."
+    m_Localized: "Vinhas brotam do ch\xE3o ao seu redor, causando pouco dano e aplicando
+      um veneno forte nos inimigos que tocam."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093267
@@ -1948,8 +1949,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093270
-    m_Localized: Uma tempestade de folhas atinge os inimigos na tela e os envenena
-      forte.
+    m_Localized: Uma tempestade de folhas atinge os inimigos na tela e aplica um
+      veneno forte.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093259
@@ -3112,8 +3113,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014912
-    m_Localized: "Cada disparo custa o seu sangue e deixa os inimigos sangrando.
-      Sugue a tela inteira para se curar \u2014 muito mais de quem sangra."
+    m_Localized: "Cada ataque custa o seu sangue e deixa os inimigos sangrando. Sugue
+      a tela inteira para se curar \u2014 muito mais de quem sangra."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014919
@@ -3510,7 +3511,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284868
-    m_Localized: "+{0} F\xEAnix"
+    m_Localized: "+{0} F\xEAnix permanentes"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736

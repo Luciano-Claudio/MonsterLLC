@@ -340,7 +340,7 @@ UI Text;ui.source.hero;Hero ability;Habilidade do herói;
 UI Text;ui.source.active;{0} (active now);{0} (ligado agora);
 UI Text;ui.source.none;No bonus yet;Nenhum bônus ainda;
 UI Text;ui.source.shield;Absorbs damage before your HP;Absorve o dano antes do seu HP;
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Seu herói luta sozinho! Esses 3 quadradinhos ligam e desligam o Primário, a Sobrevivência e a Ultimate automáticos. Desligue um para usar na mão.";
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off if you'd rather use it yourself.";"Seu herói luta sozinho! Esses 3 quadradinhos ligam e desligam o Primário, a Sobrevivência e a Ultimate automáticos. Desligue um se preferir usar na mão.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;Essas são as suas habilidades. A tecla embaixo de cada uma usa ela na mão. A Ultimate enche conforme você mata monstros.;
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Seus valores escondidos: crítico, armadura, velocidade e mais. Passe o mouse num deles para ver de onde vem cada bônus.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;"Subiu de nível, escolhe uma carta. Seus itens e atributos aparecem aqui. Você só precisa andar e sobreviver!";
@@ -686,7 +686,7 @@ Content;card.item_vital_bond.title;Vital Bond;Vínculo Vital;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"Quando seus pets acertam um inimigo, você regenera {0} do HP máximo por segundo durante 3s (não acumula)
 +{1} de HP máximo";
-Content;card.stat_pack.title;Pack;Matilha;
+Content;card.stat_pack.title;Growing Pack;Matilha Crescente;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);Ganhe 1 pet extra agora e mais 1 a cada 4 min (até +4 pets);
 Content;card.stat_shared_fury.title;Shared Fury;Fúria Compartilhada;
 Content;card.stat_shared_fury.desc;Using your Ultimate gives your pets +50% damage for 5s;Usar a Ultimate dá +50% de dano aos seus pets por 5s;
@@ -821,8 +821,8 @@ Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5).
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Tremor Residual;
 Content;card.druid_feral_ultimate_duration.desc;+{0} Ground Crack Duration;+{0} de Duração da Fenda;
 Content;card.item_abyss.title;Abyss;Abismo;
-Content;card.item_abyss.desc;"Every {0}s, pull nearby enemies to you (the radius grows each level). Bosses are not pulled
-+{1} max HP";"A cada {0}s, puxa os inimigos próximos até você (o raio cresce a cada nível). Bosses não são puxados
+Content;card.item_abyss.desc;"Every {0}s, pull nearby enemies to you (the radius grows each level). Bosses and mini bosses are not pulled
++{1} max HP";"A cada {0}s, puxa os inimigos próximos até você (o raio cresce a cada nível). Bosses e mini bosses não são puxados
 +{1} de HP máximo";
 Content;card.item_avatar.title;Avatar;Avatar;
 Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, -50% damage taken) for {0}s
@@ -925,7 +925,7 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Arremesso de Espada;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Arremessa uma espada giratória teleguiada que causa 100% do dano em 1 inimigo. Cada ricochete que você ganhar acerta mais um inimigo, também com 100%.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Fúria;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Por alguns segundos você causa mais dano, anda mais rápido, suas espadas arremessadas voam 2x mais rápido, suas espadas flutuantes atacam 50% mais rápido e cada espada que você arremessa cura 3% do HP máximo por inimigo atingido (até 3 inimigos).";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Por alguns segundos você causa 50% mais dano, anda 50% mais rápido, suas espadas arremessadas voam 2x mais rápido, suas espadas flutuantes atacam 50% mais rápido e cada espada que você arremessa cura 3% do HP máximo por inimigo atingido (até 3 inimigos).";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Tempestade de Espadas;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Seu clone arremessa um leque de espadas teleguiadas, cada uma ricocheteando entre 3 inimigos, e suas espadas flutuantes se lançam junto e depois voltam.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Golpe Rachador;
@@ -941,11 +941,11 @@ Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to y
 Content;skill.druid_primal_fury.2.name;Headbutt;Cabeçada;
 Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Avança na direção da mira, imune a dano. Onde você para, puxa os inimigos de longe e os atordoa, e deixa uma fenda no chão que causa dano.";
 Content;skill.druid_verdant_grace.0.name;Vines;Vinhas;
-Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Vinhas brotam do chão ao seu redor, ferindo de leve os inimigos que tocam e envenenando forte.";
+Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, dealing light damage to the enemies they touch and applying a strong poison.";"Vinhas brotam do chão ao seu redor, causando pouco dano e aplicando um veneno forte nos inimigos que tocam.";
 Content;skill.druid_verdant_grace.1.name;Owl;Coruja;
 Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Vira uma coruja por 5s: 30% mais rápida e cura 2% do HP máximo por segundo. As vinhas continuam atacando, e a coruja solta fungos que caçam e envenenam os inimigos. Aperte de novo para voltar antes.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Folhas;
-Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Uma tempestade de folhas atinge os inimigos na tela e os envenena forte.;
+Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and applies a strong poison.;Uma tempestade de folhas atinge os inimigos na tela e aplica um veneno forte.;
 Content;skill.mage_immolation.0.name;Flamethrower;Lança-chamas;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Solta um cone de fogo que segue a mira. O fogo queima forte: os inimigos queimam por 4 segundos.;
 Content;skill.mage_immolation.1.name;Combustion;Combustão;
@@ -1303,7 +1303,7 @@ As Sombras explodem quando a Forma Sombria acaba";
 Content;shop.perm_assassin_blades.title;Blades;Lâminas;
 Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level.;Seu ataque lança 1 lâmina a mais por nível.;
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Sacrifício;
-Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;Cada disparo custa o seu sangue e deixa os inimigos sangrando. Sugue a tela inteira para se curar — muito mais de quem sangra.;
+Content;spec.bloodmage_sacrifice.desc;Every attack costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;Cada ataque custa o seu sangue e deixa os inimigos sangrando. Sugue a tela inteira para se curar — muito mais de quem sangra.;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Preço de Sangue;
 Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;Dispara projéteis de sangue que fazem os inimigos sangrar. Cada ataque custa 5% do seu HP máximo. Você não ataca se isso te deixar abaixo de 10%.;
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Sangria em Massa;
@@ -1421,7 +1421,7 @@ Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} Fênix na Revoada;
 Content;card.mage_living_embers.title;Living Embers;Brasas Vivas;
 Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} no Limite de Brasas (começa em 8);
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Ninho de Fênix;
-Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} Fênix;
+Content;card.mage_phoenix_nest.desc;+{0} permanent Phoenixes;+{0} Fênix permanentes;
 Content;card.mage_primary_damage.title;Searing Flames;Chamas Ardentes;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} de Dano do Primário;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Combustão Voraz;

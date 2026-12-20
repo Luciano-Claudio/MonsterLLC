@@ -1194,7 +1194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176642
-    m_Localized: Pack
+    m_Localized: Growing Pack
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
@@ -1556,7 +1556,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496424366080
     m_Localized: 'Every {0}s, pull nearby enemies to you (the radius grows each level).
-      Bosses are not pulled
+      Bosses and mini bosses are not pulled
 
       +{1} max HP'
     m_Metadata:
@@ -1877,9 +1877,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: For a few seconds you deal more damage and move faster, your thrown
-      swords fly twice as fast, your floating swords attack 50% faster, and each
-      sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).
+    m_Localized: For a few seconds you deal 50% more damage, move 50% faster, your
+      thrown swords fly twice as fast, your floating swords attack 50% faster, and
+      each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1951,8 +1951,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093266
-    m_Localized: Vines burst from the ground around you, lightly hurting the enemies
-      they touch and poisoning them hard.
+    m_Localized: Vines burst from the ground around you, dealing light damage to
+      the enemies they touch and applying a strong poison.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093267
@@ -1970,7 +1970,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093270
-    m_Localized: A storm of leaves hits the enemies on screen and poisons them hard.
+    m_Localized: A storm of leaves hits the enemies on screen and applies a strong
+      poison.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093271
@@ -3252,8 +3253,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014912
-    m_Localized: "Every shot costs your own blood and leaves enemies bleeding. Drain
-      the whole screen to heal \u2014 far more from the bleeding."
+    m_Localized: "Every attack costs your own blood and leaves enemies bleeding.
+      Drain the whole screen to heal \u2014 far more from the bleeding."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014913
@@ -3665,7 +3666,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284868
-    m_Localized: +{0} Phoenixes
+    m_Localized: +{0} permanent Phoenixes
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284869
