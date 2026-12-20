@@ -11,7 +11,7 @@ public static class CardText
     {
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel:0}"; // Lasting Flames: +1 animação
         if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel:0}"; // Cleric Penance: +1 s de Fogo
-        if (IsPlainNumber(d.stat)) return $"{d.valuePerLevel:0}"; // Blood Mage: segundos / +Elementais
+        if (IsPlainNumber(d)) return Plain(d.valuePerLevel); // Blood Mage: segundos / +Elementais
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(currentLevel + 1, frostByLevel)); // chance do próximo nível (tabela)
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor); // queimadura das chamas
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(currentLevel + 1)}"; // meteoros do próximo nível
@@ -35,7 +35,7 @@ public static class CardText
         level = Mathf.Max(1, level);
         if (d.stat == CardStat.FlameDuration) return $"{d.valuePerLevel * level:0}";
         if (d.stat == CardStat.FireDuration) return $"{d.valuePerLevel * level:0}";
-        if (IsPlainNumber(d.stat)) return $"{d.valuePerLevel * level:0}";
+        if (IsPlainNumber(d)) return Plain(d.valuePerLevel * level);
         if (d.stat == CardStat.Frostbite) return Percent(FrostbiteRules.Chance(level, frostByLevel));
         if (d.stat == CardStat.CinderHalo) return Percent(cinderFactor);
         if (d.stat == CardStat.MeteorCall) return $"{MeteorRules.ItemCount(level)}";
@@ -75,6 +75,10 @@ public static class CardText
     public static string LevelText(int level, int maxLevel, System.Func<LocString, string> tr = null) => string.Format(UiStrings.CardLevelOf.In(tr), level, maxLevel);
 
     // Balanceamento ×10 (spec 9): curas com tabela por nível 0,5/0,8/1,2/1,6/2 %/s.
+    // UltimateDuration é dividido: no Assassin soma segundos (2 = +2 s); no Paladin é fração (0,1 = +10%).
+    private static bool IsPlainNumber(CardDefinition d) =>
+        d.stat == CardStat.UltimateDuration ? d.valuePerLevel >= 1f : IsPlainNumber(d.stat);
+
     private static bool IsPlainNumber(CardStat s) =>
         s == CardStat.BleedDuration || s == CardStat.SummonDuration || s == CardStat.SummonCount || s == CardStat.UltRings
         || s == CardStat.BleedStacks || s == CardStat.WolfCount // Ranger: pilhas / lobos
@@ -82,12 +86,16 @@ public static class CardText
         || s == CardStat.FungusTargets // Druid: inimigos por fungo
         || s == CardStat.ShurikenTargets || s == CardStat.GiantBombShards || s == CardStat.RollBombPairs // Rogue: alvos / estilhaços / pares
         || s == CardStat.FireJumps // Cleric: pulos do fogo
-        || s == CardStat.UltimateDuration || s == CardStat.ShadowDuration || s == CardStat.ShadowCount // Assassin: segundos / sombras
+        || s == CardStat.ShadowDuration || s == CardStat.ShadowCount // Assassin: segundos / sombras
         || s == CardStat.Pierce || s == CardStat.PatchDuration // Assassin e Gunslinger: inimigos atravessados / segundos do fogo
+        || s == CardStat.StunDuration // Paladin: segundos (0,5 por nível)
         || s == CardStat.PetCount; // carta "Mais Pets"
 
     private static bool IsRegenTable(CardStat s) =>
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;
+
+    private static string Plain(float value) =>
+        value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
 
     private static string Percent(float fraction) =>
         (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";

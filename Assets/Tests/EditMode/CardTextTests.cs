@@ -46,6 +46,9 @@ public class CardTextTests
     // 2026-12-20: segundos e contagens do Assassin e do Gunslinger apareciam como "+200%s" e "+100% inimigo".
     [TestCase(CardStat.UltimateDuration, 2f)] [TestCase(CardStat.ShadowDuration, 1f)] [TestCase(CardStat.ShadowCount, 1f)] [TestCase(CardStat.Pierce, 1f)] [TestCase(CardStat.PatchDuration, 1f)]
     public void Assassin_and_gunslinger_seconds_and_counts_are_plain(CardStat st, float v) { Assert.AreEqual($"{v:0}", CardText.NextLevelValue(Card(st, v), 0, Frost, Cinder)); Assert.AreEqual($"{v * 2:0}", CardText.CurrentValue(Card(st, v), 2, Frost, Cinder)); }
+    // Paladin: Stun do escudo é em segundos (0,5 por nível); a duração das espadas da Ultimate é % (o mesmo stat no Assassin é em segundos).
+    [Test] public void Paladin_stun_is_seconds_with_decimals() { Assert.AreEqual("0.5", CardText.NextLevelValue(Card(CardStat.StunDuration, 0.5f), 0, Frost, Cinder)); Assert.AreEqual("1.5", CardText.CurrentValue(Card(CardStat.StunDuration, 0.5f), 3, Frost, Cinder)); }
+    [Test] public void Paladin_blade_duration_is_percent() { Assert.AreEqual("10%", CardText.NextLevelValue(Card(CardStat.UltimateDuration, 0.1f), 0, Frost, Cinder)); Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.UltimateDuration, 0.1f), 3, Frost, Cinder)); }
     [Test] public void Cleric_fire_jumps_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FireJumps, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FireJumps, 1f), 3, Frost, Cinder)); }
     [Test] public void Druid_thick_hide_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.ThickHide, 0.1f), 3, Frost, Cinder));
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));
