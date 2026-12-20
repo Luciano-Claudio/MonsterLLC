@@ -430,7 +430,7 @@ Content;card.item_gravity_core.desc;"Your projectiles are {0} bigger, making the
 +{1} к макс. HP";
 Content;card.item_last_ember.title;Last Ember;Последний уголёк;
 Content;card.item_last_ember.desc;"Once every 2 minutes, a killing blow leaves you alive with {0} of your max HP and 2s of invulnerability
-+{1} max HP";"Раз в 2 минуты ты переживаешь смертельный удар: остаётся {0} макс. HP и 2 с неуязвимости
++{1} max HP";"Раз в 2 минуты ты переживаешь смертельный удар: остаётся {0} от макс. HP, и ты получаешь неуязвимость на 2 с
 +{1} к макс. HP";
 Content;card.item_menders_seal.title;Mender's Seal;Печать целителя;
 Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
@@ -495,7 +495,7 @@ Content;card.item_withering_eye.desc;"Direct attacks deal +{0} damage to enemies
 Content;card.stat_adrenaline_rush.title;Adrenaline Rush;Прилив адреналина;
 Content;card.stat_adrenaline_rush.desc;"When your HP drops below 25%, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";"Когда у тебя остаётся меньше 25% HP, ударная волна отбрасывает и оглушает врагов рядом на 1.5 с, а ты получаешь +40% к скорости бега на 4 с (перезарядка 20 с)";
 Content;card.stat_affliction_harvest.title;Affliction Harvest;Жатва скверны;
-Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"Каждые 20 тиков твоего кровотечения, горения или яда дают +2% энергии ульты";
+Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"За каждые 20 тиков кровотечения, горения или яда, которые ты наносишь врагам, получаешь +2% энергии ульты";
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Кровавое безумие;
 Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s;"Убийство врага, когда у тебя меньше 40% HP, даёт +25% к урону и +25% к скорости бега на 4 с";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Инстинкт собирателя;
@@ -682,7 +682,7 @@ Content;card.barbarian_size.title;Giant's Build;Стать гиганта;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} к размеру (тело, взмах и разлом)";
 Content;card.item_searing_bite.title;Searing Bite;Жгучий укус;
 Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time for 3s (Phoenix: Fire; Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"Удары питомца накладывают на 3 с периодический урон (феникс: горение; медведь и кровавый элементаль: кровотечение): {0} урона удара в секунду
++{1} max HP";"Удары питомца накладывают на 3 с эффект периодического урона (феникс: горение; медведь и кровавый элементаль: кровотечение): {0} урона удара в секунду
 +{1} к макс. HP";
 Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
