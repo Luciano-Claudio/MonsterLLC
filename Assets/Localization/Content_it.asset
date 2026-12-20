@@ -23,9 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695808
-    m_Localized: "Ogni 8 tick di Sanguinamento, Bruciatura o Veleno, sommando tutti
-      i nemici, il nemico che subisce l'8\xB0 tick esplode e infligge a chi gli sta
-      intorno {0} dei danni del tuo attacco primario\n+{1} HP max"
+    m_Localized: "Ogni 8 tick complessivi di Sanguinamento, Bruciatura o Veleno su
+      tutti i nemici, il nemico che subisce l'8\xB0 tick esplode e infligge a chi
+      gli sta intorno {0} dei danni del tuo attacco primario\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 904695809
@@ -344,8 +344,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638850
-    m_Localized: Ogni 20 tick di Sanguinamento, Bruciatura o Veleno che infliggi
-      danno +2% di energia Ulti
+    m_Localized: Ogni 20 tick di Sanguinamento, Bruciatura o Veleno che infliggi,
+      ottieni +2% di energia Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 946638851
@@ -441,8 +441,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 959221761
     m_Localized: "Raccogliere loot d\xE0 +20% velocit\xE0 di movimento per 2 s. Ogni
-      50 raccolte, un impulso dorato marchia fino a 10 nemici vicini: i nemici marchiati
-      lasciano sempre una moneta d'oro"
+      50 pezzi di loot raccolti, un impulso dorato marchia fino a 10 nemici vicini:
+      i nemici marchiati lasciano sempre una moneta d'oro"
     m_Metadata:
       m_Items: []
   - m_Id: 959221762
@@ -450,7 +450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 959221763
-    m_Localized: 'Ogni 25 uccisioni: oro permanente bonus'
+    m_Localized: 'Ogni 25 uccisioni: oro bonus permanente'
     m_Metadata:
       m_Items: []
   - m_Id: 963416064
@@ -486,7 +486,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: Ogni colpo consecutivo dell'attacco primario sullo stesso nemico
-      gli infligge +5% danni (fino a +50%). Cambiare bersaglio azzera il bonus
+      aumenta del 5% i danni del primario contro quel nemico (fino a +50%). Cambiare
+      bersaglio azzera il bonus
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -508,7 +509,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610374
-    m_Localized: Destino di rimbalzo
+    m_Localized: Rimbalzo del destino
     m_Metadata:
       m_Items: []
   - m_Id: 967610375
@@ -547,8 +548,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: "Ogni boss o miniboss che uccidi d\xE0 +5% energia Ulti ottenuta
-      (fino a +50%). Uccidere un boss riempie subito il 25% della tua Ulti"
+    m_Localized: "Ogni boss o miniboss che uccidi aumenta del 5% la quantit\xE0 di
+      energia Ulti che ottieni (fino a +50%). Uccidere un boss ricarica subito il
+      25% della tua Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -633,7 +635,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 984387585
-    m_Localized: "+{0} velocit\xE0 di animazione della Ulti"
+    m_Localized: "+{0} velocit\xE0 di animazione dell'Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 988581888
@@ -649,7 +651,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581891
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 988581892
@@ -737,7 +739,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} ciclo di fiamme. Livello 10: infinite finch\xE9 tieni premuto"
+    m_Localized: "+{0} ciclo di fiamme. Livello 10: infinite finch\xE9 tieni premuto
+      il tasto"
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -761,7 +764,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359105
-    m_Localized: "+{0} velocit\xE0 di lancio della Ulti"
+    m_Localized: "+{0} velocit\xE0 di lancio dell'Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1005359106
@@ -777,7 +780,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359109
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1005359110
@@ -849,7 +852,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
-    m_Localized: "+{0} velocit\xE0 di animazione della Ulti"
+    m_Localized: "+{0} velocit\xE0 di animazione dell'Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942022
@@ -865,7 +868,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1022136321
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1089245184
@@ -912,7 +915,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1093439491
     m_Localized: "La tua freccia marchia la preda e il tuo orso le d\xE0 la caccia.
-      Fischia per far provocare i nemici all'orso, o chiama il branco."
+      Fischia per far s\xEC che l'orso attiri su di s\xE9 i nemici, oppure chiama
+      il branco."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439492
@@ -1113,13 +1117,13 @@ MonoBehaviour:
   - m_Id: 1244434437
     m_Localized: 'Passiva: tutti i mostri lasciano il doppio del loot. Spara veloci
       proiettili perforanti di fucile (Tiratore Scelto) o un ventaglio di pallettoni
-      infuocati (Fuoco Infernale), e la Ulti scatena una raffica di colpi.'
+      infuocati (Fuoco Infernale), e l''Ulti scatena una raffica di colpi.'
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
-    m_Localized: Soffia un cono di fuoco che segue la mira e si teletrasporta per
-      sfuggire all'orda. Diffonde bruciature e le fa esplodere, oppure combatte insieme
-      a fenici che rinascono esplodendo.
+    m_Localized: Sputa un cono di fuoco seguendo la mira e si teletrasporta per sfuggire
+      all'orda. Diffonde bruciature e le fa esplodere, oppure combatte insieme a
+      fenici che rinascono esplodendo.
     m_Metadata:
       m_Items: []
   - m_Id: 1244434439
@@ -1184,7 +1188,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176645
-    m_Localized: "Usare la Ulti d\xE0 ai tuoi pet +50% danni per 5 s"
+    m_Localized: "Usare l'Ulti d\xE0 ai tuoi pet +50% danni per 5 s"
     m_Metadata:
       m_Items: []
   - m_Id: 445468575043584
@@ -1214,9 +1218,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403716
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       +30%
       dimensioni della Lama del tuono
@@ -1254,9 +1258,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403722
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       +30%
       dimensioni dell''esplosione della Palla di fuoco'
@@ -1290,9 +1294,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598021
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       +30%
       dimensioni dei coltelli'
@@ -1586,11 +1590,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: 'I tuoi proiettili e i tuoi rampicanti attirano i nemici vicini
-      come una calamita (raggio e forza crescono a ogni livello). I boss non vengono
-      attirati
-
-      +{1} HP max'
+    m_Localized: "I tuoi proiettili e i tuoi rampicanti attirano verso di s\xE9 i
+      nemici vicini come una calamita (raggio e forza crescono a ogni livello). I
+      boss non vengono attirati\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1608,7 +1610,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124864
-    m_Localized: '+{0} proiettile della Ulti a ventaglio
+    m_Localized: '+{0} proiettile dell''Ulti a ventaglio
 
       +{1} HP max'
     m_Metadata:
@@ -1618,7 +1620,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: 'I colpi della Ulti generano 3 schegge con {0} dei danni
+    m_Localized: 'I colpi dell''Ulti generano 3 schegge con {0} dei danni
 
       +{1}
       HP max'
@@ -1757,7 +1759,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418507
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418508
@@ -1789,7 +1791,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418515
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418516
@@ -1906,8 +1908,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093264
     m_Localized: Carichi nella direzione della mira, immune ai danni. Dove ti fermi,
-      trascini verso di te i nemici anche da lontano e li stordisci, e a terra resta
-      una scossa che continua a ferirli.
+      trascini verso di te i nemici anche da lontano e li stordisci. Il terreno continua
+      a tremare e a infliggere loro danni.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1944,7 +1946,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093272
-    m_Localized: 'Soffia un cono di fuoco che segue la tua mira. Le fiamme infliggono
+    m_Localized: 'Sputa un cono di fuoco che segue la tua mira. Le fiamme infliggono
       forti bruciature: i nemici bruciano per 4 secondi.'
     m_Metadata:
       m_Items: []
@@ -1971,8 +1973,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: Soffia un cono di fuoco che segue la tua mira. La maggior parte
-      dei tuoi danni la fanno le fenici.
+    m_Localized: Sputa un cono di fuoco che segue la tua mira. La maggior parte dei
+      tuoi danni la fanno le fenici.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -2007,8 +2009,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: Fischi e il tuo orso provoca i nemici vicini per qualche secondo.
-      Se non hai un orso, il fischio ne chiama uno.
+    m_Localized: "Fischi e il tuo orso attira su di s\xE9 i nemici vicini per qualche
+      secondo. Se non hai un orso, il fischio ne chiama uno."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -2145,7 +2147,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950600
     m_Localized: Il tuo bastone scaglia un serpente di fuoco che salta tra i nemici
-      e li marchia. La Preghiera e la Ulti fanno esplodere i marchi.
+      e li marchia. La Preghiera e l'Ulti fanno esplodere i marchi.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2205,7 +2207,7 @@ MonoBehaviour:
   - m_Id: 1531164060585988
     m_Localized: '+80% danni del Santuario
 
-      -40% costo in energia della Ulti'
+      -40% costo in energia dell''Ulti'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
@@ -2236,7 +2238,7 @@ MonoBehaviour:
   - m_Id: 1531164060585994
     m_Localized: '+50% danni del Giudizio
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       +30%
       durata del Giudizio'
@@ -2271,7 +2273,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586002
-    m_Localized: +{0} danni della Ulti
+    m_Localized: +{0} danni dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586003
@@ -2299,7 +2301,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586009
-    m_Localized: Vista lunga
+    m_Localized: Vista acuta
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586010
@@ -2335,7 +2337,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586018
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586019
@@ -2343,7 +2345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586020
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1532185046454272
@@ -2459,10 +2461,10 @@ MonoBehaviour:
   - m_Id: 1587059280875524
     m_Localized: '+50% danni delle Spade orbitanti
 
-      -40% costo in energia della
-      Ulti
+      -40% costo in energia dell''Ulti
 
-      +30% durata delle Spade orbitanti'
+      +30%
+      durata delle Spade orbitanti'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875525
@@ -2496,10 +2498,10 @@ MonoBehaviour:
   - m_Id: 1587059280875530
     m_Localized: '+50% danni del Martello celeste
 
-      -40% costo in energia della
-      Ulti
+      -40% costo in energia dell''Ulti
 
-      +30% dimensioni del Martello celeste'
+      +30%
+      dimensioni del Martello celeste'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069824
@@ -2611,7 +2613,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069851
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069852
@@ -2619,7 +2621,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069853
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1587387292225536
@@ -2714,7 +2716,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897857
-    m_Localized: Carica esplosiva delle Badlands
+    m_Localized: Colpo caricato delle Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
@@ -2728,9 +2730,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897860
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti'
+      -40% costo in energia dell''Ulti'
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897861
@@ -2761,9 +2763,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897866
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti'
+      -40% costo in energia dell''Ulti'
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897869
@@ -2859,7 +2861,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897892
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897893
@@ -2867,7 +2869,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897894
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897895
@@ -2875,7 +2877,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897896
-    m_Localized: +{0} danni della Ulti
+    m_Localized: +{0} danni dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897897
@@ -2883,7 +2885,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: "Pi\xF9 colpi della Ulti (5 > 8 > 12)"
+    m_Localized: "Pi\xF9 colpi dell'Ulti (5 > 8 > 12)"
     m_Metadata:
       m_Items: []
   - m_Id: 1659065330339840
@@ -2918,8 +2920,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544324
-    m_Localized: Ti teletrasporti alle spalle del nemico che stai mirando e lo colpisci.
-      Se lo uccidi, il cooldown si azzera.
+    m_Localized: Ti teletrasporti alle spalle del nemico che hai nel mirino e lo
+      colpisci. Se lo uccidi, il cooldown si azzera.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544325
@@ -3100,7 +3102,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883399
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883400
@@ -3108,7 +3110,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883401
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883402
@@ -3116,7 +3118,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883403
-    m_Localized: +{0} danni della Ulti
+    m_Localized: +{0} danni dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883404
@@ -3156,9 +3158,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883411
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       Ogni
       esecuzione in Forma d''ombra la prolunga di +1 s'
@@ -3189,9 +3191,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883417
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       Le
       ombre esplodono quando finisce la Forma d''ombra'
@@ -3304,12 +3306,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719428
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       L''anello
-      ti cura dell''1% per ogni nemico che sanguina colpito'
+      ti cura dell''1% per ogni nemico sanguinante che colpisce'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3343,12 +3345,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719434
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       Gli
-      Elementali temporanei esplodono in sangue quando svaniscono'
+      Elementali temporanei esplodono in uno spruzzo di sangue quando svaniscono'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3388,7 +3390,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} cure dello Shift dai nemici che sanguinano
+    m_Localized: +{0} cure con lo Shift quando prosciughi nemici che sanguinano
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3460,7 +3462,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913755
-    m_Localized: +{0} Elementale evocato dalla Ulti
+    m_Localized: +{0} Elementale evocato dall'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913756
@@ -3492,7 +3494,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913763
-    m_Localized: +{0} area della Ulti
+    m_Localized: +{0} area dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108032
@@ -3500,7 +3502,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108033
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108034
@@ -3508,7 +3510,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108035
-    m_Localized: -{0} costo in energia della Ulti
+    m_Localized: -{0} costo in energia dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108036
@@ -3516,7 +3518,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108037
-    m_Localized: +{0} danni della Ulti
+    m_Localized: +{0} danni dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 2000673313689600
@@ -3664,7 +3666,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
-    m_Localized: Bordo affilato
+    m_Localized: Filo tagliente
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326336
@@ -3802,9 +3804,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825220
-    m_Localized: '+50% danni della Ulti
+    m_Localized: '+50% danni dell''Ulti
 
-      -40% costo in energia della Ulti
+      -40% costo in energia dell''Ulti
 
       +30%
       dimensioni delle spade della Tempesta
