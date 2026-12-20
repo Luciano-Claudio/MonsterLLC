@@ -42,8 +42,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: "Blutung, Verbrennung und Gift erhalten pro Level +1 Stack auf demselben
-      Gegner. Die zus\xE4tzlichen Stacks machen 50% Schaden\n+{1} max. HP"
+    m_Localized: "Blutung, Verbrennung und Gift k\xF6nnen pro Level 1-mal \xF6fter
+      auf demselben Gegner stacken. Die zus\xE4tzlichen Stacks machen 50% Schaden\n+{1}
+      max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -1531,9 +1532,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: "Deine Projektile und Ranken ziehen Gegner in der N\xE4he wie ein
-      Magnet an (Radius und St\xE4rke wachsen mit jedem Level). Bosse und Minibosse
-      werden nicht angezogen\n+{1} max. HP"
+    m_Localized: "Deine Projektile und Ranken ziehen Gegner in ihrer N\xE4he wie
+      ein Magnet zu sich (Radius und St\xE4rke wachsen mit jedem Level). Bosse und
+      Minibosse werden nicht angezogen\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -3440,7 +3441,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
-    m_Localized: "L\xE4hmender Riss"
+    m_Localized: Schwerer Riss
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269632

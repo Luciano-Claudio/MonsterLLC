@@ -378,7 +378,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} HP max";
 Content;card.item_blight_crucible.title;Blight Crucible;Crogiolo della piaga;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"Sanguinamento, Bruciatura e Veleno ottengono +1 stack per livello sullo stesso nemico. Gli stack extra infliggono il 50% dei danni
++{1} max HP";"Sanguinamento, Bruciatura e Veleno possono accumularsi 1 volta in più per livello sullo stesso nemico. Gli stack extra infliggono il 50% dei danni
 +{1} HP max";
 Content;card.item_cinder_halo.title;Cinder Halo;Aureola di braci;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
@@ -402,7 +402,7 @@ Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct atta
 +{1} HP max";
 Content;card.item_echo_fang.title;Echo Fang;Zanna dell'eco;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
-+{1} max HP";"Un colpo ogni 4 dell'attacco primario ripete {0} dei suoi danni sullo stesso nemico
++{1} max HP";"Ogni 4 colpi dell'attacco primario, l'ultimo si ripete sullo stesso nemico con {0} dei danni
 +{1} HP max";
 Content;card.item_everliving_heart.title;Everliving Heart;Cuore eterno;
 Content;card.item_everliving_heart.desc;"Regenerate {0} of your max HP per second
@@ -953,7 +953,7 @@ Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, eve
 Content;skill.mage_immolation.2.name;Fireball;Palla di fuoco;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;Lancia una palla di fuoco che esplode all'impatto e lascia una scia di fuoco che brucia chi ci passa sopra.;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Lanciafiamme;
-Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";Sputa un cono di fuoco che segue la tua mira e infligge metà danni. Le carte che aumentano i danni dell'attacco primario rafforzano anche le fenici.;
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";Sputa un cono di fuoco che segue la tua mira e infligge metà dei danni. Le carte che aumentano i danni dell'attacco primario rafforzano anche le fenici.;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;Rinascita;
 Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Ti teletrasporti nella direzione della mira. Le tue fenici permanenti svaniscono con te e rinascono intorno a te, ognuna con un'esplosione.";
 Content;skill.mage_phoenix_pact.2.name;Flock;Stormo;
@@ -1215,7 +1215,7 @@ Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfi
 Content;spec.assassin_executor.name;Executor;Carnefice;
 Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";"Le tue lame trafiggono i nemici in linea retta, le lame extra danno la caccia ai più feriti e i nemici comuni con pochi HP vengono giustiziati.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Affondo del carnefice;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Trafigge i nemici in linea retta e giustizia quelli comuni rimasti sotto il 15% di HP. Le lame extra danno la caccia ai più feriti con metà dei danni. Un clone ninja attacca per te, poi resta 2 s ad attirare e colpire i nemici vicini.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Trafigge con le lame i nemici in linea retta e giustizia quelli comuni rimasti sotto il 15% di HP. Le lame extra danno la caccia ai più feriti con metà dei danni. Un clone ninja attacca per te, poi resta 2 s ad attirare e colpire i nemici vicini.";
 Content;skill.assassin_executor.1.name;Backstab;Pugnalata alle spalle;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Ti teletrasporti alle spalle del nemico che hai nel mirino e lo colpisci. Se lo uccidi, il cooldown si azzera.";
 Content;skill.assassin_executor.2.name;Shadow Form;Forma d'ombra;
@@ -1415,7 +1415,7 @@ Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{
 Content;card.ranger_primary_damage.title;Sharp Arrows;Frecce affilate;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} danni del primario;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Salasso vorace;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} degli HP max curati per sfera (parte dall'1%);
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);Ogni sfera cura +{0} dei tuoi HP max (parte dall'1%);
 Content;card.mage_bigger_flock.title;Bigger Flock;Stormo più grande;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} fenici dello stormo;
 Content;card.mage_living_embers.title;Living Embers;Braci viventi;

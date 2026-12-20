@@ -378,7 +378,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} к макс. HP";
 Content;card.item_blight_crucible.title;Blight Crucible;Тигель порчи;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"Кровотечение, горение и яд получают +1 стак за уровень на одном враге. Дополнительные стаки наносят 50% урона
++{1} max HP";"Лимит стаков кровотечения, горения и яда на одном враге: +1 за уровень. Дополнительные стаки наносят 50% урона
 +{1} к макс. HP";
 Content;card.item_cinder_halo.title;Cinder Halo;Ореол углей;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
@@ -1215,7 +1215,7 @@ Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfi
 Content;spec.assassin_executor.name;Executor;Палач;
 Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";"Твои клинки пронзают врагов по прямой, дополнительные клинки охотятся на самых раненых, а обычных врагов с низким HP ты казнишь.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Выпад палача;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Пронзаешь врагов по прямой и казнишь обычных, у кого осталось меньше 15% HP. Дополнительные клинки охотятся на самых раненых и наносят половину урона. Клон-ниндзя атакует за тебя, а потом ещё 2 с приманивает и бьёт врагов рядом.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Пронзаешь врагов клинками по прямой и казнишь обычных, у кого осталось меньше 15% HP. Дополнительные клинки охотятся на самых раненых и наносят половину урона. Клон-ниндзя атакует за тебя, а потом ещё 2 с приманивает и бьёт врагов рядом.";
 Content;skill.assassin_executor.1.name;Backstab;Удар в спину;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Телепортируешься за спину врагу, в которого целишься, и бьёшь. Убийство сбрасывает перезарядку.";
 Content;skill.assassin_executor.2.name;Shadow Form;Облик тени;

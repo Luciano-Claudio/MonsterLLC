@@ -378,7 +378,7 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max. HP";
 Content;card.item_blight_crucible.title;Blight Crucible;Schmelztiegel der Fäule;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"Blutung, Verbrennung und Gift erhalten pro Level +1 Stack auf demselben Gegner. Die zusätzlichen Stacks machen 50% Schaden
++{1} max HP";"Blutung, Verbrennung und Gift können pro Level 1-mal öfter auf demselben Gegner stacken. Die zusätzlichen Stacks machen 50% Schaden
 +{1} max. HP";
 Content;card.item_cinder_halo.title;Cinder Halo;Gluthalo;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
@@ -842,7 +842,7 @@ Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Erwachte Waffe;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} Erwachte Waffe: Ein weiteres Schwert schwebt neben dir und kämpft von allein (60% Schaden);
 Content;card.item_lodestone.title;Lodestone;Magnetstein;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
-+{1} max HP";"Deine Projektile und Ranken ziehen Gegner in der Nähe wie ein Magnet an (Radius und Stärke wachsen mit jedem Level). Bosse und Minibosse werden nicht angezogen
++{1} max HP";"Deine Projektile und Ranken ziehen Gegner in ihrer Nähe wie ein Magnet zu sich (Radius und Stärke wachsen mit jedem Level). Bosse und Minibosse werden nicht angezogen
 +{1} max. HP";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Auto-Ulti;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -1400,7 +1400,7 @@ Content;shop.perm_bloodmage_projectiles.title;Blood;Blut;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;Dein Angriff feuert 1 Blutgeschoss mehr pro Level.;
 Content;card.bloodmage_ult_rings.title;More Spikes;Mehr Stacheln;
 Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";+{0} Blutring auf einer anderen Gegnergruppe;
-Content;card.barbarian_crack_slow.title;Heavy Crack;Lähmender Riss;
+Content;card.barbarian_crack_slow.title;Heavy Crack;Schwerer Riss;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;+{0} Verlangsamung durch den Riss;
 Content;card.barbarian_sharp_blades.title;Sharp Blades;Scharfer Stahl;
 Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} Schaden der schwebenden Schwerter;

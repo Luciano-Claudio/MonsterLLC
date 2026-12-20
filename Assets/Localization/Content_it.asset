@@ -42,11 +42,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: 'Sanguinamento, Bruciatura e Veleno ottengono +1 stack per livello
-      sullo stesso nemico. Gli stack extra infliggono il 50% dei danni
-
-      +{1}
-      HP max'
+    m_Localized: "Sanguinamento, Bruciatura e Veleno possono accumularsi 1 volta
+      in pi\xF9 per livello sullo stesso nemico. Gli stack extra infliggono il 50%
+      dei danni\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -104,8 +102,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890123
-    m_Localized: 'Un colpo ogni 4 dell''attacco primario ripete {0} dei suoi danni
-      sullo stesso nemico
+    m_Localized: 'Ogni 4 colpi dell''attacco primario, l''ultimo si ripete sullo
+      stesso nemico con {0} dei danni
 
       +{1} HP max'
     m_Metadata:
@@ -1993,8 +1991,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093278
     m_Localized: "Sputa un cono di fuoco che segue la tua mira e infligge met\xE0
-      danni. Le carte che aumentano i danni dell'attacco primario rafforzano anche
-      le fenici."
+      dei danni. Le carte che aumentano i danni dell'attacco primario rafforzano
+      anche le fenici."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -2942,10 +2940,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: "Trafigge i nemici in linea retta e giustizia quelli comuni rimasti
-      sotto il 15% di HP. Le lame extra danno la caccia ai pi\xF9 feriti con met\xE0
-      dei danni. Un clone ninja attacca per te, poi resta 2 s ad attirare e colpire
-      i nemici vicini."
+    m_Localized: "Trafigge con le lame i nemici in linea retta e giustizia quelli
+      comuni rimasti sotto il 15% di HP. Le lame extra danno la caccia ai pi\xF9
+      feriti con met\xE0 dei danni. Un clone ninja attacca per te, poi resta 2 s
+      ad attirare e colpire i nemici vicini."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -3627,7 +3625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} degli HP max curati per sfera (parte dall'1%)
+    m_Localized: Ogni sfera cura +{0} dei tuoi HP max (parte dall'1%)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736
