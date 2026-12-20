@@ -499,7 +499,7 @@ Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Blee
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Кровавое безумие;
 Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Убийство врага, когда у тебя меньше 40% HP, даёт +25% к урону и +25% к скорости бега на 4 с";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Инстинкт собирателя;
-Content;card.stat_collectors_instinct.desc;"Doubles your XP Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Удваивает радиус магнита опыта. Когда «Магнитное притяжение» достигает уровня 10, весь лут на карте (кристаллы опыта и золотые монеты) летит к тебе с любого расстояния";
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Удваивает радиус магнита опыта. Когда «Магнитное притяжение» достигает уровня 10, весь лут на карте (кристаллы опыта и золотые монеты) летит к тебе с любого расстояния";
 Content;card.stat_critical_fever.title;Critical Fever;Критическая лихорадка;
 Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";Каждый критический удар даёт +2% к урону и +2% к скорости бега на 4 с. До 10 стаков;
 Content;card.stat_crowd_breaker.title;Crowd Breaker;Гроза толпы;
@@ -569,7 +569,7 @@ Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к 
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;Гроза клинков;
 Content;card.barbarian_ultimate_projectiles.desc;+{0} Thunder Blade;+{0} к числу громовых клинков;
 Content;card.any_magnet.title;Magnetic Pull;Магнитное притяжение;
-Content;card.any_magnet.desc;+{0} XP Magnet Range;+{0} к радиусу магнита опыта;
+Content;card.any_magnet.desc;+{0} Magnet Range;+{0} к радиусу магнита опыта;
 Content;card.any_move_speed.title;Long Strides;Широкий шаг;
 Content;card.any_move_speed.desc;+{0} Movement Speed;+{0} к скорости бега;
 Content;card.general_damage.title;Brute Force;Грубая сила;
@@ -1461,7 +1461,7 @@ Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;+{0} к числ
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;Рикошетящий меч;
 Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet;+{0} к числу рикошетов меча;
 Content;card.any_pet_count.title;More Pets;Больше питомцев;
-Content;card.any_pet_count.desc;+{0} Pet (up to 4);+{0} к числу питомцев (до 4);
+Content;card.any_pet_count.desc;+{0} Pet;+{0} к числу питомцев (до 4);
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Бросок Badlands;
 Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 -40% Throw cooldown
