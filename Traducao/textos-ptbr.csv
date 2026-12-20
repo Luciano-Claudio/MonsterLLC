@@ -381,16 +381,16 @@ Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"Sangramento, queimadura e veneno acumulam stacks no mesmo inimigo, mas cada stack causa 50% do dano: 2 stacks no nível 1 e +1 por nível
 +{1} de HP máximo";
 Content;card.item_cinder_halo.title;Cinder Halo;Halo de Brasas;
-Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch catch Fire, burning for {0} of your damage per second
-+{1} max HP";"Chamas giram em volta de você e põem fogo em quem encostar, causando {0} do seu dano por segundo
+Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
++{1} max HP";"Chamas giram em volta de você. Quem encostar queima por 3s, levando {0} do dano do seu ataque primário por segundo
 +{1} de HP máximo";
 Content;card.item_colossus_heart.title;Colossus Heart;Coração do Colosso;
 Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does the area of all your attacks
 +{1} max HP";"Seu herói fica {0} maior, e a área de todos os seus ataques também
 +{1} de HP máximo";
 Content;card.item_crimson_pact.title;Crimson Pact;Pacto Carmesim;
-Content;card.item_crimson_pact.desc;"Hitting an enemy: regenerate {0} of your max HP per second for 3s
-+{1} max HP";"Acertar um inimigo: regenera {0} do HP máximo por segundo por 3s
+Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
++{1} max HP";"Acertar um inimigo regenera {0} do HP máximo por segundo durante 3s (não acumula)
 +{1} de HP máximo";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Diadema Amaldiçoado;
 Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance to critically hit
@@ -413,8 +413,8 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} max HP";"Ataques diretos causam +{0} de dano em inimigos com menos de 30% de HP
 +{1} de HP máximo";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Amuleto da Geada;
-Content;card.item_frostbite_charm.desc;"Hits and damage over time (DoTs, areas, explosions) have {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"Acertos e dano contínuo (DoTs, áreas e explosões) têm {0} de chance de congelar o inimigo por 1s (0,5s em bosses)
+Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
++{1} max HP";"Qualquer dano seu tem {0} de chance de congelar o inimigo por 1s (0,5s em bosses)
 +{1} de HP máximo";
 Content;card.item_gilded_hand.title;Gilded Hand;Mão Dourada;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -437,8 +437,8 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} max HP";"+{0} em toda cura e escudo que você recebe
 +{1} de HP máximo";
 Content;card.item_plague_herald.title;Plague Herald;Arauto da Peste;
-Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time effect (Bleed, Burn, Poison), {0} chance to spread it to up to 2 nearby enemies
-+{1} max HP";"Quando um inimigo morre com sangramento, queimadura ou veneno, tem {0} de chance de passar o efeito para até 2 inimigos próximos
+Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
++{1} max HP";"Inimigos que morrem sangrando, queimando ou envenenados têm {0} de chance de passar 1 stack de cada efeito para até 2 inimigos próximos
 +{1} de HP máximo";
 Content;card.item_predators_eye.title;Predator's Eye;Olho do Predador;
 Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
@@ -449,16 +449,16 @@ Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage,
 +{1} max HP";"Seu pet (Fênix ou Urso) ganha +{0} de dano, +5% de velocidade de ataque e +5% de tamanho
 +{1} de HP máximo";
 Content;card.item_razor_crown.title;Razor Crown;Coroa de Lâminas;
-Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
-+{1} max HP";"Críticos causam +{0} de dano
+Content;card.item_razor_crown.desc;"+{0} critical damage
++{1} max HP";"+{0} de dano crítico
 +{1} de HP máximo";
 Content;card.item_reapers_feast.title;Reaper's Feast;Banquete do Ceifador;
 Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of your max HP (at most once per second)
 +{1} max HP";"Matar um inimigo: cura {0} do HP máximo na hora (no máximo 1x por segundo)
 +{1} de HP máximo";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Fortuna Estilhaçada;
-Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage
-+{1} max HP";"Críticos têm {0} de chance de acertar o inimigo de novo com 50% do dano crítico
+Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
++{1} max HP";"Críticos têm {0} de chance de acertar o inimigo de novo com metade do dano
 +{1} de HP máximo";
 Content;card.item_shattered_prism.title;Shattered Prism;Prisma Estilhaçado;
 Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
@@ -477,8 +477,8 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 +{1} max HP";"+{0} de velocidade de movimento
 +{1} de HP máximo";
 Content;card.item_thornwake_armor.title;Thornwake Armor;Armadura de Espinhos;
-Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing {0} of your max HP
-+{1} max HP";"Quando um inimigo te acerta, você dispara espinhos em círculo (4 no nível 1, +2 por nível), cada um causando {0} do seu HP máximo
+Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing damage equal to {0} of your max HP
++{1} max HP";"Quando um inimigo te acerta, você dispara espinhos em círculo (4 no nível 1, +2 por nível), cada um com dano igual a {0} do seu HP máximo
 +{1} de HP máximo";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Cálice da Fonte;
 Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
@@ -685,8 +685,8 @@ Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time 
 +{1} max HP";"Os golpes do seu pet aplicam o dano contínuo dele por 3s (Fênix: Fogo; Urso e Elemental de Sangue: Sangramento), causando {0} do golpe por segundo
 +{1} de HP máximo";
 Content;card.item_vital_bond.title;Vital Bond;Vínculo Vital;
-Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
-+{1} max HP";"Quando seus pets acertam um inimigo, você regenera {0} do HP máximo por segundo por 3s
+Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
++{1} max HP";"Quando seus pets acertam um inimigo, você regenera {0} do HP máximo por segundo durante 3s (não acumula)
 +{1} de HP máximo";
 Content;card.stat_pack.title;Pack;Matilha;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);"+1 pet a cada 4 min, até +4 pets. Começa já com 1 pet a mais";
@@ -751,8 +751,8 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% de Custo de Energia da Ultimate
 +30% de Tamanho da Faca";
 Content;card.item_meteor_call.title;Meteor Call;Chamado de Meteoros;
-Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of your damage and stunning them for 1s
-+{1} max HP";"A cada 8s, {0} meteoros caem nos inimigos mais próximos, causando 100% do seu dano e atordoando por 1s
+Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
++{1} max HP";"A cada 8s, {0} meteoros caem nos inimigos mais próximos, cada um com 100% do dano do seu ataque primário, e atordoam por 1s
 +{1} de HP máximo";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Graça Verdejante;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";"Lute na forma humana: vinhas venenosas, uma Coruja que solta fungos caçadores e Folhas venenosas. Cartas de veneno e de cura.";
@@ -831,12 +831,12 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} max HP";"A cada 30s, vira um gigante (4x o tamanho, +50% de dano, -50% de dano recebido) por {0}s
 +{1} de HP máximo";
 Content;card.item_clone.title;Clone;Clone;
-Content;card.item_clone.desc;"Every {0}s, a smoke clone of you appears for 8s (+2s per level) with your attacks, cards and Ultimate
-+{1} max HP";"A cada {0}s, um clone de fumaça seu aparece por 8s (+2s por nível) com seus ataques, cartas e Ultimate
+Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
++{1} max HP";"A cada {0}s, um clone de fumaça luta com você por 8s (+2s por nível). Ele usa seu ataque primário e suas cartas, e carrega a própria Ultimate
 +{1} de HP máximo";
 Content;card.item_flame_trail.title;Flame Trail;Rastro de Chamas;
-Content;card.item_flame_trail.desc;"Walking leaves fire on the ground that burns enemies for {0} of your damage per second. The fire grows and lasts longer each level
-+{1} max HP";"Andando, você deixa fogo no chão que queima os inimigos com {0} do seu dano por segundo. O fogo cresce e dura mais a cada nível
+Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
++{1} max HP";"Andando, você deixa fogo no chão. Quem pisa queima por 3s, levando {0} do dano do seu ataque primário por segundo. O fogo cresce e dura mais a cada nível
 +{1} de HP máximo";
 Content;card.stat_brute_mass.title;Brute Mass;Massa Bruta;
 Content;card.stat_brute_mass.desc;Every 5% max HP above your starting HP gives +1% damage (up to +100%);Cada 5% de HP máximo acima do HP inicial dá +1% de dano (até +100%);
@@ -844,19 +844,19 @@ Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arma Desperta;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} Arma Desperta: mais uma espada flutua ao seu lado e luta sozinha (60% do dano);
 Content;card.item_lodestone.title;Lodestone;Magnetita;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled
-+{1} max HP";"Seus projéteis e vinhas puxam os inimigos próximos como um ímã (o raio e a força crescem a cada nível). Bosses não são puxados
++{1} max HP";"Seus projéteis e vinhas puxam os inimigos próximos para perto deles, como um ímã (o raio e a força crescem a cada nível). Bosses não são puxados
 +{1} de HP máximo";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ultimate Automática;
-Content;card.item_auto_ultimate.desc;"Casts your Ultimate for free every {0}s
-+{1} max HP";"Solta a Ultimate de graça a cada {0}s
+Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
++{1} max HP";"Solta a Ultimate a cada {0}s, sem gastar energia
 +{1} de HP máximo";
 Content;card.item_ultimate_fan.title;Ultimate Fan;Ultimate em Leque;
 Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} max HP";"+{0} projétil da Ultimate em leque
 +{1} de HP máximo";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;Ultimate Estilhaçada;
-Content;card.item_ultimate_shatter.desc;"Ultimate hits burst into 3 shards with {0} of the damage
-+{1} max HP";"Acertos da Ultimate soltam 3 estilhaços com {0} do dano
+Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
++{1} max HP";"Os projéteis da Ultimate soltam 3 estilhaços ao acertar, cada um com {0} do dano
 +{1} de HP máximo";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Dançarino de Lâminas;
 Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;Um bumerangue que volta e shurikens que caçam os inimigos. Cartas de projétil valem nos dois.;

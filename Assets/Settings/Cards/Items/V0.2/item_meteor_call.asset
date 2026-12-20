@@ -15,8 +15,8 @@ MonoBehaviour:
   id: item_meteor_call
   kind: 0
   title: Meteor Call
-  description: 'Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of
-    your damage and stunning them for 1s
+  description: 'Every 8s, {0} meteors fall on the nearest enemies, each dealing 100%
+    of your primary attack damage and stunning for 1s
 
     +{1} max HP'
   icon: {fileID: -951078698, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
@@ -24,10 +24,12 @@ MonoBehaviour:
   stat: 80
   valuePerLevel: 1
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

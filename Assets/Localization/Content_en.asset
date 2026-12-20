@@ -58,8 +58,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890113
-    m_Localized: 'Flames orbit around you. Enemies they touch catch Fire, burning
-      for {0} of your damage per second
+    m_Localized: 'Flames orbit around you. Enemies they touch burn for 3s, taking
+      {0} of your primary attack damage per second
 
       +{1} max HP'
     m_Metadata:
@@ -80,8 +80,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890117
-    m_Localized: 'Hitting an enemy: regenerate {0} of your max HP per second for
-      3s
+    m_Localized: 'Hitting an enemy regenerates {0} of your max HP per second for
+      3s (does not stack)
 
       +{1} max HP'
     m_Metadata:
@@ -145,8 +145,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 917278723
-    m_Localized: 'Hits and damage over time (DoTs, areas, explosions) have {0} chance
-      to freeze the enemy for 1s (bosses: 0.5s)
+    m_Localized: 'Any damage you deal has {0} chance to freeze the enemy for 1s (bosses:
+      0.5s)
 
       +{1} max HP'
     m_Metadata:
@@ -209,11 +209,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667329
-    m_Localized: 'When an enemy dies with a damage-over-time effect (Bleed, Burn,
-      Poison), {0} chance to spread it to up to 2 nearby enemies
+    m_Localized: 'Enemies that die bleeding, burning or poisoned have {0} chance
+      to pass 1 stack of each effect to up to 2 nearby enemies
 
-      +{1} max
-      HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 925667330
@@ -243,7 +242,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861633
-    m_Localized: 'Critical hits deal +{0} more damage
+    m_Localized: '+{0} critical damage
 
       +{1} max HP'
     m_Metadata:
@@ -264,8 +263,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861637
-    m_Localized: 'Critical hits have {0} chance to strike the enemy again for 50%
-      of the critical damage
+    m_Localized: 'Critical hits have {0} chance to strike the enemy again for half
+      the damage
 
       +{1} max HP'
     m_Metadata:
@@ -318,9 +317,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 938250241
     m_Localized: 'When an enemy hits you, shoot thorns in a circle (4 at level 1,
-      +2 per level), each dealing {0} of your max HP
+      +2 per level), each dealing damage equal to {0} of your max HP
 
-      +{1} max HP'
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 938250242
@@ -1180,8 +1180,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176641
-    m_Localized: 'When your pets hit an enemy, regenerate {0} of your max HP per
-      second for 3s
+    m_Localized: 'When your pets hit an enemy, you regenerate {0} of your max HP
+      per second for 3s (does not stack)
 
       +{1} max HP'
     m_Metadata:
@@ -1325,8 +1325,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 687418343460864
-    m_Localized: 'Every 8s, {0} meteors fall on the nearest enemies, dealing 100%
-      of your damage and stunning them for 1s
+    m_Localized: 'Every 8s, {0} meteors fall on the nearest enemies, each dealing
+      100% of your primary attack damage and stunning for 1s
 
       +{1} max HP'
     m_Metadata:
@@ -1569,10 +1569,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754689
-    m_Localized: 'Every {0}s, a smoke clone of you appears for 8s (+2s per level)
-      with your attacks, cards and Ultimate
+    m_Localized: 'Every {0}s, a smoke clone fights with you for 8s (+2s per level).
+      It uses your primary attack and your cards, and charges its own Ultimate
 
-      +{1} max HP'
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1580,11 +1581,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143297
-    m_Localized: 'Walking leaves fire on the ground that burns enemies for {0} of
-      your damage per second. The fire grows and lasts longer each level
+    m_Localized: 'Walking leaves fire on the ground. Enemies that step on it burn
+      for 3s, taking {0} of your primary attack damage per second. The fire grows
+      and lasts longer each level
 
-      +{1}
-      max HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1621,9 +1622,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: 'Casts your Ultimate for free every {0}s
+    m_Localized: 'Casts your Ultimate every {0}s without spending energy
 
-      +{1} max HP'
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
@@ -1641,10 +1643,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: 'Ultimate hits burst into 3 shards with {0} of the damage
+    m_Localized: 'Ultimate projectiles burst into 3 shards on hit, each dealing {0}
+      of the damage
 
-      +{1}
-      max HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1181420440293376

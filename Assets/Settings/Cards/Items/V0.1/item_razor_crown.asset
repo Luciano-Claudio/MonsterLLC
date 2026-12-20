@@ -15,7 +15,7 @@ MonoBehaviour:
   id: item_razor_crown
   kind: 0
   title: Razor Crown
-  description: 'Critical hits deal +{0} more damage
+  description: '+{0} critical damage
 
     +{1} max HP'
   icon: {fileID: 1886951311, guid: af68189c4ba8721488d56e071db5c551, type: 3}
@@ -23,10 +23,12 @@ MonoBehaviour:
   stat: 20
   valuePerLevel: 0.25
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

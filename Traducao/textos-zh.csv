@@ -381,7 +381,7 @@ Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"流血、燃烧和中毒可以在同一敌人身上叠加，但每层只造成50%伤害：1级可叠2层，每级 +1层
 生命上限 +{1}";
 Content;card.item_cinder_halo.title;Cinder Halo;余烬光环;
-Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch catch Fire, burning for {0} of your damage per second
+Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
 +{1} max HP";"火焰环绕着你，碰到的敌人会被点燃，每秒受到你伤害的{0}
 生命上限 +{1}";
 Content;card.item_colossus_heart.title;Colossus Heart;巨像之心;
@@ -389,7 +389,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} max HP";"你的英雄体型增大{0}，所有攻击的范围也同样增大
 生命上限 +{1}";
 Content;card.item_crimson_pact.title;Crimson Pact;猩红契约;
-Content;card.item_crimson_pact.desc;"Hitting an enemy: regenerate {0} of your max HP per second for 3s
+Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"命中敌人后，3秒内每秒回复生命上限的{0}
 生命上限 +{1}";
 Content;card.item_cursed_diadem.title;Cursed Diadem;诅咒冠冕;
@@ -413,7 +413,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} max HP";"直接攻击对生命低于30%的敌人伤害 +{0}
 生命上限 +{1}";
 Content;card.item_frostbite_charm.title;Frostbite Charm;霜咬护符;
-Content;card.item_frostbite_charm.desc;"Hits and damage over time (DoTs, areas, explosions) have {0} chance to freeze the enemy for 1s (bosses: 0.5s)
+Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
 +{1} max HP";"直接命中和持续伤害（流血等效果、范围伤害、爆炸伤害）有{0}的概率冰冻敌人1秒（Boss为0.5秒）
 生命上限 +{1}";
 Content;card.item_gilded_hand.title;Gilded Hand;镀金之手;
@@ -437,7 +437,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} max HP";"受到的治疗和获得的护盾 +{0}
 生命上限 +{1}";
 Content;card.item_plague_herald.title;Plague Herald;瘟疫使者;
-Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time effect (Bleed, Burn, Poison), {0} chance to spread it to up to 2 nearby enemies
+Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
 +{1} max HP";"带有流血、燃烧或中毒的敌人死亡时，有{0}的概率将该效果传给附近最多2名敌人
 生命上限 +{1}";
 Content;card.item_predators_eye.title;Predator's Eye;掠食者之眼;
@@ -449,7 +449,7 @@ Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage,
 +{1} max HP";"你的宠物（凤凰或熊）伤害 +{0}，攻速 +5%，体型 +5%
 生命上限 +{1}";
 Content;card.item_razor_crown.title;Razor Crown;利刃王冠;
-Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
+Content;card.item_razor_crown.desc;"+{0} critical damage
 +{1} max HP";"暴击伤害 +{0}
 生命上限 +{1}";
 Content;card.item_reapers_feast.title;Reaper's Feast;收割盛宴;
@@ -457,7 +457,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 +{1} max HP";"击杀敌人时立即回复生命上限的{0}（每秒最多触发一次）
 生命上限 +{1}";
 Content;card.item_shattered_fortune.title;Shattered Fortune;破碎命运;
-Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage
+Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
 +{1} max HP";"暴击有{0}的概率再次打击该敌人，造成暴击伤害的50%
 生命上限 +{1}";
 Content;card.item_shattered_prism.title;Shattered Prism;破碎棱镜;
@@ -477,7 +477,7 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 +{1} max HP";"移速 +{0}
 生命上限 +{1}";
 Content;card.item_thornwake_armor.title;Thornwake Armor;荆棘战甲;
-Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing {0} of your max HP
+Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing damage equal to {0} of your max HP
 +{1} max HP";"被敌人击中时，向四周射出荆棘（1级4根，每级 +2根），每根造成你生命上限{0}的伤害
 生命上限 +{1}";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;涌泉圣杯;
@@ -685,7 +685,7 @@ Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time 
 +{1} max HP";"宠物的攻击附加3秒持续伤害（凤凰：燃烧；熊和血元素：流血），每秒造成该次攻击伤害的{0}
 生命上限 +{1}";
 Content;card.item_vital_bond.title;Vital Bond;生命羁绊;
-Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
+Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"宠物命中敌人后，3秒内每秒回复生命上限的{0}
 生命上限 +{1}";
 Content;card.stat_pack.title;Pack;兽群;
@@ -751,7 +751,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 大招能量消耗 -40%
 飞刀大小 +30%";
 Content;card.item_meteor_call.title;Meteor Call;流星召唤;
-Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of your damage and stunning them for 1s
+Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
 +{1} max HP";"每8秒，{0}颗流星砸向最近的敌人，造成你100%的伤害并使其眩晕1秒
 生命上限 +{1}";
 Content;spec.druid_verdant_grace.name;Verdant Grace;翠绿恩泽;
@@ -831,11 +831,11 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} max HP";"每30秒化身巨人（4倍体型，伤害 +50%，受到的伤害 -50%），持续{0}秒
 生命上限 +{1}";
 Content;card.item_clone.title;Clone;分身;
-Content;card.item_clone.desc;"Every {0}s, a smoke clone of you appears for 8s (+2s per level) with your attacks, cards and Ultimate
+Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
 +{1} max HP";"每{0}秒出现一个你的烟雾分身，持续8秒（每级 +2秒），拥有你的攻击、卡牌和大招
 生命上限 +{1}";
 Content;card.item_flame_trail.title;Flame Trail;烈焰足迹;
-Content;card.item_flame_trail.desc;"Walking leaves fire on the ground that burns enemies for {0} of your damage per second. The fire grows and lasts longer each level
+Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
 +{1} max HP";"行走时在地上留下火焰，每秒对敌人造成你伤害的{0}。火焰的大小和持续时间随等级提升
 生命上限 +{1}";
 Content;card.stat_brute_mass.title;Brute Mass;蛮横之躯;
@@ -847,7 +847,7 @@ Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies
 +{1} max HP";"你的投射物和藤蔓像磁铁一样将附近敌人吸向自身（范围和力度随等级提升）。对Boss无效
 生命上限 +{1}";
 Content;card.item_auto_ultimate.title;Auto Ultimate;自动大招;
-Content;card.item_auto_ultimate.desc;"Casts your Ultimate for free every {0}s
+Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
 +{1} max HP";"每{0}秒自动释放一次大招，不消耗能量
 生命上限 +{1}";
 Content;card.item_ultimate_fan.title;Ultimate Fan;扇形大招;
@@ -855,7 +855,7 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} max HP";"大招投射物 +{0}，呈扇形发射
 生命上限 +{1}";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;碎裂大招;
-Content;card.item_ultimate_shatter.desc;"Ultimate hits burst into 3 shards with {0} of the damage
+Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
 +{1} max HP";"大招命中时迸出3枚碎片，每枚造成原伤害的{0}
 生命上限 +{1}";
 Content;spec.rogue_bloodletter.name;Blade Dancer;刃舞者;

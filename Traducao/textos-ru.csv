@@ -381,7 +381,7 @@ Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"Кровотечение, горение и яд стакаются на одном враге, но каждый стак наносит 50% урона: 2 стака на уровне 1, +1 стак за уровень
 +{1} к макс. HP";
 Content;card.item_cinder_halo.title;Cinder Halo;Ореол углей;
-Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch catch Fire, burning for {0} of your damage per second
+Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
 +{1} max HP";"Вокруг тебя кружит пламя и поджигает врагов, которых касается: {0} твоего урона в секунду
 +{1} к макс. HP";
 Content;card.item_colossus_heart.title;Colossus Heart;Сердце колосса;
@@ -389,7 +389,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} max HP";"Твой герой становится больше на {0}, как и область всех твоих атак
 +{1} к макс. HP";
 Content;card.item_crimson_pact.title;Crimson Pact;Багровый пакт;
-Content;card.item_crimson_pact.desc;"Hitting an enemy: regenerate {0} of your max HP per second for 3s
+Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"При попадании по врагу ты восстанавливаешь {0} макс. HP в секунду в течение 3 с
 +{1} к макс. HP";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Проклятая диадема;
@@ -413,7 +413,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} max HP";"Прямые атаки наносят +{0} урона врагам, у которых меньше 30% HP
 +{1} к макс. HP";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Амулет мороза;
-Content;card.item_frostbite_charm.desc;"Hits and damage over time (DoTs, areas, explosions) have {0} chance to freeze the enemy for 1s (bosses: 0.5s)
+Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
 +{1} max HP";"Попадания и периодический урон (доты, урон по области, взрывы) с шансом {0} замораживают врага на 1 с (боссов на 0.5 с)
 +{1} к макс. HP";
 Content;card.item_gilded_hand.title;Gilded Hand;Золотая рука;
@@ -437,7 +437,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} max HP";"+{0} к получаемому лечению и щитам
 +{1} к макс. HP";
 Content;card.item_plague_herald.title;Plague Herald;Вестник чумы;
-Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time effect (Bleed, Burn, Poison), {0} chance to spread it to up to 2 nearby enemies
+Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
 +{1} max HP";"Когда враг умирает с кровотечением, горением или ядом, эффект с шансом {0} переходит на врагов рядом (до 2)
 +{1} к макс. HP";
 Content;card.item_predators_eye.title;Predator's Eye;Глаз хищника;
@@ -449,7 +449,7 @@ Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage,
 +{1} max HP";"Твой питомец (феникс или медведь) получает +{0} к урону, +5% к скорости атаки и +5% к размеру
 +{1} к макс. HP";
 Content;card.item_razor_crown.title;Razor Crown;Корона лезвий;
-Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
+Content;card.item_razor_crown.desc;"+{0} critical damage
 +{1} max HP";"Критические удары наносят +{0} урона
 +{1} к макс. HP";
 Content;card.item_reapers_feast.title;Reaper's Feast;Пир жнеца;
@@ -457,7 +457,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 +{1} max HP";"Убив врага, ты сразу восстанавливаешь {0} макс. HP (не чаще раза в секунду)
 +{1} к макс. HP";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Расколотая удача;
-Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage
+Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
 +{1} max HP";"Критические удары с шансом {0} бьют врага ещё раз на 50% критического урона
 +{1} к макс. HP";
 Content;card.item_shattered_prism.title;Shattered Prism;Расколотая призма;
@@ -477,7 +477,7 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 +{1} max HP";"+{0} к скорости бега
 +{1} к макс. HP";
 Content;card.item_thornwake_armor.title;Thornwake Armor;Шипастый доспех;
-Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing {0} of your max HP
+Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing damage equal to {0} of your max HP
 +{1} max HP";"Когда враг бьёт тебя, ты выпускаешь шипы по кругу (4 на уровне 1, +2 за уровень). Каждый наносит урон, равный {0} твоих макс. HP
 +{1} к макс. HP";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Чаша источника;
@@ -685,7 +685,7 @@ Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time 
 +{1} max HP";"Удары питомца накладывают на 3 с эффект периодического урона (феникс: горение; медведь и кровавый элементаль: кровотечение): {0} урона удара в секунду
 +{1} к макс. HP";
 Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
-Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
+Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"Когда твои питомцы бьют врага, ты восстанавливаешь {0} макс. HP в секунду в течение 3 с
 +{1} к макс. HP";
 Content;card.stat_pack.title;Pack;Стая;
@@ -751,7 +751,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% к затратам энергии ульты
 +30% к размеру ножей";
 Content;card.item_meteor_call.title;Meteor Call;Зов метеоров;
-Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of your damage and stunning them for 1s
+Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
 +{1} max HP";"Каждые 8 с на ближайших врагов падают метеоры ({0} шт.), наносят 100% твоего урона и оглушают на 1 с
 +{1} к макс. HP";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Благодать леса;
@@ -831,11 +831,11 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} max HP";"Каждые 30 с ты становишься гигантом (размер 4x, +50% к урону, -50% получаемого урона) на {0} с
 +{1} к макс. HP";
 Content;card.item_clone.title;Clone;Клон;
-Content;card.item_clone.desc;"Every {0}s, a smoke clone of you appears for 8s (+2s per level) with your attacks, cards and Ultimate
+Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
 +{1} max HP";"Каждые {0} с на 8 с (+2 с за уровень) появляется твой дымовой клон с твоими атаками, картами и ультой
 +{1} к макс. HP";
 Content;card.item_flame_trail.title;Flame Trail;Огненный след;
-Content;card.item_flame_trail.desc;"Walking leaves fire on the ground that burns enemies for {0} of your damage per second. The fire grows and lasts longer each level
+Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
 +{1} max HP";"На ходу ты оставляешь на земле огонь, который жжёт врагов: {0} твоего урона в секунду. С каждым уровнем огонь больше и горит дольше
 +{1} к макс. HP";
 Content;card.stat_brute_mass.title;Brute Mass;Грубая масса;
@@ -847,7 +847,7 @@ Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies
 +{1} max HP";"Твои снаряды и лозы притягивают к себе врагов рядом, как магнит (радиус и сила растут с каждым уровнем). На боссов не действует
 +{1} к макс. HP";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Автоульта;
-Content;card.item_auto_ultimate.desc;"Casts your Ultimate for free every {0}s
+Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
 +{1} max HP";"Бесплатно применяет твою ульту каждые {0} с
 +{1} к макс. HP";
 Content;card.item_ultimate_fan.title;Ultimate Fan;Веер ульты;
@@ -855,7 +855,7 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} max HP";"+{0} к числу снарядов ульты, летящих веером
 +{1} к макс. HP";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;Осколочная ульта;
-Content;card.item_ultimate_shatter.desc;"Ultimate hits burst into 3 shards with {0} of the damage
+Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
 +{1} max HP";"Попадания ульты выпускают 3 осколка, каждый наносит {0} урона
 +{1} к макс. HP";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Танцор клинков;

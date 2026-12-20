@@ -15,8 +15,9 @@ MonoBehaviour:
   id: item_flame_trail
   kind: 0
   title: Flame Trail
-  description: 'Walking leaves fire on the ground that burns enemies for {0} of your
-    damage per second. The fire grows and lasts longer each level
+  description: 'Walking leaves fire on the ground. Enemies that step on it burn for
+    3s, taking {0} of your primary attack damage per second. The fire grows and lasts
+    longer each level
 
     +{1} max HP'
   icon: {fileID: 1165917613, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}

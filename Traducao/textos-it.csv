@@ -381,7 +381,7 @@ Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} max HP";"Sanguinamento, Bruciatura e Veleno si accumulano sullo stesso nemico, ma ogni stack infligge il 50% dei danni: 2 stack al livello 1, +1 stack per livello
 +{1} HP max";
 Content;card.item_cinder_halo.title;Cinder Halo;Aureola di braci;
-Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch catch Fire, burning for {0} of your damage per second
+Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
 +{1} max HP";"Delle fiamme ti orbitano intorno e incendiano i nemici che toccano: {0} dei tuoi danni al secondo
 +{1} HP max";
 Content;card.item_colossus_heart.title;Colossus Heart;Cuore del colosso;
@@ -389,7 +389,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} max HP";"Il tuo eroe diventa più grande del {0}, e così l'area di tutti i tuoi attacchi
 +{1} HP max";
 Content;card.item_crimson_pact.title;Crimson Pact;Patto cremisi;
-Content;card.item_crimson_pact.desc;"Hitting an enemy: regenerate {0} of your max HP per second for 3s
+Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"Quando colpisci un nemico, rigeneri {0} dei tuoi HP max al secondo per 3 s
 +{1} HP max";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Diadema maledetto;
@@ -413,7 +413,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} max HP";"Gli attacchi diretti infliggono +{0} danni ai nemici sotto il 30% di HP
 +{1} HP max";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Amuleto del gelo;
-Content;card.item_frostbite_charm.desc;"Hits and damage over time (DoTs, areas, explosions) have {0} chance to freeze the enemy for 1s (bosses: 0.5s)
+Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
 +{1} max HP";"I colpi e i danni nel tempo (DoT, aree, esplosioni) hanno {0} di probabilità di congelare il nemico per 1 s (boss: 0.5 s)
 +{1} HP max";
 Content;card.item_gilded_hand.title;Gilded Hand;Mano dorata;
@@ -437,7 +437,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} max HP";"+{0} a cure e scudi ricevuti
 +{1} HP max";
 Content;card.item_plague_herald.title;Plague Herald;Araldo della peste;
-Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time effect (Bleed, Burn, Poison), {0} chance to spread it to up to 2 nearby enemies
+Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
 +{1} max HP";"Quando un nemico muore con Sanguinamento, Bruciatura o Veleno, c'è {0} di probabilità che l'effetto passi a un massimo di 2 nemici vicini
 +{1} HP max";
 Content;card.item_predators_eye.title;Predator's Eye;Occhio del predatore;
@@ -449,7 +449,7 @@ Content;card.item_primal_bond.desc;"Your pet (Phoenix or Bear) gets +{0} damage,
 +{1} max HP";"Il tuo pet (Fenice o Orso) ottiene +{0} danni, +5% velocità d'attacco e +5% dimensioni
 +{1} HP max";
 Content;card.item_razor_crown.title;Razor Crown;Corona di lame;
-Content;card.item_razor_crown.desc;"Critical hits deal +{0} more damage
+Content;card.item_razor_crown.desc;"+{0} critical damage
 +{1} max HP";"I colpi critici infliggono +{0} danni
 +{1} HP max";
 Content;card.item_reapers_feast.title;Reaper's Feast;Banchetto del mietitore;
@@ -457,7 +457,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 +{1} max HP";"Quando uccidi un nemico, recuperi subito {0} dei tuoi HP max (massimo una volta al secondo)
 +{1} HP max";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Fortuna infranta;
-Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for 50% of the critical damage
+Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
 +{1} max HP";"I colpi critici hanno {0} di probabilità di colpire di nuovo il nemico per il 50% dei danni critici
 +{1} HP max";
 Content;card.item_shattered_prism.title;Shattered Prism;Prisma infranto;
@@ -477,7 +477,7 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 +{1} max HP";"+{0} velocità di movimento
 +{1} HP max";
 Content;card.item_thornwake_armor.title;Thornwake Armor;Armatura di spine;
-Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing {0} of your max HP
+Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing damage equal to {0} of your max HP
 +{1} max HP";"Quando un nemico ti colpisce, lanci spine tutto intorno (4 al livello 1, +2 per livello). Ognuna infligge danni pari a {0} dei tuoi HP max
 +{1} HP max";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Calice della sorgente;
@@ -685,7 +685,7 @@ Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time 
 +{1} max HP";"I colpi del tuo pet infliggono anche danni nel tempo per 3 s (Fenice: Fuoco; Orso ed Elementale del sangue: Sanguinamento), pari a {0} dei danni del colpo al secondo
 +{1} HP max";
 Content;card.item_vital_bond.title;Vital Bond;Legame vitale;
-Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
+Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
 +{1} max HP";"Quando i tuoi pet colpiscono un nemico, rigeneri {0} dei tuoi HP max al secondo per 3 s
 +{1} HP max";
 Content;card.stat_pack.title;Pack;Branco;
@@ -751,7 +751,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% costo in energia dell'Ulti
 +30% dimensioni dei coltelli";
 Content;card.item_meteor_call.title;Meteor Call;Richiamo delle meteore;
-Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, dealing 100% of your damage and stunning them for 1s
+Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
 +{1} max HP";"Ogni 8 s, {0} meteore cadono sui nemici più vicini, infliggono il 100% dei tuoi danni e li stordiscono per 1 s
 +{1} HP max";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Grazia della Foresta;
@@ -831,11 +831,11 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} max HP";"Ogni 30 s diventi un gigante (dimensioni 4x, +50% danni, -50% danni subiti) per {0} s
 +{1} HP max";
 Content;card.item_clone.title;Clone;Clone;
-Content;card.item_clone.desc;"Every {0}s, a smoke clone of you appears for 8s (+2s per level) with your attacks, cards and Ultimate
+Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
 +{1} max HP";"Ogni {0} s appare per 8 s (+2 s per livello) un tuo clone di fumo con i tuoi attacchi, le tue carte e la tua Ulti
 +{1} HP max";
 Content;card.item_flame_trail.title;Flame Trail;Scia di fiamme;
-Content;card.item_flame_trail.desc;"Walking leaves fire on the ground that burns enemies for {0} of your damage per second. The fire grows and lasts longer each level
+Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
 +{1} max HP";"Camminando lasci a terra del fuoco che brucia i nemici per {0} dei tuoi danni al secondo. A ogni livello il fuoco è più grande e dura di più
 +{1} HP max";
 Content;card.stat_brute_mass.title;Brute Mass;Massa bruta;
@@ -847,7 +847,7 @@ Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies
 +{1} max HP";"I tuoi proiettili e i tuoi rampicanti attirano verso di sé i nemici vicini come una calamita (raggio e forza crescono a ogni livello). I boss non vengono attirati
 +{1} HP max";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ulti automatica;
-Content;card.item_auto_ultimate.desc;"Casts your Ultimate for free every {0}s
+Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
 +{1} max HP";"Usa la tua Ulti gratis ogni {0} s
 +{1} HP max";
 Content;card.item_ultimate_fan.title;Ultimate Fan;Ulti a ventaglio;
@@ -855,7 +855,7 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} max HP";"+{0} proiettile dell'Ulti a ventaglio
 +{1} HP max";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;Ulti frantumante;
-Content;card.item_ultimate_shatter.desc;"Ultimate hits burst into 3 shards with {0} of the damage
+Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
 +{1} max HP";"I colpi dell'Ulti generano 3 schegge con {0} dei danni
 +{1} HP max";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Danzatore di Lame;
