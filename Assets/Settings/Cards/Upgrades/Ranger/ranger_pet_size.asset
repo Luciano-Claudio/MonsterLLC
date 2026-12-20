@@ -15,13 +15,20 @@ MonoBehaviour:
   id: ranger_pet_size
   kind: 1
   title: Dire Bear
-  description: +{0} Bear Size
+  description: +{0} Bear Size and Attack Area
   icon: {fileID: -489545029, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 0
   stat: 13
   valuePerLevel: 0.15
   maxLevel: 10
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Ranger
   requiredTags: 8
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

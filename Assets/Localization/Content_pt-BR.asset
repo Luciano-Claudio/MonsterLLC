@@ -579,7 +579,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193283
-    m_Localized: -{0} de Cooldown do Golpe
+    m_Localized: "-{0} de Cooldown do Prim\xE1rio"
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
@@ -587,7 +587,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193285
-    m_Localized: "+{0} de Velocidade e Dura\xE7\xE3o da F\xFAria"
+    m_Localized: "+{0} de Dura\xE7\xE3o da F\xFAria"
     m_Metadata:
       m_Items: []
   - m_Id: 980193286
@@ -611,7 +611,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581889
-    m_Localized: "+{0} de Tamanho da L\xE2mina Trovejante"
+    m_Localized: "+{0} de Tamanho dos Proj\xE9teis da Ultimate"
     m_Metadata:
       m_Items: []
   - m_Id: 988581890
@@ -627,7 +627,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581893
-    m_Localized: "+{0} L\xE2mina Trovejante"
+    m_Localized: "+{0} Proj\xE9til da Ultimate"
     m_Metadata:
       m_Items: []
   - m_Id: 988581894
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970497
-    m_Localized: "-{0} de Cooldown do Ataque da F\xEAnix"
+    m_Localized: "-{0} de Espera Entre os Ataques da F\xEAnix"
     m_Metadata:
       m_Items: []
   - m_Id: 996970498
@@ -683,7 +683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970499
-    m_Localized: "+{0} de Tamanho da F\xEAnix"
+    m_Localized: "+{0} de Tamanho e \xC1rea de Ataque da F\xEAnix"
     m_Metadata:
       m_Items: []
   - m_Id: 996970500
@@ -763,7 +763,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} de Cooldown do Ataque do Urso
+    m_Localized: -{0} de Espera Entre os Ataques do Urso
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -771,7 +771,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: +{0} de Tamanho do Urso
+    m_Localized: "+{0} de Tamanho e \xC1rea de Ataque do Urso"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -843,9 +843,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: "Voc\xEA arremessa a espada nos inimigos: ela nunca erra, ricocheteia
-      entre eles e some depois do \xFAltimo acerto. Suas espadas flutuantes contam
-      como pets."
+    m_Localized: "Voc\xEA arremessa a espada: ela nunca erra e pode ricochetear entre
+      os inimigos. Voc\xEA come\xE7a com uma espada flutuante que luta sozinha e
+      conta como pet."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -853,8 +853,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: "Seu golpe racha o ch\xE3o: quem fica na fenda anda devagar e o
-      golpe atordoa. Voc\xEA recebe 30% menos dano e tem 50% mais HP."
+    m_Localized: "Seu golpe racha o ch\xE3o: quem fica na fenda anda devagar e quem
+      \xE9 atingido fica atordoado. +30% de redu\xE7\xE3o de dano e +50% de HP m\xE1ximo."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -1111,7 +1111,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 345924453568512
-    m_Localized: +{0} de Tamanho (corpo, golpe e Rachadura)
+    m_Localized: +{0} de Tamanho (corpo, golpe e fenda)
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176642
@@ -1167,8 +1167,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403714
-    m_Localized: "+50% de Dano da F\xFAria\n-40% de Cooldown da F\xFAria\n+30% de
-      Velocidade e Dura\xE7\xE3o da F\xFAria\n+30% de Tamanho"
+    m_Localized: "+50% de Dano durante a F\xFAria\n-40% de Cooldown da F\xFAria\n+30%
+      de Dura\xE7\xE3o da F\xFAria\n+30% de Tamanho"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403715
@@ -1754,9 +1754,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: "Arremessa uma espada girat\xF3ria teleguiada: causa 100% do dano
-      em um inimigo e ricocheteia para os pr\xF3ximos, depois some. Come\xE7a acertando
-      1 inimigo."
+    m_Localized: "Arremessa uma espada girat\xF3ria teleguiada que causa 100% do
+      dano em 1 inimigo. Cada ricochete que voc\xEA ganhar acerta mais um inimigo,
+      tamb\xE9m com 100%."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1793,8 +1793,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093256
-    m_Localized: "Por alguns segundos voc\xEA causa mais dano, anda mais r\xE1pido
-      e cada golpe de espada cura voc\xEA por inimigo atingido."
+    m_Localized: "Por alguns segundos voc\xEA causa 50% mais dano, anda 50% mais
+      r\xE1pido e cada golpe de espada cura 3% do HP m\xE1ximo por inimigo atingido
+      (at\xE9 3 inimigos)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093257
@@ -2791,8 +2792,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544320
-    m_Localized: "Suas l\xE2minas atravessam os inimigos em linha, ca\xE7am os mais
-      feridos e executam os fracos."
+    m_Localized: "Suas l\xE2minas atravessam os inimigos em linha reta, as extras
+      ca\xE7am os mais feridos, e inimigos fracos s\xE3o executados."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2809,10 +2810,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: "Crava l\xE2minas em linha reta atrav\xE9s dos inimigos. L\xE2minas
-      extras ca\xE7am os mais feridos. Inimigos fracos s\xE3o executados. Um clone
-      ninja ataca no seu lugar e depois fica 2 s atraindo e golpeando os inimigos
-      pr\xF3ximos."
+    m_Localized: "Crava l\xE2minas em linha atrav\xE9s dos inimigos e executa os
+      comuns que ficam abaixo de 15% de HP. L\xE2minas extras ca\xE7am os mais feridos,
+      com metade do dano. Um clone ninja ataca por voc\xEA e fica 2s atraindo e golpeando
+      quem est\xE1 perto."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -2829,8 +2830,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: "Fica invis\xEDvel e ataca sem cooldown. Todo golpe \xE9 cr\xEDtico.
-      Bosses e mini bosses ainda te enxergam."
+    m_Localized: "Fica invis\xEDvel e usa o ataque prim\xE1rio sem cooldown, com
+      o dano da Ultimate. Suas l\xE2minas sempre d\xE3o cr\xEDtico em inimigos comuns
+      e os executam abaixo de 30% de HP. Bosses e mini bosses ainda te enxergam."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544329
@@ -2839,8 +2841,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544330
     m_Localized: "Lan\xE7a l\xE2minas ao seu redor. Onde cada uma para, uma sombra
-      atrai a horda. Um clone ninja ataca no seu lugar e depois fica 2 s atraindo
-      e golpeando os inimigos pr\xF3ximos."
+      atrai a horda e depois estoura. Um clone ninja ataca no seu lugar e depois
+      fica 2s atraindo e golpeando os inimigos pr\xF3ximos."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544331
@@ -2856,8 +2858,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: "Fica invis\xEDvel e ataca sem cooldown. Suas sombras golpeiam os
-      inimigos por perto. Bosses e mini bosses ainda te enxergam."
+    m_Localized: "Fica invis\xEDvel e usa o ataque prim\xE1rio sem cooldown, com
+      o dano da Ultimate. Suas sombras golpeiam quem encostar nelas. Bosses e mini
+      bosses ainda te enxergam."
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689089
@@ -2953,7 +2956,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "Executa monstros com at\xE9 +{0} a mais de HP"
+    m_Localized: "+{0} no limite de HP para executar (come\xE7a em 15%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689103
@@ -2985,7 +2988,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689112
-    m_Localized: "+{0}s de dura\xE7\xE3o da Sombra"
+    m_Localized: "+{0}s de dura\xE7\xE3o das sombras deixadas pelas l\xE2minas"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689101
@@ -3009,7 +3012,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883393
-    m_Localized: Sombras congelam por um instante os monstros que as tocam
+    m_Localized: "Sombras deixadas pelas l\xE2minas congelam por 0,5s quem encostar
+      nelas"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689109
@@ -3054,7 +3058,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1913054189883413
     m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nQuando
-      uma Sombra some, ela golpeia o monstro mais perto"
+      a sombra de uma l\xE2mina some, ela golpeia o inimigo mais pr\xF3ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883414
@@ -3101,8 +3105,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014920
-    m_Localized: "Come\xE7a com um Elemental de Sangue. Sugar um inimigo cria outro,
-      e a Ultimate invoca um bando inteiro."
+    m_Localized: "Come\xE7a com um Elemental de Sangue. Sugar um inimigo e usar a
+      Ultimate invocam Elementais de Sangue tempor\xE1rios."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014913
@@ -3111,7 +3115,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014914
     m_Localized: "Dispara proj\xE9teis de sangue que fazem os inimigos sangrar. Cada
-      disparo custa um pouco do seu HP \u2014 nunca abaixo de 10%."
+      ataque custa 5% do seu HP m\xE1ximo. Voc\xEA n\xE3o ataca se isso te deixar
+      abaixo de 10%."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3119,8 +3124,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014916
-    m_Localized: "Suga todos os inimigos na tela. Cura pouco de cada um e muito dos
-      que est\xE3o sangrando."
+    m_Localized: "Causa dano em todos os inimigos na tela e suga o sangue deles.
+      Cura pouco de cada um e muito dos que est\xE3o sangrando."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014917
@@ -3145,8 +3150,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014924
-    m_Localized: "Suga o inimigo mais perto, cura bastante e cria um Elemental de
-      Sangue tempor\xE1rio no lugar dele."
+    m_Localized: "Causa dano e suga o inimigo mais pr\xF3ximo, cura bastante e invoca
+      um Elemental de Sangue tempor\xE1rio ao lado dele por 20s."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014925
@@ -3155,7 +3160,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014926
     m_Localized: "Salta e solta um anel de sangue que cresce em 3 est\xE1gios, e
-      invoca Elementais de Sangue tempor\xE1rios ao seu redor."
+      invoca 5 Elementais de Sangue tempor\xE1rios ao seu redor por 10s."
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913748
@@ -3235,7 +3240,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} de custo de HP por disparo
+    m_Localized: -{0} de custo de HP por ataque
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3275,7 +3280,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913745
-    m_Localized: +{0} de Tamanho do Elemental
+    m_Localized: "+{0} de Tamanho e \xC1rea de Ataque do Elemental"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913740
@@ -3291,7 +3296,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913743
-    m_Localized: -{0} de Cooldown de Ataque do Elemental
+    m_Localized: -{0} de Espera Entre os Ataques do Elemental
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913758
@@ -3331,7 +3336,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719424
-    m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nDisparos
+    m_Localized: "+50% de dano do Prim\xE1rio\n-40% de cooldown do Prim\xE1rio\nAtaques
       n\xE3o custam HP quando voc\xEA est\xE1 abaixo de 50%"
     m_Metadata:
       m_Items: []
@@ -3341,7 +3346,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719426
     m_Localized: "+50% de dano da Sobreviv\xEAncia\n-40% de cooldown da Sobreviv\xEAncia\nSugar
-      um inimigo sangrando espalha o sangramento para os vizinhos"
+      um inimigo sangrando faz at\xE9 3 inimigos perto dele sangrarem"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3349,12 +3354,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719428
-    m_Localized: '+50% de dano da Ultimate
-
-      -40% de custo de energia da Ultimate
-
-      O
-      anel te cura 1% por inimigo sangrando que acerta'
+    m_Localized: "+50% de dano da Ultimate\n-40% de custo de energia da Ultimate\nO
+      anel cura 1% do seu HP m\xE1ximo por inimigo atingido que j\xE1 estava sangrando"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3381,7 +3382,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719434
     m_Localized: "+50% de dano da Ultimate\n-40% de custo de energia da Ultimate\nElementais
-      tempor\xE1rios explodem em sangue quando somem"
+      tempor\xE1rios explodem quando somem, com o dano de um ataque deles"
     m_Metadata:
       m_Items: []
   - m_Id: 2000673313689600
@@ -3397,7 +3398,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2017034542813184
-    m_Localized: +{0} Anel de Espinhos
+    m_Localized: +{0} Anel de Sangue, em outro grupo de inimigos
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
@@ -3405,7 +3406,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269632
-    m_Localized: "+{0} de Lentid\xE3o da Rachadura"
+    m_Localized: "+{0} de Lentid\xE3o da Fenda"
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269635
@@ -3413,7 +3414,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269636
-    m_Localized: -{0} de Dano Recebido
+    m_Localized: "+{0} de Redu\xE7\xE3o de Dano"
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269633
@@ -3421,7 +3422,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269634
-    m_Localized: +{0} de Dano das Espadas
+    m_Localized: +{0} de Dano das Espadas Flutuantes
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128709
@@ -3629,7 +3630,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
-    m_Localized: +{0} Ricochete da Espada
+    m_Localized: +{0} Ricochete da Espada (arremesso e Ultimate)
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028225
@@ -3658,8 +3659,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825218
-    m_Localized: "+50% de Dano da F\xFAria\n-40% de Cooldown da F\xFAria\n+30% de
-      Velocidade e Dura\xE7\xE3o da F\xFAria\n+1 Ricochete da Espada"
+    m_Localized: "+50% de Dano durante a F\xFAria\n-40% de Cooldown da F\xFAria\n+30%
+      de Dura\xE7\xE3o da F\xFAria\n+1 Ricochete da Espada"
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825219

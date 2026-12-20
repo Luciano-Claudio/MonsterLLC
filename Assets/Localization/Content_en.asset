@@ -635,7 +635,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193283
-    m_Localized: -{0} Swing Cooldown
+    m_Localized: -{0} Primary Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
@@ -643,7 +643,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193285
-    m_Localized: +{0} Fury Speed & Duration
+    m_Localized: +{0} Fury Duration
     m_Metadata:
       m_Items: []
   - m_Id: 980193286
@@ -667,7 +667,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581889
-    m_Localized: +{0} Thunder Blade Size
+    m_Localized: +{0} Ultimate Projectile Size
     m_Metadata:
       m_Items: []
   - m_Id: 988581890
@@ -683,7 +683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581893
-    m_Localized: +{0} Thunder Blade
+    m_Localized: +{0} Ultimate Projectile
     m_Metadata:
       m_Items: []
   - m_Id: 988581894
@@ -731,7 +731,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970497
-    m_Localized: -{0} Phoenix Attack Cooldown
+    m_Localized: -{0} Wait Between Phoenix Attacks
     m_Metadata:
       m_Items: []
   - m_Id: 996970498
@@ -739,7 +739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970499
-    m_Localized: +{0} Phoenix Size
+    m_Localized: +{0} Phoenix Size and Attack Area
     m_Metadata:
       m_Items: []
   - m_Id: 996970500
@@ -819,7 +819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} Bear Attack Cooldown
+    m_Localized: -{0} Wait Between Bear Attacks
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: +{0} Bear Size
+    m_Localized: +{0} Bear Size and Attack Area
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -899,9 +899,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: 'You throw your sword at the enemies: it never misses, ricochets
-      between them and vanishes after the last hit. Your floating swords count as
-      pets.'
+    m_Localized: 'You throw your sword: it never misses and can ricochet between
+      enemies. You start with a floating sword that fights on its own and counts
+      as a pet.'
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -909,8 +909,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: 'Your swing splits the ground: enemies in the crack are slowed and
-      the hit stuns them. You take 30% less damage and have 50% more HP.'
+    m_Localized: Your swing splits the ground, slowing enemies in the crack and stunning
+      enemies hit. +30% damage reduction and +50% max HP.
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -1220,12 +1220,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403714
-    m_Localized: '+50% Fury damage
+    m_Localized: '+50% damage during Fury
 
       -40% Fury cooldown
 
-      +30% Fury speed
-      & duration
+      +30% Fury
+      duration
 
       +30% Size'
     m_Metadata:
@@ -1861,8 +1861,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: 'Throws a spinning homing sword: it deals 100% damage to an enemy
-      and ricochets to the next ones, then vanishes. Starts hitting 1 enemy.'
+    m_Localized: Throws a spinning homing sword that deals 100% damage to 1 enemy.
+      Each ricochet you gain hits one more enemy, also for 100%.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1898,8 +1898,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093256
-    m_Localized: For a few seconds you deal more damage and move faster, and every
-      sword hit heals you for each enemy it strikes.
+    m_Localized: For a few seconds you deal 50% more damage, move 50% faster, and
+      each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093257
@@ -2922,8 +2922,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544320
-    m_Localized: Your blades thrust straight through enemies, hunt the most wounded
-      and execute the weak.
+    m_Localized: Your blades thrust straight through enemies, extra blades hunt the
+      most wounded, and weak enemies are executed.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -2931,9 +2931,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: Thrusts blades straight through enemies. Extra blades hunt the most
-      wounded. Weak enemies are executed. A ninja clone attacks in your place, then
-      stays for 2 s luring nearby enemies and striking them.
+    m_Localized: Thrusts blades through enemies in a line and executes common ones
+      left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja
+      clone attacks for you, then stays 2s luring and striking nearby enemies.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -2950,8 +2950,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: Turns invisible and attacks without cooldown. Every hit is critical.
-      Bosses and mini bosses still see you.
+    m_Localized: Turns invisible and uses the primary attack without cooldown, with
+      your Ultimate damage. Your blades always crit common enemies and execute them
+      below 30% HP. Bosses and mini bosses still see you.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2969,8 +2970,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544330
     m_Localized: Throws blades around you. Where each one stops, a shadow lures the
-      horde. A ninja clone attacks in your place, then stays for 2 s luring nearby
-      enemies and striking them.
+      horde and then bursts. A ninja clone attacks in your place, then stays for
+      2s luring nearby enemies and striking them.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544331
@@ -2986,8 +2987,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: Turns invisible and attacks without cooldown. Your shadows strike
-      nearby enemies. Bosses and mini bosses still see you.
+    m_Localized: Turns invisible and uses the primary attack without cooldown, with
+      your Ultimate damage. Your shadows strike enemies that touch them. Bosses and
+      mini bosses still see you.
     m_Metadata:
       m_Items: []
   - m_Id: 1913054156328960
@@ -3035,7 +3037,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: Executes monsters under +{0} more HP
+    m_Localized: +{0} to the HP limit for executions (starts at 15%)
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3091,7 +3093,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689112
-    m_Localized: +{0}s Shadow duration
+    m_Localized: +{0}s duration for the shadows left by your blades
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883392
@@ -3099,7 +3101,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883393
-    m_Localized: Shadows briefly freeze monsters that touch them
+    m_Localized: Shadows left by your blades freeze enemies that touch them for 0.5s
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883394
@@ -3196,7 +3198,7 @@ MonoBehaviour:
       -40% Primary cooldown
 
       When a
-      Shadow fades, it strikes the nearest monster'
+      blade''s shadow fades, it strikes the nearest enemy'
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883414
@@ -3244,8 +3246,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014914
-    m_Localized: "Fires blood bolts that make enemies bleed. Each shot costs a little
-      of your HP \u2014 never below 10%."
+    m_Localized: Fires blood bolts that make enemies bleed. Each attack costs 5%
+      of your max HP. You can't attack if it would leave you below 10%.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3253,8 +3255,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014916
-    m_Localized: Drains every enemy on screen. Heals a little from each, and a lot
-      from the bleeding ones.
+    m_Localized: Damages every enemy on screen and drains their blood. Heals a little
+      from each, and a lot from the bleeding ones.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014917
@@ -3271,8 +3273,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014920
-    m_Localized: Start with a Blood Elemental. Draining an enemy creates another,
-      and your Ultimate summons a whole pack.
+    m_Localized: Start with a Blood Elemental. Draining an enemy and using your Ultimate
+      summon temporary Blood Elementals.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014921
@@ -3288,8 +3290,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014924
-    m_Localized: Drains the nearest enemy, heals a lot and creates a temporary Blood
-      Elemental where it stood.
+    m_Localized: Damages and drains the nearest enemy, heals a lot and summons a
+      temporary Blood Elemental next to it for 20s.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014925
@@ -3298,7 +3300,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014926
     m_Localized: Leaps and slams a ring of blood that grows in 3 stages, and summons
-      temporary Blood Elementals around you.
+      5 temporary Blood Elementals around you for 10s.
     m_Metadata:
       m_Items: []
   - m_Id: 1999364162359296
@@ -3310,8 +3312,8 @@ MonoBehaviour:
 
       -40% Primary cooldown
 
-      Shots cost
-      no HP while you are below 50%'
+      Attacks
+      cost no HP while you are below 50%'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3324,7 +3326,7 @@ MonoBehaviour:
       -40% Survival cooldown
 
       Draining
-      a bleeding enemy spreads the bleeding to its neighbors'
+      a bleeding enemy makes up to 3 enemies near it bleed'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3337,7 +3339,7 @@ MonoBehaviour:
       -40% Ultimate energy cost
 
       The
-      ring heals you 1% for each bleeding enemy it hits'
+      ring heals 1% of your max HP for each enemy hit that was already bleeding'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3376,7 +3378,7 @@ MonoBehaviour:
       -40% Ultimate energy cost
 
       Temporary
-      Elementals explode in blood when they fade'
+      Elementals explode when they fade, dealing the damage of one of their attacks'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3424,7 +3426,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} HP cost per shot
+    m_Localized: -{0} HP cost per attack
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913740
@@ -3440,7 +3442,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913743
-    m_Localized: -{0} Elemental Attack Cooldown
+    m_Localized: -{0} Wait Between Elemental Attacks
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913744
@@ -3448,7 +3450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913745
-    m_Localized: +{0} Elemental Size
+    m_Localized: +{0} Elemental Size and Attack Area
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913746
@@ -3560,7 +3562,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2017034542813184
-    m_Localized: +{0} Spike Ring
+    m_Localized: +{0} Blood Ring, on another group of enemies
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
@@ -3576,7 +3578,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269634
-    m_Localized: +{0} Sword Damage
+    m_Localized: +{0} Floating Sword Damage
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269635
@@ -3584,7 +3586,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269636
-    m_Localized: -{0} Damage Taken
+    m_Localized: +{0} Damage Reduction
     m_Metadata:
       m_Items: []
   - m_Id: 2354984270991360
@@ -3792,7 +3794,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
-    m_Localized: +{0} Sword Ricochet
+    m_Localized: +{0} Sword Ricochet (throw and Ultimate)
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028225
@@ -3820,12 +3822,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825218
-    m_Localized: '+50% Fury damage
+    m_Localized: '+50% damage during Fury
 
       -40% Fury cooldown
 
-      +30% Fury speed
-      & duration
+      +30% Fury
+      duration
 
       +1 Sword Ricochet'
     m_Metadata:

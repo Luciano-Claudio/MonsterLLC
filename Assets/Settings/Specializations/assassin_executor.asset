@@ -16,8 +16,8 @@ MonoBehaviour:
   heroId: Assassin
   slot: 0
   displayName: Executor
-  description: Your blades thrust straight through enemies, hunt the most wounded
-    and execute the weak.
+  description: Your blades thrust straight through enemies, extra blades hunt the
+    most wounded, and weak enemies are executed.
   icon: {fileID: -7008412969330441016, guid: 4212842609b5f9c499264f4ddc238fe2, type: 3}
   tags: 2
   skillNames:
@@ -25,9 +25,10 @@ MonoBehaviour:
   - Backstab
   - Shadow Form
   skillDescriptions:
-  - Thrusts blades straight through enemies. Extra blades hunt the most wounded.
-    Weak enemies are executed. A ninja clone attacks in your place, then stays for
-    2 s luring nearby enemies and striking them.
+  - Thrusts blades through enemies in a line and executes common ones left below
+    15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks
+    for you, then stays 2s luring and striking nearby enemies.
   - Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.
-  - Turns invisible and attacks without cooldown. Every hit is critical. Bosses and
-    mini bosses still see you.
+  - Turns invisible and uses the primary attack without cooldown, with your Ultimate
+    damage. Your blades always crit common enemies and execute them below 30% HP.
+    Bosses and mini bosses still see you.

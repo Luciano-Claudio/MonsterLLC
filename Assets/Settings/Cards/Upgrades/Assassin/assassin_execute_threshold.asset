@@ -15,7 +15,7 @@ MonoBehaviour:
   id: assassin_execute_threshold
   kind: 1
   title: Mercy Kill
-  description: Executes monsters under +{0} more HP
+  description: +{0} to the HP limit for executions (starts at 15%)
   icon: {fileID: -7008412969330441016, guid: 4212842609b5f9c499264f4ddc238fe2, type: 3}
   ability: 1
   stat: 102

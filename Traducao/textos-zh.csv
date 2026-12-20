@@ -555,19 +555,19 @@ Content;card.stat_warriors_feast.desc;Killing a boss heals 25% of your max HP an
 Content;card.barbarian_primary_area.title;Wide Crack;广域裂痕;
 Content;card.barbarian_primary_area.desc;+{0} Ground Crack Area;地裂范围 +{0};
 Content;card.barbarian_primary_cooldown.title;Relentless Swings;连环挥砍;
-Content;card.barbarian_primary_cooldown.desc;-{0} Swing Cooldown;挥砍冷却 -{0};
+Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;挥砍冷却 -{0};
 Content;card.barbarian_shift_anim_speed.title;Swift Fury;迅捷狂怒;
-Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Speed & Duration;狂怒的速度和持续时间 +{0};
+Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;狂怒的速度和持续时间 +{0};
 Content;card.barbarian_shift_cooldown.title;Second Wind;重整旗鼓;
 Content;card.barbarian_shift_cooldown.desc;-{0} Fury Cooldown;狂怒冷却 -{0};
 Content;card.barbarian_ultimate_anim_speed.title;Swift Thunder;迅雷;
 Content;card.barbarian_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.barbarian_ultimate_area.title;Giant Blades;巨型剑刃;
-Content;card.barbarian_ultimate_area.desc;+{0} Thunder Blade Size;雷霆之剑大小 +{0};
+Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;雷霆之剑大小 +{0};
 Content;card.barbarian_ultimate_cooldown.title;Pent-up Rage;积怒;
 Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;雷霆风暴;
-Content;card.barbarian_ultimate_projectiles.desc;+{0} Thunder Blade;雷霆之剑 +{0};
+Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;雷霆之剑 +{0};
 Content;card.any_magnet.title;Magnetic Pull;磁力牵引;
 Content;card.any_magnet.desc;+{0} Magnet Range;经验磁铁范围 +{0};
 Content;card.any_move_speed.title;Long Strides;大步流星;
@@ -579,9 +579,9 @@ Content;card.general_max_health.desc;+{0} Max HP;生命上限 +{0};
 Content;card.mage_pet_attack_speed.title;Phoenix Fury;凤凰之怒;
 Content;card.mage_pet_attack_speed.desc;+{0} Phoenix Attack Speed;凤凰攻速 +{0};
 Content;card.mage_pet_cooldown.title;Phoenix Haste;疾羽;
-Content;card.mage_pet_cooldown.desc;-{0} Phoenix Attack Cooldown;凤凰攻击冷却 -{0};
+Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;凤凰攻击冷却 -{0};
 Content;card.mage_pet_size.title;Greater Phoenix;巨型凤凰;
-Content;card.mage_pet_size.desc;+{0} Phoenix Size;凤凰体型 +{0};
+Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;凤凰体型 +{0};
 Content;card.mage_primary_area.title;Wildfire;野火;
 Content;card.mage_primary_area.desc;+{0} Flame Size;火焰大小 +{0};
 Content;card.mage_primary_cooldown.title;Rekindle;重燃;
@@ -601,9 +601,9 @@ Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量�
 Content;card.ranger_pet_attack_speed.title;Bear Fury;熊之狂怒;
 Content;card.ranger_pet_attack_speed.desc;+{0} Bear Attack Speed;熊的攻速 +{0};
 Content;card.ranger_pet_cooldown.title;Pack Instinct;兽群本能;
-Content;card.ranger_pet_cooldown.desc;-{0} Bear Attack Cooldown;熊的攻击冷却 -{0};
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear Attacks;熊的攻击冷却 -{0};
 Content;card.ranger_pet_size.title;Dire Bear;恐怖巨熊;
-Content;card.ranger_pet_size.desc;+{0} Bear Size;熊的体型 +{0};
+Content;card.ranger_pet_size.desc;+{0} Bear Size and Attack Area;熊的体型 +{0};
 Content;card.ranger_primary_area.title;Heavy Arrows;重箭;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;箭矢大小 +{0};
 Content;card.ranger_primary_cooldown.title;Quick Draw;快速拉弓;
@@ -621,9 +621,9 @@ Content;card.ranger_ultimate_area.desc;+{0} Knife Size;飞刀大小 +{0};
 Content;card.ranger_ultimate_cooldown.title;Hunter's Patience;猎人耐心;
 Content;card.ranger_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;spec.barbarian_bloodlust.name;Awakened Blades;觉醒之剑;
-Content;spec.barbarian_bloodlust.desc;"You throw your sword at the enemies: it never misses, ricochets between them and vanishes after the last hit. Your floating swords count as pets.";你将剑掷向敌人：剑从不落空，在敌人之间弹射，最后一击后消失。漂浮在你身边的剑算作宠物。;
+Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;你将剑掷向敌人：剑从不落空，在敌人之间弹射，最后一击后消失。漂浮在你身边的剑算作宠物。;
 Content;spec.barbarian_earthquake.name;Earthquake;地震;
-Content;spec.barbarian_earthquake.desc;Your swing splits the ground: enemies in the crack are slowed and the hit stuns them. You take 30% less damage and have 50% more HP.;挥砍会劈裂大地：裂缝中的敌人被减速，被砍中的敌人会眩晕。受到的伤害 -30%，生命上限 +50%。;
+Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";挥砍会劈裂大地：裂缝中的敌人被减速，被砍中的敌人会眩晕。受到的伤害 -30%，生命上限 +50%。;
 Content;spec.mage_immolation.name;Immolation;烈焰焚身;
 Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers orbiting you.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下环绕你的余烬。;
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;凤凰契约;
@@ -699,9 +699,9 @@ Content;card.badlands_barbarian_primary.desc;"+50% Swing damage
 挥砍冷却 -40%
 体型 +30%";
 Content;card.badlands_barbarian_shift.title;Badlands Fury;Badlands狂怒;
-Content;card.badlands_barbarian_shift.desc;"+50% Fury damage
+Content;card.badlands_barbarian_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
-+30% Fury speed & duration
++30% Fury duration
 +30% Size";"狂怒伤害 +50%
 狂怒冷却 -40%
 狂怒的速度和持续时间 +30%
@@ -925,7 +925,7 @@ Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;翻滚冷却 -{0};
 Content;shop.perm_rogue_explosives.title;Explosives;爆破物;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;爆破手：每级炸弹 +1（最多 +5）。刃舞者：每级回旋镖 +1（最多 +5）。;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;掷剑;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword: it deals 100% damage to an enemy and ricochets to the next ones, then vanishes. Starts hitting 1 enemy.";掷出一把旋转的追踪剑：对敌人造成100%伤害，并在敌人之间弹射，最后消失。初始可命中1名敌人。;
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";掷出一把旋转的追踪剑：对敌人造成100%伤害，并在敌人之间弹射，最后消失。初始可命中1名敌人。;
 Content;skill.barbarian_bloodlust.1.name;Fury;狂怒;
 Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and every sword hit heals you for each enemy it strikes.";数秒内你的伤害和移速提高，掷出的剑飞行速度翻倍，漂浮的剑攻速提高50%，剑每次攻击都会按命中的敌人数量治疗你。;
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;剑刃风暴;
@@ -933,7 +933,7 @@ Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swor
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;裂地斩;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";挥剑劈裂前方的大地。被砍中的敌人会眩晕，站在裂缝上的敌人会被减速并受到伤害。;
 Content;skill.barbarian_earthquake.1.name;Fury;狂怒;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal more damage and move faster, and every sword hit heals you for each enemy it strikes.";数秒内你的伤害和移速提高，剑每次攻击都会按命中的敌人数量治疗你。;
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";数秒内你的伤害和移速提高，剑每次攻击都会按命中的敌人数量治疗你。;
 Content;skill.barbarian_earthquake.2.name;Leap;跃击;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";跃起后猛砸地面，向四面八方射出剑刃，击退敌人。;
 Content;skill.druid_primal_fury.0.name;Claws;利爪;
@@ -1215,21 +1215,21 @@ Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);大招�
 Content;shop.perm_gunslinger_bullets.title;Bullets;子弹;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";每级子弹 +1，最多 +5（地狱火：扇形弹幕数量 +1）。;
 Content;spec.assassin_executor.name;Executor;处决者;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, hunt the most wounded and execute the weak.";你的刀刃笔直贯穿敌人，追猎伤势最重的目标，处决虚弱者。;
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";你的刀刃笔直贯穿敌人，追猎伤势最重的目标，处决虚弱者。;
 Content;skill.assassin_executor.0.name;Executioner's Thrust;处决突刺;
-Content;skill.assassin_executor.0.desc;"Thrusts blades straight through enemies. Extra blades hunt the most wounded. Weak enemies are executed. A ninja clone attacks in your place, then stays for 2 s luring nearby enemies and striking them.";刀刃笔直贯穿敌人，额外的刀刃会追猎伤势最重的目标，虚弱的敌人会被处决。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";刀刃笔直贯穿敌人，额外的刀刃会追猎伤势最重的目标，虚弱的敌人会被处决。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
 Content;skill.assassin_executor.1.name;Backstab;背刺;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;传送到瞄准的敌人身后发动攻击。击杀会重置冷却。;
 Content;skill.assassin_executor.2.name;Shadow Form;暗影形态;
-Content;skill.assassin_executor.2.desc;Turns invisible and attacks without cooldown. Every hit is critical. Bosses and mini bosses still see you.;隐身，攻击没有冷却，每次命中都是暴击。Boss和小Boss仍能看到你。;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";隐身，攻击没有冷却，每次命中都是暴击。Boss和小Boss仍能看到你。;
 Content;spec.assassin_shadow.name;Shadow;暗影;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";你的刀刃会留下引诱怪群的影子，传送会留下一个会爆炸的影子。;
 Content;skill.assassin_shadow.0.name;Shadow Circle;影之圈;
-Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde. A ninja clone attacks in your place, then stays for 2 s luring nearby enemies and striking them.";向四周掷出刀刃，每把刀刃停下的位置都会出现一个引诱怪群的影子。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";向四周掷出刀刃，每把刀刃停下的位置都会出现一个引诱怪群的影子。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
 Content;skill.assassin_shadow.1.name;Exploding Shadow;爆裂影子;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;传送，并在原地留下一个会爆炸的影子。;
 Content;skill.assassin_shadow.2.name;Shadow Form;暗影形态;
-Content;skill.assassin_shadow.2.desc;Turns invisible and attacks without cooldown. Your shadows strike nearby enemies. Bosses and mini bosses still see you.;隐身，攻击没有冷却。你的影子会打击附近的敌人。Boss和小Boss仍能看到你。;
+Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";隐身，攻击没有冷却。你的影子会打击附近的敌人。Boss和小Boss仍能看到你。;
 Content;card.assassin_backstab_damage.title;Twist the Knife;刀口绞动;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;背刺伤害 +{0};
 Content;card.assassin_blades.title;Extra Blade;额外刀刃;
@@ -1241,7 +1241,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;暴击率 +{0};
 Content;card.assassin_elite_damage.title;Giant Slayer;巨人杀手;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;对Boss和小Boss的伤害 +{0};
 Content;card.assassin_execute_threshold.title;Mercy Kill;仁慈一击;
-Content;card.assassin_execute_threshold.desc;Executes monsters under +{0} more HP;处决怪物的生命阈值 +{0};
+Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);处决怪物的生命阈值 +{0};
 Content;card.assassin_explosion_area.title;Wide Blast;广域爆裂;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;爆裂影子范围 +{0};
 Content;card.assassin_explosion_damage.title;Volatile Shade;躁动暗影;
@@ -1255,9 +1255,9 @@ Content;card.assassin_range.desc;+{0} Blade Range;刀刃射程 +{0};
 Content;card.assassin_shadow_count.title;Twin Shades;双生之影;
 Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;每把刀刃留下的影子 +{0};
 Content;card.assassin_shadow_duration.title;Lingering Shade;徘徊之影;
-Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;影子持续时间 +{0}秒;
+Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;影子持续时间 +{0}秒;
 Content;card.assassin_shadow_slow.title;Cold Shade;寒影;
-Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;影子会短暂冰冻碰到它的怪物;
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;影子会短暂冰冻碰到它的怪物;
 Content;card.assassin_shift_cooldown.title;Quick Step;快步;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.assassin_teleport_range.title;Far Step;远步;
@@ -1289,7 +1289,7 @@ Each execution in Shadow Form adds +1s to it";"大招伤害 +50%
 Content;card.badlands_assassin_shadow_primary.title;Badlands Phantom;Badlands幻影;
 Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
 -40% Primary cooldown
-When a Shadow fades, it strikes the nearest monster";"普攻伤害 +50%
+When a blade's shadow fades, it strikes the nearest enemy";"普攻伤害 +50%
 普攻冷却 -40%
 影子消失时会打击最近的怪物";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Badlands诱饵;
@@ -1307,35 +1307,35 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;血祭;
 Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;每次射击都消耗你自己的鲜血，并使敌人流血。汲取全屏敌人的生命来治疗自己，汲取流血敌人时回复的生命更多。;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;鲜血代价;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each shot costs a little of your HP — never below 10%.;发射使敌人流血的血箭。每次射击消耗少量生命，但不会因此使生命低于10%。;
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;发射使敌人流血的血箭。每次射击消耗少量生命，但不会因此使生命低于10%。;
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;群体汲取;
-Content;skill.bloodmage_sacrifice.1.desc;"Drains every enemy on screen. Heals a little from each, and a lot from the bleeding ones.";汲取屏幕上所有敌人的生命。每名敌人都能让你回复少量生命，流血的敌人则能让你回复更多。;
+Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";汲取屏幕上所有敌人的生命。每名敌人都能让你回复少量生命，流血的敌人则能让你回复更多。;
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;血环;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;跃起后砸出血环，分3段扩大。被命中的敌人都会流血。;
 Content;spec.bloodmage_summoner.name;Summoner;召唤师;
-Content;spec.bloodmage_summoner.desc;"Start with a Blood Elemental. Draining an enemy creates another, and your Ultimate summons a whole pack.";开局自带一只血元素。汲取敌人的生命会再召唤一只血元素，大招则会召唤一整群。;
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;开局自带一只血元素。汲取敌人的生命会再召唤一只血元素，大招则会召唤一整群。;
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;血箭;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;扇形发射血箭。;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;汲取与召唤;
-Content;skill.bloodmage_summoner.1.desc;"Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental where it stood.";汲取最近敌人的生命，回复大量生命，并在它所在的位置召唤一只临时血元素。;
+Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";汲取最近敌人的生命，回复大量生命，并在它所在的位置召唤一只临时血元素。;
 Content;skill.bloodmage_summoner.2.name;Blood Ring;血环;
-Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons temporary Blood Elementals around you.";跃起后砸出血环，分3段扩大，并在你周围召唤临时血元素。;
+Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";跃起后砸出血环，分3段扩大，并在你周围召唤临时血元素。;
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Badlands殉道;
 Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
 -40% Primary cooldown
-Shots cost no HP while you are below 50%";"普攻伤害 +50%
+Attacks cost no HP while you are below 50%";"普攻伤害 +50%
 普攻冷却 -40%
 生命低于50%时，射击不消耗生命";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Badlands大出血;
 Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
 -40% Survival cooldown
-Draining a bleeding enemy spreads the bleeding to its neighbors";"生存技能伤害 +50%
+Draining a bleeding enemy makes up to 3 enemies near it bleed";"生存技能伤害 +50%
 生存技能冷却 -40%
 汲取流血敌人的生命时，流血效果会扩散到它附近的敌人";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Badlands血浴;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-The ring heals you 1% for each bleeding enemy it hits";"大招伤害 +50%
+The ring heals 1% of your max HP for each enemy hit that was already bleeding";"大招伤害 +50%
 大招能量消耗 -40%
 血环每命中一名流血的敌人，为你回复1%生命";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Badlands收割;
@@ -1353,7 +1353,7 @@ Your Survival skill summons 2 Elementals";"生存技能伤害 +50%
 Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Badlands血爆;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-Temporary Elementals explode in blood when they fade";"大招伤害 +50%
+Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"大招伤害 +50%
 大招能量消耗 -40%
 临时血元素消失时会爆成一片血花";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;撕裂伤口;
@@ -1367,13 +1367,13 @@ Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;生存技能伤害
 Content;card.bloodmage_drain_heal.title;Blood Feast;鲜血盛宴;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;生存技能汲取流血敌人时的治疗量 +{0};
 Content;card.bloodmage_health_cost.title;Cheap Blood;廉价鲜血;
-Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;每次射击的生命消耗 -{0};
+Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;每次射击的生命消耗 -{0};
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;元素之怒;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;血元素攻速 +{0};
 Content;card.bloodmage_pet_cooldown.title;Elemental Haste;元素疾行;
-Content;card.bloodmage_pet_cooldown.desc;-{0} Elemental Attack Cooldown;血元素攻击冷却 -{0};
+Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;血元素攻击冷却 -{0};
 Content;card.bloodmage_pet_size.title;Greater Elemental;巨型元素;
-Content;card.bloodmage_pet_size.desc;+{0} Elemental Size;血元素体型 +{0};
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;血元素体型 +{0};
 Content;card.bloodmage_primary_damage.title;Thick Blood;浓稠之血;
 Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.bloodmage_projectiles.title;Blood Volley;血箭齐射;
@@ -1401,13 +1401,13 @@ Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;大招伤害 +{0};
 Content;shop.perm_bloodmage_projectiles.title;Blood;鲜血;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;每级使攻击多发射1支血箭。;
 Content;card.bloodmage_ult_rings.title;More Spikes;更多尖刺;
-Content;card.bloodmage_ult_rings.desc;+{0} Spike Ring;尖刺环 +{0};
+Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";尖刺环 +{0};
 Content;card.barbarian_crack_slow.title;Heavy Crack;沉重裂痕;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;地裂减速 +{0};
 Content;card.barbarian_sharp_blades.title;Sharp Blades;利剑;
-Content;card.barbarian_sharp_blades.desc;+{0} Sword Damage;剑的伤害 +{0};
+Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;剑的伤害 +{0};
 Content;card.barbarian_stone_skin.title;Stone Skin;石肤;
-Content;card.barbarian_stone_skin.desc;-{0} Damage Taken;受到的伤害 -{0};
+Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;受到的伤害 -{0};
 Content;card.ranger_bigger_pack.title;Bigger Pack;壮大狼群;
 Content;card.ranger_bigger_pack.desc;+{0} Wolves;狼 +{0};
 Content;card.ranger_hemorrhage.title;Hemorrhage;大出血;
@@ -1459,7 +1459,7 @@ Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;天降神锤�
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;弹射之盾;
 Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;盾牌弹射 +{0};
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;弹射之剑;
-Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet;剑的弹射 +{0};
+Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);剑的弹射 +{0};
 Content;card.any_pet_count.title;More Pets;更多宠物;
 Content;card.any_pet_count.desc;+{0} Pet;宠物 +{0}（最多4只）;
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Badlands掷剑;
@@ -1469,9 +1469,9 @@ Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 掷剑冷却 -40%
 剑的弹射 +1";
 Content;card.badlands_barbarian_blades_shift.title;Badlands Fury;Badlands狂怒;
-Content;card.badlands_barbarian_blades_shift.desc;"+50% Fury damage
+Content;card.badlands_barbarian_blades_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
-+30% Fury speed & duration
++30% Fury duration
 +1 Sword Ricochet";"狂怒伤害 +50%
 狂怒冷却 -40%
 狂怒的速度和持续时间 +30%

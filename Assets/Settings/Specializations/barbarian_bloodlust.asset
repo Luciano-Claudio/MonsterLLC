@@ -16,8 +16,8 @@ MonoBehaviour:
   heroId: Barbarian
   slot: 1
   displayName: Awakened Blades
-  description: 'You throw your sword at the enemies: it never misses, ricochets between
-    them and vanishes after the last hit. Your floating swords count as pets.'
+  description: 'You throw your sword: it never misses and can ricochet between enemies.
+    You start with a floating sword that fights on its own and counts as a pet.'
   icon: {fileID: -413098280, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 2058
   skillNames:
@@ -25,8 +25,8 @@ MonoBehaviour:
   - Fury
   - Sword Storm
   skillDescriptions:
-  - 'Throws a spinning homing sword: it deals 100% damage to an enemy and ricochets
-    to the next ones, then vanishes. Starts hitting 1 enemy.'
+  - Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet
+    you gain hits one more enemy, also for 100%.
   - For a few seconds you deal more damage and move faster, your thrown swords fly
     twice as fast, your floating swords attack 50% faster, and every sword hit heals
     you for each enemy it strikes.

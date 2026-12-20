@@ -16,8 +16,8 @@ MonoBehaviour:
   heroId: Barbarian
   slot: 0
   displayName: Earthquake
-  description: 'Your swing splits the ground: enemies in the crack are slowed and
-    the hit stuns them. You take 30% less damage and have 50% more HP.'
+  description: Your swing splits the ground, slowing enemies in the crack and stunning
+    enemies hit. +30% damage reduction and +50% max HP.
   icon: {fileID: 361284890, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   tags: 2960
   skillNames:
@@ -27,7 +27,7 @@ MonoBehaviour:
   skillDescriptions:
   - Swings the sword and splits the ground in front of you; enemies hit are stunned,
     and the crack slows and damages anyone standing on it.
-  - For a few seconds you deal more damage and move faster, and every sword hit heals
-    you for each enemy it strikes.
+  - For a few seconds you deal 50% more damage, move 50% faster, and each sword swing
+    heals 3% of your max HP per enemy hit (up to 3 enemies).
   - Leaps and slams the ground, throwing blades in every direction that knock enemies
     back.

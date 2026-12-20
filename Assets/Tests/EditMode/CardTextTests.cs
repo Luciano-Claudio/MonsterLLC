@@ -43,6 +43,9 @@ public class CardTextTests
     [Test] public void Druid_spores_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FungusTargets, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FungusTargets, 1f), 3, Frost, Cinder)); }
     [TestCase(CardStat.ShurikenTargets, 1f)] [TestCase(CardStat.GiantBombShards, 2f)] [TestCase(CardStat.RollBombPairs, 1f)]
     public void Rogue_counts_are_plain(CardStat st, float v) { Assert.AreEqual($"{v:0}", CardText.NextLevelValue(Card(st, v), 0, Frost, Cinder)); Assert.AreEqual($"{v * 3:0}", CardText.CurrentValue(Card(st, v), 3, Frost, Cinder)); }
+    // 2026-12-20: segundos e contagens do Assassin e do Gunslinger apareciam como "+200%s" e "+100% inimigo".
+    [TestCase(CardStat.UltimateDuration, 2f)] [TestCase(CardStat.ShadowDuration, 1f)] [TestCase(CardStat.ShadowCount, 1f)] [TestCase(CardStat.Pierce, 1f)] [TestCase(CardStat.PatchDuration, 1f)]
+    public void Assassin_and_gunslinger_seconds_and_counts_are_plain(CardStat st, float v) { Assert.AreEqual($"{v:0}", CardText.NextLevelValue(Card(st, v), 0, Frost, Cinder)); Assert.AreEqual($"{v * 2:0}", CardText.CurrentValue(Card(st, v), 2, Frost, Cinder)); }
     [Test] public void Cleric_fire_jumps_are_plain() { Assert.AreEqual("1", CardText.NextLevelValue(Card(CardStat.FireJumps, 1f), 0, Frost, Cinder)); Assert.AreEqual("3", CardText.CurrentValue(Card(CardStat.FireJumps, 1f), 3, Frost, Cinder)); }
     [Test] public void Druid_thick_hide_is_percent() => Assert.AreEqual("30%", CardText.CurrentValue(Card(CardStat.ThickHide, 0.1f), 3, Frost, Cinder));
     [Test] public void Flame_duration_total() => Assert.AreEqual("2", CardText.CurrentValue(Card(CardStat.FlameDuration, 1f), 2, Frost, Cinder));

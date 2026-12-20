@@ -25,9 +25,9 @@ MonoBehaviour:
   - Mass Drain
   - Blood Ring
   skillDescriptions:
-  - "Fires blood bolts that make enemies bleed. Each shot costs a little of your
-    HP \u2014 never below 10%."
-  - Drains every enemy on screen. Heals a little from each, and a lot from the bleeding
-    ones.
+  - Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP.
+    You can't attack if it would leave you below 10%.
+  - Damages every enemy on screen and drains their blood. Heals a little from each,
+    and a lot from the bleeding ones.
   - Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts
     bleeding.

@@ -82,6 +82,8 @@ public static class CardText
         || s == CardStat.FungusTargets // Druid: inimigos por fungo
         || s == CardStat.ShurikenTargets || s == CardStat.GiantBombShards || s == CardStat.RollBombPairs // Rogue: alvos / estilhaços / pares
         || s == CardStat.FireJumps // Cleric: pulos do fogo
+        || s == CardStat.UltimateDuration || s == CardStat.ShadowDuration || s == CardStat.ShadowCount // Assassin: segundos / sombras
+        || s == CardStat.Pierce || s == CardStat.PatchDuration // Assassin e Gunslinger: inimigos atravessados / segundos do fogo
         || s == CardStat.PetCount; // carta "Mais Pets"
 
     private static bool IsRegenTable(CardStat s) =>

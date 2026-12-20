@@ -555,19 +555,19 @@ Content;card.stat_warriors_feast.desc;Killing a boss heals 25% of your max HP an
 Content;card.barbarian_primary_area.title;Wide Crack;Crepa ampia;
 Content;card.barbarian_primary_area.desc;+{0} Ground Crack Area;+{0} area della crepa;
 Content;card.barbarian_primary_cooldown.title;Relentless Swings;Fendenti senza tregua;
-Content;card.barbarian_primary_cooldown.desc;-{0} Swing Cooldown;-{0} cooldown del Fendente;
+Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;-{0} cooldown del Fendente;
 Content;card.barbarian_shift_anim_speed.title;Swift Fury;Furia rapida;
-Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Speed & Duration;+{0} velocità e durata della Furia;
+Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;+{0} velocità e durata della Furia;
 Content;card.barbarian_shift_cooldown.title;Second Wind;Secondo fiato;
 Content;card.barbarian_shift_cooldown.desc;-{0} Fury Cooldown;-{0} cooldown della Furia;
 Content;card.barbarian_ultimate_anim_speed.title;Swift Thunder;Tuono rapido;
 Content;card.barbarian_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} velocità di animazione dell'Ulti;
 Content;card.barbarian_ultimate_area.title;Giant Blades;Lame giganti;
-Content;card.barbarian_ultimate_area.desc;+{0} Thunder Blade Size;+{0} dimensioni della Lama del tuono;
+Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;+{0} dimensioni della Lama del tuono;
 Content;card.barbarian_ultimate_cooldown.title;Pent-up Rage;Rabbia repressa;
 Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} costo in energia dell'Ulti;
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;Tempesta di tuoni;
-Content;card.barbarian_ultimate_projectiles.desc;+{0} Thunder Blade;+{0} Lama del tuono;
+Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;+{0} Lama del tuono;
 Content;card.any_magnet.title;Magnetic Pull;Attrazione magnetica;
 Content;card.any_magnet.desc;+{0} Magnet Range;+{0} raggio del Magnete XP;
 Content;card.any_move_speed.title;Long Strides;Passi lunghi;
@@ -579,9 +579,9 @@ Content;card.general_max_health.desc;+{0} Max HP;+{0} HP max;
 Content;card.mage_pet_attack_speed.title;Phoenix Fury;Furia della fenice;
 Content;card.mage_pet_attack_speed.desc;+{0} Phoenix Attack Speed;+{0} velocità d'attacco della Fenice;
 Content;card.mage_pet_cooldown.title;Phoenix Haste;Rapidità della fenice;
-Content;card.mage_pet_cooldown.desc;-{0} Phoenix Attack Cooldown;-{0} cooldown d'attacco della Fenice;
+Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;-{0} cooldown d'attacco della Fenice;
 Content;card.mage_pet_size.title;Greater Phoenix;Grande fenice;
-Content;card.mage_pet_size.desc;+{0} Phoenix Size;+{0} dimensioni della Fenice;
+Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;+{0} dimensioni della Fenice;
 Content;card.mage_primary_area.title;Wildfire;Incendio;
 Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} dimensioni della fiamma;
 Content;card.mage_primary_cooldown.title;Rekindle;Riaccendere;
@@ -601,9 +601,9 @@ Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} costo in
 Content;card.ranger_pet_attack_speed.title;Bear Fury;Furia dell'orso;
 Content;card.ranger_pet_attack_speed.desc;+{0} Bear Attack Speed;+{0} velocità d'attacco dell'Orso;
 Content;card.ranger_pet_cooldown.title;Pack Instinct;Istinto del branco;
-Content;card.ranger_pet_cooldown.desc;-{0} Bear Attack Cooldown;-{0} cooldown d'attacco dell'Orso;
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear Attacks;-{0} cooldown d'attacco dell'Orso;
 Content;card.ranger_pet_size.title;Dire Bear;Orso feroce;
-Content;card.ranger_pet_size.desc;+{0} Bear Size;+{0} dimensioni dell'Orso;
+Content;card.ranger_pet_size.desc;+{0} Bear Size and Attack Area;+{0} dimensioni dell'Orso;
 Content;card.ranger_primary_area.title;Heavy Arrows;Frecce pesanti;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;+{0} dimensioni delle frecce;
 Content;card.ranger_primary_cooldown.title;Quick Draw;Tiro rapido;
@@ -621,9 +621,9 @@ Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} dimensioni dei colte
 Content;card.ranger_ultimate_cooldown.title;Hunter's Patience;Pazienza del cacciatore;
 Content;card.ranger_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} costo in energia dell'Ulti;
 Content;spec.barbarian_bloodlust.name;Awakened Blades;Spade Risvegliate;
-Content;spec.barbarian_bloodlust.desc;"You throw your sword at the enemies: it never misses, ricochets between them and vanishes after the last hit. Your floating swords count as pets.";"Lanci la spada contro i nemici: non sbaglia mai, rimbalza tra loro e svanisce dopo l'ultimo colpo. Le tue spade fluttuanti contano come pet.";
+Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;"Lanci la spada contro i nemici: non sbaglia mai, rimbalza tra loro e svanisce dopo l'ultimo colpo. Le tue spade fluttuanti contano come pet.";
 Content;spec.barbarian_earthquake.name;Earthquake;Terremoto;
-Content;spec.barbarian_earthquake.desc;Your swing splits the ground: enemies in the crack are slowed and the hit stuns them. You take 30% less damage and have 50% more HP.;Il tuo fendente spacca il terreno: i nemici nella crepa sono rallentati e il colpo li stordisce. Subisci il 30% di danni in meno e hai il 50% di HP in più.;
+Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";Il tuo fendente spacca il terreno: i nemici nella crepa sono rallentati e il colpo li stordisce. Subisci il 30% di danni in meno e hai il 50% di HP in più.;
 Content;spec.mage_immolation.name;Immolation;Immolazione;
 Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers orbiting you.";"Le tue fiamme infliggono forti bruciature. Il Teletrasporto fa esplodere tutte le bruciature intorno a te, e i nemici che muoiono bruciando lasciano braci che ti orbitano intorno.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Patto della Fenice;
@@ -699,9 +699,9 @@ Content;card.badlands_barbarian_primary.desc;"+50% Swing damage
 -40% cooldown del Fendente
 +30% dimensioni";
 Content;card.badlands_barbarian_shift.title;Badlands Fury;Furia delle Badlands;
-Content;card.badlands_barbarian_shift.desc;"+50% Fury damage
+Content;card.badlands_barbarian_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
-+30% Fury speed & duration
++30% Fury duration
 +30% Size";"+50% danni della Furia
 -40% cooldown della Furia
 +30% velocità e durata della Furia
@@ -925,7 +925,7 @@ Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} cooldown della Ro
 Content;shop.perm_rogue_explosives.title;Explosives;Esplosivi;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;Bombardiere: +1 bomba per livello (fino a +5). Danzatore di Lame: +1 boomerang per livello (fino a +5).;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Lancio della spada;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword: it deals 100% damage to an enemy and ricochets to the next ones, then vanishes. Starts hitting 1 enemy.";"Lancia una spada rotante a ricerca: infligge il 100% dei danni a un nemico, rimbalza sui successivi e poi svanisce. All'inizio colpisce 1 nemico.";
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Lancia una spada rotante a ricerca: infligge il 100% dei danni a un nemico, rimbalza sui successivi e poi svanisce. All'inizio colpisce 1 nemico.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Furia;
 Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and every sword hit heals you for each enemy it strikes.";"Per qualche secondo infliggi più danni e sei più veloce, le spade che lanci volano al doppio della velocità, le spade fluttuanti attaccano il 50% più in fretta e ogni colpo di spada ti cura per ogni nemico colpito.";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Tempesta di spade;
@@ -933,7 +933,7 @@ Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swor
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Colpo spaccaterra;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";"Colpisce con la spada e spacca il terreno davanti a te. I nemici colpiti vengono storditi, e la crepa rallenta e ferisce chi ci sta sopra.";
 Content;skill.barbarian_earthquake.1.name;Fury;Furia;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal more damage and move faster, and every sword hit heals you for each enemy it strikes.";"Per qualche secondo infliggi più danni e sei più veloce, e ogni colpo di spada ti cura per ogni nemico colpito.";
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";"Per qualche secondo infliggi più danni e sei più veloce, e ogni colpo di spada ti cura per ogni nemico colpito.";
 Content;skill.barbarian_earthquake.2.name;Leap;Balzo;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";"Salta e si schianta a terra, scagliando in ogni direzione lame che respingono i nemici.";
 Content;skill.druid_primal_fury.0.name;Claws;Artigli;
@@ -1215,21 +1215,21 @@ Content;card.gunslinger_ult_shots.desc;More Ultimate shots (5 > 8 > 12);Più col
 Content;shop.perm_gunslinger_bullets.title;Bullets;Proiettili;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 proiettile per livello, fino a +5 (Fuoco Infernale: +1 ventaglio).";
 Content;spec.assassin_executor.name;Executor;Carnefice;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, hunt the most wounded and execute the weak.";"Le tue lame trafiggono i nemici in linea retta, danno la caccia ai più feriti e giustiziano i deboli.";
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Le tue lame trafiggono i nemici in linea retta, danno la caccia ai più feriti e giustiziano i deboli.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Affondo del carnefice;
-Content;skill.assassin_executor.0.desc;"Thrusts blades straight through enemies. Extra blades hunt the most wounded. Weak enemies are executed. A ninja clone attacks in your place, then stays for 2 s luring nearby enemies and striking them.";"Trafigge i nemici in linea retta con le lame. Le lame extra danno la caccia ai più feriti. I nemici deboli vengono giustiziati. Un clone ninja attacca al posto tuo, poi resta per 2 s ad attirare e colpire i nemici vicini.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Trafigge i nemici in linea retta con le lame. Le lame extra danno la caccia ai più feriti. I nemici deboli vengono giustiziati. Un clone ninja attacca al posto tuo, poi resta per 2 s ad attirare e colpire i nemici vicini.";
 Content;skill.assassin_executor.1.name;Backstab;Pugnalata alle spalle;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Ti teletrasporti alle spalle del nemico che hai nel mirino e lo colpisci. Se lo uccidi, il cooldown si azzera.";
 Content;skill.assassin_executor.2.name;Shadow Form;Forma d'ombra;
-Content;skill.assassin_executor.2.desc;Turns invisible and attacks without cooldown. Every hit is critical. Bosses and mini bosses still see you.;Diventi invisibile e attacchi senza cooldown. Ogni colpo è critico. Boss e miniboss ti vedono lo stesso.;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";Diventi invisibile e attacchi senza cooldown. Ogni colpo è critico. Boss e miniboss ti vedono lo stesso.;
 Content;spec.assassin_shadow.name;Shadow;Ombra;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";"Le tue lame lasciano ombre che attirano l'orda, e il tuo teletrasporto ne lascia una che esplode.";
 Content;skill.assassin_shadow.0.name;Shadow Circle;Cerchio d'ombra;
-Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde. A ninja clone attacks in your place, then stays for 2 s luring nearby enemies and striking them.";"Lancia lame intorno a te. Dove ognuna si ferma, un'ombra attira l'orda. Un clone ninja attacca al posto tuo, poi resta per 2 s ad attirare e colpire i nemici vicini.";
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";"Lancia lame intorno a te. Dove ognuna si ferma, un'ombra attira l'orda. Un clone ninja attacca al posto tuo, poi resta per 2 s ad attirare e colpire i nemici vicini.";
 Content;skill.assassin_shadow.1.name;Exploding Shadow;Ombra esplosiva;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;Ti teletrasporti e lasci dietro di te un'ombra che esplode.;
 Content;skill.assassin_shadow.2.name;Shadow Form;Forma d'ombra;
-Content;skill.assassin_shadow.2.desc;Turns invisible and attacks without cooldown. Your shadows strike nearby enemies. Bosses and mini bosses still see you.;Diventi invisibile e attacchi senza cooldown. Le tue ombre colpiscono i nemici vicini. Boss e miniboss ti vedono lo stesso.;
+Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";Diventi invisibile e attacchi senza cooldown. Le tue ombre colpiscono i nemici vicini. Boss e miniboss ti vedono lo stesso.;
 Content;card.assassin_backstab_damage.title;Twist the Knife;Coltello nella piaga;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} danni della Pugnalata alle spalle;
 Content;card.assassin_blades.title;Extra Blade;Lama extra;
@@ -1241,7 +1241,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} probabilità di critic
 Content;card.assassin_elite_damage.title;Giant Slayer;Ammazzagiganti;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} danni a boss e miniboss;
 Content;card.assassin_execute_threshold.title;Mercy Kill;Colpo di grazia;
-Content;card.assassin_execute_threshold.desc;Executes monsters under +{0} more HP;+{0} alla soglia di HP sotto la quale i mostri vengono giustiziati;
+Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} alla soglia di HP sotto la quale i mostri vengono giustiziati;
 Content;card.assassin_explosion_area.title;Wide Blast;Esplosione ampia;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} area dell'Ombra esplosiva;
 Content;card.assassin_explosion_damage.title;Volatile Shade;Ombra instabile;
@@ -1255,9 +1255,9 @@ Content;card.assassin_range.desc;+{0} Blade Range;+{0} portata delle lame;
 Content;card.assassin_shadow_count.title;Twin Shades;Ombre gemelle;
 Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} ombra per lama;
 Content;card.assassin_shadow_duration.title;Lingering Shade;Ombra persistente;
-Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;+{0} s durata delle ombre;
+Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} s durata delle ombre;
 Content;card.assassin_shadow_slow.title;Cold Shade;Ombra fredda;
-Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;Le ombre congelano per un attimo i mostri che le toccano;
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;Le ombre congelano per un attimo i mostri che le toccano;
 Content;card.assassin_shift_cooldown.title;Quick Step;Passo rapido;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} cooldown della Sopravvivenza;
 Content;card.assassin_teleport_range.title;Far Step;Passo lungo;
@@ -1289,7 +1289,7 @@ Ogni esecuzione in Forma d'ombra la prolunga di +1 s";
 Content;card.badlands_assassin_shadow_primary.title;Badlands Phantom;Fantasma delle Badlands;
 Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
 -40% Primary cooldown
-When a Shadow fades, it strikes the nearest monster";"+50% danni del primario
+When a blade's shadow fades, it strikes the nearest enemy";"+50% danni del primario
 -40% cooldown del primario
 Quando un'ombra svanisce, colpisce il mostro più vicino";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Esche delle Badlands;
@@ -1307,35 +1307,35 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Sacrificio;
 Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;Ogni colpo ti costa sangue e fa sanguinare i nemici. Prosciuga tutti i nemici sullo schermo per curarti: quelli che sanguinano ti ridanno molti più HP.;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Prezzo di sangue;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each shot costs a little of your HP — never below 10%.;"Scaglia dardi di sangue che fanno sanguinare i nemici. Ogni colpo costa un po' dei tuoi HP, ma non ti porta mai sotto il 10%.";
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;"Scaglia dardi di sangue che fanno sanguinare i nemici. Ogni colpo costa un po' dei tuoi HP, ma non ti porta mai sotto il 10%.";
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Drenaggio di massa;
-Content;skill.bloodmage_sacrifice.1.desc;"Drains every enemy on screen. Heals a little from each, and a lot from the bleeding ones.";"Prosciuga tutti i nemici sullo schermo. Ti cura un po' per ogni nemico, e molto di più per quelli che sanguinano.";
+Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";"Prosciuga tutti i nemici sullo schermo. Ti cura un po' per ogni nemico, e molto di più per quelli che sanguinano.";
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Anello di sangue;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;Salta e sprigiona un anello di sangue che cresce in 3 fasi. Ogni nemico colpito inizia a sanguinare.;
 Content;spec.bloodmage_summoner.name;Summoner;Evocatore;
-Content;spec.bloodmage_summoner.desc;"Start with a Blood Elemental. Draining an enemy creates another, and your Ultimate summons a whole pack.";"Inizi con un Elementale del sangue. Prosciugando un nemico ne crei un altro, e la tua Ulti ne evoca un gruppo intero.";
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Inizi con un Elementale del sangue. Prosciugando un nemico ne crei un altro, e la tua Ulti ne evoca un gruppo intero.";
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Dardo di sangue;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Scaglia dardi di sangue a ventaglio.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Prosciuga ed evoca;
-Content;skill.bloodmage_summoner.1.desc;"Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental where it stood.";"Prosciuga il nemico più vicino, ti cura molto e crea un Elementale del sangue temporaneo nel punto in cui si trovava il nemico.";
+Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";"Prosciuga il nemico più vicino, ti cura molto e crea un Elementale del sangue temporaneo nel punto in cui si trovava il nemico.";
 Content;skill.bloodmage_summoner.2.name;Blood Ring;Anello di sangue;
-Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons temporary Blood Elementals around you.";"Salta e sprigiona un anello di sangue che cresce in 3 fasi, ed evoca intorno a te Elementali del sangue temporanei.";
+Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";"Salta e sprigiona un anello di sangue che cresce in 3 fasi, ed evoca intorno a te Elementali del sangue temporanei.";
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Martirio delle Badlands;
 Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
 -40% Primary cooldown
-Shots cost no HP while you are below 50%";"+50% danni del primario
+Attacks cost no HP while you are below 50%";"+50% danni del primario
 -40% cooldown del primario
 I colpi non costano HP finché sei sotto il 50% di HP";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Emorragia delle Badlands;
 Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
 -40% Survival cooldown
-Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% danni della Sopravvivenza
+Draining a bleeding enemy makes up to 3 enemies near it bleed";"+50% danni della Sopravvivenza
 -40% cooldown della Sopravvivenza
 Prosciugare un nemico che sanguina trasmette il sanguinamento ai nemici vicini";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Bagno di sangue delle Badlands;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-The ring heals you 1% for each bleeding enemy it hits";"+50% danni dell'Ulti
+The ring heals 1% of your max HP for each enemy hit that was already bleeding";"+50% danni dell'Ulti
 -40% costo in energia dell'Ulti
 L'anello ti cura dell'1% per ogni nemico sanguinante che colpisce";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Raccolto delle Badlands;
@@ -1353,7 +1353,7 @@ L'abilità di sopravvivenza evoca 2 Elementali";
 Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Esplosione di sangue delle Badlands;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-Temporary Elementals explode in blood when they fade";"+50% danni dell'Ulti
+Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"+50% danni dell'Ulti
 -40% costo in energia dell'Ulti
 Gli Elementali temporanei esplodono in uno spruzzo di sangue quando svaniscono";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;Ferite aperte;
@@ -1367,13 +1367,13 @@ Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;+{0} danni della S
 Content;card.bloodmage_drain_heal.title;Blood Feast;Banchetto di sangue;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;+{0} cure della Sopravvivenza quando prosciughi nemici che sanguinano;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Sangue a buon mercato;
-Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;-{0} costo in HP per colpo;
+Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;-{0} costo in HP per colpo;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Furia elementale;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;+{0} velocità d'attacco dell'Elementale;
 Content;card.bloodmage_pet_cooldown.title;Elemental Haste;Rapidità elementale;
-Content;card.bloodmage_pet_cooldown.desc;-{0} Elemental Attack Cooldown;-{0} cooldown d'attacco dell'Elementale;
+Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;-{0} cooldown d'attacco dell'Elementale;
 Content;card.bloodmage_pet_size.title;Greater Elemental;Grande elementale;
-Content;card.bloodmage_pet_size.desc;+{0} Elemental Size;+{0} dimensioni dell'Elementale;
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;+{0} dimensioni dell'Elementale;
 Content;card.bloodmage_primary_damage.title;Thick Blood;Sangue denso;
 Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;+{0} danni del primario;
 Content;card.bloodmage_projectiles.title;Blood Volley;Raffica di sangue;
@@ -1401,13 +1401,13 @@ Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;+{0} danni dell'Ulti
 Content;shop.perm_bloodmage_projectiles.title;Blood;Sangue;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;Il tuo attacco scaglia 1 dardo di sangue in più per livello.;
 Content;card.bloodmage_ult_rings.title;More Spikes;Più spuntoni;
-Content;card.bloodmage_ult_rings.desc;+{0} Spike Ring;+{0} anello di spuntoni;
+Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";+{0} anello di spuntoni;
 Content;card.barbarian_crack_slow.title;Heavy Crack;Crepa opprimente;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;+{0} rallentamento della crepa;
 Content;card.barbarian_sharp_blades.title;Sharp Blades;Lame affilate;
-Content;card.barbarian_sharp_blades.desc;+{0} Sword Damage;+{0} danni della spada;
+Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} danni della spada;
 Content;card.barbarian_stone_skin.title;Stone Skin;Pelle di pietra;
-Content;card.barbarian_stone_skin.desc;-{0} Damage Taken;-{0} danni subiti;
+Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;-{0} danni subiti;
 Content;card.ranger_bigger_pack.title;Bigger Pack;Branco più grande;
 Content;card.ranger_bigger_pack.desc;+{0} Wolves;+{0} lupi;
 Content;card.ranger_hemorrhage.title;Hemorrhage;Emorragia;
@@ -1459,7 +1459,7 @@ Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;+{0} danni de
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;Scudo rimbalzante;
 Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;+{0} rimbalzo dello scudo;
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;Spada rimbalzante;
-Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet;+{0} rimbalzo della spada;
+Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);+{0} rimbalzo della spada;
 Content;card.any_pet_count.title;More Pets;Più pet;
 Content;card.any_pet_count.desc;+{0} Pet;+{0} pet (fino a 4);
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Lancio delle Badlands;
@@ -1469,9 +1469,9 @@ Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 -40% cooldown del Lancio
 +1 rimbalzo della spada";
 Content;card.badlands_barbarian_blades_shift.title;Badlands Fury;Furia delle Badlands;
-Content;card.badlands_barbarian_blades_shift.desc;"+50% Fury damage
+Content;card.badlands_barbarian_blades_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
-+30% Fury speed & duration
++30% Fury duration
 +1 Sword Ricochet";"+50% danni della Furia
 -40% cooldown della Furia
 +30% velocità e durata della Furia

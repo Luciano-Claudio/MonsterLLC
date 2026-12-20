@@ -15,16 +15,18 @@ MonoBehaviour:
   id: barbarian_primary_cooldown
   kind: 1
   title: Relentless Swings
-  description: -{0} Swing Cooldown
+  description: -{0} Primary Cooldown
   icon: {fileID: -1700840925, guid: af62a2aa6f928d0428bf2a5443fdc8a1, type: 3}
   ability: 1
   stat: 2
   valuePerLevel: 0.15
   maxLevel: 4
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: Barbarian
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0
