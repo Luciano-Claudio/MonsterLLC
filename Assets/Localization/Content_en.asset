@@ -388,8 +388,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638854
-    m_Localized: Doubles your Magnet Range. With Magnetic Pull at level 10, all loot
-      on the map (XP gems and gold coins) flies to you, from any distance
+    m_Localized: Doubles your Magnet Range. With Magnetic Pull at level 10, everything
+      enemies drop on the map (XP, gold, Meat, Reroll Dice...) flies to you, from
+      any distance
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -931,8 +932,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: You start with a phoenix that deals 250% of your damage. Teleport
-      makes your phoenixes reborn in explosions, and your Ultimate calls a flock.
+    m_Localized: You start with a phoenix that deals 250% of your damage. When you
+      teleport, your phoenixes are reborn in explosions, and your Ultimate calls
+      a flock.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -1018,8 +1020,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1168936963
     m_Localized: 'Per level: +10% chance for bosses to drop an extra card choice
-      (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra
-      chest and 1 extra merchant each run.'
+      (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest
+      and +10% chance of 1 extra merchant each run.'
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1173,10 +1175,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: 'Your pets'' hits apply damage over time for 3s (Phoenix: Fire;
-      other pets: Bleeding), dealing {0} of the hit per second
+    m_Localized: 'Your pets'' hits apply damage over time for 3s (Phoenix: Burn;
+      other pets: Bleed), dealing {0} of the hit''s damage per second
 
-      +{1} max HP'
+      +{1}
+      max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1527,7 +1530,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} Bear Size (body, claws and Ground Crack)
+    m_Localized: +{0} Bear Size (body, claws, Headbutt and Ground Crack)
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1617,10 +1620,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1131936586960896
     m_Localized: 'Your projectiles and vines pull nearby enemies toward them like
-      a magnet (radius and strength grow each level). Bosses are not pulled
+      a magnet (radius and strength grow each level). Bosses and mini bosses are
+      not pulled
 
-      +{1}
-      max HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1984,9 +1987,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Teleports toward your aim. On arrival, every burning enemy around
-      you explodes, taking 150% of the burn damage it still had left, and the fire
-      spreads to enemies next to it.
+    m_Localized: 'Teleports toward your aim. On arrival, every burning enemy around
+      you explodes: its burn ends, it takes 150% of the burn damage that was left,
+      and nearby enemies that weren''t burning catch fire for 4s.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -2030,8 +2033,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: 'Shoots arrows toward your aim. The arrow marks one enemy for 5s:
-      your bear and wolves hunt it and deal 50% more damage to it.'
+    m_Localized: 'Shoots arrows toward your aim. They mark one enemy at a time, for
+      5s: your bear and wolves hunt it and deal 50% more damage to it.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -2934,7 +2937,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544320
     m_Localized: Your blades thrust straight through enemies, extra blades hunt the
-      most wounded, and weak enemies are executed.
+      most wounded, and common enemies with low HP are executed.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -3048,7 +3051,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: +{0} to the HP limit for executions (starts at 15%)
+    m_Localized: +{0} to the HP limit for executions (starts at 15%, or 30% in Shadow
+      Form)
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3867,11 +3871,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4208662690959360
     m_Localized: "Every hero's weapon gets stronger per level: Ranger +1 arrow \xB7
-      Mage +10% flame area \xB7 Barbarian +1 enemy per sword (Earthquake: +5% size)
-      \xB7 Druid +1 vine (Primal Fury: +5% bear size) \xB7 Rogue +1 bomb (Blade Dancer:
-      +1 boomerang) \xB7 Cleric +1 Fire Snake (Benediction: +1 Orb) \xB7 Paladin
-      +1 hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin +1 blade
-      \xB7 Blood Mage +1 blood bolt."
+      Mage +10% flame area \xB7 Barbarian +1 enemy per thrown sword (Earthquake:
+      +5% size) \xB7 Druid +1 vine (Primal Fury: +5% bear size) \xB7 Rogue +1 bomb
+      (Blade Dancer: +1 boomerang) \xB7 Cleric +1 Fire Snake (Benediction: +1 Orb)
+      \xB7 Paladin +1 hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin
+      +1 blade \xB7 Blood Mage +1 blood bolt."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385

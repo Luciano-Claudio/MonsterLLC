@@ -333,8 +333,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638854
     m_Localized: "Duplica el alcance de tu Im\xE1n. Con Atracci\xF3n magn\xE9tica
-      en nivel 10, todo el bot\xEDn del mapa (gemas de XP y monedas de oro) vuela
-      hacia ti desde cualquier distancia"
+      en nivel 10, todo lo que suelten los enemigos en el mapa (XP, oro, carne, dados
+      de reroll...) vuela hacia ti desde cualquier distancia"
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -821,7 +821,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Prisa del cazador
+    m_Localized: "\xCDmpetu del cazador"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -964,8 +964,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1168936963
     m_Localized: "Por nivel: +10% de probabilidad de que los jefes suelten una elecci\xF3n
-      de carta extra (empieza en 10%), los Dados de reroll aparecen 25% m\xE1s seguido
-      y +10% de probabilidad de que haya 1 cofre y 1 mercader extra en cada run."
+      de carta extra (empieza en 10%), los Dados de reroll aparecen 25% m\xE1s seguido,
+      +10% de probabilidad de 1 cofre extra y +10% de probabilidad de 1 mercader
+      extra en cada run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1127,8 +1128,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790707982336
     m_Localized: "Los golpes de tus mascotas aplican da\xF1o continuo por 3 s (F\xE9nix:
-      Fuego; otras mascotas: Sangrado), con {0} del golpe por segundo\n+{1} de vida
-      m\xE1xima"
+      Quemadura; otras mascotas: Sangrado), con {0} del da\xF1o del golpe por segundo\n+{1}
+      de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1421,7 +1422,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: "+{0} de tama\xF1o del Oso (cuerpo, garras y grieta)"
+    m_Localized: "+{0} de tama\xF1o del Oso (cuerpo, garras, Cabezazo y grieta)"
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1503,8 +1504,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1131936586960896
     m_Localized: "Tus proyectiles y enredaderas atraen a los enemigos cercanos como
-      un im\xE1n (el radio y la fuerza crecen con cada nivel). Los jefes no son atra\xEDdos\n+{1}
-      de vida m\xE1xima"
+      un im\xE1n (el radio y la fuerza crecen con cada nivel). Los jefes y minijefes
+      no son atra\xEDdos\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1855,8 +1856,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093274
     m_Localized: "Te teletransportas hacia donde apuntas. Al llegar, cada enemigo
-      quemado a tu alrededor explota, recibe 150% del da\xF1o de quemadura que le
-      quedaba y el fuego pasa a los enemigos que tiene al lado."
+      quemado a tu alrededor explota: la quemadura termina, recibe 150% del da\xF1o
+      que le quedaba, y los enemigos cercanos que no ard\xEDan se prenden fuego por
+      4 s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1901,7 +1903,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Dispara flechas hacia donde apuntas. La flecha marca a un enemigo
+    m_Localized: "Dispara flechas hacia donde apuntas. Marcan a un enemigo a la vez,
       por 5 s: tu oso y tus lobos lo cazan y le hacen 50% m\xE1s de da\xF1o."
     m_Metadata:
       m_Items: []
@@ -2771,7 +2773,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544320
     m_Localized: "Tus cuchillas atraviesan a los enemigos en l\xEDnea recta, las
-      cuchillas extra cazan a los m\xE1s heridos y los enemigos d\xE9biles son ejecutados."
+      cuchillas extra cazan a los m\xE1s heridos y los enemigos comunes con poca
+      vida son ejecutados."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -2887,7 +2890,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "+{0} al l\xEDmite de vida para ejecutar (empieza en 15%)"
+    m_Localized: "+{0} al l\xEDmite de vida para ejecutar (empieza en 15%, o 30%
+      en Forma sombr\xEDa)"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3656,11 +3660,11 @@ MonoBehaviour:
   - m_Id: 4208662690959360
     m_Localized: "El arma de cada h\xE9roe se vuelve m\xE1s fuerte por nivel: Arquero
       +1 flecha \xB7 Mago +10% de \xE1rea de la llama \xB7 B\xE1rbaro +1 enemigo
-      por espada (Terremoto: +5% de tama\xF1o) \xB7 Druida +1 enredadera (Furia primigenia:
-      +5% de tama\xF1o del oso) \xB7 P\xEDcaro +1 bomba (Danzante de cuchillas: +1
-      b\xFAmeran) \xB7 Cl\xE9rigo +1 serpiente de fuego (Bendici\xF3n: +1 orbe) \xB7
-      Palad\xEDn +1 martillo \xB7 Pistolero +1 bala (Fuego infernal: +1 abanico)
-      \xB7 Asesino +1 cuchilla \xB7 Mago de sangre +1 proyectil de sangre."
+      por espada lanzada (Terremoto: +5% de tama\xF1o) \xB7 Druida +1 enredadera
+      (Furia primigenia: +5% de tama\xF1o del oso) \xB7 P\xEDcaro +1 bomba (Danzante
+      de cuchillas: +1 b\xFAmeran) \xB7 Cl\xE9rigo +1 serpiente de fuego (Bendici\xF3n:
+      +1 orbe) \xB7 Palad\xEDn +1 martillo \xB7 Pistolero +1 bala (Fuego infernal:
+      +1 abanico) \xB7 Asesino +1 cuchilla \xB7 Mago de sangre +1 proyectil de sangre."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385

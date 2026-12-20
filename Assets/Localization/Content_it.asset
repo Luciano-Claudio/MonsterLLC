@@ -361,9 +361,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638854
-    m_Localized: Raddoppia il raggio del Magnete. Quando Attrazione magnetica arriva
-      al livello 10, tutto il loot della mappa (gemme XP e monete d'oro) vola verso
-      di te, da qualsiasi distanza
+    m_Localized: "Raddoppia il raggio del Magnete. Quando Attrazione magnetica arriva
+      al livello 10, tutto ci\xF2 che i nemici lasciano sulla mappa (XP, oro, carne,
+      dadi reroll...) vola verso di te, da qualsiasi distanza"
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -995,8 +995,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1168936963
     m_Localized: "Per livello: +10% di probabilit\xE0 che i boss lascino una scelta
-      di carta extra (parte dal 10%), i dadi reroll cadono il 25% pi\xF9 spesso e
-      +10% di probabilit\xE0 di trovare 1 forziere e 1 mercante extra in ogni run."
+      di carta extra (parte dal 10%), i dadi reroll cadono il 25% pi\xF9 spesso,
+      +10% di probabilit\xE0 di 1 forziere extra e +10% di probabilit\xE0 di 1 mercante
+      extra in ogni run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1160,7 +1161,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790707982336
     m_Localized: 'I colpi dei tuoi pet infliggono anche danni nel tempo per 3 s (Fenice:
-      Fuoco; altri pet: Sanguinamento), pari a {0} dei danni del colpo al secondo
+      Bruciatura; altri pet: Sanguinamento), pari a {0} dei danni del colpo al secondo
 
       +{1}
       HP max'
@@ -1513,7 +1514,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} dimensioni dell'orso (corpo, artigli e crepa)
+    m_Localized: +{0} dimensioni dell'orso (corpo, artigli, Testata e crepa)
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1601,8 +1602,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1131936586960896
     m_Localized: "I tuoi proiettili e i tuoi rampicanti attirano verso di s\xE9 i
-      nemici vicini come una calamita (raggio e forza crescono a ogni livello). I
-      boss non vengono attirati\n+{1} HP max"
+      nemici vicini come una calamita (raggio e forza crescono a ogni livello). Boss
+      e miniboss non vengono attirati\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1971,9 +1972,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Ti teletrasporti nella direzione della mira. All'arrivo, ogni nemico
-      che brucia intorno a te esplode, subisce il 150% dei danni da bruciatura che
-      gli restavano e il fuoco passa ai nemici accanto.
+    m_Localized: 'Ti teletrasporti nella direzione della mira. All''arrivo, ogni
+      nemico che brucia intorno a te esplode: la bruciatura finisce, subisce il 150%
+      dei danni che gli restavano e i nemici vicini che non bruciavano prendono fuoco
+      per 4 s.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -2018,8 +2020,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Scocca frecce nella direzione della mira. La freccia marchia un
-      nemico per 5 s: il tuo orso e i tuoi lupi gli danno la caccia e gli infliggono
+    m_Localized: "Scocca frecce nella direzione della mira. Marchiano un nemico alla
+      volta, per 5 s: il tuo orso e i tuoi lupi gli danno la caccia e gli infliggono
       il 50% di danni in pi\xF9."
     m_Metadata:
       m_Items: []
@@ -2932,7 +2934,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544320
     m_Localized: "Le tue lame trafiggono i nemici in linea retta, le lame extra danno
-      la caccia ai pi\xF9 feriti e i nemici deboli vengono giustiziati."
+      la caccia ai pi\xF9 feriti e i nemici comuni con pochi HP vengono giustiziati."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -3047,7 +3049,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: +{0} alla soglia di HP per giustiziare (parte dal 15%)
+    m_Localized: +{0} alla soglia di HP per giustiziare (parte dal 15%, o dal 30%
+      in Forma d'ombra)
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3856,12 +3859,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4208662690959360
     m_Localized: "L'arma di ogni eroe diventa pi\xF9 forte per livello: Ranger +1
-      freccia \xB7 Mago +10% area della fiamma \xB7 Barbaro +1 nemico per spada (Terremoto:
-      +5% dimensioni) \xB7 Druido +1 rampicante (Furia Primordiale: +5% dimensioni
-      dell'orso) \xB7 Ladro +1 bomba (Danzatore di Lame: +1 boomerang) \xB7 Chierico
-      +1 Serpente di fuoco (Benedizione: +1 sfera) \xB7 Paladino +1 martello \xB7
-      Pistolero +1 proiettile (Fuoco Infernale: +1 ventaglio) \xB7 Assassino +1 lama
-      \xB7 Mago del Sangue +1 dardo di sangue."
+      freccia \xB7 Mago +10% area della fiamma \xB7 Barbaro +1 nemico per spada lanciata
+      (Terremoto: +5% dimensioni) \xB7 Druido +1 rampicante (Furia Primordiale: +5%
+      dimensioni dell'orso) \xB7 Ladro +1 bomba (Danzatore di Lame: +1 boomerang)
+      \xB7 Chierico +1 Serpente di fuoco (Benedizione: +1 sfera) \xB7 Paladino +1
+      martello \xB7 Pistolero +1 proiettile (Fuoco Infernale: +1 ventaglio) \xB7
+      Assassino +1 lama \xB7 Mago del Sangue +1 dardo di sangue."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385

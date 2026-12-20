@@ -499,7 +499,7 @@ Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Blee
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Frénésie sanglante;
 Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Si tu tues un ennemi alors que tu as moins de 40% de PV, tu gagnes +25% de dégâts et +25% de vitesse de déplacement pendant 4 s (non cumulable)";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Instinct du collectionneur;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Double la portée de ton Aimant. Avec Attraction magnétique au niveau 10, tout le loot de la map (gemmes d'XP et pièces d'or) vole vers toi, peu importe la distance";
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, everything enemies drop on the map (XP, gold, Meat, Reroll Dice...) flies to you, from any distance";"Double la portée de ton Aimant. Avec Attraction magnétique au niveau 10, tout ce que les ennemis lâchent sur la map (XP, or, viande, dés de reroll...) vole vers toi, peu importe la distance";
 Content;card.stat_critical_fever.title;Critical Fever;Fièvre critique;
 Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";"Chaque critique donne +2% de dégâts et +2% de vitesse de déplacement, jusqu'à 10 cumuls. Ils durent 4 s, et chaque nouveau critique relance la durée";
 Content;card.stat_crowd_breaker.title;Crowd Breaker;Brise-foule;
@@ -612,7 +612,7 @@ Content;card.ranger_primary_projectiles.title;Multishot;Tir multiple;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} flèche;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Hâte du chasseur;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown de Survie;
-Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Hâte du chasseur;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Élan du chasseur;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} de vitesse d'animation de l'Ulti;
 Content;card.ranger_ultimate_area.title;Broad Blades;Couteaux larges;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} de taille des couteaux;
@@ -625,7 +625,7 @@ Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing en
 Content;spec.mage_immolation.name;Immolation;Immolation;
 Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Tes flammes brûlent fort. La téléportation fait exploser toutes les brûlures autour de toi, et les ennemis qui meurent en brûlant laissent des braises qui tournent autour de toi pendant 5 s et en enflamment d'autres.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Pacte du phénix;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Tu commences avec un phénix qui inflige 250% de tes dégâts. La téléportation fait renaître tes phénix dans une explosion, et ton Ulti appelle toute une nuée.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. When you teleport, your phoenixes are reborn in explosions, and your Ultimate calls a flock.";"Tu commences avec un phénix qui inflige 250% de tes dégâts. La téléportation fait renaître tes phénix dans une explosion, et ton Ulti appelle toute une nuée.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Maître des bêtes;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Ta flèche marque la proie et ton ours la chasse. Siffle pour que l'ours provoque les ennemis, ou appelle la meute.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Flèche écarlate;
@@ -645,7 +645,7 @@ Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;Tu g
 Content;shop.perm_growth.title;Growth;Croissance;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Tu gagnes 5% d'XP en plus par niveau (jusqu'à +25%).;
 Content;shop.perm_luck.title;Luck;Chance;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un choix de carte en plus (10% au départ), les Dés de reroll tombent 25% plus souvent, et +10% de chances d'avoir 1 coffre et 1 marchand en plus à chaque run.";
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un choix de carte en plus (10% au départ), les Dés de reroll tombent 25% plus souvent, +10% de chances d'avoir 1 coffre en plus et +10% de chances d'avoir 1 marchand en plus à chaque run.";
 Content;shop.perm_magnet.title;Magnet;Aimant;
 Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"L'XP, l'or et le reste du loot volent vers toi de 20% plus loin par niveau (jusqu'à +60%).";
 Content;shop.perm_max_health.title;Max HP;PV max;
@@ -679,8 +679,8 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;Carrure de géant;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} de taille (corps, frappe et fissure)";
 Content;card.item_searing_bite.title;Searing Bite;Morsure ardente;
-Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"Les coups de tes familiers appliquent des dégâts sur la durée pendant 3 s (Phénix : Feu ; autres familiers : Saignement), à hauteur de {0} des dégâts du coup par seconde
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Burn; other pets: Bleed), dealing {0} of the hit's damage per second
++{1} max HP";"Les coups de tes familiers appliquent des dégâts sur la durée pendant 3 s (Phénix : Brûlure ; autres familiers : Saignement), à hauteur de {0} des dégâts du coup par seconde
 +{1} de PV max";
 Content;card.item_vital_bond.title;Vital Bond;Lien vital;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Patience sauvage;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} de coût en énergie du Coup de tête;
 Content;card.druid_feral_size.title;Great Bear;Grand ours;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";"+{0} de taille de l'Ours (corps, griffes et fissure)";
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws, Headbutt and Ground Crack)";"+{0} de taille de l'Ours (corps, griffes, Coup de tête et fissure)";
 Content;shop.perm_druid_nature.title;Wild Growth;Croissance sauvage;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Grâce sylvestre : +1 liane par niveau (jusqu'à +5). Fureur primitive : +5% de taille de l'ours par niveau (jusqu'à +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Réplique;
@@ -841,8 +841,8 @@ Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP give
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arme éveillée;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} Arme éveillée : une autre épée flotte à tes côtés et se bat toute seule (60% des dégâts);
 Content;card.item_lodestone.title;Lodestone;Pierre d'aimant;
-Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled
-+{1} max HP";"Tes projectiles et tes lianes attirent les ennemis proches comme un aimant (le rayon et la force augmentent à chaque niveau). Les boss ne sont pas attirés
+Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
++{1} max HP";"Tes projectiles et tes lianes attirent les ennemis proches comme un aimant (le rayon et la force augmentent à chaque niveau). Les boss et les mini-boss ne sont pas attirés
 +{1} de PV max";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ulti automatique;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -949,7 +949,7 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Lance-flammes;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Crache un cône de feu qui suit ta visée. Le feu brûle fort : les ennemis brûlent pendant 4 secondes.;
 Content;skill.mage_immolation.1.name;Combustion;Combustion;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Te téléporte là où tu vises. À l'arrivée, chaque ennemi en feu autour de toi explose, subit 150% des dégâts de brûlure qu'il lui restait à prendre, et le feu se propage aux ennemis à côté de lui.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Te téléporte là où tu vises. À l'arrivée, chaque ennemi en feu autour de toi explose : sa brûlure s'arrête, il subit 150% des dégâts qu'il lui restait à prendre, et les ennemis proches qui ne brûlaient pas prennent feu pendant 4 s.";
 Content;skill.mage_immolation.2.name;Fireball;Boule de feu;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;Lance une boule de feu qui explose à l'impact et laisse une traînée de feu qui brûle ceux qui marchent dessus.;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Lance-flammes;
@@ -959,7 +959,7 @@ Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanen
 Content;skill.mage_phoenix_pact.2.name;Flock;Nuée;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;Un clone appelle 2 phénix temporaires qui explosent en arrivant et se battent à tes côtés pendant 10 s.;
 Content;skill.ranger_beastmaster.0.name;Arrow;Flèche;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Tire des flèches là où tu vises. La flèche marque un ennemi pendant 5 s : ton ours et tes loups le chassent et lui infligent 50% de dégâts en plus.;
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";"Tire des flèches là où tu vises. Elles marquent un seul ennemi à la fois, pendant 5 s : ton ours et tes loups le chassent et lui infligent 50% de dégâts en plus.";
 Content;skill.ranger_beastmaster.1.name;Roar;Rugissement;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Tu siffles et, pendant 4 s, les ennemis communs près de ton ours l'attaquent à ta place. Si tu n'as pas d'ours, le sifflement en appelle un.";
 Content;skill.ranger_beastmaster.2.name;Pack;Meute;
@@ -1213,7 +1213,7 @@ Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 1
 Content;shop.perm_gunslinger_bullets.title;Bullets;Balles;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 balle par niveau, jusqu'à +5 (Feu infernal : +1 gerbe).";
 Content;spec.assassin_executor.name;Executor;Bourreau;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Tes lames transpercent les ennemis en ligne droite, les lames supplémentaires chassent les plus blessés, et les ennemis affaiblis sont exécutés.";
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";"Tes lames transpercent les ennemis en ligne droite, les lames supplémentaires chassent les plus blessés, et les ennemis communs à faibles PV sont exécutés.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Estoc du bourreau;
 Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Plante des lames en ligne droite et exécute les ennemis communs qui tombent sous 15% de PV. Les lames supplémentaires chassent les plus blessés pour la moitié des dégâts. Un clone ninja attaque pour toi, puis reste 2 s pour attirer et frapper les ennemis proches.";
 Content;skill.assassin_executor.1.name;Backstab;Coup dans le dos;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} de chances de critique
 Content;card.assassin_elite_damage.title;Giant Slayer;Tueur de géants;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} de dégâts aux boss et aux mini-boss;
 Content;card.assassin_execute_threshold.title;Mercy Kill;Coup de grâce;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} au seuil de PV pour exécuter (15% au départ);
+Content;card.assassin_execute_threshold.desc;"+{0} to the HP limit for executions (starts at 15%, or 30% in Shadow Form)";"+{0} au seuil de PV pour exécuter (15% au départ, ou 30% en Forme d'ombre)";
 Content;card.assassin_explosion_area.title;Wide Blast;Grande déflagration;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} de zone de l'Ombre explosive;
 Content;card.assassin_explosion_damage.title;Volatile Shade;Ombre volatile;
@@ -1485,7 +1485,7 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +2 épées de la tempête
 +1 ricochet de l'épée";
 Content;shop.perm_signature.title;Legendary Weapon;Arme légendaire;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;L'arme de chaque héros devient plus forte par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare +1 ennemi par épée (Séisme : +5% de taille) · Druide +1 liane (Fureur primitive : +5% de taille de l'ours) · Voleur +1 bombe (Danselame : +1 boomerang) · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per thrown sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;L'arme de chaque héros devient plus forte par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare +1 ennemi par épée lancée (Séisme : +5% de taille) · Druide +1 liane (Fureur primitive : +5% de taille de l'ours) · Voleur +1 bombe (Danselame : +1 boomerang) · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.;
 Content;card.badlands_ranger_pack.title;Badlands Pack;Meute des Badlands;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
 -40% Ultimate energy cost";"+3 loups

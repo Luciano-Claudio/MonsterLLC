@@ -328,8 +328,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638854
     m_Localized: "Dobra o alcance do seu \xCDm\xE3. Com Atra\xE7\xE3o Magn\xE9tica
-      no n\xEDvel 10, todo o loot do mapa (gemas de XP e moedas de ouro) vem at\xE9
-      voc\xEA, de qualquer dist\xE2ncia"
+      no n\xEDvel 10, tudo que os inimigos droparem no mapa (XP, ouro, carne, dados
+      de reroll...) vem at\xE9 voc\xEA, de qualquer dist\xE2ncia"
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -817,7 +817,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: "Pressa do Ca\xE7ador"
+    m_Localized: "\xCDmpeto do Ca\xE7ador"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -964,8 +964,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1168936963
     m_Localized: "Por n\xEDvel: +10% de chance de bosses droparem uma escolha de
-      carta extra (come\xE7a em 10%), Dados de Reroll caem 25% mais e +10% de chance
-      de ter 1 ba\xFA e 1 mercador a mais em cada run."
+      carta extra (come\xE7a em 10%), Dados de Reroll caem 25% mais, +10% de chance
+      de 1 ba\xFA extra e +10% de chance de 1 mercador extra em cada run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1143,8 +1143,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790707982336
     m_Localized: "Os golpes dos seus pets aplicam dano cont\xEDnuo por 3s (F\xEAnix:
-      Fogo; outros pets: Sangramento), causando {0} do golpe por segundo\n+{1} de
-      HP m\xE1ximo"
+      Queimadura; outros pets: Sangramento), causando {0} do dano do golpe por segundo\n+{1}
+      de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1451,7 +1451,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} de Tamanho do Urso (corpo, garras e fenda)
+    m_Localized: "+{0} de Tamanho do Urso (corpo, garras, Cabe\xE7ada e fenda)"
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1534,7 +1534,7 @@ MonoBehaviour:
   - m_Id: 1131936586960896
     m_Localized: "Seus proj\xE9teis e vinhas puxam os inimigos pr\xF3ximos para perto
       deles, como um \xEDm\xE3 (o raio e a for\xE7a crescem a cada n\xEDvel). Bosses
-      n\xE3o s\xE3o puxados\n+{1} de HP m\xE1ximo"
+      e mini bosses n\xE3o s\xE3o puxados\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1848,8 +1848,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. A flecha marca um inimigo
-      por 5s: o urso e os lobos ca\xE7am ele e causam 50% mais dano nele."
+    m_Localized: "Atira flechas na dire\xE7\xE3o da mira. Elas marcam um inimigo
+      por vez, por 5s: o urso e os lobos ca\xE7am ele e causam 50% mais dano nele."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -1884,8 +1884,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093274
     m_Localized: "Teleporta na dire\xE7\xE3o da mira. Na chegada, quem est\xE1 queimando
-      em volta explode, leva 150% do dano que a queimadura ainda ia causar e espalha
-      o fogo para quem est\xE1 ao lado."
+      em volta explode: a queimadura acaba, ele leva 150% do dano que ela ainda ia
+      causar, e quem est\xE1 ao lado sem queimar pega fogo por 4s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -2808,7 +2808,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544320
     m_Localized: "Suas l\xE2minas atravessam os inimigos em linha reta, as extras
-      ca\xE7am os mais feridos, e inimigos fracos s\xE3o executados."
+      ca\xE7am os mais feridos, e inimigos comuns com pouco HP s\xE3o executados."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2971,7 +2971,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "+{0} no limite de HP para executar (come\xE7a em 15%)"
+    m_Localized: "+{0} no limite de HP para executar (come\xE7a em 15%, ou 30% na
+      Forma Sombria)"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689103
@@ -3501,7 +3502,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284866
-    m_Localized: "+{0} Brasas no M\xE1ximo (come\xE7a em 8)"
+    m_Localized: "+{0} no Limite de Brasas (come\xE7a em 8)"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284867
@@ -3704,11 +3705,11 @@ MonoBehaviour:
   - m_Id: 4208662690959360
     m_Localized: "A arma de cada her\xF3i fica mais forte por n\xEDvel: Arqueiro
       +1 flecha \xB7 Mago +10% de \xE1rea da chama \xB7 B\xE1rbaro +1 inimigo por
-      espada (Terremoto: +5% de tamanho) \xB7 Druida +1 vinha (F\xFAria Primal: +5%
-      de tamanho do urso) \xB7 Ladino +1 bomba (Dan\xE7arino de L\xE2minas: +1 bumerangue)
-      \xB7 Cl\xE9rigo +1 Cobra de Fogo (B\xEAn\xE7\xE3o: +1 Orbe) \xB7 Paladino +1
-      martelo \xB7 Pistoleiro +1 bala (Fogo Infernal: +1 leque) \xB7 Assassino +1
-      l\xE2mina \xB7 Mago de Sangue +1 proj\xE9til de sangue."
+      espada arremessada (Terremoto: +5% de tamanho) \xB7 Druida +1 vinha (F\xFAria
+      Primal: +5% de tamanho do urso) \xB7 Ladino +1 bomba (Dan\xE7arino de L\xE2minas:
+      +1 bumerangue) \xB7 Cl\xE9rigo +1 Cobra de Fogo (B\xEAn\xE7\xE3o: +1 Orbe)
+      \xB7 Paladino +1 martelo \xB7 Pistoleiro +1 bala (Fogo Infernal: +1 leque)
+      \xB7 Assassino +1 l\xE2mina \xB7 Mago de Sangue +1 proj\xE9til de sangue."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385

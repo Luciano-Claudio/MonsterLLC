@@ -499,7 +499,7 @@ Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Blee
 Content;card.stat_blood_frenzy.title;Blood Frenzy;嗜血狂热;
 Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);生命低于40%时击杀敌人，伤害 +25%、移速 +25%，持续4秒（不可叠加）;
 Content;card.stat_collectors_instinct.title;Collector's Instinct;收藏家本能;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";磁铁范围翻倍。磁力牵引达到10级时，地图上所有掉落物（经验宝石和金币）无论多远都会飞向你;
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, everything enemies drop on the map (XP, gold, Meat, Reroll Dice...) flies to you, from any distance";磁铁范围翻倍。磁力牵引达到10级时，地图上敌人掉落的所有东西（经验、金币、肉、重掷骰子等）无论多远都会飞向你;
 Content;card.stat_critical_fever.title;Critical Fever;暴击狂热;
 Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";每次暴击使伤害 +2%、移速 +2%，最多叠加10层。持续4秒，每次新的暴击会刷新时间;
 Content;card.stat_crowd_breaker.title;Crowd Breaker;破阵者;
@@ -612,7 +612,7 @@ Content;card.ranger_primary_projectiles.title;Multishot;多重射击;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;箭矢 +{0};
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;猎人疾行;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
-Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;猎手疾行;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;猎人迅击;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.ranger_ultimate_area.title;Broad Blades;宽刃飞刀;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;飞刀大小 +{0};
@@ -625,7 +625,7 @@ Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing en
 Content;spec.mage_immolation.name;Immolation;烈焰焚身;
 Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下余烬，环绕你5秒并点燃其他敌人。;
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;凤凰契约;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";开局拥有一只造成你250%伤害的凤凰。传送让凤凰在爆炸中涅槃，大招召来一群凤凰。;
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. When you teleport, your phoenixes are reborn in explosions, and your Ultimate calls a flock.";开局拥有一只造成你250%伤害的凤凰。传送让凤凰在爆炸中涅槃，大招召来一群凤凰。;
 Content;spec.ranger_beastmaster.name;Beastmaster;兽王;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";你的箭会标记猎物，你的熊会追杀它。吹口哨让熊嘲讽敌人，或者召来狼群。;
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;猩红之箭;
@@ -645,7 +645,7 @@ Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;每�
 Content;shop.perm_growth.title;Growth;成长;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;每级使获得的经验增加5%（最高 +25%）。;
 Content;shop.perm_luck.title;Luck;幸运;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";每级：Boss掉落额外选卡机会的概率 +10%（初始10%），重掷骰子的掉落频率 +25%，每局额外出现1个宝箱和1个商人的概率 +10%。;
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";每级：Boss掉落额外选卡机会的概率 +10%（初始10%），重掷骰子的掉落频率 +25%，每局额外出现1个宝箱的概率 +10%，额外出现1个商人的概率 +10%。;
 Content;shop.perm_magnet.title;Magnet;磁铁;
 Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";每级使经验、金币和其他掉落物飞向你的距离增加20%（最高 +60%）。;
 Content;shop.perm_max_health.title;Max HP;生命上限;
@@ -679,7 +679,7 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;巨人体格;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";体型 +{0}（身体、挥砍和地裂）;
 Content;card.item_searing_bite.title;Searing Bite;灼热撕咬;
-Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Burn; other pets: Bleed), dealing {0} of the hit's damage per second
 +{1} max HP";"宠物的攻击附加3秒持续伤害（凤凰：燃烧；其他宠物：流血），每秒造成该次攻击伤害的{0}
 生命上限 +{1}";
 Content;card.item_vital_bond.title;Vital Bond;生命羁绊;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;野性耐心;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;头槌能量消耗 -{0};
 Content;card.druid_feral_size.title;Great Bear;巨熊;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";熊的体型 +{0}（身体、利爪和地裂）;
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws, Headbutt and Ground Crack)";熊的体型 +{0}（身体、利爪、头槌和地裂）;
 Content;shop.perm_druid_nature.title;Wild Growth;野性生长;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;翠绿恩泽：每级藤蔓 +1（最多 +5）。原始狂怒：每级熊的体型 +5%（最高 +25%）。;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;余震;
@@ -841,8 +841,8 @@ Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP give
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;觉醒武器;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);觉醒武器 +{0}：又一把剑漂浮在你身边，自动战斗（60%伤害）;
 Content;card.item_lodestone.title;Lodestone;磁石;
-Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled
-+{1} max HP";"你的投射物和藤蔓像磁铁一样将附近敌人吸向自身（范围和力度随等级提升）。对Boss无效
+Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
++{1} max HP";"你的投射物和藤蔓像磁铁一样将附近敌人吸向自身（范围和力度随等级提升）。对Boss和小Boss无效
 生命上限 +{1}";
 Content;card.item_auto_ultimate.title;Auto Ultimate;自动大招;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -949,7 +949,7 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;火焰喷射;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;喷出跟随瞄准方向的锥形火焰。火势猛烈：敌人会燃烧4秒。;
 Content;skill.mage_immolation.1.name;Combustion;爆燃;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";朝瞄准方向传送。传送后，周围每个燃烧的敌人都会爆炸，受到剩余燃烧伤害的150%，火焰还会蔓延到旁边的敌人。;
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";朝瞄准方向传送。传送后，周围每个燃烧的敌人都会爆炸：燃烧随之结束，并受到剩余燃烧伤害的150%；旁边未燃烧的敌人会被点燃4秒。;
 Content;skill.mage_immolation.2.name;Fireball;火球;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;投出火球，命中时爆炸，并留下一道火焰，灼烧踩上去的敌人。;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;火焰喷射;
@@ -959,7 +959,7 @@ Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanen
 Content;skill.mage_phoenix_pact.2.name;Flock;凤凰群;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身召来2只临时凤凰，它们登场时爆炸，并与你并肩作战10秒。;
 Content;skill.ranger_beastmaster.0.name;Arrow;箭矢;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;朝瞄准方向射箭。箭会标记一名敌人，持续5秒：你的熊和狼会追杀它，并对它多造成50%伤害。;
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";朝瞄准方向射箭。箭每次只能标记一名敌人，持续5秒：你的熊和狼会追杀它，并对它多造成50%伤害。;
 Content;skill.ranger_beastmaster.1.name;Roar;咆哮;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";吹口哨：4秒内，熊附近的普通敌人会转而攻击熊。如果没有熊，就召来一只。;
 Content;skill.ranger_beastmaster.2.name;Pack;兽群;
@@ -1213,7 +1213,7 @@ Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 1
 Content;shop.perm_gunslinger_bullets.title;Bullets;子弹;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";每级子弹 +1，最多 +5（地狱火：扇形弹幕数量 +1）。;
 Content;spec.assassin_executor.name;Executor;处决者;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";你的刀刃笔直贯穿敌人，额外的刀刃追猎伤势最重的目标，虚弱的敌人会被处决。;
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";你的刀刃笔直贯穿敌人，额外的刀刃追猎伤势最重的目标，低生命的普通敌人会被处决。;
 Content;skill.assassin_executor.0.name;Executioner's Thrust;处决突刺;
 Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";刀刃笔直贯穿敌人，并处决剩余生命低于15%的普通敌人。额外的刀刃追猎伤势最重的目标，造成一半伤害。忍者分身替你攻击，随后停留2秒，引诱并打击附近的敌人。;
 Content;skill.assassin_executor.1.name;Backstab;背刺;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;暴击率 +{0};
 Content;card.assassin_elite_damage.title;Giant Slayer;巨人杀手;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;对Boss和小Boss的伤害 +{0};
 Content;card.assassin_execute_threshold.title;Mercy Kill;仁慈一击;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);处决的生命阈值 +{0}（初始15%）;
+Content;card.assassin_execute_threshold.desc;"+{0} to the HP limit for executions (starts at 15%, or 30% in Shadow Form)";处决的生命阈值 +{0}（初始15%，暗影形态下为30%）;
 Content;card.assassin_explosion_area.title;Wide Blast;广域爆裂;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;爆裂影子范围 +{0};
 Content;card.assassin_explosion_damage.title;Volatile Shade;躁动暗影;
@@ -1485,7 +1485,7 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 风暴之剑 +2
 剑的弹射 +1";
 Content;shop.perm_signature.title;Legendary Weapon;传奇武器;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;每级强化所有英雄的武器：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：每把剑命中的敌人 +1（地震：体型 +5%） · 德鲁伊：藤蔓 +1（原始狂怒：熊的体型 +5%） · 盗贼：炸弹 +1（刃舞者：回旋镖 +1） · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per thrown sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;每级强化所有英雄的武器：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：每把掷出的剑命中的敌人 +1（地震：体型 +5%） · 德鲁伊：藤蔓 +1（原始狂怒：熊的体型 +5%） · 盗贼：炸弹 +1（刃舞者：回旋镖 +1） · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
 Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands狼群;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
 -40% Ultimate energy cost";"狼 +3

@@ -342,8 +342,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638854
     m_Localized: "Double la port\xE9e de ton Aimant. Avec Attraction magn\xE9tique
-      au niveau 10, tout le loot de la map (gemmes d'XP et pi\xE8ces d'or) vole vers
-      toi, peu importe la distance"
+      au niveau 10, tout ce que les ennemis l\xE2chent sur la map (XP, or, viande,
+      d\xE9s de reroll...) vole vers toi, peu importe la distance"
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -835,7 +835,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: "H\xE2te du chasseur"
+    m_Localized: "\xC9lan du chasseur"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -986,8 +986,8 @@ MonoBehaviour:
   - m_Id: 1168936963
     m_Localized: "Par niveau\_: +10% de chances que les boss l\xE2chent un choix
       de carte en plus (10% au d\xE9part), les D\xE9s de reroll tombent 25% plus
-      souvent, et +10% de chances d'avoir 1 coffre et 1 marchand en plus \xE0 chaque
-      run."
+      souvent, +10% de chances d'avoir 1 coffre en plus et +10% de chances d'avoir
+      1 marchand en plus \xE0 chaque run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1155,8 +1155,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790707982336
     m_Localized: "Les coups de tes familiers appliquent des d\xE9g\xE2ts sur la dur\xE9e
-      pendant 3 s (Ph\xE9nix\_: Feu\_; autres familiers\_: Saignement), \xE0 hauteur
-      de {0} des d\xE9g\xE2ts du coup par seconde\n+{1} de PV max"
+      pendant 3 s (Ph\xE9nix\_: Br\xFBlure\_; autres familiers\_: Saignement), \xE0
+      hauteur de {0} des d\xE9g\xE2ts du coup par seconde\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1453,7 +1453,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} de taille de l'Ours (corps, griffes et fissure)
+    m_Localized: "+{0} de taille de l'Ours (corps, griffes, Coup de t\xEAte et fissure)"
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1536,8 +1536,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1131936586960896
     m_Localized: "Tes projectiles et tes lianes attirent les ennemis proches comme
-      un aimant (le rayon et la force augmentent \xE0 chaque niveau). Les boss ne
-      sont pas attir\xE9s\n+{1} de PV max"
+      un aimant (le rayon et la force augmentent \xE0 chaque niveau). Les boss et
+      les mini-boss ne sont pas attir\xE9s\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1891,9 +1891,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093274
     m_Localized: "Te t\xE9l\xE9porte l\xE0 o\xF9 tu vises. \xC0 l'arriv\xE9e, chaque
-      ennemi en feu autour de toi explose, subit 150% des d\xE9g\xE2ts de br\xFBlure
-      qu'il lui restait \xE0 prendre, et le feu se propage aux ennemis \xE0 c\xF4t\xE9
-      de lui."
+      ennemi en feu autour de toi explose\_: sa br\xFBlure s'arr\xEAte, il subit
+      150% des d\xE9g\xE2ts qu'il lui restait \xE0 prendre, et les ennemis proches
+      qui ne br\xFBlaient pas prennent feu pendant 4 s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1938,9 +1938,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Tire des fl\xE8ches l\xE0 o\xF9 tu vises. La fl\xE8che marque un
-      ennemi pendant 5 s\_: ton ours et tes loups le chassent et lui infligent 50%
-      de d\xE9g\xE2ts en plus."
+    m_Localized: "Tire des fl\xE8ches l\xE0 o\xF9 tu vises. Elles marquent un seul
+      ennemi \xE0 la fois, pendant 5 s\_: ton ours et tes loups le chassent et lui
+      infligent 50% de d\xE9g\xE2ts en plus."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -2810,7 +2810,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544320
     m_Localized: "Tes lames transpercent les ennemis en ligne droite, les lames suppl\xE9mentaires
-      chassent les plus bless\xE9s, et les ennemis affaiblis sont ex\xE9cut\xE9s."
+      chassent les plus bless\xE9s, et les ennemis communs \xE0 faibles PV sont ex\xE9cut\xE9s."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -2926,7 +2926,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "+{0} au seuil de PV pour ex\xE9cuter (15% au d\xE9part)"
+    m_Localized: "+{0} au seuil de PV pour ex\xE9cuter (15% au d\xE9part, ou 30%
+      en Forme d'ombre)"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3698,11 +3699,11 @@ MonoBehaviour:
   - m_Id: 4208662690959360
     m_Localized: "L'arme de chaque h\xE9ros devient plus forte par niveau\_: R\xF4deur
       +1 fl\xE8che \xB7 Mage +10% de zone de la flamme \xB7 Barbare +1 ennemi par
-      \xE9p\xE9e (S\xE9isme\_: +5% de taille) \xB7 Druide +1 liane (Fureur primitive\_:
-      +5% de taille de l'ours) \xB7 Voleur +1 bombe (Danselame\_: +1 boomerang) \xB7
-      Clerc +1 serpent de feu (B\xE9n\xE9diction\_: +1 orbe) \xB7 Paladin +1 marteau
-      \xB7 Pistolero +1 balle (Feu infernal\_: +1 gerbe) \xB7 Assassin +1 lame \xB7
-      Mage de sang +1 trait de sang."
+      \xE9p\xE9e lanc\xE9e (S\xE9isme\_: +5% de taille) \xB7 Druide +1 liane (Fureur
+      primitive\_: +5% de taille de l'ours) \xB7 Voleur +1 bombe (Danselame\_: +1
+      boomerang) \xB7 Clerc +1 serpent de feu (B\xE9n\xE9diction\_: +1 orbe) \xB7
+      Paladin +1 marteau \xB7 Pistolero +1 balle (Feu infernal\_: +1 gerbe) \xB7
+      Assassin +1 lame \xB7 Mage de sang +1 trait de sang."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385

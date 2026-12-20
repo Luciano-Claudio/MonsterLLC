@@ -499,7 +499,7 @@ Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Blee
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Кровавое безумие;
 Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Убийство врага, когда у тебя меньше 40% HP, даёт +25% к урону и +25% к скорости бега на 4 с (не стакается)";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Инстинкт собирателя;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Удваивает радиус магнита. Когда «Магнитное притяжение» достигает уровня 10, весь лут на карте (кристаллы опыта и золотые монеты) летит к тебе с любого расстояния";
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, everything enemies drop on the map (XP, gold, Meat, Reroll Dice...) flies to you, from any distance";"Удваивает радиус магнита. Когда «Магнитное притяжение» достигает уровня 10, всё, что роняют враги на карте (опыт, золото, мясо, кубики реролла...), летит к тебе с любого расстояния";
 Content;card.stat_critical_fever.title;Critical Fever;Критическая лихорадка;
 Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";"Каждый критический удар даёт +2% к урону и +2% к скорости бега, до 10 стаков. Они держатся 4 с, и каждый новый крит обновляет время";
 Content;card.stat_crowd_breaker.title;Crowd Breaker;Гроза толпы;
@@ -625,7 +625,7 @@ Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing en
 Content;spec.mage_immolation.name;Immolation;Испепеление;
 Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Твоё пламя сильно жжёт. Телепорт взрывает горение у всех врагов вокруг, а горящие враги, умирая, оставляют угли, которые 5 с кружат вокруг тебя и поджигают других.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Пакт феникса;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"В начале у тебя есть феникс, который наносит 250% твоего урона. При телепорте фениксы перерождаются со взрывом, а ульта призывает целую стаю.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. When you teleport, your phoenixes are reborn in explosions, and your Ultimate calls a flock.";"В начале у тебя есть феникс, который наносит 250% твоего урона. При телепорте фениксы перерождаются со взрывом, а ульта призывает целую стаю.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Повелитель зверей;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Твоя стрела помечает добычу, и медведь на неё охотится. Свистни, чтобы медведь отвлёк врагов на себя, или позови стаю.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Багровая стрела;
@@ -645,7 +645,7 @@ Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;Ты
 Content;shop.perm_growth.title;Growth;Рост;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Ты получаешь на 5% больше опыта за уровень (до +25%).;
 Content;shop.perm_luck.title;Luck;Удача;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"За уровень: +10% к шансу, что босс даст дополнительный выбор карты (изначально 10%), кубики реролла падают на 25% чаще и +10% к шансу на 1 дополнительный сундук и 1 дополнительного торговца в каждом забеге.";
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";"За уровень: +10% к шансу, что босс даст дополнительный выбор карты (изначально 10%), кубики реролла падают на 25% чаще, +10% к шансу на 1 дополнительный сундук и +10% к шансу на 1 дополнительного торговца в каждом забеге.";
 Content;shop.perm_magnet.title;Magnet;Магнит;
 Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"Опыт, золото и другой лут летят к тебе с расстояния на 20% больше за уровень (до +60%).";
 Content;shop.perm_max_health.title;Max HP;Макс. HP;
@@ -679,7 +679,7 @@ Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per
 Content;card.barbarian_size.title;Giant's Build;Стать гиганта;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} к размеру (тело, взмах и разлом)";
 Content;card.item_searing_bite.title;Searing Bite;Жгучий укус;
-Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
+Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Burn; other pets: Bleed), dealing {0} of the hit's damage per second
 +{1} max HP";"Удары твоих питомцев накладывают на 3 с периодический урон (феникс: горение; остальные: кровотечение): {0} урона удара в секунду
 +{1} к макс. HP";
 Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Дикое терпение;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} к затратам энергии удара головой;
 Content;card.druid_feral_size.title;Great Bear;Большой медведь;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";"+{0} к размеру медведя (тело, когти и разлом)";
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws, Headbutt and Ground Crack)";"+{0} к размеру медведя (тело, когти, Удар головой и разлом)";
 Content;shop.perm_druid_nature.title;Wild Growth;Дикий рост;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Благодать леса: +1 лоза за уровень (до +5). Первобытная ярость: +5% к размеру медведя за уровень (до +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Подземные толчки;
@@ -841,8 +841,8 @@ Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP give
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Пробуждённое оружие;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} к числу пробуждённых мечей: ещё один меч парит рядом и сражается сам (60% урона);
 Content;card.item_lodestone.title;Lodestone;Магнетит;
-Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses are not pulled
-+{1} max HP";"Твои снаряды и лозы притягивают к себе врагов рядом, как магнит (радиус и сила растут с каждым уровнем). На боссов не действует
+Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
++{1} max HP";"Твои снаряды и лозы притягивают к себе врагов рядом, как магнит (радиус и сила растут с каждым уровнем). На боссов и мини-боссов не действует
 +{1} к макс. HP";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Автоульта;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -949,7 +949,7 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;"Выдыхаешь конус огня, который следует за прицелом. Огонь жжёт сильно: враги горят 4 секунды.";
 Content;skill.mage_immolation.1.name;Combustion;Воспламенение;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Телепортируешься в сторону прицела. После телепорта каждый горящий враг вокруг взрывается, получает 150% оставшегося урона от горения, и огонь перекидывается на врагов рядом с ним.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Телепортируешься в сторону прицела. После телепорта каждый горящий враг вокруг взрывается: горение заканчивается, враг получает 150% оставшегося от него урона, а враги рядом, которые ещё не горели, загораются на 4 с.";
 Content;skill.mage_immolation.2.name;Fireball;Огненный шар;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;"Бросаешь огненный шар, который взрывается при попадании и оставляет огненный след, обжигающий всех, кто по нему пройдёт.";
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Огнемёт;
@@ -959,7 +959,7 @@ Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanen
 Content;skill.mage_phoenix_pact.2.name;Flock;Стая фениксов;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;"Клон призывает 2 временных фениксов, которые появляются со взрывом и 10 с сражаются рядом с тобой.";
 Content;skill.ranger_beastmaster.0.name;Arrow;Стрела;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Стреляешь в сторону прицела. Стрела помечает одного врага на 5 с: медведь и волки охотятся на него и наносят ему на 50% больше урона.;
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";"Стреляешь в сторону прицела. Стрелы помечают только одного врага за раз, на 5 с: медведь и волки охотятся на него и наносят ему на 50% больше урона.";
 Content;skill.ranger_beastmaster.1.name;Roar;Рёв;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Свистишь, и 4 с обычные враги рядом с медведем атакуют его, а не тебя. Если медведя нет, свист призовёт его.";
 Content;skill.ranger_beastmaster.2.name;Pack;Стая;
@@ -1213,7 +1213,7 @@ Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 1
 Content;shop.perm_gunslinger_bullets.title;Bullets;Пули;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 пуля за уровень, до +5 (Адское пламя: +1 веер).";
 Content;spec.assassin_executor.name;Executor;Палач;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Твои клинки пронзают врагов по прямой, дополнительные клинки охотятся на самых раненых, а ослабленных врагов ты казнишь.";
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";"Твои клинки пронзают врагов по прямой, дополнительные клинки охотятся на самых раненых, а обычных врагов с низким HP ты казнишь.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Выпад палача;
 Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Пронзаешь врагов по прямой и казнишь обычных, у кого осталось меньше 15% HP. Дополнительные клинки охотятся на самых раненых и наносят половину урона. Клон-ниндзя атакует за тебя, а потом ещё 2 с приманивает и бьёт врагов рядом.";
 Content;skill.assassin_executor.1.name;Backstab;Удар в спину;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} к шансу крит
 Content;card.assassin_elite_damage.title;Giant Slayer;Убийца гигантов;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} к урону по боссам и мини-боссам;
 Content;card.assassin_execute_threshold.title;Mercy Kill;Удар милосердия;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} к порогу HP для казни (изначально 15%);
+Content;card.assassin_execute_threshold.desc;"+{0} to the HP limit for executions (starts at 15%, or 30% in Shadow Form)";"+{0} к порогу HP для казни (изначально 15%, в Облике тени 30%)";
 Content;card.assassin_explosion_area.title;Wide Blast;Широкий взрыв;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} к области взрывной тени;
 Content;card.assassin_explosion_damage.title;Volatile Shade;Нестабильная тень;
@@ -1485,7 +1485,7 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +2 меча бури
 +1 рикошет меча";
 Content;shop.perm_signature.title;Legendary Weapon;Легендарка;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;Оружие каждого героя становится сильнее за уровень: Следопыт +1 стрела · Маг +10% к области пламени · Варвар +1 враг на меч (Землетрясение: +5% к размеру) · Друид +1 лоза (Первобытная ярость: +5% к размеру медведя) · Разбойник +1 бомба (Танцор клинков: +1 бумеранг) · Жрец +1 огненная змея (Благословение: +1 сфера) · Паладин +1 молот · Стрелок +1 пуля (Адское пламя: +1 веер) · Ассасин +1 клинок · Маг крови +1 сгусток крови.;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per thrown sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;Оружие каждого героя становится сильнее за уровень: Следопыт +1 стрела · Маг +10% к области пламени · Варвар +1 враг на брошенный меч (Землетрясение: +5% к размеру) · Друид +1 лоза (Первобытная ярость: +5% к размеру медведя) · Разбойник +1 бомба (Танцор клинков: +1 бумеранг) · Жрец +1 огненная змея (Благословение: +1 сфера) · Паладин +1 молот · Стрелок +1 пуля (Адское пламя: +1 веер) · Ассасин +1 клинок · Маг крови +1 сгусток крови.;
 Content;card.badlands_ranger_pack.title;Badlands Pack;Стая Badlands;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
 -40% Ultimate energy cost";"+3 к числу волков

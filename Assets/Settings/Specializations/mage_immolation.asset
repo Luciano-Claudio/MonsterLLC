@@ -28,8 +28,8 @@ MonoBehaviour:
   skillDescriptions:
   - 'Breathes a cone of fire that follows your aim. The fire burns hard: enemies
     burn for 4 seconds.'
-  - Teleports toward your aim. On arrival, every burning enemy around you explodes,
-    taking 150% of the burn damage it still had left, and the fire spreads to enemies
-    next to it.
+  - 'Teleports toward your aim. On arrival, every burning enemy around you explodes:
+    its burn ends, it takes 150% of the burn damage that was left, and nearby enemies
+    that weren''t burning catch fire for 4s.'
   - Throws a fireball that explodes on impact and leaves a trail of fire that burns
     whoever walks over it.
