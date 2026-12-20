@@ -176,7 +176,7 @@ UI Text;ui.void.ultimate_charge;Ultimate Charged;Ultimate Carregada;
 UI Text;ui.void.magnet;Magnet;Ímã;
 UI Text;ui.void.sky_chest;Sky Chest;Baú do Céu;
 UI Text;ui.void.fury;Fury;Fúria;
-UI Text;ui.void.free_shift;Free Shift;Shift Livre;
+UI Text;ui.void.free_shift;No Survival Cooldown;Sobrevivência sem Cooldown;
 UI Text;ui.void.double_gold;Double Gold;Ouro em Dobro;
 UI Text;ui.void.feast;Feast;Banquete;
 UI Text;ui.void.shrink;Shrink;Encolher;
@@ -215,7 +215,7 @@ UI Text;ui.skill.energy_cost;Energy cost;Custo de Energia;
 UI Text;ui.skill.duration;Duration;Duração;
 UI Text;ui.skill.count;Count;Quantidade;
 UI Text;ui.skill.primary;Primary Attack;Ataque Primário;
-UI Text;ui.skill.shift;Shift;Shift;
+UI Text;ui.skill.shift;Survival;Sobrevivência;
 UI Text;ui.skill.ultimate;Ultimate;Ultimate;
 UI Text;ui.skill.damage_per_second;Damage per second;Dano por segundo;
 UI Text;ui.summary.tab.summary;Summary;Resumo;
@@ -293,7 +293,7 @@ UI Text;ui.loading.step_hero;Creating hero;Criando o herói;
 UI Text;ui.loading.step_world;Generating world;Gerando o mundo;
 UI Text;ui.loading.step_enter;Entering world;Entrando no mundo;
 UI Text;ui.loading.random_map;Random map;Mapa aleatório;
-UI Text;ui.tip.01;"Auto Play uses your attack, Shift and Ultimate for you. You only need to move.";"O Auto Play usa o ataque, o Shift e a Ultimate por você. Você só precisa se mover.";
+UI Text;ui.tip.01;"Auto Play uses your attack, Survival skill and Ultimate for you. You only need to move.";"O Auto Play usa o ataque, a Sobrevivência e a Ultimate por você. Você só precisa se mover.";
 UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;Cada herói tem 2 especializações: você escolhe uma no começo de cada run.;
 UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;O ouro que você coleta fica com você depois da run. Gaste em Upgrades.;
 UI Text;ui.tip.04;Upgrades count for every hero.;Os Upgrades valem para todos os heróis.;
@@ -397,8 +397,8 @@ Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, 
 +{1} max HP";"Os ticks de sangramento, queimadura ou veneno ganham {0} de chance de crítico
 +{1} de HP máximo";
 Content;card.item_deadeye_lens.title;Deadeye Lens;Lente do Atirador;
-Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Shift and Ultimate)
-+{1} max HP";"+{0} de chance de crítico em todos os ataques diretos (primário, Shift e Ultimate)
+Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Survival and Ultimate)
++{1} max HP";"+{0} de chance de crítico em todos os ataques diretos (primário, Sobrevivência e Ultimate)
 +{1} de HP máximo";
 Content;card.item_echo_fang.title;Echo Fang;Presa do Eco;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
@@ -481,8 +481,8 @@ Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in 
 +{1} max HP";"Quando um inimigo te acerta, você dispara espinhos em círculo (4 no nível 1, +2 por nível), cada um causando {0} do seu HP máximo
 +{1} de HP máximo";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Cálice da Fonte;
-Content;card.item_wellspring_chalice.desc;"Using Shift heals {0} of your max HP (once every 10s)
-+{1} max HP";"Usar o Shift recupera {0} do HP máximo (uma vez a cada 10s)
+Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
++{1} max HP";"Usar a habilidade de Sobrevivência recupera {0} do HP máximo (uma vez a cada 10s)
 +{1} de HP máximo";
 Content;card.item_windpiercer_charm.title;Windpiercer Charm;Amuleto Corta-Vento;
 Content;card.item_windpiercer_charm.desc;"Your projectiles fly {0} faster and reach {0} farther
@@ -529,7 +529,7 @@ Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the le
 Content;card.stat_predators_focus.title;Predator's Focus;Foco do Predador;
 Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Switching targets resets it;Cada acerto seguido do ataque primário no mesmo inimigo causa +5% de dano nele (até +50%). Trocar de alvo zera o bônus;
 Content;card.stat_relentless_casting.title;Relentless Casting;Conjuração Incansável;
-Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Shift cooldown by 0.25s (up to 1.5s per second);"Cada acerto do ataque primário reduz o cooldown do Shift em 0,25s (até 1,5s por segundo)";
+Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Survival cooldown by 0.25s (up to 1.5s per second);"Cada acerto do ataque primário reduz o cooldown da Sobrevivência em 0,25s (até 1,5s por segundo)";
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Impulso Incansável;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area";"Depois de 2s andando sem parar, seu próximo ataque primário causa +50% de dano com +30% de área";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Destino do Ricochete;
@@ -539,7 +539,7 @@ Content;card.stat_scars_of_battle.desc;Each time an enemy hits you: +3% damage r
 Content;card.stat_shield_battery.title;Shield Battery;Bateria de Escudo;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Quando sua bolha quebra, ganha 20% de energia da Ultimate";
 Content;card.stat_spirit_link.title;Spirit Link;Elo Espiritual;
-Content;card.stat_spirit_link.desc;"Using Shift gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";"Usar o Shift dá 10% de energia da Ultimate e chama raios em até 8 inimigos próximos (bosses primeiro), que ficam atordoados por um instante";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";"Usar a habilidade de Sobrevivência dá 10% de energia da Ultimate e chama raios em até 8 inimigos próximos (bosses primeiro), que ficam atordoados por um instante";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Legado do Sobrevivente;
 Content;card.stat_survivors_legacy.desc;Each boss or mini boss you kill gives +5% Ultimate energy gain (up to +50%). Killing a boss instantly fills 25% of your Ultimate;Cada boss ou mini boss que você mata dá +5% de ganho de energia da Ultimate (até +50%). Matar um boss enche 25% da Ultimate na hora;
 Content;card.stat_titans_tribute.title;Titan's Tribute;Tributo do Titã;
@@ -613,7 +613,7 @@ Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} Flecha;
 Content;card.ranger_shift_anim_speed.title;Quick Whistle;Assobio Rápido;
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} de Velocidade do Assobio;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Pressa do Caçador;
-Content;card.ranger_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown da Sobrevivência;
 Content;card.ranger_ultimate_anim_speed.title;Swift Knives;Facas Velozes;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} de Velocidade da Animação da Ultimate;
 Content;card.ranger_ultimate_area.title;Broad Blades;Lâminas Largas;
@@ -631,11 +631,11 @@ Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport ma
 Content;spec.ranger_beastmaster.name;Beastmaster;Mestre das Feras;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Sua flecha marca a presa e o urso caça. Assobie para o urso provocar, ou chame a matilha.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Flecha Carmesim;
-Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Shift detonates every bleed on screen and the blood heals you.;Suas flechas acumulam Sangramento. O Shift estoura todos os sangramentos da tela e o sangue cura você.;
+Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Your Survival skill detonates every bleed on screen and the blood heals you.;Suas flechas acumulam Sangramento. A habilidade de Sobrevivência estoura todos os sangramentos da tela e o sangue cura você.;
 Content;shop.perm_armor.title;Armor;Armadura;
 Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 10%).;Reduz o dano recebido em 2% por nível (até 10%).;
 Content;shop.perm_cooldown.title;Cooldown;Cooldown;
-Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Shift by 20% per level (up to 60%).;Reduz o cooldown do ataque primário e do Shift em 20% por nível (até 60%).;
+Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;Reduz o cooldown do ataque primário e da Sobrevivência em 20% por nível (até 60%).;
 Content;shop.perm_curse.title;Curse;Maldição;
 Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";"Por nível: +20% de monstros, XP, ouro, HP máximo e velocidade de movimento para você. Os monstros ganham +10% de HP, velocidade e dano.";
 Content;shop.perm_damage.title;Damage;Dano;
@@ -743,7 +743,7 @@ Content;card.badlands_ranger_primary.desc;"+50% Shot damage
 +30% de Tamanho da Flecha
 +2 Flechas";
 Content;card.badlands_ranger_shift.title;Badlands Instinct;Instinto das Badlands;
-Content;card.badlands_ranger_shift.desc;-50% Shift cooldown;-50% de cooldown do Shift;
+Content;card.badlands_ranger_shift.desc;-50% Survival cooldown;-50% de cooldown da Sobrevivência;
 Content;card.badlands_ranger_ultimate.title;Badlands Blades;Lâminas das Badlands;
 Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1067,7 +1067,7 @@ Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pu
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Espadas Giratórias;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";"Invoca espadas que giram em volta de você, acertando todo inimigo que tocam. Dá 2 cargas de escudo.";
 Content;spec.paladin_judgment.name;Judgment;Julgamento;
-Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Shift throws a ricocheting shield and your Ultimate drops a hammer from the sky.;Seus martelos empurram e atordoam os inimigos. O Shift arremessa um escudo que ricocheteia e a Ultimate derruba um martelo do céu.;
+Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;Seus martelos empurram e atordoam os inimigos. A habilidade de Sobrevivência arremessa um escudo que ricocheteia e a Ultimate derruba um martelo do céu.;
 Content;skill.paladin_judgment.0.name;Hammer Throw;Arremesso de Martelo;
 Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Arremessa um martelo que explode no impacto. Todo acerto empurra os inimigos e os atordoa por pouco tempo, até 2 vezes por inimigo.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Escudo do Vingador;
@@ -1161,8 +1161,8 @@ Content;card.badlands_gunslinger_deadeye_primary.desc;"+50% Primary damage
 -40% de cooldown do Primário
 +1 inimigo atravessado por bala";
 Content;card.badlands_gunslinger_deadeye_shift.title;Badlands Charge;Carga das Badlands;
-Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Shift cooldown
-+50% Charged Shot damage";"-40% de cooldown do Shift
+Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Survival cooldown
++50% Charged Shot damage";"-40% de cooldown da Sobrevivência
 +50% de dano do Tiro Carregado";
 Content;card.badlands_gunslinger_deadeye_ultimate.title;Badlands Dead Eye;Olho Mortal das Badlands;
 Content;card.badlands_gunslinger_deadeye_ultimate.desc;"+50% Ultimate damage
@@ -1175,8 +1175,8 @@ Content;card.badlands_gunslinger_hellfire_primary.desc;"+50% Primary damage
 -40% de cooldown do Primário
 +1s de duração da Poça de Fogo";
 Content;card.badlands_gunslinger_hellfire_shift.title;Badlands Blast;Rajada das Badlands;
-Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Shift cooldown
-+4 Blast Recoil pellets";"-40% de cooldown do Shift
+Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Survival cooldown
++4 Blast Recoil pellets";"-40% de cooldown da Sobrevivência
 +4 balas do Recuo Explosivo";
 Content;card.badlands_gunslinger_hellfire_ultimate.title;Badlands Ring of Fire;Anel de Fogo das Badlands;
 Content;card.badlands_gunslinger_hellfire_ultimate.desc;"+50% Ultimate damage
@@ -1197,9 +1197,9 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} B
 Content;card.gunslinger_range.title;Long Barrel;Cano Longo;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} de Alcance da Bala;
 Content;card.gunslinger_recoil.title;Big Kick;Coice Forte;
-Content;card.gunslinger_recoil.desc;+{0} Shift Recoil;+{0} de Recuo do Shift;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;+{0} de Recuo da Sobrevivência;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Recarga Rápida;
-Content;card.gunslinger_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown da Sobrevivência;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Rajada Escaldante;
 Content;card.gunslinger_shift_damage.desc;+{0} Blast Recoil Damage;+{0} de Dano do Recuo Explosivo;
 Content;card.gunslinger_shift_pellets.title;Buckshot;Chumbo Grosso;
@@ -1259,7 +1259,7 @@ Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;+{0}s de duraç
 Content;card.assassin_shadow_slow.title;Cold Shade;Sombra Gélida;
 Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;Sombras congelam por um instante os monstros que as tocam;
 Content;card.assassin_shift_cooldown.title;Quick Step;Passo Rápido;
-Content;card.assassin_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown da Sobrevivência;
 Content;card.assassin_teleport_range.title;Far Step;Passo Distante;
 Content;card.assassin_teleport_range.desc;+{0} Teleport Range;+{0} de Alcance do Teleporte;
 Content;card.assassin_ult_cost_executor.title;Patient Killer;Matador Paciente;
@@ -1293,8 +1293,8 @@ When a Shadow fades, it strikes the nearest monster";"+50% de dano do Primário
 -40% de cooldown do Primário
 Quando uma Sombra some, ela golpeia o monstro mais perto";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Iscas das Badlands;
-Content;card.badlands_assassin_shadow_shift.desc;"-40% Shift cooldown
-The teleport leaves 3 Exploding Shadows";"-40% de cooldown do Shift
+Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
+The teleport leaves 3 Exploding Shadows";"-40% de cooldown da Sobrevivência
 O teleporte deixa 3 Sombras Explosivas";
 Content;card.badlands_assassin_shadow_ultimate.title;Badlands Eclipse;Eclipse das Badlands;
 Content;card.badlands_assassin_shadow_ultimate.desc;"+50% Ultimate damage
@@ -1327,10 +1327,10 @@ Shots cost no HP while you are below 50%";"+50% de dano do Primário
 -40% de cooldown do Primário
 Disparos não custam HP quando você está abaixo de 50%";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Hemorragia das Badlands;
-Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Shift damage
--40% Shift cooldown
-Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% de dano do Shift
--40% de cooldown do Shift
+Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% de dano da Sobrevivência
+-40% de cooldown da Sobrevivência
 Sugar um inimigo sangrando espalha o sangramento para os vizinhos";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Banho de Sangue das Badlands;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
@@ -1345,11 +1345,11 @@ Blood bolts that kill summon a temporary Elemental";"+50% de dano do Primário
 -40% de cooldown do Primário
 Projéteis que matam invocam um Elemental temporário";
 Content;card.badlands_bloodmage_summoner_shift.title;Badlands Brood;Ninhada das Badlands;
-Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Shift damage
--40% Shift cooldown
-The Shift summons 2 Elementals";"+50% de dano do Shift
--40% de cooldown do Shift
-O Shift invoca 2 Elementais";
+Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Your Survival skill summons 2 Elementals";"+50% de dano da Sobrevivência
+-40% de cooldown da Sobrevivência
+A habilidade de Sobrevivência invoca 2 Elementais";
 Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Explosão de Sangue das Badlands;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1363,9 +1363,9 @@ Content;card.bloodmage_bleed_duration.desc;+{0}s Bleeding duration;+{0}s de dura
 Content;card.bloodmage_cooldown.title;Quick Casting;Conjuração Rápida;
 Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;-{0} de Cooldown do Primário;
 Content;card.bloodmage_drain_damage.title;Deep Drain;Sangria Profunda;
-Content;card.bloodmage_drain_damage.desc;+{0} Shift Damage;+{0} de Dano do Shift;
+Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;+{0} de dano da Sobrevivência;
 Content;card.bloodmage_drain_heal.title;Blood Feast;Banquete de Sangue;
-Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;+{0} de cura do Shift em inimigos sangrando;
+Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;+{0} de cura da Sobrevivência em inimigos sangrando;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Sangue Barato;
 Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;-{0} de custo de HP por disparo;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Fúria Elemental;
@@ -1381,7 +1381,7 @@ Content;card.bloodmage_projectiles.desc;+{0} Blood Bolt;+{0} Projétil de Sangue
 Content;card.bloodmage_range.title;Long Vein;Veia Longa;
 Content;card.bloodmage_range.desc;+{0} Blood Bolt Range;+{0} de Alcance do Projétil de Sangue;
 Content;card.bloodmage_shift_cooldown.title;Thirst;Sede;
-Content;card.bloodmage_shift_cooldown.desc;-{0} Shift Cooldown;-{0} de Cooldown do Shift;
+Content;card.bloodmage_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown da Sobrevivência;
 Content;card.bloodmage_summon_count.title;Blood Horde;Horda de Sangue;
 Content;card.bloodmage_summon_count.desc;+{0} Elemental summoned by the Ultimate;+{0} Elemental invocado pela Ultimate;
 Content;card.bloodmage_summon_damage.title;Fierce Spawn;Cria Feroz;
@@ -1389,7 +1389,7 @@ Content;card.bloodmage_summon_damage.desc;+{0} temporary Elemental damage;+{0} d
 Content;card.bloodmage_summon_duration.title;Lasting Blood;Sangue Duradouro;
 Content;card.bloodmage_summon_duration.desc;+{0}s temporary Elemental duration;+{0}s de duração dos Elementais temporários;
 Content;card.bloodmage_summoner_heal.title;Lifeblood;Sangue Vital;
-Content;card.bloodmage_summoner_heal.desc;+{0} Shift healing;+{0} de cura do Shift;
+Content;card.bloodmage_summoner_heal.desc;+{0} Survival healing;+{0} de cura da Sobrevivência;
 Content;card.bloodmage_ult_area.title;Wide Ring;Anel Amplo;
 Content;card.bloodmage_ult_area.desc;+{0} Ultimate Area;+{0} de Área da Ultimate;
 Content;card.bloodmage_ult_cost_sacrifice.title;Martyr;Mártir;

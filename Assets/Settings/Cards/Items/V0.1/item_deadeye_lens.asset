@@ -15,8 +15,8 @@ MonoBehaviour:
   id: item_deadeye_lens
   kind: 0
   title: Deadeye Lens
-  description: '+{0} critical hit chance on all direct attacks (primary, Shift and
-    Ultimate)
+  description: '+{0} critical hit chance on all direct attacks (primary, Survival
+    and Ultimate)
 
     +{1} max HP'
   icon: {fileID: 1265996829, guid: af68189c4ba8721488d56e071db5c551, type: 3}
@@ -24,10 +24,12 @@ MonoBehaviour:
   stat: 42
   valuePerLevel: 0.12
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

@@ -20,7 +20,7 @@ UI Text;settings.display.fullscreen;Fullscreen;Полный экран;
 UI Text;settings.controls.action;Action;Действие;
 UI Text;settings.controls.primary_attack;Primary Attack;Основная атака;
 UI Text;settings.controls.ultimate;Ultimate;Ульта;
-UI Text;settings.controls.survival_skill;Survival Skill;Навык Shift;
+UI Text;settings.controls.survival_skill;Survival Skill;Навык выживания;
 UI Text;settings.controls.move_up;Move Up;Вверх;
 UI Text;settings.controls.move_down;Move Down;Вниз;
 UI Text;settings.controls.move_left;Move Left;Влево;
@@ -29,7 +29,7 @@ UI Text;settings.controls.interact;Interact;Взаимодействие;
 UI Text;settings.controls.menu;Menu;Меню;
 UI Text;pause.resume;Resume;Продолжить;
 UI Text;pause.main_menu;Main Menu;Главное меню;
-UI Text;shop.perks.area.survival;Survival;Shift;
+UI Text;shop.perks.area.survival;Survival;Выживание;
 UI Text;resume.totals.total;Total:;Итого:;
 UI Text;shop.talents.reroll_button;Reroll;Реролл;
 UI Text;txt.classic;Classic;Классика;
@@ -176,7 +176,7 @@ UI Text;ui.void.ultimate_charge;Ultimate Charged;Ульта заряжена;
 UI Text;ui.void.magnet;Magnet;Магнит;
 UI Text;ui.void.sky_chest;Sky Chest;Сундук с неба;
 UI Text;ui.void.fury;Fury;Ярость;
-UI Text;ui.void.free_shift;Free Shift;Shift без перезарядки;
+UI Text;ui.void.free_shift;No Survival Cooldown;Выживание без перезарядки;
 UI Text;ui.void.double_gold;Double Gold;Двойное золото;
 UI Text;ui.void.feast;Feast;Пир;
 UI Text;ui.void.shrink;Shrink;Уменьшение;
@@ -215,7 +215,7 @@ UI Text;ui.skill.energy_cost;Energy cost;Затраты энергии;
 UI Text;ui.skill.duration;Duration;Длительность;
 UI Text;ui.skill.count;Count;Количество;
 UI Text;ui.skill.primary;Primary Attack;Основная атака;
-UI Text;ui.skill.shift;Shift;Shift;
+UI Text;ui.skill.shift;Survival;Выживание;
 UI Text;ui.skill.ultimate;Ultimate;Ульта;
 UI Text;ui.skill.damage_per_second;Damage per second;Урон в секунду;
 UI Text;ui.summary.tab.summary;Summary;Итоги;
@@ -280,7 +280,7 @@ UI Text;ui.summary.blink;Invulnerable after a hit;Неуязвимость по�
 UI Text;ui.summary.oneshot;One-shot guard;Защита от ваншота;
 UI Text;txt.blood_mage;Blood Mage;Маг крови;
 UI Text;ui.summary.slot.primary;Primary;Атака;
-UI Text;ui.summary.slot.survival;Survival;Shift;
+UI Text;ui.summary.slot.survival;Survival;Выживание;
 UI Text;ui.summary.slot.ultimate;Ultimate;Ульта;
 UI Text;ui.skill.slow;Slow;Замедление;
 UI Text;ui.shop.now;Now: {0};Сейчас: {0};
@@ -293,7 +293,7 @@ UI Text;ui.loading.step_hero;Creating hero;Создание героя;
 UI Text;ui.loading.step_world;Generating world;Создание мира;
 UI Text;ui.loading.step_enter;Entering world;Вход в мир;
 UI Text;ui.loading.random_map;Random map;Случайная карта;
-UI Text;ui.tip.01;"Auto Play uses your attack, Shift and Ultimate for you. You only need to move.";"Auto Play сам использует атаку, Shift и ульту. Тебе остаётся только двигаться.";
+UI Text;ui.tip.01;"Auto Play uses your attack, Survival skill and Ultimate for you. You only need to move.";"Auto Play сам использует атаку, навык выживания и ульту. Тебе остаётся только двигаться.";
 UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;У каждого героя 2 специализации: одну из них ты выбираешь в начале забега.;
 UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;Собранное золото остаётся у тебя после забега. Трать его на улучшения.;
 UI Text;ui.tip.04;Upgrades count for every hero.;Улучшения действуют на всех героев.;
@@ -340,7 +340,7 @@ UI Text;ui.source.hero;Hero ability;Способность героя;
 UI Text;ui.source.active;{0} (active now);{0} (сейчас активно);
 UI Text;ui.source.none;No bonus yet;Бонусов пока нет;
 UI Text;ui.source.shield;Absorbs damage before your HP;"Поглощает урон, прежде чем ты потеряешь HP";
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Твой герой сражается сам! Этими 3 галочками включается и выключается автоматика для атаки, Shift и ульты. Сними галочку, чтобы применять навык вручную.";
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Твой герой сражается сам! Этими 3 галочками включается и выключается автоматика для атаки, навыка выживания и ульты. Сними галочку, чтобы применять навык вручную.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;"Это твои навыки. Нажми клавишу под навыком, чтобы применить его вручную. Ульта заряжается, когда ты убиваешь монстров.";
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";"Твои скрытые статы: крит, броня, скорость и другие. Наведи мышь на любой, чтобы увидеть, какие карты дают этот бонус.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;Получай уровни и выбирай карты. Здесь видны твои предметы и статы. Просто двигайся и выживай!;
@@ -397,8 +397,8 @@ Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, 
 +{1} max HP";"Тики кровотечения, горения и яда получают {0} к шансу крита
 +{1} к макс. HP";
 Content;card.item_deadeye_lens.title;Deadeye Lens;Линза снайпера;
-Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Shift and Ultimate)
-+{1} max HP";"+{0} к шансу крита для всех прямых атак (основная, Shift и ульта)
+Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Survival and Ultimate)
++{1} max HP";"+{0} к шансу крита для всех прямых атак (основная, навык выживания и ульта)
 +{1} к макс. HP";
 Content;card.item_echo_fang.title;Echo Fang;Клык эха;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
@@ -481,8 +481,8 @@ Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in 
 +{1} max HP";"Когда враг бьёт тебя, ты выпускаешь шипы по кругу (4 на уровне 1, +2 за уровень). Каждый наносит урон, равный {0} твоих макс. HP
 +{1} к макс. HP";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Чаша источника;
-Content;card.item_wellspring_chalice.desc;"Using Shift heals {0} of your max HP (once every 10s)
-+{1} max HP";"Shift восстанавливает {0} макс. HP (раз в 10 с)
+Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
++{1} max HP";"Навык выживания восстанавливает {0} макс. HP (раз в 10 с)
 +{1} к макс. HP";
 Content;card.item_windpiercer_charm.title;Windpiercer Charm;Амулет ветра;
 Content;card.item_windpiercer_charm.desc;"Your projectiles fly {0} faster and reach {0} farther
@@ -529,7 +529,7 @@ Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the le
 Content;card.stat_predators_focus.title;Predator's Focus;Внимание хищника;
 Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Switching targets resets it;Каждое следующее попадание основной атаки подряд по одному врагу наносит ему на 5% больше урона (до +50%). Смена цели сбрасывает бонус;
 Content;card.stat_relentless_casting.title;Relentless Casting;Неутомимые чары;
-Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Shift cooldown by 0.25s (up to 1.5s per second);Каждое попадание основной атаки сокращает перезарядку Shift на 0.25 с (до 1.5 с в секунду);
+Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Survival cooldown by 0.25s (up to 1.5s per second);Каждое попадание основной атаки сокращает перезарядку навыка выживания на 0.25 с (до 1.5 с в секунду);
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Неудержимый разгон;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area";После 2 с бега без остановки следующая основная атака получает +50% к урону и +30% к области;
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Роковой рикошет;
@@ -539,7 +539,7 @@ Content;card.stat_scars_of_battle.desc;Each time an enemy hits you: +3% damage r
 Content;card.stat_shield_battery.title;Shield Battery;Батарея щита;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Когда твой пузырь лопается, ты получаешь 20% энергии ульты";
 Content;card.stat_spirit_link.title;Spirit Link;Связь духов;
-Content;card.stat_spirit_link.desc;"Using Shift gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";"Shift даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов), ненадолго их оглушая";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";"Навык выживания даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов), ненадолго их оглушая";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Наследие выжившего;
 Content;card.stat_survivors_legacy.desc;Each boss or mini boss you kill gives +5% Ultimate energy gain (up to +50%). Killing a boss instantly fills 25% of your Ultimate;Каждый убитый босс или мини-босс даёт +5% к набору энергии ульты (до +50%). Убийство босса сразу заполняет 25% ульты;
 Content;card.stat_titans_tribute.title;Titan's Tribute;Дань титана;
@@ -613,7 +613,7 @@ Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} к числу ст�
 Content;card.ranger_shift_anim_speed.title;Quick Whistle;Быстрый свист;
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;+{0} к скорости свиста;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Проворство охотника;
-Content;card.ranger_shift_cooldown.desc;-{0} Shift Cooldown;-{0} к перезарядке Shift;
+Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.ranger_ultimate_anim_speed.title;Swift Knives;Быстрые ножи;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} к скорости анимации ульты;
 Content;card.ranger_ultimate_area.title;Broad Blades;Широкие лезвия;
@@ -631,11 +631,11 @@ Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport ma
 Content;spec.ranger_beastmaster.name;Beastmaster;Повелитель зверей;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Твоя стрела помечает добычу, и медведь на неё охотится. Свистни, чтобы медведь отвлёк врагов на себя, или позови стаю.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Багровая стрела;
-Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Shift detonates every bleed on screen and the blood heals you.;"Твои стрелы накладывают стаки кровотечения. Shift взрывает кровотечение у всех врагов на экране, и кровь тебя лечит.";
+Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Your Survival skill detonates every bleed on screen and the blood heals you.;"Твои стрелы накладывают стаки кровотечения. Навык выживания взрывает кровотечение у всех врагов на экране, и кровь тебя лечит.";
 Content;shop.perm_armor.title;Armor;Броня;
 Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 10%).;Ты получаешь на 2% меньше урона за уровень (до 10%).;
 Content;shop.perm_cooldown.title;Cooldown;Перезарядка;
-Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Shift by 20% per level (up to 60%).;Сокращает перезарядку основной атаки и Shift на 20% за уровень (до 60%).;
+Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;Сокращает перезарядку основной атаки и навыка выживания на 20% за уровень (до 60%).;
 Content;shop.perm_curse.title;Curse;Проклятие;
 Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";"За уровень: на 20% больше монстров, а ты получаешь +20% к опыту, золоту, макс. HP и скорости бега. Монстры получают +10% к HP, скорости и урону.";
 Content;shop.perm_damage.title;Damage;Урон;
@@ -743,7 +743,7 @@ Content;card.badlands_ranger_primary.desc;"+50% Shot damage
 +30% к размеру стрел
 +2 стрелы";
 Content;card.badlands_ranger_shift.title;Badlands Instinct;Инстинкт Badlands;
-Content;card.badlands_ranger_shift.desc;-50% Shift cooldown;-50% к перезарядке Shift;
+Content;card.badlands_ranger_shift.desc;-50% Survival cooldown;-50% к перезарядке навыка выживания;
 Content;card.badlands_ranger_ultimate.title;Badlands Blades;Ножи Badlands;
 Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1067,7 +1067,7 @@ Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pu
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Кружащие мечи;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";"Призываешь мечи, которые кружат вокруг тебя и бьют каждого врага, которого касаются. Даёт 2 заряда щита.";
 Content;spec.paladin_judgment.name;Judgment;Правосудие;
-Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Shift throws a ricocheting shield and your Ultimate drops a hammer from the sky.;"Твои молоты отбрасывают и оглушают врагов. Shift бросает рикошетящий щит, а ульта обрушивает молот с неба.";
+Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;"Твои молоты отбрасывают и оглушают врагов. Навык выживания бросает рикошетящий щит, а ульта обрушивает молот с неба.";
 Content;skill.paladin_judgment.0.name;Hammer Throw;Бросок молота;
 Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";"Бросаешь молот, который взрывается при попадании. Каждый удар отбрасывает врагов и ненадолго оглушает, до 2 раз на врага.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Щит мстителя;
@@ -1161,8 +1161,8 @@ Content;card.badlands_gunslinger_deadeye_primary.desc;"+50% Primary damage
 -40% к перезарядке основной атаки
 Пуля пробивает на 1 врага больше";
 Content;card.badlands_gunslinger_deadeye_shift.title;Badlands Charge;Заряд Badlands;
-Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Shift cooldown
-+50% Charged Shot damage";"-40% к перезарядке Shift
+Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Survival cooldown
++50% Charged Shot damage";"-40% к перезарядке навыка выживания
 +50% к урону заряженного выстрела";
 Content;card.badlands_gunslinger_deadeye_ultimate.title;Badlands Dead Eye;Меткий глаз Badlands;
 Content;card.badlands_gunslinger_deadeye_ultimate.desc;"+50% Ultimate damage
@@ -1175,8 +1175,8 @@ Content;card.badlands_gunslinger_hellfire_primary.desc;"+50% Primary damage
 -40% к перезарядке основной атаки
 +1 с к длительности огня на земле";
 Content;card.badlands_gunslinger_hellfire_shift.title;Badlands Blast;Залп Badlands;
-Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Shift cooldown
-+4 Blast Recoil pellets";"-40% к перезарядке Shift
+Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Survival cooldown
++4 Blast Recoil pellets";"-40% к перезарядке навыка выживания
 +4 дробины во взрывной отдаче";
 Content;card.badlands_gunslinger_hellfire_ultimate.title;Badlands Ring of Fire;Кольцо огня Badlands;
 Content;card.badlands_gunslinger_hellfire_ultimate.desc;"+50% Ultimate damage
@@ -1197,9 +1197,9 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} �
 Content;card.gunslinger_range.title;Long Barrel;Длинный ствол;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} к дальности пуль;
 Content;card.gunslinger_recoil.title;Big Kick;Сильная отдача;
-Content;card.gunslinger_recoil.desc;+{0} Shift Recoil;+{0} к отдаче от Shift;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;+{0} к отдаче от навыка выживания;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Быстрая перезарядка;
-Content;card.gunslinger_shift_cooldown.desc;-{0} Shift Cooldown;-{0} к перезарядке Shift;
+Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Жгучий залп;
 Content;card.gunslinger_shift_damage.desc;+{0} Blast Recoil Damage;+{0} к урону взрывной отдачи;
 Content;card.gunslinger_shift_pellets.title;Buckshot;Картечь;
@@ -1259,7 +1259,7 @@ Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;+{0} с к дл
 Content;card.assassin_shadow_slow.title;Cold Shade;Холодная тень;
 Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;"Тени ненадолго замораживают монстров, которые их касаются";
 Content;card.assassin_shift_cooldown.title;Quick Step;Быстрый шаг;
-Content;card.assassin_shift_cooldown.desc;-{0} Shift Cooldown;-{0} к перезарядке Shift;
+Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.assassin_teleport_range.title;Far Step;Дальний шаг;
 Content;card.assassin_teleport_range.desc;+{0} Teleport Range;+{0} к дальности телепорта;
 Content;card.assassin_ult_cost_executor.title;Patient Killer;Терпеливый убийца;
@@ -1293,8 +1293,8 @@ When a Shadow fades, it strikes the nearest monster";"+50% к урону осн�
 -40% к перезарядке основной атаки
 Исчезая, тень бьёт ближайшего монстра";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Приманки Badlands;
-Content;card.badlands_assassin_shadow_shift.desc;"-40% Shift cooldown
-The teleport leaves 3 Exploding Shadows";"-40% к перезарядке Shift
+Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
+The teleport leaves 3 Exploding Shadows";"-40% к перезарядке навыка выживания
 Телепорт оставляет 3 взрывные тени";
 Content;card.badlands_assassin_shadow_ultimate.title;Badlands Eclipse;Затмение Badlands;
 Content;card.badlands_assassin_shadow_ultimate.desc;"+50% Ultimate damage
@@ -1327,10 +1327,10 @@ Shots cost no HP while you are below 50%";"+50% к урону основной �
 -40% к перезарядке основной атаки
 Выстрелы не тратят HP, пока у тебя меньше 50% HP";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Кровоизлияние Badlands;
-Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Shift damage
--40% Shift cooldown
-Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% к урону Shift
--40% к перезарядке Shift
+Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Draining a bleeding enemy spreads the bleeding to its neighbors";"+50% к урону навыка выживания
+-40% к перезарядке навыка выживания
 Если поглотить жизнь кровоточащего врага, кровотечение распространится на врагов рядом с ним";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Кровавая баня Badlands;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
@@ -1345,11 +1345,11 @@ Blood bolts that kill summon a temporary Elemental";"+50% к урону осно
 -40% к перезарядке основной атаки
 Сгустки крови, убившие врага, призывают временного элементаля";
 Content;card.badlands_bloodmage_summoner_shift.title;Badlands Brood;Выводок Badlands;
-Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Shift damage
--40% Shift cooldown
-The Shift summons 2 Elementals";"+50% к урону Shift
--40% к перезарядке Shift
-Shift призывает 2 элементалей";
+Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Your Survival skill summons 2 Elementals";"+50% к урону навыка выживания
+-40% к перезарядке навыка выживания
+Навык выживания призывает 2 элементалей";
 Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Кровавый взрыв Badlands;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1363,9 +1363,9 @@ Content;card.bloodmage_bleed_duration.desc;+{0}s Bleeding duration;+{0} с к д
 Content;card.bloodmage_cooldown.title;Quick Casting;Быстрое колдовство;
 Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;-{0} к перезарядке основной атаки;
 Content;card.bloodmage_drain_damage.title;Deep Drain;Усиленное поглощение;
-Content;card.bloodmage_drain_damage.desc;+{0} Shift Damage;+{0} к урону Shift;
+Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;+{0} к урону навыка выживания;
 Content;card.bloodmage_drain_heal.title;Blood Feast;Кровавый пир;
-Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;+{0} к лечению от Shift за кровоточащих врагов;
+Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;+{0} к лечению от навыка выживания за кровоточащих врагов;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Дешёвая кровь;
 Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;-{0} к затратам HP за выстрел;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Ярость элементаля;
@@ -1381,7 +1381,7 @@ Content;card.bloodmage_projectiles.desc;+{0} Blood Bolt;+{0} к числу сг�
 Content;card.bloodmage_range.title;Long Vein;Длинная вена;
 Content;card.bloodmage_range.desc;+{0} Blood Bolt Range;+{0} к дальности сгустков крови;
 Content;card.bloodmage_shift_cooldown.title;Thirst;Жажда;
-Content;card.bloodmage_shift_cooldown.desc;-{0} Shift Cooldown;-{0} к перезарядке Shift;
+Content;card.bloodmage_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.bloodmage_summon_count.title;Blood Horde;Кровавая орда;
 Content;card.bloodmage_summon_count.desc;+{0} Elemental summoned by the Ultimate;"+{0} к числу элементалей, призванных ультой";
 Content;card.bloodmage_summon_damage.title;Fierce Spawn;Свирепое отродье;
@@ -1389,7 +1389,7 @@ Content;card.bloodmage_summon_damage.desc;+{0} temporary Elemental damage;+{0} �
 Content;card.bloodmage_summon_duration.title;Lasting Blood;Стойкая кровь;
 Content;card.bloodmage_summon_duration.desc;+{0}s temporary Elemental duration;+{0} с к длительности временных элементалей;
 Content;card.bloodmage_summoner_heal.title;Lifeblood;Живительная кровь;
-Content;card.bloodmage_summoner_heal.desc;+{0} Shift healing;+{0} к лечению от Shift;
+Content;card.bloodmage_summoner_heal.desc;+{0} Survival healing;+{0} к лечению от навыка выживания;
 Content;card.bloodmage_ult_area.title;Wide Ring;Широкое кольцо;
 Content;card.bloodmage_ult_area.desc;+{0} Ultimate Area;+{0} к области ульты;
 Content;card.bloodmage_ult_cost_sacrifice.title;Martyr;Мученик;

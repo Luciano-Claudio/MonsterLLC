@@ -15,19 +15,21 @@ MonoBehaviour:
   id: item_wellspring_chalice
   kind: 0
   title: Wellspring Chalice
-  description: 'Using Shift heals {0} of your max HP (once every 10s)
+  description: 'Using your Survival skill heals {0} of your max HP (once every 10s)
 
-    +{1} max
-    HP'
+    +{1}
+    max HP'
   icon: {fileID: 1660297869, guid: af68189c4ba8721488d56e071db5c551, type: 3}
   ability: 0
   stat: 23
   valuePerLevel: 0.05
   maxLevel: 5
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0.05
   heroId: 
   requiredTags: 0
+  excludedTags: 0
   heal: 1
   requiresCardId: 
   requiresCardLevel: 0

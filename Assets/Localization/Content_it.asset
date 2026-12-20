@@ -95,7 +95,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890121
     m_Localized: "+{0} probabilit\xE0 di critico per tutti gli attacchi diretti (primario,
-      Shift e Ulti)\n+{1} HP max"
+      Sopravvivenza e Ulti)\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 908890122
@@ -303,10 +303,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250243
-    m_Localized: 'Usare lo Shift ti cura di {0} dei tuoi HP max (una volta ogni 10
-      s)
-
-      +{1} HP max'
+    m_Localized: "Usare l'abilit\xE0 di sopravvivenza ti cura di {0} dei tuoi HP
+      max (una volta ogni 10 s)\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 938250244
@@ -495,7 +493,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: Ogni colpo dell'attacco primario riduce il cooldown dello Shift
+    m_Localized: Ogni colpo dell'attacco primario riduce il cooldown della Sopravvivenza
       di 0.25 s (fino a 1.5 s al secondo)
     m_Metadata:
       m_Items: []
@@ -539,8 +537,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: "Usare lo Shift d\xE0 il 10% di energia Ulti e scaglia fulmini su
-      un massimo di 8 nemici vicini (prima i boss), stordendoli per un attimo"
+    m_Localized: "Usare l'abilit\xE0 di sopravvivenza d\xE0 il 10% di energia Ulti
+      e scaglia fulmini su un massimo di 8 nemici vicini (prima i boss), stordendoli
+      per un attimo"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -844,7 +843,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} cooldown dello Shift
+    m_Localized: -{0} cooldown della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -924,8 +923,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: Le tue frecce accumulano Sanguinamento. Lo Shift fa esplodere tutti
-      i sanguinamenti sullo schermo e il sangue ti cura.
+    m_Localized: "Le tue frecce accumulano Sanguinamento. L'abilit\xE0 di sopravvivenza
+      fa esplodere tutti i sanguinamenti sullo schermo e il sangue ti cura."
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -941,8 +940,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: Riduce il cooldown dell'attacco primario e dello Shift del 20% per
-      livello (fino al 60%).
+    m_Localized: Riduce il cooldown dell'attacco primario e della Sopravvivenza del
+      20% per livello (fino al 60%).
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1286,7 +1285,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% cooldown dello Shift
+    m_Localized: -50% cooldown della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -2398,8 +2397,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: I tuoi martelli respingono i nemici e li stordiscono. Il tuo Shift
-      lancia uno scudo che rimbalza e la tua Ulti fa cadere un martello dal cielo.
+    m_Localized: "I tuoi martelli respingono i nemici e li stordiscono. La tua abilit\xE0
+      di sopravvivenza lancia uno scudo che rimbalza e la tua Ulti fa cadere un martello
+      dal cielo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2720,7 +2720,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: '-40% cooldown dello Shift
+    m_Localized: '-40% cooldown della Sopravvivenza
 
       +50% danni del Colpo caricato'
     m_Metadata:
@@ -2753,9 +2753,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: '-40% cooldown dello Shift
+    m_Localized: '-40% cooldown della Sopravvivenza
 
-      +4 pallettoni del Rinculo esplosivo'
+      +4 pallettoni del Rinculo
+      esplosivo'
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897865
@@ -2829,7 +2830,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} rinculo dello Shift
+    m_Localized: +{0} rinculo della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2837,7 +2838,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} cooldown dello Shift
+    m_Localized: -{0} cooldown della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897887
@@ -3086,7 +3087,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} cooldown dello Shift
+    m_Localized: -{0} cooldown della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -3180,10 +3181,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: '-40% cooldown dello Shift
+    m_Localized: '-40% cooldown della Sopravvivenza
 
-      Il Teletrasporto lascia 3 Ombre
-      esplosive'
+      Il Teletrasporto lascia
+      3 Ombre esplosive'
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883416
@@ -3293,9 +3294,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: '+50% danni dello Shift
+    m_Localized: '+50% danni della Sopravvivenza
 
-      -40% cooldown dello Shift
+      -40% cooldown della Sopravvivenza
 
       Prosciugare
       un nemico che sanguina trasmette il sanguinamento ai nemici vicini'
@@ -3332,12 +3333,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: '+50% danni dello Shift
-
-      -40% cooldown dello Shift
-
-      Lo
-      Shift evoca 2 Elementali'
+    m_Localized: "+50% danni della Sopravvivenza\n-40% cooldown della Sopravvivenza\nL'abilit\xE0
+      di sopravvivenza evoca 2 Elementali"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719433
@@ -3382,7 +3379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
-    m_Localized: +{0} danni dello Shift
+    m_Localized: +{0} danni della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913736
@@ -3390,7 +3387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} cure con lo Shift quando prosciughi nemici che sanguinano
+    m_Localized: +{0} cure della Sopravvivenza quando prosciughi nemici che sanguinano
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3454,7 +3451,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} cooldown dello Shift
+    m_Localized: -{0} cooldown della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913754
@@ -3486,7 +3483,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913761
-    m_Localized: +{0} cure dello Shift
+    m_Localized: +{0} cure della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913762

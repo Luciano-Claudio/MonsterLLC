@@ -94,7 +94,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890121
-    m_Localized: "+{0} Krit-Chance f\xFCr alle direkten Angriffe (Prim\xE4r, Shift
+    m_Localized: "+{0} Krit-Chance f\xFCr alle direkten Angriffe (Prim\xE4r, \xDCberleben
       und Ulti)\n+{1} max. HP"
     m_Metadata:
       m_Items: []
@@ -297,10 +297,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250243
-    m_Localized: 'Shift heilt dich um {0} deiner max. HP (einmal alle 10 s)
-
-      +{1}
-      max. HP'
+    m_Localized: "Dein \xDCberlebensskill heilt dich um {0} deiner max. HP (einmal
+      alle 10 s)\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 938250244
@@ -490,8 +488,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Jeder Treffer des Prim\xE4rangriffs verk\xFCrzt den Shift-Cooldown
-      um 0.25 s (bis zu 1.5 s pro Sekunde)"
+    m_Localized: "Jeder Treffer des Prim\xE4rangriffs verk\xFCrzt den Cooldown deines
+      \xDCberlebensskills um 0.25 s (bis zu 1.5 s pro Sekunde)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -534,8 +532,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: "Shift gibt 10% Ulti-Energie und l\xE4sst Blitze auf bis zu 8 Gegner
-      in der N\xE4he einschlagen (Bosse zuerst). Die Blitze bet\xE4uben sie kurz"
+    m_Localized: "Dein \xDCberlebensskill gibt 10% Ulti-Energie und l\xE4sst Blitze
+      auf bis zu 8 Gegner in der N\xE4he einschlagen (Bosse zuerst). Die Blitze bet\xE4uben
+      sie kurz"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -838,7 +837,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} Shift-Cooldown
+    m_Localized: "-{0} \xDCberlebensskill-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -919,8 +918,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: "Deine Pfeile stacken Blutung. Shift l\xE4sst alle Blutungen auf
-      dem Bildschirm explodieren und das Blut heilt dich."
+    m_Localized: "Deine Pfeile stacken Blutung. Dein \xDCberlebensskill l\xE4sst
+      alle Blutungen auf dem Bildschirm explodieren und das Blut heilt dich."
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -936,8 +935,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: "Verringert den Cooldown von Prim\xE4rangriff und Shift um 20% pro
-      Level (bis zu 60%)."
+    m_Localized: "Verringert den Cooldown von Prim\xE4rangriff und \xDCberlebensskill
+      um 20% pro Level (bis zu 60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1252,7 +1251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% Shift-Cooldown
+    m_Localized: "-50% \xDCberlebensskill-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -2327,8 +2326,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349768
     m_Localized: "Deine H\xE4mmer sto\xDFen Gegner zur\xFCck und bet\xE4uben sie.
-      Dein Shift wirft einen abprallenden Schild und deine Ulti l\xE4sst einen Hammer
-      vom Himmel fallen."
+      Dein \xDCberlebensskill wirft einen abprallenden Schild und deine Ulti l\xE4sst
+      einen Hammer vom Himmel fallen."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2633,9 +2632,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: '-40% Shift-Cooldown
-
-      +50% Schaden des Aufgeladenen Schusses'
+    m_Localized: "-40% \xDCberlebensskill-Cooldown\n+50% Schaden des Aufgeladenen
+      Schusses"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897859
@@ -2662,7 +2660,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: "-40% Shift-Cooldown\n+4 Schrotkugeln beim Explosiven R\xFCcksto\xDF"
+    m_Localized: "-40% \xDCberlebensskill-Cooldown\n+4 Schrotkugeln beim Explosiven
+      R\xFCcksto\xDF"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897865
@@ -2736,7 +2735,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: "+{0} R\xFCcksto\xDF beim Shift"
+    m_Localized: "+{0} R\xFCcksto\xDF beim \xDCberlebensskill"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2744,7 +2743,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} Shift-Cooldown
+    m_Localized: "-{0} \xDCberlebensskill-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897887
@@ -2994,7 +2993,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} Shift-Cooldown
+    m_Localized: "-{0} \xDCberlebensskill-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -3079,7 +3078,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: "-40% Shift-Cooldown\nDer Teleport hinterl\xE4sst 3 Explosive Schatten"
+    m_Localized: "-40% \xDCberlebensskill-Cooldown\nDer Teleport hinterl\xE4sst 3
+      Explosive Schatten"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883416
@@ -3189,8 +3189,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: "+50% Shift-Schaden\n-40% Shift-Cooldown\nEinen blutenden Gegner
-      auszusaugen \xFCbertr\xE4gt die Blutung auf Gegner in seiner N\xE4he"
+    m_Localized: "+50% Schaden des \xDCberlebensskills\n-40% \xDCberlebensskill-Cooldown\nEinen
+      blutenden Gegner auszusaugen \xFCbertr\xE4gt die Blutung auf Gegner in seiner
+      N\xE4he"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3216,8 +3217,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: "+50% Shift-Schaden\n-40% Shift-Cooldown\nDer Shift beschw\xF6rt
-      2 Elementare"
+    m_Localized: "+50% Schaden des \xDCberlebensskills\n-40% \xDCberlebensskill-Cooldown\nDein
+      \xDCberlebensskill beschw\xF6rt 2 Elementare"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719433
@@ -3258,7 +3259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
-    m_Localized: +{0} Shift-Schaden
+    m_Localized: "+{0} Schaden des \xDCberlebensskills"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913736
@@ -3266,7 +3267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} Shift-Heilung durch blutende Gegner
+    m_Localized: "+{0} Heilung durch \xDCberlebensskill bei blutenden Gegnern"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3330,7 +3331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} Shift-Cooldown
+    m_Localized: "-{0} \xDCberlebensskill-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913754
@@ -3362,7 +3363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913761
-    m_Localized: +{0} Shift-Heilung
+    m_Localized: "+{0} Heilung durch \xDCberlebensskill"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913762

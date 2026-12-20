@@ -20,7 +20,7 @@ UI Text;settings.display.fullscreen;Fullscreen;全屏;
 UI Text;settings.controls.action;Action;动作;
 UI Text;settings.controls.primary_attack;Primary Attack;普攻;
 UI Text;settings.controls.ultimate;Ultimate;大招;
-UI Text;settings.controls.survival_skill;Survival Skill;Shift技能;
+UI Text;settings.controls.survival_skill;Survival Skill;生存技能;
 UI Text;settings.controls.move_up;Move Up;上移;
 UI Text;settings.controls.move_down;Move Down;下移;
 UI Text;settings.controls.move_left;Move Left;左移;
@@ -29,7 +29,7 @@ UI Text;settings.controls.interact;Interact;互动;
 UI Text;settings.controls.menu;Menu;菜单;
 UI Text;pause.resume;Resume;继续游戏;
 UI Text;pause.main_menu;Main Menu;主菜单;
-UI Text;shop.perks.area.survival;Survival;Shift;
+UI Text;shop.perks.area.survival;Survival;生存;
 UI Text;resume.totals.total;Total:;总计：;
 UI Text;shop.talents.reroll_button;Reroll;重掷;
 UI Text;txt.classic;Classic;经典;
@@ -176,7 +176,7 @@ UI Text;ui.void.ultimate_charge;Ultimate Charged;大招充满;
 UI Text;ui.void.magnet;Magnet;磁铁;
 UI Text;ui.void.sky_chest;Sky Chest;天降宝箱;
 UI Text;ui.void.fury;Fury;狂怒;
-UI Text;ui.void.free_shift;Free Shift;Shift无冷却;
+UI Text;ui.void.free_shift;No Survival Cooldown;生存技能无冷却;
 UI Text;ui.void.double_gold;Double Gold;双倍金币;
 UI Text;ui.void.feast;Feast;盛宴;
 UI Text;ui.void.shrink;Shrink;缩小;
@@ -215,7 +215,7 @@ UI Text;ui.skill.energy_cost;Energy cost;能量消耗;
 UI Text;ui.skill.duration;Duration;持续时间;
 UI Text;ui.skill.count;Count;数量;
 UI Text;ui.skill.primary;Primary Attack;普攻;
-UI Text;ui.skill.shift;Shift;Shift;
+UI Text;ui.skill.shift;Survival;生存技能;
 UI Text;ui.skill.ultimate;Ultimate;大招;
 UI Text;ui.skill.damage_per_second;Damage per second;每秒伤害;
 UI Text;ui.summary.tab.summary;Summary;总览;
@@ -280,7 +280,7 @@ UI Text;ui.summary.blink;Invulnerable after a hit;受击后无敌;
 UI Text;ui.summary.oneshot;One-shot guard;防秒杀;
 UI Text;txt.blood_mage;Blood Mage;血法师;
 UI Text;ui.summary.slot.primary;Primary;普攻;
-UI Text;ui.summary.slot.survival;Survival;Shift;
+UI Text;ui.summary.slot.survival;Survival;生存技能;
 UI Text;ui.summary.slot.ultimate;Ultimate;大招;
 UI Text;ui.skill.slow;Slow;减速;
 UI Text;ui.shop.now;Now: {0};当前：{0};
@@ -293,7 +293,7 @@ UI Text;ui.loading.step_hero;Creating hero;正在创建英雄;
 UI Text;ui.loading.step_world;Generating world;正在生成世界;
 UI Text;ui.loading.step_enter;Entering world;正在进入世界;
 UI Text;ui.loading.random_map;Random map;随机地图;
-UI Text;ui.tip.01;"Auto Play uses your attack, Shift and Ultimate for you. You only need to move.";自动战斗会替你使用普攻、Shift和大招，你只需要走位。;
+UI Text;ui.tip.01;"Auto Play uses your attack, Survival skill and Ultimate for you. You only need to move.";自动战斗会替你使用普攻、生存技能和大招，你只需要走位。;
 UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;每个英雄有2个专精，每局开始时选一个。;
 UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;收集的金币在一局结束后会保留，可以拿去永久强化里花。;
 UI Text;ui.tip.04;Upgrades count for every hero.;永久强化对所有英雄生效。;
@@ -340,7 +340,7 @@ UI Text;ui.source.hero;Hero ability;英雄能力;
 UI Text;ui.source.active;{0} (active now);{0}（生效中）;
 UI Text;ui.source.none;No bonus yet;暂无加成;
 UI Text;ui.source.shield;Absorbs damage before your HP;护盾优先吸收伤害，护盾耗尽后才会扣除生命;
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";你的英雄会自动战斗！这3个勾选框控制普攻、Shift和大招的自动释放。想自己放哪个，就取消勾选哪个。;
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";你的英雄会自动战斗！这3个勾选框控制普攻、生存技能和大招的自动释放。想自己放哪个，就取消勾选哪个。;
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;这些是你的技能。按下技能下方的按键即可手动释放。击杀怪物会为大招充能。;
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";这里是你的隐藏属性：暴击、护甲、速度等等。把鼠标移到某一项上，就能看到哪些卡牌提供了加成。;
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;升级后选一张卡，你的道具和属性都会显示在这里。你只管走位，活下去就行！;
@@ -397,8 +397,8 @@ Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, 
 +{1} max HP";"流血、燃烧和中毒的每跳伤害有{0}的概率暴击
 生命上限 +{1}";
 Content;card.item_deadeye_lens.title;Deadeye Lens;神射镜片;
-Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Shift and Ultimate)
-+{1} max HP";"所有直接攻击（普攻、Shift和大招）的暴击率 +{0}
+Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct attacks (primary, Survival and Ultimate)
++{1} max HP";"所有直接攻击（普攻、生存技能和大招）的暴击率 +{0}
 生命上限 +{1}";
 Content;card.item_echo_fang.title;Echo Fang;回响之牙;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
@@ -481,8 +481,8 @@ Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in 
 +{1} max HP";"被敌人击中时，向四周射出荆棘（1级4根，每级 +2根），每根造成你生命上限{0}的伤害
 生命上限 +{1}";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;涌泉圣杯;
-Content;card.item_wellspring_chalice.desc;"Using Shift heals {0} of your max HP (once every 10s)
-+{1} max HP";"使用Shift时回复生命上限的{0}（每10秒一次）
+Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
++{1} max HP";"使用生存技能时回复生命上限的{0}（每10秒一次）
 生命上限 +{1}";
 Content;card.item_windpiercer_charm.title;Windpiercer Charm;穿风护符;
 Content;card.item_windpiercer_charm.desc;"Your projectiles fly {0} faster and reach {0} farther
@@ -529,7 +529,7 @@ Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the le
 Content;card.stat_predators_focus.title;Predator's Focus;掠食者专注;
 Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Switching targets resets it;普攻每次连续命中同一敌人，对其伤害 +5%（最高 +50%）。切换目标后重置;
 Content;card.stat_relentless_casting.title;Relentless Casting;连绵施法;
-Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Shift cooldown by 0.25s (up to 1.5s per second);普攻每次命中使Shift的冷却缩短0.25秒（每秒最多1.5秒）;
+Content;card.stat_relentless_casting.desc;Each primary attack hit reduces your Survival cooldown by 0.25s (up to 1.5s per second);普攻每次命中使生存技能的冷却缩短0.25秒（每秒最多1.5秒）;
 Content;card.stat_relentless_momentum.title;Relentless Momentum;势不可挡;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area";持续移动2秒后，下一次普攻伤害 +50%，范围 +30%;
 Content;card.stat_ricochet_fate.title;Ricochet Fate;弹射命运;
@@ -539,7 +539,7 @@ Content;card.stat_scars_of_battle.desc;Each time an enemy hits you: +3% damage r
 Content;card.stat_shield_battery.title;Shield Battery;护盾电池;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";护盾破裂时，获得20%大招能量;
 Content;card.stat_spirit_link.title;Spirit Link;灵魂链接;
-Content;card.stat_spirit_link.desc;"Using Shift gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";使用Shift获得10%大招能量，并召唤闪电劈向附近最多8名敌人（优先Boss），使其短暂眩晕;
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first), briefly stunning them";使用生存技能获得10%大招能量，并召唤闪电劈向附近最多8名敌人（优先Boss），使其短暂眩晕;
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;幸存者遗产;
 Content;card.stat_survivors_legacy.desc;Each boss or mini boss you kill gives +5% Ultimate energy gain (up to +50%). Killing a boss instantly fills 25% of your Ultimate;每击杀一个Boss或小Boss，大招能量获取 +5%（最高 +50%）。击杀Boss立即充能25%;
 Content;card.stat_titans_tribute.title;Titan's Tribute;泰坦贡品;
@@ -613,7 +613,7 @@ Content;card.ranger_primary_projectiles.desc;+{0} Arrow;箭矢 +{0};
 Content;card.ranger_shift_anim_speed.title;Quick Whistle;急促口哨;
 Content;card.ranger_shift_anim_speed.desc;+{0} Whistle Speed;口哨速度 +{0};
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;猎人疾行;
-Content;card.ranger_shift_cooldown.desc;-{0} Shift Cooldown;Shift冷却 -{0};
+Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.ranger_ultimate_anim_speed.title;Swift Knives;迅捷飞刀;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.ranger_ultimate_area.title;Broad Blades;宽刃飞刀;
@@ -631,11 +631,11 @@ Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport ma
 Content;spec.ranger_beastmaster.name;Beastmaster;兽王;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";你的箭会标记猎物，你的熊会追杀它。吹口哨让熊嘲讽敌人，或者召来狼群。;
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;猩红之箭;
-Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Shift detonates every bleed on screen and the blood heals you.;你的箭会叠加流血。Shift引爆屏幕上所有敌人的流血，溅出的鲜血会治疗你。;
+Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Your Survival skill detonates every bleed on screen and the blood heals you.;你的箭会叠加流血。生存技能引爆屏幕上所有敌人的流血，溅出的鲜血会治疗你。;
 Content;shop.perm_armor.title;Armor;护甲;
 Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 10%).;每级使受到的伤害降低2%（最高10%）。;
 Content;shop.perm_cooldown.title;Cooldown;冷却;
-Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Shift by 20% per level (up to 60%).;每级使普攻和Shift的冷却缩短20%（最高60%）。;
+Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;每级使普攻和生存技能的冷却缩短20%（最高60%）。;
 Content;shop.perm_curse.title;Curse;诅咒;
 Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";每级：怪物数量、经验、金币、你的生命上限和移速 +20%。怪物的生命、速度和伤害 +10%。;
 Content;shop.perm_damage.title;Damage;伤害;
@@ -743,7 +743,7 @@ Content;card.badlands_ranger_primary.desc;"+50% Shot damage
 箭矢大小 +30%
 箭矢 +2";
 Content;card.badlands_ranger_shift.title;Badlands Instinct;Badlands本能;
-Content;card.badlands_ranger_shift.desc;-50% Shift cooldown;Shift冷却 -50%;
+Content;card.badlands_ranger_shift.desc;-50% Survival cooldown;生存技能冷却 -50%;
 Content;card.badlands_ranger_ultimate.title;Badlands Blades;Badlands飞刀;
 Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1067,7 +1067,7 @@ Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pu
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;环绕之剑;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";召唤环绕你的剑，命中碰到的每个敌人。提供2层护盾充能。;
 Content;spec.paladin_judgment.name;Judgment;审判;
-Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Shift throws a ricocheting shield and your Ultimate drops a hammer from the sky.;你的战锤会击退并震晕敌人。Shift掷出弹射的盾牌，大招从天上砸下巨锤。;
+Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;你的战锤会击退并震晕敌人。生存技能掷出弹射的盾牌，大招从天上砸下巨锤。;
 Content;skill.paladin_judgment.0.name;Hammer Throw;飞锤;
 Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact. Every hit knocks enemies back and briefly stuns them, up to 2 times per enemy.";投出命中时爆炸的战锤。每次命中都会击退敌人并使其短暂眩晕，每名敌人最多2次。;
 Content;skill.paladin_judgment.1.name;Avenger's Shield;复仇者之盾;
@@ -1161,8 +1161,8 @@ Content;card.badlands_gunslinger_deadeye_primary.desc;"+50% Primary damage
 普攻冷却 -40%
 每发子弹多穿透1名敌人";
 Content;card.badlands_gunslinger_deadeye_shift.title;Badlands Charge;Badlands蓄力;
-Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Shift cooldown
-+50% Charged Shot damage";"Shift冷却 -40%
+Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Survival cooldown
++50% Charged Shot damage";"生存技能冷却 -40%
 蓄力射击伤害 +50%";
 Content;card.badlands_gunslinger_deadeye_ultimate.title;Badlands Dead Eye;Badlands死亡之眼;
 Content;card.badlands_gunslinger_deadeye_ultimate.desc;"+50% Ultimate damage
@@ -1175,8 +1175,8 @@ Content;card.badlands_gunslinger_hellfire_primary.desc;"+50% Primary damage
 普攻冷却 -40%
 燃烧地面持续时间 +1秒";
 Content;card.badlands_gunslinger_hellfire_shift.title;Badlands Blast;Badlands爆裂;
-Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Shift cooldown
-+4 Blast Recoil pellets";"Shift冷却 -40%
+Content;card.badlands_gunslinger_hellfire_shift.desc;"-40% Survival cooldown
++4 Blast Recoil pellets";"生存技能冷却 -40%
 爆裂后坐弹丸 +4";
 Content;card.badlands_gunslinger_hellfire_ultimate.title;Badlands Ring of Fire;Badlands火环;
 Content;card.badlands_gunslinger_hellfire_ultimate.desc;"+50% Ultimate damage
@@ -1197,9 +1197,9 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);子弹
 Content;card.gunslinger_range.title;Long Barrel;长枪管;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;子弹射程 +{0};
 Content;card.gunslinger_recoil.title;Big Kick;强力后坐;
-Content;card.gunslinger_recoil.desc;+{0} Shift Recoil;Shift后坐距离 +{0};
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil;生存技能后坐距离 +{0};
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;快速装填;
-Content;card.gunslinger_shift_cooldown.desc;-{0} Shift Cooldown;Shift冷却 -{0};
+Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.gunslinger_shift_damage.title;Scorching Blast;灼热爆裂;
 Content;card.gunslinger_shift_damage.desc;+{0} Blast Recoil Damage;爆裂后坐伤害 +{0};
 Content;card.gunslinger_shift_pellets.title;Buckshot;鹿弹;
@@ -1259,7 +1259,7 @@ Content;card.assassin_shadow_duration.desc;+{0}s Shadow duration;影子持续时
 Content;card.assassin_shadow_slow.title;Cold Shade;寒影;
 Content;card.assassin_shadow_slow.desc;Shadows briefly freeze monsters that touch them;影子会短暂冰冻碰到它的怪物;
 Content;card.assassin_shift_cooldown.title;Quick Step;快步;
-Content;card.assassin_shift_cooldown.desc;-{0} Shift Cooldown;Shift冷却 -{0};
+Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.assassin_teleport_range.title;Far Step;远步;
 Content;card.assassin_teleport_range.desc;+{0} Teleport Range;传送距离 +{0};
 Content;card.assassin_ult_cost_executor.title;Patient Killer;耐心杀手;
@@ -1293,8 +1293,8 @@ When a Shadow fades, it strikes the nearest monster";"普攻伤害 +50%
 普攻冷却 -40%
 影子消失时会打击最近的怪物";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Badlands诱饵;
-Content;card.badlands_assassin_shadow_shift.desc;"-40% Shift cooldown
-The teleport leaves 3 Exploding Shadows";"Shift冷却 -40%
+Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
+The teleport leaves 3 Exploding Shadows";"生存技能冷却 -40%
 传送会留下3个爆裂影子";
 Content;card.badlands_assassin_shadow_ultimate.title;Badlands Eclipse;Badlands日食;
 Content;card.badlands_assassin_shadow_ultimate.desc;"+50% Ultimate damage
@@ -1327,10 +1327,10 @@ Shots cost no HP while you are below 50%";"普攻伤害 +50%
 普攻冷却 -40%
 生命低于50%时，射击不消耗生命";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Badlands大出血;
-Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Shift damage
--40% Shift cooldown
-Draining a bleeding enemy spreads the bleeding to its neighbors";"Shift伤害 +50%
-Shift冷却 -40%
+Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Draining a bleeding enemy spreads the bleeding to its neighbors";"生存技能伤害 +50%
+生存技能冷却 -40%
 汲取流血敌人的生命时，流血效果会扩散到它附近的敌人";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Badlands血浴;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
@@ -1345,11 +1345,11 @@ Blood bolts that kill summon a temporary Elemental";"普攻伤害 +50%
 普攻冷却 -40%
 血箭击杀敌人时，召唤一只临时血元素";
 Content;card.badlands_bloodmage_summoner_shift.title;Badlands Brood;Badlands血裔;
-Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Shift damage
--40% Shift cooldown
-The Shift summons 2 Elementals";"Shift伤害 +50%
-Shift冷却 -40%
-Shift召唤2只血元素";
+Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Survival damage
+-40% Survival cooldown
+Your Survival skill summons 2 Elementals";"生存技能伤害 +50%
+生存技能冷却 -40%
+生存技能召唤2只血元素";
 Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Badlands血爆;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
@@ -1363,9 +1363,9 @@ Content;card.bloodmage_bleed_duration.desc;+{0}s Bleeding duration;流血持续�
 Content;card.bloodmage_cooldown.title;Quick Casting;快速施法;
 Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;普攻冷却 -{0};
 Content;card.bloodmage_drain_damage.title;Deep Drain;深度汲取;
-Content;card.bloodmage_drain_damage.desc;+{0} Shift Damage;Shift伤害 +{0};
+Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;生存技能伤害 +{0};
 Content;card.bloodmage_drain_heal.title;Blood Feast;鲜血盛宴;
-Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;Shift汲取流血敌人时的治疗量 +{0};
+Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;生存技能汲取流血敌人时的治疗量 +{0};
 Content;card.bloodmage_health_cost.title;Cheap Blood;廉价鲜血;
 Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;每次射击的生命消耗 -{0};
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;元素之怒;
@@ -1381,7 +1381,7 @@ Content;card.bloodmage_projectiles.desc;+{0} Blood Bolt;血箭 +{0};
 Content;card.bloodmage_range.title;Long Vein;长脉;
 Content;card.bloodmage_range.desc;+{0} Blood Bolt Range;血箭射程 +{0};
 Content;card.bloodmage_shift_cooldown.title;Thirst;渴血;
-Content;card.bloodmage_shift_cooldown.desc;-{0} Shift Cooldown;Shift冷却 -{0};
+Content;card.bloodmage_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.bloodmage_summon_count.title;Blood Horde;血之大军;
 Content;card.bloodmage_summon_count.desc;+{0} Elemental summoned by the Ultimate;大招召唤的血元素 +{0};
 Content;card.bloodmage_summon_damage.title;Fierce Spawn;凶猛血裔;
@@ -1389,7 +1389,7 @@ Content;card.bloodmage_summon_damage.desc;+{0} temporary Elemental damage;临时
 Content;card.bloodmage_summon_duration.title;Lasting Blood;不竭之血;
 Content;card.bloodmage_summon_duration.desc;+{0}s temporary Elemental duration;临时血元素持续时间 +{0}秒;
 Content;card.bloodmage_summoner_heal.title;Lifeblood;生命之血;
-Content;card.bloodmage_summoner_heal.desc;+{0} Shift healing;Shift治疗量 +{0};
+Content;card.bloodmage_summoner_heal.desc;+{0} Survival healing;生存技能治疗量 +{0};
 Content;card.bloodmage_ult_area.title;Wide Ring;宽阔血环;
 Content;card.bloodmage_ult_area.desc;+{0} Ultimate Area;大招范围 +{0};
 Content;card.bloodmage_ult_cost_sacrifice.title;Martyr;殉道者;

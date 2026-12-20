@@ -89,7 +89,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890121
     m_Localized: '+{0} de chances de critique sur toutes les attaques directes (principale,
-      Shift et Ulti)
+      Survie et Ulti)
 
       +{1} de PV max'
     m_Metadata:
@@ -283,10 +283,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250243
-    m_Localized: 'Utiliser le Shift te rend {0} de tes PV max (une fois toutes les
-      10 s)
-
-      +{1} de PV max'
+    m_Localized: "Utiliser la comp\xE9tence de survie te rend {0} de tes PV max (une
+      fois toutes les 10 s)\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 938250244
@@ -478,8 +476,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Chaque coup de l'attaque principale r\xE9duit le cooldown du Shift
-      de 0.25 s (jusqu'\xE0 1.5 s par seconde)"
+    m_Localized: "Chaque coup de l'attaque principale r\xE9duit le cooldown de la
+      Survie de 0.25 s (jusqu'\xE0 1.5 s par seconde)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -522,9 +520,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: "Utiliser le Shift donne 10% d'\xE9nergie d'Ulti et fait tomber
-      la foudre sur 8 ennemis proches maximum (les boss d'abord), ce qui les \xE9tourdit
-      un instant"
+    m_Localized: "Utiliser la comp\xE9tence de survie donne 10% d'\xE9nergie d'Ulti
+      et fait tomber la foudre sur 8 ennemis proches maximum (les boss d'abord),
+      ce qui les \xE9tourdit un instant"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -828,7 +826,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} de cooldown du Shift
+    m_Localized: -{0} de cooldown de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -908,8 +906,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: "Tes fl\xE8ches cumulent le Saignement. Le Shift fait exploser tous
-      les saignements \xE0 l'\xE9cran et le sang te soigne."
+    m_Localized: "Tes fl\xE8ches cumulent le Saignement. Ta comp\xE9tence de survie
+      fait exploser tous les saignements \xE0 l'\xE9cran et le sang te soigne."
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -926,8 +924,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: "R\xE9duit le cooldown de l'attaque principale et du Shift de 20%
-      par niveau (jusqu'\xE0 60%)."
+    m_Localized: "R\xE9duit le cooldown de l'attaque principale et de la Survie de
+      20% par niveau (jusqu'\xE0 60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1250,7 +1248,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% de cooldown du Shift
+    m_Localized: -50% de cooldown de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -2309,8 +2307,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: "Tes marteaux repoussent et \xE9tourdissent les ennemis. Ton Shift
-      lance un bouclier qui ricoche et ton Ulti fait tomber un marteau du ciel."
+    m_Localized: "Tes marteaux repoussent et \xE9tourdissent les ennemis. Ta comp\xE9tence
+      de survie lance un bouclier qui ricoche et ton Ulti fait tomber un marteau
+      du ciel."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2610,7 +2609,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: "-40% de cooldown du Shift\n+50% de d\xE9g\xE2ts du Tir charg\xE9"
+    m_Localized: "-40% de cooldown de Survie\n+50% de d\xE9g\xE2ts du Tir charg\xE9"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897859
@@ -2636,7 +2635,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: '-40% de cooldown du Shift
+    m_Localized: '-40% de cooldown de Survie
 
       +4 plombs du Recul explosif'
     m_Metadata:
@@ -2711,7 +2710,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} de recul du Shift
+    m_Localized: +{0} de recul de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2719,7 +2718,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} de cooldown du Shift
+    m_Localized: -{0} de cooldown de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897887
@@ -2969,7 +2968,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} de cooldown du Shift
+    m_Localized: -{0} de cooldown de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -3054,7 +3053,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: "-40% de cooldown du Shift\nLa t\xE9l\xE9portation laisse 3 Ombres
+    m_Localized: "-40% de cooldown de Survie\nLa t\xE9l\xE9portation laisse 3 Ombres
       explosives"
     m_Metadata:
       m_Items: []
@@ -3162,7 +3161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: "+50% de d\xE9g\xE2ts du Shift\n-40% de cooldown du Shift\nDrainer
+    m_Localized: "+50% de d\xE9g\xE2ts de Survie\n-40% de cooldown de Survie\nDrainer
       un ennemi qui saigne propage le saignement \xE0 ses voisins"
     m_Metadata:
       m_Items: []
@@ -3190,8 +3189,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: "+50% de d\xE9g\xE2ts du Shift\n-40% de cooldown du Shift\nLe Shift
-      invoque 2 \xC9l\xE9mentaires"
+    m_Localized: "+50% de d\xE9g\xE2ts de Survie\n-40% de cooldown de Survie\nLa
+      comp\xE9tence de survie invoque 2 \xC9l\xE9mentaires"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719433
@@ -3232,7 +3231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
-    m_Localized: "+{0} de d\xE9g\xE2ts du Shift"
+    m_Localized: "+{0} de d\xE9g\xE2ts de Survie"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913736
@@ -3240,7 +3239,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} de soins du Shift en drainant des ennemis qui saignent
+    m_Localized: +{0} de soins de Survie en drainant des ennemis qui saignent
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3304,7 +3303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} de cooldown du Shift
+    m_Localized: -{0} de cooldown de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913754
@@ -3336,7 +3335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913761
-    m_Localized: +{0} de soins du Shift
+    m_Localized: +{0} de soins de Survie
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913762

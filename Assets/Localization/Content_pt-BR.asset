@@ -88,7 +88,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890121
     m_Localized: "+{0} de chance de cr\xEDtico em todos os ataques diretos (prim\xE1rio,
-      Shift e Ultimate)\n+{1} de HP m\xE1ximo"
+      Sobreviv\xEAncia e Ultimate)\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 908890122
@@ -273,8 +273,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250243
-    m_Localized: "Usar o Shift recupera {0} do HP m\xE1ximo (uma vez a cada 10s)\n+{1}
-      de HP m\xE1ximo"
+    m_Localized: "Usar a habilidade de Sobreviv\xEAncia recupera {0} do HP m\xE1ximo
+      (uma vez a cada 10s)\n+{1} de HP m\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 938250244
@@ -461,8 +461,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Cada acerto do ataque prim\xE1rio reduz o cooldown do Shift em
-      0,25s (at\xE9 1,5s por segundo)"
+    m_Localized: "Cada acerto do ataque prim\xE1rio reduz o cooldown da Sobreviv\xEAncia
+      em 0,25s (at\xE9 1,5s por segundo)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -505,9 +505,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: "Usar o Shift d\xE1 10% de energia da Ultimate e chama raios em
-      at\xE9 8 inimigos pr\xF3ximos (bosses primeiro), que ficam atordoados por um
-      instante"
+    m_Localized: "Usar a habilidade de Sobreviv\xEAncia d\xE1 10% de energia da Ultimate
+      e chama raios em at\xE9 8 inimigos pr\xF3ximos (bosses primeiro), que ficam
+      atordoados por um instante"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -810,7 +810,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} de Cooldown do Shift
+    m_Localized: "-{0} de cooldown da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -888,8 +888,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: "Suas flechas acumulam Sangramento. O Shift estoura todos os sangramentos
-      da tela e o sangue cura voc\xEA."
+    m_Localized: "Suas flechas acumulam Sangramento. A habilidade de Sobreviv\xEAncia
+      estoura todos os sangramentos da tela e o sangue cura voc\xEA."
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -905,8 +905,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: "Reduz o cooldown do ataque prim\xE1rio e do Shift em 20% por n\xEDvel
-      (at\xE9 60%)."
+    m_Localized: "Reduz o cooldown do ataque prim\xE1rio e da Sobreviv\xEAncia em
+      20% por n\xEDvel (at\xE9 60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1200,7 +1200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% de cooldown do Shift
+    m_Localized: "-50% de cooldown da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -2282,8 +2282,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: "Seus martelos empurram e atordoam os inimigos. O Shift arremessa
-      um escudo que ricocheteia e a Ultimate derruba um martelo do c\xE9u."
+    m_Localized: "Seus martelos empurram e atordoam os inimigos. A habilidade de
+      Sobreviv\xEAncia arremessa um escudo que ricocheteia e a Ultimate derruba um
+      martelo do c\xE9u."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2630,7 +2631,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} de Cooldown do Shift
+    m_Localized: "-{0} de cooldown da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897883
@@ -2638,7 +2639,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} de Recuo do Shift
+    m_Localized: "+{0} de Recuo da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897869
@@ -2735,9 +2736,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: '-40% de cooldown do Shift
-
-      +50% de dano do Tiro Carregado'
+    m_Localized: "-40% de cooldown da Sobreviv\xEAncia\n+50% de dano do Tiro Carregado"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897859
@@ -2764,9 +2763,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: '-40% de cooldown do Shift
-
-      +4 balas do Recuo Explosivo'
+    m_Localized: "-40% de cooldown da Sobreviv\xEAncia\n+4 balas do Recuo Explosivo"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897865
@@ -2898,7 +2895,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} de Cooldown do Shift
+    m_Localized: "-{0} de cooldown da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -3063,9 +3060,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: '-40% de cooldown do Shift
-
-      O teleporte deixa 3 Sombras Explosivas'
+    m_Localized: "-40% de cooldown da Sobreviv\xEAncia\nO teleporte deixa 3 Sombras
+      Explosivas"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883416
@@ -3197,7 +3193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} de Cooldown do Shift
+    m_Localized: "-{0} de cooldown da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913762
@@ -3261,7 +3257,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} de cura do Shift em inimigos sangrando
+    m_Localized: "+{0} de cura da Sobreviv\xEAncia em inimigos sangrando"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913734
@@ -3269,7 +3265,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
-    m_Localized: +{0} de Dano do Shift
+    m_Localized: "+{0} de dano da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913744
@@ -3325,7 +3321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913761
-    m_Localized: +{0} de cura do Shift
+    m_Localized: "+{0} de cura da Sobreviv\xEAncia"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364162359296
@@ -3342,12 +3338,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: '+50% de dano do Shift
-
-      -40% de cooldown do Shift
-
-      Sugar
-      um inimigo sangrando espalha o sangramento para os vizinhos'
+    m_Localized: "+50% de dano da Sobreviv\xEAncia\n-40% de cooldown da Sobreviv\xEAncia\nSugar
+      um inimigo sangrando espalha o sangramento para os vizinhos"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3377,12 +3369,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: '+50% de dano do Shift
-
-      -40% de cooldown do Shift
-
-      O
-      Shift invoca 2 Elementais'
+    m_Localized: "+50% de dano da Sobreviv\xEAncia\n-40% de cooldown da Sobreviv\xEAncia\nA
+      habilidade de Sobreviv\xEAncia invoca 2 Elementais"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719433

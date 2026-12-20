@@ -102,7 +102,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890121
-    m_Localized: '+{0} critical hit chance on all direct attacks (primary, Shift
+    m_Localized: '+{0} critical hit chance on all direct attacks (primary, Survival
       and Ultimate)
 
       +{1} max HP'
@@ -328,10 +328,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 938250243
-    m_Localized: 'Using Shift heals {0} of your max HP (once every 10s)
+    m_Localized: 'Using your Survival skill heals {0} of your max HP (once every
+      10s)
 
-      +{1}
-      max HP'
+      +{1} max HP'
     m_Metadata:
       m_Items: []
   - m_Id: 938250244
@@ -519,8 +519,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: Each primary attack hit reduces your Shift cooldown by 0.25s (up
-      to 1.5s per second)
+    m_Localized: Each primary attack hit reduces your Survival cooldown by 0.25s
+      (up to 1.5s per second)
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -563,8 +563,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: Using Shift gives 10% Ultimate energy and calls lightning down on
-      up to 8 nearby enemies (bosses first), briefly stunning them
+    m_Localized: Using your Survival skill gives 10% Ultimate energy and calls lightning
+      down on up to 8 nearby enemies (bosses first), briefly stunning them
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -866,7 +866,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} Shift Cooldown
+    m_Localized: -{0} Survival Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -944,8 +944,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439493
-    m_Localized: Your arrows stack Bleeding. Shift detonates every bleed on screen
-      and the blood heals you.
+    m_Localized: Your arrows stack Bleeding. Your Survival skill detonates every
+      bleed on screen and the blood heals you.
     m_Metadata:
       m_Items: []
   - m_Id: 1156354048
@@ -961,8 +961,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: Reduces the cooldown of your primary attack and Shift by 20% per
-      level (up to 60%).
+    m_Localized: Reduces the cooldown of your primary attack and Survival skill by
+      20% per level (up to 60%).
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -1304,7 +1304,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% Shift cooldown
+    m_Localized: -50% Survival cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -2418,8 +2418,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349768
-    m_Localized: Your hammers knock enemies back and stun them. Your Shift throws
-      a ricocheting shield and your Ultimate drops a hammer from the sky.
+    m_Localized: Your hammers knock enemies back and stun them. Your Survival skill
+      throws a ricocheting shield and your Ultimate drops a hammer from the sky.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2737,7 +2737,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: '-40% Shift cooldown
+    m_Localized: '-40% Survival cooldown
 
       +50% Charged Shot damage'
     m_Metadata:
@@ -2770,7 +2770,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: '-40% Shift cooldown
+    m_Localized: '-40% Survival cooldown
 
       +4 Blast Recoil pellets'
     m_Metadata:
@@ -2846,7 +2846,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} Shift Recoil
+    m_Localized: +{0} Survival Recoil
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2854,7 +2854,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} Shift Cooldown
+    m_Localized: -{0} Survival Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897887
@@ -3103,7 +3103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} Shift Cooldown
+    m_Localized: -{0} Survival Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -3200,7 +3200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: '-40% Shift cooldown
+    m_Localized: '-40% Survival cooldown
 
       The teleport leaves 3 Exploding Shadows'
     m_Metadata:
@@ -3315,12 +3315,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: '+50% Shift damage
+    m_Localized: '+50% Survival damage
 
-      -40% Shift cooldown
+      -40% Survival cooldown
 
-      Draining a
-      bleeding enemy spreads the bleeding to its neighbors'
+      Draining
+      a bleeding enemy spreads the bleeding to its neighbors'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3354,12 +3354,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: '+50% Shift damage
+    m_Localized: '+50% Survival damage
 
-      -40% Shift cooldown
+      -40% Survival cooldown
 
-      The Shift summons
-      2 Elementals'
+      Your
+      Survival skill summons 2 Elementals'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719433
@@ -3404,7 +3404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
-    m_Localized: +{0} Shift Damage
+    m_Localized: +{0} Survival Damage
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913736
@@ -3412,7 +3412,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} Shift healing from bleeding enemies
+    m_Localized: +{0} Survival healing from bleeding enemies
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3476,7 +3476,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} Shift Cooldown
+    m_Localized: -{0} Survival Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913754
@@ -3508,7 +3508,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913761
-    m_Localized: +{0} Shift healing
+    m_Localized: +{0} Survival healing
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913762

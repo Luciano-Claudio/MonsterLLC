@@ -109,7 +109,7 @@ public static class UiStrings
     public static readonly LocString SkillCount = new("ui.skill.count", "Count");
     public static readonly LocString SkillSlow = new("ui.skill.slow", "Slow");
     public static readonly LocString SkillPrimaryName = new("ui.skill.primary", "Primary Attack");
-    public static readonly LocString SkillShiftName = new("ui.skill.shift", "Shift");
+    public static readonly LocString SkillShiftName = new("ui.skill.shift", "Survival");
     public static readonly LocString SkillUltimateName = new("ui.skill.ultimate", "Ultimate");
     public static readonly LocString CardNew = new("ui.card.new", "NEW");
     public static readonly LocString CardLevelNext = new("ui.card.level_next", "Lv {0} → {1}");
@@ -149,7 +149,7 @@ public static class UiStrings
     public static readonly LocString VoidMagnet = new("ui.void.magnet", "Magnet");
     public static readonly LocString VoidSkyChest = new("ui.void.sky_chest", "Sky Chest");
     public static readonly LocString VoidFury = new("ui.void.fury", "Fury");
-    public static readonly LocString VoidFreeShift = new("ui.void.free_shift", "Free Shift");
+    public static readonly LocString VoidFreeShift = new("ui.void.free_shift", "No Survival Cooldown");
     public static readonly LocString VoidDoubleGold = new("ui.void.double_gold", "Double Gold");
     public static readonly LocString VoidFeast = new("ui.void.feast", "Feast");
     public static readonly LocString VoidShrink = new("ui.void.shrink", "Shrink");
@@ -196,7 +196,7 @@ public static class UiStrings
     public static readonly LocString LoadingStepWorld = new("ui.loading.step_world", "Generating world");
     public static readonly LocString LoadingStepEnter = new("ui.loading.step_enter", "Entering world");
     public static readonly LocString LoadingRandomMap = new("ui.loading.random_map", "Random map");
-    public static readonly LocString Tip01 = new("ui.tip.01", "Auto Play uses your attack, Shift and Ultimate for you. You only need to move.");
+    public static readonly LocString Tip01 = new("ui.tip.01", "Auto Play uses your attack, Survival skill and Ultimate for you. You only need to move.");
     public static readonly LocString Tip02 = new("ui.tip.02", "Each hero has 2 specializations: you pick one at the start of every run.");
     public static readonly LocString Tip03 = new("ui.tip.03", "The gold you collect stays with you after the run. Spend it in Upgrades.");
     public static readonly LocString Tip04 = new("ui.tip.04", "Upgrades count for every hero.");
