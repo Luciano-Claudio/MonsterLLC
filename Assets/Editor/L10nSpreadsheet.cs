@@ -10,7 +10,7 @@ using UnityEngine.Localization.Tables;
 // Sheets e trazer de volta pro jogo.
 //   Tools/Localization/Exportar planilha  -> Traducao/textos-ptbr.csv (fora de Assets: não vai no build)
 //   Tools/Localization/Importar planilha  -> grava a coluna "Português" nas tabelas pt-BR
-// Espanhol, francês e alemão: mesma coisa em Traducao/textos-es.csv, textos-fr.csv e textos-de.csv. Idioma novo = mais uma linha em Languages.
+// Outros idiomas: mesma coisa em Traducao/textos-<código>.csv. Idioma novo = mais uma linha em Languages.
 // Colunas: Tabela | Chave | Inglês | Português | Revisado. Marque "x" em Revisado no que você já reescreveu: a
 // coluna fica só na planilha (exportar de novo mantém as marcas) e o relatório conta quantos faltam.
 // A importação recusa a linha que perde um marcador {0}/{1} do inglês (o número sumiria no jogo) e avisa quando
@@ -23,6 +23,7 @@ public static class L10nSpreadsheet
         { "es", ("Traducao/textos-es.csv", "Espanhol") },
         { "fr", ("Traducao/textos-fr.csv", "Francês") },
         { "de", ("Traducao/textos-de.csv", "Alemão") },
+        { "it", ("Traducao/textos-it.csv", "Italiano") },
     };
     private static readonly string[] Tables = { Loc.UiTable, Loc.ContentTable };
 
@@ -37,6 +38,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Exportar planilha (alemão)")]
     public static void ExportGermanMenu() => ExportAndReveal("de");
+
+    [MenuItem("Tools/Localization/Exportar planilha (italiano)")]
+    public static void ExportItalianMenu() => ExportAndReveal("it");
 
     private static void ExportAndReveal(string locale)
     {
@@ -55,6 +59,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Importar planilha (alemão)")]
     public static void ImportGermanMenu() => Debug.Log(Import("de"));
+
+    [MenuItem("Tools/Localization/Importar planilha (italiano)")]
+    public static void ImportItalianMenu() => Debug.Log(Import("it"));
 
     public static string Export(string locale = "pt-BR")
     {

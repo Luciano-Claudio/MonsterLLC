@@ -1,0 +1,1503 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI Text_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: c57e068027eace74688c68195fcd21bb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 24559742394077184
+    m_Localized: Nuova partita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742507323392
+    m_Localized: Opzioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742511517696
+    m_Localized: Crediti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742511517697
+    m_Localized: Esci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712000
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712001
+    m_Localized: Schermo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742515712002
+    m_Localized: Comandi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906304
+    m_Localized: Volume generale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906305
+    m_Localized: Musica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906306
+    m_Localized: Effetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906307
+    m_Localized: Ripristina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742519906308
+    m_Localized: Tema
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100608
+    m_Localized: "Luminosit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100609
+    m_Localized: Contrasto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100610
+    m_Localized: Saturazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100611
+    m_Localized: FPS max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100612
+    m_Localized: Zoom out max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100613
+    m_Localized: Schermo intero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742524100614
+    m_Localized: Azione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294912
+    m_Localized: Attacco primario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294913
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294914
+    m_Localized: Sopravvivenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294915
+    m_Localized: Su
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294916
+    m_Localized: "Gi\xF9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294917
+    m_Localized: Sinistra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294918
+    m_Localized: Destra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294919
+    m_Localized: Interagisci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559742528294921
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559766708457472
+    m_Localized: Riprendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24559766708457473
+    m_Localized: Menu principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005574070272
+    m_Localized: Sopravvivenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005628596224
+    m_Localized: 'Totale:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24560005653762050
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488271998685184
+    m_Localized: Classico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628224
+    m_Localized: Cristallo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628225
+    m_Localized: Oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628226
+    m_Localized: Smeraldo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272040628227
+    m_Localized: Argento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272044822528
+    m_Localized: V-Sync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272044822529
+    m_Localized: OFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016833
+    m_Localized: SCHERMO INTERO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016834
+    m_Localized: Tastiera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016835
+    m_Localized: Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272049016840
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405441
+    m_Localized: ESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405443
+    m_Localized: Scegli il tuo eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405444
+    m_Localized: Barbaro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405445
+    m_Localized: Ranger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405446
+    m_Localized: Mago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405447
+    m_Localized: Druido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405448
+    m_Localized: Ladro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405449
+    m_Localized: Chierico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405450
+    m_Localized: Paladino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405451
+    m_Localized: Pistolero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272057405452
+    m_Localized: Assassino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599744
+    m_Localized: Indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599745
+    m_Localized: Potenzia eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599746
+    m_Localized: Gioca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599747
+    m_Localized: Danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599748
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599749
+    m_Localized: Difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599750
+    m_Localized: Rigenerazione HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599751
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599752
+    m_Localized: Dimensioni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599753
+    m_Localized: Carica Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599754
+    m_Localized: Energia Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599755
+    m_Localized: "Velocit\xE0 di movimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599756
+    m_Localized: Magnete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599757
+    m_Localized: XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272061599758
+    m_Localized: Fortuna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794048
+    m_Localized: Maledizione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794049
+    m_Localized: Resurrezione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272065794050
+    m_Localized: Colpi multipli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988352
+    m_Localized: Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988353
+    m_Localized: Potenziamenti eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988354
+    m_Localized: Vendi tutti i potenziamenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988356
+    m_Localized: Compra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988357
+    m_Localized: Attivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988358
+    m_Localized: Scegli la mappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988359
+    m_Localized: Heartlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988360
+    m_Localized: Consigliata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988361
+    m_Localized: Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988362
+    m_Localized: Dreadwood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988363
+    m_Localized: Ashlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272069988364
+    m_Localized: The Void
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182656
+    m_Localized: Creato da
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182657
+    m_Localized: Luciano Claudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182658
+    m_Localized: Game design e programmazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182659
+    m_Localized: Grafica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272074182660
+    m_Localized: Altri ritocchi grafici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376960
+    m_Localized: Effetti sonori e ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376961
+    m_Localized: Grazie per aver giocato!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488272078376962
+    m_Localized: Caricamento...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008064
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008065
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008066
+    m_Localized: "Abilit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008067
+    m_Localized: Primario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008068
+    m_Localized: Scegli una carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273970008069
+    m_Localized: Potenziamento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202370
+    m_Localized: Stat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202375
+    m_Localized: '[1] [2] [3] o clicca per scegliere'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202376
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202377
+    m_Localized: OGGETTI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202378
+    m_Localized: STAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202379
+    m_Localized: Confermi la scelta?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202381
+    m_Localized: "S\xEC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202382
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273974202383
+    m_Localized: Scegli la specializzazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273978396673
+    m_Localized: Scegli una specializzazione per iniziare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785280
+    m_Localized: Game Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785281
+    m_Localized: 'Tempo sopravvissuto:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785282
+    m_Localized: Torna al menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35488273986785283
+    m_Localized: Vittoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490043995656192
+    m_Localized: NUOVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016320
+    m_Localized: "Liv. {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016321
+    m_Localized: "Liv. {0} \u2192 MAX"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016322
+    m_Localized: Liv. {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016323
+    m_Localized: 'Hai scelto: {0} (Liv. {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016324
+    m_Localized: Oggetto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016325
+    m_Localized: 'LIV.: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016326
+    m_Localized: MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016327
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016328
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016329
+    m_Localized: 'HP base:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016330
+    m_Localized: 'Attacco base:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016331
+    m_Localized: Passiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016332
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016333
+    m_Localized: Nessun debuff. Una run normale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016334
+    m_Localized: 'Debuff:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016335
+    m_Localized: I mostri hanno {0} HP e danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016336
+    m_Localized: I mostri hanno {0} HP e {1} danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016337
+    m_Localized: "Mostri e boss sono pi\xF9 veloci del {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016338
+    m_Localized: Le cure di carte e Carne sono ridotte del {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016339
+    m_Localized: Il loot a terra sparisce dopo {0} se non lo raccogli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016340
+    m_Localized: "\xC8 sempre notte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016341
+    m_Localized: Potenziamenti permanenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016342
+    m_Localized: Rimborsa tutto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016343
+    m_Localized: Caricamento...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016344
+    m_Localized: Ingresso nel mondo...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016345
+    m_Localized: Generazione del mondo...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016346
+    m_Localized: "Caricamento delle entit\xE0..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016347
+    m_Localized: Riapertura del negozio...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016348
+    m_Localized: 'Premi un tasto o un pulsante del mouse.
+
+      Esc per annullare.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016349
+    m_Localized: 'Premi un pulsante del controller.
+
+      Esc per annullare.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016350
+    m_Localized: Vittoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016351
+    m_Localized: Sconfitta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016352
+    m_Localized: 'Tempo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016353
+    m_Localized: 'Boss: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35490044025016354
+    m_Localized: Continua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35886721173065728
+    m_Localized: POTENZIAMENTI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932914976591872
+    m_Localized: Mostri e boss hanno {0} HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146304
+    m_Localized: 'Bonus:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146305
+    m_Localized: Inizi la run scegliendo 1 di 3 carte MEGA esclusive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146306
+    m_Localized: Inizi la run scegliendo una carta Stat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146307
+    m_Localized: Casuale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146308
+    m_Localized: Giochi in una mappa casuale e ottieni {0} oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35932915010146309
+    m_Localized: 'Casuale: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35963823775846400
+    m_Localized: Vicino a te cadono carte dal cielo. Prendine una per scegliere una
+      carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35963823805206528
+    m_Localized: I mostri corrono verso la carta. Quello che la prende diventa un
+      miniboss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138713325568
+    m_Localized: Oggetto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491392
+    m_Localized: "QT\xC0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491393
+    m_Localized: "Unit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35971138738491394
+    m_Localized: Subtotale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972225633652736
+    m_Localized: Durante la run succedono eventi casuali. Alcuni ti aiutano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972225663012864
+    m_Localized: "Altri rendono la run pi\xF9 difficile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915760238592
+    m_Localized: Gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598720
+    m_Localized: Purga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598721
+    m_Localized: Ulti carica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598722
+    m_Localized: Magnete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598723
+    m_Localized: Forziere dal cielo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598724
+    m_Localized: Furia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598725
+    m_Localized: Shift gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598726
+    m_Localized: Oro doppio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598727
+    m_Localized: Banchetto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598728
+    m_Localized: Rimpicciolimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598729
+    m_Localized: Doppio boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598730
+    m_Localized: Mostri rapidi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598731
+    m_Localized: Giganti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598732
+    m_Localized: Niente cure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598733
+    m_Localized: Ascensione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598734
+    m_Localized: Rigenerazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598735
+    m_Localized: Pioggia di meteore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598736
+    m_Localized: Teletrasporto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598737
+    m_Localized: Roulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35972915789598738
+    m_Localized: 'Roulette: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194906970820608
+    m_Localized: Questi viaggi nei portali danno sempre la nausea... Tutto bene?
+      Ciao, sono il Tutor. Puoi disattivare i miei consigli adesso, oppure sopportarmi
+      mentre ti spiego tutto per l'intera run. Vuoi i consigli?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180736
+    m_Localized: "Vediamo dove ti ha spedito quel mago ubriacone... Heartlands. Qui
+      \xE8 tranquillo, niente sbalzi dimensionali. I mostri restano aggressivi, ma
+      questo mondo \xE8 abbastanza facile. Goditelo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180737
+    m_Localized: "Vediamo dove ti ha spedito quel mago ubriacone... Badlands. Odio
+      questo schifo di deserto. Qui i mostri sono molto pi\xF9 tosti, quindi prenditi
+      una carta MEGA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180738
+    m_Localized: "Vediamo dove ti ha spedito quel mago ubriacone... Dreadwood. Questo
+      posto mi mette i brividi. Occhio: i mostri sono pi\xF9 veloci e le cure pi\xF9
+      deboli. Prendi una carta Stat, ti aiuter\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180739
+    m_Localized: 'Vediamo dove ti ha spedito quel mago ubriacone... Ashlands. Caldo,
+      caldo, caldo. Non so come si faccia a resistere qui. In questo posto cadono
+      carte dal cielo: cerca di prenderle prima dei mostri.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180740
+    m_Localized: "Vediamo dove ti ha spedito quel mago ubriacone... The Void?! Per
+      me \xE8 il posto peggiore e anche il pi\xF9 divertente... Qui la notte \xE8
+      eterna e, dal nulla, succedono cose a caso. Buona fortuna."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180741
+    m_Localized: "Scegli UNA carta. I Potenziamenti migliorano le abilit\xE0, le
+      Stat migliorano te, gli Oggetti aggiungono nuovi trucchi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180742
+    m_Localized: Un mio amico ti ha portato un po' di roba. Segui la freccia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180743
+    m_Localized: "Un forziere! Magari c'\xE8 del loot... magari \xE8 un Mimic. Attenzione."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180744
+    m_Localized: "Un boss! Fallo fuori in fretta, pi\xF9 passa il tempo e pi\xF9
+      si arrabbia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180745
+    m_Localized: "Cala la notte. Pi\xF9 buio per te, non per loro. E di notte ne
+      arrivano ancora di pi\xF9. Attenzione!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180746
+    m_Localized: Ulti pronta! Fagli vedere chi comanda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180747
+    m_Localized: Un dado reroll! Usalo per cambiare le carte che non ti piacciono.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180748
+    m_Localized: "Un miniboss. Pi\xF9 tosto degli altri, non farti mettere all'angolo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180749
+    m_Localized: Hai un aspetto orribile. Mangia la carne che lasciano i mostri.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180750
+    m_Localized: Senti questo ticchettio? Sta arrivando qualcosa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36194907000180751
+    m_Localized: "Il Divine God. Uccidilo e la run \xE8 tua."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36196748287053824
+    m_Localized: Premi un tasto per saltare ->
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937793101824
+    m_Localized: Danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684736
+    m_Localized: Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684737
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684738
+    m_Localized: Costo in energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684739
+    m_Localized: Durata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684740
+    m_Localized: "Quantit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684741
+    m_Localized: Attacco primario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684742
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36711937805684743
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36714810002149376
+    m_Localized: Danni al secondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190782676992
+    m_Localized: Riepilogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231424
+    m_Localized: Danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231425
+    m_Localized: Difesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231426
+    m_Localized: Cure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231427
+    m_Localized: HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231428
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231429
+    m_Localized: Eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231430
+    m_Localized: Mappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231431
+    m_Localized: Livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231432
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231433
+    m_Localized: Oro ottenuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231434
+    m_Localized: Mostri uccisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231435
+    m_Localized: Miniboss uccisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231436
+    m_Localized: Boss uccisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231437
+    m_Localized: Danni totali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231438
+    m_Localized: Danni al secondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231439
+    m_Localized: "Colpo pi\xF9 forte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190816231440
+    m_Localized: Colpi critici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425728
+    m_Localized: Danni subiti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425729
+    m_Localized: Colpi subiti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425730
+    m_Localized: "Colpo pi\xF9 forte subito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425731
+    m_Localized: "Chi ti ha fatto pi\xF9 male"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425732
+    m_Localized: Danni evitati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425733
+    m_Localized: Cure totali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425734
+    m_Localized: Cure sprecate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425735
+    m_Localized: HP base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425736
+    m_Localized: HP max finali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425737
+    m_Localized: Morti evitate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425738
+    m_Localized: Forzieri aperti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425739
+    m_Localized: Mercanti visitati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425740
+    m_Localized: Reroll usati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425741
+    m_Localized: Carte scelte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425742
+    m_Localized: Oggetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425743
+    m_Localized: Potenziamenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425744
+    m_Localized: Stat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425745
+    m_Localized: "Liv. {0} \xB7 minuto {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425746
+    m_Localized: Niente qui in questa run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425747
+    m_Localized: Altro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425748
+    m_Localized: Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425749
+    m_Localized: Rigenerazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425750
+    m_Localized: Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425751
+    m_Localized: Perk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425752
+    m_Localized: Pet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425753
+    m_Localized: Clone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425754
+    m_Localized: Negozio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425755
+    m_Localized: Armatura (negozio)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425756
+    m_Localized: HP (negozio)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425757
+    m_Localized: Resurrezione (negozio)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425758
+    m_Localized: Pioggia di meteore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425759
+    m_Localized: Bruciatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425760
+    m_Localized: Sanguinamento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425761
+    m_Localized: Veleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425762
+    m_Localized: Shock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425763
+    m_Localized: Malattia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36751190820425764
+    m_Localized: Natura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954124369920
+    m_Localized: Ha carryato la run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954153730048
+    m_Localized: Per fonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36753954153730049
+    m_Localized: Potenziamenti del negozio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36811936472272896
+    m_Localized: Invulnerabile dopo un colpo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36811936505827328
+    m_Localized: Protezione dal one-shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37006587867205632
+    m_Localized: Mago del Sangue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930544472064
+    m_Localized: Primario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930578026496
+    m_Localized: Sopravvivenza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37036930578026497
+    m_Localized: Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37533501459566592
+    m_Localized: Rallentamento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705622536192
+    m_Localized: 'Ora: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673536
+    m_Localized: 'Prossimo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673537
+    m_Localized: Clicca di nuovo per il rimborso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673538
+    m_Localized: Liv. {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39698705668673539
+    m_Localized: Potenziamenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898336894976
+    m_Localized: Caricamento della scena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449408
+    m_Localized: Creazione dell'eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449409
+    m_Localized: Generazione del mondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449410
+    m_Localized: Ingresso nel mondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449411
+    m_Localized: Mappa casuale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449412
+    m_Localized: Auto Play usa attacco, Shift e Ulti al posto tuo. Tu devi solo muoverti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449413
+    m_Localized: 'Ogni eroe ha 2 specializzazioni: ne scegli una all''inizio di ogni
+      run.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449414
+    m_Localized: L'oro raccolto resta tuo anche dopo la run. Spendilo in Potenziamenti.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449415
+    m_Localized: I potenziamenti valgono per tutti gli eroi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449416
+    m_Localized: L'Arma leggendaria potenzia l'arma di ogni eroe in modo diverso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449417
+    m_Localized: "La mappa Casuale d\xE0 +50% oro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449418
+    m_Localized: Nelle Badlands mostri e boss hanno +50% HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449419
+    m_Localized: "A Dreadwood le cure sono dimezzate e i mostri sono pi\xF9 veloci."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449420
+    m_Localized: "In The Void \xE8 sempre notte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449421
+    m_Localized: Puoi disattivare un potenziamento al massimo senza perderlo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449422
+    m_Localized: Rimborsando i potenziamenti recuperi il 100% dell'oro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449423
+    m_Localized: A ogni nuovo livello scegli una carta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449424
+    m_Localized: Il reroll cambia le carte che ti vengono offerte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449425
+    m_Localized: I pet cacciano su tutto lo schermo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449426
+    m_Localized: "Il Magnete attira da pi\xF9 lontano quello che lasciano i mostri."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449427
+    m_Localized: "Il potenziamento Resurrezione ti d\xE0 una seconda possibilit\xE0
+      durante la run."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449428
+    m_Localized: 'Non fermarti: se stai fermo, l''orda ti circonda.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449429
+    m_Localized: Ogni eroe si gioca in modo molto diverso. Provali tutti!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449430
+    m_Localized: Esc (o Start sul controller) mette in pausa il gioco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39702898370449431
+    m_Localized: 'Ogni mappa ha la sua regola: leggila prima di scegliere.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535791624192
+    m_Localized: Stato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790016
+    m_Localized: Build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790017
+    m_Localized: Indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790018
+    m_Localized: HP max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790019
+    m_Localized: Danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790020
+    m_Localized: "Probabilit\xE0 di critico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790021
+    m_Localized: Danni critici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790022
+    m_Localized: Riduzione danni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790023
+    m_Localized: Rigenerazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790024
+    m_Localized: "Velocit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790025
+    m_Localized: Area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790026
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790027
+    m_Localized: Proiettili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790028
+    m_Localized: Magnete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790029
+    m_Localized: XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790030
+    m_Localized: Oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39715535816790031
+    m_Localized: Rubavita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496937132032
+    m_Localized: Armatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686464
+    m_Localized: Scudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686465
+    m_Localized: Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686466
+    m_Localized: Potenziamenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686467
+    m_Localized: Specializzazione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686468
+    m_Localized: Perk del mondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686469
+    m_Localized: "Abilit\xE0 dell'eroe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686470
+    m_Localized: '{0} (attivo ora)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686471
+    m_Localized: Ancora nessun bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39723496970686472
+    m_Localized: Assorbe i danni prima dei tuoi HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015282454528
+    m_Localized: "Il tuo eroe combatte da solo! Con queste 3 caselle attivi o disattivi
+      l'uso automatico di Primario, Sopravvivenza e Ulti. Disattivane una per usare
+      l'abilit\xE0 a mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203264
+    m_Localized: "Queste sono le tue abilit\xE0. Il tasto sotto ognuna serve per
+      usarla a mano. La Ulti si carica uccidendo mostri."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203265
+    m_Localized: "Le tue stat nascoste: critico, armatura, velocit\xE0 e altro. Passaci
+      sopra il mouse per vedere quali carte danno il bonus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203266
+    m_Localized: Sali di livello e scegli una carta. Oggetti e stat compaiono qui.
+      Tu pensa a muoverti e a sopravvivere!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203267
+    m_Localized: Avanti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203268
+    m_Localized: Si parte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203269
+    m_Localized: Salta tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39741015320203270
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555767296000
+    m_Localized: A / Croce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555826016256
+    m_Localized: Y / Triangolo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210560
+    m_Localized: B / Cerchio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210561
+    m_Localized: X / Quadrato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210562
+    m_Localized: D-Pad su
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210563
+    m_Localized: "D-Pad gi\xF9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210564
+    m_Localized: D-Pad sinistra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210565
+    m_Localized: D-Pad destra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210566
+    m_Localized: Levetta sinistra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210567
+    m_Localized: Levetta destra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210568
+    m_Localized: Clic sinistro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210569
+    m_Localized: Clic destro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210570
+    m_Localized: Clic centrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210571
+    m_Localized: Spazio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210572
+    m_Localized: Shift sinistro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210573
+    m_Localized: Shift destro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210574
+    m_Localized: Ctrl sinistro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210575
+    m_Localized: Ctrl destro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210576
+    m_Localized: Alt sinistro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40106555830210577
+    m_Localized: Alt destro
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
