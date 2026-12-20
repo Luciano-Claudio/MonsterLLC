@@ -314,7 +314,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638850
-    m_Localized: "Cada 20 ticks de sangrado, quemadura o veneno que haces, ganas
+    m_Localized: "Por cada 20 ticks de sangrado, quemadura o veneno que causas, ganas
       +2% de energ\xEDa de la Definitiva"
     m_Metadata:
       m_Items: []
@@ -520,8 +520,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: "Cada jefe o minijefe que matas da +5% de energ\xEDa de la Definitiva
-      ganada (hasta +50%). Matar a un jefe llena al instante 25% de tu Definitiva"
+    m_Localized: "Cada jefe o minijefe que matas da +5% de ganancia de energ\xEDa
+      de la Definitiva (hasta +50%). Matar a un jefe llena al instante 25% de tu
+      Definitiva"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -549,7 +550,7 @@ MonoBehaviour:
   - m_Id: 975998981
     m_Localized: "Cada jefe o minijefe que matas da +5% de da\xF1o contra jefes (hasta
       +100%). Todo jefe que aparece queda marcado por 10 s y recibe +25% de da\xF1o
-      de todo"
+      de cualquier fuente"
     m_Metadata:
       m_Items: []
   - m_Id: 975998982
@@ -611,11 +612,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581888
-    m_Localized: Hojas gigantes
+    m_Localized: Cuchillas gigantes
     m_Metadata:
       m_Items: []
   - m_Id: 988581889
-    m_Localized: "+{0} de tama\xF1o de la Hoja de trueno"
+    m_Localized: "+{0} de tama\xF1o de la Cuchilla de trueno"
     m_Metadata:
       m_Items: []
   - m_Id: 988581890
@@ -631,7 +632,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581893
-    m_Localized: +{0} Hoja de trueno
+    m_Localized: +{0} Cuchilla de trueno
     m_Metadata:
       m_Items: []
   - m_Id: 988581894
@@ -828,7 +829,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942022
-    m_Localized: Hojas anchas
+    m_Localized: Cuchillos anchos
     m_Metadata:
       m_Items: []
   - m_Id: 1017942023
@@ -1181,8 +1182,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 445468604403716
     m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\n+30% de tama\xF1o de la Hoja de trueno\n+2 Hojas de trueno\n+30%
-      de tama\xF1o"
+      la Definitiva\n+30% de tama\xF1o de la Cuchilla de trueno\n+2 Cuchillas de
+      trueno\n+30% de tama\xF1o"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403717
@@ -1232,7 +1233,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
-    m_Localized: Cuchillas de las Badlands
+    m_Localized: Cuchillos de las Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598021
@@ -1523,7 +1524,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124865
-    m_Localized: Definitiva explosiva
+    m_Localized: Definitiva fragmentada
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
@@ -1588,7 +1589,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224199
-    m_Localized: Rodada de las Badlands
+    m_Localized: Voltereta de las Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224200
@@ -1632,7 +1633,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418502
-    m_Localized: "Tiro r\xE1pido"
+    m_Localized: "Lanzamiento r\xE1pido"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418503
@@ -1640,7 +1641,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418504
-    m_Localized: Gran bum
+    m_Localized: Gran estallido
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
@@ -1774,8 +1775,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093258
-    m_Localized: Salta y golpea el suelo, lanzando hojas en todas direcciones que
-      empujan a los enemigos.
+    m_Localized: Salta y golpea el suelo, lanzando cuchillas en todas direcciones
+      que empujan a los enemigos.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093259
@@ -2018,11 +2019,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950595
-    m_Localized: Rezo
+    m_Localized: Plegaria
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950596
-    m_Localized: "Reza y te cura 10% de tu vida m\xE1xima en 4 oleadas. Puedes usarlo
+    m_Localized: "Reza y te cura 10% de tu vida m\xE1xima en 4 pulsos. Puedes usarlo
       mientras caminas."
     m_Metadata:
       m_Items: []
@@ -2041,7 +2042,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950600
     m_Localized: "Tu bast\xF3n lanza una serpiente de fuego que salta entre los enemigos
-      y los marca. Tu Rezo y tu Definitiva hacen explotar las marcas."
+      y los marca. Tu Plegaria y tu Definitiva hacen explotar las marcas."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2055,7 +2056,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
-    m_Localized: Rezo del juicio
+    m_Localized: Plegaria del juicio
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950604
@@ -2087,9 +2088,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: '-40% de enfriamiento del Rezo
+    m_Localized: '-40% de enfriamiento de la Plegaria
 
-      +30% de velocidad del Rezo'
+      +30% de velocidad de
+      la Plegaria'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2111,13 +2113,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
-    m_Localized: Rezo de las Badlands
+    m_Localized: Plegaria de las Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585992
-    m_Localized: '-40% de enfriamiento del Rezo
+    m_Localized: '-40% de enfriamiento de la Plegaria
 
-      +30% de velocidad del Rezo'
+      +30% de velocidad de
+      la Plegaria'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2202,11 +2205,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586013
-    m_Localized: "Rezo r\xE1pido"
+    m_Localized: "Plegaria r\xE1pida"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} de velocidad del Rezo
+    m_Localized: +{0} de velocidad de la Plegaria
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -2214,7 +2217,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586016
-    m_Localized: -{0} de enfriamiento del Rezo
+    m_Localized: -{0} de enfriamiento de la Plegaria
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586017
@@ -2336,7 +2339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875523
-    m_Localized: Cuchillas de las Badlands
+    m_Localized: Espadas de las Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875524
@@ -2438,7 +2441,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069840
-    m_Localized: "Tiro r\xE1pido"
+    m_Localized: "Lanzamiento r\xE1pido"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069841
@@ -2603,7 +2606,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1658523547897862
     m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\n+1 s de duraci\xF3n del charco de fuego"
+      ataque principal\n+1 s de duraci\xF3n de la zona de fuego"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897863
@@ -2647,7 +2650,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: "+{0} s de duraci\xF3n del charco de fuego"
+    m_Localized: "+{0} s de duraci\xF3n de la zona de fuego"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897875
@@ -2683,7 +2686,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897883
-    m_Localized: Patada fuerte
+    m_Localized: Gran retroceso
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
@@ -3372,7 +3375,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269633
-    m_Localized: Hojas afiladas
+    m_Localized: Acero afilado
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269634
@@ -3508,7 +3511,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326339
-    m_Localized: Hoja de rebote
+    m_Localized: Cuchilla de rebote
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326340
@@ -3532,7 +3535,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196670775296
-    m_Localized: Fuego contagioso
+    m_Localized: Fuego expansivo
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329728
@@ -3588,7 +3591,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136113668096
-    m_Localized: Hoja de rebote
+    m_Localized: Cuchilla de rebote
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
