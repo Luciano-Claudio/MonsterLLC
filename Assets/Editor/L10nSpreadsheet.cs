@@ -10,7 +10,7 @@ using UnityEngine.Localization.Tables;
 // Sheets e trazer de volta pro jogo.
 //   Tools/Localization/Exportar planilha  -> Traducao/textos-ptbr.csv (fora de Assets: não vai no build)
 //   Tools/Localization/Importar planilha  -> grava a coluna "Português" nas tabelas pt-BR
-// Espanhol: mesma coisa em Traducao/textos-es.csv (Inglês | Espanhol). Idioma novo = mais uma linha em Languages.
+// Espanhol e francês: mesma coisa em Traducao/textos-es.csv e textos-fr.csv. Idioma novo = mais uma linha em Languages.
 // Colunas: Tabela | Chave | Inglês | Português | Revisado. Marque "x" em Revisado no que você já reescreveu: a
 // coluna fica só na planilha (exportar de novo mantém as marcas) e o relatório conta quantos faltam.
 // A importação recusa a linha que perde um marcador {0}/{1} do inglês (o número sumiria no jogo) e avisa quando
@@ -21,6 +21,7 @@ public static class L10nSpreadsheet
     {
         { "pt-BR", ("Traducao/textos-ptbr.csv", "Português") },
         { "es", ("Traducao/textos-es.csv", "Espanhol") },
+        { "fr", ("Traducao/textos-fr.csv", "Francês") },
     };
     private static readonly string[] Tables = { Loc.UiTable, Loc.ContentTable };
 
@@ -29,6 +30,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Exportar planilha (espanhol)")]
     public static void ExportSpanishMenu() => ExportAndReveal("es");
+
+    [MenuItem("Tools/Localization/Exportar planilha (francês)")]
+    public static void ExportFrenchMenu() => ExportAndReveal("fr");
 
     private static void ExportAndReveal(string locale)
     {
@@ -41,6 +45,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Importar planilha (espanhol)")]
     public static void ImportSpanishMenu() => Debug.Log(Import("es"));
+
+    [MenuItem("Tools/Localization/Importar planilha (francês)")]
+    public static void ImportFrenchMenu() => Debug.Log(Import("fr"));
 
     public static string Export(string locale = "pt-BR")
     {

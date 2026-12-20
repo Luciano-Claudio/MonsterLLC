@@ -1,0 +1,3671 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Content_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: f471eeb629d21264793da77ba9c8341b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 892112896
+    m_Localized: "C\u0153ur d'affliction"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695808
+    m_Localized: "Tous les 8 ticks de saignement, br\xFBlure ou poison, tous ennemis
+      confondus, celui qui subit le 8e tick explose et inflige {0} des d\xE9g\xE2ts
+      de ton attaque principale autour de lui\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695809
+    m_Localized: Sablier de cendres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695810
+    m_Localized: "Le saignement, la br\xFBlure et le poison durent {0} plus longtemps\n+{1}
+      de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695811
+    m_Localized: "Creuset du fl\xE9au"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 904695812
+    m_Localized: "Le saignement, la br\xFBlure et le poison se cumulent sur un m\xEAme
+      ennemi, mais chaque cumul inflige 50% des d\xE9g\xE2ts\_: 2 cumuls au niveau
+      1, puis +1 par niveau\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890112
+    m_Localized: Halo de braises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890113
+    m_Localized: "Des flammes tournent autour de toi et enflamment les ennemis qu'elles
+      touchent, pour {0} de tes d\xE9g\xE2ts par seconde\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890114
+    m_Localized: "C\u0153ur du colosse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890115
+    m_Localized: "Ton h\xE9ros grandit de {0}, et la zone de toutes tes attaques
+      aussi\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890116
+    m_Localized: "Pacte \xE9carlate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890117
+    m_Localized: "Quand tu touches un ennemi, tu r\xE9g\xE9n\xE8res {0} de tes PV
+      max par seconde pendant 3 s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890118
+    m_Localized: "Diad\xE8me maudit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890119
+    m_Localized: "Les ticks de saignement, br\xFBlure et poison gagnent {0} de chances
+      de critique\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890120
+    m_Localized: Lentille du tireur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890121
+    m_Localized: '+{0} de chances de critique sur toutes les attaques directes (principale,
+      Shift et Ulti)
+
+      +{1} de PV max'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890122
+    m_Localized: "Croc de l'\xE9cho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 908890123
+    m_Localized: "Tous les 4 coups de l'attaque principale, le dernier se r\xE9p\xE8te
+      sur le m\xEAme ennemi avec {0} des d\xE9g\xE2ts\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084416
+    m_Localized: "C\u0153ur \xE9ternel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 913084417
+    m_Localized: "Tu r\xE9g\xE9n\xE8res {0} de tes PV max par seconde\n+{1} de PV
+      max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278720
+    m_Localized: Marque du bourreau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278721
+    m_Localized: "Les attaques directes infligent +{0} de d\xE9g\xE2ts aux ennemis
+      \xE0 moins de 30% de PV\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278722
+    m_Localized: Amulette de givre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278723
+    m_Localized: "Les coups et les d\xE9g\xE2ts sur la dur\xE9e (DoT, zones, explosions)
+      ont {0} de chances de geler l'ennemi pendant 1 s (boss\_: 0.5 s)\n+{1} de PV
+      max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278724
+    m_Localized: "Main dor\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 917278725
+    m_Localized: "+{0} de port\xE9e de ramassage de l'or et d'or gagn\xE9\n+{1} de
+      PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473024
+    m_Localized: "Armure s\xE9pulcrale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473025
+    m_Localized: "+{0} de r\xE9duction des d\xE9g\xE2ts par ennemi proche de toi
+      (jusqu'\xE0 10 ennemis)\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473026
+    m_Localized: Noyau gravitationnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473027
+    m_Localized: 'Tes projectiles sont {0} plus gros et touchent plus facilement
+
+      +{1}
+      de PV max'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473028
+    m_Localized: "Derni\xE8re braise"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473029
+    m_Localized: "Une fois toutes les 2 minutes, un coup mortel te laisse en vie
+      avec {0} de tes PV max et 2 s d'invuln\xE9rabilit\xE9\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473030
+    m_Localized: "Sceau du gu\xE9risseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 921473031
+    m_Localized: "+{0} aux soins et aux boucliers que tu re\xE7ois\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667328
+    m_Localized: "H\xE9raut de la peste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667329
+    m_Localized: "Quand un ennemi meurt avec un saignement, une br\xFBlure ou un
+      poison, {0} de chances de le transmettre \xE0 2 ennemis proches maximum\n+{1}
+      de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667330
+    m_Localized: "\u0152il du pr\xE9dateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667331
+    m_Localized: "Tes projectiles poursuivent l'ennemi le plus proche (+1 de port\xE9e
+      de recherche par niveau). S'ils le tuent, ils en poursuivent un autre\n+{1}
+      de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667332
+    m_Localized: Lien primitif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 925667333
+    m_Localized: "Ton familier (Ph\xE9nix ou Ours) gagne +{0} de d\xE9g\xE2ts, +5%
+      de vitesse d'attaque et +5% de taille\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861632
+    m_Localized: Couronne de lames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861633
+    m_Localized: "Les critiques infligent +{0} de d\xE9g\xE2ts\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861634
+    m_Localized: Festin de la Faucheuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861635
+    m_Localized: "Quand tu tues un ennemi, tu r\xE9cup\xE8res aussit\xF4t {0} de
+      tes PV max (une fois par seconde maximum)\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861636
+    m_Localized: "Fortune bris\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861637
+    m_Localized: "Les critiques ont {0} de chances de frapper l'ennemi une seconde
+      fois pour 50% des d\xE9g\xE2ts critiques\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861638
+    m_Localized: "Prisme bris\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 929861639
+    m_Localized: "Quand ils touchent, les projectiles ont {0} de chances de se diviser
+      en 2 \xE9clats lat\xE9raux, chacun avec 40% des d\xE9g\xE2ts\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055936
+    m_Localized: "Fournaise d'\xE2mes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055937
+    m_Localized: "Chaque ennemi tu\xE9 donne {0} d'\xE9nergie d'Ulti en plus\n+{1}
+      de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055938
+    m_Localized: "Fl\xE9au du souverain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055939
+    m_Localized: "Les coups de l'attaque principale infligent en plus {0} des PV
+      max de l'ennemi (id\xE9al contre les boss)\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055940
+    m_Localized: "Bottes de temp\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 934055941
+    m_Localized: "+{0} de vitesse de d\xE9placement\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250240
+    m_Localized: "Armure d'\xE9pines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250241
+    m_Localized: "Quand un ennemi te touche, tu projettes des \xE9pines en cercle
+      (4 au niveau 1, +2 par niveau), chacune inflige {0} de tes PV max\n+{1} de
+      PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250242
+    m_Localized: Calice de la source
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250243
+    m_Localized: 'Utiliser le Shift te rend {0} de tes PV max (une fois toutes les
+      10 s)
+
+      +{1} de PV max'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250244
+    m_Localized: Amulette perce-vent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250245
+    m_Localized: 'Tes projectiles volent {0} plus vite et vont {0} plus loin
+
+      +{1}
+      de PV max'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250246
+    m_Localized: "\u0152il fl\xE9tri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 938250247
+    m_Localized: "Les attaques directes infligent +{0} de d\xE9g\xE2ts aux ennemis
+      qui subissent un saignement, une br\xFBlure ou un poison\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 942444544
+    m_Localized: "Mont\xE9e d'adr\xE9naline"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638848
+    m_Localized: "Quand tes PV passent sous 25%, tu lib\xE8res une onde de choc qui
+      repousse et \xE9tourdit les ennemis proches pendant 1.5 s, et tu gagnes +40%
+      de vitesse de d\xE9placement pendant 4 s (20 s de cooldown)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638849
+    m_Localized: Moisson d'affliction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638850
+    m_Localized: "Tous les 20 ticks de saignement, br\xFBlure ou poison que tu infliges\_:
+      +2% d'\xE9nergie d'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638851
+    m_Localized: "Fr\xE9n\xE9sie sanglante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638852
+    m_Localized: "Si tu tues un ennemi alors que tu as moins de 40% de PV, tu gagnes
+      +25% de d\xE9g\xE2ts et +25% de vitesse de d\xE9placement pendant 4 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638853
+    m_Localized: Instinct du collectionneur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638854
+    m_Localized: "Double la port\xE9e de ton Aimant \xE0 XP. Avec Attraction magn\xE9tique
+      au niveau 10, tout le loot de la map (gemmes d'XP et pi\xE8ces d'or) vole vers
+      toi, peu importe la distance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638855
+    m_Localized: "Fi\xE8vre critique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 946638856
+    m_Localized: "Chaque critique donne +2% de d\xE9g\xE2ts et +2% de vitesse de
+      d\xE9placement pendant 4 s. Cumulable 10 fois"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833152
+    m_Localized: Brise-foule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833153
+    m_Localized: "Quand une attaque principale touche 3 ennemis ou plus, la suivante
+      inflige +40% de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833154
+    m_Localized: "March\xE9 dangereux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833155
+    m_Localized: "Tu gagnes +30% d'XP, mais tu subis +15% de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833156
+    m_Localized: "\xC9cho de la mort"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 950833157
+    m_Localized: "Les ennemis tu\xE9s par un saignement, une br\xFBlure ou un poison
+      explosent et infligent 50% des d\xE9g\xE2ts de ton attaque principale autour
+      d'eux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027456
+    m_Localized: "Supr\xE9matie \xE9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027457
+    m_Localized: "Ton attaque principale inflige +25% de d\xE9g\xE2ts aux ennemis
+      qui subissent un saignement, une br\xFBlure ou un poison"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027458
+    m_Localized: Faim insatiable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027459
+    m_Localized: "Tous les 5 ennemis tu\xE9s\_: +1% de d\xE9g\xE2ts pour le reste
+      de la run (jusqu'\xE0 +100%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027460
+    m_Localized: Jugement dernier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027461
+    m_Localized: "Ton Ulti inflige +30% de d\xE9g\xE2ts aux boss et aux mini-boss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027462
+    m_Localized: Dernier rempart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 955027463
+    m_Localized: "\xC0 moins de 30% de PV\_: +20% de r\xE9duction des d\xE9g\xE2ts
+      et +20% de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221760
+    m_Localized: "\xC9lan dor\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221761
+    m_Localized: "Ramasser du loot donne +20% de vitesse de d\xE9placement pendant
+      2 s. Tous les 50 ramassages, une onde dor\xE9e marque jusqu'\xE0 10 ennemis
+      proches\_: les ennemis marqu\xE9s l\xE2chent toujours une pi\xE8ce d'or"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221762
+    m_Localized: "\xC2me avide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 959221763
+    m_Localized: "Tous les 25 ennemis tu\xE9s\_: de l'or permanent en bonus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416064
+    m_Localized: Murmure du marchand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416065
+    m_Localized: "Le marchand appara\xEEt 1 fois de plus pendant cette run, et ton
+      premier reroll chez chaque marchand est gratuit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416066
+    m_Localized: Forteresse mobile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416067
+    m_Localized: "Apr\xE8s 1.5 s de d\xE9placement sans t'arr\xEAter, tu subis 15%
+      de d\xE9g\xE2ts en moins tant que tu continues \xE0 bouger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416068
+    m_Localized: Overkill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963416069
+    m_Localized: "Quand un coup direct tue un ennemi, 50% des d\xE9g\xE2ts en trop
+      touchent l'ennemi le plus proche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610368
+    m_Localized: "Concentration du pr\xE9dateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610369
+    m_Localized: "Chaque coup d'affil\xE9e de l'attaque principale sur le m\xEAme
+      ennemi lui inflige +5% de d\xE9g\xE2ts (jusqu'\xE0 +50%). Changer de cible
+      remet le bonus \xE0 z\xE9ro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610370
+    m_Localized: Sorts incessants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610371
+    m_Localized: "Chaque coup de l'attaque principale r\xE9duit le cooldown du Shift
+      de 0.25 s (jusqu'\xE0 1.5 s par seconde)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610372
+    m_Localized: "\xC9lan implacable"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610373
+    m_Localized: "Apr\xE8s 2 s de d\xE9placement sans t'arr\xEAter, ta prochaine
+      attaque principale inflige +50% de d\xE9g\xE2ts avec +30% de zone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610374
+    m_Localized: Ricochet du destin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967610375
+    m_Localized: "Tes projectiles rebondissent une fois vers un autre ennemi proche
+      et lui infligent 60% des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804672
+    m_Localized: Cicatrices de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804673
+    m_Localized: "Chaque fois qu'un ennemi te touche\_: +3% de r\xE9duction des d\xE9g\xE2ts
+      pendant 4 s. Cumulable 5 fois"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804674
+    m_Localized: Batterie de bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804675
+    m_Localized: "Quand ta bulle se brise, tu gagnes 20% d'\xE9nergie d'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804676
+    m_Localized: Lien spirituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804677
+    m_Localized: "Utiliser le Shift donne 10% d'\xE9nergie d'Ulti et fait tomber
+      la foudre sur 8 ennemis proches maximum (les boss d'abord), ce qui les \xE9tourdit
+      un instant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804678
+    m_Localized: "H\xE9ritage du survivant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 971804679
+    m_Localized: "Chaque boss ou mini-boss tu\xE9 donne +5% de gain d'\xE9nergie
+      d'Ulti (jusqu'\xE0 +50%). Tuer un boss remplit aussit\xF4t 25% de ton Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998976
+    m_Localized: Tribut du titan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998977
+    m_Localized: "Tous les 25 ennemis tu\xE9s\_: +1% de PV max et +1% de taille (jusqu'\xE0
+      +50%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998978
+    m_Localized: "Flair du tr\xE9sor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998979
+    m_Localized: "1 coffre de plus appara\xEEt pendant cette run, et ton premier
+      reroll \xE0 chaque coffre est gratuit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998980
+    m_Localized: "Chasseur de troph\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998981
+    m_Localized: "Chaque boss ou mini-boss tu\xE9 donne +5% de d\xE9g\xE2ts contre
+      les boss (jusqu'\xE0 +100%). Chaque boss qui appara\xEEt est marqu\xE9 pendant
+      10 s et subit +25% de d\xE9g\xE2ts de toutes les sources"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998982
+    m_Localized: Indomptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998983
+    m_Localized: "Tue 15 ennemis d'affil\xE9e sans subir de d\xE9g\xE2ts pour gagner
+      un bouclier de 20% de tes PV max pendant 8 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998984
+    m_Localized: Festin du guerrier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 975998985
+    m_Localized: Tuer un boss te rend 25% de tes PV max et te donne un bouclier de
+      15% de tes PV max pendant 10 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193280
+    m_Localized: Grande fissure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193281
+    m_Localized: +{0} de zone de la fissure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193282
+    m_Localized: Frappes incessantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193283
+    m_Localized: -{0} de cooldown de la frappe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193284
+    m_Localized: Fureur vive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193285
+    m_Localized: "+{0} de vitesse et de dur\xE9e de la Fureur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193286
+    m_Localized: Second souffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 980193287
+    m_Localized: -{0} de cooldown de la Fureur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387584
+    m_Localized: Tonnerre vif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 984387585
+    m_Localized: +{0} de vitesse d'animation de l'Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581888
+    m_Localized: "Lames g\xE9antes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581889
+    m_Localized: +{0} de taille de la Lame de tonnerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581890
+    m_Localized: Rage contenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581891
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581892
+    m_Localized: "Temp\xEAte de tonnerre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581893
+    m_Localized: +{0} Lame de tonnerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581894
+    m_Localized: "Attraction magn\xE9tique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 988581895
+    m_Localized: "+{0} de port\xE9e de l'Aimant \xE0 XP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776192
+    m_Localized: "Grandes foul\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776193
+    m_Localized: "+{0} de vitesse de d\xE9placement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776194
+    m_Localized: Force brute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776195
+    m_Localized: "+{0} de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776196
+    m_Localized: Constitution de fer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776197
+    m_Localized: +{0} de PV max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776198
+    m_Localized: "Fureur du ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 992776199
+    m_Localized: "+{0} de vitesse d'attaque du Ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970496
+    m_Localized: "H\xE2te du ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970497
+    m_Localized: "-{0} de cooldown de l'attaque du Ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970498
+    m_Localized: "Grand ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970499
+    m_Localized: "+{0} de taille du Ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970500
+    m_Localized: Feu sauvage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970501
+    m_Localized: +{0} de taille de la flamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970502
+    m_Localized: Raviver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970503
+    m_Localized: -{0} de cooldown de la flamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970504
+    m_Localized: Flammes durables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 996970505
+    m_Localized: "+{0} cycle de flamme. Niveau 10\_: sans fin tant que tu maintiens
+      la touche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164800
+    m_Localized: "T\xE9l\xE9portation vive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164801
+    m_Localized: "+{0} de vitesse de la t\xE9l\xE9portation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164802
+    m_Localized: "Ma\xEEtrise de la t\xE9l\xE9portation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1001164803
+    m_Localized: "-{0} de cooldown de la t\xE9l\xE9portation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359104
+    m_Localized: Incantation rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359105
+    m_Localized: +{0} de vitesse d'incantation de l'Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359106
+    m_Localized: Grande boule de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359107
+    m_Localized: +{0} de taille de l'explosion de la boule de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359108
+    m_Localized: Patience des arcanes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359109
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359110
+    m_Localized: Fureur de l'ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005359111
+    m_Localized: +{0} de vitesse d'attaque de l'Ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553408
+    m_Localized: Instinct de meute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553409
+    m_Localized: -{0} de cooldown de l'attaque de l'Ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553410
+    m_Localized: "Ours f\xE9roce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553411
+    m_Localized: +{0} de taille de l'Ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553412
+    m_Localized: "Fl\xE8ches lourdes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009553413
+    m_Localized: "+{0} de taille des fl\xE8ches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747712
+    m_Localized: Tir rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747713
+    m_Localized: -{0} de cooldown du tir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747714
+    m_Localized: Tir multiple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013747715
+    m_Localized: "+{0} fl\xE8che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942016
+    m_Localized: Sifflement rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942017
+    m_Localized: +{0} de vitesse du sifflement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942018
+    m_Localized: "H\xE2te du chasseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942019
+    m_Localized: -{0} de cooldown du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942020
+    m_Localized: Couteaux vifs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942021
+    m_Localized: +{0} de vitesse d'animation de l'Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942022
+    m_Localized: Couteaux larges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017942023
+    m_Localized: +{0} de taille des couteaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136320
+    m_Localized: Patience du chasseur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022136321
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245184
+    m_Localized: "\xC9p\xE9es \xE9veill\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245185
+    m_Localized: "Tu lances ton \xE9p\xE9e sur les ennemis\_: elle ne rate jamais,
+      ricoche entre eux et dispara\xEEt apr\xE8s le dernier coup. Tes \xE9p\xE9es
+      flottantes comptent comme des familiers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245186
+    m_Localized: "S\xE9isme"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245187
+    m_Localized: "Ta frappe fend le sol\_: les ennemis sur la fissure sont ralentis
+      et le coup les \xE9tourdit. Tu subis 30% de d\xE9g\xE2ts en moins et tu as
+      50% de PV en plus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245188
+    m_Localized: Immolation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1089245189
+    m_Localized: "Tes flammes br\xFBlent fort. La t\xE9l\xE9portation fait exploser
+      toutes les br\xFBlures autour de toi, et les ennemis qui meurent en br\xFBlant
+      laissent des braises qui tournent autour de toi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439488
+    m_Localized: "Pacte du ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439489
+    m_Localized: "Tes ph\xE9nix font l'essentiel de tes d\xE9g\xE2ts. La t\xE9l\xE9portation
+      les fait rena\xEEtre dans une explosion, et ton Ulti appelle toute une nu\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439490
+    m_Localized: "Ma\xEEtre des b\xEAtes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439491
+    m_Localized: "Ta fl\xE8che marque la proie et ton ours la chasse. Siffle pour
+      que l'ours provoque les ennemis, ou appelle la meute."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439492
+    m_Localized: "Fl\xE8che \xE9carlate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1093439493
+    m_Localized: "Tes fl\xE8ches cumulent le Saignement. Le Shift fait exploser tous
+      les saignements \xE0 l'\xE9cran et le sang te soigne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354048
+    m_Localized: Armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1156354049
+    m_Localized: "R\xE9duit les d\xE9g\xE2ts que tu subis de 2% par niveau (jusqu'\xE0
+      10%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548352
+    m_Localized: Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548353
+    m_Localized: "R\xE9duit le cooldown de l'attaque principale et du Shift de 20%
+      par niveau (jusqu'\xE0 60%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548354
+    m_Localized: "Mal\xE9diction"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1160548355
+    m_Localized: "Par niveau\_: 20% de monstres en plus, et tu gagnes +20% d'XP,
+      d'or, de PV max et de vitesse de d\xE9placement. Les monstres gagnent +10%
+      de PV, de vitesse et de d\xE9g\xE2ts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742656
+    m_Localized: "D\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742657
+    m_Localized: "Augmente tous les d\xE9g\xE2ts que tu infliges de 20% par niveau
+      (jusqu'\xE0 +100%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742658
+    m_Localized: Zone de la flamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742659
+    m_Localized: "Augmente la zone de la flamme de ton attaque principale de 10%
+      par niveau (jusqu'\xE0 +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742660
+    m_Localized: "Avidit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1164742661
+    m_Localized: "Tu gagnes 10% d'or en plus par niveau (jusqu'\xE0 +50%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936960
+    m_Localized: Croissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936961
+    m_Localized: "Tu gagnes 5% d'XP en plus par niveau (jusqu'\xE0 +25%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936962
+    m_Localized: Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936963
+    m_Localized: "Par niveau\_: +10% de chances que les boss l\xE2chent un Objet
+      de stat (de 10% \xE0 50%), plus de D\xE9s de reroll, et +10% de chances d'avoir
+      1 coffre et 1 marchand en plus \xE0 chaque run."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936964
+    m_Localized: Aimant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168936965
+    m_Localized: "Augmente la distance \xE0 laquelle tu attires le loot de 20% par
+      niveau (jusqu'\xE0 +60%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131264
+    m_Localized: PV max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131265
+    m_Localized: "Augmente tes PV max de 20% par niveau (jusqu'\xE0 +100%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131266
+    m_Localized: Vitesse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131267
+    m_Localized: "Augmente ta vitesse de d\xE9placement de 5% par niveau (jusqu'\xE0
+      +15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131268
+    m_Localized: Tir multiple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1173131269
+    m_Localized: "Ton attaque principale tire 1 fl\xE8che de plus par niveau (jusqu'\xE0
+      +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325568
+    m_Localized: "R\xE9g\xE9n\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325569
+    m_Localized: "Tu r\xE9g\xE9n\xE8res 0.5% / 0.8% / 1.2% de tes PV max par seconde
+      (selon le niveau)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325570
+    m_Localized: Reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325571
+    m_Localized: "Tu commences chaque run avec 1 reroll de plus par niveau (jusqu'\xE0
+      6)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325572
+    m_Localized: "R\xE9surrection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325573
+    m_Localized: "Une fois par run, un coup mortel te ram\xE8ne \xE0 la vie avec
+      50% de PV et 2 s d'invuln\xE9rabilit\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325574
+    m_Localized: Puissance barbare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1177325575
+    m_Localized: "\xC9p\xE9es \xE9veill\xE9es\_: l'\xE9p\xE9e que tu lances touche
+      +1 ennemi par niveau (jusqu'\xE0 +3). S\xE9isme\_: ton h\xE9ros grandit de
+      5% par niveau (jusqu'\xE0 +15%), et les attaques qui grandissent avec le corps
+      aussi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519872
+    m_Localized: Charge d'Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519873
+    m_Localized: "Tu gagnes 10% d'\xE9nergie d'Ulti en plus par niveau (jusqu'\xE0
+      +30%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519874
+    m_Localized: "Co\xFBt d'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181519875
+    m_Localized: "Ton Ulti demande 5% d'\xE9nergie en moins par niveau (jusqu'\xE0
+      15%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434432
+    m_Localized: "Frappe depuis l'ombre avec des lames qui reviennent et de courtes
+      t\xE9l\xE9portations. Ulti\_: devient invisible, mais les boss et les mini-boss
+      le voient quand m\xEAme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434433
+    m_Localized: "Passif\_: moins il a de PV, plus il fait de d\xE9g\xE2ts, jusqu'\xE0
+      3x. Fend le sol avec son \xE9p\xE9e pour ralentir et \xE9tourdir la horde,
+      ou lance des \xE9p\xE9es qui ricochent entre les ennemis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434434
+    m_Localized: "Tire des traits de sang, draine les ennemis pour se soigner et
+      d\xE9clenche un anneau de sang qui grandit. Le Sacrifice paie de sa propre
+      vie\_; l'Invocateur commande des \xC9l\xE9mentaires de sang."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434435
+    m_Localized: Fouette les ennemis avec un serpent de feu qui les marque et fait
+      exploser les marques, ou commande des orbes divins qui chassent la horde et
+      dresse un Sanctuaire qui soigne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434436
+    m_Localized: "Se bat avec des lianes empoisonn\xE9es et se change en Hibou qui
+      soigne et l\xE2che des champignons chasseurs, ou devient un ours qui \xE9crase
+      la horde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434437
+    m_Localized: "Passif\_: tous les monstres l\xE2chent deux fois plus de loot.
+      Tire des balles rapides\_: un fusil perforant (Tireur d'\xE9lite) ou une gerbe
+      de feu au fusil \xE0 pompe (Feu infernal), et l'Ulti d\xE9cha\xEEne une pluie
+      de tirs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434438
+    m_Localized: "Crache un c\xF4ne de feu qui suit la vis\xE9e et se t\xE9l\xE9porte
+      pour \xE9chapper \xE0 la horde. Propage des br\xFBlures et les fait exploser,
+      ou se bat aux c\xF4t\xE9s de ph\xE9nix qui renaissent dans une explosion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434439
+    m_Localized: "Lance des marteaux explosifs. Se prot\xE8ge avec des charges de
+      bouclier et des \xE9p\xE9es tournoyantes, ou lance un bouclier qui ricoche
+      et fait tomber un marteau g\xE9ant du ciel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434440
+    m_Localized: "Chasse de loin \xE0 l'arc. Fait saigner les ennemis et fait exploser
+      le sang, ou marque la proie pour un ours et une meute de loups."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1244434441
+    m_Localized: "Passif\_: le Danselame gagne 4x plus d'\xE9nergie d'Ulti par ennemi
+      tu\xE9. Se bat avec des boomerangs et des shurikens ou avec des bombes, et
+      fait des roulades qui l'immunisent aux d\xE9g\xE2ts et se terminent par une
+      attaque."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924411625472
+    m_Localized: "Carrure de g\xE9ant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345924453568512
+    m_Localized: +{0} de taille (corps, frappe et fissure)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790678622208
+    m_Localized: Morsure ardente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790707982336
+    m_Localized: "Les coups de ton familier appliquent ses d\xE9g\xE2ts sur la dur\xE9e
+      pendant 3 s (Ph\xE9nix\_: Feu\_; Ours et \xC9l\xE9mentaire de sang\_: Saignement),
+      \xE0 hauteur de {0} du coup par seconde\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176640
+    m_Localized: Lien vital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176641
+    m_Localized: "Quand tes familiers touchent un ennemi, tu r\xE9g\xE9n\xE8res {0}
+      de tes PV max par seconde pendant 3 s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176642
+    m_Localized: Meute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176643
+    m_Localized: "Tu gagnes 1 familier de plus maintenant, puis 1 autre toutes les
+      4 minutes (jusqu'\xE0 +4 familiers)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176644
+    m_Localized: "Fureur partag\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420790712176645
+    m_Localized: "Utiliser ton Ulti donne \xE0 tes familiers +50% de d\xE9g\xE2ts
+      pendant 5 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468575043584
+    m_Localized: Frappe des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403712
+    m_Localized: "+50% de d\xE9g\xE2ts de la frappe\n-40% de cooldown de la frappe\n+30%
+      de taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403713
+    m_Localized: Fureur des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403714
+    m_Localized: "+50% de d\xE9g\xE2ts de la Fureur\n-40% de cooldown de la Fureur\n+30%
+      de vitesse et de dur\xE9e de la Fureur\n+30% de taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403715
+    m_Localized: Tonnerre des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403716
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\n+30% de taille de la Lame de tonnerre\n+2 Lames de tonnerre\n+30% de
+      taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403717
+    m_Localized: Flamme des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403718
+    m_Localized: "+50% de d\xE9g\xE2ts de la flamme\n-40% de cooldown de la flamme\n+30%
+      de taille de la flamme\n+1 cycle de flamme"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403719
+    m_Localized: "T\xE9l\xE9portation des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403720
+    m_Localized: "-40% de cooldown de la t\xE9l\xE9portation\n+30% de vitesse de
+      la t\xE9l\xE9portation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403721
+    m_Localized: Boule de feu des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468604403722
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\n+30% de taille de l'explosion de la boule de feu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598016
+    m_Localized: Tir des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598017
+    m_Localized: "+50% de d\xE9g\xE2ts du tir\n-40% de cooldown du tir\n+30% de taille
+      des fl\xE8ches\n+2 fl\xE8ches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598018
+    m_Localized: Instinct des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598019
+    m_Localized: -50% de cooldown du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598020
+    m_Localized: Couteaux des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 445468608598021
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\n+30% de taille des couteaux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687418314100736
+    m_Localized: "Appel des m\xE9t\xE9ores"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687418343460864
+    m_Localized: "Toutes les 8 s, {0} m\xE9t\xE9ores tombent sur les ennemis les
+      plus proches, infligent 100% de tes d\xE9g\xE2ts et les \xE9tourdissent pendant
+      1 s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827446321152
+    m_Localized: "Gr\xE2ce sylvestre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827488264192
+    m_Localized: "Tu te bats sous forme humaine\_: lianes empoisonn\xE9es, Hibou
+      qui l\xE2che des champignons chasseurs et Feuilles empoisonn\xE9es. Cartes
+      de poison et de soin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827991580672
+    m_Localized: Fureur primitive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 779827991580673
+    m_Localized: "Tu es l'ours pendant toute la run\_: griffes lourdes, Rugissement
+      et un Coup de t\xEAte qui entra\xEEne les ennemis. Cartes de tank et de taille."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781900439130112
+    m_Localized: "\xC9pines des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781900481073152
+    m_Localized: "+50% de d\xE9g\xE2ts des lianes\n-40% de cooldown des lianes\n+30%
+      de taille des lianes\n+2 lianes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781901257019392
+    m_Localized: Hibou des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781901257019393
+    m_Localized: "-40% de cooldown du Hibou\n+30% de dur\xE9e du Hibou"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902003605504
+    m_Localized: Feuilles des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902003605505
+    m_Localized: "+50% de d\xE9g\xE2ts des Feuilles\n-40% de co\xFBt en \xE9nergie
+      des Feuilles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902762774528
+    m_Localized: Croissance rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781902762774529
+    m_Localized: -{0} de cooldown des lianes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781903521943552
+    m_Localized: "Racines \xE9paisses"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781903521943553
+    m_Localized: +{0} de taille des lianes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781904281112576
+    m_Localized: "Prolif\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781904281112577
+    m_Localized: +{0} liane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905111584768
+    m_Localized: Long vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905111584769
+    m_Localized: "+{0} de dur\xE9e du Hibou"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905891725312
+    m_Localized: "Ailes agit\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781905891725313
+    m_Localized: -{0} de cooldown du Hibou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781906650894336
+    m_Localized: Feuilles vives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781906650894337
+    m_Localized: +{0} de vitesse d'animation des Feuilles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781907464589312
+    m_Localized: Patience de la nature
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781907464589313
+    m_Localized: "-{0} de co\xFBt en \xE9nergie des Feuilles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781908240535552
+    m_Localized: Griffes des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781908240535553
+    m_Localized: "+50% de d\xE9g\xE2ts des griffes\n-40% de cooldown des griffes\n+30%
+      de taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909008093184
+    m_Localized: Rugissement des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909008093185
+    m_Localized: "-40% de cooldown du Rugissement\n+30% de dur\xE9e du Rugissement\n+30%
+      de taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909800816640
+    m_Localized: Charge sauvage des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781909800816641
+    m_Localized: "+50% de d\xE9g\xE2ts du Coup de t\xEAte\n-40% de co\xFBt en \xE9nergie
+      du Coup de t\xEAte\n+30% de taille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781910614511616
+    m_Localized: "Fr\xE9n\xE9sie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781910614511617
+    m_Localized: -{0} de cooldown des griffes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912137043968
+    m_Localized: Rugissement sans fin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912137043969
+    m_Localized: "+{0} de dur\xE9e et de rayon d'attraction du Rugissement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912925573120
+    m_Localized: "Sale caract\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781912925573121
+    m_Localized: -{0} de cooldown du Rugissement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781913693130752
+    m_Localized: Ours en charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781913693130753
+    m_Localized: "+{0} de vitesse d'animation du Coup de t\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915286966272
+    m_Localized: Patience sauvage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915286966273
+    m_Localized: "-{0} de co\xFBt en \xE9nergie du Coup de t\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915999997952
+    m_Localized: Grand ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781915999997953
+    m_Localized: +{0} de taille de l'Ours (corps et griffes)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783831286976512
+    m_Localized: Croissance sauvage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 783831324725248
+    m_Localized: "Gr\xE2ce sylvestre\_: +1 liane par niveau (jusqu'\xE0 +5). Fureur
+      primitive\_: +5% de taille de l'ours par niveau (jusqu'\xE0 +25%)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 811996856225792
+    m_Localized: "R\xE9plique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 811996893974528
+    m_Localized: "+{0} de dur\xE9e de la fissure"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496390811648
+    m_Localized: Abysse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496424366080
+    m_Localized: "Toutes les {0} s, tu attires les ennemis proches vers toi (le rayon
+      grandit \xE0 chaque niveau). Les boss ne sont pas attir\xE9s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496428560384
+    m_Localized: Avatar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496428560385
+    m_Localized: "Toutes les 30 s, tu deviens un g\xE9ant (4x la taille, +50% de
+      d\xE9g\xE2ts, -50% de d\xE9g\xE2ts subis) pendant {0} s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496432754688
+    m_Localized: Clone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496432754689
+    m_Localized: "Toutes les {0} s, un clone de fum\xE9e appara\xEEt pendant 8 s
+      (+2 s par niveau) avec tes attaques, tes cartes et ton Ulti\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496441143296
+    m_Localized: "Tra\xEEn\xE9e de flammes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496441143297
+    m_Localized: "En marchant, tu laisses au sol un feu qui br\xFBle les ennemis
+      pour {0} de tes d\xE9g\xE2ts par seconde. Le feu grandit et dure plus longtemps
+      \xE0 chaque niveau\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496474697728
+    m_Localized: Masse brute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496474697729
+    m_Localized: "Tous les 5% de PV max au-dessus de tes PV de d\xE9part\_: +1% de
+      d\xE9g\xE2ts (jusqu'\xE0 +100%)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496525029376
+    m_Localized: "Arme \xE9veill\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1086496525029377
+    m_Localized: "+{0} Arme \xE9veill\xE9e\_: une autre \xE9p\xE9e flotte \xE0 tes
+      c\xF4t\xE9s et se bat toute seule (60% des d\xE9g\xE2ts)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131936549212160
+    m_Localized: Pierre d'aimant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1131936586960896
+    m_Localized: "Tes projectiles et tes lianes attirent les ennemis proches comme
+      un aimant (le rayon et la force augmentent \xE0 chaque niveau). Les boss ne
+      sont pas attir\xE9s\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154225537847296
+    m_Localized: Ulti automatique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1154225567207424
+    m_Localized: 'Lance ton Ulti gratuitement toutes les {0} s
+
+      +{1} de PV
+      max'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853495570432
+    m_Localized: "Ulti en \xE9ventail"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124864
+    m_Localized: "+{0} projectile d'Ulti en \xE9ventail\n+{1} de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124865
+    m_Localized: "Ulti \xE0 fragmentation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1163853529124866
+    m_Localized: "Les coups de l'Ulti lib\xE8rent 3 \xE9clats avec {0} des d\xE9g\xE2ts\n+{1}
+      de PV max"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420440293376
+    m_Localized: Danselame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847808
+    m_Localized: Un boomerang qui revient et des shurikens qui chassent les ennemis.
+      Les cartes de projectile marchent sur les deux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847809
+    m_Localized: Artificier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1181420473847810
+    m_Localized: "Tout explose\_: des bombes dans un \xE9ventail qui grandit, une
+      bombe g\xE9ante qui se fragmente et une roulade qui l\xE2che des bombes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222827864064
+    m_Localized: Boomerang des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224192
+    m_Localized: "+50% de d\xE9g\xE2ts du boomerang\n-40% de cooldown du boomerang\n+2
+      boomerangs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224193
+    m_Localized: Roulade des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224194
+    m_Localized: '-40% de cooldown de la roulade
+
+      +30% de vitesse de la roulade'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224195
+    m_Localized: Shurikens des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224196
+    m_Localized: "+50% de d\xE9g\xE2ts des shurikens\n-40% de co\xFBt en \xE9nergie
+      des shurikens\n+2 shurikens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224197
+    m_Localized: Bombardement des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224198
+    m_Localized: "+50% de d\xE9g\xE2ts des bombes\n-40% de cooldown des bombes\n+30%
+      de taille de l'explosion des bombes\n+2 bombes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224199
+    m_Localized: Galipette des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224200
+    m_Localized: '-40% de cooldown de la roulade
+
+      +30% de vitesse de la roulade'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224201
+    m_Localized: "Bombe g\xE9ante des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222857224202
+    m_Localized: "+50% de d\xE9g\xE2ts de la bombe g\xE9ante\n-40% de co\xFBt en
+      \xE9nergie de la bombe g\xE9ante\n+30% de taille de l'explosion de la bombe
+      g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418496
+    m_Localized: Grosse explosion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418497
+    m_Localized: +{0} de taille de l'explosion des bombes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418498
+    m_Localized: Mains agiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418499
+    m_Localized: -{0} de cooldown des bombes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418500
+    m_Localized: Sac de bombes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418501
+    m_Localized: +{0} bombe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418502
+    m_Localized: Lancer rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418503
+    m_Localized: "+{0} de vitesse de lancer de la bombe g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418504
+    m_Localized: Gros boum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418505
+    m_Localized: "+{0} de taille de l'explosion de la bombe g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418506
+    m_Localized: "M\xE8che courte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418507
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418508
+    m_Localized: "Boomerang suppl\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418509
+    m_Localized: +{0} boomerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418510
+    m_Localized: Boomerang rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418511
+    m_Localized: -{0} de cooldown du boomerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418512
+    m_Localized: "Longue port\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418513
+    m_Localized: "+{0} de port\xE9e du boomerang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418514
+    m_Localized: Pluie rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418515
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418516
+    m_Localized: "Shurikens aff\xFBt\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418517
+    m_Localized: "+{0} de d\xE9g\xE2ts des shurikens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418520
+    m_Localized: Roulade vive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418521
+    m_Localized: +{0} de vitesse de la roulade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418522
+    m_Localized: Agile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1187222861418523
+    m_Localized: -{0} de cooldown de la roulade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1188031049273344
+    m_Localized: Explosifs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1188031078633472
+    m_Localized: "Artificier\_: +1 bombe par niveau (jusqu'\xE0 +5). Danselame\_:
+      +1 boomerang par niveau (jusqu'\xE0 +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827253538816
+    m_Localized: "Lancer d'\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093248
+    m_Localized: "Lance une \xE9p\xE9e tournoyante \xE0 t\xEAte chercheuse\_: elle
+      inflige 100% des d\xE9g\xE2ts \xE0 un ennemi, ricoche vers les suivants, puis
+      dispara\xEEt. Au d\xE9part, elle touche 1 ennemi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093249
+    m_Localized: Fureur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093250
+    m_Localized: "Pendant quelques secondes, tu fais plus de d\xE9g\xE2ts et tu vas
+      plus vite, tes \xE9p\xE9es lanc\xE9es volent deux fois plus vite, tes \xE9p\xE9es
+      flottantes attaquent 50% plus vite, et chaque coup d'\xE9p\xE9e te soigne pour
+      chaque ennemi touch\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093251
+    m_Localized: "Temp\xEAte d'\xE9p\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093252
+    m_Localized: "Ton clone lance un \xE9ventail d'\xE9p\xE9es \xE0 t\xEAte chercheuse
+      qui ricochent chacune entre 3 ennemis, et tes \xE9p\xE9es flottantes partent
+      avec elles puis reviennent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093253
+    m_Localized: "Coup d\xE9vastateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093254
+    m_Localized: "Frappe avec l'\xE9p\xE9e et fend le sol devant toi. Les ennemis
+      touch\xE9s sont \xE9tourdis, et la fissure ralentit et blesse ceux qui restent
+      dessus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093255
+    m_Localized: Fureur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093256
+    m_Localized: "Pendant quelques secondes, tu fais plus de d\xE9g\xE2ts et tu vas
+      plus vite, et chaque coup d'\xE9p\xE9e te soigne pour chaque ennemi touch\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093257
+    m_Localized: Bond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093258
+    m_Localized: Bondit et frappe le sol, en projetant dans toutes les directions
+      des lames qui repoussent les ennemis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093259
+    m_Localized: Griffes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093260
+    m_Localized: "Sous forme d'ours, lac\xE8re les ennemis devant toi avec de lourdes
+      griffes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093261
+    m_Localized: Rugissement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093262
+    m_Localized: "Rugit, attire les ennemis proches vers toi et les \xE9tourdit,
+      et te rend 3% de tes PV max par ennemi \xE9tourdi (jusqu'\xE0 5). Pendant quelques
+      secondes, tu subis moins de d\xE9g\xE2ts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093263
+    m_Localized: "Coup de t\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093264
+    m_Localized: "Charge l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts. \xC0
+      l'arriv\xE9e, il entra\xEEne les ennemis de loin \xE0 la ronde et les \xE9tourdit,
+      et le sol continue de trembler et de les blesser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093265
+    m_Localized: Lianes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093266
+    m_Localized: "Des lianes jaillissent du sol autour de toi\_: elles blessent \xE0
+      peine les ennemis qu'elles touchent, mais leur infligent un poison puissant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093267
+    m_Localized: Hibou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093268
+    m_Localized: "Tu te changes en hibou\_: 30% plus rapide, et tu r\xE9cup\xE8res
+      10% de tes PV max en volant. Tes lianes continuent d'attaquer, et le hibou
+      l\xE2che des champignons qui chassent les ennemis et les empoisonnent. Appuie
+      encore pour reprendre ta forme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093269
+    m_Localized: Feuilles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093270
+    m_Localized: "Une temp\xEAte de feuilles frappe les ennemis \xE0 l'\xE9cran et
+      leur inflige un poison puissant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093271
+    m_Localized: Lance-flammes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093272
+    m_Localized: "Crache un c\xF4ne de feu qui suit ta vis\xE9e. Le feu br\xFBle
+      fort\_: les ennemis br\xFBlent pendant 4 secondes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093273
+    m_Localized: Combustion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093274
+    m_Localized: "Te t\xE9l\xE9porte l\xE0 o\xF9 tu vises. \xC0 l'arriv\xE9e, toutes
+      les br\xFBlures autour de toi explosent d'un coup et le feu se propage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093275
+    m_Localized: Boule de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093276
+    m_Localized: "Lance une boule de feu qui explose \xE0 l'impact et laisse une
+      tra\xEEn\xE9e de feu qui br\xFBle ceux qui marchent dessus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093277
+    m_Localized: Lance-flammes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093278
+    m_Localized: "Crache un c\xF4ne de feu qui suit ta vis\xE9e. Tes ph\xE9nix font
+      l'essentiel de tes d\xE9g\xE2ts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093279
+    m_Localized: Renaissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093280
+    m_Localized: "Te t\xE9l\xE9porte l\xE0 o\xF9 tu vises. Tes ph\xE9nix disparaissent
+      avec toi et renaissent autour de toi, chacun dans une explosion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093281
+    m_Localized: "Nu\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093282
+    m_Localized: "Un clone appelle une nu\xE9e de ph\xE9nix qui se battent \xE0 tes
+      c\xF4t\xE9s pendant quelques secondes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093283
+    m_Localized: "Fl\xE8che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093284
+    m_Localized: "Tire des fl\xE8ches l\xE0 o\xF9 tu vises. La fl\xE8che marque la
+      proie\_: ton ours la chasse et la frappe plus fort."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093285
+    m_Localized: Rugissement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093286
+    m_Localized: Tu siffles et ton ours provoque les ennemis proches pendant quelques
+      secondes. Si tu n'as pas d'ours, le sifflement en appelle un.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093287
+    m_Localized: Meute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093288
+    m_Localized: "Un clone siffle et appelle une meute de loups qui se battent \xE0
+      tes c\xF4t\xE9s pendant quelques secondes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093289
+    m_Localized: "Fl\xE8che \xE9carlate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093290
+    m_Localized: "Tire des fl\xE8ches \xE9carlates qui transpercent 2 ennemis. Le
+      Saignement se cumule jusqu'\xE0 5 fois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093291
+    m_Localized: "Saign\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093292
+    m_Localized: "Fait exploser d'un coup tous les saignements \xE0 l'\xE9cran. Chaque
+      ennemi qui saigne l\xE2che un orbe de sang qui te soigne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093293
+    m_Localized: Tourbillon de couteaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093294
+    m_Localized: "Tourne et lance des couteaux dans toutes les directions. Ils font
+      saigner les ennemis et restent au sol, o\xF9 ils blessent ceux qui marchent
+      dessus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093295
+    m_Localized: Boomerang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093296
+    m_Localized: "Lance l\xE0 o\xF9 tu vises un boomerang qui coupe les ennemis \xE0
+      l'aller et au retour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093297
+    m_Localized: Roulade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093298
+    m_Localized: "Fait une roulade l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts
+      et \xE0 travers les ennemis. \xC0 l'arriv\xE9e, lance tes boomerangs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093299
+    m_Localized: Shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093300
+    m_Localized: "Un clone lance une pluie de shurikens qui chassent les ennemis\_;
+      chacun en touche 3 et revient."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093301
+    m_Localized: Bombes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093302
+    m_Localized: "Lance des bombes en \xE9ventail l\xE0 o\xF9 tu vises\_; chacune
+      explose en zone. Les cartes de projectile marchent dessus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093303
+    m_Localized: Roulade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093304
+    m_Localized: "Fait une roulade l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts
+      et \xE0 travers les ennemis, en l\xE2chant de petites bombes des deux c\xF4t\xE9s
+      et une plus grosse \xE0 l'arriv\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093305
+    m_Localized: "Bombe g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1221827287093306
+    m_Localized: "Lance une bombe g\xE9ante l\xE0 o\xF9 tu vises. Elle explose dans
+      une zone \xE9norme et se divise en 6 bombes plus petites autour d'elle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504326590464
+    m_Localized: "B\xE9n\xE9diction"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950592
+    m_Localized: "Des orbes divins tournent autour de toi et chassent les ennemis,
+      et ton Ulti dresse un Sanctuaire g\xE9ant. Tu te soignes petit \xE0 petit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950593
+    m_Localized: Orbes divins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950594
+    m_Localized: "Les orbes tournent autour de toi et blessent les ennemis qu'ils
+      touchent. Quand tu attaques, chaque orbe poursuit un ennemi, rebondit vers
+      2 autres proches (100% / 75% / 50% des d\xE9g\xE2ts), puis revient."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950595
+    m_Localized: "Pri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950596
+    m_Localized: Prie et te rend 10% de tes PV max en 4 vagues. Utilisable en marchant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950597
+    m_Localized: Sanctuaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950598
+    m_Localized: "Un clone prie et dresse un Sanctuaire g\xE9ant qui frappe tous
+      les ennemis \xE0 l'\xE9cran et te soigne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950599
+    m_Localized: "P\xE9nitence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950600
+    m_Localized: "Ton b\xE2ton lance un serpent de feu qui saute d'ennemi en ennemi
+      et les marque. Ta Pri\xE8re et ton Ulti font exploser les marques."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950601
+    m_Localized: Fouet de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950602
+    m_Localized: "Un serpent de feu sort de ton b\xE2ton et fouette les ennemis l'un
+      apr\xE8s l'autre, en br\xFBlant et en marquant chacun d'eux. Le premier subit
+      tous les d\xE9g\xE2ts, les autres la moiti\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950603
+    m_Localized: "Pri\xE8re du jugement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950604
+    m_Localized: "Prie et fait exploser toutes les marques \xE0 l'\xE9cran\_: l'ennemi
+      est paralys\xE9 et subit des d\xE9g\xE2ts pendant 1 s. Chaque explosion te
+      soigne un peu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950605
+    m_Localized: Jugement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1528504355950606
+    m_Localized: "Un clone marque tous les ennemis \xE0 l'\xE9cran et fait exploser
+      les marques\_: ils sont paralys\xE9s et subissent des d\xE9g\xE2ts sur la dur\xE9e.
+      Chaque explosion te soigne un peu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164031225856
+    m_Localized: "B\xE9n\xE9diction des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585984
+    m_Localized: "+50% de d\xE9g\xE2ts des orbes\n-40% de cooldown de l'attaque\n+2
+      orbes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585985
+    m_Localized: "D\xE9votion des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585986
+    m_Localized: "-40% de cooldown de la Pri\xE8re\n+30% de vitesse de la Pri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585987
+    m_Localized: Sanctuaire des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585988
+    m_Localized: "+80% de d\xE9g\xE2ts du Sanctuaire\n-40% de co\xFBt en \xE9nergie
+      de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585989
+    m_Localized: Fouet de feu des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585990
+    m_Localized: "+50% de d\xE9g\xE2ts du serpent de feu\n-40% de cooldown du serpent
+      de feu\n+2 s de dur\xE9e du feu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585991
+    m_Localized: "Pri\xE8re des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585992
+    m_Localized: "-40% de cooldown de la Pri\xE8re\n+30% de vitesse de la Pri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585993
+    m_Localized: Verdict des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585994
+    m_Localized: "+50% de d\xE9g\xE2ts du Jugement\n-40% de co\xFBt en \xE9nergie
+      de l'Ulti\n+30% de dur\xE9e du Jugement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585995
+    m_Localized: Foi vive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585996
+    m_Localized: -{0} de cooldown de l'attaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585997
+    m_Localized: Braises durables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585998
+    m_Localized: "+{0} s de dur\xE9e du feu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060585999
+    m_Localized: Grande orbite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586000
+    m_Localized: +{0} de taille de l'orbite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586001
+    m_Localized: "Pri\xE8re de col\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586002
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586003
+    m_Localized: Long jugement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586004
+    m_Localized: "+{0} de dur\xE9e du Jugement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586005
+    m_Localized: "Lumi\xE8re vive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586006
+    m_Localized: +{0} de vitesse du serpent de feu / des orbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586007
+    m_Localized: "Salve sacr\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586008
+    m_Localized: +{0} serpent de feu / orbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586009
+    m_Localized: "Vue per\xE7ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586010
+    m_Localized: "+{0} de port\xE9e de l'attaque"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586011
+    m_Localized: "Aura b\xE9nie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586012
+    m_Localized: "Tu r\xE9g\xE9n\xE8res {0} de tes PV max par seconde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586013
+    m_Localized: "Pri\xE8re rapide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586014
+    m_Localized: "+{0} de vitesse de la Pri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586015
+    m_Localized: "D\xE9vot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586016
+    m_Localized: "-{0} de cooldown de la Pri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586017
+    m_Localized: "Pri\xE8re patiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586018
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586019
+    m_Localized: "Pri\xE8re fervente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531164060586020
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1532185046454272
+    m_Localized: Foi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1532185080008704
+    m_Localized: "+1 serpent de feu (B\xE9n\xE9diction\_: +1 orbe) par niveau (jusqu'\xE0
+      +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363081601024
+    m_Localized: "\xC9gide divine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349760
+    m_Localized: "Le Coup de bouclier et ton Ulti donnent des charges de bouclier.
+      Chaque charge ajoute 1/4 de tes PV actuels \xE0 une bulle qui absorbe les d\xE9g\xE2ts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349761
+    m_Localized: Lancer de marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349762
+    m_Localized: "Lance \xE0 courte distance un marteau qui explose \xE0 l'impact."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349763
+    m_Localized: Coup de bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349764
+    m_Localized: "Frappe tout autour de toi avec le bouclier\_: repousse et \xE9tourdit
+      les ennemis, et lance aussi tes marteaux. Tu es immunis\xE9 aux d\xE9g\xE2ts
+      pendant le coup. Donne 1 charge de bouclier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349765
+    m_Localized: "\xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349766
+    m_Localized: "Invoque des \xE9p\xE9es qui tournent autour de toi et frappent
+      tous les ennemis qu'elles touchent. Donne 2 charges de bouclier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349767
+    m_Localized: Jugement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349768
+    m_Localized: "Tes marteaux repoussent et \xE9tourdissent les ennemis. Ton Shift
+      lance un bouclier qui ricoche et ton Ulti fait tomber un marteau du ciel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349769
+    m_Localized: Lancer de marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349770
+    m_Localized: "Lance un marteau qui explose \xE0 l'impact. Chaque coup repousse
+      les ennemis et les \xE9tourdit un instant, jusqu'\xE0 2 fois par ennemi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349771
+    m_Localized: Bouclier du vengeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349772
+    m_Localized: "Lance un bouclier \xE0 t\xEAte chercheuse qui ne rate jamais\_:
+      il touche un ennemi, l'\xE9tourdit et ricoche vers le suivant, puis revient
+      vers toi. Touche 3 ennemis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349773
+    m_Localized: "Marteau c\xE9leste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1584363119349774
+    m_Localized: "Un clone fait tomber un marteau g\xE9ant du ciel l\xE0 o\xF9 tu
+      vises. En auto, il tombe sur le boss ou sur la plus grosse horde. Il attire
+      tous les ennemis \xE0 l'\xE9cran vers le centre, puis les \xE9crase et les
+      \xE9tourdit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059251515392
+    m_Localized: Marteau des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875520
+    m_Localized: "+50% de d\xE9g\xE2ts du marteau\n-40% de cooldown du marteau\n+2
+      marteaux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875521
+    m_Localized: Rempart des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875522
+    m_Localized: "-40% de cooldown du Coup de bouclier\n+1 s d'\xE9tourdissement
+      du Coup de bouclier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875523
+    m_Localized: "\xC9p\xE9es des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875524
+    m_Localized: "+50% de d\xE9g\xE2ts des \xC9p\xE9es tournoyantes\n-40% de co\xFBt
+      en \xE9nergie de l'Ulti\n+30% de dur\xE9e des \xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875525
+    m_Localized: Verdict des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875526
+    m_Localized: "+50% de d\xE9g\xE2ts du marteau\n-40% de cooldown du marteau\n+50%
+      de recul du marteau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875527
+    m_Localized: "R\xE9primande des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875528
+    m_Localized: '-40% de cooldown du Bouclier du vengeur
+
+      +2 ricochets du
+      bouclier'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875529
+    m_Localized: Tribunal des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059280875530
+    m_Localized: "+50% de d\xE9g\xE2ts du Marteau c\xE9leste\n-40% de co\xFBt en
+      \xE9nergie de l'Ulti\n+30% de taille du Marteau c\xE9leste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069824
+    m_Localized: Maniement du bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069825
+    m_Localized: -{0} de cooldown du bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069826
+    m_Localized: Bouclier lourd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069827
+    m_Localized: +{0} de recul du Coup de bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069828
+    m_Localized: Coup assommant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069829
+    m_Localized: "+{0} s d'\xE9tourdissement du bouclier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069830
+    m_Localized: "\xC9p\xE9es aff\xFBt\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069831
+    m_Localized: "+{0} de d\xE9g\xE2ts des \xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069832
+    m_Localized: "\xC9p\xE9es durables"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069833
+    m_Localized: "+{0} de dur\xE9e des \xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069834
+    m_Localized: Tourbillon d'acier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069835
+    m_Localized: "+{0} de vitesse des \xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069836
+    m_Localized: "Ch\u0153ur d'\xE9p\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069837
+    m_Localized: "Double le nombre d'\xC9p\xE9es tournoyantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069838
+    m_Localized: "Grande \xE9gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069839
+    m_Localized: +{0} de bouclier par charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069840
+    m_Localized: Lancer rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069841
+    m_Localized: -{0} de cooldown du marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069842
+    m_Localized: Impact lourd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069843
+    m_Localized: +{0} de taille de l'explosion du marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069844
+    m_Localized: Marteau vif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069845
+    m_Localized: +{0} de vitesse du marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069846
+    m_Localized: Pluie de marteaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069847
+    m_Localized: +{0} marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069848
+    m_Localized: Verdict pesant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069849
+    m_Localized: +{0} de recul du marteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069850
+    m_Localized: "Hymne de l'\xE9gide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069851
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069852
+    m_Localized: Hymne du verdict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587059285069853
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587387292225536
+    m_Localized: Marteaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1587387304808448
+    m_Localized: "+1 marteau par niveau (jusqu'\xE0 +5)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412821364736
+    m_Localized: "Tireur d'\xE9lite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919168
+    m_Localized: Tes balles transpercent les ennemis et font plus souvent des critiques.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919169
+    m_Localized: Tir perforant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919170
+    m_Localized: Tire des balles rapides qui transpercent les ennemis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919171
+    m_Localized: "Tir charg\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919172
+    m_Localized: "Ta prochaine salve commence par un \xE9norme tir en plus, qui transperce
+      tout en ligne droite et te projette en arri\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919173
+    m_Localized: "\u0152il mortel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919174
+    m_Localized: Tire des balles qui ne ratent jamais l'ennemi le plus proche. Chaque
+      tir est un critique.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919175
+    m_Localized: Feu infernal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919176
+    m_Localized: "Tire \xE0 bout portant une gerbe de plombs ardents qui met le feu
+      au sol."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919177
+    m_Localized: Gerbe infernale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919178
+    m_Localized: "Tire \xE0 bout portant une gerbe de plombs ardents. L\xE0 o\xF9
+      ils tombent, le sol prend feu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919179
+    m_Localized: Recul explosif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919180
+    m_Localized: "Ta prochaine salve commence par une d\xE9charge de plombs ardents
+      en plus, qui te projette en arri\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919181
+    m_Localized: Cercle de feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1655412854919182
+    m_Localized: Tourne sur place en tirant des gerbes de feu dans toutes les directions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523493371904
+    m_Localized: Fusil des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897856
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\n+1 ennemi transperc\xE9 par balle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897857
+    m_Localized: Charge des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897858
+    m_Localized: "-40% de cooldown du Shift\n+50% de d\xE9g\xE2ts du Tir charg\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897859
+    m_Localized: "\u0152il mortel des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897860
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897861
+    m_Localized: Enfer des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897862
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\n+1 s de dur\xE9e de la zone de feu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897863
+    m_Localized: "D\xE9charge des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897864
+    m_Localized: '-40% de cooldown du Shift
+
+      +4 plombs du Recul explosif'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897865
+    m_Localized: Cercle de feu des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897866
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897869
+    m_Localized: Surcharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897870
+    m_Localized: "+{0} de d\xE9g\xE2ts du Tir charg\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897871
+    m_Localized: "D\xE9gaine rapide"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897872
+    m_Localized: -{0} de cooldown de l'attaque principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897873
+    m_Localized: Flammes persistantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897874
+    m_Localized: "+{0} s de dur\xE9e de la zone de feu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897875
+    m_Localized: Perce-blindage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897876
+    m_Localized: "+{0} ennemi transperc\xE9 par balle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897877
+    m_Localized: Pointes creuses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897878
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'attaque principale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897879
+    m_Localized: "Canon suppl\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897880
+    m_Localized: "+{0} balle (Feu infernal\_: +{0} gerbe)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897881
+    m_Localized: Canon long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897882
+    m_Localized: "+{0} de port\xE9e des balles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897883
+    m_Localized: Gros recul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897884
+    m_Localized: +{0} de recul du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897885
+    m_Localized: Recharge rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897886
+    m_Localized: -{0} de cooldown du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897887
+    m_Localized: "D\xE9charge br\xFBlante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897888
+    m_Localized: "+{0} de d\xE9g\xE2ts du Recul explosif"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897889
+    m_Localized: Chevrotine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897890
+    m_Localized: +{0} plombs du Recul explosif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897891
+    m_Localized: "Main s\xFBre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897892
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897893
+    m_Localized: Fureur infernale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897894
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897895
+    m_Localized: "Derni\xE8re balle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897896
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897897
+    m_Localized: Pluie de balles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1658523547897898
+    m_Localized: Plus de tirs pendant l'Ulti (5 > 8 > 12)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1659065330339840
+    m_Localized: Balles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1659065359699968
+    m_Localized: "+1 balle par niveau, jusqu'\xE0 +5 (Feu infernal\_: +1 gerbe)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584229601280
+    m_Localized: Bourreau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544320
+    m_Localized: "Tes lames transpercent les ennemis en ligne droite, chassent les
+      plus bless\xE9s et ex\xE9cutent les faibles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544321
+    m_Localized: Estoc du bourreau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544322
+    m_Localized: "Plante des lames en ligne droite \xE0 travers les ennemis. Les
+      lames suppl\xE9mentaires chassent les plus bless\xE9s. Les ennemis affaiblis
+      sont ex\xE9cut\xE9s. Un clone ninja attaque \xE0 ta place, puis reste 2 s pour
+      attirer et frapper les ennemis proches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544323
+    m_Localized: Coup dans le dos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544324
+    m_Localized: "Te t\xE9l\xE9porte derri\xE8re l'ennemi que tu vises et le frappe.
+      Si tu le tues, le cooldown est r\xE9initialis\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544325
+    m_Localized: Forme d'ombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544326
+    m_Localized: "Tu deviens invisible et tu attaques sans cooldown. Tous les coups
+      sont critiques. Les boss et les mini-boss te voient quand m\xEAme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544327
+    m_Localized: Ombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544328
+    m_Localized: "Tes lames laissent des ombres qui attirent la horde, et ta t\xE9l\xE9portation
+      en laisse une qui explose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544329
+    m_Localized: Cercle d'ombres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544330
+    m_Localized: "Lance des lames autour de toi. L\xE0 o\xF9 chacune s'arr\xEAte,
+      une ombre attire la horde. Un clone ninja attaque \xE0 ta place, puis reste
+      2 s pour attirer et frapper les ennemis proches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544331
+    m_Localized: Ombre explosive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544332
+    m_Localized: "Te t\xE9l\xE9porte en laissant derri\xE8re toi une ombre qui explose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544333
+    m_Localized: Forme d'ombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1909584271544334
+    m_Localized: "Tu deviens invisible et tu attaques sans cooldown. Tes ombres frappent
+      les ennemis proches. Les boss et les mini-boss te voient quand m\xEAme."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054156328960
+    m_Localized: Remuer le couteau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689088
+    m_Localized: "+{0} de d\xE9g\xE2ts du Coup dans le dos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689089
+    m_Localized: "Lame suppl\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689090
+    m_Localized: +{0} lame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689091
+    m_Localized: Mains vives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689092
+    m_Localized: -{0} de cooldown de l'attaque principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689093
+    m_Localized: Point faible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689094
+    m_Localized: +{0} de chances de critique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689095
+    m_Localized: "Tueur de g\xE9ants"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689096
+    m_Localized: "+{0} de d\xE9g\xE2ts aux boss et aux mini-boss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689097
+    m_Localized: "Coup de gr\xE2ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689098
+    m_Localized: "+{0} au seuil de PV pour ex\xE9cuter les monstres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689099
+    m_Localized: "Grande d\xE9flagration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689100
+    m_Localized: +{0} de zone de l'Ombre explosive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689101
+    m_Localized: Ombre volatile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689102
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'Ombre explosive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689103
+    m_Localized: De part en part
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689104
+    m_Localized: "+{0} ennemi transperc\xE9 par estoc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689105
+    m_Localized: "Fil aiguis\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689106
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'attaque principale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689107
+    m_Localized: "Longue port\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689108
+    m_Localized: "+{0} de port\xE9e des lames"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689109
+    m_Localized: Ombres jumelles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689110
+    m_Localized: +{0} ombre par lame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689111
+    m_Localized: Ombre persistante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054185689112
+    m_Localized: "+{0} s de dur\xE9e des ombres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883392
+    m_Localized: Ombre glaciale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883393
+    m_Localized: "Les ombres g\xE8lent un instant les monstres qui les touchent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883394
+    m_Localized: Pas rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883395
+    m_Localized: -{0} de cooldown du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883396
+    m_Localized: Pas lointain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883397
+    m_Localized: "+{0} de port\xE9e de la t\xE9l\xE9portation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883398
+    m_Localized: Tueur patient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883399
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883400
+    m_Localized: "T\xE9n\xE8bres int\xE9rieures"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883401
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883402
+    m_Localized: Terreur nocturne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883403
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883404
+    m_Localized: Ombres profondes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883405
+    m_Localized: "+{0} s de dur\xE9e de la Forme d'ombre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883406
+    m_Localized: Guillotine des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883407
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\nLes mini-boss \xE0 moins de 10% de PV sont ex\xE9cut\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883408
+    m_Localized: Embuscade des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883409
+    m_Localized: "+50% de d\xE9g\xE2ts du Coup dans le dos\nLa t\xE9l\xE9portation
+      a 2 charges"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883410
+    m_Localized: Faucheur des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883411
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\nChaque ex\xE9cution en Forme d'ombre la prolonge de +1 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883412
+    m_Localized: "Fant\xF4me des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883413
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\nQuand une ombre se dissipe, elle frappe le monstre
+      le plus proche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883414
+    m_Localized: Leurres des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883415
+    m_Localized: "-40% de cooldown du Shift\nLa t\xE9l\xE9portation laisse 3 Ombres
+      explosives"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883416
+    m_Localized: "\xC9clipse des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1913054189883417
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\nLes ombres explosent \xE0 la fin de la Forme d'ombre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533822230528
+    m_Localized: Lames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1916533859979264
+    m_Localized: Ton attaque lance 1 lame de plus par niveau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256065654784
+    m_Localized: Sacrifice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014912
+    m_Localized: "Chaque tir te co\xFBte du sang et fait saigner les ennemis. Draine
+      tout l'\xE9cran pour te soigner, et bien plus s'ils saignent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014913
+    m_Localized: Prix du sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014914
+    m_Localized: "Tire des traits de sang qui font saigner les ennemis. Chaque tir
+      co\xFBte un peu de tes PV, mais ne te fait jamais passer sous 10%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014915
+    m_Localized: Drain de masse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014916
+    m_Localized: "Draine tous les ennemis \xE0 l'\xE9cran. Soigne un peu pour chacun,
+      et beaucoup pour ceux qui saignent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014917
+    m_Localized: Anneau de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014918
+    m_Localized: "Bondit et d\xE9clenche un anneau de sang qui grandit en 3 \xE9tapes.
+      Chaque ennemi touch\xE9 se met \xE0 saigner."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014919
+    m_Localized: Invocateur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014920
+    m_Localized: "Tu commences avec un \xC9l\xE9mentaire de sang. Drainer un ennemi
+      en cr\xE9e un autre, et ton Ulti en invoque tout un groupe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014921
+    m_Localized: Trait de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014922
+    m_Localized: "Tire des traits de sang en \xE9ventail."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014923
+    m_Localized: Drain et invocation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014924
+    m_Localized: "Draine l'ennemi le plus proche, te soigne beaucoup et cr\xE9e un
+      \xC9l\xE9mentaire de sang temporaire \xE0 sa place."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014925
+    m_Localized: Anneau de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1996256095014926
+    m_Localized: "Bondit et d\xE9clenche un anneau de sang qui grandit en 3 \xE9tapes,
+      et invoque des \xC9l\xE9mentaires de sang temporaires autour de toi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364162359296
+    m_Localized: Martyre des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719424
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\nLes tirs ne co\xFBtent pas de PV si tu es \xE0 moins
+      de 50%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719425
+    m_Localized: "H\xE9morragie des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719426
+    m_Localized: "+50% de d\xE9g\xE2ts du Shift\n-40% de cooldown du Shift\nDrainer
+      un ennemi qui saigne propage le saignement \xE0 ses voisins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719427
+    m_Localized: Bain de sang des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719428
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\nL'anneau te soigne de 1% pour chaque ennemi qui saigne qu'il touche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719429
+    m_Localized: Moisson des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719430
+    m_Localized: "+50% de d\xE9g\xE2ts de l'attaque principale\n-40% de cooldown
+      de l'attaque principale\nLes traits de sang qui tuent invoquent un \xC9l\xE9mentaire
+      temporaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719431
+    m_Localized: "Couv\xE9e des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719432
+    m_Localized: "+50% de d\xE9g\xE2ts du Shift\n-40% de cooldown du Shift\nLe Shift
+      invoque 2 \xC9l\xE9mentaires"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719433
+    m_Localized: Explosion de sang des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364191719434
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\nLes \xC9l\xE9mentaires temporaires explosent en sang quand ils disparaissent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913728
+    m_Localized: Plaies ouvertes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913729
+    m_Localized: "+{0} de d\xE9g\xE2ts du Saignement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913730
+    m_Localized: Coagulation lente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913731
+    m_Localized: "+{0} s de dur\xE9e du Saignement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913732
+    m_Localized: Incantation rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913733
+    m_Localized: -{0} de cooldown de l'attaque principale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913734
+    m_Localized: Drain profond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913735
+    m_Localized: "+{0} de d\xE9g\xE2ts du Shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913736
+    m_Localized: Banquet de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913737
+    m_Localized: +{0} de soins du Shift sur les ennemis qui saignent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913738
+    m_Localized: "Sang bon march\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913739
+    m_Localized: "-{0} de co\xFBt en PV par tir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913740
+    m_Localized: "Fureur \xE9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913741
+    m_Localized: "+{0} de vitesse d'attaque de l'\xC9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913742
+    m_Localized: "H\xE2te \xE9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913743
+    m_Localized: "-{0} de cooldown de l'attaque de l'\xC9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913744
+    m_Localized: "Grand \xE9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913745
+    m_Localized: "+{0} de taille de l'\xC9l\xE9mentaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913746
+    m_Localized: "Sang \xE9pais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913747
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'attaque principale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913748
+    m_Localized: Salve de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913749
+    m_Localized: +{0} trait de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913750
+    m_Localized: Longue veine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913751
+    m_Localized: "+{0} de port\xE9e des traits de sang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913752
+    m_Localized: Soif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913753
+    m_Localized: -{0} de cooldown du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913754
+    m_Localized: Horde de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913755
+    m_Localized: "+{0} \xC9l\xE9mentaire invoqu\xE9 par l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913756
+    m_Localized: "Rejetons f\xE9roces"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913757
+    m_Localized: "+{0} de d\xE9g\xE2ts des \xC9l\xE9mentaires temporaires"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913758
+    m_Localized: Sang durable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913759
+    m_Localized: "+{0} s de dur\xE9e des \xC9l\xE9mentaires temporaires"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913760
+    m_Localized: Sang vital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913761
+    m_Localized: +{0} de soins du Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913762
+    m_Localized: Grand anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364195913763
+    m_Localized: +{0} de zone de l'Ulti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108032
+    m_Localized: Martyr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108033
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108034
+    m_Localized: Pacte de sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108035
+    m_Localized: "-{0} de co\xFBt en \xE9nergie de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108036
+    m_Localized: "Mar\xE9e de sang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1999364200108037
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'Ulti"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000673313689600
+    m_Localized: Sang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000673338855424
+    m_Localized: Ton attaque tire 1 trait de sang de plus par niveau.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017034509258752
+    m_Localized: Plus de pointes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2017034542813184
+    m_Localized: +{0} anneau de pointes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687761715200
+    m_Localized: Lourde fissure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269632
+    m_Localized: +{0} de ralentissement de la fissure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269633
+    m_Localized: Acier tranchant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269634
+    m_Localized: "+{0} de d\xE9g\xE2ts des \xE9p\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269635
+    m_Localized: Peau de pierre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2042687795269636
+    m_Localized: "-{0} de d\xE9g\xE2ts subis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984270991360
+    m_Localized: Plus grande meute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128704
+    m_Localized: +{0} loups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128705
+    m_Localized: "H\xE9morragie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128706
+    m_Localized: +{0} cumuls max de Saignement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128707
+    m_Localized: "Proie marqu\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128708
+    m_Localized: "+{0} de d\xE9g\xE2ts sur la proie marqu\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128709
+    m_Localized: "Fl\xE8ches aff\xFBt\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984317128710
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'attaque principale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323008
+    m_Localized: "Saign\xE9e vorace"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2354984321323009
+    m_Localized: +{0} de soins par orbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420311924736
+    m_Localized: "Plus grande nu\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284864
+    m_Localized: "+{0} ph\xE9nix dans la nu\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284865
+    m_Localized: Braises vivantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284866
+    m_Localized: +{0} braises max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284867
+    m_Localized: "Nid de ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284868
+    m_Localized: "+{0} ph\xE9nix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284869
+    m_Localized: "Flammes br\xFBlantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284870
+    m_Localized: "+{0} de d\xE9g\xE2ts de l'attaque principale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284871
+    m_Localized: Combustion vorace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2377420341284872
+    m_Localized: "+{0} de d\xE9g\xE2ts de la Combustion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460741021696
+    m_Localized: "Griffes ac\xE9r\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576128
+    m_Localized: "+{0} de d\xE9g\xE2ts des griffes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576129
+    m_Localized: "Cuir \xE9pais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576130
+    m_Localized: "+{0} de r\xE9duction des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576131
+    m_Localized: Spores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2408460774576132
+    m_Localized: +{0} ennemis par champignon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957839966208
+    m_Localized: "Tranchant aff\xFBt\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326336
+    m_Localized: "+{0} de d\xE9g\xE2ts du boomerang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326337
+    m_Localized: Plus de shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326338
+    m_Localized: +{0} shurikens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326339
+    m_Localized: Lame ricochet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326340
+    m_Localized: +{0} ennemis par shuriken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326341
+    m_Localized: "Plus d'\xE9clats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326342
+    m_Localized: "+{0} \xE9clats de la bombe g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326343
+    m_Localized: "Tra\xEEn\xE9e explosive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2457957869326344
+    m_Localized: "+{0} bombes de chaque c\xF4t\xE9 de la roulade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196670775296
+    m_Localized: Feu contagieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329728
+    m_Localized: +{0} sauts du feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329729
+    m_Localized: "Jugement cl\xE9ment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329730
+    m_Localized: +{0} de soins max des marques qui explosent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329731
+    m_Localized: Orbes radieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329732
+    m_Localized: "+{0} de d\xE9g\xE2ts de contact des orbes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329733
+    m_Localized: "Sol b\xE9ni"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2683196704329734
+    m_Localized: +{0} de soins du Sanctuaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940846239744
+    m_Localized: "Impact \xE9largi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599872
+    m_Localized: "+{0} de taille du Marteau c\xE9leste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599873
+    m_Localized: Marteau plus lourd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2724940875599874
+    m_Localized: "+{0} de d\xE9g\xE2ts du Marteau c\xE9leste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945215893504
+    m_Localized: Bouclier ricochet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3978945249447936
+    m_Localized: +{0} ricochet du bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136113668096
+    m_Localized: "\xC9p\xE9e ricochet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028224
+    m_Localized: "+{0} ricochet de l'\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028225
+    m_Localized: Plus de familiers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997136143028226
+    m_Localized: "+{0} familier (jusqu'\xE0 4)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283577659392
+    m_Localized: Lancer des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825216
+    m_Localized: "+50% de d\xE9g\xE2ts du lancer\n-40% de cooldown du lancer\n+1
+      ricochet de l'\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825217
+    m_Localized: Fureur des Badlands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825218
+    m_Localized: "+50% de d\xE9g\xE2ts de la Fureur\n-40% de cooldown de la Fureur\n+30%
+      de vitesse et de dur\xE9e de la Fureur\n+1 ricochet de l'\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825219
+    m_Localized: "Temp\xEAte des Badlands"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4014283602825220
+    m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
+      l'Ulti\n+30% de taille des \xE9p\xE9es de la temp\xEAte\n+2 \xE9p\xE9es de
+      la temp\xEAte\n+1 ricochet de l'\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4208662678376448
+    m_Localized: "Arme l\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4208662690959360
+    m_Localized: "Renforce l'arme de chaque h\xE9ros, par niveau\_: R\xF4deur +1
+      fl\xE8che \xB7 Mage +10% de zone de la flamme \xB7 Barbare\_: \xC9p\xE9es \xE9veill\xE9es
+      +1 ricochet de l'\xE9p\xE9e, S\xE9isme +5% de taille \xB7 Druide\_: Gr\xE2ce
+      sylvestre +1 liane, Fureur primitive +5% de taille de l'ours \xB7 Voleur\_:
+      Artificier +1 bombe, Danselame +1 boomerang \xB7 Clerc +1 serpent de feu (B\xE9n\xE9diction\_:
+      +1 orbe) \xB7 Paladin +1 marteau \xB7 Pistolero +1 balle (Feu infernal\_: +1
+      gerbe) \xB7 Assassin +1 lame \xB7 Mage de sang +1 trait de sang."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
