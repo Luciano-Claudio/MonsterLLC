@@ -89,7 +89,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890121
     m_Localized: "+{0} de probabilidad de cr\xEDtico en todos los ataques directos
-      (principal, Shift y Definitiva)\n+{1} de vida m\xE1xima"
+      (principal, Shift y Ulti)\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 908890122
@@ -115,7 +115,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 917278721
     m_Localized: "Los ataques directos hacen +{0} de da\xF1o a enemigos con menos
-      de 30% de vida\n+{1} de vida m\xE1xima"
+      del 30% de vida\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 917278722
@@ -241,7 +241,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 934055937
-    m_Localized: "Cada enemigo que matas da {0} m\xE1s de energ\xEDa de la Definitiva\n+{1}
+    m_Localized: "Cada enemigo que matas da {0} m\xE1s de energ\xEDa de la Ulti\n+{1}
       de vida m\xE1xima"
     m_Metadata:
       m_Items: []
@@ -300,13 +300,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 942444544
-    m_Localized: "Subid\xF3n de adrenalina"
+    m_Localized: Descarga de adrenalina
     m_Metadata:
       m_Items: []
   - m_Id: 946638848
-    m_Localized: Cuando tu vida baja de 25%, sueltas una onda de choque que empuja
+    m_Localized: Cuando tu vida baja del 25%, sueltas una onda de choque que empuja
       y aturde a los enemigos cercanos por 1.5 s, y ganas +40% de velocidad de movimiento
-      por 4 s (20 s de enfriamiento)
+      por 4 s (20 s de cooldown)
     m_Metadata:
       m_Items: []
   - m_Id: 946638849
@@ -315,7 +315,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638850
     m_Localized: "Por cada 20 ticks de sangrado, quemadura o veneno que causas, ganas
-      +2% de energ\xEDa de la Definitiva"
+      +2% de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 946638851
@@ -323,8 +323,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638852
-    m_Localized: "Si matas a un enemigo con menos de 40% de vida, ganas +25% de da\xF1o
-      y +25% de velocidad de movimiento por 4 s"
+    m_Localized: "Si matas a un enemigo mientras tienes menos del 40% de vida, ganas
+      +25% de da\xF1o y +25% de velocidad de movimiento por 4 s"
     m_Metadata:
       m_Items: []
   - m_Id: 946638853
@@ -386,7 +386,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: "Cada 5 enemigos que matas: +1% de da\xF1o por el resto de la partida
+    m_Localized: "Cada 5 enemigos que matas: +1% de da\xF1o por el resto de la run
       (hasta +100%)"
     m_Metadata:
       m_Items: []
@@ -395,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027461
-    m_Localized: "Tu Definitiva hace +30% de da\xF1o a jefes y minijefes"
+    m_Localized: "Tu Ulti hace +30% de da\xF1o a jefes y minijefes"
     m_Metadata:
       m_Items: []
   - m_Id: 955027462
@@ -403,7 +403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027463
-    m_Localized: "Con menos de 30% de vida: +20% de reducci\xF3n de da\xF1o y +20%
+    m_Localized: "Con menos del 30% de vida: +20% de reducci\xF3n de da\xF1o y +20%
       de da\xF1o"
     m_Metadata:
       m_Items: []
@@ -430,7 +430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416065
-    m_Localized: "El mercader aparece 1 vez m\xE1s en esta partida, y el primer reroll
+    m_Localized: "El mercader aparece 1 vez m\xE1s en esta run, y el primer reroll
       con cada mercader es gratis"
     m_Metadata:
       m_Items: []
@@ -453,7 +453,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610368
-    m_Localized: Foco del depredador
+    m_Localized: Enfoque del depredador
     m_Metadata:
       m_Items: []
   - m_Id: 967610369
@@ -466,8 +466,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: Cada golpe del ataque principal reduce el enfriamiento del Shift
-      en 0.25 s (hasta 1.5 s por segundo)
+    m_Localized: Cada golpe del ataque principal reduce el cooldown del Shift en
+      0.25 s (hasta 1.5 s por segundo)
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -502,7 +502,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804675
-    m_Localized: "Cuando se rompe tu burbuja, ganas 20% de energ\xEDa de la Definitiva"
+    m_Localized: "Cuando se rompe tu burbuja, ganas 20% de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 971804676
@@ -510,19 +510,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804677
-    m_Localized: "Usar el Shift da 10% de energ\xEDa de la Definitiva y lanza rayos
-      a hasta 8 enemigos cercanos (primero a los jefes), que quedan aturdidos un
-      instante"
+    m_Localized: "Usar el Shift da 10% de energ\xEDa de la Ulti y lanza rayos a hasta
+      8 enemigos cercanos (primero a los jefes), que quedan aturdidos un instante"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
-    m_Localized: Legado del superviviente
+    m_Localized: Legado del sobreviviente
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
     m_Localized: "Cada jefe o minijefe que matas da +5% de ganancia de energ\xEDa
-      de la Definitiva (hasta +50%). Matar a un jefe llena al instante 25% de tu
-      Definitiva"
+      de la Ulti (hasta +50%). Matar a un jefe llena al instante 25% de tu Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -539,7 +537,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998979
-    m_Localized: "Aparece 1 cofre m\xE1s en esta partida, y el primer reroll en cada
+    m_Localized: "Aparece 1 cofre m\xE1s en esta run, y el primer reroll en cada
       cofre es gratis"
     m_Metadata:
       m_Items: []
@@ -584,7 +582,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193283
-    m_Localized: -{0} de enfriamiento del tajo
+    m_Localized: -{0} de cooldown del tajo
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
@@ -600,7 +598,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193287
-    m_Localized: -{0} de enfriamiento de la Furia
+    m_Localized: -{0} de cooldown de la Furia
     m_Metadata:
       m_Items: []
   - m_Id: 984387584
@@ -608,7 +606,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 984387585
-    m_Localized: "+{0} de velocidad de animaci\xF3n de la Definitiva"
+    m_Localized: "+{0} de velocidad de animaci\xF3n de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 988581888
@@ -624,7 +622,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581891
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 988581892
@@ -680,7 +678,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970497
-    m_Localized: "-{0} de enfriamiento del ataque del F\xE9nix"
+    m_Localized: "-{0} de cooldown del ataque del F\xE9nix"
     m_Metadata:
       m_Items: []
   - m_Id: 996970498
@@ -704,7 +702,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970503
-    m_Localized: -{0} de enfriamiento de la llama
+    m_Localized: -{0} de cooldown de la llama
     m_Metadata:
       m_Items: []
   - m_Id: 996970504
@@ -729,7 +727,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1001164803
-    m_Localized: -{0} de enfriamiento del teletransporte
+    m_Localized: -{0} de cooldown del teletransporte
     m_Metadata:
       m_Items: []
   - m_Id: 1005359104
@@ -737,7 +735,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359105
-    m_Localized: +{0} de velocidad de lanzamiento de la Definitiva
+    m_Localized: +{0} de velocidad de lanzamiento de la Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1005359106
@@ -753,7 +751,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359109
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1005359110
@@ -769,7 +767,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} de enfriamiento del ataque del Oso
+    m_Localized: -{0} de cooldown del ataque del Oso
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -793,7 +791,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1013747713
-    m_Localized: -{0} de enfriamiento del disparo
+    m_Localized: -{0} de cooldown del disparo
     m_Metadata:
       m_Items: []
   - m_Id: 1013747714
@@ -817,7 +815,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942019
-    m_Localized: -{0} de enfriamiento del Shift
+    m_Localized: -{0} de cooldown del Shift
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
@@ -825,7 +823,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
-    m_Localized: "+{0} de velocidad de animaci\xF3n de la Definitiva"
+    m_Localized: "+{0} de velocidad de animaci\xF3n de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942022
@@ -841,7 +839,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1022136321
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1089245184
@@ -878,8 +876,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: "Tus f\xE9nix son tu da\xF1o. El teletransporte los hace renacer
-      con una explosi\xF3n, y tu Definitiva llama a una bandada."
+    m_Localized: "Tus f\xE9nix son tu principal fuente de da\xF1o. El teletransporte
+      los hace renacer con una explosi\xF3n, y tu Ulti llama a una bandada."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -909,12 +907,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548352
-    m_Localized: Enfriamiento
+    m_Localized: Cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 1160548353
-    m_Localized: Reduce el enfriamiento del ataque principal y del Shift en 20% por
-      nivel (hasta 60%).
+    m_Localized: Reduce el cooldown del ataque principal y del Shift en 20% por nivel
+      (hasta 60%).
     m_Metadata:
       m_Items: []
   - m_Id: 1160548354
@@ -965,8 +963,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1168936963
     m_Localized: "Por nivel: +10% de probabilidad de que los jefes suelten un Objeto
-      de atributo (de 10% a 50%), m\xE1s Dados de reroll y +10% de probabilidad de
-      que haya 1 cofre y 1 mercader extra en cada partida."
+      de atributo (del 10% al 50%), m\xE1s Dados de reroll y +10% de probabilidad
+      de que haya 1 cofre y 1 mercader extra en cada run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1016,7 +1014,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: "Empiezas cada partida con 1 reroll m\xE1s por nivel (hasta 6)."
+    m_Localized: "Empiezas cada run con 1 reroll m\xE1s por nivel (hasta 6)."
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1024,8 +1022,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325573
-    m_Localized: "Una vez por partida, un golpe que te matar\xEDa te revive con 50%
-      de vida y 2 s de invulnerabilidad."
+    m_Localized: "Una vez por run, un golpe que te matar\xEDa te revive con 50% de
+      vida y 2 s de invulnerabilidad."
     m_Metadata:
       m_Items: []
   - m_Id: 1177325574
@@ -1039,26 +1037,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
-    m_Localized: Carga de la Definitiva
+    m_Localized: Carga de la Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1181519873
-    m_Localized: "Ganas 10% m\xE1s de energ\xEDa de la Definitiva por nivel (hasta
-      +30%)."
+    m_Localized: "Ganas 10% m\xE1s de energ\xEDa de la Ulti por nivel (hasta +30%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519874
-    m_Localized: Costo de la Definitiva
+    m_Localized: Costo de la Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1181519875
-    m_Localized: "Tu Definitiva necesita 5% menos de energ\xEDa por nivel (hasta
-      15%)."
+    m_Localized: "Tu Ulti necesita 5% menos de energ\xEDa por nivel (hasta 15%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434432
     m_Localized: "Ataca desde las sombras con cuchillas que van y vuelven y teletransportes
-      cortos. Definitiva: se vuelve invisible, aunque los jefes y minijefes todav\xEDa
+      cortos. Ulti: se vuelve invisible, aunque los jefes y minijefes todav\xEDa
       lo ven."
     m_Metadata:
       m_Items: []
@@ -1088,7 +1084,7 @@ MonoBehaviour:
   - m_Id: 1244434437
     m_Localized: "Pasiva: todos los monstruos sueltan el doble de bot\xEDn. Dispara
       balas r\xE1pidas: un rifle que atraviesa (Ojo certero) o un abanico de fuego
-      de escopeta (Fuego infernal), y la Definitiva desata una lluvia de disparos."
+      de escopeta (Fuego infernal), y la Ulti desata una lluvia de disparos."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1109,7 +1105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434441
-    m_Localized: "Pasiva: el Danzante de cuchillas gana 4x de energ\xEDa de la Definitiva
+    m_Localized: "Pasiva: el Danzante de cuchillas gana 4x de energ\xEDa de la Ulti
       por cada enemigo que mata. Pelea con b\xFAmeranes y shurikens o con bombas,
       y rueda inmune al da\xF1o, atacando donde termina la voltereta."
     m_Metadata:
@@ -1155,7 +1151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176645
-    m_Localized: "Usar la Definitiva da a tus mascotas +50% de da\xF1o por 5 s"
+    m_Localized: "Usar la Ulti da a tus mascotas +50% de da\xF1o por 5 s"
     m_Metadata:
       m_Items: []
   - m_Id: 445468575043584
@@ -1163,8 +1159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403712
-    m_Localized: "+50% de da\xF1o del tajo\n-40% de enfriamiento del tajo\n+30% de
-      tama\xF1o"
+    m_Localized: "+50% de da\xF1o del tajo\n-40% de cooldown del tajo\n+30% de tama\xF1o"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403713
@@ -1172,7 +1167,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403714
-    m_Localized: "+50% de da\xF1o de la Furia\n-40% de enfriamiento de la Furia\n+30%
+    m_Localized: "+50% de da\xF1o de la Furia\n-40% de cooldown de la Furia\n+30%
       de velocidad y duraci\xF3n de la Furia\n+30% de tama\xF1o"
     m_Metadata:
       m_Items: []
@@ -1181,9 +1176,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403716
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\n+30% de tama\xF1o de la Cuchilla de trueno\n+2 Cuchillas de
-      trueno\n+30% de tama\xF1o"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\n+30%
+      de tama\xF1o de la Cuchilla de trueno\n+2 Cuchillas de trueno\n+30% de tama\xF1o"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403717
@@ -1191,7 +1185,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403718
-    m_Localized: "+50% de da\xF1o de la llama\n-40% de enfriamiento de la llama\n+30%
+    m_Localized: "+50% de da\xF1o de la llama\n-40% de cooldown de la llama\n+30%
       de tama\xF1o de la llama\n+1 ciclo de llama"
     m_Metadata:
       m_Items: []
@@ -1200,10 +1194,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403720
-    m_Localized: '-40% de enfriamiento del teletransporte
+    m_Localized: '-40% de cooldown del teletransporte
 
-      +30% de velocidad
-      del teletransporte'
+      +30% de velocidad del
+      teletransporte'
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403721
@@ -1211,8 +1205,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403722
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\n+30% de tama\xF1o de la explosi\xF3n de la bola de fuego"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\n+30%
+      de tama\xF1o de la explosi\xF3n de la bola de fuego"
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598016
@@ -1220,7 +1214,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598017
-    m_Localized: "+50% de da\xF1o del disparo\n-40% de enfriamiento del disparo\n+30%
+    m_Localized: "+50% de da\xF1o del disparo\n-40% de cooldown del disparo\n+30%
       de tama\xF1o de la flecha\n+2 flechas"
     m_Metadata:
       m_Items: []
@@ -1229,7 +1223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598019
-    m_Localized: -50% de enfriamiento del Shift
+    m_Localized: -50% de cooldown del Shift
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598020
@@ -1237,8 +1231,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468608598021
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\n+30% de tama\xF1o del cuchillo"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\n+30%
+      de tama\xF1o del cuchillo"
     m_Metadata:
       m_Items: []
   - m_Id: 687418314100736
@@ -1246,8 +1240,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 687418343460864
-    m_Localized: "Cada 8 s caen {0} meteoros sobre los enemigos m\xE1s cercanos,
-      que hacen 100% de tu da\xF1o y los aturden por 1 s\n+{1} de vida m\xE1xima"
+    m_Localized: "Cada 8 s, {0} meteoros caen sobre los enemigos m\xE1s cercanos,
+      hacen 100% de tu da\xF1o y los aturden por 1 s\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 779827446321152
@@ -1264,8 +1258,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 779827991580673
-    m_Localized: "Eres el oso toda la partida: garras pesadas, Rugido y un Cabezazo
-      que arrastra a los enemigos. Cartas de tanque y tama\xF1o."
+    m_Localized: "Eres el oso toda la run: garras pesadas, Rugido y un Cabezazo que
+      arrastra a los enemigos. Cartas de tanque y tama\xF1o."
     m_Metadata:
       m_Items: []
   - m_Id: 781900439130112
@@ -1273,7 +1267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781900481073152
-    m_Localized: "+50% de da\xF1o de la enredadera\n-40% de enfriamiento de la enredadera\n+30%
+    m_Localized: "+50% de da\xF1o de la enredadera\n-40% de cooldown de la enredadera\n+30%
       de tama\xF1o de la enredadera\n+2 enredaderas"
     m_Metadata:
       m_Items: []
@@ -1282,7 +1276,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781901257019393
-    m_Localized: "-40% de enfriamiento del B\xFAho\n+30% de duraci\xF3n del B\xFAho"
+    m_Localized: "-40% de cooldown del B\xFAho\n+30% de duraci\xF3n del B\xFAho"
     m_Metadata:
       m_Items: []
   - m_Id: 781902003605504
@@ -1299,7 +1293,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781902762774529
-    m_Localized: -{0} de enfriamiento de la enredadera
+    m_Localized: -{0} de cooldown de la enredadera
     m_Metadata:
       m_Items: []
   - m_Id: 781903521943552
@@ -1331,7 +1325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781905891725313
-    m_Localized: "-{0} de enfriamiento del B\xFAho"
+    m_Localized: "-{0} de cooldown del B\xFAho"
     m_Metadata:
       m_Items: []
   - m_Id: 781906650894336
@@ -1355,7 +1349,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781908240535553
-    m_Localized: "+50% de da\xF1o de las garras\n-40% de enfriamiento de las garras\n+30%
+    m_Localized: "+50% de da\xF1o de las garras\n-40% de cooldown de las garras\n+30%
       de tama\xF1o"
     m_Metadata:
       m_Items: []
@@ -1364,7 +1358,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093185
-    m_Localized: "-40% de enfriamiento del Rugido\n+30% de duraci\xF3n del Rugido\n+30%
+    m_Localized: "-40% de cooldown del Rugido\n+30% de duraci\xF3n del Rugido\n+30%
       de tama\xF1o"
     m_Metadata:
       m_Items: []
@@ -1382,7 +1376,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781910614511617
-    m_Localized: -{0} de enfriamiento de las garras
+    m_Localized: -{0} de cooldown de las garras
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043968
@@ -1398,7 +1392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573121
-    m_Localized: -{0} de enfriamiento del Rugido
+    m_Localized: -{0} de cooldown del Rugido
     m_Metadata:
       m_Items: []
   - m_Id: 781913693130752
@@ -1466,7 +1460,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1086496432754689
     m_Localized: "Cada {0} s aparece un clon tuyo de humo por 8 s (+2 s por nivel)
-      con tus ataques, cartas y Definitiva\n+{1} de vida m\xE1xima"
+      con tus ataques, cartas y Ulti\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1508,27 +1502,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
-    m_Localized: "Definitiva autom\xE1tica"
+    m_Localized: "Ulti autom\xE1tica"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: "Lanza tu Definitiva gratis cada {0} s\n+{1} de vida m\xE1xima"
+    m_Localized: "Lanza tu Ulti gratis cada {0} s\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
-    m_Localized: Definitiva en abanico
+    m_Localized: Ulti en abanico
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124864
-    m_Localized: "+{0} proyectil de la Definitiva en abanico\n+{1} de vida m\xE1xima"
+    m_Localized: "+{0} proyectil de la Ulti en abanico\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124865
-    m_Localized: Definitiva fragmentada
+    m_Localized: Ulti fragmentada
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: "Los golpes de la Definitiva sueltan 3 fragmentos con {0} del da\xF1o\n+{1}
+    m_Localized: "Los golpes de la Ulti sueltan 3 fragmentos con {0} del da\xF1o\n+{1}
       de vida m\xE1xima"
     m_Metadata:
       m_Items: []
@@ -1555,7 +1549,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224192
-    m_Localized: "+50% de da\xF1o del b\xFAmeran\n-40% de enfriamiento del b\xFAmeran\n+2
+    m_Localized: "+50% de da\xF1o del b\xFAmeran\n-40% de cooldown del b\xFAmeran\n+2
       b\xFAmeranes"
     m_Metadata:
       m_Items: []
@@ -1564,10 +1558,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224194
-    m_Localized: '-40% de enfriamiento de la voltereta
+    m_Localized: '-40% de cooldown de la voltereta
 
-      +30% de velocidad de
-      la voltereta'
+      +30% de velocidad de la
+      voltereta'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
@@ -1584,7 +1578,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224198
-    m_Localized: "+50% de da\xF1o de la bomba\n-40% de enfriamiento de la bomba\n+30%
+    m_Localized: "+50% de da\xF1o de la bomba\n-40% de cooldown de la bomba\n+30%
       de tama\xF1o de la explosi\xF3n de la bomba\n+2 bombas"
     m_Metadata:
       m_Items: []
@@ -1593,10 +1587,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224200
-    m_Localized: '-40% de enfriamiento de la voltereta
+    m_Localized: '-40% de cooldown de la voltereta
 
-      +30% de velocidad de
-      la voltereta'
+      +30% de velocidad de la
+      voltereta'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
@@ -1621,7 +1615,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418499
-    m_Localized: -{0} de enfriamiento de la bomba
+    m_Localized: -{0} de cooldown de la bomba
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418500
@@ -1653,7 +1647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418507
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418508
@@ -1669,7 +1663,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418511
-    m_Localized: "-{0} de enfriamiento del b\xFAmeran"
+    m_Localized: "-{0} de cooldown del b\xFAmeran"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418512
@@ -1685,7 +1679,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418515
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418516
@@ -1709,7 +1703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418523
-    m_Localized: -{0} de enfriamiento de la voltereta
+    m_Localized: -{0} de cooldown de la voltereta
     m_Metadata:
       m_Items: []
   - m_Id: 1188031049273344
@@ -1814,7 +1808,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093266
     m_Localized: Brotan enredaderas del suelo a tu alrededor que lastiman poco a
-      los enemigos que tocan, pero los envenenan fuerte.
+      los enemigos que tocan, pero les aplican un veneno potente.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093267
@@ -1833,8 +1827,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093270
-    m_Localized: Una tormenta de hojas golpea a los enemigos en pantalla y los envenena
-      fuerte.
+    m_Localized: Una tormenta de hojas golpea a los enemigos en pantalla y les aplica
+      un veneno potente.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093271
@@ -1869,8 +1863,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: "Lanza un cono de fuego que sigue tu mira. Tus f\xE9nix son tu verdadero
-      da\xF1o."
+    m_Localized: "Lanza un cono de fuego que sigue tu mira. Tus f\xE9nix son tu principal
+      fuente de da\xF1o."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -2004,8 +1998,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950592
-    m_Localized: Orbes divinos giran a tu alrededor y cazan enemigos, y tu Definitiva
-      levanta un Santuario gigante. Te curas poco a poco.
+    m_Localized: Orbes divinos giran a tu alrededor y cazan enemigos, y tu Ulti levanta
+      un Santuario gigante. Te curas poco a poco.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
@@ -2023,7 +2017,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950596
-    m_Localized: "Reza y te cura 10% de tu vida m\xE1xima en 4 pulsos. Puedes usarlo
+    m_Localized: "Reza y te cura 10% de tu vida m\xE1xima en 4 pulsos. Puedes usarla
       mientras caminas."
     m_Metadata:
       m_Items: []
@@ -2042,7 +2036,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950600
     m_Localized: "Tu bast\xF3n lanza una serpiente de fuego que salta entre los enemigos
-      y los marca. Tu Plegaria y tu Definitiva hacen explotar las marcas."
+      y los marca. Tu Plegaria y tu Ulti hacen explotar las marcas."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950601
@@ -2079,8 +2073,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: "+50% de da\xF1o de los orbes\n-40% de enfriamiento del ataque\n+2
-      orbes"
+    m_Localized: "+50% de da\xF1o de los orbes\n-40% de cooldown del ataque\n+2 orbes"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2088,10 +2081,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: '-40% de enfriamiento de la Plegaria
+    m_Localized: '-40% de cooldown de la Plegaria
 
-      +30% de velocidad de
-      la Plegaria'
+      +30% de velocidad de la
+      Plegaria'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2100,7 +2093,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1531164060585988
     m_Localized: "+80% de da\xF1o del Santuario\n-40% de costo de energ\xEDa de la
-      Definitiva"
+      Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585989
@@ -2108,8 +2101,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585990
-    m_Localized: "+50% de da\xF1o de la serpiente de fuego\n-40% de enfriamiento
-      de la serpiente de fuego\n+2 s de duraci\xF3n del fuego"
+    m_Localized: "+50% de da\xF1o de la serpiente de fuego\n-40% de cooldown de la
+      serpiente de fuego\n+2 s de duraci\xF3n del fuego"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
@@ -2117,10 +2110,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585992
-    m_Localized: '-40% de enfriamiento de la Plegaria
+    m_Localized: '-40% de cooldown de la Plegaria
 
-      +30% de velocidad de
-      la Plegaria'
+      +30% de velocidad de la
+      Plegaria'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2128,7 +2121,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: "+50% de da\xF1o del Juicio\n-40% de costo de energ\xEDa de la Definitiva\n+30%
+    m_Localized: "+50% de da\xF1o del Juicio\n-40% de costo de energ\xEDa de la Ulti\n+30%
       de duraci\xF3n del Juicio"
     m_Metadata:
       m_Items: []
@@ -2137,7 +2130,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585996
-    m_Localized: -{0} de enfriamiento del ataque
+    m_Localized: -{0} de cooldown del ataque
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585997
@@ -2161,7 +2154,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586002
-    m_Localized: "+{0} de da\xF1o de la Definitiva"
+    m_Localized: "+{0} de da\xF1o de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586003
@@ -2217,7 +2210,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586016
-    m_Localized: -{0} de enfriamiento de la Plegaria
+    m_Localized: -{0} de cooldown de la Plegaria
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586017
@@ -2225,7 +2218,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586018
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586019
@@ -2233,7 +2226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586020
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1532185046454272
@@ -2250,8 +2243,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: "El Golpe de escudo y la Definitiva dan cargas de escudo. Cada carga
-      suma 1/4 de tu vida actual a una burbuja que absorbe da\xF1o."
+    m_Localized: "El Golpe de escudo y la Ulti dan cargas de escudo. Cada carga suma
+      1/4 de tu vida actual a una burbuja que absorbe da\xF1o."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2287,7 +2280,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349768
     m_Localized: Tus martillos empujan y aturden a los enemigos. El Shift lanza un
-      escudo que rebota y la Definitiva deja caer un martillo del cielo.
+      escudo que rebota y la Ulti deja caer un martillo del cielo.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349769
@@ -2323,7 +2316,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875520
-    m_Localized: "+50% de da\xF1o del martillo\n-40% de enfriamiento del martillo\n+2
+    m_Localized: "+50% de da\xF1o del martillo\n-40% de cooldown del martillo\n+2
       martillos"
     m_Metadata:
       m_Items: []
@@ -2332,7 +2325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875522
-    m_Localized: '-40% de enfriamiento del Golpe de escudo
+    m_Localized: '-40% de cooldown del Golpe de escudo
 
       +1 s de aturdimiento
       del Golpe de escudo'
@@ -2344,7 +2337,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1587059280875524
     m_Localized: "+50% de da\xF1o de las Espadas giratorias\n-40% de costo de energ\xEDa
-      de la Definitiva\n+30% de duraci\xF3n de las Espadas giratorias"
+      de la Ulti\n+30% de duraci\xF3n de las Espadas giratorias"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875525
@@ -2352,7 +2345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875526
-    m_Localized: "+50% de da\xF1o del martillo\n-40% de enfriamiento del martillo\n+50%
+    m_Localized: "+50% de da\xF1o del martillo\n-40% de cooldown del martillo\n+50%
       de empuje del martillo"
     m_Metadata:
       m_Items: []
@@ -2361,10 +2354,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875528
-    m_Localized: '-40% de enfriamiento del Escudo vengador
+    m_Localized: '-40% de cooldown del Escudo vengador
 
-      +2 rebotes del
-      escudo'
+      +2 rebotes del escudo'
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875529
@@ -2373,7 +2365,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1587059280875530
     m_Localized: "+50% de da\xF1o del Martillo celestial\n-40% de costo de energ\xEDa
-      de la Definitiva\n+30% de tama\xF1o del Martillo celestial"
+      de la Ulti\n+30% de tama\xF1o del Martillo celestial"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069824
@@ -2381,7 +2373,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069825
-    m_Localized: -{0} de enfriamiento del escudo
+    m_Localized: -{0} de cooldown del escudo
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069826
@@ -2445,7 +2437,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069841
-    m_Localized: -{0} de enfriamiento del martillo
+    m_Localized: -{0} de cooldown del martillo
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069842
@@ -2485,7 +2477,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069851
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069852
@@ -2493,7 +2485,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069853
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1587387292225536
@@ -2579,8 +2571,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897856
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\n+1 enemigo atravesado por bala"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\n+1 enemigo atravesado por bala"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897857
@@ -2588,7 +2580,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897858
-    m_Localized: "-40% de enfriamiento del Shift\n+50% de da\xF1o del Tiro cargado"
+    m_Localized: "-40% de cooldown del Shift\n+50% de da\xF1o del Tiro cargado"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897859
@@ -2596,8 +2588,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897860
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897861
@@ -2605,8 +2596,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897862
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\n+1 s de duraci\xF3n de la zona de fuego"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\n+1 s de duraci\xF3n de la zona de fuego"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897863
@@ -2614,10 +2605,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: '-40% de enfriamiento del Shift
+    m_Localized: '-40% de cooldown del Shift
 
-      +4 perdigones del Retroceso
-      explosivo'
+      +4 perdigones del Retroceso explosivo'
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897865
@@ -2625,8 +2615,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897866
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897869
@@ -2642,7 +2631,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897872
-    m_Localized: -{0} de enfriamiento del ataque principal
+    m_Localized: -{0} de cooldown del ataque principal
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897873
@@ -2698,7 +2687,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897886
-    m_Localized: -{0} de enfriamiento del Shift
+    m_Localized: -{0} de cooldown del Shift
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897887
@@ -2722,7 +2711,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897892
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897893
@@ -2730,7 +2719,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897894
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897895
@@ -2738,7 +2727,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897896
-    m_Localized: "+{0} de da\xF1o de la Definitiva"
+    m_Localized: "+{0} de da\xF1o de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897897
@@ -2746,7 +2735,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: "M\xE1s disparos en la Definitiva (5 > 8 > 12)"
+    m_Localized: "M\xE1s disparos en la Ulti (5 > 8 > 12)"
     m_Metadata:
       m_Items: []
   - m_Id: 1659065330339840
@@ -2783,7 +2772,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544324
     m_Localized: "Te teletransportas detr\xE1s del enemigo al que apuntas y lo golpeas.
-      Si lo matas, el enfriamiento se reinicia."
+      Si lo matas, el cooldown se reinicia."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544325
@@ -2791,8 +2780,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: "Te vuelves invisible y atacas sin enfriamiento. Todos los golpes
-      son cr\xEDticos. Los jefes y minijefes todav\xEDa te ven."
+    m_Localized: "Te vuelves invisible y atacas sin cooldown. Todos los golpes son
+      cr\xEDticos. Los jefes y minijefes todav\xEDa te ven."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2827,7 +2816,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: "Te vuelves invisible y atacas sin enfriamiento. Tus sombras golpean
+    m_Localized: "Te vuelves invisible y atacas sin cooldown. Tus sombras golpean
       a los enemigos cercanos. Los jefes y minijefes todav\xEDa te ven."
     m_Metadata:
       m_Items: []
@@ -2852,7 +2841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689092
-    m_Localized: -{0} de enfriamiento del ataque principal
+    m_Localized: -{0} de cooldown del ataque principal
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689093
@@ -2876,7 +2865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: "Ejecuta monstruos con hasta +{0} m\xE1s de vida"
+    m_Localized: "+{0} al l\xEDmite de vida para ejecutar monstruos"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -2948,7 +2937,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883395
-    m_Localized: -{0} de enfriamiento del Shift
+    m_Localized: -{0} de cooldown del Shift
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883396
@@ -2964,7 +2953,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883399
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883400
@@ -2972,7 +2961,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883401
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883402
@@ -2980,7 +2969,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883403
-    m_Localized: "+{0} de da\xF1o de la Definitiva"
+    m_Localized: "+{0} de da\xF1o de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883404
@@ -2996,8 +2985,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883407
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\nLos minijefes con menos de 10% de vida son ejecutados"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\nLos minijefes con menos del 10% de vida son ejecutados"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883408
@@ -3014,8 +3003,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883411
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\nCada ejecuci\xF3n en Forma sombr\xEDa le suma +1 s"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\nCada
+      ejecuci\xF3n en Forma sombr\xEDa le suma +1 s"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883412
@@ -3023,9 +3012,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883413
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\nCuando una sombra se desvanece, golpea al monstruo m\xE1s
-      cercano"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\nCuando una sombra se desvanece, golpea al monstruo m\xE1s cercano"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883414
@@ -3033,10 +3021,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883415
-    m_Localized: '-40% de enfriamiento del Shift
+    m_Localized: '-40% de cooldown del Shift
 
-      El teletransporte deja 3
-      Sombras explosivas'
+      El teletransporte deja 3 Sombras
+      explosivas'
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883416
@@ -3044,8 +3032,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883417
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\nLas sombras explotan cuando termina la Forma sombr\xEDa"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\nLas
+      sombras explotan cuando termina la Forma sombr\xEDa"
     m_Metadata:
       m_Items: []
   - m_Id: 1916533822230528
@@ -3071,7 +3059,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014914
     m_Localized: Dispara proyectiles de sangre que hacen sangrar a los enemigos.
-      Cada disparo cuesta un poco de tu vida, pero nunca te deja por debajo de 10%.
+      Cada disparo cuesta un poco de tu vida, pero nunca te deja por debajo del 10%.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3098,7 +3086,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014920
     m_Localized: Empiezas con un Elemental de sangre. Drenar a un enemigo crea otro,
-      y tu Definitiva invoca a todo un grupo.
+      y tu Ulti invoca a todo un grupo.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014921
@@ -3132,8 +3120,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719424
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\nLos disparos no cuestan vida si tienes menos de 50%"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\nLos disparos no cuestan vida si tienes menos del 50%"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3141,8 +3129,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719426
-    m_Localized: "+50% de da\xF1o del Shift\n-40% de enfriamiento del Shift\nDrenar
-      a un enemigo que sangra contagia el sangrado a los que tiene cerca"
+    m_Localized: "+50% de da\xF1o del Shift\n-40% de cooldown del Shift\nDrenar a
+      un enemigo que sangra contagia el sangrado a los que tiene cerca"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3150,8 +3138,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719428
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\nEl anillo te cura 1% por cada enemigo sangrando que golpea"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\nEl
+      anillo te cura 1% por cada enemigo sangrando que golpea"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3159,9 +3147,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719430
-    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de enfriamiento del
-      ataque principal\nLos proyectiles de sangre que matan invocan un Elemental
-      temporal"
+    m_Localized: "+50% de da\xF1o del ataque principal\n-40% de cooldown del ataque
+      principal\nLos proyectiles de sangre que matan invocan un Elemental temporal"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719431
@@ -3169,7 +3156,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719432
-    m_Localized: "+50% de da\xF1o del Shift\n-40% de enfriamiento del Shift\nEl Shift
+    m_Localized: "+50% de da\xF1o del Shift\n-40% de cooldown del Shift\nEl Shift
       invoca 2 Elementales"
     m_Metadata:
       m_Items: []
@@ -3178,8 +3165,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719434
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\nLos Elementales temporales explotan en sangre al desaparecer"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\nLos
+      Elementales temporales explotan en sangre al desaparecer"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3203,7 +3190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913733
-    m_Localized: -{0} de enfriamiento del ataque principal
+    m_Localized: -{0} de cooldown del ataque principal
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913734
@@ -3243,7 +3230,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913743
-    m_Localized: -{0} de enfriamiento del ataque del Elemental
+    m_Localized: -{0} de cooldown del ataque del Elemental
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913744
@@ -3283,7 +3270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913753
-    m_Localized: -{0} de enfriamiento del Shift
+    m_Localized: -{0} de cooldown del Shift
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913754
@@ -3291,7 +3278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913755
-    m_Localized: +{0} Elemental invocado por la Definitiva
+    m_Localized: +{0} Elemental invocado por la Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913756
@@ -3323,7 +3310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913763
-    m_Localized: "+{0} de \xE1rea de la Definitiva"
+    m_Localized: "+{0} de \xE1rea de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108032
@@ -3331,7 +3318,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108033
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108034
@@ -3339,7 +3326,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108035
-    m_Localized: "-{0} de costo de energ\xEDa de la Definitiva"
+    m_Localized: "-{0} de costo de energ\xEDa de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108036
@@ -3347,7 +3334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364200108037
-    m_Localized: "+{0} de da\xF1o de la Definitiva"
+    m_Localized: "+{0} de da\xF1o de la Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 2000673313689600
@@ -3591,7 +3578,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136113668096
-    m_Localized: Cuchilla de rebote
+    m_Localized: Espada de rebote
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
@@ -3611,7 +3598,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825216
-    m_Localized: "+50% de da\xF1o del lanzamiento\n-40% de enfriamiento del lanzamiento\n+1
+    m_Localized: "+50% de da\xF1o del lanzamiento\n-40% de cooldown del lanzamiento\n+1
       rebote de la espada"
     m_Metadata:
       m_Items: []
@@ -3620,7 +3607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825218
-    m_Localized: "+50% de da\xF1o de la Furia\n-40% de enfriamiento de la Furia\n+30%
+    m_Localized: "+50% de da\xF1o de la Furia\n-40% de cooldown de la Furia\n+30%
       de velocidad y duraci\xF3n de la Furia\n+1 rebote de la espada"
     m_Metadata:
       m_Items: []
@@ -3629,9 +3616,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825220
-    m_Localized: "+50% de da\xF1o de la Definitiva\n-40% de costo de energ\xEDa de
-      la Definitiva\n+30% de tama\xF1o de las espadas de la tormenta\n+2 espadas
-      de la tormenta\n+1 rebote de la espada"
+    m_Localized: "+50% de da\xF1o de la Ulti\n-40% de costo de energ\xEDa de la Ulti\n+30%
+      de tama\xF1o de las espadas de la tormenta\n+2 espadas de la tormenta\n+1 rebote
+      de la espada"
     m_Metadata:
       m_Items: []
   - m_Id: 4208662678376448
