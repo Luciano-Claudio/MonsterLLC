@@ -26,7 +26,7 @@ UI Text;settings.controls.move_down;Move Down;下移;
 UI Text;settings.controls.move_left;Move Left;左移;
 UI Text;settings.controls.move_right;Move Right;右移;
 UI Text;settings.controls.interact;Interact;互动;
-UI Text;settings.controls.menu;Pause;菜单;
+UI Text;settings.controls.menu;Pause;暂停;
 UI Text;pause.resume;Resume;继续游戏;
 UI Text;pause.main_menu;Main Menu;主菜单;
 UI Text;shop.perks.area.survival;Survival;生存;
@@ -148,7 +148,7 @@ Esc cancels.";"请按下键盘或鼠标按键。
 按Esc取消。";
 UI Text;ui.controls.press_button;"Press a controller button.
 Esc on the keyboard cancels.";"请按下手柄按键。
-按Esc取消。";
+按键盘Esc取消。";
 UI Text;ui.summary.victory;Victory;胜利;
 UI Text;ui.summary.defeat;Defeat;失败;
 UI Text;ui.summary.time;Time: {0};时间：{0};
@@ -160,7 +160,7 @@ UI Text;ui.map.bonuses;Bonus:;增益：;
 UI Text;ui.map.bonus_mega_card;Start the run choosing 1 of 3 exclusive mega cards;开局可从3张专属超级卡中选1张;
 UI Text;ui.map.bonus_stat_card;Start the run choosing a stat card;开局可选一张属性卡;
 UI Text;ui.map.random_title;Random;随机;
-UI Text;ui.map.random;Plays a random map. You earn {0} gold;随机进入一张地图，金币收益 {0};
+UI Text;ui.map.random;Plays a random map. You earn {0} gold;随机进入一张地图，获得的金币 {0};
 UI Text;ui.map.random_reveal;Random: {0};随机：{0};
 UI Text;ui.map.bonus_sky_cards;Cards fall from the sky near you. Grab one to choose a card;卡牌会从天而降，落在你附近，捡到就能选一张卡;
 UI Text;ui.map.debuff_sky_card_monster;Monsters race for the card. The one that grabs it becomes a mini boss;怪物也会抢卡，抢到的会变成小Boss;
@@ -170,22 +170,22 @@ UI Text;resume.loot.col_unit;Unit;单价;
 UI Text;resume.loot.col_subtotal;Subtotal;小计;
 UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help you;途中会发生随机事件，有些对你有利;
 UI Text;ui.map.debuff_void_events;Others make the run harder;有些会让这一局更难;
-UI Text;ui.void.freeze;Enemies Frozen;冰冻;
-UI Text;ui.void.clear;Horde Vanished;清场;
+UI Text;ui.void.freeze;Enemies Frozen;敌人冻结;
+UI Text;ui.void.clear;Horde Vanished;怪群消失;
 UI Text;ui.void.ultimate_charge;Ultimate Charged;大招充满;
 UI Text;ui.void.magnet;Magnet;磁铁;
 UI Text;ui.void.sky_chest;Sky Chest;天降宝箱;
-UI Text;ui.void.fury;+50% Damage;狂怒;
+UI Text;ui.void.fury;+50% Damage;伤害 +50%;
 UI Text;ui.void.free_shift;No Survival Cooldown;生存技能无冷却;
 UI Text;ui.void.double_gold;Double Gold;双倍金币;
 UI Text;ui.void.feast;Feast;盛宴;
-UI Text;ui.void.shrink;Tiny Enemies;缩小;
-UI Text;ui.void.double_boss;Two Bosses;双Boss;
-UI Text;ui.void.swift;Faster Enemies;疾速;
-UI Text;ui.void.giants;Giant Enemies;巨人;
+UI Text;ui.void.shrink;Tiny Enemies;敌人变小;
+UI Text;ui.void.double_boss;Two Bosses;两个Boss;
+UI Text;ui.void.swift;Faster Enemies;敌人加速;
+UI Text;ui.void.giants;Giant Enemies;敌人变大;
 UI Text;ui.void.no_heal;No Healing;禁止治疗;
-UI Text;ui.void.promotion;New Mini Bosses;升华;
-UI Text;ui.void.regen;Enemies Regenerating;再生;
+UI Text;ui.void.promotion;New Mini Bosses;新的小Boss;
+UI Text;ui.void.regen;Enemies Regenerating;敌人回血;
 UI Text;ui.void.meteors;Meteor Shower;流星雨;
 UI Text;ui.void.teleport;Teleport;传送;
 UI Text;ui.void.roulette;Roulette;轮盘;
@@ -273,7 +273,7 @@ UI Text;ui.summary.dot.poison;Poison;中毒;
 UI Text;ui.summary.dot.shock;Shock;感电;
 UI Text;ui.summary.dot.sickness;Sickness;疾病;
 UI Text;ui.summary.dot.nature;Nature;自然;
-UI Text;ui.summary.carry;Carried the run (damage);本局功臣;
+UI Text;ui.summary.carry;Carried the run (damage);本局功臣（伤害）;
 UI Text;ui.summary.by_source;By source;按来源;
 UI Text;ui.summary.shop_upgrades;Shop upgrades;商店强化;
 UI Text;ui.summary.blink;Invulnerable after a hit;受击后无敌;
@@ -300,9 +300,9 @@ UI Text;ui.tip.04;Upgrades count for every hero.;永久强化对所有英雄生�
 UI Text;ui.tip.05;The Legendary Weapon strengthens each hero's weapon in a different way.;传奇武器对每个英雄的武器有不同的强化效果。;
 UI Text;ui.tip.06;The Random map gives +50% gold.;随机地图的金币收益 +50%。;
 UI Text;ui.tip.07;"In the Badlands, monsters and bosses have +50% HP.";在Badlands，怪物和Boss的生命 +50%。;
-UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";在Dreadwood，治疗效果减半，怪物速度更快。;
+UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";在Dreadwood，卡牌和肉的治疗效果减半，怪物速度更快。;
 UI Text;ui.tip.09;In The Void it is always night.;The Void里永远是黑夜。;
-UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;满级的强化可以随时关闭，不会丢失。;
+UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;商店里满级的强化可以随时免费关闭或重新开启。;
 UI Text;ui.tip.11;Refunding your upgrades returns 100% of the gold.;退还强化会返还100%的金币。;
 UI Text;ui.tip.12;Every new level lets you choose a card.;每次升级都能选一张卡。;
 UI Text;ui.tip.13;Reroll swaps the cards you are offered.;重掷可以换掉眼前的卡牌。;
@@ -320,9 +320,9 @@ UI Text;ui.stat.max_health;Max HP;生命上限;
 UI Text;ui.stat.damage;Damage;伤害;
 UI Text;ui.stat.crit_chance;Critical chance;暴击率;
 UI Text;ui.stat.crit_damage;Critical damage;暴击伤害;
-UI Text;ui.stat.reduction;Armor;减伤;
+UI Text;ui.stat.reduction;Armor;护甲;
 UI Text;ui.stat.regen;Regeneration;再生;
-UI Text;ui.stat.speed;Move speed;速度;
+UI Text;ui.stat.speed;Move speed;移速;
 UI Text;ui.stat.area;Area;范围;
 UI Text;ui.stat.cooldown;Cooldown;冷却;
 UI Text;ui.stat.projectiles;Projectiles;投射物;
@@ -333,7 +333,7 @@ UI Text;ui.stat.lifesteal;Lifesteal;吸血;
 UI Text;ui.stat.armor;Armor;护甲;
 UI Text;ui.stat.shield;Shield;护盾;
 UI Text;ui.source.base;Base;基础;
-UI Text;ui.source.shop;Shop;强化;
+UI Text;ui.source.shop;Shop;商店;
 UI Text;ui.source.spec;Specialization;专精;
 UI Text;ui.source.world;World perks;世界加成;
 UI Text;ui.source.hero;Hero ability;英雄能力;
@@ -342,7 +342,7 @@ UI Text;ui.source.none;No bonus yet;暂无加成;
 UI Text;ui.source.shield;Absorbs damage before your HP;护盾优先吸收伤害，护盾耗尽后才会扣除生命;
 UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";你的英雄会自动战斗！这3个勾选框控制普攻、生存技能和大招的自动释放。想自己放哪个，就取消勾选哪个。;
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;这些是你的技能。按下技能下方的按键即可手动释放。击杀怪物会为大招充能。;
-UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";这里是你的隐藏属性：暴击、护甲、速度等等。把鼠标移到某一项上，就能看到哪些卡牌提供了加成。;
+UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";这里是你的隐藏属性：暴击、护甲、速度等等。把鼠标移到某一项上，就能看到加成的来源。;
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;升级后选一张卡，你的道具和属性都会显示在这里。你只管走位，活下去就行！;
 UI Text;ui.tutorial.next;Next;下一步;
 UI Text;ui.tutorial.go;Let's go!;出发！;
@@ -378,11 +378,11 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 生命上限 +{1}";
 Content;card.item_blight_crucible.title;Blight Crucible;疫病熔炉;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"流血、燃烧和中毒可以在同一敌人身上叠加，但每层只造成50%伤害：1级可叠2层，每级 +1层
++{1} max HP";"流血、燃烧和中毒在同一敌人身上每级可多叠1层。额外的层数造成50%伤害
 生命上限 +{1}";
 Content;card.item_cinder_halo.title;Cinder Halo;余烬光环;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
-+{1} max HP";"火焰环绕着你，碰到的敌人会被点燃，每秒受到你伤害的{0}
++{1} max HP";"火焰环绕着你，碰到的敌人会燃烧3秒，每秒受到你普攻伤害的{0}
 生命上限 +{1}";
 Content;card.item_colossus_heart.title;Colossus Heart;巨像之心;
 Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does the area of all your attacks
@@ -390,7 +390,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 生命上限 +{1}";
 Content;card.item_crimson_pact.title;Crimson Pact;猩红契约;
 Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"命中敌人后，3秒内每秒回复生命上限的{0}
++{1} max HP";"命中敌人后，3秒内每秒回复生命上限的{0}（不可叠加）
 生命上限 +{1}";
 Content;card.item_cursed_diadem.title;Cursed Diadem;诅咒冠冕;
 Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance to critically hit
@@ -414,7 +414,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 生命上限 +{1}";
 Content;card.item_frostbite_charm.title;Frostbite Charm;霜咬护符;
 Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"直接命中和持续伤害（流血等效果、范围伤害、爆炸伤害）有{0}的概率冰冻敌人1秒（Boss为0.5秒）
++{1} max HP";"你造成的任何伤害都有{0}的概率冰冻敌人1秒（Boss为0.5秒）
 生命上限 +{1}";
 Content;card.item_gilded_hand.title;Gilded Hand;镀金之手;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -438,7 +438,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 生命上限 +{1}";
 Content;card.item_plague_herald.title;Plague Herald;瘟疫使者;
 Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
-+{1} max HP";"带有流血、燃烧或中毒的敌人死亡时，有{0}的概率将该效果传给附近最多2名敌人
++{1} max HP";"带有流血、燃烧或中毒的敌人死亡时，有{0}的概率将每种效果各1层传给附近最多2名敌人
 生命上限 +{1}";
 Content;card.item_predators_eye.title;Predator's Eye;掠食者之眼;
 Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
@@ -446,7 +446,7 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 生命上限 +{1}";
 Content;card.item_primal_bond.title;Primal Bond;原始羁绊;
 Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
-+{1} max HP";"你的宠物（凤凰或熊）伤害 +{0}，攻速 +5%，体型 +5%
++{1} max HP";"你的宠物伤害 +{0}，攻速和体型获得该数值的一半
 生命上限 +{1}";
 Content;card.item_razor_crown.title;Razor Crown;利刃王冠;
 Content;card.item_razor_crown.desc;"+{0} critical damage
@@ -458,7 +458,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 生命上限 +{1}";
 Content;card.item_shattered_fortune.title;Shattered Fortune;破碎命运;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
-+{1} max HP";"暴击有{0}的概率再次打击该敌人，造成暴击伤害的50%
++{1} max HP";"暴击有{0}的概率再次打击该敌人，造成一半伤害
 生命上限 +{1}";
 Content;card.item_shattered_prism.title;Shattered Prism;破碎棱镜;
 Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
@@ -497,11 +497,11 @@ Content;card.stat_adrenaline_rush.desc;"When your HP drops below 25%, release a 
 Content;card.stat_affliction_harvest.title;Affliction Harvest;苦痛收割;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";你施加的流血、燃烧和中毒每累计造成20跳伤害，获得2%大招能量;
 Content;card.stat_blood_frenzy.title;Blood Frenzy;嗜血狂热;
-Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);生命低于40%时击杀敌人，伤害 +25%、移速 +25%，持续4秒;
+Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);生命低于40%时击杀敌人，伤害 +25%、移速 +25%，持续4秒（不可叠加）;
 Content;card.stat_collectors_instinct.title;Collector's Instinct;收藏家本能;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";经验磁铁范围翻倍。磁力牵引达到10级时，地图上所有掉落物（经验宝石和金币）无论多远都会飞向你;
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";磁铁范围翻倍。磁力牵引达到10级时，地图上所有掉落物（经验宝石和金币）无论多远都会飞向你;
 Content;card.stat_critical_fever.title;Critical Fever;暴击狂热;
-Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";每次暴击使伤害 +2%、移速 +2%，持续4秒，最多叠加10层;
+Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";每次暴击使伤害 +2%、移速 +2%，最多叠加10层。持续4秒，每次新的暴击会刷新时间;
 Content;card.stat_crowd_breaker.title;Crowd Breaker;破阵者;
 Content;card.stat_crowd_breaker.desc;"When one primary attack hits 3 or more enemies, your next primary attack deals +40% damage";一次普攻命中3名或更多敌人时，下一次普攻伤害 +40%;
 Content;card.stat_dangerous_bargain.title;Dangerous Bargain;危险交易;
@@ -511,43 +511,43 @@ Content;card.stat_deaths_echo.desc;"Enemies killed by a damage-over-time effect 
 Content;card.stat_elemental_supremacy.title;Elemental Supremacy;元素霸权;
 Content;card.stat_elemental_supremacy.desc;"Your primary attack deals +25% damage to enemies suffering a damage-over-time effect (Bleed, Burn, Poison)";普攻对带有流血、燃烧或中毒的敌人伤害 +25%;
 Content;card.stat_endless_hunger.title;Endless Hunger;无尽饥渴;
-Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);每击杀5名敌人，本局伤害 +1%（最高 +100%）;
+Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);本局每击杀5名敌人，伤害 +1%（最高 +100%）;
 Content;card.stat_final_judgment.title;Final Judgment;最终审判;
 Content;card.stat_final_judgment.desc;Your Ultimate deals +30% damage to bosses and mini bosses;大招对Boss和小Boss的伤害 +30%;
 Content;card.stat_final_stand.title;Final Stand;背水一战;
 Content;card.stat_final_stand.desc;While below 30% HP: +20% damage reduction and +20% damage;生命低于30%时，减伤 +20%，伤害 +20%;
 Content;card.stat_golden_momentum.title;Golden Momentum;黄金势头;
-Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";拾取掉落物后移速 +20%，持续2秒。每拾取50次，金色脉冲会标记附近最多10名敌人，被标记的敌人必定掉落金币;
+Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";拾取经验或金币后移速 +20%，持续2秒。每拾取50次，金色脉冲会标记附近最多10名敌人，被标记的敌人必定掉落金币;
 Content;card.stat_greedbound_soul.title;Greedbound Soul;贪婪之魂;
 Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;每击杀25名敌人，获得额外的永久金币;
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;商人的低语;
 Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";本局商人多出现1次，且每个商人的首次重掷免费;
 Content;card.stat_moving_fortress.title;Moving Fortress;移动堡垒;
-Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;持续移动1.5秒后，只要不停下，受到的伤害就降低15%;
+Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;持续移动1.5秒后，只要不停下，减伤 +15%;
 Content;card.stat_overkill.title;Overkill;伤害溢出;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";直接攻击击杀敌人时，溢出伤害的50%会打到最近的敌人身上;
 Content;card.stat_predators_focus.title;Predator's Focus;掠食者专注;
-Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;普攻每次连续命中同一敌人，对其伤害 +5%（最高 +50%）。切换目标后重置;
+Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;普攻每次连续命中同一敌人，对其伤害 +5%（最高 +50%）。命中其他敌人后重置;
 Content;card.stat_relentless_casting.title;Relentless Casting;连绵施法;
-Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);普攻每次命中使生存技能的冷却缩短0.25秒（每秒最多1.5秒）;
+Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);普攻每次命中使生存技能的剩余冷却减少0.25秒（每秒最多1.5秒）;
 Content;card.stat_relentless_momentum.title;Relentless Momentum;势不可挡;
-Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";持续移动2秒后，下一次普攻伤害 +50%，范围 +30%;
+Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";持续移动2秒后，下一次普攻伤害 +50%，范围 +30%。想再次充能，需要停下后重新移动;
 Content;card.stat_ricochet_fate.title;Ricochet Fate;弹射命运;
 Content;card.stat_ricochet_fate.desc;"Your projectiles bounce once to another nearby enemy, dealing 60% damage";你的投射物会向附近另一名敌人弹射一次，造成60%伤害;
 Content;card.stat_scars_of_battle.title;Scars of Battle;战斗伤痕;
-Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";每次被敌人击中，减伤 +3%，持续4秒，最多叠加5层;
+Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";每次被敌人击中，减伤 +3%，最多叠加5层。持续4秒，再次被击中会刷新时间;
 Content;card.stat_shield_battery.title;Shield Battery;护盾电池;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";护盾破裂时，获得20%大招能量;
 Content;card.stat_spirit_link.title;Spirit Link;灵魂链接;
-Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";使用生存技能获得10%大招能量，并召唤闪电劈向附近最多8名敌人（优先Boss），使其短暂眩晕;
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";使用生存技能获得10%大招能量，并召唤闪电劈向附近最多8名敌人（优先Boss）。闪电不造成伤害，但会眩晕0.3秒;
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;幸存者遗产;
-Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;每击杀一个Boss或小Boss，大招能量获取 +5%（最高 +50%）。击杀Boss立即充能25%;
+Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;本局每击杀一个Boss或小Boss，大招能量获取 +5%（最高 +50%）。击杀Boss还会立即获得25%大招能量;
 Content;card.stat_titans_tribute.title;Titan's Tribute;泰坦贡品;
-Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);每击杀25名敌人，生命上限 +1%，体型 +1%（最高 +50%）;
+Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);本局每击杀25名敌人，生命上限 +1%，体型 +1%（最高 +50%）;
 Content;card.stat_treasure_sense.title;Treasure Sense;寻宝直觉;
 Content;card.stat_treasure_sense.desc;"1 more chest appears this run, and your first reroll at each chest is free";本局多出现1个宝箱，且每个宝箱的首次重掷免费;
 Content;card.stat_trophy_hunter.title;Trophy Hunter;战利品猎人;
-Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;每击杀一个Boss或小Boss，对Boss的伤害 +5%（最高 +100%）。每个登场的Boss会被标记10秒，期间受到的所有伤害 +25%;
+Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;本局每击杀一个Boss或小Boss，对Boss的伤害 +5%（最高 +100%）。每个登场的Boss会被标记10秒，期间受到的所有伤害 +25%;
 Content;card.stat_unbroken.title;Unbroken;坚不可摧;
 Content;card.stat_unbroken.desc;Kill 15 enemies in a row without taking damage to gain a shield of 20% max HP for 8s;连续击杀15名敌人且期间未受伤，获得生命上限20%的护盾，持续8秒;
 Content;card.stat_warriors_feast.title;Warrior's Feast;战士盛宴;
@@ -555,21 +555,21 @@ Content;card.stat_warriors_feast.desc;Killing a boss heals 25% of your max HP an
 Content;card.barbarian_primary_area.title;Wide Crack;广域裂痕;
 Content;card.barbarian_primary_area.desc;+{0} Ground Crack Area;地裂范围 +{0};
 Content;card.barbarian_primary_cooldown.title;Relentless Swings;连环挥砍;
-Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;挥砍冷却 -{0};
+Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;普攻冷却 -{0};
 Content;card.barbarian_shift_anim_speed.title;Swift Fury;迅捷狂怒;
-Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;狂怒的速度和持续时间 +{0};
+Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;狂怒持续时间 +{0};
 Content;card.barbarian_shift_cooldown.title;Second Wind;重整旗鼓;
 Content;card.barbarian_shift_cooldown.desc;-{0} Fury Cooldown;狂怒冷却 -{0};
 Content;card.barbarian_ultimate_anim_speed.title;Swift Thunder;迅雷;
 Content;card.barbarian_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.barbarian_ultimate_area.title;Giant Blades;巨型剑刃;
-Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;雷霆之剑大小 +{0};
+Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;大招投射物大小 +{0};
 Content;card.barbarian_ultimate_cooldown.title;Pent-up Rage;积怒;
 Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;雷霆风暴;
-Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;雷霆之剑 +{0};
+Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;大招投射物 +{0};
 Content;card.any_magnet.title;Magnetic Pull;磁力牵引;
-Content;card.any_magnet.desc;+{0} Magnet Range;经验磁铁范围 +{0};
+Content;card.any_magnet.desc;+{0} Magnet Range;磁铁范围 +{0};
 Content;card.any_move_speed.title;Long Strides;大步流星;
 Content;card.any_move_speed.desc;+{0} Movement Speed;移速 +{0};
 Content;card.general_damage.title;Brute Force;蛮力;
@@ -579,15 +579,15 @@ Content;card.general_max_health.desc;+{0} Max HP;生命上限 +{0};
 Content;card.mage_pet_attack_speed.title;Phoenix Fury;凤凰之怒;
 Content;card.mage_pet_attack_speed.desc;+{0} Phoenix Attack Speed;凤凰攻速 +{0};
 Content;card.mage_pet_cooldown.title;Phoenix Haste;疾羽;
-Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;凤凰攻击冷却 -{0};
+Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;凤凰攻击间隔 -{0};
 Content;card.mage_pet_size.title;Greater Phoenix;巨型凤凰;
-Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;凤凰体型 +{0};
+Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;凤凰体型和攻击范围 +{0};
 Content;card.mage_primary_area.title;Wildfire;野火;
 Content;card.mage_primary_area.desc;+{0} Flame Size;火焰大小 +{0};
 Content;card.mage_primary_cooldown.title;Rekindle;重燃;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;火焰冷却 -{0};
 Content;card.mage_primary_duration.title;Lasting Flames;不灭之焰;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;喷火次数 +{0}。10级：按住即可无限喷火;
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;喷火次数 +{0}（每次0.75秒）。10级：攻击时火焰不会熄灭;
 Content;card.mage_shift_anim_speed.title;Swift Blink;迅捷闪现;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;传送速度 +{0};
 Content;card.mage_shift_cooldown.title;Blink Mastery;闪现精通;
@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;火球爆炸�
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;奥术耐心;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.ranger_pet_attack_speed.title;Bear Fury;熊之狂怒;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;熊的攻速 +{0};
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;熊和狼的攻速 +{0};
 Content;card.ranger_pet_cooldown.title;Pack Instinct;兽群本能;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;熊的攻击冷却 -{0};
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;熊和狼的攻击间隔 -{0};
 Content;card.ranger_pet_size.title;Dire Bear;恐怖巨熊;
-Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;熊的体型 +{0};
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;熊和狼的体型和攻击范围 +{0};
 Content;card.ranger_primary_area.title;Heavy Arrows;重箭;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;箭矢大小 +{0};
 Content;card.ranger_primary_cooldown.title;Quick Draw;快速拉弓;
@@ -612,20 +612,20 @@ Content;card.ranger_primary_projectiles.title;Multishot;多重射击;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;箭矢 +{0};
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;猎人疾行;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
-Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;迅捷飞刀;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;猎手疾行;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;大招动画速度 +{0};
 Content;card.ranger_ultimate_area.title;Broad Blades;宽刃飞刀;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;飞刀大小 +{0};
 Content;card.ranger_ultimate_cooldown.title;Hunter's Patience;猎人耐心;
 Content;card.ranger_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;spec.barbarian_bloodlust.name;Awakened Blades;觉醒之剑;
-Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;你将剑掷向敌人：剑从不落空，在敌人之间弹射，最后一击后消失。漂浮在你身边的剑算作宠物。;
+Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;你掷出手中的剑：从不落空，还能在敌人之间弹射。开局拥有一把会自动战斗的漂浮之剑，算作宠物。;
 Content;spec.barbarian_earthquake.name;Earthquake;地震;
-Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";挥砍会劈裂大地：裂缝中的敌人被减速，被砍中的敌人会眩晕。受到的伤害 -30%，生命上限 +50%。;
+Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";挥砍会劈裂大地：减速裂缝中的敌人，并震晕被砍中的敌人。减伤 +30%，生命上限 +50%。;
 Content;spec.mage_immolation.name;Immolation;烈焰焚身;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下环绕你的余烬。;
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";你的火焰能造成高额燃烧伤害。传送会引爆周围敌人身上的燃烧效果，处于燃烧状态的敌人死亡时会留下余烬，环绕你5秒并点燃其他敌人。;
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;凤凰契约;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";凤凰就是你的伤害来源。传送让它们在爆炸中涅槃，大招召来一群凤凰。;
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";开局拥有一只造成你250%伤害的凤凰。传送让凤凰在爆炸中涅槃，大招召来一群凤凰。;
 Content;spec.ranger_beastmaster.name;Beastmaster;兽王;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";你的箭会标记猎物，你的熊会追杀它。吹口哨让熊嘲讽敌人，或者召来狼群。;
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;猩红之箭;
@@ -635,19 +635,19 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;冷却;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;每级使普攻和生存技能的冷却缩短20%（最高60%）。;
 Content;shop.perm_curse.title;Curse;诅咒;
-Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";每级：怪物数量、经验、金币、你的生命上限和移速 +20%。怪物的生命、速度和伤害 +10%。;
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";每级：地图上的怪物数量 +20%，怪物的生命、速度和伤害 +10%。作为回报，你的经验、金币、生命上限和移速 +20%。;
 Content;shop.perm_damage.title;Damage;伤害;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;每级使你造成的所有伤害提高20%（最高 +100%）。;
 Content;shop.perm_flame_area.title;Flame Area;火焰范围;
-Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;每级使普攻火焰的范围增加10%（最高 +30%）。;
+Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;每级使普攻火焰的范围增加10%（最高 +50%）。;
 Content;shop.perm_greed.title;Greed;贪婪;
 Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;每级使获得的金币增加10%（最高 +50%）。;
 Content;shop.perm_growth.title;Growth;成长;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;每级使获得的经验增加5%（最高 +25%）。;
 Content;shop.perm_luck.title;Luck;幸运;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";每级：Boss掉落属性道具的概率 +10%（从10%到50%），重掷骰子更多，每局额外出现1个宝箱和1个商人的概率 +10%。;
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";每级：Boss掉落额外选卡机会的概率 +10%（初始10%），重掷骰子的掉落频率 +25%，每局额外出现1个宝箱和1个商人的概率 +10%。;
 Content;shop.perm_magnet.title;Magnet;磁铁;
-Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";每级使掉落物的吸取范围增加20%（最高 +60%）。;
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";每级使经验、金币和其他掉落物飞向你的距离增加20%（最高 +60%）。;
 Content;shop.perm_max_health.title;Max HP;生命上限;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;每级使生命上限提高20%（最高 +100%）。;
 Content;shop.perm_move_speed.title;Move Speed;移速;
@@ -657,21 +657,21 @@ Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per lev
 Content;shop.perm_regeneration.title;Regeneration;再生;
 Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);每秒回复生命上限的0.5% / 0.8% / 1.2%（随等级提升）;
 Content;shop.perm_reroll.title;Reroll;重掷;
-Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;每级使每局开始时的重掷次数 +1（最多6次）。;
+Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;每级使每局开始时的卡牌重掷次数 +1（总共最多6次）。;
 Content;shop.perm_revival.title;Revival;复活;
 Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back with 50% HP and 2s of invulnerability.";每局一次，受到致命一击时以50%生命复活，并获得2秒无敌。;
 Content;shop.perm_size.title;Barbarian Might;野蛮之力;
-Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";觉醒之剑：每级使掷出的剑多命中1名敌人（最多 +3）。地震：每级使英雄体型增大5%（最高 +15%），随体型变化的攻击也会增大。;
+Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";觉醒之剑：每级使掷出的剑多命中1名敌人（最多 +5）。地震：每级使英雄体型增大5%（最高 +25%），随体型变化的攻击也会增大。;
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;大招充能;
-Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;每级使获得的大招能量增加10%（最高 +30%）。;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;每级使击杀获得的大招能量增加10%（最高 +30%）。;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;大招消耗;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;每级使大招所需能量减少5%（最高15%）。;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";从暗影中出击，使用会飞回的刀刃和短距离传送。大招：隐身，但Boss和小Boss仍能看到你。;
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";被动：生命越低，伤害越高，最高3倍。用剑劈裂大地，减速并震晕怪群，或者掷出在敌人之间弹射的剑。;
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";被动：生命越低，伤害越高，生命降至20%时达到3倍。用剑劈裂大地，减速并震晕怪群，或者掷出在敌人之间弹射的剑。;
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";发射血箭，汲取敌人的生命来治疗自己，并砸出不断扩大的血环。「血祭」消耗自身生命发动攻击，「召唤师」指挥血元素作战。;
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";用火蛇抽打敌人，留下印记并将其引爆，或者指挥圣球猎杀怪群，召唤能为你回复生命的圣所。;
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";用毒藤战斗，变身猫头鹰回复生命并投下会追击敌人的真菌，或者化身巨熊碾碎怪群。;
-Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";被动：所有怪物的掉落物翻倍。使用步枪发射高速穿透子弹（神射手），或用霰弹枪呈扇形发射燃烧弹丸（地狱火），大招倾泻弹幕。;
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";使用步枪发射高速穿透子弹（神射手），或用霰弹枪呈扇形发射燃烧弹丸（地狱火），大招倾泻弹幕。;
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";喷出跟随瞄准方向的锥形火焰，用传送逃离怪群。让燃烧蔓延再引爆，或者与在爆炸中涅槃的凤凰并肩作战。;
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";投掷会爆炸的战锤。用护盾充能和环绕之剑保护自己，或者掷出弹射的盾牌，从天上砸下巨锤。;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";用弓从远处狩猎。让敌人流血再引爆鲜血，或者标记猎物，交给熊和狼群。;
@@ -680,11 +680,11 @@ Content;card.barbarian_size.title;Giant's Build;巨人体格;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";体型 +{0}（身体、挥砍和地裂）;
 Content;card.item_searing_bite.title;Searing Bite;灼热撕咬;
 Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"宠物的攻击附加3秒持续伤害（凤凰：燃烧；熊和血元素：流血），每秒造成该次攻击伤害的{0}
++{1} max HP";"宠物的攻击附加3秒持续伤害（凤凰：燃烧；其他宠物：流血），每秒造成该次攻击伤害的{0}
 生命上限 +{1}";
 Content;card.item_vital_bond.title;Vital Bond;生命羁绊;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"宠物命中敌人后，3秒内每秒回复生命上限的{0}
++{1} max HP";"宠物命中敌人后，3秒内每秒回复生命上限的{0}（不可叠加）
 生命上限 +{1}";
 Content;card.stat_pack.title;Pack;兽群;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);立即获得1只额外宠物，之后每4分钟再获得1只（最多 +4只）;
@@ -700,9 +700,9 @@ Content;card.badlands_barbarian_shift.title;Badlands Fury;Badlands狂怒;
 Content;card.badlands_barbarian_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+30% Size";"狂怒伤害 +50%
++30% Size";"狂怒期间伤害 +50%
 狂怒冷却 -40%
-狂怒的速度和持续时间 +30%
+狂怒持续时间 +30%
 体型 +30%";
 Content;card.badlands_barbarian_ultimate.title;Badlands Thunder;Badlands雷霆;
 Content;card.badlands_barbarian_ultimate.desc;"+50% Ultimate damage
@@ -721,7 +721,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"火焰伤害 +50%
 火焰冷却 -40%
 火焰大小 +30%
-喷火次数 +1";
+喷火次数 +1（0.75秒）";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Badlands传送;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"传送冷却 -40%
@@ -750,7 +750,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 飞刀大小 +30%";
 Content;card.item_meteor_call.title;Meteor Call;流星召唤;
 Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
-+{1} max HP";"每8秒，{0}颗流星砸向最近的敌人，造成你100%的伤害并使其眩晕1秒
++{1} max HP";"每8秒，{0}颗流星砸向最近的敌人，每颗造成你普攻伤害的100%并使其眩晕1秒
 生命上限 +{1}";
 Content;spec.druid_verdant_grace.name;Verdant Grace;翠绿恩泽;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";以人形战斗，使用毒藤和剧毒飞叶；变身猫头鹰时，会投下追踪敌人的真菌。卡牌侧重中毒和治疗。;
@@ -779,7 +779,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;藤蔓大小 +{0};
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;疯长;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;藤蔓 +{0};
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;长途飞行;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);猫头鹰持续时间 +{0};
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);猫头鹰持续时间 +{0}（治疗更久）;
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;不息之翼;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;猫头鹰冷却 -{0};
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;疾风飞叶;
@@ -791,23 +791,23 @@ Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
 +30% Bear size";"利爪伤害 +50%
 利爪冷却 -40%
-体型 +30%";
+熊的体型 +30%";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Badlands咆哮;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
 +30% Roar pull radius and damage reduction duration
 +30% Bear size";"咆哮冷却 -40%
-咆哮持续时间 +30%
-体型 +30%";
+咆哮的拉拽范围和减伤持续时间 +30%
+熊的体型 +30%";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Badlands践踏;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
 +30% Bear size";"头槌伤害 +50%
 头槌能量消耗 -40%
-体型 +30%";
+熊的体型 +30%";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;狂乱;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;利爪冷却 -{0};
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;无尽咆哮;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;咆哮持续时间和拉拽范围 +{0};
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;咆哮的拉拽范围和减伤持续时间 +{0};
 Content;card.druid_feral_shift_cooldown.title;Short Temper;暴脾气;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;咆哮冷却 -{0};
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;冲锋之熊;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;野性耐心;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;头槌能量消耗 -{0};
 Content;card.druid_feral_size.title;Great Bear;巨熊;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";熊的体型 +{0}（身体和利爪）;
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";熊的体型 +{0}（身体、利爪和地裂）;
 Content;shop.perm_druid_nature.title;Wild Growth;野性生长;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;翠绿恩泽：每级藤蔓 +1（最多 +5）。原始狂怒：每级熊的体型 +5%（最高 +25%）。;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;余震;
@@ -830,14 +830,14 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 生命上限 +{1}";
 Content;card.item_clone.title;Clone;分身;
 Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
-+{1} max HP";"每{0}秒出现一个你的烟雾分身，持续8秒（每级 +2秒），拥有你的攻击、卡牌和大招
++{1} max HP";"每{0}秒出现一个烟雾分身与你并肩作战，持续8秒（每级 +2秒）。分身使用你的普攻和卡牌，并积攒自己的大招
 生命上限 +{1}";
 Content;card.item_flame_trail.title;Flame Trail;烈焰足迹;
 Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
-+{1} max HP";"行走时在地上留下火焰，每秒对敌人造成你伤害的{0}。火焰的大小和持续时间随等级提升
++{1} max HP";"行走时在地上留下火焰，踩到的敌人会燃烧3秒，每秒受到你普攻伤害的{0}。火焰的大小和持续时间随等级提升
 生命上限 +{1}";
 Content;card.stat_brute_mass.title;Brute Mass;蛮横之躯;
-Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);生命上限每比初始值高5%，伤害 +1%（最高 +100%）;
+Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);生命上限每比英雄的基础生命高5%，伤害 +1%（最高 +100%）;
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;觉醒武器;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);觉醒武器 +{0}：又一把剑漂浮在你身边，自动战斗（60%伤害）;
 Content;card.item_lodestone.title;Lodestone;磁石;
@@ -854,10 +854,10 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 生命上限 +{1}";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;碎裂大招;
 Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
-+{1} max HP";"大招命中时迸出3枚碎片，每枚造成原伤害的{0}
++{1} max HP";"大招的投射物命中时迸出3枚碎片，每枚造成原伤害的{0}
 生命上限 +{1}";
 Content;spec.rogue_bloodletter.name;Blade Dancer;刃舞者;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;会飞回的回旋镖和追踪敌人的手里剑。投射物卡牌对两者都有效。;
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;会飞回的回旋镖和追踪敌人的手里剑。投射物卡牌对两者都有效。击杀获得4倍大招能量。;
 Content;spec.rogue_bombardier.name;Bombardier;爆破手;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";一切都会爆炸：数量越来越多的扇形炸弹、会碎裂的巨型炸弹，以及沿途丢炸弹的翻滚。;
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Badlands回旋镖;
@@ -869,7 +869,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Badlands翻滚;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"翻滚冷却 -40%
-翻滚速度 +30%";
+翻滚速度和距离 +30%";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Badlands手里剑;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
 -40% Shuriken energy cost
@@ -887,7 +887,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Badlands滚雷;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"翻滚冷却 -40%
-翻滚速度 +30%";
+翻滚速度和距离 +30%";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Badlands巨型炸弹;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% Giant Bomb energy cost
@@ -895,7 +895,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 巨型炸弹能量消耗 -40%
 巨型炸弹爆炸范围 +30%";
 Content;card.rogue_bomb_area.title;Big Blast;大爆炸;
-Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;炸弹爆炸范围 +{0};
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;普攻炸弹爆炸范围 +{0};
 Content;card.rogue_bomb_cooldown.title;Quick Hands;手脚麻利;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;炸弹冷却 -{0};
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;炸弹背包;
@@ -903,7 +903,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;炸弹 +{0};
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;快速投掷;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;巨型炸弹投掷速度 +{0};
 Content;card.rogue_bomb_ult_area.title;Big Boom;轰隆巨响;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);巨型炸弹爆炸范围 +{0};
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);巨型炸弹爆炸范围 +{0}（小炸弹同样生效）;
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;短引线;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;大招能量消耗 -{0};
 Content;card.rogue_pulse_area.title;Extra Boomerang;额外回旋镖;
@@ -917,57 +917,57 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;大招能�
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;锋利手里剑;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;手里剑伤害 +{0};
 Content;card.rogue_shift_anim_speed.title;Swift Roll;迅捷翻滚;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;翻滚速度 +{0};
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;翻滚速度和距离 +{0};
 Content;card.rogue_shift_cooldown.title;Nimble;身手敏捷;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;翻滚冷却 -{0};
 Content;shop.perm_rogue_explosives.title;Explosives;爆破物;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;爆破手：每级炸弹 +1（最多 +5）。刃舞者：每级回旋镖 +1（最多 +5）。;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;掷剑;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";掷出一把旋转的追踪剑：对敌人造成100%伤害，并在敌人之间弹射，最后消失。初始可命中1名敌人。;
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";掷出一把旋转的追踪剑，对1名敌人造成100%伤害。每获得1次弹射，就多命中1名敌人，同样造成100%伤害。;
 Content;skill.barbarian_bloodlust.1.name;Fury;狂怒;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";数秒内你的伤害和移速提高，掷出的剑飞行速度翻倍，漂浮的剑攻速提高50%，剑每次攻击都会按命中的敌人数量治疗你。;
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";数秒内你的伤害和移速提高，掷出的剑飞行速度翻倍，漂浮的剑攻速提高50%，每把掷出的剑每命中一名敌人回复3%生命上限（最多计算3名）。;
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;剑刃风暴;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";你的分身扇形掷出追踪剑，每把在3名敌人之间弹射；漂浮的剑也一齐飞出，再回到你身边。;
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;裂地斩;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";挥剑劈裂前方的大地。被砍中的敌人会眩晕，站在裂缝上的敌人会被减速并受到伤害。;
 Content;skill.barbarian_earthquake.1.name;Fury;狂怒;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";数秒内你的伤害和移速提高，剑每次攻击都会按命中的敌人数量治疗你。;
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";数秒内你的伤害提高50%，移速提高50%，每次挥剑每命中一名敌人回复3%生命上限（最多计算3名）。;
 Content;skill.barbarian_earthquake.2.name;Leap;跃击;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";跃起后猛砸地面，向四面八方射出剑刃，击退敌人。;
 Content;skill.druid_primal_fury.0.name;Claws;利爪;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";熊形态下，用利爪狠狠撕裂前方的敌人。;
 Content;skill.druid_primal_fury.1.name;Roar;咆哮;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";发出咆哮，把附近的敌人拉到身边并使其眩晕，每震晕一名敌人回复3%生命上限（最多计算5名）。数秒内你受到的伤害降低。;
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";发出咆哮，把附近的敌人拉到身边并使其眩晕，每震晕一名敌人回复3%生命上限（最多计算5名）。5秒内你受到的伤害降低50%。;
 Content;skill.druid_primal_fury.2.name;Headbutt;头槌;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";朝瞄准方向冲锋，期间免疫伤害。停下时将大范围内的敌人拉到身边并使其眩晕，地面留下持续造成伤害的震荡。;
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";朝瞄准方向冲锋，期间免疫伤害。停下时将大范围内的敌人拉到身边并使其眩晕，并在地面留下造成伤害的裂缝。;
 Content;skill.druid_verdant_grace.0.name;Vines;藤蔓;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";藤蔓从你周围破土而出，对碰到的敌人造成少量伤害，并施加高伤害的中毒效果。;
 Content;skill.druid_verdant_grace.1.name;Owl;猫头鹰;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";变身猫头鹰：移速提高30%，飞行期间回复10%生命上限。藤蔓会继续攻击，猫头鹰会投下追击敌人并使其中毒的真菌。再按一次变回原形。;
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";变身猫头鹰，持续5秒：移速提高30%，每秒回复2%生命上限。藤蔓会继续攻击，猫头鹰会投下追击敌人并使其中毒的真菌。再按一次可提前变回原形。;
 Content;skill.druid_verdant_grace.2.name;Leaves;飞叶;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;飞叶风暴席卷屏幕上的敌人，使其受到高额中毒伤害。;
 Content;skill.mage_immolation.0.name;Flamethrower;火焰喷射;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;喷出跟随瞄准方向的锥形火焰。火势猛烈：敌人会燃烧4秒。;
 Content;skill.mage_immolation.1.name;Combustion;爆燃;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";朝瞄准方向传送。传送后，周围敌人身上的燃烧效果同时引爆，火焰继续蔓延。;
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";朝瞄准方向传送。传送后，周围每个燃烧的敌人都会爆炸，受到剩余燃烧伤害的150%，火焰还会蔓延到旁边的敌人。;
 Content;skill.mage_immolation.2.name;Fireball;火球;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;投出火球，命中时爆炸，并留下一道火焰，灼烧踩上去的敌人。;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;火焰喷射;
-Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";喷出跟随瞄准方向的锥形火焰。凤凰才是你真正的伤害来源。;
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";喷出跟随瞄准方向的锥形火焰，造成一半伤害。提升普攻伤害的卡牌也会强化你的凤凰。;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;涅槃;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";朝瞄准方向传送。凤凰随你一同消失，再在你身边涅槃，每只都会引发爆炸。;
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";朝瞄准方向传送。常驻的凤凰随你一同消失，再在你身边涅槃，每只都会引发爆炸。;
 Content;skill.mage_phoenix_pact.2.name;Flock;凤凰群;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身召来一群凤凰，与你并肩作战数秒。;
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身召来2只临时凤凰，它们登场时爆炸，并与你并肩作战10秒。;
 Content;skill.ranger_beastmaster.0.name;Arrow;箭矢;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;朝瞄准方向射箭。箭会标记猎物：你的熊会追杀它，并对它造成更高伤害。;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;朝瞄准方向射箭。箭会标记一名敌人，持续5秒：你的熊和狼会追杀它，并对它多造成50%伤害。;
 Content;skill.ranger_beastmaster.1.name;Roar;咆哮;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";吹口哨：你的熊嘲讽附近敌人数秒。如果没有熊，就召来一只。;
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";吹口哨：4秒内，熊附近的普通敌人会转而攻击熊。如果没有熊，就召来一只。;
 Content;skill.ranger_beastmaster.2.name;Pack;兽群;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;分身吹响口哨，召来狼群，与你并肩作战数秒。;
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;分身吹响口哨，召来3只狼，与你并肩作战10秒。;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;猩红之箭;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;射出猩红之箭，穿透2名敌人。流血最多叠加5层。;
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;射出猩红之箭，穿透2名敌人并使其流血4秒。流血最多叠加5层。;
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;放血;
-Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";同时引爆屏幕上所有敌人的流血。每个流血的敌人都会掉落一颗治疗你的血珠。;
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";引爆屏幕上所有敌人的流血，一次性造成剩余的全部伤害。每个流血的敌人都会掉落一颗飞向你的血珠，回复1%生命上限（最多20颗）。;
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;飞刀旋舞;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;旋转着向四面八方掷出飞刀，使敌人流血。飞刀会留在地上，伤害踩到的敌人。;
 Content;skill.rogue_bloodletter.0.name;Boomerang;回旋镖;
@@ -975,39 +975,39 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;翻滚;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";朝瞄准方向翻滚，免疫伤害并穿过敌人。停下时掷出回旋镖。;
 Content;skill.rogue_bloodletter.2.name;Shurikens;手里剑;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";分身洒出一阵追踪敌人的手里剑，每枚命中3名敌人后飞回。;
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";分身掷出8枚追踪敌人的手里剑，每枚命中3名不同的敌人后飞回。;
 Content;skill.rogue_bombardier.0.name;Bombs;炸弹;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";朝瞄准方向扇形投出炸弹，每颗都会造成范围爆炸。投射物卡牌对炸弹有效。;
 Content;skill.rogue_bombardier.1.name;Roll;翻滚;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";朝瞄准方向翻滚，免疫伤害并穿过敌人，沿途向两侧丢下小炸弹，停下时再留下一颗更大的。;
 Content;skill.rogue_bombardier.2.name;Giant Bomb;巨型炸弹;
-Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";朝瞄准方向投出一颗巨型炸弹，造成大范围爆炸，并碎裂成6颗小炸弹散落四周。;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";朝瞄准方向投出一颗巨型炸弹，造成大范围爆炸，并碎裂成6颗小炸弹散落四周，每颗造成其25%的伤害。;
 Content;spec.cleric_benediction.name;Benediction;赐福;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";圣球环绕着你并猎杀敌人，大招召唤巨大的圣所。你会持续缓慢回复生命。;
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";圣球环绕着你并猎杀敌人，大招召唤巨大的圣所。你还会每秒回复1%生命上限。;
 Content;skill.cleric_benediction.0.name;Divine Orbs;圣球;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";圣球环绕着你，伤害碰到的敌人。你攻击时，每颗圣球会追击一名敌人，再弹射到附近另外2名（100% / 75% / 50%伤害），然后飞回。;
 Content;skill.cleric_benediction.1.name;Prayer;祈祷;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;祈祷时分4次共回复生命上限的10%。可以边走边施放。;
 Content;skill.cleric_benediction.2.name;Sanctuary;圣所;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;分身祈祷并召唤巨大的圣所，对屏幕上的所有敌人造成伤害并为你回复生命。;
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;分身祈祷并召唤巨大的圣所，对屏幕上的所有敌人造成伤害，并回复10%生命上限。;
 Content;spec.cleric_penance.name;Penance;苦修;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;你的法杖甩出火蛇，在敌人之间跳跃并留下印记。祈祷和大招会引爆印记。;
 Content;skill.cleric_penance.0.name;Fire Whip;火蛇之鞭;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";火蛇从法杖中窜出，接连抽打一个又一个敌人，灼烧并标记他们。第一个受到全额伤害，其余受到一半伤害。;
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";火蛇从法杖中窜出，抽打最多4名敌人，使其燃烧3秒，并留下印记，印记在引爆前不会消失。第一个受到全额伤害，其余受到一半伤害。;
 Content;skill.cleric_penance.1.name;Judgment Prayer;审判祷言;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;进行祈祷，引爆屏幕上的所有印记：敌人被麻痹，并在1秒内持续受到伤害。每次引爆都会为你回复少量生命。;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;进行祈祷，引爆屏幕上的所有印记：敌人被麻痹，并在1秒内持续受到伤害。每次引爆回复0.5%生命上限（每次使用最多10%）。;
 Content;skill.cleric_penance.2.name;Judgment;审判;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;分身标记屏幕上的所有敌人并引爆印记：敌人被麻痹并持续受到伤害。每次引爆都会为你回复少量生命。;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;分身标记屏幕上的所有敌人并引爆印记：敌人被麻痹，并在4秒内持续受到伤害。每次引爆回复0.5%生命上限（每次使用最多10%）。;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Badlands祝福;
 Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
-+2 Orbs";"圣球伤害 +50%
++2 Orbs";"圣球伤害 +50%（环绕和攻击时）
 攻击冷却 -40%
 圣球 +2";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Badlands虔诚;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (heals sooner)";"祈祷冷却 -40%
-祈祷速度 +30%";
+祈祷速度 +30%（更快回复生命）";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Badlands圣所;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 -40% Ultimate energy cost";"圣所伤害 +80%
@@ -1021,13 +1021,13 @@ Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Badlands祷言;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (marks explode sooner)";"祈祷冷却 -40%
-祈祷速度 +30%";
+祈祷速度 +30%（印记更快引爆）";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Badlands裁决;
 Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Ultimate duration";"审判伤害 +50%
++30% Ultimate duration";"大招伤害 +50%
 大招能量消耗 -40%
-审判持续时间 +30%";
+大招持续时间 +30%";
 Content;card.cleric_cooldown.title;Swift Faith;迅捷信仰;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;攻击冷却 -{0};
 Content;card.cleric_fire_duration.title;Lasting Embers;长燃余烬;
@@ -1037,7 +1037,7 @@ Content;card.cleric_prayer_area.desc;+{0} Orbit Size;环绕范围 +{0};
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;愤怒祷言;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;大招伤害 +{0};
 Content;card.cleric_prayer_duration.title;Long Judgment;漫长审判;
-Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);审判持续时间 +{0};
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);大招持续时间 +{0}（麻痹和伤害）;
 Content;card.cleric_projectile_speed.title;Swift Light;迅捷之光;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;火蛇/圣球速度 +{0};
 Content;card.cleric_projectiles.title;Holy Volley;神圣齐射;
@@ -1045,9 +1045,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;火蛇/圣球 +{0};
 Content;card.cleric_range.title;Far Sight;远见;
 Content;card.cleric_range.desc;+{0} Attack Range;攻击距离 +{0};
 Content;card.cleric_regen.title;Blessed Aura;祝福光环;
-Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;每秒回复生命上限的{0};
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;每秒额外回复生命上限的{0};
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;快速祈祷;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);祈祷速度 +{0};
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);祈祷速度 +{0}（更快回复生命）;
 Content;card.cleric_shift_cooldown.title;Devout;虔诚之心;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;祈祷冷却 -{0};
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;耐心祷言;
@@ -1057,21 +1057,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;大招能量
 Content;shop.perm_cleric_faith.title;Faith;信仰;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;每级火蛇 +1（赐福：圣球 +1），最多 +5。;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;神圣庇护;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;盾击和大招提供护盾充能。每层充能增加相当于你当前生命1/4的护盾值，护盾可吸收伤害。;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;盾击和大招提供护盾充能。每层充能增加相当于你当前生命25%的护盾值，护盾吸收伤害直到破碎（上限为你的生命上限）。;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;飞锤;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;近距离投出战锤，命中时爆炸。;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;盾击;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";用盾牌猛击四周：击退敌人并使其眩晕，同时投出战锤。盾击期间免疫伤害。提供1层护盾充能。;
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";用盾牌猛击四周：击退敌人并使其眩晕，同时投出与普攻相同的战锤。盾击期间免疫伤害。提供1层护盾充能。;
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;环绕之剑;
-Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";召唤环绕你的剑，命中碰到的每个敌人。提供2层护盾充能。;
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";召唤2把环绕你的剑，持续8秒，命中碰到的每个敌人。提供2层护盾充能。;
 Content;spec.paladin_judgment.name;Judgment;审判;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;你的战锤会击退并震晕敌人。生存技能掷出弹射的盾牌，大招从天上砸下巨锤。;
 Content;skill.paladin_judgment.0.name;Hammer Throw;飞锤;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";投出命中时爆炸的战锤。每次命中都会击退敌人并使其短暂眩晕，每名敌人最多2次。;
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";投出命中时爆炸的战锤，每次命中都会击退敌人。还会使其短暂眩晕，但每名敌人只有2次。;
 Content;skill.paladin_judgment.1.name;Avenger's Shield;复仇者之盾;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";掷出从不落空的追踪盾牌：命中一名敌人，使其眩晕，再弹射到下一名，最后飞回你手中。可命中3名敌人。;
 Content;skill.paladin_judgment.2.name;Sky Hammer;天降神锤;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";分身在你瞄准的位置从天上砸下巨锤。自动释放时，会砸向Boss或最密集的怪群。它把屏幕上的所有敌人拉向中心，再将其碾压并震晕。;
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";分身在你瞄准的位置从天上砸下巨锤（自动释放时砸向Boss或最密集的怪群）。它把屏幕上的所有普通敌人拉向中心，再碾压并震晕锤下的敌人。;
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Badlands战锤;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1117,9 +1117,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;环绕之
 Content;card.paladin_blade_speed.title;Whirling Steel;旋风钢刃;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;环绕之剑速度 +{0};
 Content;card.paladin_blades.title;Blade Choir;剑之合唱;
-Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);环绕之剑数量翻倍;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);环绕之剑数量翻倍（2 > 4 > 8）;
 Content;card.paladin_bubble_size.title;Greater Aegis;强效庇护;
-Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;每层充能的护盾量 +{0};
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;护盾充能强度 +{0};
 Content;card.paladin_cooldown.title;Quick Throw;快速投掷;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;飞锤冷却 -{0};
 Content;card.paladin_hammer_area.title;Heavy Impact;沉重冲击;
@@ -1137,13 +1137,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;大招能�
 Content;shop.perm_paladin_hammers.title;Hammers;战锤;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;每级战锤 +1（最多 +5）。;
 Content;spec.gunslinger_deadeye.name;Deadeye;神射手;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;你的子弹会穿透敌人，暴击更频繁。;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;你的子弹会穿透3名敌人，暴击率 +10%。;
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;穿透射击;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;发射能穿透敌人的高速子弹。;
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;蓄力射击;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;下一轮射击开始时额外打出一发巨型子弹，穿透直线上的一切，并把你向后推开。;
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;死亡之眼;
-Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";连续射击最近的敌人，弹无虚发，每一发都是暴击。;
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";连续射击最近的敌人，弹无虚发，每一发都是暴击，对Boss也有效。;
 Content;spec.gunslinger_hellfire.name;Hellfire;地狱火;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;近距离呈扇形发射燃烧弹丸，点燃地面。;
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;地狱火散射;
@@ -1185,7 +1185,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;蓄力射�
 Content;card.gunslinger_cooldown.title;Quick Draw;拔枪神速;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;普攻冷却 -{0};
 Content;card.gunslinger_patch_duration.title;Lingering Flames;余火;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);燃烧地面持续时间 +{0}秒;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);燃烧地面持续时间 +{0}秒（所有技能）;
 Content;card.gunslinger_pierce.title;Armor Piercer;穿甲弹;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;每发子弹多穿透{0}名敌人;
 Content;card.gunslinger_primary_damage.title;Hollow Points;空尖弹;
@@ -1213,21 +1213,21 @@ Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 1
 Content;shop.perm_gunslinger_bullets.title;Bullets;子弹;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";每级子弹 +1，最多 +5（地狱火：扇形弹幕数量 +1）。;
 Content;spec.assassin_executor.name;Executor;处决者;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";你的刀刃笔直贯穿敌人，追猎伤势最重的目标，处决虚弱者。;
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";你的刀刃笔直贯穿敌人，额外的刀刃追猎伤势最重的目标，虚弱的敌人会被处决。;
 Content;skill.assassin_executor.0.name;Executioner's Thrust;处决突刺;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";刀刃笔直贯穿敌人，额外的刀刃会追猎伤势最重的目标，虚弱的敌人会被处决。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";刀刃笔直贯穿敌人，并处决剩余生命低于15%的普通敌人。额外的刀刃追猎伤势最重的目标，造成一半伤害。忍者分身替你攻击，随后停留2秒，引诱并打击附近的敌人。;
 Content;skill.assassin_executor.1.name;Backstab;背刺;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;传送到瞄准的敌人身后发动攻击。击杀会重置冷却。;
 Content;skill.assassin_executor.2.name;Shadow Form;暗影形态;
-Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";隐身，攻击没有冷却，每次命中都是暴击。Boss和小Boss仍能看到你。;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";隐身，普攻没有冷却，并以大招的伤害计算。你的刀刃对普通敌人必定暴击，并处决生命低于30%的普通敌人。Boss和小Boss仍能看到你。;
 Content;spec.assassin_shadow.name;Shadow;暗影;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";你的刀刃会留下引诱怪群的影子，传送会留下一个会爆炸的影子。;
 Content;skill.assassin_shadow.0.name;Shadow Circle;影之圈;
-Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";向四周掷出刀刃，每把刀刃停下的位置都会出现一个引诱怪群的影子。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";向四周掷出刀刃，每把刀刃停下的位置都会出现一个影子，先引诱怪群，随后爆开。忍者分身代替你攻击，随后停留2秒，引诱并打击附近的敌人。;
 Content;skill.assassin_shadow.1.name;Exploding Shadow;爆裂影子;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;传送，并在原地留下一个会爆炸的影子。;
 Content;skill.assassin_shadow.2.name;Shadow Form;暗影形态;
-Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";隐身，攻击没有冷却。你的影子会打击附近的敌人。Boss和小Boss仍能看到你。;
+Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";隐身，普攻没有冷却，并以大招的伤害计算。你的影子会打击碰到它们的敌人。Boss和小Boss仍能看到你。;
 Content;card.assassin_backstab_damage.title;Twist the Knife;刀口绞动;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;背刺伤害 +{0};
 Content;card.assassin_blades.title;Extra Blade;额外刀刃;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;暴击率 +{0};
 Content;card.assassin_elite_damage.title;Giant Slayer;巨人杀手;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;对Boss和小Boss的伤害 +{0};
 Content;card.assassin_execute_threshold.title;Mercy Kill;仁慈一击;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);处决怪物的生命阈值 +{0};
+Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);处决的生命阈值 +{0}（初始15%）;
 Content;card.assassin_explosion_area.title;Wide Blast;广域爆裂;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;爆裂影子范围 +{0};
 Content;card.assassin_explosion_damage.title;Volatile Shade;躁动暗影;
@@ -1253,9 +1253,9 @@ Content;card.assassin_range.desc;+{0} Blade Range;刀刃射程 +{0};
 Content;card.assassin_shadow_count.title;Twin Shades;双生之影;
 Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;每把刀刃留下的影子 +{0};
 Content;card.assassin_shadow_duration.title;Lingering Shade;徘徊之影;
-Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;影子持续时间 +{0}秒;
+Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;刀刃留下的影子持续时间 +{0}秒;
 Content;card.assassin_shadow_slow.title;Cold Shade;寒影;
-Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;影子会短暂冰冻碰到它的怪物;
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;刀刃留下的影子会将碰到它的敌人冰冻0.5秒;
 Content;card.assassin_shift_cooldown.title;Quick Step;快步;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;生存技能冷却 -{0};
 Content;card.assassin_teleport_range.title;Far Step;远步;
@@ -1289,7 +1289,7 @@ Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 When a blade's shadow fades, it strikes the nearest enemy";"普攻伤害 +50%
 普攻冷却 -40%
-影子消失时会打击最近的怪物";
+刀刃留下的影子消失时会打击最近的敌人";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Badlands诱饵;
 Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
 The teleport leaves 3 Exploding Shadows";"生存技能冷却 -40%
@@ -1305,37 +1305,37 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;血祭;
 Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;每次射击都消耗你自己的鲜血，并使敌人流血。汲取全屏敌人的生命来治疗自己，汲取流血敌人时回复的生命更多。;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;鲜血代价;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;发射使敌人流血的血箭。每次射击消耗少量生命，但不会因此使生命低于10%。;
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;发射使敌人流血的血箭。每次攻击消耗5%生命上限。如果会使生命低于10%，则无法攻击。;
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;群体汲取;
-Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";汲取屏幕上所有敌人的生命。每名敌人都能让你回复少量生命，流血的敌人则能让你回复更多。;
+Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";对屏幕上所有敌人造成伤害并汲取他们的血液。每名敌人都能让你回复少量生命，流血的敌人则能让你回复更多。;
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;血环;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;跃起后砸出血环，分3段扩大。被命中的敌人都会流血。;
 Content;spec.bloodmage_summoner.name;Summoner;召唤师;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;开局自带一只血元素。汲取敌人的生命会再召唤一只血元素，大招则会召唤一整群。;
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;开局自带一只血元素。汲取敌人的生命和释放大招都会召唤临时血元素。;
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;血箭;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;扇形发射血箭。;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;汲取与召唤;
-Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";汲取最近敌人的生命，回复大量生命，并在它所在的位置召唤一只临时血元素。;
+Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";对最近的敌人造成伤害并汲取其生命，回复大量生命，并在它旁边召唤一只持续20秒的临时血元素。;
 Content;skill.bloodmage_summoner.2.name;Blood Ring;血环;
-Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";跃起后砸出血环，分3段扩大，并在你周围召唤临时血元素。;
+Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";跃起后砸出血环，分3段扩大，并在你周围召唤5只持续10秒的临时血元素。;
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Badlands殉道;
 Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 Attacks cost no HP while you are below 50%";"普攻伤害 +50%
 普攻冷却 -40%
-生命低于50%时，射击不消耗生命";
+生命低于50%时，攻击不消耗生命";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Badlands大出血;
 Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
 -40% Survival cooldown
 Draining a bleeding enemy makes up to 3 enemies near it bleed";"生存技能伤害 +50%
 生存技能冷却 -40%
-汲取流血敌人的生命时，流血效果会扩散到它附近的敌人";
+汲取流血敌人的生命时，使它附近最多3名敌人流血";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Badlands血浴;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals 1% of your max HP for each enemy hit that was already bleeding";"大招伤害 +50%
 大招能量消耗 -40%
-血环每命中一名流血的敌人，为你回复1%生命";
+血环每命中一名已在流血的敌人，回复1%生命上限";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Badlands收割;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1353,7 +1353,7 @@ Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"大招伤害 +50%
 大招能量消耗 -40%
-临时血元素消失时会爆成一片血花";
+临时血元素消失时爆炸，造成其一次攻击的伤害";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;撕裂伤口;
 Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;流血伤害 +{0};
 Content;card.bloodmage_bleed_duration.title;Slow Clotting;凝血迟缓;
@@ -1365,13 +1365,13 @@ Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;生存技能伤害
 Content;card.bloodmage_drain_heal.title;Blood Feast;鲜血盛宴;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;生存技能汲取流血敌人时的治疗量 +{0};
 Content;card.bloodmage_health_cost.title;Cheap Blood;廉价鲜血;
-Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;每次射击的生命消耗 -{0};
+Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;每次攻击的生命消耗 -{0};
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;元素之怒;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;血元素攻速 +{0};
 Content;card.bloodmage_pet_cooldown.title;Elemental Haste;元素疾行;
-Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;血元素攻击冷却 -{0};
+Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;血元素攻击间隔 -{0};
 Content;card.bloodmage_pet_size.title;Greater Elemental;巨型元素;
-Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;血元素体型 +{0};
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;血元素体型和攻击范围 +{0};
 Content;card.bloodmage_primary_damage.title;Thick Blood;浓稠之血;
 Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.bloodmage_projectiles.title;Blood Volley;血箭齐射;
@@ -1399,39 +1399,39 @@ Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;大招伤害 +{0};
 Content;shop.perm_bloodmage_projectiles.title;Blood;鲜血;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;每级使攻击多发射1支血箭。;
 Content;card.bloodmage_ult_rings.title;More Spikes;更多尖刺;
-Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";尖刺环 +{0};
+Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";血环 +{0}，落在另一群敌人身上;
 Content;card.barbarian_crack_slow.title;Heavy Crack;沉重裂痕;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;地裂减速 +{0};
 Content;card.barbarian_sharp_blades.title;Sharp Blades;利剑;
-Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;剑的伤害 +{0};
+Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;漂浮之剑的伤害 +{0};
 Content;card.barbarian_stone_skin.title;Stone Skin;石肤;
-Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;受到的伤害 -{0};
+Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;减伤 +{0};
 Content;card.ranger_bigger_pack.title;Bigger Pack;壮大狼群;
 Content;card.ranger_bigger_pack.desc;+{0} Wolves;狼 +{0};
 Content;card.ranger_hemorrhage.title;Hemorrhage;大出血;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;流血叠加上限 +{0}层;
 Content;card.ranger_marked_prey.title;Marked Prey;锁定猎物;
-Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;对被标记猎物的伤害 +{0};
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;熊和狼对被标记猎物的伤害 +{0};
 Content;card.ranger_primary_damage.title;Sharp Arrows;利箭;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;贪婪放血;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);每颗血珠的治疗量 +{0};
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);每颗血珠多回复{0}生命上限（初始1%）;
 Content;card.mage_bigger_flock.title;Bigger Flock;壮大凤凰群;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;凤凰群中的凤凰数量 +{0};
 Content;card.mage_living_embers.title;Living Embers;活化余烬;
-Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);余烬上限 +{0};
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);余烬上限 +{0}（初始8）;
 Content;card.mage_phoenix_nest.title;Phoenix Nest;凤凰之巢;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;凤凰 +{0};
 Content;card.mage_primary_damage.title;Searing Flames;灼热烈焰;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;普攻伤害 +{0};
 Content;card.mage_voracious_combustion.title;Voracious Combustion;贪婪爆燃;
-Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);爆燃伤害 +{0};
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);爆燃伤害 +{0}（初始150%）;
 Content;card.druid_feral_primary_damage.title;Sharp Claws;锋利爪牙;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;利爪伤害 +{0};
 Content;card.druid_feral_thick_hide.title;Thick Hide;厚皮;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;减伤 +{0};
 Content;card.druid_forest_spores.title;Spores;孢子;
-Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);每颗真菌命中的敌人 +{0};
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);每颗真菌使中毒的敌人 +{0}（初始3名）;
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;锋利刀刃;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;回旋镖伤害 +{0};
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;更多手里剑;
@@ -1441,15 +1441,15 @@ Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;每枚�
 Content;card.rogue_bomb_giant_shards.title;More Shards;更多碎片;
 Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;巨型炸弹分裂出的小炸弹 +{0};
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;爆炸轨迹;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);翻滚时两侧的炸弹各 +{0};
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);翻滚时两侧的炸弹各 +{0}（初始3颗）;
 Content;card.cleric_fire_jumps.title;Spreading Fire;蔓延之火;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);火蛇跳跃次数 +{0};
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);火蛇跳跃次数 +{0}（初始3次）;
 Content;card.cleric_mark_heal.title;Merciful Judgment;慈悲审判;
-Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);引爆印记的治疗上限 +{0};
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);引爆印记的治疗上限 +{0}生命上限（初始10%）;
 Content;card.cleric_orb_damage.title;Radiant Orbs;璀璨圣球;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;圣球接触伤害 +{0};
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;祝福之地;
-Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;圣所治疗量 +{0};
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;圣所多回复{0}生命上限;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;冲击扩大;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;天降神锤大小 +{0};
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;加重神锤;
@@ -1457,9 +1457,9 @@ Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;天降神锤�
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;弹射之盾;
 Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;盾牌弹射 +{0};
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;弹射之剑;
-Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);剑的弹射 +{0};
+Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);剑的弹射 +{0}（投掷和大招）;
 Content;card.any_pet_count.title;More Pets;更多宠物;
-Content;card.any_pet_count.desc;+{0} Pet;宠物 +{0}（最多4只）;
+Content;card.any_pet_count.desc;+{0} Pet;宠物 +{0};
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Badlands掷剑;
 Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 -40% Throw cooldown
@@ -1470,9 +1470,9 @@ Content;card.badlands_barbarian_blades_shift.title;Badlands Fury;Badlands狂怒;
 Content;card.badlands_barbarian_blades_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+1 Sword Ricochet";"狂怒伤害 +50%
++1 Sword Ricochet";"狂怒期间伤害 +50%
 狂怒冷却 -40%
-狂怒的速度和持续时间 +30%
+狂怒持续时间 +30%
 剑的弹射 +1";
 Content;card.badlands_barbarian_blades_ultimate.title;Badlands Storm;Badlands风暴;
 Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
@@ -1485,12 +1485,12 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 风暴之剑 +2
 剑的弹射 +1";
 Content;shop.perm_signature.title;Legendary Weapon;传奇武器;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;强化每个英雄的武器，每级效果：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：觉醒之剑 剑的弹射 +1，地震 体型 +5% · 德鲁伊：翠绿恩泽 藤蔓 +1，原始狂怒 熊的体型 +5% · 盗贼：爆破手 炸弹 +1，刃舞者 回旋镖 +1 · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
-Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;每级强化所有英雄的武器：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：每把剑命中的敌人 +1（地震：体型 +5%） · 德鲁伊：藤蔓 +1（原始狂怒：熊的体型 +5%） · 盗贼：炸弹 +1（刃舞者：回旋镖 +1） · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
+Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands狼群;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
--40% Ultimate energy cost";"+3 Wolves
--40% Ultimate energy cost";
-Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+-40% Ultimate energy cost";"狼 +3
+大招能量消耗 -40%";
+Content;card.badlands_mage_flock.title;Badlands Flock;Badlands凤凰群;
 Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
--40% Ultimate energy cost";"+3 Flock Phoenixes
--40% Ultimate energy cost";
+-40% Ultimate energy cost";"凤凰群中的凤凰数量 +3
+大招能量消耗 -40%";

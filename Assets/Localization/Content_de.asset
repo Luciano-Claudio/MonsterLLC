@@ -42,11 +42,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: 'Blutung, Verbrennung und Gift stacken auf demselben Gegner, aber
-      jeder Stack macht nur 50% Schaden: 2 Stacks auf Level 1, +1 Stack pro Level
-
-      +{1}
-      max. HP'
+    m_Localized: "Blutung, Verbrennung und Gift erhalten pro Level +1 Stack auf demselben
+      Gegner. Die zus\xE4tzlichen Stacks machen 50% Schaden\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -54,8 +51,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890113
-    m_Localized: "Flammen kreisen um dich und setzen Gegner, die sie ber\xFChren,
-      in Brand: {0} deines Schadens pro Sekunde\n+{1} max. HP"
+    m_Localized: "Flammen kreisen um dich. Gegner, die sie ber\xFChren, brennen 3
+      s lang und erleiden pro Sekunde {0} des Schadens deines Prim\xE4rangriffs\n+{1}
+      max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 908890114
@@ -73,7 +71,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890117
     m_Localized: 'Wenn du einen Gegner triffst, regenerierst du 3 s lang {0} deiner
-      max. HP pro Sekunde
+      max. HP pro Sekunde (stackt nicht)
 
       +{1} max. HP'
     m_Metadata:
@@ -134,8 +132,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 917278723
-    m_Localized: "Treffer und Schaden \xFCber Zeit (DoTs, Fl\xE4chen, Explosionen)
-      frieren Gegner mit {0} Chance 1 s lang ein (Bosse: 0.5 s)\n+{1} max. HP"
+    m_Localized: 'Jeder Schaden, den du machst, friert den Gegner mit {0} Chance
+      1 s lang ein (Bosse: 0.5 s)
+
+      +{1} max. HP'
     m_Metadata:
       m_Items: []
   - m_Id: 917278724
@@ -191,8 +191,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667329
-    m_Localized: "Wenn ein Gegner mit Blutung, Verbrennung oder Gift stirbt, springt
-      der Effekt mit {0} Chance auf bis zu 2 Gegner in der N\xE4he \xFCber\n+{1}
+    m_Localized: "Gegner, die mit Blutung, Verbrennung oder Gift sterben, geben mit
+      {0} Chance 1 Stack jedes Effekts an bis zu 2 Gegner in der N\xE4he weiter\n+{1}
       max. HP"
     m_Metadata:
       m_Items: []
@@ -210,8 +210,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667333
-    m_Localized: "Dein Begleiter (Ph\xF6nix oder B\xE4r) erh\xE4lt +{0} Schaden,
-      +5% Angriffstempo und +5% Gr\xF6\xDFe\n+{1} max. HP"
+    m_Localized: "Deine Begleiter erhalten +{0} Schaden und die H\xE4lfte davon als
+      Angriffstempo und Gr\xF6\xDFe\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 929861632
@@ -219,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861633
-    m_Localized: 'Kritische Treffer machen +{0} Schaden
+    m_Localized: '+{0} kritischer Schaden
 
       +{1} max. HP'
     m_Metadata:
@@ -239,7 +239,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 929861637
     m_Localized: "Kritische Treffer haben {0} Chance, den Gegner noch einmal f\xFCr
-      50% des kritischen Schadens zu treffen\n+{1} max. HP"
+      den halben Schaden zu treffen\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 929861638
@@ -348,7 +348,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638852
     m_Localized: "Wenn du mit weniger als 40% HP einen Gegner t\xF6test, erh\xE4ltst
-      du 4 s lang +25% Schaden und +25% Lauftempo"
+      du 4 s lang +25% Schaden und +25% Lauftempo (stackt nicht)"
     m_Metadata:
       m_Items: []
   - m_Id: 946638853
@@ -356,7 +356,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638854
-    m_Localized: "Verdoppelt die Reichweite deines XP-Magneten. Sobald \u201EMagnetische
+    m_Localized: "Verdoppelt die Reichweite deines Magneten. Sobald \u201EMagnetische
       Anziehung\u201C Level 10 erreicht, fliegt der gesamte Loot der Map (XP-Kristalle
       und Goldm\xFCnzen) aus jeder Entfernung zu dir"
     m_Metadata:
@@ -366,8 +366,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638856
-    m_Localized: Jeder kritische Treffer gibt 4 s lang +2% Schaden und +2% Lauftempo.
-      Bis zu 10 Stacks
+    m_Localized: Jeder kritische Treffer gibt +2% Schaden und +2% Lauftempo, bis
+      zu 10 Stacks. Sie halten 4 s, und jeder neue Krit startet die Zeit neu
     m_Metadata:
       m_Items: []
   - m_Id: 950833152
@@ -410,7 +410,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: "Alle 5 Kills: +1% Schaden f\xFCr den Rest des Runs (bis zu +100%)"
+    m_Localized: 'Alle 5 Kills in diesem Run: +1% Schaden (bis zu +100%)'
     m_Metadata:
       m_Items: []
   - m_Id: 955027460
@@ -434,8 +434,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 959221761
-    m_Localized: "Loot einsammeln gibt 2 s lang +20% Lauftempo. Alle 50 eingesammelten
-      Drops markiert ein goldener Impuls bis zu 10 Gegner in der N\xE4he: Markierte
+    m_Localized: "XP oder Gold einsammeln gibt 2 s lang +20% Lauftempo. Jedes 50.
+      Mal markiert ein goldener Impuls bis zu 10 Gegner in der N\xE4he: Markierte
       Gegner lassen immer eine Goldm\xFCnze fallen"
     m_Metadata:
       m_Items: []
@@ -461,8 +461,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416067
-    m_Localized: "Wenn du 1.5 s ohne Pause l\xE4ufst, erleidest du 15% weniger Schaden,
-      solange du weiterl\xE4ufst"
+    m_Localized: "Wenn du 1.5 s ohne Pause l\xE4ufst: +15% Schadensreduktion, solange
+      du weiterl\xE4ufst"
     m_Metadata:
       m_Items: []
   - m_Id: 963416068
@@ -480,7 +480,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: "Jeder weitere Treffer des Prim\xE4rangriffs in Folge am selben
-      Gegner macht +5% Schaden (bis zu +50%). Ein Zielwechsel setzt den Bonus zur\xFCck"
+      Gegner macht +5% Schaden (bis zu +50%). Triffst du einen anderen Gegner, beginnt
+      der Bonus von vorn"
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -488,8 +489,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Jeder Treffer des Prim\xE4rangriffs verk\xFCrzt den Cooldown deines
-      \xDCberlebensskills um 0.25 s (bis zu 1.5 s pro Sekunde)"
+    m_Localized: "Jeder Treffer des Prim\xE4rangriffs zieht 0.25 s vom restlichen
+      Cooldown deines \xDCberlebensskills ab (bis zu 1.5 s pro Sekunde)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -498,7 +499,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610373
     m_Localized: "Wenn du 2 s ohne Pause l\xE4ufst, macht dein n\xE4chster Prim\xE4rangriff
-      +50% Schaden mit +30% Fl\xE4che"
+      +50% Schaden mit +30% Fl\xE4che. Zum Aufladen kurz stehen bleiben und wieder
+      loslaufen"
     m_Metadata:
       m_Items: []
   - m_Id: 967610374
@@ -515,8 +517,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804673
-    m_Localized: 'Jedes Mal, wenn dich ein Gegner trifft: 4 s lang +3% Schadensreduktion.
-      Bis zu 5 Stacks'
+    m_Localized: 'Jedes Mal, wenn dich ein Gegner trifft: +3% Schadensreduktion,
+      bis zu 5 Stacks. Sie halten 4 s, und jeder neue Treffer startet die Zeit neu'
     m_Metadata:
       m_Items: []
   - m_Id: 971804674
@@ -533,8 +535,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804677
     m_Localized: "Dein \xDCberlebensskill gibt 10% Ulti-Energie und l\xE4sst Blitze
-      auf bis zu 8 Gegner in der N\xE4he einschlagen (Bosse zuerst). Die Blitze bet\xE4uben
-      sie kurz"
+      auf bis zu 8 Gegner in der N\xE4he einschlagen (Bosse zuerst). Sie machen keinen
+      Schaden, bet\xE4uben aber 0.3 s lang"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -542,8 +544,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: "Jeder get\xF6tete Boss oder Miniboss gibt +5% Ulti-Energiegewinn
-      (bis zu +50%). Ein get\xF6teter Boss f\xFCllt sofort 25% deiner Ulti"
+    m_Localized: "Jeder in diesem Run get\xF6tete Boss oder Miniboss gibt +5% Ulti-Energiegewinn
+      (bis zu +50%). Ein get\xF6teter Boss gibt au\xDFerdem sofort 25% Ulti-Energie"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -551,7 +553,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998977
-    m_Localized: "Alle 25 Kills: +1% max. HP und +1% Gr\xF6\xDFe (bis zu +50%)"
+    m_Localized: "Alle 25 Kills in diesem Run: +1% max. HP und +1% Gr\xF6\xDFe (bis
+      zu +50%)"
     m_Metadata:
       m_Items: []
   - m_Id: 975998978
@@ -568,9 +571,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998981
-    m_Localized: "Jeder get\xF6tete Boss oder Miniboss gibt +5% Schaden gegen Bosse
-      (bis zu +100%). Jeder Boss, der auftaucht, ist 10 s lang markiert und erleidet
-      +25% Schaden aus allen Quellen"
+    m_Localized: "Jeder in diesem Run get\xF6tete Boss oder Miniboss gibt +5% Schaden
+      gegen Bosse (bis zu +100%). Jeder Boss, der auftaucht, ist 10 s lang markiert
+      und erleidet +25% Schaden aus allen Quellen"
     m_Metadata:
       m_Items: []
   - m_Id: 975998982
@@ -604,7 +607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193283
-    m_Localized: -{0} Hieb-Cooldown
+    m_Localized: "-{0} Prim\xE4rangriff-Cooldown"
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
@@ -612,7 +615,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193285
-    m_Localized: +{0} Tempo und Dauer der Raserei
+    m_Localized: +{0} Dauer der Raserei
     m_Metadata:
       m_Items: []
   - m_Id: 980193286
@@ -636,7 +639,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581889
-    m_Localized: "+{0} Gr\xF6\xDFe der Donnerklinge"
+    m_Localized: "+{0} Gr\xF6\xDFe der Ulti-Projektile"
     m_Metadata:
       m_Items: []
   - m_Id: 988581890
@@ -652,7 +655,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581893
-    m_Localized: +{0} Donnerklinge
+    m_Localized: +{0} Ulti-Projektil
     m_Metadata:
       m_Items: []
   - m_Id: 988581894
@@ -660,7 +663,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581895
-    m_Localized: +{0} Reichweite des XP-Magneten
+    m_Localized: +{0} Magnetreichweite
     m_Metadata:
       m_Items: []
   - m_Id: 992776192
@@ -700,7 +703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970497
-    m_Localized: "-{0} Angriffs-Cooldown des Ph\xF6nix"
+    m_Localized: "-{0} Wartezeit zwischen Ph\xF6nix-Angriffen"
     m_Metadata:
       m_Items: []
   - m_Id: 996970498
@@ -708,7 +711,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970499
-    m_Localized: "+{0} Gr\xF6\xDFe des Ph\xF6nix"
+    m_Localized: "+{0} Gr\xF6\xDFe und Angriffsfl\xE4che des Ph\xF6nix"
     m_Metadata:
       m_Items: []
   - m_Id: 996970500
@@ -732,8 +735,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} Flammenzyklus. Level 10: endlos, solange du die Taste gedr\xFCckt
-      h\xE4ltst"
+    m_Localized: '+{0} Flammenzyklus (je 0.75 s Feuer). Level 10: endlos, solange
+      du angreifst'
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -781,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359111
-    m_Localized: "+{0} Angriffstempo des B\xE4ren"
+    m_Localized: "+{0} Angriffstempo von B\xE4r und W\xF6lfen"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553408
@@ -789,7 +792,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: "-{0} Angriffs-Cooldown des B\xE4ren"
+    m_Localized: "-{0} Wartezeit zwischen Angriffen von B\xE4r und W\xF6lfen"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -797,7 +800,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: "+{0} Gr\xF6\xDFe des B\xE4ren"
+    m_Localized: "+{0} Gr\xF6\xDFe und Angriffsfl\xE4che von B\xE4r und W\xF6lfen"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -825,13 +828,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056384
-    m_Localized: '+3 Wolves
-
-      -40% Ultimate energy cost'
+    m_Localized: "+3 W\xF6lfe\n-40% Energiekosten der Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 4720253689696256
-    m_Localized: Badlands Pack
+    m_Localized: Badlands-Rudel
     m_Metadata:
       m_Items: []
   - m_Id: 1017942018
@@ -843,7 +844,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Schnelle Messer
+    m_Localized: "Eile des J\xE4gers"
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -871,9 +872,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: "Du wirfst dein Schwert auf die Gegner: Es trifft immer, prallt
-      zwischen ihnen hin und her und verschwindet nach dem letzten Treffer. Deine
-      schwebenden Schwerter z\xE4hlen als Begleiter."
+    m_Localized: "Du wirfst dein Schwert: Es trifft immer und kann zwischen Gegnern
+      abprallen. Du startest mit einem schwebenden Schwert, das selbst k\xE4mpft
+      und als Begleiter z\xE4hlt."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -881,9 +882,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: "Dein Hieb spaltet den Boden: Gegner im Riss werden verlangsamt
-      und der Treffer bet\xE4ubt sie. Du erleidest 30% weniger Schaden und hast 50%
-      mehr HP."
+    m_Localized: "Dein Hieb spaltet den Boden, verlangsamt Gegner im Riss und bet\xE4ubt
+      getroffene Gegner. +30% Schadensreduktion und +50% max. HP."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -892,8 +892,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1089245189
     m_Localized: "Deine Flammen verursachen starken Verbrennungsschaden. Der Teleport
-      l\xE4sst alle Verbrennungen um dich herum explodieren, und Gegner, die brennend
-      sterben, hinterlassen Glut, die um dich kreist."
+      l\xE4sst alle Verbrennungen um dich herum explodieren, und brennend gestorbene
+      Gegner hinterlassen Glut, die 5 s lang um dich kreist und andere anz\xFCndet."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -901,9 +901,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: "Deine Ph\xF6nixe machen den Gro\xDFteil deines Schadens. Beim Teleport
-      werden sie mit einer Explosion wiedergeboren, und deine Ulti ruft einen ganzen
-      Schwarm."
+    m_Localized: "Du startest mit einem Ph\xF6nix, der 250% deines Schadens macht.
+      Beim Teleport werden deine Ph\xF6nixe mit einer Explosion wiedergeboren, und
+      deine Ulti ruft einen ganzen Schwarm."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -946,8 +946,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548355
-    m_Localized: "Pro Level: 20% mehr Monster, und du erh\xE4ltst +20% XP, Gold,
-      max. HP und Lauftempo. Monster erhalten +10% HP, Tempo und Schaden."
+    m_Localized: "Pro Level: +20% Monster auf der Map, mit +10% HP, Tempo und Schaden.
+      Daf\xFCr erh\xE4ltst du +20% XP, Gold, max. HP und Lauftempo."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742656
@@ -964,7 +964,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1164742659
     m_Localized: "Erh\xF6ht die Fl\xE4che der Flamme deines Prim\xE4rangriffs um
-      10% pro Level (bis zu +30%)."
+      10% pro Level (bis zu +50%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742660
@@ -988,9 +988,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936963
-    m_Localized: "Pro Level: +10% Chance, dass Bosse ein Stat-Item fallen lassen
-      (10% bis 50%), mehr Reroll-W\xFCrfel und +10% Chance auf 1 zus\xE4tzliche Truhe
-      und 1 zus\xE4tzlichen H\xE4ndler pro Run."
+    m_Localized: "Pro Level: +10% Chance, dass Bosse eine zus\xE4tzliche Kartenwahl
+      fallen lassen (startet bei 10%), Reroll-W\xFCrfel droppen 25% \xF6fter und
+      +10% Chance auf 1 zus\xE4tzliche Truhe und 1 zus\xE4tzlichen H\xE4ndler pro
+      Run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -998,8 +999,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936965
-    m_Localized: "Erh\xF6ht die Reichweite, aus der du Loot anziehst, um 20% pro
-      Level (bis zu +60%)."
+    m_Localized: "XP, Gold und andere Drops fliegen pro Level aus 20% gr\xF6\xDFerer
+      Entfernung zu dir (bis zu +60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
@@ -1041,7 +1042,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: Du startest jeden Run mit 1 Reroll mehr pro Level (bis zu 6).
+    m_Localized: Du startest jeden Run mit +1 Karten-Reroll pro Level (bis zu 6 insgesamt).
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1059,8 +1060,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1177325575
     m_Localized: "Erwachte Schwerter: Dein geworfenes Schwert trifft pro Level +1
-      Gegner (bis zu +3). Erdbeben: Dein Held wird pro Level 5% gr\xF6\xDFer (bis
-      zu +15%), ebenso die Angriffe, die mit dem K\xF6rper wachsen."
+      Gegner (bis zu +5). Erdbeben: Dein Held wird pro Level 5% gr\xF6\xDFer (bis
+      zu +25%), ebenso die Angriffe, die mit dem K\xF6rper wachsen."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
@@ -1068,7 +1069,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181519873
-    m_Localized: "Du erh\xE4ltst 10% mehr Ulti-Energie pro Level (bis zu +30%)."
+    m_Localized: Kills geben pro Level 10% mehr Ulti-Energie (bis zu +30%).
     m_Metadata:
       m_Items: []
   - m_Id: 1181519874
@@ -1086,9 +1087,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: "Passiv: Je weniger HP, desto mehr Schaden, bis zu 3x. Spaltet mit
-      dem Schwert den Boden, um die Horde zu verlangsamen und zu bet\xE4uben, oder
-      wirft Schwerter, die zwischen Gegnern abprallen."
+    m_Localized: "Passiv: Je weniger HP, desto mehr Schaden, bis zu 3x bei 20% HP.
+      Spaltet mit dem Schwert den Boden, um die Horde zu verlangsamen und zu bet\xE4uben,
+      oder wirft Schwerter, die zwischen Gegnern abprallen."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1110,9 +1111,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: "Passiv: Alle Monster lassen doppelt so viel Loot fallen. Feuert
-      schnelle, durchschlagende Gewehrkugeln (Scharfsch\xFCtze) oder einen F\xE4cher
-      aus brennendem Schrot (H\xF6llenfeuer), und die Ulti entfesselt einen Kugelhagel."
+    m_Localized: "Feuert schnelle, durchschlagende Gewehrkugeln (Scharfsch\xFCtze)
+      oder einen F\xE4cher aus brennendem Schrot (H\xF6llenfeuer), und die Ulti entfesselt
+      einen Kugelhagel."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1152,8 +1153,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: "Die Treffer deines Begleiters l\xF6sen 3 s lang Schaden \xFCber
-      Zeit aus (Ph\xF6nix: Feuer; B\xE4r und Blutelementar: Blutung): {0} des Trefferschadens
+    m_Localized: "Die Treffer deiner Begleiter l\xF6sen 3 s lang Schaden \xFCber
+      Zeit aus (Ph\xF6nix: Feuer; andere Begleiter: Blutung): {0} des Trefferschadens
       pro Sekunde\n+{1} max. HP"
     m_Metadata:
       m_Items: []
@@ -1163,7 +1164,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790712176641
     m_Localized: 'Wenn deine Begleiter einen Gegner treffen, regenerierst du 3 s
-      lang {0} deiner max. HP pro Sekunde
+      lang {0} deiner max. HP pro Sekunde (stackt nicht)
 
       +{1} max. HP'
     m_Metadata:
@@ -1198,8 +1199,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403714
-    m_Localized: "+50% Raserei-Schaden\n-40% Raserei-Cooldown\n+30% Tempo und Dauer
-      der Raserei\n+30% Gr\xF6\xDFe"
+    m_Localized: "+50% Schaden w\xE4hrend der Raserei\n-40% Raserei-Cooldown\n+30%
+      Dauer der Raserei\n+30% Gr\xF6\xDFe"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403715
@@ -1217,7 +1218,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 445468604403718
     m_Localized: "+50% Flammenschaden\n-40% Flammen-Cooldown\n+30% Flammengr\xF6\xDFe\n+1
-      Flammenzyklus"
+      Flammenzyklus (0.75 s Feuer)"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403719
@@ -1269,8 +1270,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 687418343460864
-    m_Localized: "Alle 8 s fallen {0} Meteore auf die n\xE4chsten Gegner, machen
-      100% deines Schadens und bet\xE4uben sie 1 s lang\n+{1} max. HP"
+    m_Localized: "Alle 8 s fallen {0} Meteore auf die n\xE4chsten Gegner. Jeder macht
+      100% des Schadens deines Prim\xE4rangriffs und bet\xE4ubt 1 s lang\n+{1} max.
+      HP"
     m_Metadata:
       m_Items: []
   - m_Id: 779827446321152
@@ -1347,7 +1349,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781905111584769
-    m_Localized: +{0} Eulendauer
+    m_Localized: "+{0} Eulendauer (heilt l\xE4nger)"
     m_Metadata:
       m_Items: []
   - m_Id: 781905891725312
@@ -1379,7 +1381,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781908240535553
-    m_Localized: "+50% Klauenschaden\n-40% Klauen-Cooldown\n+30% Gr\xF6\xDFe"
+    m_Localized: "+50% Klauenschaden\n-40% Klauen-Cooldown\n+30% Gr\xF6\xDFe des
+      B\xE4ren"
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093184
@@ -1387,7 +1390,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093185
-    m_Localized: "-40% Gebr\xFCll-Cooldown\n+30% Dauer des Gebr\xFClls\n+30% Gr\xF6\xDFe"
+    m_Localized: "-40% Gebr\xFCll-Cooldown\n+30% Sogradius und Dauer der Schadensreduktion
+      des Gebr\xFClls\n+30% Gr\xF6\xDFe des B\xE4ren"
     m_Metadata:
       m_Items: []
   - m_Id: 781909800816640
@@ -1396,7 +1400,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 781909800816641
     m_Localized: "+50% Kopfsto\xDFschaden\n-40% Energiekosten des Kopfsto\xDFes\n+30%
-      Gr\xF6\xDFe"
+      Gr\xF6\xDFe des B\xE4ren"
     m_Metadata:
       m_Items: []
   - m_Id: 781910614511616
@@ -1412,7 +1416,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: "+{0} Dauer und Sogradius des Gebr\xFClls"
+    m_Localized: "+{0} Sogradius und Dauer der Schadensreduktion des Gebr\xFClls"
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1444,7 +1448,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: "+{0} Gr\xF6\xDFe des B\xE4ren (K\xF6rper und Klauen)"
+    m_Localized: "+{0} Gr\xF6\xDFe des B\xE4ren (K\xF6rper, Klauen und Bodenriss)"
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1487,8 +1491,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754689
-    m_Localized: "Alle {0} s erscheint f\xFCr 8 s (+2 s pro Level) ein Rauchklon
-      von dir mit deinen Angriffen, Karten und deiner Ulti\n+{1} max. HP"
+    m_Localized: "Alle {0} s k\xE4mpft 8 s lang (+2 s pro Level) ein Rauchklon mit
+      dir. Er nutzt deinen Prim\xE4rangriff und deine Karten und l\xE4dt seine eigene
+      Ulti auf\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1496,9 +1501,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143297
-    m_Localized: "Beim Laufen hinterl\xE4sst du Feuer am Boden, das Gegner f\xFCr
-      {0} deines Schadens pro Sekunde verbrennt. Das Feuer wird mit jedem Level gr\xF6\xDFer
-      und h\xE4lt l\xE4nger an\n+{1} max. HP"
+    m_Localized: "Beim Laufen hinterl\xE4sst du Feuer am Boden. Gegner, die hineintreten,
+      brennen 3 s lang und erleiden pro Sekunde {0} des Schadens deines Prim\xE4rangriffs.
+      Das Feuer wird mit jedem Level gr\xF6\xDFer und h\xE4lt l\xE4nger an\n+{1}
+      max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1506,8 +1512,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697729
-    m_Localized: "Je 5% max. HP \xFCber deinen Start-HP geben +1% Schaden (bis zu
-      +100%)"
+    m_Localized: "Je 5% max. HP \xFCber den Basis-HP deines Helden geben +1% Schaden
+      (bis zu +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029376
@@ -1534,9 +1540,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: 'Setzt alle {0} s gratis deine Ulti ein
+    m_Localized: 'Setzt alle {0} s deine Ulti ein, ohne Energie zu verbrauchen
 
-      +{1} max. HP'
+      +{1}
+      max. HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
@@ -1552,10 +1559,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: 'Bei Ulti-Treffern entstehen 3 Splitter mit {0} des Schadens
+    m_Localized: 'Ulti-Projektile zerspringen beim Treffer in 3 Splitter, jeder macht
+      {0} des Schadens
 
-      +{1}
-      max. HP'
+      +{1} max. HP'
     m_Metadata:
       m_Items: []
   - m_Id: 1181420440293376
@@ -1564,7 +1571,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1181420473847808
     m_Localized: "Ein Bumerang, der zur\xFCckkommt, und Shurikens, die Gegner jagen.
-      Projektilkarten wirken bei beiden."
+      Projektilkarten wirken bei beiden. Du erh\xE4ltst 4x Ulti-Energie pro Kill."
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1595,7 +1602,7 @@ MonoBehaviour:
   - m_Id: 1187222857224194
     m_Localized: '-40% Rollen-Cooldown
 
-      +30% Tempo der Rolle'
+      +30% Tempo und Weite der Rolle'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
@@ -1627,7 +1634,7 @@ MonoBehaviour:
   - m_Id: 1187222857224200
     m_Localized: '-40% Rollen-Cooldown
 
-      +30% Tempo der Rolle'
+      +30% Tempo und Weite der Rolle'
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
@@ -1644,7 +1651,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418497
-    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Bomben"
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Prim\xE4rangriff-Bomben"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418498
@@ -1676,7 +1683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
-    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Riesenbombe"
+    m_Localized: "+{0} Explosionsgr\xF6\xDFe der Riesenbombe (auch der kleinen Bomben)"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418506
@@ -1732,7 +1739,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418521
-    m_Localized: +{0} Tempo der Rolle
+    m_Localized: +{0} Tempo und Weite der Rolle
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418522
@@ -1757,9 +1764,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: "Wirft ein wirbelndes, zielsuchendes Schwert: Es macht 100% Schaden
-      an einem Gegner, prallt zu den n\xE4chsten ab und verschwindet dann. Anfangs
-      trifft es 1 Gegner."
+    m_Localized: "Wirft ein wirbelndes, zielsuchendes Schwert, das 1 Gegner 100%
+      Schaden zuf\xFCgt. Jeder Abpraller, den du dazubekommst, trifft einen weiteren
+      Gegner, ebenfalls f\xFCr 100%."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1767,10 +1774,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093250
-    m_Localized: "Ein paar Sekunden lang machst du mehr Schaden und bist schneller,
+    m_Localized: Ein paar Sekunden lang machst du mehr Schaden und bist schneller,
       deine geworfenen Schwerter fliegen doppelt so schnell, deine schwebenden Schwerter
-      greifen 50% schneller an, und jeder Schwerttreffer heilt dich f\xFCr jeden
-      getroffenen Gegner."
+      greifen 50% schneller an, und jedes geworfene Schwert heilt dich um 3% deiner
+      max. HP pro getroffenem Gegner (bis zu 3 Gegner).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1798,8 +1805,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093256
-    m_Localized: "Ein paar Sekunden lang machst du mehr Schaden und bist schneller,
-      und jeder Schwerttreffer heilt dich f\xFCr jeden getroffenen Gegner."
+    m_Localized: Ein paar Sekunden lang machst du 50% mehr Schaden, bist 50% schneller,
+      und jeder Schwerthieb heilt dich um 3% deiner max. HP pro getroffenem Gegner
+      (bis zu 3 Gegner).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093257
@@ -1825,8 +1833,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093262
     m_Localized: "Br\xFCllt, zieht Gegner in der N\xE4he zu dir und bet\xE4ubt sie.
-      Heilt dich um 3% deiner max. HP pro bet\xE4ubtem Gegner (bis zu 5). Ein paar
-      Sekunden lang erleidest du weniger Schaden."
+      Heilt dich um 3% deiner max. HP pro bet\xE4ubtem Gegner (bis zu 5). 5 s lang
+      erleidest du 50% weniger Schaden."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093263
@@ -1836,7 +1844,7 @@ MonoBehaviour:
   - m_Id: 1221827287093264
     m_Localized: "Du st\xFCrmst in Zielrichtung und bist dabei immun gegen Schaden.
       Wo du anh\xE4ltst, ziehst du Gegner aus gro\xDFer Entfernung zu dir und bet\xE4ubst
-      sie, und ein Beben am Boden f\xFCgt ihnen weiter Schaden zu."
+      sie. Ein Riss im Boden f\xFCgt ihnen weiter Schaden zu."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1853,9 +1861,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: "Du verwandelst dich in eine Eule: Du bist 30% schneller und regenerierst
-      im Flug 10% deiner max. HP. Deine Ranken greifen weiter an, und die Eule l\xE4sst
-      Pilze fallen, die Gegner jagen und vergiften. Dr\xFCcke nochmal, um dich zur\xFCckzuverwandeln."
+    m_Localized: "Du verwandelst dich 5 s lang in eine Eule: Du bist 30% schneller
+      und regenerierst 2% deiner max. HP pro Sekunde. Deine Ranken greifen weiter
+      an, und die Eule l\xE4sst Pilze fallen, die Gegner jagen und vergiften. Dr\xFCcke
+      nochmal, um dich fr\xFCher zur\xFCckzuverwandeln."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1881,8 +1890,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Teleportiert dich in Zielrichtung. Bei der Ankunft explodieren alle
-      Verbrennungen um dich herum auf einmal und das Feuer breitet sich aus.
+    m_Localized: "Teleportiert dich in Zielrichtung. Bei der Ankunft explodiert jeder
+      brennende Gegner um dich herum, erleidet 150% seines restlichen Verbrennungsschadens,
+      und das Feuer springt auf Gegner direkt daneben \xFCber."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1899,8 +1909,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: "Speit einen Feuerkegel, der deiner Zielrichtung folgt. Deine Ph\xF6nixe
-      machen den Gro\xDFteil deines Schadens."
+    m_Localized: "Speit einen Feuerkegel, der deiner Zielrichtung folgt und halben
+      Schaden macht. Karten, die deinen Prim\xE4rschaden erh\xF6hen, st\xE4rken auch
+      deine Ph\xF6nixe."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -1908,8 +1919,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093280
-    m_Localized: "Teleportiert dich in Zielrichtung. Deine Ph\xF6nixe verschwinden
-      mit dir und werden um dich herum wiedergeboren, jeder mit einer Explosion."
+    m_Localized: "Teleportiert dich in Zielrichtung. Deine permanenten Ph\xF6nixe
+      verschwinden mit dir und werden um dich herum wiedergeboren, jeder mit einer
+      Explosion."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093281
@@ -1917,8 +1929,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093282
-    m_Localized: "Ein Klon ruft einen Schwarm Ph\xF6nixe, die ein paar Sekunden lang
-      an deiner Seite k\xE4mpfen."
+    m_Localized: "Ein Klon ruft 2 tempor\xE4re Ph\xF6nixe, die bei ihrer Ankunft
+      explodieren und 10 s lang an deiner Seite k\xE4mpfen."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093283
@@ -1926,8 +1938,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Schie\xDFt Pfeile in Zielrichtung. Der Pfeil markiert die Beute:
-      Dein B\xE4r jagt sie und trifft sie h\xE4rter."
+    m_Localized: "Schie\xDFt Pfeile in Zielrichtung. Der Pfeil markiert einen Gegner
+      5 s lang: Dein B\xE4r und deine W\xF6lfe jagen ihn und machen 50% mehr Schaden
+      an ihm."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -1935,8 +1948,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: "Du pfeifst und dein B\xE4r provoziert ein paar Sekunden lang Gegner
-      in der N\xE4he. Hast du keinen B\xE4ren, ruft der Pfiff einen herbei."
+    m_Localized: "Du pfeifst: 4 s lang greifen normale Gegner in der N\xE4he deines
+      B\xE4ren ihn statt dich an. Hast du keinen B\xE4ren, ruft der Pfiff einen herbei."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -1944,8 +1957,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093288
-    m_Localized: "Ein Klon pfeift und ruft ein Wolfsrudel, das ein paar Sekunden
-      lang an deiner Seite k\xE4mpft."
+    m_Localized: "Ein Klon pfeift und ruft 3 W\xF6lfe, die 10 s lang an deiner Seite
+      k\xE4mpfen."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093289
@@ -1953,8 +1966,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093290
-    m_Localized: "Schie\xDFt blutrote Pfeile, die 2 Gegner durchbohren. Blutung stackt
-      bis zu 5-mal."
+    m_Localized: "Schie\xDFt blutrote Pfeile, die 2 Gegner durchbohren und 4 s lang
+      bluten lassen. Blutung stackt bis zu 5-mal."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093291
@@ -1962,8 +1975,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: "L\xE4sst alle Blutungen auf dem Bildschirm auf einmal explodieren.
-      Jeder blutende Gegner l\xE4sst eine Blutkugel fallen, die dich heilt."
+    m_Localized: "L\xE4sst alle Blutungen auf dem Bildschirm explodieren und macht
+      den restlichen Schaden auf einmal. Jeder blutende Gegner l\xE4sst eine Blutkugel
+      fallen, die zu dir fliegt und 1% deiner max. HP heilt (bis zu 20 Kugeln)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -1998,8 +2012,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093300
-    m_Localized: "Ein Klon wirft einen Regen aus Shurikens, die Gegner jagen. Jeder
-      trifft 3 von ihnen und kommt zur\xFCck."
+    m_Localized: "Ein Klon wirft 8 Shurikens, die Gegner jagen. Jeder trifft 3 verschiedene
+      Gegner und kommt zur\xFCck."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093301
@@ -2027,7 +2041,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093306
     m_Localized: "Wirft eine Riesenbombe in Zielrichtung. Sie explodiert auf einer
-      riesigen Fl\xE4che und zersplittert in 6 kleinere Bomben um sie herum."
+      riesigen Fl\xE4che und zersplittert in 6 kleinere Bomben um sie herum, jede
+      mit 25% ihres Schadens."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504326590464
@@ -2036,7 +2051,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950592
     m_Localized: "G\xF6ttliche Kugeln kreisen um dich und jagen Gegner, und deine
-      Ulti errichtet ein riesiges Heiligtum. Du heilst dich langsam mit der Zeit."
+      Ulti errichtet ein riesiges Heiligtum. Au\xDFerdem regenerierst du 1% deiner
+      max. HP pro Sekunde."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
@@ -2064,7 +2080,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950598
     m_Localized: Ein Klon betet und errichtet ein riesiges Heiligtum, das alle Gegner
-      auf dem Bildschirm trifft und dich heilt.
+      auf dem Bildschirm trifft und 10% deiner max. HP heilt.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
@@ -2081,9 +2097,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: "Eine Feuerschlange schie\xDFt aus deinem Stab und peitscht von
-      Gegner zu Gegner, verbrennt und markiert jeden. Der erste bekommt vollen Schaden,
-      die anderen die H\xE4lfte."
+    m_Localized: "Eine Feuerschlange schie\xDFt aus deinem Stab und peitscht bis
+      zu 4 Gegner. Sie brennen 3 s lang und tragen ein Mal, das bleibt, bis es explodiert.
+      Der erste bekommt vollen Schaden, die anderen die H\xE4lfte."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
@@ -2092,8 +2108,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950604
     m_Localized: "Betet und l\xE4sst alle Male auf dem Bildschirm explodieren: Der
-      Gegner ist gel\xE4hmt und erleidet 1 s lang Schaden. Jede Explosion heilt dich
-      ein wenig."
+      Gegner ist gel\xE4hmt und erleidet 1 s lang Schaden. Jede Explosion heilt 0.5%
+      deiner max. HP (bis zu 10% pro Einsatz)."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
@@ -2102,8 +2118,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950606
     m_Localized: "Ein Klon markiert alle Gegner auf dem Bildschirm und l\xE4sst die
-      Male explodieren: Sie sind gel\xE4hmt und erleiden Schaden \xFCber Zeit. Jede
-      Explosion heilt dich ein wenig."
+      Male explodieren: Sie sind gel\xE4hmt und erleiden 4 s lang Schaden. Jede Explosion
+      heilt 0.5% deiner max. HP (bis zu 10% pro Einsatz)."
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2111,11 +2127,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% Kugelschaden
+    m_Localized: '+50% Kugelschaden (beim Kreisen und Angreifen)
 
       -40% Angriffs-Cooldown
 
-      +2 Kugeln'
+      +2
+      Kugeln'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2123,9 +2140,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: '-40% Gebets-Cooldown
-
-      +30% Gebetstempo'
+    m_Localized: "-40% Gebets-Cooldown\n+30% Gebetstempo (heilt fr\xFCher)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2148,7 +2163,7 @@ MonoBehaviour:
       -40% Cooldown der Feuerschlange
 
       +2
-      s Feuerdauer'
+      s Verbrennungsdauer'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
@@ -2156,9 +2171,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585992
-    m_Localized: '-40% Gebets-Cooldown
-
-      +30% Gebetstempo'
+    m_Localized: "-40% Gebets-Cooldown\n+30% Gebetstempo (Male explodieren fr\xFCher)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2166,12 +2179,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: '+50% Schaden des Urteils
+    m_Localized: '+50% Ulti-Schaden
 
       -40% Energiekosten der Ulti
 
       +30%
-      Dauer des Urteils'
+      Ulti-Dauer'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
@@ -2187,7 +2200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585998
-    m_Localized: +{0} s Feuerdauer
+    m_Localized: +{0} s Verbrennungsdauer
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
@@ -2211,7 +2224,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: +{0} Dauer des Urteils
+    m_Localized: "+{0} Ulti-Dauer (L\xE4hmung und Schaden)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586005
@@ -2243,7 +2256,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586012
-    m_Localized: Du regenerierst {0} deiner max. HP pro Sekunde
+    m_Localized: "Du regenerierst pro Sekunde zus\xE4tzlich {0} deiner max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586013
@@ -2251,7 +2264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: +{0} Gebetstempo
+    m_Localized: "+{0} Gebetstempo (heilt fr\xFCher)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -2291,8 +2304,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: "Schildsto\xDF und deine Ulti geben Schildladungen. Jede Ladung
-      f\xFCgt einer Blase, die Schaden abf\xE4ngt, 1/4 deiner aktuellen HP hinzu."
+    m_Localized: "Schildsto\xDF und deine Ulti geben Schildladungen. Jede f\xFCgt
+      einer Blase 25% deiner aktuellen HP hinzu. Die Blase f\xE4ngt Schaden ab, bis
+      sie platzt (Limit: deine max. HP)."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2309,8 +2323,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349764
     m_Localized: "Schl\xE4gt mit dem Schild rundherum zu: st\xF6\xDFt Gegner zur\xFCck,
-      bet\xE4ubt sie und wirft auch deine H\xE4mmer. W\xE4hrenddessen bist du immun
-      gegen Schaden. Gibt 1 Schildladung."
+      bet\xE4ubt sie und wirft dieselben H\xE4mmer wie dein Prim\xE4rangriff. W\xE4hrenddessen
+      bist du immun gegen Schaden. Gibt 1 Schildladung."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2318,8 +2332,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349766
-    m_Localized: "Beschw\xF6rt Schwerter, die um dich kreisen und jeden Gegner treffen,
-      den sie ber\xFChren. Gibt 2 Schildladungen."
+    m_Localized: "Beschw\xF6rt 2 Schwerter, die 8 s lang um dich kreisen und jeden
+      Gegner treffen, den sie ber\xFChren. Gibt 2 Schildladungen."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2337,8 +2351,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: "Wirft einen Hammer, der beim Aufprall explodiert. Jeder Treffer
-      st\xF6\xDFt Gegner zur\xFCck und bet\xE4ubt sie kurz, bis zu 2-mal pro Gegner."
+    m_Localized: "Wirft einen Hammer, der beim Aufprall explodiert und Gegner mit
+      jedem Treffer zur\xFCckst\xF6\xDFt. Er bet\xE4ubt sie auch kurz, aber nur 2-mal
+      pro Gegner."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
@@ -2357,9 +2372,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349774
     m_Localized: "Ein Klon l\xE4sst dort, wohin du zielst, einen riesigen Hammer
-      vom Himmel fallen. Im Automatikmodus trifft er den Boss oder die gr\xF6\xDFte
-      Horde. Er zieht alle Gegner auf dem Bildschirm in die Mitte, zermalmt und bet\xE4ubt
-      sie."
+      vom Himmel fallen (im Automatikmodus auf den Boss oder die gr\xF6\xDFte Horde).
+      Er zieht alle normalen Gegner auf dem Bildschirm in die Mitte, zermalmt und
+      bet\xE4ubt dann alle, die darunter stehen."
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2475,7 +2490,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069837
-    m_Localized: Doppelt so viele Kreisende Schwerter
+    m_Localized: Doppelt so viele Kreisende Schwerter (2 > 4 > 8)
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069838
@@ -2483,7 +2498,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} Schild pro Ladung
+    m_Localized: "Schildladungen sind {0} st\xE4rker"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069840
@@ -2555,7 +2570,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919168
-    m_Localized: "Deine Kugeln durchschlagen Gegner und treffen \xF6fter kritisch."
+    m_Localized: Deine Kugeln durchschlagen 3 Gegner und haben +10% Kritchance.
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919169
@@ -2581,7 +2596,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919174
     m_Localized: "Feuert Sch\xFCsse, die den n\xE4chsten Gegner nie verfehlen. Jeder
-      Schuss ist ein kritischer Treffer."
+      Schuss ist ein kritischer Treffer, auch bei Bossen."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919175
@@ -2697,7 +2712,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: "+{0} s Dauer der Feuerfl\xE4che"
+    m_Localized: "+{0} s Dauer der Feuerfl\xE4chen (alle Skills)"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897875
@@ -2737,7 +2752,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: "+{0} R\xFCcksto\xDF beim \xDCberlebensskill"
+    m_Localized: "+{0} R\xFCcksto\xDFweite beim \xDCberlebensskill"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2793,7 +2808,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: "Mehr Ulti-Sch\xFCsse (5 > 8 > 12)"
+    m_Localized: "Deine Ulti schie\xDFt \xF6fter (5 > 8 > 12)"
     m_Metadata:
       m_Items: []
   - m_Id: 1659065330339840
@@ -2809,8 +2824,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544320
-    m_Localized: Deine Klingen durchbohren Gegner in gerader Linie, jagen die am
-      schwersten Verwundeten und richten die Schwachen hin.
+    m_Localized: "Deine Klingen durchbohren Gegner in gerader Linie, zus\xE4tzliche
+      Klingen jagen die am schwersten Verwundeten, und geschw\xE4chte Gegner werden
+      hingerichtet."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -2818,10 +2834,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: "St\xF6\xDFt Klingen in gerader Linie durch Gegner. Zus\xE4tzliche
-      Klingen jagen die am schwersten Verwundeten. Schwache Gegner werden hingerichtet.
-      Ein Ninja-Klon greift an deiner Stelle an und bleibt dann 2 s, um Gegner in
-      der N\xE4he anzulocken und zu treffen."
+    m_Localized: "St\xF6\xDFt Klingen in gerader Linie und richtet normale Gegner
+      hin, die danach unter 15% HP sind. Zus\xE4tzliche Klingen jagen die am schwersten
+      Verwundeten f\xFCr halben Schaden. Ein Ninja-Klon greift f\xFCr dich an und
+      bleibt dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -2838,8 +2854,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: Du wirst unsichtbar und greifst ohne Cooldown an. Jeder Treffer
-      ist kritisch. Bosse und Minibosse sehen dich trotzdem.
+    m_Localized: "Du wirst unsichtbar und nutzt den Prim\xE4rangriff ohne Cooldown,
+      mit dem Schaden deiner Ulti. Deine Klingen treffen normale Gegner immer kritisch
+      und richten sie unter 30% HP hin. Bosse und Minibosse sehen dich trotzdem."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2857,8 +2874,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544330
     m_Localized: "Wirft Klingen um dich herum. Wo eine Klinge liegen bleibt, lockt
-      ein Schatten die Horde an. Ein Ninja-Klon greift an deiner Stelle an und bleibt
-      dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
+      ein Schatten die Horde an und zerplatzt dann. Ein Ninja-Klon greift an deiner
+      Stelle an und bleibt dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544331
@@ -2874,8 +2891,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: "Du wirst unsichtbar und greifst ohne Cooldown an. Deine Schatten
-      treffen Gegner in der N\xE4he. Bosse und Minibosse sehen dich trotzdem."
+    m_Localized: "Du wirst unsichtbar und nutzt den Prim\xE4rangriff ohne Cooldown,
+      mit dem Schaden deiner Ulti. Deine Schatten treffen Gegner, die sie ber\xFChren.
+      Bosse und Minibosse sehen dich trotzdem."
     m_Metadata:
       m_Items: []
   - m_Id: 1913054156328960
@@ -2923,7 +2941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: +{0} auf die HP-Schwelle, unter der Monster hingerichtet werden
+    m_Localized: "+{0} auf die HP-Schwelle f\xFCrs Hinrichten (startet bei 15%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -2979,7 +2997,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689112
-    m_Localized: +{0} s Schattendauer
+    m_Localized: +{0} s Dauer der Schatten, die deine Klingen hinterlassen
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883392
@@ -2987,7 +3005,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883393
-    m_Localized: "Schatten frieren Monster, die sie ber\xFChren, kurz ein"
+    m_Localized: "Die Schatten deiner Klingen frieren Gegner, die sie ber\xFChren,
+      0.5 s lang ein"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883394
@@ -3071,8 +3090,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883413
-    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nWenn ein Schatten
-      verblasst, trifft er das n\xE4chste Monster"
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nWenn der Schatten
+      einer Klinge verblasst, trifft er den n\xE4chsten Gegner"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883414
@@ -3120,8 +3139,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014914
-    m_Localized: Feuert Blutgeschosse, die Gegner bluten lassen. Jeder Schuss kostet
-      ein paar HP, bringt dich aber nie unter 10%.
+    m_Localized: "Feuert Blutgeschosse, die Gegner bluten lassen. Jeder Angriff kostet
+      5% deiner max. HP. Du kannst nicht angreifen, wenn du dadurch unter 10% fallen
+      w\xFCrdest."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3129,8 +3149,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014916
-    m_Localized: "Saugt alle Gegner auf dem Bildschirm aus. Du erh\xE4ltst etwas
-      Heilung pro Gegner und deutlich mehr von blutenden Gegnern."
+    m_Localized: "F\xFCgt allen Gegnern auf dem Bildschirm Schaden zu und saugt ihr
+      Blut aus. Du erh\xE4ltst etwas Heilung pro Gegner und deutlich mehr von blutenden
+      Gegnern."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014917
@@ -3147,8 +3168,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014920
-    m_Localized: "Du startest mit einem Blutelementar. Saugst du einen Gegner aus,
-      entsteht ein weiterer, und deine Ulti beschw\xF6rt eine ganze Gruppe."
+    m_Localized: "Du startest mit einem Blutelementar. Wenn du einen Gegner aussaugst
+      oder deine Ulti einsetzt, beschw\xF6rst du tempor\xE4re Blutelementare."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014921
@@ -3164,8 +3185,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014924
-    m_Localized: "Saugt den n\xE4chsten Gegner aus, heilt dich stark und erschafft
-      an seiner Stelle einen tempor\xE4ren Blutelementar."
+    m_Localized: "F\xFCgt dem n\xE4chsten Gegner Schaden zu und saugt ihn aus, heilt
+      dich stark und beschw\xF6rt neben ihm f\xFCr 20 s einen tempor\xE4ren Blutelementar."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014925
@@ -3174,7 +3195,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014926
     m_Localized: "Springt hoch und entfesselt einen Blutring, der in 3 Stufen w\xE4chst,
-      und beschw\xF6rt tempor\xE4re Blutelementare um dich herum."
+      und beschw\xF6rt f\xFCr 10 s 5 tempor\xE4re Blutelementare um dich herum."
     m_Metadata:
       m_Items: []
   - m_Id: 1999364162359296
@@ -3182,7 +3203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719424
-    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nSch\xFCsse kosten
+    m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nAngriffe kosten
       keine HP, solange du unter 50% HP bist"
     m_Metadata:
       m_Items: []
@@ -3192,8 +3213,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719426
     m_Localized: "+50% Schaden des \xDCberlebensskills\n-40% \xDCberlebensskill-Cooldown\nEinen
-      blutenden Gegner auszusaugen \xFCbertr\xE4gt die Blutung auf Gegner in seiner
-      N\xE4he"
+      blutenden Gegner auszusaugen l\xE4sst bis zu 3 Gegner in seiner N\xE4he bluten"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3202,7 +3222,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719428
     m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nDer Ring heilt
-      dich um 1% f\xFCr jeden blutenden Gegner, den er trifft"
+      1% deiner max. HP f\xFCr jeden getroffenen Gegner, der schon geblutet hat"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3229,7 +3249,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719434
     m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nTempor\xE4re Elementare
-      zerplatzen in Blut, wenn sie verschwinden"
+      explodieren beim Verschwinden mit dem Schaden eines ihrer Angriffe"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3277,7 +3297,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} HP-Kosten pro Schuss
+    m_Localized: -{0} HP-Kosten pro Angriff
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913740
@@ -3293,7 +3313,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913743
-    m_Localized: -{0} Angriffs-Cooldown des Elementars
+    m_Localized: -{0} Wartezeit zwischen Elementar-Angriffen
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913744
@@ -3301,7 +3321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913745
-    m_Localized: "+{0} Gr\xF6\xDFe des Elementars"
+    m_Localized: "+{0} Gr\xF6\xDFe und Angriffsfl\xE4che der Elementare"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913746
@@ -3413,7 +3433,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2017034542813184
-    m_Localized: +{0} Stachelring
+    m_Localized: +{0} Blutring auf einer anderen Gegnergruppe
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
@@ -3429,7 +3449,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269634
-    m_Localized: +{0} Schwertschaden
+    m_Localized: +{0} Schaden der schwebenden Schwerter
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269635
@@ -3437,7 +3457,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269636
-    m_Localized: -{0} erlittener Schaden
+    m_Localized: +{0} Schadensreduktion
     m_Metadata:
       m_Items: []
   - m_Id: 2354984270991360
@@ -3461,7 +3481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128708
-    m_Localized: +{0} Schaden an markierter Beute
+    m_Localized: "+{0} Schaden von B\xE4r und W\xF6lfen an markierter Beute"
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128709
@@ -3477,7 +3497,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} Heilung pro Kugel
+    m_Localized: +{0} der max. HP Heilung pro Kugel (startet bei 1%)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736
@@ -3493,7 +3513,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284866
-    m_Localized: "+{0} max. Glutst\xFCcke"
+    m_Localized: "+{0} max. Glutst\xFCcke (startet bei 8)"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284867
@@ -3517,7 +3537,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284872
-    m_Localized: "+{0} Schaden der Entz\xFCndung"
+    m_Localized: "+{0} Schaden der Entz\xFCndung (startet bei 150%)"
     m_Metadata:
       m_Items: []
   - m_Id: 2408460741021696
@@ -3541,7 +3561,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2408460774576132
-    m_Localized: +{0} Gegner pro Pilz
+    m_Localized: +{0} vergifteter Gegner pro Pilz (startet bei 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
@@ -3573,7 +3593,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326342
-    m_Localized: +{0} Splitter der Riesenbombe
+    m_Localized: +{0} kleinere Bomben aus der Riesenbombe
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326343
@@ -3581,7 +3601,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326344
-    m_Localized: +{0} Bomben auf jeder Seite der Rolle
+    m_Localized: +{0} Bombe auf jeder Seite der Rolle (startet bei 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196670775296
@@ -3589,7 +3609,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329728
-    m_Localized: "+{0} Feuerspr\xFCnge"
+    m_Localized: +{0} Sprung der Feuerschlange (startet bei 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329729
@@ -3597,7 +3617,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329730
-    m_Localized: +{0} max. Heilung durch explodierende Male
+    m_Localized: +{0} der max. HP auf das Heilungslimit explodierender Male (startet
+      bei 10%)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329731
@@ -3613,7 +3634,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329734
-    m_Localized: +{0} Heilung durch das Heiligtum
+    m_Localized: Das Heiligtum heilt +{0} deiner max. HP
     m_Metadata:
       m_Items: []
   - m_Id: 2724940846239744
@@ -3645,7 +3666,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
-    m_Localized: +{0} Abpraller des Schwerts
+    m_Localized: +{0} Abpraller des Schwerts (Wurf und Ulti)
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028225
@@ -3653,7 +3674,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028226
-    m_Localized: +{0} Begleiter (bis zu 4)
+    m_Localized: +{0} Begleiter
     m_Metadata:
       m_Items: []
   - m_Id: 4014283577659392
@@ -3674,14 +3695,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825218
-    m_Localized: '+50% Raserei-Schaden
-
-      -40% Raserei-Cooldown
-
-      +30% Tempo
-      und Dauer der Raserei
-
-      +1 Abpraller des Schwerts'
+    m_Localized: "+50% Schaden w\xE4hrend der Raserei\n-40% Raserei-Cooldown\n+30%
+      Dauer der Raserei\n+1 Abpraller des Schwerts"
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825219
@@ -3698,23 +3713,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4208662690959360
-    m_Localized: "Verst\xE4rkt die Waffe jedes Helden, pro Level: Waldl\xE4ufer +1
-      Pfeil \xB7 Magier +10% Flammenfl\xE4che \xB7 Barbar: Erwachte Schwerter +1
-      Abpraller des Schwerts, Erdbeben +5% Gr\xF6\xDFe \xB7 Druide: Segen des Waldes
-      +1 Ranke, Urwut +5% B\xE4rengr\xF6\xDFe \xB7 Schurke: Sprengmeister +1 Bombe,
-      Klingent\xE4nzer +1 Bumerang \xB7 Kleriker +1 Feuerschlange (Segnung: +1 Kugel)
-      \xB7 Paladin +1 Hammer \xB7 Revolverheld +1 Kugel (H\xF6llenfeuer: +1 F\xE4cher)
-      \xB7 Assassine +1 Klinge \xB7 Blutmagier +1 Blutgeschoss."
+    m_Localized: "Die Waffe jedes Helden wird pro Level st\xE4rker: Waldl\xE4ufer
+      +1 Pfeil \xB7 Magier +10% Flammenfl\xE4che \xB7 Barbar +1 Gegner pro Schwert
+      (Erdbeben: +5% Gr\xF6\xDFe) \xB7 Druide +1 Ranke (Urwut: +5% B\xE4rengr\xF6\xDFe)
+      \xB7 Schurke +1 Bombe (Klingent\xE4nzer: +1 Bumerang) \xB7 Kleriker +1 Feuerschlange
+      (Segnung: +1 Kugel) \xB7 Paladin +1 Hammer \xB7 Revolverheld +1 Kugel (H\xF6llenfeuer:
+      +1 F\xE4cher) \xB7 Assassine +1 Klinge \xB7 Blutmagier +1 Blutgeschoss."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385
-    m_Localized: Badlands Flock
+    m_Localized: Badlands-Schwarm
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056386
-    m_Localized: '+3 Flock Phoenixes
-
-      -40% Ultimate energy cost'
+    m_Localized: "+3 Ph\xF6nixe im Schwarm\n-40% Energiekosten der Ulti"
     m_Metadata:
       m_Items: []
   references:

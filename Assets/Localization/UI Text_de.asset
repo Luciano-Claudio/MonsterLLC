@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742528294921
-    m_Localized: "Men\xFC"
+    m_Localized: Pause
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -591,7 +591,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016349
-    m_Localized: "Dr\xFCcke eine Taste am Controller.\nEsc zum Abbrechen."
+    m_Localized: "Dr\xFCcke eine Taste am Controller.\nEsc auf der Tastatur bricht
+      ab."
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016350
@@ -682,11 +683,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915760238592
-    m_Localized: Frost
+    m_Localized: Gegner eingefroren
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598720
-    m_Localized: "S\xE4uberung"
+    m_Localized: "Horde ausgel\xF6scht"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598721
@@ -702,7 +703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598724
-    m_Localized: Raserei
+    m_Localized: +50% Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598725
@@ -718,19 +719,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598728
-    m_Localized: Schrumpfen
+    m_Localized: Winzige Gegner
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598729
-    m_Localized: Doppelboss
+    m_Localized: Zwei Bosse
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598730
-    m_Localized: Flinke Monster
+    m_Localized: Schnellere Gegner
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598731
-    m_Localized: Riesen
+    m_Localized: Riesige Gegner
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598732
@@ -738,11 +739,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598733
-    m_Localized: Aufstieg
+    m_Localized: Neue Minibosse
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598734
-    m_Localized: Regeneration
+    m_Localized: Gegner regenerieren
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598735
@@ -990,7 +991,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425734
-    m_Localized: Verschwendete Heilung
+    m_Localized: "\xDCbersch\xFCssige Heilung"
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425735
@@ -1002,7 +1003,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425737
-    m_Localized: Dem Tod entkommen
+    m_Localized: Tode verhindert
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425738
@@ -1114,7 +1115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36753954124369920
-    m_Localized: Hat den Run gecarryt
+    m_Localized: Hat den Run gecarryt (Schaden)
     m_Metadata:
       m_Items: []
   - m_Id: 36753954153730048
@@ -1226,7 +1227,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449419
-    m_Localized: In Dreadwood wird Heilung halbiert und die Monster sind schneller.
+    m_Localized: In Dreadwood heilen Karten und Fleisch nur halb so viel und die
+      Monster sind schneller.
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449420
@@ -1234,7 +1236,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449421
-    m_Localized: Ein Upgrade auf Max-Level kannst du ausschalten, ohne es zu verlieren.
+    m_Localized: Shop-Upgrades auf Max-Level kannst du kostenlos aus- und wieder
+      einschalten.
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449422
@@ -1307,7 +1310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790022
-    m_Localized: Schadensreduktion
+    m_Localized: "R\xFCstung"
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790023
@@ -1315,7 +1318,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790024
-    m_Localized: Tempo
+    m_Localized: Lauftempo
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790025
@@ -1359,7 +1362,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686466
-    m_Localized: Upgrades
+    m_Localized: Shop
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686467
@@ -1399,7 +1402,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39741015320203265
     m_Localized: "Deine versteckten Stats: Krit, R\xFCstung, Tempo und mehr. Fahr
-      mit der Maus dar\xFCber, um zu sehen, welche Karten den Bonus geben."
+      mit der Maus dar\xFCber, um zu sehen, woher die Boni kommen."
     m_Metadata:
       m_Items: []
   - m_Id: 39741015320203266

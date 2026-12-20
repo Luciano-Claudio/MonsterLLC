@@ -26,7 +26,7 @@ UI Text;settings.controls.move_down;Move Down;Вниз;
 UI Text;settings.controls.move_left;Move Left;Влево;
 UI Text;settings.controls.move_right;Move Right;Вправо;
 UI Text;settings.controls.interact;Interact;Взаимодействие;
-UI Text;settings.controls.menu;Pause;Меню;
+UI Text;settings.controls.menu;Pause;Пауза;
 UI Text;pause.resume;Resume;Продолжить;
 UI Text;pause.main_menu;Main Menu;Главное меню;
 UI Text;shop.perks.area.survival;Survival;Выживание;
@@ -148,7 +148,7 @@ Esc cancels.";"Нажми клавишу или кнопку мыши.
 Esc — отмена.";
 UI Text;ui.controls.press_button;"Press a controller button.
 Esc on the keyboard cancels.";"Нажми кнопку на геймпаде.
-Esc — отмена.";
+Esc на клавиатуре — отмена.";
 UI Text;ui.summary.victory;Victory;Победа;
 UI Text;ui.summary.defeat;Defeat;Поражение;
 UI Text;ui.summary.time;Time: {0};Время: {0};
@@ -160,7 +160,7 @@ UI Text;ui.map.bonuses;Bonus:;Бонусы:;
 UI Text;ui.map.bonus_mega_card;Start the run choosing 1 of 3 exclusive mega cards;В начале забега выбираешь 1 из 3 эксклюзивных МЕГА-карт;
 UI Text;ui.map.bonus_stat_card;Start the run choosing a stat card;В начале забега выбираешь карту стата;
 UI Text;ui.map.random_title;Random;Случайная;
-UI Text;ui.map.random;Plays a random map. You earn {0} gold;Игра на случайной карте. Золото: {0};
+UI Text;ui.map.random;Plays a random map. You earn {0} gold;Игра на случайной карте. Ты получаешь {0} золота;
 UI Text;ui.map.random_reveal;Random: {0};Случайная: {0};
 UI Text;ui.map.bonus_sky_cards;Cards fall from the sky near you. Grab one to choose a card;"Рядом с тобой с неба падают карты. Подбери одну, чтобы выбрать карту";
 UI Text;ui.map.debuff_sky_card_monster;Monsters race for the card. The one that grabs it becomes a mini boss;"Монстры бегут к упавшей карте. Тот, кто её схватит, станет мини-боссом";
@@ -170,22 +170,22 @@ UI Text;resume.loot.col_unit;Unit;Цена;
 UI Text;resume.loot.col_subtotal;Subtotal;Сумма;
 UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help you;Во время забега происходят случайные события. Одни тебе помогают;
 UI Text;ui.map.debuff_void_events;Others make the run harder;Другие усложняют забег;
-UI Text;ui.void.freeze;Enemies Frozen;Заморозка;
-UI Text;ui.void.clear;Horde Vanished;Зачистка;
+UI Text;ui.void.freeze;Enemies Frozen;Враги заморожены;
+UI Text;ui.void.clear;Horde Vanished;Орда исчезла;
 UI Text;ui.void.ultimate_charge;Ultimate Charged;Ульта заряжена;
 UI Text;ui.void.magnet;Magnet;Магнит;
 UI Text;ui.void.sky_chest;Sky Chest;Сундук с неба;
-UI Text;ui.void.fury;+50% Damage;Ярость;
+UI Text;ui.void.fury;+50% Damage;+50% к урону;
 UI Text;ui.void.free_shift;No Survival Cooldown;Навык выживания без перезарядки;
 UI Text;ui.void.double_gold;Double Gold;Двойное золото;
 UI Text;ui.void.feast;Feast;Пир;
-UI Text;ui.void.shrink;Tiny Enemies;Уменьшение;
-UI Text;ui.void.double_boss;Two Bosses;Двойной босс;
-UI Text;ui.void.swift;Faster Enemies;Быстрые монстры;
-UI Text;ui.void.giants;Giant Enemies;Гиганты;
+UI Text;ui.void.shrink;Tiny Enemies;Крошечные враги;
+UI Text;ui.void.double_boss;Two Bosses;Два босса;
+UI Text;ui.void.swift;Faster Enemies;Враги быстрее;
+UI Text;ui.void.giants;Giant Enemies;Гигантские враги;
 UI Text;ui.void.no_heal;No Healing;Без лечения;
-UI Text;ui.void.promotion;New Mini Bosses;Вознесение;
-UI Text;ui.void.regen;Enemies Regenerating;Регенерация;
+UI Text;ui.void.promotion;New Mini Bosses;Новые мини-боссы;
+UI Text;ui.void.regen;Enemies Regenerating;Враги лечатся;
 UI Text;ui.void.meteors;Meteor Shower;Метеоритный дождь;
 UI Text;ui.void.teleport;Teleport;Телепорт;
 UI Text;ui.void.roulette;Roulette;Рулетка;
@@ -242,7 +242,7 @@ UI Text;ui.summary.biggest_taken;Biggest hit taken;Самый сильный у�
 UI Text;ui.summary.top_attacker;Hurt you the most;Больнее всех бил;
 UI Text;ui.summary.avoided;Damage prevented;Предотвращено урона;
 UI Text;ui.summary.healed;Total healed;Всего вылечено;
-UI Text;ui.summary.wasted;Excess healing;Лечение впустую;
+UI Text;ui.summary.wasted;Excess healing;Лишнее лечение;
 UI Text;ui.summary.base_health;Base HP;Базовые HP;
 UI Text;ui.summary.final_health;Final max HP;Макс. HP в конце;
 UI Text;ui.summary.escapes;Deaths avoided;Спасений от смерти;
@@ -273,7 +273,7 @@ UI Text;ui.summary.dot.poison;Poison;Яд;
 UI Text;ui.summary.dot.shock;Shock;Шок;
 UI Text;ui.summary.dot.sickness;Sickness;Болезнь;
 UI Text;ui.summary.dot.nature;Nature;Природа;
-UI Text;ui.summary.carry;Carried the run (damage);Затащили забег;
+UI Text;ui.summary.carry;Carried the run (damage);Затащили забег (урон);
 UI Text;ui.summary.by_source;By source;По источникам;
 UI Text;ui.summary.shop_upgrades;Shop upgrades;Улучшения из магазина;
 UI Text;ui.summary.blink;Invulnerable after a hit;Неуязвимость после удара;
@@ -300,9 +300,9 @@ UI Text;ui.tip.04;Upgrades count for every hero.;Улучшения действ
 UI Text;ui.tip.05;The Legendary Weapon strengthens each hero's weapon in a different way.;Легендарка усиливает оружие каждого героя по-своему.;
 UI Text;ui.tip.06;The Random map gives +50% gold.;Карта «Случайная» даёт +50% золота.;
 UI Text;ui.tip.07;"In the Badlands, monsters and bosses have +50% HP.";В Badlands у монстров и боссов +50% HP.;
-UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";"В Dreadwood лечение вдвое слабее, а монстры быстрее.";
+UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";"В Dreadwood карты и мясо лечат вдвое слабее, а монстры быстрее.";
 UI Text;ui.tip.09;In The Void it is always night.;В The Void всегда ночь.;
-UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;"Улучшение на максимальном уровне можно выключить, не теряя его.";
+UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;Улучшение из магазина на максимальном уровне можно бесплатно выключать и включать.;
 UI Text;ui.tip.11;Refunding your upgrades returns 100% of the gold.;При возврате улучшений ты получаешь назад 100% золота.;
 UI Text;ui.tip.12;Every new level lets you choose a card.;С каждым новым уровнем ты выбираешь карту.;
 UI Text;ui.tip.13;Reroll swaps the cards you are offered.;Реролл заменяет предложенные карты.;
@@ -320,9 +320,9 @@ UI Text;ui.stat.max_health;Max HP;Макс. HP;
 UI Text;ui.stat.damage;Damage;Урон;
 UI Text;ui.stat.crit_chance;Critical chance;Шанс крита;
 UI Text;ui.stat.crit_damage;Critical damage;Критический урон;
-UI Text;ui.stat.reduction;Armor;Снижение урона;
+UI Text;ui.stat.reduction;Armor;Броня;
 UI Text;ui.stat.regen;Regeneration;Регенерация;
-UI Text;ui.stat.speed;Move speed;Скорость;
+UI Text;ui.stat.speed;Move speed;Скорость бега;
 UI Text;ui.stat.area;Area;Область;
 UI Text;ui.stat.cooldown;Cooldown;Перезарядка;
 UI Text;ui.stat.projectiles;Projectiles;Снаряды;
@@ -333,7 +333,7 @@ UI Text;ui.stat.lifesteal;Lifesteal;Вампиризм;
 UI Text;ui.stat.armor;Armor;Броня;
 UI Text;ui.stat.shield;Shield;Щит;
 UI Text;ui.source.base;Base;База;
-UI Text;ui.source.shop;Shop;Улучшения;
+UI Text;ui.source.shop;Shop;Магазин;
 UI Text;ui.source.spec;Specialization;Специализация;
 UI Text;ui.source.world;World perks;Перки мира;
 UI Text;ui.source.hero;Hero ability;Способность героя;
@@ -342,7 +342,7 @@ UI Text;ui.source.none;No bonus yet;Бонусов пока нет;
 UI Text;ui.source.shield;Absorbs damage before your HP;"Поглощает урон, прежде чем ты потеряешь HP";
 UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Твой герой сражается сам! Этими 3 галочками включается и выключается автоматика для атаки, навыка выживания и ульты. Сними галочку, чтобы применять навык вручную.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;"Это твои навыки. Нажми клавишу под навыком, чтобы применить его вручную. Ульта заряжается, когда ты убиваешь монстров.";
-UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Твои скрытые статы: крит, броня, скорость и другие. Наведи мышь на любой, чтобы увидеть, какие карты дают этот бонус.";
+UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Твои скрытые статы: крит, броня, скорость и другие. Наведи мышь на любой, чтобы увидеть, откуда берутся бонусы.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;Получай уровни и выбирай карты. Здесь видны твои предметы и статы. Просто двигайся и выживай!;
 UI Text;ui.tutorial.next;Next;Далее;
 UI Text;ui.tutorial.go;Let's go!;Вперёд!;
@@ -378,11 +378,11 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} к макс. HP";
 Content;card.item_blight_crucible.title;Blight Crucible;Тигель порчи;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"Кровотечение, горение и яд стакаются на одном враге, но каждый стак наносит 50% урона: 2 стака на уровне 1, +1 стак за уровень
++{1} max HP";"Кровотечение, горение и яд получают +1 стак за уровень на одном враге. Дополнительные стаки наносят 50% урона
 +{1} к макс. HP";
 Content;card.item_cinder_halo.title;Cinder Halo;Ореол углей;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
-+{1} max HP";"Вокруг тебя кружит пламя и поджигает врагов, которых касается: {0} твоего урона в секунду
++{1} max HP";"Вокруг тебя кружит пламя. Враги, которых оно касается, горят 3 с и получают {0} урона твоей основной атаки в секунду
 +{1} к макс. HP";
 Content;card.item_colossus_heart.title;Colossus Heart;Сердце колосса;
 Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does the area of all your attacks
@@ -390,7 +390,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} к макс. HP";
 Content;card.item_crimson_pact.title;Crimson Pact;Багровый пакт;
 Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"При попадании по врагу ты восстанавливаешь {0} макс. HP в секунду в течение 3 с
++{1} max HP";"При попадании по врагу ты восстанавливаешь {0} макс. HP в секунду в течение 3 с (не стакается)
 +{1} к макс. HP";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Проклятая диадема;
 Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance to critically hit
@@ -414,7 +414,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} к макс. HP";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Амулет мороза;
 Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"Попадания и периодический урон (доты, урон по области, взрывы) с шансом {0} замораживают врага на 1 с (боссов на 0.5 с)
++{1} max HP";"Любой твой урон с шансом {0} замораживает врага на 1 с (боссов на 0.5 с)
 +{1} к макс. HP";
 Content;card.item_gilded_hand.title;Gilded Hand;Золотая рука;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -438,7 +438,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} к макс. HP";
 Content;card.item_plague_herald.title;Plague Herald;Вестник чумы;
 Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
-+{1} max HP";"Когда враг умирает с кровотечением, горением или ядом, эффект с шансом {0} переходит на врагов рядом (до 2)
++{1} max HP";"Враги, умирающие с кровотечением, горением или ядом, с шансом {0} передают по 1 стаку каждого эффекта врагам рядом (до 2)
 +{1} к макс. HP";
 Content;card.item_predators_eye.title;Predator's Eye;Глаз хищника;
 Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
@@ -446,11 +446,11 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 +{1} к макс. HP";
 Content;card.item_primal_bond.title;Primal Bond;Первобытная связь;
 Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
-+{1} max HP";"Твой питомец (феникс или медведь) получает +{0} к урону, +5% к скорости атаки и +5% к размеру
++{1} max HP";"Твои питомцы получают +{0} к урону, а к скорости атаки и размеру — половину этого бонуса
 +{1} к макс. HP";
 Content;card.item_razor_crown.title;Razor Crown;Корона лезвий;
 Content;card.item_razor_crown.desc;"+{0} critical damage
-+{1} max HP";"Критические удары наносят +{0} урона
++{1} max HP";"+{0} к критическому урону
 +{1} к макс. HP";
 Content;card.item_reapers_feast.title;Reaper's Feast;Пир жнеца;
 Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of your max HP (at most once per second)
@@ -458,7 +458,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 +{1} к макс. HP";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Расколотая удача;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
-+{1} max HP";"Критические удары с шансом {0} бьют врага ещё раз на 50% критического урона
++{1} max HP";"Критические удары с шансом {0} бьют врага ещё раз с половиной урона
 +{1} к макс. HP";
 Content;card.item_shattered_prism.title;Shattered Prism;Расколотая призма;
 Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
@@ -497,11 +497,11 @@ Content;card.stat_adrenaline_rush.desc;"When your HP drops below 25%, release a 
 Content;card.stat_affliction_harvest.title;Affliction Harvest;Жатва скверны;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"За каждые 20 тиков кровотечения, горения или яда, которые ты наносишь врагам, получаешь +2% энергии ульты";
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Кровавое безумие;
-Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Убийство врага, когда у тебя меньше 40% HP, даёт +25% к урону и +25% к скорости бега на 4 с";
+Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Убийство врага, когда у тебя меньше 40% HP, даёт +25% к урону и +25% к скорости бега на 4 с (не стакается)";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Инстинкт собирателя;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Удваивает радиус магнита опыта. Когда «Магнитное притяжение» достигает уровня 10, весь лут на карте (кристаллы опыта и золотые монеты) летит к тебе с любого расстояния";
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Удваивает радиус магнита. Когда «Магнитное притяжение» достигает уровня 10, весь лут на карте (кристаллы опыта и золотые монеты) летит к тебе с любого расстояния";
 Content;card.stat_critical_fever.title;Critical Fever;Критическая лихорадка;
-Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";Каждый критический удар даёт +2% к урону и +2% к скорости бега на 4 с. До 10 стаков;
+Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";"Каждый критический удар даёт +2% к урону и +2% к скорости бега, до 10 стаков. Они держатся 4 с, и каждый новый крит обновляет время";
 Content;card.stat_crowd_breaker.title;Crowd Breaker;Гроза толпы;
 Content;card.stat_crowd_breaker.desc;"When one primary attack hits 3 or more enemies, your next primary attack deals +40% damage";"Если основная атака попала по 3 врагам или больше, следующая наносит +40% урона";
 Content;card.stat_dangerous_bargain.title;Dangerous Bargain;Опасная сделка;
@@ -511,43 +511,43 @@ Content;card.stat_deaths_echo.desc;"Enemies killed by a damage-over-time effect 
 Content;card.stat_elemental_supremacy.title;Elemental Supremacy;Власть стихий;
 Content;card.stat_elemental_supremacy.desc;"Your primary attack deals +25% damage to enemies suffering a damage-over-time effect (Bleed, Burn, Poison)";"Твоя основная атака наносит +25% урона врагам с кровотечением, горением или ядом";
 Content;card.stat_endless_hunger.title;Endless Hunger;Вечный голод;
-Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);Каждые 5 убийств: +1% к урону до конца забега (до +100%);
+Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);Каждые 5 убийств за этот забег: +1% к урону (до +100%);
 Content;card.stat_final_judgment.title;Final Judgment;Последний суд;
 Content;card.stat_final_judgment.desc;Your Ultimate deals +30% damage to bosses and mini bosses;Твоя ульта наносит +30% урона боссам и мини-боссам;
 Content;card.stat_final_stand.title;Final Stand;Последний рубеж;
 Content;card.stat_final_stand.desc;While below 30% HP: +20% damage reduction and +20% damage;Когда у тебя меньше 30% HP: +20% к снижению урона и +20% к урону;
 Content;card.stat_golden_momentum.title;Golden Momentum;Золотой разгон;
-Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";Подбор лута даёт +20% к скорости бега на 2 с. Каждые 50 подобранных предметов лута золотой импульс помечает до 10 врагов рядом: с помеченных врагов всегда падает золотая монета;
+Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";Подбор опыта или золота даёт +20% к скорости бега на 2 с. Каждые 50 подборов золотой импульс помечает до 10 врагов рядом: с помеченных врагов всегда падает золотая монета;
 Content;card.stat_greedbound_soul.title;Greedbound Soul;Жадная душа;
 Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;Каждые 25 убийств: бонусное постоянное золото;
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;Шёпот торговца;
 Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";"В этом забеге торговец появится на 1 раз больше, а первый реролл у каждого торговца бесплатный";
 Content;card.stat_moving_fortress.title;Moving Fortress;Ходячая крепость;
-Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"После 1.5 с бега без остановки ты получаешь на 15% меньше урона, пока продолжаешь двигаться";
+Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"После 1.5 с бега без остановки: +15% к снижению урона, пока продолжаешь двигаться";
 Content;card.stat_overkill.title;Overkill;Оверкилл;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";"Когда прямое попадание убивает врага, 50% лишнего урона достаётся ближайшему врагу";
 Content;card.stat_predators_focus.title;Predator's Focus;Внимание хищника;
-Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;Каждое следующее попадание основной атаки подряд по одному врагу наносит ему на 5% больше урона (до +50%). Смена цели сбрасывает бонус;
+Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;Каждое следующее попадание основной атаки подряд по одному врагу наносит ему на 5% больше урона (до +50%). Попадание по другому врагу сбрасывает бонус;
 Content;card.stat_relentless_casting.title;Relentless Casting;Неутомимые чары;
-Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Каждое попадание основной атаки сокращает перезарядку навыка выживания на 0.25 с (до 1.5 с в секунду);
+Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Каждое попадание основной атаки убирает 0.25 с из оставшейся перезарядки навыка выживания (до 1.5 с в секунду);
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Неудержимый разгон;
-Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";После 2 с бега без остановки следующая основная атака получает +50% к урону и +30% к области;
+Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";"После 2 с бега без остановки следующая основная атака получает +50% к урону и +30% к области. Чтобы зарядить снова, остановись и беги дальше";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Роковой рикошет;
 Content;card.stat_ricochet_fate.desc;"Your projectiles bounce once to another nearby enemy, dealing 60% damage";Твои снаряды один раз отскакивают к другому врагу рядом и наносят ему 60% урона;
 Content;card.stat_scars_of_battle.title;Scars of Battle;Боевые шрамы;
-Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";"Каждый раз, когда враг бьёт тебя: +3% к снижению урона на 4 с. До 5 стаков";
+Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";"Каждый раз, когда враг бьёт тебя: +3% к снижению урона, до 5 стаков. Они держатся 4 с, и каждый новый удар обновляет время";
 Content;card.stat_shield_battery.title;Shield Battery;Батарея щита;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Когда твой пузырь лопается, ты получаешь 20% энергии ульты";
 Content;card.stat_spirit_link.title;Spirit Link;Связь духов;
-Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Навык выживания даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов), ненадолго их оглушая";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Навык выживания даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов). Урона они не наносят, но оглушают на 0.3 с";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Наследие выжившего;
-Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;Каждый убитый босс или мини-босс даёт +5% к набору энергии ульты (до +50%). Убийство босса сразу заполняет 25% ульты;
+Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;"Каждый босс или мини-босс, убитый за этот забег, даёт +5% к набору энергии ульты (до +50%). Убийство босса ещё и сразу даёт 25% энергии ульты";
 Content;card.stat_titans_tribute.title;Titan's Tribute;Дань титана;
-Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);Каждые 25 убийств: +1% к макс. HP и +1% к размеру (до +50%);
+Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);Каждые 25 убийств за этот забег: +1% к макс. HP и +1% к размеру (до +50%);
 Content;card.stat_treasure_sense.title;Treasure Sense;Чутьё на сокровища;
 Content;card.stat_treasure_sense.desc;"1 more chest appears this run, and your first reroll at each chest is free";"В этом забеге появится на 1 сундук больше, а первый реролл у каждого сундука бесплатный";
 Content;card.stat_trophy_hunter.title;Trophy Hunter;Охотник за трофеями;
-Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;Каждый убитый босс или мини-босс даёт +5% к урону по боссам (до +100%). Каждый появившийся босс помечен на 10 с и получает +25% урона от всего;
+Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;"Каждый босс или мини-босс, убитый за этот забег, даёт +5% к урону по боссам (до +100%). Каждый появившийся босс помечен на 10 с и получает +25% урона от всего";
 Content;card.stat_unbroken.title;Unbroken;Несломленный;
 Content;card.stat_unbroken.desc;Kill 15 enemies in a row without taking damage to gain a shield of 20% max HP for 8s;"Убей 15 врагов подряд, не получив урона, и на 8 с появится щит в 20% макс. HP";
 Content;card.stat_warriors_feast.title;Warrior's Feast;Пир воина;
@@ -555,21 +555,21 @@ Content;card.stat_warriors_feast.desc;Killing a boss heals 25% of your max HP an
 Content;card.barbarian_primary_area.title;Wide Crack;Широкий разлом;
 Content;card.barbarian_primary_area.desc;+{0} Ground Crack Area;+{0} к области разлома;
 Content;card.barbarian_primary_cooldown.title;Relentless Swings;Неутомимые взмахи;
-Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;-{0} к перезарядке взмаха;
+Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;-{0} к перезарядке основной атаки;
 Content;card.barbarian_shift_anim_speed.title;Swift Fury;Быстрая ярость;
-Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;+{0} к скорости и длительности ярости;
+Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;+{0} к длительности ярости;
 Content;card.barbarian_shift_cooldown.title;Second Wind;Второе дыхание;
 Content;card.barbarian_shift_cooldown.desc;-{0} Fury Cooldown;-{0} к перезарядке ярости;
 Content;card.barbarian_ultimate_anim_speed.title;Swift Thunder;Быстрый гром;
 Content;card.barbarian_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} к скорости анимации ульты;
 Content;card.barbarian_ultimate_area.title;Giant Blades;Гигантские клинки;
-Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;+{0} к размеру громового клинка;
+Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;+{0} к размеру снарядов ульты;
 Content;card.barbarian_ultimate_cooldown.title;Pent-up Rage;Накопленный гнев;
 Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;Гроза клинков;
-Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;+{0} к числу громовых клинков;
+Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;+{0} к числу снарядов ульты;
 Content;card.any_magnet.title;Magnetic Pull;Магнитное притяжение;
-Content;card.any_magnet.desc;+{0} Magnet Range;+{0} к радиусу магнита опыта;
+Content;card.any_magnet.desc;+{0} Magnet Range;+{0} к радиусу магнита;
 Content;card.any_move_speed.title;Long Strides;Широкий шаг;
 Content;card.any_move_speed.desc;+{0} Movement Speed;+{0} к скорости бега;
 Content;card.general_damage.title;Brute Force;Грубая сила;
@@ -579,15 +579,15 @@ Content;card.general_max_health.desc;+{0} Max HP;+{0} к макс. HP;
 Content;card.mage_pet_attack_speed.title;Phoenix Fury;Ярость феникса;
 Content;card.mage_pet_attack_speed.desc;+{0} Phoenix Attack Speed;+{0} к скорости атаки феникса;
 Content;card.mage_pet_cooldown.title;Phoenix Haste;Проворство феникса;
-Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;-{0} к перезарядке атаки феникса;
+Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;-{0} к паузе между атаками феникса;
 Content;card.mage_pet_size.title;Greater Phoenix;Большой феникс;
-Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;+{0} к размеру феникса;
+Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;+{0} к размеру и области атаки феникса;
 Content;card.mage_primary_area.title;Wildfire;Буйное пламя;
 Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} к размеру пламени;
 Content;card.mage_primary_cooldown.title;Rekindle;Новая искра;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} к перезарядке пламени;
 Content;card.mage_primary_duration.title;Lasting Flames;Негаснущее пламя;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} к числу циклов пламени. Уровень 10: горит без конца, пока держишь кнопку";
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} к числу циклов пламени (по 0.75 с огня). Уровень 10: горит без конца, пока атакуешь";
 Content;card.mage_shift_anim_speed.title;Swift Blink;Быстрый телепорт;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} к скорости телепорта;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Мастер телепорта;
@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;+{0} к раз
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;Чародейское терпение;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;card.ranger_pet_attack_speed.title;Bear Fury;Ярость медведя;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} к скорости атаки медведя;
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} к скорости атаки медведя и волков;
 Content;card.ranger_pet_cooldown.title;Pack Instinct;Инстинкт стаи;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} к перезарядке атаки медведя;
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} к паузе между атаками медведя и волков;
 Content;card.ranger_pet_size.title;Dire Bear;Лютый медведь;
-Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} к размеру медведя;
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} к размеру и области атаки медведя и волков;
 Content;card.ranger_primary_area.title;Heavy Arrows;Тяжёлые стрелы;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;+{0} к размеру стрел;
 Content;card.ranger_primary_cooldown.title;Quick Draw;Быстрый выстрел;
@@ -612,20 +612,20 @@ Content;card.ranger_primary_projectiles.title;Multishot;Мультивыстре
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} к числу стрел;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Проворство охотника;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
-Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Быстрые ножи;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Охотничий азарт;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} к скорости анимации ульты;
 Content;card.ranger_ultimate_area.title;Broad Blades;Широкие лезвия;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} к размеру ножей;
 Content;card.ranger_ultimate_cooldown.title;Hunter's Patience;Терпение охотника;
 Content;card.ranger_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;spec.barbarian_bloodlust.name;Awakened Blades;Пробуждённые мечи;
-Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;"Ты бросаешь меч во врагов: он никогда не промахивается, отскакивает от одного к другому и исчезает после последнего удара. Парящие мечи считаются питомцами.";
+Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;"Ты бросаешь меч: он никогда не промахивается и может отскакивать от врага к врагу. В начале у тебя есть парящий меч, который сражается сам и считается питомцем.";
 Content;spec.barbarian_earthquake.name;Earthquake;Землетрясение;
-Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";"Твой взмах раскалывает землю: удар оглушает врагов, а разлом их замедляет. Ты получаешь на 30% меньше урона, и у тебя на 50% больше HP.";
+Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";"Твой взмах раскалывает землю: удар оглушает врагов, а разлом их замедляет. +30% к снижению урона и +50% к макс. HP.";
 Content;spec.mage_immolation.name;Immolation;Испепеление;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Твоё пламя сильно жжёт. Телепорт взрывает горение у всех врагов вокруг, а горящие враги, умирая, оставляют угли, которые кружат вокруг тебя.";
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Твоё пламя сильно жжёт. Телепорт взрывает горение у всех врагов вокруг, а горящие враги, умирая, оставляют угли, которые 5 с кружат вокруг тебя и поджигают других.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Пакт феникса;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Основной урон наносят твои фениксы. При телепорте они перерождаются со взрывом, а ульта призывает целую стаю.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"В начале у тебя есть феникс, который наносит 250% твоего урона. При телепорте фениксы перерождаются со взрывом, а ульта призывает целую стаю.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Повелитель зверей;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Твоя стрела помечает добычу, и медведь на неё охотится. Свистни, чтобы медведь отвлёк врагов на себя, или позови стаю.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Багровая стрела;
@@ -635,19 +635,19 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;Перезарядка;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;Сокращает перезарядку основной атаки и навыка выживания на 20% за уровень (до 60%).;
 Content;shop.perm_curse.title;Curse;Проклятие;
-Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";"За уровень: на 20% больше монстров, а ты получаешь +20% к опыту, золоту, макс. HP и скорости бега. Монстры получают +10% к HP, скорости и урону.";
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";"За уровень: на карте на 20% больше монстров, и у них +10% к HP, скорости и урону. Взамен ты получаешь +20% к опыту, золоту, макс. HP и скорости бега.";
 Content;shop.perm_damage.title;Damage;Урон;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;Увеличивает весь твой урон на 20% за уровень (до +100%).;
 Content;shop.perm_flame_area.title;Flame Area;Область пламени;
-Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;Увеличивает область пламени основной атаки на 10% за уровень (до +30%).;
+Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;Увеличивает область пламени основной атаки на 10% за уровень (до +50%).;
 Content;shop.perm_greed.title;Greed;Жадность;
 Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;Ты получаешь на 10% больше золота за уровень (до +50%).;
 Content;shop.perm_growth.title;Growth;Рост;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Ты получаешь на 5% больше опыта за уровень (до +25%).;
 Content;shop.perm_luck.title;Luck;Удача;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"За уровень: +10% к шансу, что с босса упадёт предмет-стат (от 10% до 50%), больше кубиков реролла и +10% к шансу на 1 дополнительный сундук и 1 дополнительного торговца в каждом забеге.";
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"За уровень: +10% к шансу, что босс даст дополнительный выбор карты (изначально 10%), кубики реролла падают на 25% чаще и +10% к шансу на 1 дополнительный сундук и 1 дополнительного торговца в каждом забеге.";
 Content;shop.perm_magnet.title;Magnet;Магнит;
-Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";Увеличивает радиус притяжения лута на 20% за уровень (до +60%).;
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"Опыт, золото и другой лут летят к тебе с расстояния на 20% больше за уровень (до +60%).";
 Content;shop.perm_max_health.title;Max HP;Макс. HP;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;Увеличивает макс. HP на 20% за уровень (до +100%).;
 Content;shop.perm_move_speed.title;Move Speed;Скорость;
@@ -657,21 +657,21 @@ Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per lev
 Content;shop.perm_regeneration.title;Regeneration;Регенерация;
 Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);Ты восстанавливаешь 0.5% / 0.8% / 1.2% макс. HP в секунду (по уровням);
 Content;shop.perm_reroll.title;Reroll;Реролл;
-Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;В начале каждого забега у тебя на 1 реролл больше за уровень (до 6).;
+Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;В начале каждого забега у тебя +1 реролл карт за уровень (всего до 6).;
 Content;shop.perm_revival.title;Revival;Воскрешение;
 Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back with 50% HP and 2s of invulnerability.";Раз за забег при смертельном ударе ты возвращаешься к жизни с 50% HP и 2 с неуязвимости.;
 Content;shop.perm_size.title;Barbarian Might;Мощь варвара;
-Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";"Пробуждённые мечи: брошенный меч поражает на 1 врага больше за уровень (до +3). Землетрясение: твой герой становится больше на 5% за уровень (до +15%), как и атаки, которые растут вместе с телом.";
+Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";"Пробуждённые мечи: брошенный меч поражает на 1 врага больше за уровень (до +5). Землетрясение: твой герой становится больше на 5% за уровень (до +25%), как и атаки, которые растут вместе с телом.";
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;Заряд ульты;
-Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;Ты получаешь на 10% больше энергии ульты за уровень (до +30%).;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;Убийства дают на 10% больше энергии ульты за уровень (до +30%).;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Цена ульты;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;Твоей ульте нужно на 5% меньше энергии за уровень (до 15%).;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Бьёт из тени клинками, которые возвращаются, и телепортируется на короткие расстояния. Ульта: становится невидимым, но боссы и мини-боссы всё равно его видят.";
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Пассивно: чем меньше HP, тем больше урон, до 3x. Раскалывает землю мечом, чтобы замедлить и оглушить орду, или бросает мечи, которые отскакивают от врага к врагу.";
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Пассивно: чем меньше HP, тем больше урон, до 3x при 20% HP. Раскалывает землю мечом, чтобы замедлить и оглушить орду, или бросает мечи, которые отскакивают от врага к врагу.";
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Стреляет сгустками крови, поглощает жизнь врагов, чтобы лечиться, и выпускает растущее кольцо крови. «Жертва» платит своими HP, «Призыватель» командует кровавыми элементалями.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Хлещет врагов огненной змеёй, которая ставит на них метки, и взрывает эти метки. Или командует божественными сферами, которые охотятся на орду, и возводит святилище, которое лечит.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Сражается ядовитыми лозами и превращается в сову, которая лечит и сбрасывает грибы-охотники. Или становится медведем и крушит орду.";
-Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Пассивно: со всех монстров падает вдвое больше лута. Стреляет быстрыми пробивающими пулями («Снайпер») или веером горящей дроби («Адское пламя»), а ульта обрушивает шквал выстрелов.";
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Стреляет быстрыми пробивающими пулями («Снайпер») или веером горящей дроби («Адское пламя»), а ульта обрушивает шквал выстрелов.";
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Выдыхает конус огня, который следует за прицелом, и телепортируется, чтобы уйти от орды. Разносит огонь по врагам и взрывает горение или сражается вместе с фениксами, которые перерождаются со взрывом.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";Бросает взрывающиеся молоты. Защищается зарядами щита и кружащими мечами или бросает рикошетящий щит и обрушивает с неба гигантский молот.;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";Охотится издалека с луком. Вызывает кровотечение и взрывает кровь или помечает добычу для медведя и волчьей стаи.;
@@ -680,11 +680,11 @@ Content;card.barbarian_size.title;Giant's Build;Стать гиганта;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} к размеру (тело, взмах и разлом)";
 Content;card.item_searing_bite.title;Searing Bite;Жгучий укус;
 Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"Удары питомца накладывают на 3 с эффект периодического урона (феникс: горение; медведь и кровавый элементаль: кровотечение): {0} урона удара в секунду
++{1} max HP";"Удары твоих питомцев накладывают на 3 с периодический урон (феникс: горение; остальные: кровотечение): {0} урона удара в секунду
 +{1} к макс. HP";
 Content;card.item_vital_bond.title;Vital Bond;Жизненная связь;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"Когда твои питомцы бьют врага, ты восстанавливаешь {0} макс. HP в секунду в течение 3 с
++{1} max HP";"Когда твои питомцы бьют врага, ты восстанавливаешь {0} макс. HP в секунду в течение 3 с (не стакается)
 +{1} к макс. HP";
 Content;card.stat_pack.title;Pack;Стая;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);Сразу даёт 1 дополнительного питомца и ещё 1 каждые 4 минуты (до +4 питомцев);
@@ -700,9 +700,9 @@ Content;card.badlands_barbarian_shift.title;Badlands Fury;Ярость Badlands;
 Content;card.badlands_barbarian_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+30% Size";"+50% к урону ярости
++30% Size";"+50% к урону во время ярости
 -40% к перезарядке ярости
-+30% к скорости и длительности ярости
++30% к длительности ярости
 +30% к размеру";
 Content;card.badlands_barbarian_ultimate.title;Badlands Thunder;Гром Badlands;
 Content;card.badlands_barbarian_ultimate.desc;"+50% Ultimate damage
@@ -721,7 +721,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"+50% к урону пламени
 -40% к перезарядке пламени
 +30% к размеру пламени
-+1 цикл пламени";
++1 цикл пламени (0.75 с огня)";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Телепорт Badlands;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"-40% к перезарядке телепорта
@@ -750,7 +750,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 +30% к размеру ножей";
 Content;card.item_meteor_call.title;Meteor Call;Зов метеоров;
 Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
-+{1} max HP";"Каждые 8 с на ближайших врагов падают метеоры ({0} шт.), наносят 100% твоего урона и оглушают на 1 с
++{1} max HP";"Каждые 8 с на ближайших врагов падают метеоры ({0} шт.). Каждый наносит 100% урона твоей основной атаки и оглушает на 1 с
 +{1} к макс. HP";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Благодать леса;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";"Ты сражаешься в облике человека: ядовитые лозы, сова, которая сбрасывает грибы-охотники, и ядовитые листья. Карты яда и лечения.";
@@ -779,7 +779,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;+{0} к размер�
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;Буйная поросль;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;+{0} к числу лоз;
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;Долгий полёт;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} к длительности совы;
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} к длительности совы (лечит дольше);
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;Неугомонные крылья;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;-{0} к перезарядке совы;
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;Быстрые листья;
@@ -791,23 +791,23 @@ Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
 +30% Bear size";"+50% к урону когтей
 -40% к перезарядке когтей
-+30% к размеру";
++30% к размеру медведя";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Рёв Badlands;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
 +30% Roar pull radius and damage reduction duration
 +30% Bear size";"-40% к перезарядке рёва
-+30% к длительности рёва
-+30% к размеру";
++30% к радиусу притяжения рёва и длительности снижения урона
++30% к размеру медведя";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Натиск Badlands;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
 +30% Bear size";"+50% к урону удара головой
 -40% к затратам энергии удара головой
-+30% к размеру";
++30% к размеру медведя";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;Неистовство;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;-{0} к перезарядке когтей;
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;Бесконечный рёв;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} к длительности рёва и радиусу притяжения;
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} к радиусу притяжения рёва и длительности снижения урона;
 Content;card.druid_feral_shift_cooldown.title;Short Temper;Крутой нрав;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;-{0} к перезарядке рёва;
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;Медведь-таран;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Дикое терпение;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} к затратам энергии удара головой;
 Content;card.druid_feral_size.title;Great Bear;Большой медведь;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";+{0} к размеру медведя (тело и когти);
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";"+{0} к размеру медведя (тело, когти и разлом)";
 Content;shop.perm_druid_nature.title;Wild Growth;Дикий рост;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Благодать леса: +1 лоза за уровень (до +5). Первобытная ярость: +5% к размеру медведя за уровень (до +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Подземные толчки;
@@ -830,14 +830,14 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} к макс. HP";
 Content;card.item_clone.title;Clone;Клон;
 Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
-+{1} max HP";"Каждые {0} с на 8 с (+2 с за уровень) появляется твой дымовой клон с твоими атаками, картами и ультой
++{1} max HP";"Каждые {0} с рядом с тобой 8 с (+2 с за уровень) сражается дымовой клон. У него твоя основная атака и твои карты, и он копит собственную ульту
 +{1} к макс. HP";
 Content;card.item_flame_trail.title;Flame Trail;Огненный след;
 Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
-+{1} max HP";"На ходу ты оставляешь на земле огонь, который жжёт врагов: {0} твоего урона в секунду. С каждым уровнем огонь больше и горит дольше
++{1} max HP";"На ходу ты оставляешь на земле огонь. Враги, которые на него наступают, горят 3 с и получают {0} урона твоей основной атаки в секунду. С каждым уровнем огонь больше и горит дольше
 +{1} к макс. HP";
 Content;card.stat_brute_mass.title;Brute Mass;Грубая масса;
-Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);Каждые 5% макс. HP сверх начальных дают +1% к урону (до +100%);
+Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);Каждые 5% макс. HP сверх базовых HP героя дают +1% к урону (до +100%);
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Пробуждённое оружие;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} к числу пробуждённых мечей: ещё один меч парит рядом и сражается сам (60% урона);
 Content;card.item_lodestone.title;Lodestone;Магнетит;
@@ -846,7 +846,7 @@ Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies
 +{1} к макс. HP";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Автоульта;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
-+{1} max HP";"Бесплатно применяет твою ульту каждые {0} с
++{1} max HP";"Применяет твою ульту каждые {0} с без затрат энергии
 +{1} к макс. HP";
 Content;card.item_ultimate_fan.title;Ultimate Fan;Веер ульты;
 Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
@@ -854,10 +854,10 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} к макс. HP";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;Осколочная ульта;
 Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
-+{1} max HP";"Попадания ульты выпускают 3 осколка, каждый наносит {0} урона
++{1} max HP";"Снаряды ульты при попадании разлетаются на 3 осколка, каждый наносит {0} урона
 +{1} к макс. HP";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Танцор клинков;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;"Бумеранг, который возвращается, и сюрикены, которые охотятся на врагов. Карты снарядов действуют на то и другое.";
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;"Бумеранг, который возвращается, и сюрикены, которые охотятся на врагов. Карты снарядов действуют на то и другое. За убийства ты получаешь 4x энергии ульты.";
 Content;spec.rogue_bombardier.name;Bombardier;Подрывник;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";"Взрывается всё: растущий веер бомб, гигантская бомба, которая разлетается на части, и перекат, из которого сыплются бомбы.";
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Бумеранг Badlands;
@@ -869,7 +869,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Перекат Badlands;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"-40% к перезарядке переката
-+30% к скорости переката";
++30% к скорости и дальности переката";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Сюрикены Badlands;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
 -40% Shuriken energy cost
@@ -887,7 +887,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Кувырок Badlands;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"-40% к перезарядке переката
-+30% к скорости переката";
++30% к скорости и дальности переката";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Гигантская бомба Badlands;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% Giant Bomb energy cost
@@ -895,7 +895,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% к затратам энергии гигантской бомбы
 +30% к размеру взрыва гигантской бомбы";
 Content;card.rogue_bomb_area.title;Big Blast;Большой взрыв;
-Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} к размеру взрыва бомб;
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} к размеру взрыва бомб основной атаки;
 Content;card.rogue_bomb_cooldown.title;Quick Hands;Быстрые пальцы;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;-{0} к перезарядке бомб;
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;Мешок бомб;
@@ -903,7 +903,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;+{0} к числу бомб;
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;Быстрый бросок;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;+{0} к скорости броска гигантской бомбы;
 Content;card.rogue_bomb_ult_area.title;Big Boom;Большой бабах;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} к размеру взрыва гигантской бомбы;
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} к размеру взрыва гигантской бомбы (и малых бомб);
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;Короткий фитиль;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к затратам энергии ульты;
 Content;card.rogue_pulse_area.title;Extra Boomerang;Ещё один бумеранг;
@@ -917,57 +917,57 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} к з�
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;Острые сюрикены;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;+{0} к урону сюрикенов;
 Content;card.rogue_shift_anim_speed.title;Swift Roll;Быстрый перекат;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} к скорости переката;
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} к скорости и дальности переката;
 Content;card.rogue_shift_cooldown.title;Nimble;Ловкач;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} к перезарядке переката;
 Content;shop.perm_rogue_explosives.title;Explosives;Взрывчатка;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;Подрывник: +1 бомба за уровень (до +5). Танцор клинков: +1 бумеранг за уровень (до +5).;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Бросок меча;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч: он наносит врагу 100% урона, отскакивает к следующим и исчезает. Сначала поражает 1 врага.";
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Бросаешь вращающийся самонаводящийся меч, который наносит 100% урона 1 врагу. Каждый полученный отскок поражает ещё одного врага, тоже на 100%.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Ярость;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый удар мечом лечит тебя за каждого задетого врага.";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, брошенные мечи летят вдвое быстрее, парящие мечи атакуют на 50% быстрее, а каждый брошенный меч восстанавливает 3% макс. HP за поражённого врага (до 3 врагов).";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Буря мечей;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Твой клон бросает веер самонаводящихся мечей, каждый отскакивает между 3 врагами, а парящие мечи разом вылетают и возвращаются.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Раскол земли;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";"Бьёшь мечом и раскалываешь землю перед собой. Удар оглушает врагов, а разлом замедляет и ранит тех, кто на нём стоит.";
 Content;skill.barbarian_earthquake.1.name;Fury;Ярость;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь больше урона и двигаешься быстрее, а каждый удар мечом лечит тебя за каждого задетого врага.";
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";"Несколько секунд ты наносишь на 50% больше урона, двигаешься на 50% быстрее, а каждый взмах меча восстанавливает 3% макс. HP за поражённого врага (до 3 врагов).";
 Content;skill.barbarian_earthquake.2.name;Leap;Прыжок;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";Подпрыгиваешь и обрушиваешься на землю. Во все стороны летят клинки и отбрасывают врагов.;
 Content;skill.druid_primal_fury.0.name;Claws;Когти;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";В облике медведя рвёшь врагов перед собой тяжёлыми когтями.;
 Content;skill.druid_primal_fury.1.name;Roar;Рёв;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Ревёшь, притягиваешь к себе врагов рядом и оглушаешь их. Восстанавливаешь 3% макс. HP за каждого оглушённого врага (до 5). Несколько секунд получаешь меньше урона.";
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Ревёшь, притягиваешь к себе врагов рядом и оглушаешь их. Восстанавливаешь 3% макс. HP за каждого оглушённого врага (до 5). 5 с получаешь на 50% меньше урона.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Удар головой;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Мчишься в сторону прицела, неуязвимый для урона. Там, где остановишься, притягиваешь врагов даже издалека и оглушаешь их, а земля продолжает трястись и наносить им урон.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Мчишься в сторону прицела, неуязвимый для урона. Там, где остановишься, притягиваешь врагов даже издалека и оглушаешь их, а в земле остаётся разлом, который наносит им урон.";
 Content;skill.druid_verdant_grace.0.name;Vines;Лозы;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Вокруг тебя из земли вырываются лозы. Они слабо ранят задетых врагов, но сильно их отравляют.";
 Content;skill.druid_verdant_grace.1.name;Owl;Сова;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Превращаешься в сову: ты быстрее на 30% и в полёте восстанавливаешь 10% макс. HP. Лозы продолжают атаковать, а сова сбрасывает грибы, которые охотятся на врагов и отравляют их. Нажми ещё раз, чтобы вернуться в свой облик.";
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Превращаешься в сову на 5 с: ты быстрее на 30% и восстанавливаешь 2% макс. HP в секунду. Лозы продолжают атаковать, а сова сбрасывает грибы, которые охотятся на врагов и отравляют их. Нажми ещё раз, чтобы вернуться в свой облик раньше.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Листья;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Буря листьев бьёт врагов на экране и сильно их отравляет.;
 Content;skill.mage_immolation.0.name;Flamethrower;Огнемёт;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;"Выдыхаешь конус огня, который следует за прицелом. Огонь жжёт сильно: враги горят 4 секунды.";
 Content;skill.mage_immolation.1.name;Combustion;Воспламенение;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Телепортируешься в сторону прицела. После телепорта горение у всех врагов вокруг взрывается разом, и огонь перекидывается дальше.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Телепортируешься в сторону прицела. После телепорта каждый горящий враг вокруг взрывается, получает 150% оставшегося урона от горения, и огонь перекидывается на врагов рядом с ним.";
 Content;skill.mage_immolation.2.name;Fireball;Огненный шар;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;"Бросаешь огненный шар, который взрывается при попадании и оставляет огненный след, обжигающий всех, кто по нему пройдёт.";
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Огнемёт;
-Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";"Выдыхаешь конус огня, который следует за прицелом. Основной урон наносят твои фениксы.";
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";"Выдыхаешь конус огня, который следует за прицелом и наносит половину урона. Карты, повышающие урон основной атаки, усиливают и фениксов.";
 Content;skill.mage_phoenix_pact.1.name;Rebirth;Перерождение;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Телепортируешься в сторону прицела. Фениксы исчезают вместе с тобой и перерождаются вокруг тебя, каждый со взрывом.";
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Телепортируешься в сторону прицела. Постоянные фениксы исчезают вместе с тобой и перерождаются вокруг тебя, каждый со взрывом.";
 Content;skill.mage_phoenix_pact.2.name;Flock;Стая фениксов;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;"Клон призывает стаю фениксов, которые несколько секунд сражаются рядом с тобой.";
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;"Клон призывает 2 временных фениксов, которые появляются со взрывом и 10 с сражаются рядом с тобой.";
 Content;skill.ranger_beastmaster.0.name;Arrow;Стрела;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Стреляешь в сторону прицела. Стрела помечает добычу: медведь охотится на неё и бьёт сильнее.;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Стреляешь в сторону прицела. Стрела помечает одного врага на 5 с: медведь и волки охотятся на него и наносят ему на 50% больше урона.;
 Content;skill.ranger_beastmaster.1.name;Roar;Рёв;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Свистишь, и медведь на несколько секунд отвлекает врагов рядом на себя. Если медведя нет, свист призовёт его.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Свистишь, и 4 с обычные враги рядом с медведем атакуют его, а не тебя. Если медведя нет, свист призовёт его.";
 Content;skill.ranger_beastmaster.2.name;Pack;Стая;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;"Клон свистит и призывает волчью стаю, которая несколько секунд сражается рядом с тобой.";
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;"Клон свистит и призывает 3 волков, которые 10 с сражаются рядом с тобой.";
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Багровая стрела;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;"Стреляешь багровыми стрелами, которые пробивают 2 врагов. Кровотечение накапливается до 5 стаков.";
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;"Стреляешь багровыми стрелами, которые пробивают 2 врагов и вызывают кровотечение на 4 с. Кровотечение накапливается до 5 стаков.";
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;Кровопускание;
-Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";"Разом взрываешь кровотечение у всех врагов на экране. Из каждого кровоточащего врага выпадает сфера крови, которая тебя лечит.";
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";"Взрываешь кровотечение у всех врагов на экране, и весь оставшийся урон наносится сразу. Из каждого кровоточащего врага вылетает сфера крови, которая летит к тебе и восстанавливает 1% макс. HP (до 20 сфер).";
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;Вихрь ножей;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;"Кружишься и бросаешь ножи во все стороны. Они вызывают кровотечение и остаются на земле, раня всех, кто на них наступит.";
 Content;skill.rogue_bloodletter.0.name;Boomerang;Бумеранг;
@@ -975,39 +975,39 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;Перекат;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Перекатываешься в сторону прицела сквозь врагов, неуязвимый для урона. Там, где остановишься, бросаешь бумеранги.";
 Content;skill.rogue_bloodletter.2.name;Shurikens;Сюрикены;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Клон обрушивает дождь сюрикенов, которые охотятся на врагов. Каждый поражает 3 врагов и возвращается.";
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Клон бросает 8 сюрикенов, которые охотятся на врагов. Каждый поражает 3 разных врагов и возвращается.";
 Content;skill.rogue_bombardier.0.name;Bombs;Бомбы;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";Бросаешь веер бомб в сторону прицела. Каждая взрывается и наносит урон по области. Карты снарядов действуют и на них.;
 Content;skill.rogue_bombardier.1.name;Roll;Перекат;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Перекатываешься в сторону прицела сквозь врагов, неуязвимый для урона. По обе стороны сыплются маленькие бомбы, а там, где остановишься, падает бомба побольше.";
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Гигантская бомба;
-Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";Бросаешь гигантскую бомбу в сторону прицела. Она взрывается на огромной площади и разлетается вокруг на 6 бомб поменьше.;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";"Бросаешь гигантскую бомбу в сторону прицела. Она взрывается на огромной площади и разлетается вокруг на 6 бомб поменьше, каждая с 25% её урона.";
 Content;spec.cleric_benediction.name;Benediction;Благословение;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Вокруг тебя кружат божественные сферы и охотятся на врагов, а ульта возводит огромное святилище. Ты постепенно восстанавливаешь HP.";
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Вокруг тебя кружат божественные сферы и охотятся на врагов, а ульта возводит огромное святилище. Ещё ты восстанавливаешь 1% макс. HP в секунду.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Божественные сферы;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";"Сферы кружат вокруг тебя и ранят врагов, которых касаются. Когда ты атакуешь, каждая сфера летит за врагом, отскакивает ещё к 2 врагам рядом (100% / 75% / 50% урона) и возвращается.";
 Content;skill.cleric_benediction.1.name;Prayer;Молитва;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Молишься и восстанавливаешь 10% макс. HP за 4 волны. Можно применять на ходу.;
 Content;skill.cleric_benediction.2.name;Sanctuary;Святилище;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;"Клон молится и возводит огромное святилище, которое бьёт всех врагов на экране и лечит тебя.";
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;"Клон молится и возводит огромное святилище, которое бьёт всех врагов на экране и восстанавливает 10% макс. HP.";
 Content;spec.cleric_penance.name;Penance;Покаяние;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;"Твой посох выпускает огненную змею, которая прыгает между врагами и ставит на них метки. Молитва и ульта взрывают метки.";
 Content;skill.cleric_penance.0.name;Fire Whip;Огненный хлыст;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Огненная змея вылетает из посоха и хлещет врагов одного за другим, поджигая и помечая каждого. Первый получает полный урон, остальные половину.";
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Огненная змея вылетает из посоха и хлещет до 4 врагов, поджигает их на 3 с и оставляет метку, которая держится до взрыва. Первый получает полный урон, остальные половину.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Молитва правосудия;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв немного лечит тебя.;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв восстанавливает 0.5% макс. HP (до 10% за применение).;
 Content;skill.cleric_penance.2.name;Judgment;Правосудие;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Клон помечает всех врагов на экране и взрывает метки: враги парализованы и получают периодический урон. Каждый взрыв немного лечит тебя.;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Клон помечает всех врагов на экране и взрывает метки: враги парализованы и 4 с получают урон. Каждый взрыв восстанавливает 0.5% макс. HP (до 10% за применение).;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Благодать Badlands;
 Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
-+2 Orbs";"+50% к урону сфер
++2 Orbs";"+50% к урону сфер (кружащих и атакующих)
 -40% к перезарядке атаки
 +2 сферы";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Набожность Badlands;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (heals sooner)";"-40% к перезарядке молитвы
-+30% к скорости молитвы";
++30% к скорости молитвы (лечит раньше)";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Святилище Badlands;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 -40% Ultimate energy cost";"+80% к урону святилища
@@ -1017,27 +1017,27 @@ Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 -40% Fire Snake cooldown
 +2s Burn duration";"+50% к урону огненной змеи
 -40% к перезарядке огненной змеи
-+2 с к длительности огня";
++2 с к длительности горения";
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Молитва Badlands;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (marks explode sooner)";"-40% к перезарядке молитвы
-+30% к скорости молитвы";
++30% к скорости молитвы (метки взрываются раньше)";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Вердикт Badlands;
 Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Ultimate duration";"+50% к урону правосудия
++30% Ultimate duration";"+50% к урону ульты
 -40% к затратам энергии ульты
-+30% к длительности правосудия";
++30% к длительности ульты";
 Content;card.cleric_cooldown.title;Swift Faith;Быстрая вера;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;-{0} к перезарядке атаки;
 Content;card.cleric_fire_duration.title;Lasting Embers;Негаснущие угли;
-Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} с к длительности огня;
+Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} с к длительности горения;
 Content;card.cleric_prayer_area.title;Wide Orbit;Широкая орбита;
 Content;card.cleric_prayer_area.desc;+{0} Orbit Size;+{0} к размеру орбиты;
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;Гневная молитва;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;+{0} к урону ульты;
 Content;card.cleric_prayer_duration.title;Long Judgment;Долгое правосудие;
-Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} к длительности правосудия;
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} к длительности ульты (паралич и урон);
 Content;card.cleric_projectile_speed.title;Swift Light;Быстрый свет;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;+{0} к скорости огненной змеи / сфер;
 Content;card.cleric_projectiles.title;Holy Volley;Святой залп;
@@ -1045,9 +1045,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;+{0} к числу о
 Content;card.cleric_range.title;Far Sight;Дальний взор;
 Content;card.cleric_range.desc;+{0} Attack Range;+{0} к дальности атаки;
 Content;card.cleric_regen.title;Blessed Aura;Благословенная аура;
-Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Ты восстанавливаешь {0} макс. HP в секунду;
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Ты восстанавливаешь ещё {0} макс. HP в секунду;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Быстрая молитва;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} к скорости молитвы;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} к скорости молитвы (лечит раньше);
 Content;card.cleric_shift_cooldown.title;Devout;Набожность;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} к перезарядке молитвы;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Терпеливая молитва;
@@ -1057,21 +1057,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;-{0} к за
 Content;shop.perm_cleric_faith.title;Faith;Вера;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;+1 огненная змея (Благословение: +1 сфера) за уровень (до +5).;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;Божественная эгида;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;Удар щитом и ульта дают заряды щита. Каждый заряд увеличивает прочность защитного пузыря на 1/4 твоих текущих HP. Пузырь поглощает урон.;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;"Удар щитом и ульта дают заряды щита. Каждый добавляет 25% твоих текущих HP к защитному пузырю. Он поглощает урон, пока не лопнет (предел: твои макс. HP).";
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Бросок молота;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;"Бросаешь на небольшое расстояние молот, который взрывается при попадании.";
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Удар щитом;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Бьёшь щитом вокруг себя: отбрасываешь и оглушаешь врагов, а заодно бросаешь молоты. Во время удара ты неуязвим для урона. Даёт 1 заряд щита.";
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Бьёшь щитом вокруг себя: отбрасываешь врагов, оглушаешь их и бросаешь те же молоты, что и основной атакой. Во время удара ты неуязвим для урона. Даёт 1 заряд щита.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Кружащие мечи;
-Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";"Призываешь мечи, которые кружат вокруг тебя и бьют каждого врага, которого касаются. Даёт 2 заряда щита.";
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";"Призываешь 2 меча, которые 8 с кружат вокруг тебя и бьют каждого врага, которого касаются. Даёт 2 заряда щита.";
 Content;spec.paladin_judgment.name;Judgment;Правосудие;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;"Твои молоты отбрасывают и оглушают врагов. Навык выживания бросает рикошетящий щит, а ульта обрушивает молот с неба.";
 Content;skill.paladin_judgment.0.name;Hammer Throw;Бросок молота;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Бросаешь молот, который взрывается при попадании. Каждый удар отбрасывает врагов и ненадолго оглушает, до 2 раз на врага.";
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Бросаешь молот, который взрывается при попадании и отбрасывает врагов каждым ударом. Ещё он ненадолго оглушает, но только 2 раза на врага.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Щит мстителя;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";"Бросаешь самонаводящийся щит, который никогда не промахивается: он бьёт врага, оглушает его, отскакивает к следующему и возвращается к тебе. Поражает 3 врагов.";
 Content;skill.paladin_judgment.2.name;Sky Hammer;Небесный молот;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Клон обрушивает с неба гигантский молот туда, куда ты целишься. В авторежиме молот падает на босса или самую большую орду. Он стягивает к центру всех врагов на экране, а затем сокрушает и оглушает их.";
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Клон обрушивает с неба гигантский молот туда, куда ты целишься (в авторежиме на босса или самую большую орду). Он стягивает к центру всех обычных врагов на экране, а затем сокрушает и оглушает тех, кто под ним.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Молот Badlands;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1117,9 +1117,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;+{0} к �
 Content;card.paladin_blade_speed.title;Whirling Steel;Вихрь стали;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;+{0} к скорости кружащих мечей;
 Content;card.paladin_blades.title;Blade Choir;Хор мечей;
-Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Вдвое больше кружащих мечей;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Вдвое больше кружащих мечей (2 > 4 > 8);
 Content;card.paladin_bubble_size.title;Greater Aegis;Большая эгида;
-Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;+{0} к прочности щита за заряд;
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;Заряды щита сильнее на {0};
 Content;card.paladin_cooldown.title;Quick Throw;Быстрый бросок;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;-{0} к перезарядке броска молота;
 Content;card.paladin_hammer_area.title;Heavy Impact;Мощный удар;
@@ -1137,13 +1137,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;-{0} к з
 Content;shop.perm_paladin_hammers.title;Hammers;Молоты;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;+1 молот за уровень (до +5).;
 Content;spec.gunslinger_deadeye.name;Deadeye;Снайпер;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;Твои пули пробивают врагов насквозь и чаще наносят критический урон.;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;"Твои пули пробивают 3 врагов, и у них +10% к шансу крита.";
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;Пробивной выстрел;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;"Стреляешь быстрыми пулями, которые пробивают врагов насквозь.";
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;Заряженный выстрел;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;Твой следующий залп начинается с дополнительного огромного выстрела. Он пробивает всё на одной линии и отталкивает тебя назад.;
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;Меткий глаз;
-Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";"Выпускаешь пули, которые всегда попадают в ближайшего врага. Каждый выстрел критический.";
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";"Выпускаешь пули, которые всегда попадают в ближайшего врага. Каждый выстрел критический, даже по боссам.";
 Content;spec.gunslinger_hellfire.name;Hellfire;Адское пламя;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;"Стреляешь вблизи веером горящей дроби, которая поджигает землю.";
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;Адский веер;
@@ -1185,7 +1185,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;+{0} к у�
 Content;card.gunslinger_cooldown.title;Quick Draw;Быстрый курок;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;-{0} к перезарядке основной атаки;
 Content;card.gunslinger_patch_duration.title;Lingering Flames;Стойкое пламя;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} с к длительности огня на земле;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} с к длительности огня на земле (все навыки);
 Content;card.gunslinger_pierce.title;Armor Piercer;Бронебойные пули;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;"+{0} к числу врагов, которых пробивает пуля";
 Content;card.gunslinger_primary_damage.title;Hollow Points;Экспансивные пули;
@@ -1195,7 +1195,7 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} �
 Content;card.gunslinger_range.title;Long Barrel;Длинный ствол;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} к дальности пуль;
 Content;card.gunslinger_recoil.title;Big Kick;Сильная отдача;
-Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} к отдаче от навыка выживания;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} к дальности отдачи от навыка выживания;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Быстрая перезарядка;
 Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Жгучий залп;
@@ -1209,25 +1209,25 @@ Content;card.gunslinger_ult_cost_hellfire.desc;-{0} Ultimate Energy Cost;-{0} к
 Content;card.gunslinger_ult_damage.title;Final Round;Последняя пуля;
 Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;+{0} к урону ульты;
 Content;card.gunslinger_ult_shots.title;Bullet Storm;Шквал пуль;
-Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Больше выстрелов ульты (5 > 8 > 12);
+Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Ульта стреляет больше раз (5 > 8 > 12);
 Content;shop.perm_gunslinger_bullets.title;Bullets;Пули;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 пуля за уровень, до +5 (Адское пламя: +1 веер).";
 Content;spec.assassin_executor.name;Executor;Палач;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Твои клинки пронзают врагов по прямой, охотятся на самых раненых и казнят слабых.";
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Твои клинки пронзают врагов по прямой, дополнительные клинки охотятся на самых раненых, а ослабленных врагов ты казнишь.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Выпад палача;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Пронзаешь врагов клинками по прямой. Дополнительные клинки охотятся на самых раненых. Слабых врагов ждёт казнь. Клон-ниндзя атакует вместо тебя, а потом 2 с остаётся на месте, приманивает врагов рядом и бьёт их.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Пронзаешь врагов по прямой и казнишь обычных, у кого осталось меньше 15% HP. Дополнительные клинки охотятся на самых раненых и наносят половину урона. Клон-ниндзя атакует за тебя, а потом ещё 2 с приманивает и бьёт врагов рядом.";
 Content;skill.assassin_executor.1.name;Backstab;Удар в спину;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Телепортируешься за спину врагу, в которого целишься, и бьёшь. Убийство сбрасывает перезарядку.";
 Content;skill.assassin_executor.2.name;Shadow Form;Облик тени;
-Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";Становишься невидимым и атакуешь без перезарядки. Каждый удар критический. Боссы и мини-боссы всё равно тебя видят.;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";"Становишься невидимым и бьёшь основной атакой без перезарядки, с уроном ульты. Клинки всегда критуют по обычным врагам и казнят их, если HP ниже 30%. Боссы и мини-боссы всё равно тебя видят.";
 Content;spec.assassin_shadow.name;Shadow;Тень;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";"Твои клинки оставляют тени, которые приманивают орду, а телепорт оставляет тень, которая взрывается.";
 Content;skill.assassin_shadow.0.name;Shadow Circle;Круг теней;
-Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";"Бросаешь клинки вокруг себя. Там, где клинок остановится, тень приманивает орду. Клон-ниндзя атакует вместо тебя, а потом 2 с остаётся на месте, приманивает врагов рядом и бьёт их.";
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";"Бросаешь клинки вокруг себя. Там, где клинок остановится, тень приманивает орду, а потом взрывается. Клон-ниндзя атакует вместо тебя, а потом 2 с остаётся на месте, приманивает врагов рядом и бьёт их.";
 Content;skill.assassin_shadow.1.name;Exploding Shadow;Взрывная тень;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;"Телепортируешься и оставляешь позади тень, которая взрывается.";
 Content;skill.assassin_shadow.2.name;Shadow Form;Облик тени;
-Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";Становишься невидимым и атакуешь без перезарядки. Твои тени бьют врагов рядом. Боссы и мини-боссы всё равно тебя видят.;
+Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";"Становишься невидимым и бьёшь основной атакой без перезарядки, с уроном ульты. Твои тени бьют врагов, которые их касаются. Боссы и мини-боссы всё равно тебя видят.";
 Content;card.assassin_backstab_damage.title;Twist the Knife;Нож в ране;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} к урону удара в спину;
 Content;card.assassin_blades.title;Extra Blade;Ещё один клинок;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} к шансу крит
 Content;card.assassin_elite_damage.title;Giant Slayer;Убийца гигантов;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} к урону по боссам и мини-боссам;
 Content;card.assassin_execute_threshold.title;Mercy Kill;Удар милосердия;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);"+{0} к порогу HP, ниже которого монстров ждёт казнь";
+Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} к порогу HP для казни (изначально 15%);
 Content;card.assassin_explosion_area.title;Wide Blast;Широкий взрыв;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} к области взрывной тени;
 Content;card.assassin_explosion_damage.title;Volatile Shade;Нестабильная тень;
@@ -1253,9 +1253,9 @@ Content;card.assassin_range.desc;+{0} Blade Range;+{0} к дальности к�
 Content;card.assassin_shadow_count.title;Twin Shades;Тени-близнецы;
 Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} к числу теней от клинка;
 Content;card.assassin_shadow_duration.title;Lingering Shade;Стойкая тень;
-Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} с к длительности теней;
+Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} с к длительности теней от твоих клинков;
 Content;card.assassin_shadow_slow.title;Cold Shade;Холодная тень;
-Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Тени ненадолго замораживают монстров, которые их касаются";
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Тени от твоих клинков замораживают врагов, которые их касаются, на 0.5 с";
 Content;card.assassin_shift_cooldown.title;Quick Step;Быстрый шаг;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.assassin_teleport_range.title;Far Step;Дальний шаг;
@@ -1289,7 +1289,7 @@ Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 When a blade's shadow fades, it strikes the nearest enemy";"+50% к урону основной атаки
 -40% к перезарядке основной атаки
-Исчезая, тень бьёт ближайшего монстра";
+Исчезая, тень от клинка бьёт ближайшего врага";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Приманки Badlands;
 Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
 The teleport leaves 3 Exploding Shadows";"-40% к перезарядке навыка выживания
@@ -1305,37 +1305,37 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Жертва;
 Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;"Каждый выстрел стоит тебе крови и вызывает у врагов кровотечение. Поглощай жизнь всех врагов на экране, чтобы лечиться: кровоточащие дают намного больше HP.";
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Цена крови;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;"Стреляешь сгустками крови, которые вызывают кровотечение. Каждый выстрел стоит немного HP, но никогда не опустит их ниже 10%.";
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;"Стреляешь сгустками крови, которые вызывают кровотечение. Каждая атака стоит 5% макс. HP. Атаковать нельзя, если после этого останется меньше 10%.";
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Массовое поглощение;
-Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";"Поглощаешь жизнь всех врагов на экране. Каждый немного лечит тебя, а кровоточащие лечат намного сильнее.";
+Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";"Наносишь урон всем врагам на экране и поглощаешь их кровь. Каждый немного лечит тебя, а кровоточащие лечат намного сильнее.";
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Кольцо крови;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;"Подпрыгиваешь и выпускаешь кольцо крови, которое растёт в 3 этапа. У каждого задетого врага начинается кровотечение.";
 Content;spec.bloodmage_summoner.name;Summoner;Призыватель;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Ты начинаешь с кровавым элементалем. Поглотив жизнь врага, ты создаёшь ещё одного элементаля, а ульта призывает целую группу.";
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Ты начинаешь с кровавым элементалем. Поглощая жизнь врага и применяя ульту, ты призываешь временных кровавых элементалей.";
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Сгусток крови;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Стреляешь веером сгустков крови.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Поглощение и призыв;
-Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";"Поглощаешь жизнь ближайшего врага, восстанавливаешь много HP и создаёшь на его месте временного кровавого элементаля.";
+Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";"Наносишь урон ближайшему врагу и поглощаешь его жизнь, восстанавливаешь много HP и призываешь рядом с ним временного кровавого элементаля на 20 с.";
 Content;skill.bloodmage_summoner.2.name;Blood Ring;Кольцо крови;
-Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";"Подпрыгиваешь и выпускаешь кольцо крови, которое растёт в 3 этапа, и призываешь вокруг себя временных кровавых элементалей.";
+Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";"Подпрыгиваешь и выпускаешь кольцо крови, которое растёт в 3 этапа, и призываешь вокруг себя 5 временных кровавых элементалей на 10 с.";
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Мученичество Badlands;
 Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 Attacks cost no HP while you are below 50%";"+50% к урону основной атаки
 -40% к перезарядке основной атаки
-Выстрелы не тратят HP, пока у тебя меньше 50% HP";
+Атаки не тратят HP, пока у тебя меньше 50% HP";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Кровоизлияние Badlands;
 Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
 -40% Survival cooldown
 Draining a bleeding enemy makes up to 3 enemies near it bleed";"+50% к урону навыка выживания
 -40% к перезарядке навыка выживания
-Если поглотить жизнь кровоточащего врага, кровотечение распространится на врагов рядом с ним";
+Если поглотить жизнь кровоточащего врага, кровотечение получат до 3 врагов рядом с ним";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Кровавая баня Badlands;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals 1% of your max HP for each enemy hit that was already bleeding";"+50% к урону ульты
 -40% к затратам энергии ульты
-Кольцо восстанавливает тебе 1% HP за каждого задетого кровоточащего врага";
+Кольцо восстанавливает 1% макс. HP за каждого задетого врага, у которого уже было кровотечение";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Жатва Badlands;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1353,7 +1353,7 @@ Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"+50% к урону ульты
 -40% к затратам энергии ульты
-Временные элементали взрываются кровью, когда исчезают";
+Временные элементали взрываются, когда исчезают, и наносят урон одной своей атаки";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;Открытые раны;
 Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;+{0} к урону кровотечения;
 Content;card.bloodmage_bleed_duration.title;Slow Clotting;Плохая свёртываемость;
@@ -1365,13 +1365,13 @@ Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;+{0} к урону
 Content;card.bloodmage_drain_heal.title;Blood Feast;Кровавый пир;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;+{0} к лечению от навыка выживания за кровоточащих врагов;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Дешёвая кровь;
-Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;-{0} к затратам HP за выстрел;
+Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;-{0} к затратам HP за атаку;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Ярость элементаля;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;+{0} к скорости атаки элементаля;
 Content;card.bloodmage_pet_cooldown.title;Elemental Haste;Проворство элементаля;
-Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;-{0} к перезарядке атаки элементаля;
+Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;-{0} к паузе между атаками элементалей;
 Content;card.bloodmage_pet_size.title;Greater Elemental;Большой элементаль;
-Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;+{0} к размеру элементаля;
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;+{0} к размеру и области атаки элементалей;
 Content;card.bloodmage_primary_damage.title;Thick Blood;Густая кровь;
 Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.bloodmage_projectiles.title;Blood Volley;Кровавый залп;
@@ -1399,39 +1399,39 @@ Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;+{0} к урону �
 Content;shop.perm_bloodmage_projectiles.title;Blood;Кровь;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;Твоя атака выпускает на 1 сгусток крови больше за уровень.;
 Content;card.bloodmage_ult_rings.title;More Spikes;Больше шипов;
-Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";+{0} к числу колец шипов;
+Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";"+{0} к числу колец крови, на другой группе врагов";
 Content;card.barbarian_crack_slow.title;Heavy Crack;Вязкий разлом;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;+{0} к замедлению от разлома;
 Content;card.barbarian_sharp_blades.title;Sharp Blades;Острые клинки;
-Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} к урону мечей;
+Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} к урону парящих мечей;
 Content;card.barbarian_stone_skin.title;Stone Skin;Каменная кожа;
-Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;-{0} к получаемому урону;
+Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;+{0} к снижению урона;
 Content;card.ranger_bigger_pack.title;Bigger Pack;Большая стая;
 Content;card.ranger_bigger_pack.desc;+{0} Wolves;+{0} к числу волков;
 Content;card.ranger_hemorrhage.title;Hemorrhage;Кровоизлияние;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;+{0} к макс. стакам кровотечения;
 Content;card.ranger_marked_prey.title;Marked Prey;Помеченная добыча;
-Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} к урону по помеченной добыче;
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} к урону медведя и волков по помеченной добыче;
 Content;card.ranger_primary_damage.title;Sharp Arrows;Острые стрелы;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Жадное кровопускание;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} к лечению за сферу;
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} макс. HP к лечению за сферу (изначально 1%);
 Content;card.mage_bigger_flock.title;Bigger Flock;Большая стая фениксов;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} к числу фениксов в стае;
 Content;card.mage_living_embers.title;Living Embers;Живые угли;
-Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} к макс. числу углей;
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} к макс. числу углей (изначально 8);
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Гнездо фениксов;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} к числу фениксов;
 Content;card.mage_primary_damage.title;Searing Flames;Жгучее пламя;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} к урону основной атаки;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Жадное воспламенение;
-Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} к урону воспламенения;
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} к урону воспламенения (изначально 150%);
 Content;card.druid_feral_primary_damage.title;Sharp Claws;Острые когти;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} к урону когтей;
 Content;card.druid_feral_thick_hide.title;Thick Hide;Толстая шкура;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;+{0} к снижению урона;
 Content;card.druid_forest_spores.title;Spores;Споры;
-Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} к числу врагов на гриб;
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} к числу отравленных врагов на гриб (изначально 3);
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;Острый край;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;+{0} к урону бумеранга;
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;Больше сюрикенов;
@@ -1439,17 +1439,17 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;+{0} к числу �
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;Рикошетящее лезвие;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;+{0} к числу врагов на сюрикен;
 Content;card.rogue_bomb_giant_shards.title;More Shards;Больше осколков;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} к числу осколков гигантской бомбы;
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} к числу малых бомб из гигантской;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Взрывной след;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} к числу бомб с каждой стороны переката;
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} к числу бомб с каждой стороны переката (изначально 3);
 Content;card.cleric_fire_jumps.title;Spreading Fire;Расползающийся огонь;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} к числу прыжков огня;
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} к числу прыжков огненной змеи (изначально 3);
 Content;card.cleric_mark_heal.title;Merciful Judgment;Милосердное правосудие;
-Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} к макс. лечению от взрыва меток;
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} макс. HP к пределу лечения от взрыва меток (изначально 10%);
 Content;card.cleric_orb_damage.title;Radiant Orbs;Сияющие сферы;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} к урону сфер при касании;
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;Освящённая земля;
-Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;+{0} к лечению от святилища;
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;Святилище восстанавливает ещё {0} макс. HP;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;Широкий удар;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;+{0} к размеру небесного молота;
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;Тяжёлый молот;
@@ -1457,9 +1457,9 @@ Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;+{0} к ур�
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;Рикошетящий щит;
 Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;+{0} к числу рикошетов щита;
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;Рикошетящий меч;
-Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);+{0} к числу рикошетов меча;
+Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);+{0} к числу рикошетов меча (бросок и ульта);
 Content;card.any_pet_count.title;More Pets;Больше питомцев;
-Content;card.any_pet_count.desc;+{0} Pet;+{0} к числу питомцев (до 4);
+Content;card.any_pet_count.desc;+{0} Pet;+{0} к числу питомцев;
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Бросок Badlands;
 Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 -40% Throw cooldown
@@ -1470,9 +1470,9 @@ Content;card.badlands_barbarian_blades_shift.title;Badlands Fury;Ярость Ba
 Content;card.badlands_barbarian_blades_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+1 Sword Ricochet";"+50% к урону ярости
++1 Sword Ricochet";"+50% к урону во время ярости
 -40% к перезарядке ярости
-+30% к скорости и длительности ярости
++30% к длительности ярости
 +1 рикошет меча";
 Content;card.badlands_barbarian_blades_ultimate.title;Badlands Storm;Буря Badlands;
 Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
@@ -1485,12 +1485,12 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +2 меча бури
 +1 рикошет меча";
 Content;shop.perm_signature.title;Legendary Weapon;Легендарка;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;"Усиливает оружие каждого героя, за уровень: Следопыт +1 стрела · Маг +10% к области пламени · Варвар: Пробуждённые мечи +1 рикошет меча, Землетрясение +5% к размеру · Друид: Благодать леса +1 лоза, Первобытная ярость +5% к размеру медведя · Разбойник: Подрывник +1 бомба, Танцор клинков +1 бумеранг · Жрец +1 огненная змея (Благословение: +1 сфера) · Паладин +1 молот · Стрелок +1 пуля (Адское пламя: +1 веер) · Ассасин +1 клинок · Маг крови +1 сгусток крови.";
-Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;Оружие каждого героя становится сильнее за уровень: Следопыт +1 стрела · Маг +10% к области пламени · Варвар +1 враг на меч (Землетрясение: +5% к размеру) · Друид +1 лоза (Первобытная ярость: +5% к размеру медведя) · Разбойник +1 бомба (Танцор клинков: +1 бумеранг) · Жрец +1 огненная змея (Благословение: +1 сфера) · Паладин +1 молот · Стрелок +1 пуля (Адское пламя: +1 веер) · Ассасин +1 клинок · Маг крови +1 сгусток крови.;
+Content;card.badlands_ranger_pack.title;Badlands Pack;Стая Badlands;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
--40% Ultimate energy cost";"+3 Wolves
--40% Ultimate energy cost";
-Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+-40% Ultimate energy cost";"+3 к числу волков
+-40% к затратам энергии ульты";
+Content;card.badlands_mage_flock.title;Badlands Flock;Фениксы Badlands;
 Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
--40% Ultimate energy cost";"+3 Flock Phoenixes
--40% Ultimate energy cost";
+-40% Ultimate energy cost";"+3 к числу фениксов в стае
+-40% к затратам энергии ульты";

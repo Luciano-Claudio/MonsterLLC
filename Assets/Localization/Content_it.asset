@@ -42,11 +42,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695812
-    m_Localized: 'Sanguinamento, Bruciatura e Veleno si accumulano sullo stesso nemico,
-      ma ogni stack infligge il 50% dei danni: 2 stack al livello 1, +1 stack per
-      livello
+    m_Localized: 'Sanguinamento, Bruciatura e Veleno ottengono +1 stack per livello
+      sullo stesso nemico. Gli stack extra infliggono il 50% dei danni
 
-      +{1} HP max'
+      +{1}
+      HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 908890112
@@ -54,10 +54,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 908890113
-    m_Localized: 'Delle fiamme ti orbitano intorno e incendiano i nemici che toccano:
-      {0} dei tuoi danni al secondo
+    m_Localized: 'Delle fiamme ti orbitano intorno. I nemici che toccano bruciano
+      per 3 s e subiscono {0} dei danni del tuo attacco primario al secondo
 
-      +{1} HP max'
+      +{1}
+      HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 908890114
@@ -75,7 +76,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 908890117
     m_Localized: 'Quando colpisci un nemico, rigeneri {0} dei tuoi HP max al secondo
-      per 3 s
+      per 3 s (non si accumula)
 
       +{1} HP max'
     m_Metadata:
@@ -135,8 +136,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 917278723
-    m_Localized: "I colpi e i danni nel tempo (DoT, aree, esplosioni) hanno {0} di
-      probabilit\xE0 di congelare il nemico per 1 s (boss: 0.5 s)\n+{1} HP max"
+    m_Localized: "Qualsiasi danno che infliggi ha {0} di probabilit\xE0 di congelare
+      il nemico per 1 s (boss: 0.5 s)\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 917278724
@@ -196,9 +197,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667329
-    m_Localized: "Quando un nemico muore con Sanguinamento, Bruciatura o Veleno,
-      c'\xE8 {0} di probabilit\xE0 che l'effetto passi a un massimo di 2 nemici vicini\n+{1}
-      HP max"
+    m_Localized: "I nemici che muoiono con Sanguinamento, Bruciatura o Veleno hanno
+      {0} di probabilit\xE0 di passare 1 stack di ogni effetto a un massimo di 2
+      nemici vicini\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 925667330
@@ -216,8 +217,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 925667333
-    m_Localized: "Il tuo pet (Fenice o Orso) ottiene +{0} danni, +5% velocit\xE0
-      d'attacco e +5% dimensioni\n+{1} HP max"
+    m_Localized: "I tuoi pet ottengono +{0} danni e met\xE0 di quel bonus in velocit\xE0
+      d'attacco e dimensioni\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 929861632
@@ -225,7 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 929861633
-    m_Localized: 'I colpi critici infliggono +{0} danni
+    m_Localized: '+{0} danni critici
 
       +{1} HP max'
     m_Metadata:
@@ -247,7 +248,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 929861637
     m_Localized: "I colpi critici hanno {0} di probabilit\xE0 di colpire di nuovo
-      il nemico per il 50% dei danni critici\n+{1} HP max"
+      il nemico con met\xE0 dei danni\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 929861638
@@ -352,7 +353,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638852
     m_Localized: "Uccidere un nemico mentre sei sotto il 40% di HP d\xE0 +25% danni
-      e +25% velocit\xE0 di movimento per 4 s"
+      e +25% velocit\xE0 di movimento per 4 s (non si accumula)"
     m_Metadata:
       m_Items: []
   - m_Id: 946638853
@@ -360,9 +361,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638854
-    m_Localized: Raddoppia il raggio del Magnete XP. Quando Attrazione magnetica
-      arriva al livello 10, tutto il loot della mappa (gemme XP e monete d'oro) vola
-      verso di te, da qualsiasi distanza
+    m_Localized: Raddoppia il raggio del Magnete. Quando Attrazione magnetica arriva
+      al livello 10, tutto il loot della mappa (gemme XP e monete d'oro) vola verso
+      di te, da qualsiasi distanza
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -370,8 +371,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638856
-    m_Localized: "Ogni colpo critico d\xE0 +2% danni e +2% velocit\xE0 di movimento
-      per 4 s. Fino a 10 stack"
+    m_Localized: "Ogni colpo critico d\xE0 +2% danni e +2% velocit\xE0 di movimento,
+      fino a 10 stack. Durano 4 s e ogni nuovo critico fa ripartire il tempo"
     m_Metadata:
       m_Items: []
   - m_Id: 950833152
@@ -414,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: 'Ogni 5 uccisioni: +1% danni per il resto della run (fino a +100%)'
+    m_Localized: 'Ogni 5 uccisioni in questa run: +1% danni (fino a +100%)'
     m_Metadata:
       m_Items: []
   - m_Id: 955027460
@@ -438,9 +439,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 959221761
-    m_Localized: "Raccogliere loot d\xE0 +20% velocit\xE0 di movimento per 2 s. Ogni
-      50 pezzi di loot raccolti, un impulso dorato marchia fino a 10 nemici vicini:
-      i nemici marchiati lasciano sempre una moneta d'oro"
+    m_Localized: "Raccogliere XP o oro d\xE0 +20% velocit\xE0 di movimento per 2
+      s. Ogni 50 raccolte, un impulso dorato marchia fino a 10 nemici vicini: i nemici
+      marchiati lasciano sempre una moneta d'oro"
     m_Metadata:
       m_Items: []
   - m_Id: 959221762
@@ -465,8 +466,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416067
-    m_Localized: "Dopo 1.5 s di movimento senza fermarti, subisci il 15% di danni
-      in meno finch\xE9 continui a muoverti"
+    m_Localized: "Dopo 1.5 s di movimento senza fermarti: +15% riduzione danni finch\xE9
+      continui a muoverti"
     m_Metadata:
       m_Items: []
   - m_Id: 963416068
@@ -484,8 +485,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: Ogni colpo consecutivo dell'attacco primario sullo stesso nemico
-      aumenta del 5% i danni del primario contro quel nemico (fino a +50%). Cambiare
-      bersaglio azzera il bonus
+      gli infligge +5% danni (fino a +50%). Colpire un altro nemico azzera il bonus
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -493,8 +493,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: Ogni colpo dell'attacco primario riduce il cooldown della Sopravvivenza
-      di 0.25 s (fino a 1.5 s al secondo)
+    m_Localized: "Ogni colpo dell'attacco primario toglie 0.25 s al cooldown rimanente
+      della tua abilit\xE0 di sopravvivenza (fino a 1.5 s al secondo)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -503,7 +503,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610373
     m_Localized: Dopo 2 s di movimento senza fermarti, il tuo prossimo attacco primario
-      infligge +50% danni con +30% area
+      infligge +50% danni con +30% area. Per ricaricarlo, fermati e riparti
     m_Metadata:
       m_Items: []
   - m_Id: 967610374
@@ -520,8 +520,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804673
-    m_Localized: 'Ogni volta che un nemico ti colpisce: +3% riduzione danni per 4
-      s. Fino a 5 stack'
+    m_Localized: 'Ogni volta che un nemico ti colpisce: +3% riduzione danni, fino
+      a 5 stack. Durano 4 s e ogni nuovo colpo fa ripartire il tempo'
     m_Metadata:
       m_Items: []
   - m_Id: 971804674
@@ -538,8 +538,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804677
     m_Localized: "Usare l'abilit\xE0 di sopravvivenza d\xE0 il 10% di energia Ulti
-      e scaglia fulmini su un massimo di 8 nemici vicini (prima i boss), stordendoli
-      per un attimo"
+      e scaglia fulmini su un massimo di 8 nemici vicini (prima i boss). Non infliggono
+      danni, ma stordiscono per 0.3 s"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -547,9 +547,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: "Ogni boss o miniboss che uccidi aumenta del 5% la quantit\xE0 di
-      energia Ulti che ottieni (fino a +50%). Uccidere un boss ricarica subito il
-      25% della tua Ulti"
+    m_Localized: "Ogni boss o miniboss ucciso in questa run aumenta del 5% l'energia
+      Ulti che ottieni (fino a +50%). Uccidere un boss d\xE0 anche subito il 25%
+      di energia Ulti"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -557,7 +557,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998977
-    m_Localized: 'Ogni 25 uccisioni: +1% HP max e +1% dimensioni (fino a +50%)'
+    m_Localized: 'Ogni 25 uccisioni in questa run: +1% HP max e +1% dimensioni (fino
+      a +50%)'
     m_Metadata:
       m_Items: []
   - m_Id: 975998978
@@ -574,9 +575,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998981
-    m_Localized: "Ogni boss o miniboss che uccidi d\xE0 +5% danni contro i boss (fino
-      a +100%). Ogni boss che appare viene marchiato per 10 s e subisce +25% danni
-      da qualsiasi fonte"
+    m_Localized: "Ogni boss o miniboss ucciso in questa run d\xE0 +5% danni contro
+      i boss (fino a +100%). Ogni boss che appare viene marchiato per 10 s e subisce
+      +25% danni da qualsiasi fonte"
     m_Metadata:
       m_Items: []
   - m_Id: 975998982
@@ -610,7 +611,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193283
-    m_Localized: -{0} cooldown del Fendente
+    m_Localized: -{0} cooldown dell'attacco primario
     m_Metadata:
       m_Items: []
   - m_Id: 980193284
@@ -618,7 +619,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193285
-    m_Localized: "+{0} velocit\xE0 e durata della Furia"
+    m_Localized: +{0} durata della Furia
     m_Metadata:
       m_Items: []
   - m_Id: 980193286
@@ -642,7 +643,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581889
-    m_Localized: +{0} dimensioni della Lama del tuono
+    m_Localized: +{0} dimensioni dei proiettili dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 988581890
@@ -658,7 +659,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581893
-    m_Localized: +{0} Lama del tuono
+    m_Localized: +{0} proiettile dell'Ulti
     m_Metadata:
       m_Items: []
   - m_Id: 988581894
@@ -666,7 +667,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 988581895
-    m_Localized: +{0} raggio del Magnete XP
+    m_Localized: +{0} raggio del Magnete
     m_Metadata:
       m_Items: []
   - m_Id: 992776192
@@ -706,7 +707,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970497
-    m_Localized: -{0} cooldown d'attacco della Fenice
+    m_Localized: -{0} attesa tra gli attacchi della Fenice
     m_Metadata:
       m_Items: []
   - m_Id: 996970498
@@ -714,7 +715,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970499
-    m_Localized: +{0} dimensioni della Fenice
+    m_Localized: +{0} dimensioni e area d'attacco della Fenice
     m_Metadata:
       m_Items: []
   - m_Id: 996970500
@@ -738,8 +739,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} ciclo di fiamme. Livello 10: infinite finch\xE9 tieni premuto
-      il tasto"
+    m_Localized: "+{0} ciclo di fiamme (0.75 s di fuoco ciascuno). Livello 10: infinite
+      finch\xE9 attacchi"
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -787,7 +788,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1005359111
-    m_Localized: "+{0} velocit\xE0 d'attacco dell'Orso"
+    m_Localized: "+{0} velocit\xE0 d'attacco di Orso e lupi"
     m_Metadata:
       m_Items: []
   - m_Id: 1009553408
@@ -795,7 +796,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553409
-    m_Localized: -{0} cooldown d'attacco dell'Orso
+    m_Localized: -{0} attesa tra gli attacchi di Orso e lupi
     m_Metadata:
       m_Items: []
   - m_Id: 1009553410
@@ -803,7 +804,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1009553411
-    m_Localized: +{0} dimensioni dell'Orso
+    m_Localized: +{0} dimensioni e area d'attacco di Orso e lupi
     m_Metadata:
       m_Items: []
   - m_Id: 1009553412
@@ -831,13 +832,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056384
-    m_Localized: '+3 Wolves
+    m_Localized: '+3 lupi
 
-      -40% Ultimate energy cost'
+      -40% costo in energia dell''Ulti'
     m_Metadata:
       m_Items: []
   - m_Id: 4720253689696256
-    m_Localized: Badlands Pack
+    m_Localized: Branco delle Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 1017942018
@@ -849,7 +850,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1017942020
-    m_Localized: Coltelli rapidi
+    m_Localized: Foga del cacciatore
     m_Metadata:
       m_Items: []
   - m_Id: 1017942021
@@ -877,8 +878,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: 'Lanci la spada contro i nemici: non sbaglia mai, rimbalza tra loro
-      e svanisce dopo l''ultimo colpo. Le tue spade fluttuanti contano come pet.'
+    m_Localized: "Lanci la spada: non sbaglia mai e pu\xF2 rimbalzare tra i nemici.
+      Inizi con una spada fluttuante che combatte da sola e conta come pet."
     m_Metadata:
       m_Items: []
   - m_Id: 1089245186
@@ -886,9 +887,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245187
-    m_Localized: "Il tuo fendente spacca il terreno: i nemici nella crepa sono rallentati
-      e il colpo li stordisce. Subisci il 30% di danni in meno e hai il 50% di HP
-      in pi\xF9."
+    m_Localized: 'Il tuo fendente spacca il terreno: rallenta i nemici nella crepa
+      e stordisce quelli colpiti. +30% riduzione danni e +50% HP max.'
     m_Metadata:
       m_Items: []
   - m_Id: 1089245188
@@ -898,7 +898,7 @@ MonoBehaviour:
   - m_Id: 1089245189
     m_Localized: Le tue fiamme infliggono forti bruciature. Il Teletrasporto fa esplodere
       tutte le bruciature intorno a te, e i nemici che muoiono bruciando lasciano
-      braci che ti orbitano intorno.
+      braci che ti orbitano intorno per 5 s e ne incendiano altri.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -906,8 +906,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: Le tue fenici fanno la maggior parte dei danni. Con il Teletrasporto
-      rinascono esplodendo, e la tua Ulti chiama uno stormo intero.
+    m_Localized: Inizi con una fenice che infligge il 250% dei tuoi danni. Con il
+      Teletrasporto le tue fenici rinascono esplodendo, e la tua Ulti chiama uno
+      stormo intero.
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -951,9 +952,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548355
-    m_Localized: "Per livello: 20% di mostri in pi\xF9, e tu ottieni +20% XP, oro,
-      HP max e velocit\xE0 di movimento. I mostri ottengono +10% HP, velocit\xE0
-      e danni."
+    m_Localized: "Per livello: +20% mostri sulla mappa, con +10% HP, velocit\xE0
+      e danni. In cambio ottieni +20% XP, oro, HP max e velocit\xE0 di movimento."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742656
@@ -970,7 +970,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1164742659
     m_Localized: Aumenta l'area della fiamma dell'attacco primario del 10% per livello
-      (fino a +30%).
+      (fino a +50%).
     m_Metadata:
       m_Items: []
   - m_Id: 1164742660
@@ -994,9 +994,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936963
-    m_Localized: "Per livello: +10% di probabilit\xE0 che i boss lascino un oggetto
-      Stat (dal 10% al 50%), pi\xF9 dadi reroll e +10% di probabilit\xE0 di trovare
-      1 forziere e 1 mercante extra in ogni run."
+    m_Localized: "Per livello: +10% di probabilit\xE0 che i boss lascino una scelta
+      di carta extra (parte dal 10%), i dadi reroll cadono il 25% pi\xF9 spesso e
+      +10% di probabilit\xE0 di trovare 1 forziere e 1 mercante extra in ogni run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1004,8 +1004,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936965
-    m_Localized: Aumenta il raggio da cui attiri il loot del 20% per livello (fino
-      a +60%).
+    m_Localized: "XP, oro e altro loot volano verso di te dal 20% pi\xF9 lontano
+      per livello (fino a +60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
@@ -1048,7 +1048,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: "Inizi ogni run con 1 reroll in pi\xF9 per livello (fino a 6)."
+    m_Localized: Inizi ogni run con +1 reroll delle carte per livello (fino a 6 in
+      totale).
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1066,8 +1067,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1177325575
     m_Localized: "Spade Risvegliate: la spada che lanci colpisce +1 nemico per livello
-      (fino a +3). Terremoto: il tuo eroe diventa pi\xF9 grande del 5% per livello
-      (fino a +15%), e cos\xEC gli attacchi che crescono con il corpo."
+      (fino a +5). Terremoto: il tuo eroe diventa pi\xF9 grande del 5% per livello
+      (fino a +25%), e cos\xEC gli attacchi che crescono con il corpo."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
@@ -1075,7 +1076,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181519873
-    m_Localized: "Ottieni il 10% di energia Ulti in pi\xF9 per livello (fino a +30%)."
+    m_Localized: "Le uccisioni danno il 10% di energia Ulti in pi\xF9 per livello
+      (fino a +30%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519874
@@ -1093,9 +1095,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434433
-    m_Localized: "Passiva: meno HP ha, pi\xF9 danni fa, fino a 3x. Spacca il terreno
-      con la spada per rallentare e stordire l'orda, oppure lancia spade che rimbalzano
-      tra i nemici."
+    m_Localized: "Passiva: meno HP ha, pi\xF9 danni fa, fino a 3x al 20% di HP. Spacca
+      il terreno con la spada per rallentare e stordire l'orda, oppure lancia spade
+      che rimbalzano tra i nemici."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434434
@@ -1116,9 +1118,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: 'Passiva: tutti i mostri lasciano il doppio del loot. Spara veloci
-      proiettili perforanti di fucile (Tiratore Scelto) o un ventaglio di pallettoni
-      infuocati (Fuoco Infernale), e l''Ulti scatena una raffica di colpi.'
+    m_Localized: Spara veloci proiettili perforanti di fucile (Tiratore Scelto) o
+      un ventaglio di pallettoni infuocati (Fuoco Infernale), e l'Ulti scatena una
+      raffica di colpi.
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1157,11 +1159,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: 'I colpi del tuo pet infliggono anche danni nel tempo per 3 s (Fenice:
-      Fuoco; Orso ed Elementale del sangue: Sanguinamento), pari a {0} dei danni
-      del colpo al secondo
+    m_Localized: 'I colpi dei tuoi pet infliggono anche danni nel tempo per 3 s (Fenice:
+      Fuoco; altri pet: Sanguinamento), pari a {0} dei danni del colpo al secondo
 
-      +{1} HP max'
+      +{1}
+      HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1170,7 +1172,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 420790712176641
     m_Localized: 'Quando i tuoi pet colpiscono un nemico, rigeneri {0} dei tuoi HP
-      max al secondo per 3 s
+      max al secondo per 3 s (non si accumula)
 
       +{1} HP max'
     m_Metadata:
@@ -1210,8 +1212,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403714
-    m_Localized: "+50% danni della Furia\n-40% cooldown della Furia\n+30% velocit\xE0
-      e durata della Furia\n+30% dimensioni"
+    m_Localized: '+50% danni durante la Furia
+
+      -40% cooldown della Furia
+
+      +30%
+      durata della Furia
+
+      +30% dimensioni'
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403715
@@ -1243,7 +1251,7 @@ MonoBehaviour:
       +30%
       dimensioni della fiamma
 
-      +1 ciclo di fiamme'
+      +1 ciclo di fiamme (0.75 s di fuoco)'
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403719
@@ -1308,8 +1316,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 687418343460864
-    m_Localized: "Ogni 8 s, {0} meteore cadono sui nemici pi\xF9 vicini, infliggono
-      il 100% dei tuoi danni e li stordiscono per 1 s\n+{1} HP max"
+    m_Localized: "Ogni 8 s, {0} meteore cadono sui nemici pi\xF9 vicini. Ognuna infligge
+      il 100% dei danni del tuo attacco primario e stordisce per 1 s\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 779827446321152
@@ -1394,7 +1402,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781905111584769
-    m_Localized: +{0} durata del Gufo
+    m_Localized: "+{0} durata del Gufo (cura pi\xF9 a lungo)"
     m_Metadata:
       m_Items: []
   - m_Id: 781905891725312
@@ -1431,7 +1439,7 @@ MonoBehaviour:
       -40% cooldown degli Artigli
 
       +30%
-      dimensioni'
+      dimensioni dell''orso'
     m_Metadata:
       m_Items: []
   - m_Id: 781909008093184
@@ -1441,10 +1449,10 @@ MonoBehaviour:
   - m_Id: 781909008093185
     m_Localized: '-40% cooldown del Ruggito
 
-      +30% durata del Ruggito
+      +30% raggio di attrazione e durata
+      della riduzione danni del Ruggito
 
-      +30%
-      dimensioni'
+      +30% dimensioni dell''orso'
     m_Metadata:
       m_Items: []
   - m_Id: 781909800816640
@@ -1457,7 +1465,7 @@ MonoBehaviour:
       -40% costo in energia della Testata
 
       +30%
-      dimensioni'
+      dimensioni dell''orso'
     m_Metadata:
       m_Items: []
   - m_Id: 781910614511616
@@ -1473,7 +1481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781912137043969
-    m_Localized: +{0} durata e raggio di attrazione del Ruggito
+    m_Localized: +{0} raggio di attrazione e durata della riduzione danni del Ruggito
     m_Metadata:
       m_Items: []
   - m_Id: 781912925573120
@@ -1505,7 +1513,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 781915999997953
-    m_Localized: +{0} dimensioni dell'orso (corpo e artigli)
+    m_Localized: +{0} dimensioni dell'orso (corpo, artigli e crepa)
     m_Metadata:
       m_Items: []
   - m_Id: 783831286976512
@@ -1552,10 +1560,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496432754689
-    m_Localized: 'Ogni {0} s appare per 8 s (+2 s per livello) un tuo clone di fumo
-      con i tuoi attacchi, le tue carte e la tua Ulti
+    m_Localized: 'Ogni {0} s un clone di fumo combatte con te per 8 s (+2 s per livello).
+      Usa il tuo attacco primario e le tue carte, e carica la propria Ulti
 
-      +{1} HP max'
+      +{1}
+      HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143296
@@ -1563,9 +1572,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496441143297
-    m_Localized: "Camminando lasci a terra del fuoco che brucia i nemici per {0}
-      dei tuoi danni al secondo. A ogni livello il fuoco \xE8 pi\xF9 grande e dura
-      di pi\xF9\n+{1} HP max"
+    m_Localized: "Camminando lasci del fuoco a terra. I nemici che lo calpestano
+      bruciano per 3 s e subiscono {0} dei danni del tuo attacco primario al secondo.
+      A ogni livello il fuoco \xE8 pi\xF9 grande e dura di pi\xF9\n+{1} HP max"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697728
@@ -1573,8 +1582,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697729
-    m_Localized: "Ogni 5% di HP max oltre i tuoi HP iniziali d\xE0 +1% danni (fino
-      a +100%)"
+    m_Localized: "Ogni 5% di HP max oltre gli HP base del tuo eroe d\xE0 +1% danni
+      (fino a +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029376
@@ -1601,9 +1610,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1154225567207424
-    m_Localized: 'Usa la tua Ulti gratis ogni {0} s
+    m_Localized: 'Usa la tua Ulti ogni {0} s senza consumare energia
 
-      +{1} HP max'
+      +{1}
+      HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 1163853495570432
@@ -1621,10 +1631,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: 'I colpi dell''Ulti generano 3 schegge con {0} dei danni
+    m_Localized: 'I proiettili dell''Ulti esplodono in 3 schegge quando colpiscono,
+      ognuna infligge {0} dei danni
 
-      +{1}
-      HP max'
+      +{1} HP max'
     m_Metadata:
       m_Items: []
   - m_Id: 1181420440293376
@@ -1633,7 +1643,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1181420473847808
     m_Localized: Un boomerang che torna indietro e shuriken che danno la caccia ai
-      nemici. Le carte proiettile valgono per entrambi.
+      nemici. Le carte proiettile valgono per entrambi. Ottieni 4x energia Ulti per
+      uccisione.
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1663,7 +1674,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224194
-    m_Localized: "-40% cooldown della Rotolata\n+30% velocit\xE0 della Rotolata"
+    m_Localized: "-40% cooldown della Rotolata\n+30% velocit\xE0 e distanza della
+      Rotolata"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224195
@@ -1699,7 +1711,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224200
-    m_Localized: "-40% cooldown della Rotolata\n+30% velocit\xE0 della Rotolata"
+    m_Localized: "-40% cooldown della Rotolata\n+30% velocit\xE0 e distanza della
+      Rotolata"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224201
@@ -1720,7 +1733,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418497
-    m_Localized: +{0} dimensioni dell'esplosione delle bombe
+    m_Localized: +{0} dimensioni dell'esplosione delle bombe dell'attacco primario
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418498
@@ -1752,7 +1765,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418505
-    m_Localized: +{0} dimensioni dell'esplosione della Bomba gigante
+    m_Localized: +{0} dimensioni dell'esplosione della Bomba gigante (e delle bombe
+      piccole)
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418506
@@ -1808,7 +1822,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418521
-    m_Localized: "+{0} velocit\xE0 della Rotolata"
+    m_Localized: "+{0} velocit\xE0 e distanza della Rotolata"
     m_Metadata:
       m_Items: []
   - m_Id: 1187222861418522
@@ -1833,9 +1847,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093248
-    m_Localized: 'Lancia una spada rotante a ricerca: infligge il 100% dei danni
-      a un nemico, rimbalza sui successivi e poi svanisce. All''inizio colpisce 1
-      nemico.'
+    m_Localized: "Lancia una spada rotante a ricerca che infligge il 100% dei danni
+      a 1 nemico. Ogni rimbalzo che ottieni colpisce un nemico in pi\xF9, sempre
+      al 100%."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093249
@@ -1845,8 +1859,8 @@ MonoBehaviour:
   - m_Id: 1221827287093250
     m_Localized: "Per qualche secondo infliggi pi\xF9 danni e sei pi\xF9 veloce,
       le spade che lanci volano al doppio della velocit\xE0, le spade fluttuanti
-      attaccano il 50% pi\xF9 in fretta e ogni colpo di spada ti cura per ogni nemico
-      colpito."
+      attaccano il 50% pi\xF9 in fretta e ogni spada lanciata ti cura del 3% dei
+      tuoi HP max per nemico colpito (fino a 3 nemici)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093251
@@ -1872,8 +1886,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093256
-    m_Localized: "Per qualche secondo infliggi pi\xF9 danni e sei pi\xF9 veloce,
-      e ogni colpo di spada ti cura per ogni nemico colpito."
+    m_Localized: "Per qualche secondo infliggi il 50% di danni in pi\xF9, sei il
+      50% pi\xF9 veloce e ogni fendente ti cura del 3% dei tuoi HP max per nemico
+      colpito (fino a 3 nemici)."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093257
@@ -1899,8 +1914,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093262
     m_Localized: Ruggisce, attira i nemici vicini verso di te e li stordisce. Recuperi
-      il 3% dei tuoi HP max per ogni nemico stordito (fino a 5). Per qualche secondo
-      subisci meno danni.
+      il 3% dei tuoi HP max per ogni nemico stordito (fino a 5). Per 5 s subisci
+      il 50% di danni in meno.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093263
@@ -1909,8 +1924,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093264
     m_Localized: Carichi nella direzione della mira, immune ai danni. Dove ti fermi,
-      trascini verso di te i nemici anche da lontano e li stordisci. Il terreno continua
-      a tremare e a infliggere loro danni.
+      trascini verso di te i nemici anche da lontano e li stordisci, e lasci nel
+      terreno una crepa che li danneggia.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093265
@@ -1927,10 +1942,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: "Ti trasformi in un gufo: sei pi\xF9 veloce del 30% e recuperi il
-      10% dei tuoi HP max mentre voli. I tuoi rampicanti continuano ad attaccare,
+    m_Localized: "Ti trasformi in un gufo per 5 s: sei pi\xF9 veloce del 30% e recuperi
+      il 2% dei tuoi HP max al secondo. I tuoi rampicanti continuano ad attaccare,
       e il gufo lascia cadere funghi che danno la caccia ai nemici e li avvelenano.
-      Premi di nuovo per tornare normale."
+      Premi di nuovo per tornare normale prima."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093269
@@ -1956,8 +1971,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093274
-    m_Localized: Ti teletrasporti nella direzione della mira. All'arrivo, tutte le
-      bruciature intorno a te esplodono insieme e il fuoco si diffonde.
+    m_Localized: Ti teletrasporti nella direzione della mira. All'arrivo, ogni nemico
+      che brucia intorno a te esplode, subisce il 150% dei danni da bruciatura che
+      gli restavano e il fuoco passa ai nemici accanto.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1974,8 +1990,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: Sputa un cono di fuoco che segue la tua mira. La maggior parte dei
-      tuoi danni la fanno le fenici.
+    m_Localized: "Sputa un cono di fuoco che segue la tua mira e infligge met\xE0
+      danni. Le carte che aumentano i danni dell'attacco primario rafforzano anche
+      le fenici."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093279
@@ -1983,8 +2000,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093280
-    m_Localized: Ti teletrasporti nella direzione della mira. Le tue fenici svaniscono
-      con te e rinascono intorno a te, ognuna con un'esplosione.
+    m_Localized: Ti teletrasporti nella direzione della mira. Le tue fenici permanenti
+      svaniscono con te e rinascono intorno a te, ognuna con un'esplosione.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093281
@@ -1992,8 +2009,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093282
-    m_Localized: Un clone chiama uno stormo di fenici che combattono al tuo fianco
-      per qualche secondo.
+    m_Localized: Un clone chiama 2 fenici temporanee che esplodono all'arrivo e combattono
+      al tuo fianco per 10 s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093283
@@ -2001,8 +2018,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093284
-    m_Localized: "Scocca frecce nella direzione della mira. La freccia marchia la
-      preda: il tuo orso le d\xE0 la caccia e la colpisce pi\xF9 forte."
+    m_Localized: "Scocca frecce nella direzione della mira. La freccia marchia un
+      nemico per 5 s: il tuo orso e i tuoi lupi gli danno la caccia e gli infliggono
+      il 50% di danni in pi\xF9."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093285
@@ -2010,8 +2028,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093286
-    m_Localized: Fischi e il tuo orso attira l'attenzione dei nemici vicini per qualche
-      secondo. Se non hai un orso, il fischio ne chiama uno.
+    m_Localized: Fischi e, per 4 s, i nemici comuni vicini al tuo orso attaccano
+      lui invece di te. Se non hai un orso, il fischio ne chiama uno.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -2019,8 +2037,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093288
-    m_Localized: Un clone fischia e chiama un branco di lupi che combattono al tuo
-      fianco per qualche secondo.
+    m_Localized: Un clone fischia e chiama 3 lupi che combattono al tuo fianco per
+      10 s.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093289
@@ -2028,8 +2046,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093290
-    m_Localized: Scocca frecce cremisi che trapassano 2 nemici. Il Sanguinamento
-      si accumula fino a 5 stack.
+    m_Localized: Scocca frecce cremisi che trapassano 2 nemici e li fanno sanguinare
+      per 4 s. Il Sanguinamento si accumula fino a 5 stack.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093291
@@ -2037,8 +2055,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093292
-    m_Localized: Fa esplodere insieme tutti i sanguinamenti sullo schermo. Ogni nemico
-      che sanguina lascia una sfera di sangue che ti cura.
+    m_Localized: Fa esplodere tutti i sanguinamenti sullo schermo e infligge in un
+      colpo solo tutti i danni che restavano. Ogni nemico che sanguina lascia una
+      sfera di sangue che vola da te e ti cura dell'1% dei tuoi HP max (fino a 20
+      sfere).
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093293
@@ -2073,8 +2093,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093300
-    m_Localized: Un clone lancia una pioggia di shuriken che danno la caccia ai nemici.
-      Ognuno ne colpisce 3 e torna indietro.
+    m_Localized: Un clone lancia 8 shuriken che danno la caccia ai nemici. Ognuno
+      colpisce 3 nemici diversi e torna indietro.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093301
@@ -2102,7 +2122,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093306
     m_Localized: "Lancia una bomba gigante nella direzione della mira. Esplode in
-      un'area enorme e si divide in 6 bombe pi\xF9 piccole tutto intorno."
+      un'area enorme e si divide in 6 bombe pi\xF9 piccole tutto intorno, ognuna
+      con il 25% dei suoi danni."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504326590464
@@ -2111,7 +2132,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950592
     m_Localized: Delle sfere divine ti girano intorno e danno la caccia ai nemici,
-      e la tua Ulti erige un Santuario gigante. Ti curi lentamente nel tempo.
+      e la tua Ulti erige un Santuario gigante. Inoltre rigeneri l'1% dei tuoi HP
+      max al secondo.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950593
@@ -2139,7 +2161,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950598
     m_Localized: Un clone prega ed erige un Santuario gigante che colpisce tutti
-      i nemici sullo schermo e ti cura.
+      i nemici sullo schermo e ti cura del 10% dei tuoi HP max.
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950599
@@ -2156,9 +2178,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950602
-    m_Localized: "Un serpente di fuoco esce dal tuo bastone e frusta un nemico dopo
-      l'altro, bruciando e marchiando ognuno. Il primo subisce danni pieni, gli altri
-      la met\xE0."
+    m_Localized: "Un serpente di fuoco esce dal tuo bastone e frusta fino a 4 nemici,
+      li brucia per 3 s e lascia un marchio che resta finch\xE9 non esplode. Il primo
+      subisce danni pieni, gli altri la met\xE0."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950603
@@ -2167,7 +2189,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950604
     m_Localized: 'Prega e fa esplodere tutti i marchi sullo schermo: il nemico resta
-      paralizzato e subisce danni per 1 s. Ogni esplosione ti cura un po''.'
+      paralizzato e subisce danni per 1 s. Ogni esplosione ti cura dello 0.5% dei
+      tuoi HP max (fino al 10% per uso).'
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
@@ -2176,8 +2199,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1528504355950606
     m_Localized: 'Un clone marchia tutti i nemici sullo schermo e fa esplodere i
-      marchi: restano paralizzati e subiscono danni nel tempo. Ogni esplosione ti
-      cura un po''.'
+      marchi: restano paralizzati e subiscono danni per 4 s. Ogni esplosione ti cura
+      dello 0.5% dei tuoi HP max (fino al 10% per uso).'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2185,12 +2208,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585984
-    m_Localized: '+50% danni delle sfere
+    m_Localized: '+50% danni delle sfere (in orbita e in attacco)
 
-      -40% cooldown dell''attacco
+      -40% cooldown
+      dell''attacco
 
-      +2
-      sfere'
+      +2 sfere'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585985
@@ -2198,7 +2221,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585986
-    m_Localized: "-40% cooldown della Preghiera\n+30% velocit\xE0 della Preghiera"
+    m_Localized: "-40% cooldown della Preghiera\n+30% velocit\xE0 della Preghiera
+      (cura prima)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585987
@@ -2221,7 +2245,7 @@ MonoBehaviour:
       -40% cooldown del Serpente
       di fuoco
 
-      +2 s durata del fuoco'
+      +2 s durata della Bruciatura'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585991
@@ -2229,7 +2253,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585992
-    m_Localized: "-40% cooldown della Preghiera\n+30% velocit\xE0 della Preghiera"
+    m_Localized: "-40% cooldown della Preghiera\n+30% velocit\xE0 della Preghiera
+      (i marchi esplodono prima)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585993
@@ -2237,12 +2262,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585994
-    m_Localized: '+50% danni del Giudizio
+    m_Localized: '+50% danni dell''Ulti
 
       -40% costo in energia dell''Ulti
 
       +30%
-      durata del Giudizio'
+      durata dell''Ulti'
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585995
@@ -2258,7 +2283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585998
-    m_Localized: +{0} s durata del fuoco
+    m_Localized: +{0} s durata della Bruciatura
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060585999
@@ -2282,7 +2307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586004
-    m_Localized: +{0} durata del Giudizio
+    m_Localized: +{0} durata dell'Ulti (paralisi e danni)
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586005
@@ -2314,7 +2339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586012
-    m_Localized: Rigeneri {0} dei tuoi HP max al secondo
+    m_Localized: +{0} dei tuoi HP max rigenerati al secondo
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586013
@@ -2322,7 +2347,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586014
-    m_Localized: "+{0} velocit\xE0 della Preghiera"
+    m_Localized: "+{0} velocit\xE0 della Preghiera (cura prima)"
     m_Metadata:
       m_Items: []
   - m_Id: 1531164060586015
@@ -2363,8 +2388,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349760
-    m_Localized: Il Colpo di scudo e la tua Ulti danno cariche di scudo. Ogni carica
-      aggiunge 1/4 dei tuoi HP attuali a una bolla che assorbe i danni.
+    m_Localized: "Il Colpo di scudo e la tua Ulti danno cariche di scudo. Ognuna
+      aggiunge il 25% dei tuoi HP attuali a una bolla che assorbe i danni finch\xE9
+      non si rompe (limite: i tuoi HP max)."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349761
@@ -2380,9 +2406,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349764
-    m_Localized: "Colpisce tutto intorno con lo scudo: respinge e stordisce i nemici,
-      e lancia anche i tuoi martelli. Durante il colpo sei immune ai danni. D\xE0
-      1 carica di scudo."
+    m_Localized: "Colpisce tutto intorno con lo scudo: respinge i nemici, li stordisce
+      e lancia gli stessi martelli del tuo attacco primario. Durante il colpo sei
+      immune ai danni. D\xE0 1 carica di scudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349765
@@ -2390,8 +2416,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349766
-    m_Localized: "Evoca spade che ti orbitano intorno e colpiscono ogni nemico che
-      toccano. D\xE0 2 cariche di scudo."
+    m_Localized: "Evoca 2 spade che ti orbitano intorno per 8 s e colpiscono ogni
+      nemico che toccano. D\xE0 2 cariche di scudo."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349767
@@ -2409,8 +2435,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349770
-    m_Localized: Lancia un martello che esplode all'impatto. Ogni colpo respinge
-      i nemici e li stordisce per un attimo, fino a 2 volte per nemico.
+    m_Localized: Lancia un martello che esplode all'impatto e respinge i nemici a
+      ogni colpo. Li stordisce anche per un attimo, ma solo 2 volte per nemico.
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349771
@@ -2427,9 +2453,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349774
-    m_Localized: "Un clone fa cadere dal cielo un martello gigante dove miri. In
-      automatico, cade sul boss o sull'orda pi\xF9 grande. Attira al centro tutti
-      i nemici sullo schermo, poi li schiaccia e li stordisce."
+    m_Localized: "Un clone fa cadere dal cielo un martello gigante dove miri (in
+      automatico, sul boss o sull'orda pi\xF9 grande). Attira al centro tutti i nemici
+      comuni sullo schermo, poi schiaccia e stordisce chi si trova sotto."
     m_Metadata:
       m_Items: []
   - m_Id: 1587059251515392
@@ -2559,7 +2585,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069837
-    m_Localized: Raddoppia le Spade orbitanti
+    m_Localized: Raddoppia le Spade orbitanti (2 > 4 > 8)
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069838
@@ -2567,7 +2593,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069839
-    m_Localized: +{0} scudo per carica
+    m_Localized: "Le cariche di scudo sono pi\xF9 forti del {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069840
@@ -2639,7 +2665,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919168
-    m_Localized: "I tuoi proiettili trapassano i nemici e fanno critico pi\xF9 spesso."
+    m_Localized: "I tuoi proiettili trapassano 3 nemici e hanno +10% di probabilit\xE0
+      di critico."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919169
@@ -2665,7 +2692,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919174
     m_Localized: "Spara colpi che non mancano mai il nemico pi\xF9 vicino. Ogni colpo
-      \xE8 critico."
+      \xE8 critico, anche contro i boss."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919175
@@ -2792,7 +2819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897874
-    m_Localized: +{0} s durata del fuoco a terra
+    m_Localized: "+{0} s durata del fuoco a terra (tutte le abilit\xE0)"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897875
@@ -2832,7 +2859,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897884
-    m_Localized: +{0} rinculo della Sopravvivenza
+    m_Localized: +{0} distanza del rinculo della Sopravvivenza
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897885
@@ -2888,7 +2915,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897898
-    m_Localized: "Pi\xF9 colpi dell'Ulti (5 > 8 > 12)"
+    m_Localized: "La tua Ulti spara pi\xF9 volte (5 > 8 > 12)"
     m_Metadata:
       m_Items: []
   - m_Id: 1659065330339840
@@ -2904,8 +2931,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544320
-    m_Localized: "Le tue lame trafiggono i nemici in linea retta, danno la caccia
-      ai pi\xF9 feriti e giustiziano i deboli."
+    m_Localized: "Le tue lame trafiggono i nemici in linea retta, le lame extra danno
+      la caccia ai pi\xF9 feriti e i nemici deboli vengono giustiziati."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544321
@@ -2913,9 +2940,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: "Trafigge i nemici in linea retta con le lame. Le lame extra danno
-      la caccia ai pi\xF9 feriti. I nemici deboli vengono giustiziati. Un clone ninja
-      attacca al posto tuo, poi resta per 2 s ad attirare e colpire i nemici vicini."
+    m_Localized: "Trafigge i nemici in linea retta e giustizia quelli comuni rimasti
+      sotto il 15% di HP. Le lame extra danno la caccia ai pi\xF9 feriti con met\xE0
+      dei danni. Un clone ninja attacca per te, poi resta 2 s ad attirare e colpire
+      i nemici vicini."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -2932,8 +2960,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544326
-    m_Localized: "Diventi invisibile e attacchi senza cooldown. Ogni colpo \xE8 critico.
-      Boss e miniboss ti vedono lo stesso."
+    m_Localized: Diventi invisibile e usi l'attacco primario senza cooldown, con
+      i danni della tua Ulti. Le tue lame fanno sempre critico sui nemici comuni
+      e li giustiziano sotto il 30% di HP. Boss e miniboss ti vedono lo stesso.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544327
@@ -2951,8 +2980,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1909584271544330
     m_Localized: Lancia lame intorno a te. Dove ognuna si ferma, un'ombra attira
-      l'orda. Un clone ninja attacca al posto tuo, poi resta per 2 s ad attirare
-      e colpire i nemici vicini.
+      l'orda e poi esplode. Un clone ninja attacca al posto tuo, poi resta per 2
+      s ad attirare e colpire i nemici vicini.
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544331
@@ -2968,8 +2997,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544334
-    m_Localized: Diventi invisibile e attacchi senza cooldown. Le tue ombre colpiscono
-      i nemici vicini. Boss e miniboss ti vedono lo stesso.
+    m_Localized: Diventi invisibile e usi l'attacco primario senza cooldown, con
+      i danni della tua Ulti. Le tue ombre colpiscono i nemici che le toccano. Boss
+      e miniboss ti vedono lo stesso.
     m_Metadata:
       m_Items: []
   - m_Id: 1913054156328960
@@ -3017,7 +3047,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689098
-    m_Localized: +{0} alla soglia di HP sotto la quale i mostri vengono giustiziati
+    m_Localized: +{0} alla soglia di HP per giustiziare (parte dal 15%)
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689099
@@ -3073,7 +3103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689112
-    m_Localized: +{0} s durata delle ombre
+    m_Localized: +{0} s durata delle ombre lasciate dalle tue lame
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883392
@@ -3081,7 +3111,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883393
-    m_Localized: Le ombre congelano per un attimo i mostri che le toccano
+    m_Localized: Le ombre lasciate dalle tue lame congelano per 0.5 s i nemici che
+      le toccano
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883394
@@ -3174,8 +3205,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883413
-    m_Localized: "+50% danni del primario\n-40% cooldown del primario\nQuando un'ombra
-      svanisce, colpisce il mostro pi\xF9 vicino"
+    m_Localized: "+50% danni del primario\n-40% cooldown del primario\nQuando l'ombra
+      di una lama svanisce, colpisce il nemico pi\xF9 vicino"
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883414
@@ -3225,8 +3256,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014914
-    m_Localized: Scaglia dardi di sangue che fanno sanguinare i nemici. Ogni colpo
-      costa un po' dei tuoi HP, ma non ti porta mai sotto il 10%.
+    m_Localized: Scaglia dardi di sangue che fanno sanguinare i nemici. Ogni attacco
+      costa il 5% dei tuoi HP max. Non puoi attaccare se scenderesti sotto il 10%.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
@@ -3234,8 +3265,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014916
-    m_Localized: "Prosciuga tutti i nemici sullo schermo. Ti cura un po' per ogni
-      nemico, e molto di pi\xF9 per quelli che sanguinano."
+    m_Localized: "Danneggia tutti i nemici sullo schermo e ne prosciuga il sangue.
+      Ti cura un po' per ogni nemico, e molto di pi\xF9 per quelli che sanguinano."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014917
@@ -3252,8 +3283,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014920
-    m_Localized: Inizi con un Elementale del sangue. Prosciugando un nemico ne crei
-      un altro, e la tua Ulti ne evoca un gruppo intero.
+    m_Localized: Inizi con un Elementale del sangue. Prosciugando un nemico e usando
+      la tua Ulti evochi Elementali del sangue temporanei.
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014921
@@ -3269,8 +3300,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014924
-    m_Localized: "Prosciuga il nemico pi\xF9 vicino, ti cura molto e crea un Elementale
-      del sangue temporaneo nel punto in cui si trovava il nemico."
+    m_Localized: "Danneggia e prosciuga il nemico pi\xF9 vicino, ti cura molto ed
+      evoca accanto a lui un Elementale del sangue temporaneo per 20 s."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014925
@@ -3279,7 +3310,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014926
     m_Localized: Salta e sprigiona un anello di sangue che cresce in 3 fasi, ed evoca
-      intorno a te Elementali del sangue temporanei.
+      intorno a te 5 Elementali del sangue temporanei per 10 s.
     m_Metadata:
       m_Items: []
   - m_Id: 1999364162359296
@@ -3287,8 +3318,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719424
-    m_Localized: "+50% danni del primario\n-40% cooldown del primario\nI colpi non
-      costano HP finch\xE9 sei sotto il 50% di HP"
+    m_Localized: "+50% danni del primario\n-40% cooldown del primario\nGli attacchi
+      non costano HP finch\xE9 sei sotto il 50% di HP"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3301,7 +3332,7 @@ MonoBehaviour:
       -40% cooldown della Sopravvivenza
 
       Prosciugare
-      un nemico che sanguina trasmette il sanguinamento ai nemici vicini'
+      un nemico che sanguina fa sanguinare fino a 3 nemici vicini a lui'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719427
@@ -3309,12 +3340,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719428
-    m_Localized: '+50% danni dell''Ulti
-
-      -40% costo in energia dell''Ulti
-
-      L''anello
-      ti cura dell''1% per ogni nemico sanguinante che colpisce'
+    m_Localized: "+50% danni dell'Ulti\n-40% costo in energia dell'Ulti\nL'anello
+      ti cura dell'1% dei tuoi HP max per ogni nemico colpito che stava gi\xE0 sanguinando"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3349,7 +3376,7 @@ MonoBehaviour:
       -40% costo in energia dell''Ulti
 
       Gli
-      Elementali temporanei esplodono in uno spruzzo di sangue quando svaniscono'
+      Elementali temporanei esplodono quando svaniscono, con i danni di un loro attacco'
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913728
@@ -3397,7 +3424,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913739
-    m_Localized: -{0} costo in HP per colpo
+    m_Localized: -{0} costo in HP per attacco
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913740
@@ -3413,7 +3440,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913743
-    m_Localized: -{0} cooldown d'attacco dell'Elementale
+    m_Localized: -{0} attesa tra gli attacchi degli Elementali
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913744
@@ -3421,7 +3448,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913745
-    m_Localized: +{0} dimensioni dell'Elementale
+    m_Localized: +{0} dimensioni e area d'attacco degli Elementali
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913746
@@ -3533,7 +3560,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2017034542813184
-    m_Localized: +{0} anello di spuntoni
+    m_Localized: +{0} anello di sangue, su un altro gruppo di nemici
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
@@ -3549,7 +3576,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269634
-    m_Localized: +{0} danni della spada
+    m_Localized: +{0} danni delle spade fluttuanti
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269635
@@ -3557,7 +3584,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269636
-    m_Localized: -{0} danni subiti
+    m_Localized: +{0} riduzione danni
     m_Metadata:
       m_Items: []
   - m_Id: 2354984270991360
@@ -3581,7 +3608,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128708
-    m_Localized: +{0} danni alla preda marchiata
+    m_Localized: +{0} danni di Orso e lupi alla preda marchiata
     m_Metadata:
       m_Items: []
   - m_Id: 2354984317128709
@@ -3597,7 +3624,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} cure per sfera
+    m_Localized: +{0} degli HP max curati per sfera (parte dall'1%)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736
@@ -3613,7 +3640,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284866
-    m_Localized: +{0} braci max
+    m_Localized: +{0} braci max (parte da 8)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284867
@@ -3637,7 +3664,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2377420341284872
-    m_Localized: +{0} danni della Combustione
+    m_Localized: +{0} danni della Combustione (parte dal 150%)
     m_Metadata:
       m_Items: []
   - m_Id: 2408460741021696
@@ -3661,7 +3688,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2408460774576132
-    m_Localized: +{0} nemici per fungo
+    m_Localized: +{0} nemico avvelenato per fungo (parte da 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
@@ -3693,7 +3720,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326342
-    m_Localized: +{0} schegge della Bomba gigante
+    m_Localized: +{0} bombe piccole dalla Bomba gigante
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326343
@@ -3701,7 +3728,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326344
-    m_Localized: +{0} bombe per lato della Rotolata
+    m_Localized: +{0} bomba per lato della Rotolata (parte da 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196670775296
@@ -3709,7 +3736,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329728
-    m_Localized: +{0} salti del fuoco
+    m_Localized: +{0} salto del Serpente di fuoco (parte da 3)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329729
@@ -3717,7 +3744,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329730
-    m_Localized: +{0} cure max dai marchi che esplodono
+    m_Localized: +{0} degli HP max al limite di cura dei marchi che esplodono (parte
+      dal 10%)
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329731
@@ -3733,7 +3761,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2683196704329734
-    m_Localized: +{0} cure del Santuario
+    m_Localized: Il Santuario cura +{0} dei tuoi HP max
     m_Metadata:
       m_Items: []
   - m_Id: 2724940846239744
@@ -3765,7 +3793,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028224
-    m_Localized: +{0} rimbalzo della spada
+    m_Localized: +{0} rimbalzo della spada (lancio e Ulti)
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028225
@@ -3773,7 +3801,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3997136143028226
-    m_Localized: +{0} pet (fino a 4)
+    m_Localized: +{0} pet
     m_Metadata:
       m_Items: []
   - m_Id: 4014283577659392
@@ -3794,8 +3822,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825218
-    m_Localized: "+50% danni della Furia\n-40% cooldown della Furia\n+30% velocit\xE0
-      e durata della Furia\n+1 rimbalzo della spada"
+    m_Localized: '+50% danni durante la Furia
+
+      -40% cooldown della Furia
+
+      +30%
+      durata della Furia
+
+      +1 rimbalzo della spada'
     m_Metadata:
       m_Items: []
   - m_Id: 4014283602825219
@@ -3821,23 +3855,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4208662690959360
-    m_Localized: "Potenzia l'arma di ogni eroe, per livello: Ranger +1 freccia \xB7
-      Mago +10% area della fiamma \xB7 Barbaro: Spade Risvegliate +1 rimbalzo della
-      spada, Terremoto +5% dimensioni \xB7 Druido: Grazia della Foresta +1 rampicante,
-      Furia Primordiale +5% dimensioni dell'orso \xB7 Ladro: Bombardiere +1 bomba,
-      Danzatore di Lame +1 boomerang \xB7 Chierico +1 Serpente di fuoco (Benedizione:
-      +1 sfera) \xB7 Paladino +1 martello \xB7 Pistolero +1 proiettile (Fuoco Infernale:
-      +1 ventaglio) \xB7 Assassino +1 lama \xB7 Mago del Sangue +1 dardo di sangue."
+    m_Localized: "L'arma di ogni eroe diventa pi\xF9 forte per livello: Ranger +1
+      freccia \xB7 Mago +10% area della fiamma \xB7 Barbaro +1 nemico per spada (Terremoto:
+      +5% dimensioni) \xB7 Druido +1 rampicante (Furia Primordiale: +5% dimensioni
+      dell'orso) \xB7 Ladro +1 bomba (Danzatore di Lame: +1 boomerang) \xB7 Chierico
+      +1 Serpente di fuoco (Benedizione: +1 sfera) \xB7 Paladino +1 martello \xB7
+      Pistolero +1 proiettile (Fuoco Infernale: +1 ventaglio) \xB7 Assassino +1 lama
+      \xB7 Mago del Sangue +1 dardo di sangue."
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056385
-    m_Localized: Badlands Flock
+    m_Localized: Stormo delle Badlands
     m_Metadata:
       m_Items: []
   - m_Id: 4720253719056386
-    m_Localized: '+3 Flock Phoenixes
+    m_Localized: '+3 fenici dello stormo
 
-      -40% Ultimate energy cost'
+      -40% costo in energia dell''Ulti'
     m_Metadata:
       m_Items: []
   references:

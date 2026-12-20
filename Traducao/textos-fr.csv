@@ -26,7 +26,7 @@ UI Text;settings.controls.move_down;Move Down;Bas;
 UI Text;settings.controls.move_left;Move Left;Gauche;
 UI Text;settings.controls.move_right;Move Right;Droite;
 UI Text;settings.controls.interact;Interact;Interagir;
-UI Text;settings.controls.menu;Pause;Menu;
+UI Text;settings.controls.menu;Pause;Pause;
 UI Text;pause.resume;Resume;Reprendre;
 UI Text;pause.main_menu;Main Menu;Menu principal;
 UI Text;shop.perks.area.survival;Survival;Survie;
@@ -148,7 +148,7 @@ Esc cancels.";"Appuie sur une touche ou un bouton de la souris.
 Échap pour annuler.";
 UI Text;ui.controls.press_button;"Press a controller button.
 Esc on the keyboard cancels.";"Appuie sur un bouton de la manette.
-Échap pour annuler.";
+Échap au clavier pour annuler.";
 UI Text;ui.summary.victory;Victory;Victoire;
 UI Text;ui.summary.defeat;Defeat;Défaite;
 UI Text;ui.summary.time;Time: {0};Temps : {0};
@@ -170,22 +170,22 @@ UI Text;resume.loot.col_unit;Unit;Unité;
 UI Text;resume.loot.col_subtotal;Subtotal;Sous-total;
 UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help you;Des événements aléatoires se produisent pendant la run. Certains t'aident;
 UI Text;ui.map.debuff_void_events;Others make the run harder;D'autres te compliquent la run;
-UI Text;ui.void.freeze;Enemies Frozen;Gel;
-UI Text;ui.void.clear;Horde Vanished;Purge;
+UI Text;ui.void.freeze;Enemies Frozen;Ennemis gelés;
+UI Text;ui.void.clear;Horde Vanished;Horde anéantie;
 UI Text;ui.void.ultimate_charge;Ultimate Charged;Ulti dispo;
 UI Text;ui.void.magnet;Magnet;Aimant;
 UI Text;ui.void.sky_chest;Sky Chest;Coffre céleste;
-UI Text;ui.void.fury;+50% Damage;Fureur;
+UI Text;ui.void.fury;+50% Damage;+50% de dégâts;
 UI Text;ui.void.free_shift;No Survival Cooldown;Survie sans cooldown;
 UI Text;ui.void.double_gold;Double Gold;Or doublé;
 UI Text;ui.void.feast;Feast;Festin;
-UI Text;ui.void.shrink;Tiny Enemies;Rétrécissement;
-UI Text;ui.void.double_boss;Two Bosses;Double boss;
-UI Text;ui.void.swift;Faster Enemies;Rapides;
-UI Text;ui.void.giants;Giant Enemies;Géants;
+UI Text;ui.void.shrink;Tiny Enemies;Ennemis minuscules;
+UI Text;ui.void.double_boss;Two Bosses;Deux boss;
+UI Text;ui.void.swift;Faster Enemies;Ennemis plus rapides;
+UI Text;ui.void.giants;Giant Enemies;Ennemis géants;
 UI Text;ui.void.no_heal;No Healing;Aucun soin;
-UI Text;ui.void.promotion;New Mini Bosses;Ascension;
-UI Text;ui.void.regen;Enemies Regenerating;Régénération;
+UI Text;ui.void.promotion;New Mini Bosses;Nouveaux mini-boss;
+UI Text;ui.void.regen;Enemies Regenerating;Ennemis qui régénèrent;
 UI Text;ui.void.meteors;Meteor Shower;Pluie de météores;
 UI Text;ui.void.teleport;Teleport;Téléportation;
 UI Text;ui.void.roulette;Roulette;Roulette;
@@ -242,7 +242,7 @@ UI Text;ui.summary.biggest_taken;Biggest hit taken;Plus gros coup subi;
 UI Text;ui.summary.top_attacker;Hurt you the most;Celui qui t'a fait le plus mal;
 UI Text;ui.summary.avoided;Damage prevented;Dégâts évités;
 UI Text;ui.summary.healed;Total healed;Total des soins;
-UI Text;ui.summary.wasted;Excess healing;Soins gaspillés;
+UI Text;ui.summary.wasted;Excess healing;Soins en trop;
 UI Text;ui.summary.base_health;Base HP;PV de base;
 UI Text;ui.summary.final_health;Final max HP;PV max à la fin;
 UI Text;ui.summary.escapes;Deaths avoided;Morts évitées;
@@ -273,7 +273,7 @@ UI Text;ui.summary.dot.poison;Poison;Poison;
 UI Text;ui.summary.dot.shock;Shock;Électrocution;
 UI Text;ui.summary.dot.sickness;Sickness;Maladie;
 UI Text;ui.summary.dot.nature;Nature;Nature;
-UI Text;ui.summary.carry;Carried the run (damage);A carry la run;
+UI Text;ui.summary.carry;Carried the run (damage);A carry la run (dégâts);
 UI Text;ui.summary.by_source;By source;Par source;
 UI Text;ui.summary.shop_upgrades;Shop upgrades;Améliorations de la boutique;
 UI Text;ui.summary.blink;Invulnerable after a hit;Invulnérable après un coup;
@@ -300,9 +300,9 @@ UI Text;ui.tip.04;Upgrades count for every hero.;Les Améliorations s'appliquent
 UI Text;ui.tip.05;The Legendary Weapon strengthens each hero's weapon in a different way.;L'Arme légendaire renforce l'arme de chaque héros d'une façon différente.;
 UI Text;ui.tip.06;The Random map gives +50% gold.;La map Aléatoire donne +50% d'or.;
 UI Text;ui.tip.07;"In the Badlands, monsters and bosses have +50% HP.";"Dans les Badlands, les monstres et les boss ont +50% de PV.";
-UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";"À Dreadwood, les soins sont réduits de moitié et les monstres sont plus rapides.";
+UI Text;ui.tip.08;"In Dreadwood, cards and Meat heal half as much and monsters are faster.";"À Dreadwood, les cartes et la Viande soignent moitié moins et les monstres sont plus rapides.";
 UI Text;ui.tip.09;In The Void it is always night.;"Dans The Void, il fait toujours nuit.";
-UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;Tu peux désactiver une amélioration au max sans la perdre.;
+UI Text;ui.tip.10;A maxed shop upgrade can be turned off and back on for free.;Une amélioration de la boutique au max peut être désactivée et réactivée gratuitement.;
 UI Text;ui.tip.11;Refunding your upgrades returns 100% of the gold.;"Si tu te fais rembourser tes améliorations, tu récupères 100% de l'or.";
 UI Text;ui.tip.12;Every new level lets you choose a card.;"À chaque niveau gagné, tu choisis une carte.";
 UI Text;ui.tip.13;Reroll swaps the cards you are offered.;Le reroll change les cartes proposées.;
@@ -320,9 +320,9 @@ UI Text;ui.stat.max_health;Max HP;PV max;
 UI Text;ui.stat.damage;Damage;Dégâts;
 UI Text;ui.stat.crit_chance;Critical chance;Chances de critique;
 UI Text;ui.stat.crit_damage;Critical damage;Dégâts critiques;
-UI Text;ui.stat.reduction;Armor;Réduction des dégâts;
+UI Text;ui.stat.reduction;Armor;Armure;
 UI Text;ui.stat.regen;Regeneration;Régénération;
-UI Text;ui.stat.speed;Move speed;Vitesse;
+UI Text;ui.stat.speed;Move speed;Vitesse de déplacement;
 UI Text;ui.stat.area;Area;Zone;
 UI Text;ui.stat.cooldown;Cooldown;Cooldown;
 UI Text;ui.stat.projectiles;Projectiles;Projectiles;
@@ -333,7 +333,7 @@ UI Text;ui.stat.lifesteal;Lifesteal;Vol de vie;
 UI Text;ui.stat.armor;Armor;Armure;
 UI Text;ui.stat.shield;Shield;Bouclier;
 UI Text;ui.source.base;Base;Base;
-UI Text;ui.source.shop;Shop;Améliorations;
+UI Text;ui.source.shop;Shop;Boutique;
 UI Text;ui.source.spec;Specialization;Spécialisation;
 UI Text;ui.source.world;World perks;Atouts du monde;
 UI Text;ui.source.hero;Hero ability;Capacité du héros;
@@ -342,7 +342,7 @@ UI Text;ui.source.none;No bonus yet;Aucun bonus pour l'instant;
 UI Text;ui.source.shield;Absorbs damage before your HP;Absorbe les dégâts avant que tu perdes des PV;
 UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Ton héros se bat tout seul ! Ces 3 cases activent ou désactivent l'utilisation auto de l'attaque Principale, de la Survie et de l'Ulti. Décoche-en une pour utiliser cette compétence toi-même.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;Voici tes compétences. La touche sous chacune sert à l'utiliser manuellement. L'Ulti se charge quand tu tues des monstres.;
-UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Tes stats cachées : critique, armure, vitesse et plus. Passe la souris dessus pour voir quelles cartes donnent ce bonus.";
+UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see where its bonuses come from.";"Tes stats cachées : critique, armure, vitesse et plus. Passe la souris dessus pour voir d'où viennent les bonus.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;"Gagne un niveau et choisis une carte. Tes objets et tes stats s'affichent ici. Toi, bouge et survis !";
 UI Text;ui.tutorial.next;Next;Suivant;
 UI Text;ui.tutorial.go;Let's go!;C'est parti !;
@@ -378,11 +378,11 @@ Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Bu
 +{1} de PV max";
 Content;card.item_blight_crucible.title;Blight Crucible;Creuset du fléau;
 Content;card.item_blight_crucible.desc;"Your damage-over-time effects (Bleed, Burn, Poison) can stack 1 more time per level on the same enemy. The extra stacks deal 50% damage
-+{1} max HP";"Le saignement, la brûlure et le poison se cumulent sur un même ennemi, mais chaque cumul inflige 50% des dégâts : 2 cumuls au niveau 1, puis +1 par niveau
++{1} max HP";"Le saignement, la brûlure et le poison gagnent +1 cumul par niveau sur un même ennemi. Les cumuls supplémentaires infligent 50% des dégâts
 +{1} de PV max";
 Content;card.item_cinder_halo.title;Cinder Halo;Halo de braises;
 Content;card.item_cinder_halo.desc;"Flames orbit around you. Enemies they touch burn for 3s, taking {0} of your primary attack damage per second
-+{1} max HP";"Des flammes tournent autour de toi et enflamment les ennemis qu'elles touchent, pour {0} de tes dégâts par seconde
++{1} max HP";"Des flammes tournent autour de toi. Les ennemis qu'elles touchent brûlent pendant 3 s et subissent {0} des dégâts de ton attaque principale par seconde
 +{1} de PV max";
 Content;card.item_colossus_heart.title;Colossus Heart;Cœur du colosse;
 Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does the area of all your attacks
@@ -390,7 +390,7 @@ Content;card.item_colossus_heart.desc;"Your hero grows {0} bigger, and so does t
 +{1} de PV max";
 Content;card.item_crimson_pact.title;Crimson Pact;Pacte écarlate;
 Content;card.item_crimson_pact.desc;"Hitting an enemy regenerates {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"Quand tu touches un ennemi, tu régénères {0} de tes PV max par seconde pendant 3 s
++{1} max HP";"Quand tu touches un ennemi, tu régénères {0} de tes PV max par seconde pendant 3 s (non cumulable)
 +{1} de PV max";
 Content;card.item_cursed_diadem.title;Cursed Diadem;Diadème maudit;
 Content;card.item_cursed_diadem.desc;"Your damage-over-time ticks (Bleed, Burn, Poison) gain {0} chance to critically hit
@@ -414,7 +414,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} de PV max";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Amulette de givre;
 Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"Les coups et les dégâts sur la durée (DoT, zones, explosions) ont {0} de chances de geler l'ennemi pendant 1 s (boss : 0.5 s)
++{1} max HP";"Tous les dégâts que tu infliges ont {0} de chances de geler l'ennemi pendant 1 s (boss : 0.5 s)
 +{1} de PV max";
 Content;card.item_gilded_hand.title;Gilded Hand;Main dorée;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -438,7 +438,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} de PV max";
 Content;card.item_plague_herald.title;Plague Herald;Héraut de la peste;
 Content;card.item_plague_herald.desc;"Enemies that die bleeding, burning or poisoned have {0} chance to pass 1 stack of each effect to up to 2 nearby enemies
-+{1} max HP";"Quand un ennemi meurt avec un saignement, une brûlure ou un poison, {0} de chances de transmettre cet effet à 2 ennemis proches maximum
++{1} max HP";"Les ennemis qui meurent avec un saignement, une brûlure ou un poison ont {0} de chances de transmettre 1 cumul de chaque effet à 2 ennemis proches maximum
 +{1} de PV max";
 Content;card.item_predators_eye.title;Predator's Eye;Œil du prédateur;
 Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
@@ -446,11 +446,11 @@ Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (
 +{1} de PV max";
 Content;card.item_primal_bond.title;Primal Bond;Lien primitif;
 Content;card.item_primal_bond.desc;"Your pets get +{0} damage, plus half of that as attack speed and size
-+{1} max HP";"Ton familier (Phénix ou Ours) gagne +{0} de dégâts, +5% de vitesse d'attaque et +5% de taille
++{1} max HP";"Tes familiers gagnent +{0} de dégâts, et la moitié de ce bonus en vitesse d'attaque et en taille
 +{1} de PV max";
 Content;card.item_razor_crown.title;Razor Crown;Couronne de lames;
 Content;card.item_razor_crown.desc;"+{0} critical damage
-+{1} max HP";"Les critiques infligent +{0} de dégâts
++{1} max HP";"+{0} de dégâts critiques
 +{1} de PV max";
 Content;card.item_reapers_feast.title;Reaper's Feast;Festin de la Faucheuse;
 Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of your max HP (at most once per second)
@@ -458,7 +458,7 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 +{1} de PV max";
 Content;card.item_shattered_fortune.title;Shattered Fortune;Fortune brisée;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
-+{1} max HP";"Les critiques ont {0} de chances de frapper l'ennemi une seconde fois pour 50% des dégâts critiques
++{1} max HP";"Les critiques ont {0} de chances de frapper l'ennemi une seconde fois pour la moitié des dégâts
 +{1} de PV max";
 Content;card.item_shattered_prism.title;Shattered Prism;Prisme brisé;
 Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
@@ -497,11 +497,11 @@ Content;card.stat_adrenaline_rush.desc;"When your HP drops below 25%, release a 
 Content;card.stat_affliction_harvest.title;Affliction Harvest;Moisson d'affliction;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"Tous les 20 ticks de saignement, brûlure ou poison que tu infliges : +2% d'énergie d'Ulti";
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Frénésie sanglante;
-Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Si tu tues un ennemi alors que tu as moins de 40% de PV, tu gagnes +25% de dégâts et +25% de vitesse de déplacement pendant 4 s";
+Content;card.stat_blood_frenzy.desc;Killing an enemy while below 40% HP gives +25% damage and +25% movement speed for 4s (does not stack);"Si tu tues un ennemi alors que tu as moins de 40% de PV, tu gagnes +25% de dégâts et +25% de vitesse de déplacement pendant 4 s (non cumulable)";
 Content;card.stat_collectors_instinct.title;Collector's Instinct;Instinct du collectionneur;
-Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Double la portée de ton Aimant à XP. Avec Attraction magnétique au niveau 10, tout le loot de la map (gemmes d'XP et pièces d'or) vole vers toi, peu importe la distance";
+Content;card.stat_collectors_instinct.desc;"Doubles your Magnet Range. With Magnetic Pull at level 10, all loot on the map (XP gems and gold coins) flies to you, from any distance";"Double la portée de ton Aimant. Avec Attraction magnétique au niveau 10, tout le loot de la map (gemmes d'XP et pièces d'or) vole vers toi, peu importe la distance";
 Content;card.stat_critical_fever.title;Critical Fever;Fièvre critique;
-Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";Chaque critique donne +2% de dégâts et +2% de vitesse de déplacement pendant 4 s. Cumulable 10 fois;
+Content;card.stat_critical_fever.desc;"Each critical hit gives +2% damage and +2% movement speed, up to 10 stacks. They last 4s, and each new critical hit resets the timer";"Chaque critique donne +2% de dégâts et +2% de vitesse de déplacement, jusqu'à 10 cumuls. Ils durent 4 s, et chaque nouveau critique relance la durée";
 Content;card.stat_crowd_breaker.title;Crowd Breaker;Brise-foule;
 Content;card.stat_crowd_breaker.desc;"When one primary attack hits 3 or more enemies, your next primary attack deals +40% damage";"Quand une attaque principale touche 3 ennemis ou plus, la suivante inflige +40% de dégâts";
 Content;card.stat_dangerous_bargain.title;Dangerous Bargain;Marché dangereux;
@@ -511,43 +511,43 @@ Content;card.stat_deaths_echo.desc;"Enemies killed by a damage-over-time effect 
 Content;card.stat_elemental_supremacy.title;Elemental Supremacy;Suprématie élémentaire;
 Content;card.stat_elemental_supremacy.desc;"Your primary attack deals +25% damage to enemies suffering a damage-over-time effect (Bleed, Burn, Poison)";"Ton attaque principale inflige +25% de dégâts aux ennemis qui subissent un saignement, une brûlure ou un poison";
 Content;card.stat_endless_hunger.title;Endless Hunger;Faim insatiable;
-Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);Tous les 5 ennemis tués : +1% de dégâts pour le reste de la run (jusqu'à +100%);
+Content;card.stat_endless_hunger.desc;Every 5 kills this run: +1% damage (up to +100%);Tous les 5 ennemis tués dans cette run : +1% de dégâts (jusqu'à +100%);
 Content;card.stat_final_judgment.title;Final Judgment;Jugement dernier;
 Content;card.stat_final_judgment.desc;Your Ultimate deals +30% damage to bosses and mini bosses;Ton Ulti inflige +30% de dégâts aux boss et aux mini-boss;
 Content;card.stat_final_stand.title;Final Stand;Dernier rempart;
 Content;card.stat_final_stand.desc;While below 30% HP: +20% damage reduction and +20% damage;À moins de 30% de PV : +20% de réduction des dégâts et +20% de dégâts;
 Content;card.stat_golden_momentum.title;Golden Momentum;Élan doré;
-Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";"Ramasser du loot donne +20% de vitesse de déplacement pendant 2 s. Tous les 50 ramassages, une onde dorée marque jusqu'à 10 ennemis proches : les ennemis marqués lâchent toujours une pièce d'or";
+Content;card.stat_golden_momentum.desc;"Picking up XP or gold gives +20% movement speed for 2s. Every 50 pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold coin";"Ramasser de l'XP ou de l'or donne +20% de vitesse de déplacement pendant 2 s. Tous les 50 ramassages, une onde dorée marque jusqu'à 10 ennemis proches : les ennemis marqués lâchent toujours une pièce d'or";
 Content;card.stat_greedbound_soul.title;Greedbound Soul;Âme avide;
 Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;Tous les 25 ennemis tués : de l'or permanent en bonus;
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;Murmure du marchand;
 Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";"Le marchand apparaît 1 fois de plus pendant cette run, et ton premier reroll chez chaque marchand est gratuit";
 Content;card.stat_moving_fortress.title;Moving Fortress;Forteresse mobile;
-Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"Après 1.5 s de déplacement sans t'arrêter, tu subis 15% de dégâts en moins tant que tu continues à bouger";
+Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;Après 1.5 s de déplacement sans t'arrêter : +15% de réduction des dégâts tant que tu continues à bouger;
 Content;card.stat_overkill.title;Overkill;Overkill;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";"Quand un coup direct tue un ennemi, 50% des dégâts en trop touchent l'ennemi le plus proche";
 Content;card.stat_predators_focus.title;Predator's Focus;Concentration du prédateur;
-Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;Chaque coup d'affilée de l'attaque principale sur le même ennemi lui inflige +5% de dégâts (jusqu'à +50%). Changer de cible remet le bonus à zéro;
+Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;Chaque coup d'affilée de l'attaque principale sur le même ennemi lui inflige +5% de dégâts (jusqu'à +50%). Toucher un autre ennemi remet le bonus à zéro;
 Content;card.stat_relentless_casting.title;Relentless Casting;Sorts incessants;
-Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Chaque coup de l'attaque principale réduit le cooldown de la Survie de 0.25 s (jusqu'à 1.5 s par seconde);
+Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Chaque coup de l'attaque principale retire 0.25 s au cooldown restant de ta compétence de survie (jusqu'à 1.5 s par seconde);
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Élan implacable;
-Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";"Après 2 s de déplacement sans t'arrêter, ta prochaine attaque principale inflige +50% de dégâts avec +30% de zone";
+Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";"Après 2 s de déplacement sans t'arrêter, ta prochaine attaque principale inflige +50% de dégâts avec +30% de zone. Pour recharger, arrête-toi puis repars";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Ricochet du destin;
 Content;card.stat_ricochet_fate.desc;"Your projectiles bounce once to another nearby enemy, dealing 60% damage";Tes projectiles rebondissent une fois vers un autre ennemi proche et lui infligent 60% des dégâts;
 Content;card.stat_scars_of_battle.title;Scars of Battle;Cicatrices de guerre;
-Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";Chaque fois qu'un ennemi te touche : +3% de réduction des dégâts pendant 4 s. Cumulable 5 fois;
+Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage reduction, up to 5 stacks. They last 4s, and each new hit resets the timer";"Chaque fois qu'un ennemi te touche : +3% de réduction des dégâts, jusqu'à 5 cumuls. Ils durent 4 s, et chaque nouveau coup relance la durée";
 Content;card.stat_shield_battery.title;Shield Battery;Batterie de bouclier;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Quand ta bulle se brise, tu gagnes 20% d'énergie d'Ulti";
 Content;card.stat_spirit_link.title;Spirit Link;Lien spirituel;
-Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Utiliser la compétence de survie donne 10% d'énergie d'Ulti et fait tomber la foudre sur 8 ennemis proches maximum (les boss d'abord), ce qui les étourdit un instant";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Utiliser la compétence de survie donne 10% d'énergie d'Ulti et fait tomber la foudre sur 8 ennemis proches maximum (les boss d'abord). Elle n'inflige pas de dégâts, mais étourdit pendant 0.3 s";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Héritage du survivant;
-Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;Chaque boss ou mini-boss tué donne +5% de gain d'énergie d'Ulti (jusqu'à +50%). Tuer un boss remplit aussitôt 25% de ton Ulti;
+Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;Chaque boss ou mini-boss tué dans cette run donne +5% de gain d'énergie d'Ulti (jusqu'à +50%). Tuer un boss donne aussi 25% d'énergie d'Ulti immédiatement;
 Content;card.stat_titans_tribute.title;Titan's Tribute;Tribut du titan;
-Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);Tous les 25 ennemis tués : +1% de PV max et +1% de taille (jusqu'à +50%);
+Content;card.stat_titans_tribute.desc;Every 25 kills this run: +1% max HP and +1% size (up to +50%);Tous les 25 ennemis tués dans cette run : +1% de PV max et +1% de taille (jusqu'à +50%);
 Content;card.stat_treasure_sense.title;Treasure Sense;Flair du trésor;
 Content;card.stat_treasure_sense.desc;"1 more chest appears this run, and your first reroll at each chest is free";"1 coffre de plus apparaît pendant cette run, et ton premier reroll à chaque coffre est gratuit";
 Content;card.stat_trophy_hunter.title;Trophy Hunter;Chasseur de trophées;
-Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;Chaque boss ou mini-boss tué donne +5% de dégâts contre les boss (jusqu'à +100%). Chaque boss qui apparaît est marqué pendant 10 s et subit +25% de dégâts de toutes les sources;
+Content;card.stat_trophy_hunter.desc;Each boss or mini boss killed this run gives +5% damage against bosses (up to +100%). Every boss that appears is marked for 10s and takes +25% damage from everything;Chaque boss ou mini-boss tué dans cette run donne +5% de dégâts contre les boss (jusqu'à +100%). Chaque boss qui apparaît est marqué pendant 10 s et subit +25% de dégâts de toutes les sources;
 Content;card.stat_unbroken.title;Unbroken;Indomptable;
 Content;card.stat_unbroken.desc;Kill 15 enemies in a row without taking damage to gain a shield of 20% max HP for 8s;Tue 15 ennemis d'affilée sans subir de dégâts pour gagner un bouclier de 20% de tes PV max pendant 8 s;
 Content;card.stat_warriors_feast.title;Warrior's Feast;Festin du guerrier;
@@ -555,21 +555,21 @@ Content;card.stat_warriors_feast.desc;Killing a boss heals 25% of your max HP an
 Content;card.barbarian_primary_area.title;Wide Crack;Grande fissure;
 Content;card.barbarian_primary_area.desc;+{0} Ground Crack Area;+{0} de zone de la fissure;
 Content;card.barbarian_primary_cooldown.title;Relentless Swings;Frappes incessantes;
-Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;-{0} de cooldown de la frappe;
+Content;card.barbarian_primary_cooldown.desc;-{0} Primary Cooldown;-{0} de cooldown de l'attaque principale;
 Content;card.barbarian_shift_anim_speed.title;Swift Fury;Fureur vive;
-Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;+{0} de vitesse et de durée de la Fureur;
+Content;card.barbarian_shift_anim_speed.desc;+{0} Fury Duration;+{0} de durée de la Fureur;
 Content;card.barbarian_shift_cooldown.title;Second Wind;Second souffle;
 Content;card.barbarian_shift_cooldown.desc;-{0} Fury Cooldown;-{0} de cooldown de la Fureur;
 Content;card.barbarian_ultimate_anim_speed.title;Swift Thunder;Tonnerre vif;
 Content;card.barbarian_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} de vitesse d'animation de l'Ulti;
 Content;card.barbarian_ultimate_area.title;Giant Blades;Lames géantes;
-Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;+{0} de taille de la Lame de tonnerre;
+Content;card.barbarian_ultimate_area.desc;+{0} Ultimate Projectile Size;+{0} de taille des projectiles de l'Ulti;
 Content;card.barbarian_ultimate_cooldown.title;Pent-up Rage;Rage contenue;
 Content;card.barbarian_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de coût en énergie de l'Ulti;
 Content;card.barbarian_ultimate_projectiles.title;Thunder Storm;Tempête de tonnerre;
-Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;+{0} Lame de tonnerre;
+Content;card.barbarian_ultimate_projectiles.desc;+{0} Ultimate Projectile;+{0} projectile de l'Ulti;
 Content;card.any_magnet.title;Magnetic Pull;Attraction magnétique;
-Content;card.any_magnet.desc;+{0} Magnet Range;+{0} de portée de l'Aimant à XP;
+Content;card.any_magnet.desc;+{0} Magnet Range;+{0} de portée de l'Aimant;
 Content;card.any_move_speed.title;Long Strides;Grandes foulées;
 Content;card.any_move_speed.desc;+{0} Movement Speed;+{0} de vitesse de déplacement;
 Content;card.general_damage.title;Brute Force;Force brute;
@@ -579,15 +579,15 @@ Content;card.general_max_health.desc;+{0} Max HP;+{0} de PV max;
 Content;card.mage_pet_attack_speed.title;Phoenix Fury;Fureur du phénix;
 Content;card.mage_pet_attack_speed.desc;+{0} Phoenix Attack Speed;+{0} de vitesse d'attaque du Phénix;
 Content;card.mage_pet_cooldown.title;Phoenix Haste;Hâte du phénix;
-Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;-{0} de cooldown de l'attaque du Phénix;
+Content;card.mage_pet_cooldown.desc;-{0} Wait Between Phoenix Attacks;-{0} d'attente entre les attaques du Phénix;
 Content;card.mage_pet_size.title;Greater Phoenix;Grand phénix;
-Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;+{0} de taille du Phénix;
+Content;card.mage_pet_size.desc;+{0} Phoenix Size and Attack Area;+{0} de taille et de zone d'attaque du Phénix;
 Content;card.mage_primary_area.title;Wildfire;Feu sauvage;
 Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} de taille de la flamme;
 Content;card.mage_primary_cooldown.title;Rekindle;Raviver;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} de cooldown de la flamme;
 Content;card.mage_primary_duration.title;Lasting Flames;Flammes durables;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;+{0} cycle de flamme. Niveau 10 : sans fin tant que tu maintiens la touche;
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;+{0} cycle de flamme (0.75 s de feu chacun). Niveau 10 : sans fin tant que tu attaques;
 Content;card.mage_shift_anim_speed.title;Swift Blink;Téléportation vive;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} de vitesse de la téléportation;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Maîtrise de la téléportation;
@@ -599,11 +599,11 @@ Content;card.mage_ultimate_area.desc;+{0} Fireball Explosion Size;+{0} de taille
 Content;card.mage_ultimate_cooldown.title;Arcane Patience;Patience des arcanes;
 Content;card.mage_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de coût en énergie de l'Ulti;
 Content;card.ranger_pet_attack_speed.title;Bear Fury;Fureur de l'ours;
-Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} de vitesse d'attaque de l'Ours;
+Content;card.ranger_pet_attack_speed.desc;+{0} Bear and Wolf Attack Speed;+{0} de vitesse d'attaque de l'Ours et des loups;
 Content;card.ranger_pet_cooldown.title;Pack Instinct;Instinct de meute;
-Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} de cooldown de l'attaque de l'Ours;
+Content;card.ranger_pet_cooldown.desc;-{0} Wait Between Bear and Wolf Attacks;-{0} d'attente entre les attaques de l'Ours et des loups;
 Content;card.ranger_pet_size.title;Dire Bear;Ours féroce;
-Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} de taille de l'Ours;
+Content;card.ranger_pet_size.desc;+{0} Bear and Wolf Size and Attack Area;+{0} de taille et de zone d'attaque de l'Ours et des loups;
 Content;card.ranger_primary_area.title;Heavy Arrows;Flèches lourdes;
 Content;card.ranger_primary_area.desc;+{0} Arrow Size;+{0} de taille des flèches;
 Content;card.ranger_primary_cooldown.title;Quick Draw;Tir rapide;
@@ -612,20 +612,20 @@ Content;card.ranger_primary_projectiles.title;Multishot;Tir multiple;
 Content;card.ranger_primary_projectiles.desc;+{0} Arrow;+{0} flèche;
 Content;card.ranger_shift_cooldown.title;Hunter's Haste;Hâte du chasseur;
 Content;card.ranger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown de Survie;
-Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Couteaux vifs;
+Content;card.ranger_ultimate_anim_speed.title;Hunter's Rush;Hâte du chasseur;
 Content;card.ranger_ultimate_anim_speed.desc;+{0} Ultimate Animation Speed;+{0} de vitesse d'animation de l'Ulti;
 Content;card.ranger_ultimate_area.title;Broad Blades;Couteaux larges;
 Content;card.ranger_ultimate_area.desc;+{0} Knife Size;+{0} de taille des couteaux;
 Content;card.ranger_ultimate_cooldown.title;Hunter's Patience;Patience du chasseur;
 Content;card.ranger_ultimate_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de coût en énergie de l'Ulti;
 Content;spec.barbarian_bloodlust.name;Awakened Blades;Épées éveillées;
-Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;"Tu lances ton épée sur les ennemis : elle ne rate jamais, ricoche entre eux et disparaît après le dernier coup. Tes épées flottantes comptent comme des familiers.";
+Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and can ricochet between enemies. You start with a floating sword that fights on its own and counts as a pet.;Tu lances ton épée : elle ne rate jamais et peut ricocher entre les ennemis. Tu commences avec une épée flottante qui se bat toute seule et compte comme un familier.;
 Content;spec.barbarian_earthquake.name;Earthquake;Séisme;
-Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";Ta frappe fend le sol : les ennemis sur la fissure sont ralentis et le coup les étourdit. Tu subis 30% de dégâts en moins et tu as 50% de PV en plus.;
+Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";Ta frappe fend le sol : elle ralentit les ennemis sur la fissure et étourdit ceux qu'elle touche. +30% de réduction des dégâts et +50% de PV max.;
 Content;spec.mage_immolation.name;Immolation;Immolation;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Tes flammes brûlent fort. La téléportation fait exploser toutes les brûlures autour de toi, et les ennemis qui meurent en brûlant laissent des braises qui tournent autour de toi.";
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";"Tes flammes brûlent fort. La téléportation fait exploser toutes les brûlures autour de toi, et les ennemis qui meurent en brûlant laissent des braises qui tournent autour de toi pendant 5 s et en enflamment d'autres.";
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Pacte du phénix;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Tes phénix font l'essentiel de tes dégâts. La téléportation les fait renaître dans une explosion, et ton Ulti appelle toute une nuée.";
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. Teleport makes your phoenixes reborn in explosions, and your Ultimate calls a flock.";"Tu commences avec un phénix qui inflige 250% de tes dégâts. La téléportation fait renaître tes phénix dans une explosion, et ton Ulti appelle toute une nuée.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Maître des bêtes;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"Ta flèche marque la proie et ton ours la chasse. Siffle pour que l'ours provoque les ennemis, ou appelle la meute.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Flèche écarlate;
@@ -635,19 +635,19 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;Cooldown;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;Réduit le cooldown de l'attaque principale et de la Survie de 20% par niveau (jusqu'à 60%).;
 Content;shop.perm_curse.title;Curse;Malédiction;
-Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";"Par niveau : 20% de monstres en plus, et tu gagnes +20% d'XP, d'or, de PV max et de vitesse de déplacement. Les monstres gagnent +10% de PV, de vitesse et de dégâts.";
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";"Par niveau : +20% de monstres sur la map, avec +10% de PV, de vitesse et de dégâts. En échange, tu gagnes +20% d'XP, d'or, de PV max et de vitesse de déplacement.";
 Content;shop.perm_damage.title;Damage;Dégâts;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;Augmente tous les dégâts que tu infliges de 20% par niveau (jusqu'à +100%).;
 Content;shop.perm_flame_area.title;Flame Area;Zone de la flamme;
-Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;Augmente la zone de la flamme de ton attaque principale de 10% par niveau (jusqu'à +30%).;
+Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;Augmente la zone de la flamme de ton attaque principale de 10% par niveau (jusqu'à +50%).;
 Content;shop.perm_greed.title;Greed;Avidité;
 Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;Tu gagnes 10% d'or en plus par niveau (jusqu'à +50%).;
 Content;shop.perm_growth.title;Growth;Croissance;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Tu gagnes 5% d'XP en plus par niveau (jusqu'à +25%).;
 Content;shop.perm_luck.title;Luck;Chance;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un Objet de stat (de 10% à 50%), plus de Dés de reroll, et +10% de chances d'avoir 1 coffre et 1 marchand en plus à chaque run.";
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un choix de carte en plus (10% au départ), les Dés de reroll tombent 25% plus souvent, et +10% de chances d'avoir 1 coffre et 1 marchand en plus à chaque run.";
 Content;shop.perm_magnet.title;Magnet;Aimant;
-Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";Augmente la distance à laquelle tu attires le loot de 20% par niveau (jusqu'à +60%).;
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"L'XP, l'or et le reste du loot volent vers toi de 20% plus loin par niveau (jusqu'à +60%).";
 Content;shop.perm_max_health.title;Max HP;PV max;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;Augmente tes PV max de 20% par niveau (jusqu'à +100%).;
 Content;shop.perm_move_speed.title;Move Speed;Vitesse;
@@ -657,21 +657,21 @@ Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per lev
 Content;shop.perm_regeneration.title;Regeneration;Régénération;
 Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);Tu régénères 0.5% / 0.8% / 1.2% de tes PV max par seconde (selon le niveau);
 Content;shop.perm_reroll.title;Reroll;Reroll;
-Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;Tu commences chaque run avec 1 reroll de plus par niveau (jusqu'à 6).;
+Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;Tu commences chaque run avec +1 reroll de cartes par niveau (jusqu'à 6 au total).;
 Content;shop.perm_revival.title;Revival;Résurrection;
 Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back with 50% HP and 2s of invulnerability.";"Une fois par run, un coup mortel te ramène à la vie avec 50% de PV et 2 s d'invulnérabilité.";
 Content;shop.perm_size.title;Barbarian Might;Puissance barbare;
-Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";"Épées éveillées : l'épée que tu lances touche +1 ennemi par niveau (jusqu'à +3). Séisme : ton héros grandit de 5% par niveau (jusqu'à +15%), et les attaques qui grandissent avec le corps aussi.";
+Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";"Épées éveillées : l'épée que tu lances touche +1 ennemi par niveau (jusqu'à +5). Séisme : ton héros grandit de 5% par niveau (jusqu'à +25%), et les attaques qui grandissent avec le corps aussi.";
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;Charge d'Ulti;
-Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;Tu gagnes 10% d'énergie d'Ulti en plus par niveau (jusqu'à +30%).;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;Les ennemis tués donnent 10% d'énergie d'Ulti en plus par niveau (jusqu'à +30%).;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Coût d'Ulti;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;Ton Ulti demande 5% d'énergie en moins par niveau (jusqu'à 15%).;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Frappe depuis l'ombre avec des lames qui reviennent et de courtes téléportations. Ulti : devient invisible, mais les boss et les mini-boss le voient quand même.";
-Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Passif : moins il a de PV, plus il fait de dégâts, jusqu'à 3x. Fend le sol avec son épée pour ralentir et étourdir la horde, ou lance des épées qui ricochent entre les ennemis.";
+Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 3x at 20% HP. Splits the ground with the sword to slow and stun the horde, or throws swords that ricochet between enemies.";"Passif : moins il a de PV, plus il fait de dégâts, jusqu'à 3x à 20% de PV. Fend le sol avec son épée pour ralentir et étourdir la horde, ou lance des épées qui ricochent entre les ennemis.";
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Tire des traits de sang, draine les ennemis pour se soigner et déclenche un anneau de sang qui grandit. Le Sacrifice paie de sa propre vie ; l'Invocateur commande des Élémentaires de sang.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Fouette les ennemis avec un serpent de feu qui les marque et fait exploser les marques, ou commande des orbes divins qui chassent la horde et dresse un Sanctuaire qui soigne.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Se bat avec des lianes empoisonnées et se change en Hibou qui soigne et lâche des champignons chasseurs, ou devient un ours qui écrase la horde.";
-Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";Passif : tous les monstres lâchent deux fois plus de loot. Tire des balles rapides et perforantes au fusil (Tireur d'élite) ou des plombs ardents en éventail au fusil à pompe (Feu infernal). L'Ulti déchaîne une pluie de tirs.;
+Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";Tire des balles rapides et perforantes au fusil (Tireur d'élite) ou des plombs ardents en éventail au fusil à pompe (Feu infernal). L'Ulti déchaîne une pluie de tirs.;
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Crache un cône de feu qui suit la visée et se téléporte pour échapper à la horde. Propage des brûlures et les fait exploser, ou se bat aux côtés de phénix qui renaissent dans une explosion.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";"Lance des marteaux explosifs. Se protège avec des charges de bouclier et des épées tournoyantes, ou lance un bouclier qui ricoche et fait tomber un marteau géant du ciel.";
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";"Chasse de loin à l'arc. Fait saigner les ennemis et fait exploser le sang, ou marque la proie pour un ours et une meute de loups.";
@@ -680,11 +680,11 @@ Content;card.barbarian_size.title;Giant's Build;Carrure de géant;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} de taille (corps, frappe et fissure)";
 Content;card.item_searing_bite.title;Searing Bite;Morsure ardente;
 Content;card.item_searing_bite.desc;"Your pets' hits apply damage over time for 3s (Phoenix: Fire; other pets: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"Les coups de ton familier appliquent ses dégâts sur la durée pendant 3 s (Phénix : Feu ; Ours et Élémentaire de sang : Saignement), à hauteur de {0} des dégâts du coup par seconde
++{1} max HP";"Les coups de tes familiers appliquent des dégâts sur la durée pendant 3 s (Phénix : Feu ; autres familiers : Saignement), à hauteur de {0} des dégâts du coup par seconde
 +{1} de PV max";
 Content;card.item_vital_bond.title;Vital Bond;Lien vital;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, you regenerate {0} of your max HP per second for 3s (does not stack)
-+{1} max HP";"Quand tes familiers touchent un ennemi, tu régénères {0} de tes PV max par seconde pendant 3 s
++{1} max HP";"Quand tes familiers touchent un ennemi, tu régénères {0} de tes PV max par seconde pendant 3 s (non cumulable)
 +{1} de PV max";
 Content;card.stat_pack.title;Pack;Meute;
 Content;card.stat_pack.desc;Gain 1 extra pet now and 1 more every 4 minutes (up to +4 pets);"Tu gagnes 1 familier de plus maintenant, puis 1 autre toutes les 4 minutes (jusqu'à +4 familiers)";
@@ -700,9 +700,9 @@ Content;card.badlands_barbarian_shift.title;Badlands Fury;Fureur des Badlands;
 Content;card.badlands_barbarian_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+30% Size";"+50% de dégâts de la Fureur
++30% Size";"+50% de dégâts pendant la Fureur
 -40% de cooldown de la Fureur
-+30% de vitesse et de durée de la Fureur
++30% de durée de la Fureur
 +30% de taille";
 Content;card.badlands_barbarian_ultimate.title;Badlands Thunder;Tonnerre des Badlands;
 Content;card.badlands_barbarian_ultimate.desc;"+50% Ultimate damage
@@ -721,7 +721,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"+50% de dégâts de la flamme
 -40% de cooldown de la flamme
 +30% de taille de la flamme
-+1 cycle de flamme";
++1 cycle de flamme (0.75 s de feu)";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Téléportation des Badlands;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"-40% de cooldown de la téléportation
@@ -750,7 +750,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 +30% de taille des couteaux";
 Content;card.item_meteor_call.title;Meteor Call;Appel des météores;
 Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
-+{1} max HP";"Toutes les 8 s, {0} météores tombent sur les ennemis les plus proches, infligent 100% de tes dégâts et les étourdissent pendant 1 s
++{1} max HP";"Toutes les 8 s, {0} météores tombent sur les ennemis les plus proches. Chacun inflige 100% des dégâts de ton attaque principale et étourdit pendant 1 s
 +{1} de PV max";
 Content;spec.druid_verdant_grace.name;Verdant Grace;Grâce sylvestre;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";"Tu te bats sous forme humaine : lianes empoisonnées, Hibou qui lâche des champignons chasseurs et Feuilles empoisonnées. Cartes de poison et de soin.";
@@ -779,7 +779,7 @@ Content;card.druid_forest_primary_area.desc;+{0} Vine Size;+{0} de taille des li
 Content;card.druid_forest_primary_projectiles.title;Overgrowth;Prolifération;
 Content;card.druid_forest_primary_projectiles.desc;+{0} Vine;+{0} liane;
 Content;card.druid_forest_shift_anim_speed.title;Long Flight;Long vol;
-Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} de durée du Hibou;
+Content;card.druid_forest_shift_anim_speed.desc;+{0} Owl Duration (heals for longer);+{0} de durée du Hibou (soigne plus longtemps);
 Content;card.druid_forest_shift_cooldown.title;Restless Wings;Ailes agitées;
 Content;card.druid_forest_shift_cooldown.desc;-{0} Owl Cooldown;-{0} de cooldown du Hibou;
 Content;card.druid_forest_ultimate_anim_speed.title;Swift Leaves;Feuilles vives;
@@ -791,23 +791,23 @@ Content;card.badlands_druid_feral_primary.desc;"+50% Claw damage
 -40% Claw cooldown
 +30% Bear size";"+50% de dégâts des griffes
 -40% de cooldown des griffes
-+30% de taille";
++30% de taille de l'Ours";
 Content;card.badlands_druid_feral_shift.title;Badlands Roar;Rugissement des Badlands;
 Content;card.badlands_druid_feral_shift.desc;"-40% Roar cooldown
 +30% Roar pull radius and damage reduction duration
 +30% Bear size";"-40% de cooldown du Rugissement
-+30% de durée du Rugissement
-+30% de taille";
++30% de rayon d'attraction et de durée de la réduction des dégâts du Rugissement
++30% de taille de l'Ours";
 Content;card.badlands_druid_feral_ultimate.title;Badlands Stampede;Charge sauvage des Badlands;
 Content;card.badlands_druid_feral_ultimate.desc;"+50% Headbutt damage
 -40% Headbutt energy cost
 +30% Bear size";"+50% de dégâts du Coup de tête
 -40% de coût en énergie du Coup de tête
-+30% de taille";
++30% de taille de l'Ours";
 Content;card.druid_feral_primary_cooldown.title;Frenzy;Frénésie;
 Content;card.druid_feral_primary_cooldown.desc;-{0} Claw Cooldown;-{0} de cooldown des griffes;
 Content;card.druid_feral_shift_anim_speed.title;Endless Roar;Rugissement sans fin;
-Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} de durée et de rayon d'attraction du Rugissement;
+Content;card.druid_feral_shift_anim_speed.desc;+{0} Roar Pull Radius and Damage Reduction Duration;+{0} de rayon d'attraction et de durée de la réduction des dégâts du Rugissement;
 Content;card.druid_feral_shift_cooldown.title;Short Temper;Sale caractère;
 Content;card.druid_feral_shift_cooldown.desc;-{0} Roar Cooldown;-{0} de cooldown du Rugissement;
 Content;card.druid_feral_ultimate_anim_speed.title;Charging Bear;Ours en charge;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;Patience sauvage;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;-{0} de coût en énergie du Coup de tête;
 Content;card.druid_feral_size.title;Great Bear;Grand ours;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";+{0} de taille de l'Ours (corps et griffes);
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws and Ground Crack)";"+{0} de taille de l'Ours (corps, griffes et fissure)";
 Content;shop.perm_druid_nature.title;Wild Growth;Croissance sauvage;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;Grâce sylvestre : +1 liane par niveau (jusqu'à +5). Fureur primitive : +5% de taille de l'ours par niveau (jusqu'à +25%).;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;Réplique;
@@ -830,14 +830,14 @@ Content;card.item_avatar.desc;"Every 30s, become a giant (4x size, +50% damage, 
 +{1} de PV max";
 Content;card.item_clone.title;Clone;Clone;
 Content;card.item_clone.desc;"Every {0}s, a smoke clone fights with you for 8s (+2s per level). It uses your primary attack and your cards, and charges its own Ultimate
-+{1} max HP";"Toutes les {0} s, un clone de fumée apparaît pendant 8 s (+2 s par niveau) avec tes attaques, tes cartes et ton Ulti
++{1} max HP";"Toutes les {0} s, un clone de fumée se bat à tes côtés pendant 8 s (+2 s par niveau). Il utilise ton attaque principale et tes cartes, et charge sa propre Ulti
 +{1} de PV max";
 Content;card.item_flame_trail.title;Flame Trail;Traînée de flammes;
 Content;card.item_flame_trail.desc;"Walking leaves fire on the ground. Enemies that step on it burn for 3s, taking {0} of your primary attack damage per second. The fire grows and lasts longer each level
-+{1} max HP";"En marchant, tu laisses au sol un feu qui brûle les ennemis pour {0} de tes dégâts par seconde. Le feu grandit et dure plus longtemps à chaque niveau
++{1} max HP";"En marchant, tu laisses du feu au sol. Les ennemis qui marchent dessus brûlent pendant 3 s et subissent {0} des dégâts de ton attaque principale par seconde. Le feu grandit et dure plus longtemps à chaque niveau
 +{1} de PV max";
 Content;card.stat_brute_mass.title;Brute Mass;Masse brute;
-Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);Tous les 5% de PV max au-dessus de tes PV de départ : +1% de dégâts (jusqu'à +100%);
+Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);Tous les 5% de PV max au-dessus des PV de base de ton héros : +1% de dégâts (jusqu'à +100%);
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arme éveillée;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} Arme éveillée : une autre épée flotte à tes côtés et se bat toute seule (60% des dégâts);
 Content;card.item_lodestone.title;Lodestone;Pierre d'aimant;
@@ -846,7 +846,7 @@ Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies
 +{1} de PV max";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ulti automatique;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
-+{1} max HP";"Lance ton Ulti gratuitement toutes les {0} s
++{1} max HP";"Lance ton Ulti toutes les {0} s sans dépenser d'énergie
 +{1} de PV max";
 Content;card.item_ultimate_fan.title;Ultimate Fan;Ulti en éventail;
 Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
@@ -854,10 +854,10 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 +{1} de PV max";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;Ulti à fragmentation;
 Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
-+{1} max HP";"Les coups de l'Ulti libèrent 3 éclats avec {0} des dégâts
++{1} max HP";"Les projectiles de l'Ulti éclatent en 3 fragments à l'impact, chacun inflige {0} des dégâts
 +{1} de PV max";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Danselame;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;Un boomerang qui revient et des shurikens qui chassent les ennemis. Les cartes de projectile fonctionnent avec les deux.;
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;Un boomerang qui revient et des shurikens qui chassent les ennemis. Les cartes de projectile fonctionnent avec les deux. Tu gagnes 4x plus d'énergie d'Ulti par ennemi tué.;
 Content;spec.rogue_bombardier.name;Bombardier;Artificier;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";"Tout explose : des bombes dans un éventail qui grandit, une bombe géante qui se fragmente et une roulade qui lâche des bombes.";
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Boomerang des Badlands;
@@ -869,7 +869,7 @@ Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 Content;card.badlands_rogue_bloodletter_shift.title;Badlands Roll;Roulade des Badlands;
 Content;card.badlands_rogue_bloodletter_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"-40% de cooldown de la roulade
-+30% de vitesse de la roulade";
++30% de vitesse et de distance de la roulade";
 Content;card.badlands_rogue_bloodletter_ultimate.title;Badlands Shurikens;Shurikens des Badlands;
 Content;card.badlands_rogue_bloodletter_ultimate.desc;"+50% Shuriken damage
 -40% Shuriken energy cost
@@ -887,7 +887,7 @@ Content;card.badlands_rogue_bombardier_primary.desc;"+50% Bomb damage
 Content;card.badlands_rogue_bombardier_shift.title;Badlands Tumble;Galipette des Badlands;
 Content;card.badlands_rogue_bombardier_shift.desc;"-40% Roll cooldown
 +30% Roll speed and distance";"-40% de cooldown de la roulade
-+30% de vitesse de la roulade";
++30% de vitesse et de distance de la roulade";
 Content;card.badlands_rogue_bombardier_ultimate.title;Badlands Giant Bomb;Bombe géante des Badlands;
 Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% Giant Bomb energy cost
@@ -895,7 +895,7 @@ Content;card.badlands_rogue_bombardier_ultimate.desc;"+50% Giant Bomb damage
 -40% de coût en énergie de la bombe géante
 +30% de taille de l'explosion de la bombe géante";
 Content;card.rogue_bomb_area.title;Big Blast;Grosse explosion;
-Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} de taille de l'explosion des bombes;
+Content;card.rogue_bomb_area.desc;+{0} Primary Bomb Explosion Size;+{0} de taille de l'explosion des bombes de l'attaque principale;
 Content;card.rogue_bomb_cooldown.title;Quick Hands;Mains agiles;
 Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;-{0} de cooldown des bombes;
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;Sac de bombes;
@@ -903,7 +903,7 @@ Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;+{0} bombe;
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;Lancer rapide;
 Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;+{0} de vitesse de lancer de la bombe géante;
 Content;card.rogue_bomb_ult_area.title;Big Boom;Gros boum;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} de taille de l'explosion de la bombe géante;
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);+{0} de taille de l'explosion de la bombe géante (et des petites bombes);
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;Mèche courte;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de coût en énergie de l'Ulti;
 Content;card.rogue_pulse_area.title;Extra Boomerang;Boomerang supplémentaire;
@@ -917,57 +917,57 @@ Content;card.rogue_pulse_ult_cooldown.desc;-{0} Ultimate Energy Cost;-{0} de co�
 Content;card.rogue_pulse_ult_damage.title;Sharp Shurikens;Shurikens affûtés;
 Content;card.rogue_pulse_ult_damage.desc;+{0} Shuriken Damage;+{0} de dégâts des shurikens;
 Content;card.rogue_shift_anim_speed.title;Swift Roll;Roulade vive;
-Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} de vitesse de la roulade;
+Content;card.rogue_shift_anim_speed.desc;+{0} Roll Speed and Distance;+{0} de vitesse et de distance de la roulade;
 Content;card.rogue_shift_cooldown.title;Nimble;Agile;
 Content;card.rogue_shift_cooldown.desc;-{0} Roll Cooldown;-{0} de cooldown de la roulade;
 Content;shop.perm_rogue_explosives.title;Explosives;Explosifs;
 Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5). Blade Dancer: +1 boomerang per level (up to +5).;Artificier : +1 bombe par niveau (jusqu'à +5). Danselame : +1 boomerang par niveau (jusqu'à +5).;
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;Lancer d'épée;
-Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Lance une épée tournoyante à tête chercheuse : elle inflige 100% des dégâts à un ennemi, ricoche vers les suivants, puis disparaît. Au départ, elle touche 1 ennemi.";
+Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";"Lance une épée tournoyante à tête chercheuse qui inflige 100% des dégâts à 1 ennemi. Chaque ricochet gagné touche un ennemi de plus, toujours à 100%.";
 Content;skill.barbarian_bloodlust.1.name;Fury;Fureur;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Pendant quelques secondes, tu fais plus de dégâts et tu vas plus vite, tes épées lancées volent deux fois plus vite, tes épées flottantes attaquent 50% plus vite, et chaque coup d'épée te soigne pour chaque ennemi touché.";
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal more damage and move faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";"Pendant quelques secondes, tu fais plus de dégâts et tu vas plus vite, tes épées lancées volent deux fois plus vite, tes épées flottantes attaquent 50% plus vite, et chaque épée lancée te rend 3% de tes PV max par ennemi touché (jusqu'à 3 ennemis).";
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;Tempête d'épées;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";"Ton clone lance un éventail d'épées à tête chercheuse qui ricochent chacune entre 3 ennemis, et tes épées flottantes partent avec elles puis reviennent.";
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;Coup dévastateur;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";"Frappe avec l'épée et fend le sol devant toi. Les ennemis touchés sont étourdis, et la fissure ralentit et blesse ceux qui restent dessus.";
 Content;skill.barbarian_earthquake.1.name;Fury;Fureur;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";"Pendant quelques secondes, tu fais plus de dégâts et tu vas plus vite, et chaque coup d'épée te soigne pour chaque ennemi touché.";
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";"Pendant quelques secondes, tu fais 50% de dégâts en plus, tu vas 50% plus vite, et chaque coup d'épée te rend 3% de tes PV max par ennemi touché (jusqu'à 3 ennemis).";
 Content;skill.barbarian_earthquake.2.name;Leap;Bond;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";"Bondit et frappe le sol, en projetant dans toutes les directions des lames qui repoussent les ennemis.";
 Content;skill.druid_primal_fury.0.name;Claws;Griffes;
 Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";"Sous forme d'ours, lacère les ennemis devant toi avec de lourdes griffes.";
 Content;skill.druid_primal_fury.1.name;Roar;Rugissement;
-Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Rugit, attire les ennemis proches vers toi et les étourdit, et te rend 3% de tes PV max par ennemi étourdi (jusqu'à 5). Pendant quelques secondes, tu subis moins de dégâts.";
+Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";"Rugit, attire les ennemis proches vers toi et les étourdit, et te rend 3% de tes PV max par ennemi étourdi (jusqu'à 5). Tu subis 50% de dégâts en moins pendant 5 s.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Coup de tête;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Tu charges là où tu vises, immunisé contre les dégâts. À l'arrivée, tu attires les ennemis de très loin et tu les étourdis, et le sol continue de trembler et de les blesser.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and leaves a crack in the ground that damages them.";"Tu charges là où tu vises, immunisé contre les dégâts. À l'arrivée, tu attires les ennemis de très loin et tu les étourdis, et tu laisses au sol une fissure qui les blesse.";
 Content;skill.druid_verdant_grace.0.name;Vines;Lianes;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Des lianes jaillissent du sol autour de toi : elles blessent à peine les ennemis qu'elles touchent, mais leur infligent un poison puissant.";
 Content;skill.druid_verdant_grace.1.name;Owl;Hibou;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Tu te changes en hibou : 30% plus rapide, et tu récupères 10% de tes PV max en volant. Tes lianes continuent d'attaquer, et le hibou lâche des champignons qui chassent les ennemis et les empoisonnent. Appuie encore pour reprendre ta forme.";
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";"Tu te changes en hibou pendant 5 s : 30% plus rapide, et tu récupères 2% de tes PV max par seconde. Tes lianes continuent d'attaquer, et le hibou lâche des champignons qui chassent les ennemis et les empoisonnent. Appuie encore pour reprendre ta forme plus tôt.";
 Content;skill.druid_verdant_grace.2.name;Leaves;Feuilles;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and poisons them hard.;Une tempête de feuilles frappe les ennemis à l'écran et leur inflige un poison puissant.;
 Content;skill.mage_immolation.0.name;Flamethrower;Lance-flammes;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Crache un cône de feu qui suit ta visée. Le feu brûle fort : les ennemis brûlent pendant 4 secondes.;
 Content;skill.mage_immolation.1.name;Combustion;Combustion;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Te téléporte là où tu vises. À l'arrivée, toutes les brûlures autour de toi explosent d'un coup et le feu se propage.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes, taking 150% of the burn damage it still had left, and the fire spreads to enemies next to it.";"Te téléporte là où tu vises. À l'arrivée, chaque ennemi en feu autour de toi explose, subit 150% des dégâts de brûlure qu'il lui restait à prendre, et le feu se propage aux ennemis à côté de lui.";
 Content;skill.mage_immolation.2.name;Fireball;Boule de feu;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;Lance une boule de feu qui explose à l'impact et laisse une traînée de feu qui brûle ceux qui marchent dessus.;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Lance-flammes;
-Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";Crache un cône de feu qui suit ta visée. Tes phénix font l'essentiel de tes dégâts.;
+Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";Crache un cône de feu qui suit ta visée et inflige la moitié des dégâts. Les cartes qui augmentent les dégâts de l'attaque principale renforcent aussi tes phénix.;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;Renaissance;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Te téléporte là où tu vises. Tes phénix disparaissent avec toi et renaissent autour de toi, chacun dans une explosion.";
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";"Te téléporte là où tu vises. Tes phénix permanents disparaissent avec toi et renaissent autour de toi, chacun dans une explosion.";
 Content;skill.mage_phoenix_pact.2.name;Flock;Nuée;
-Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;Un clone appelle une nuée de phénix qui se battent à tes côtés pendant quelques secondes.;
+Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;Un clone appelle 2 phénix temporaires qui explosent en arrivant et se battent à tes côtés pendant 10 s.;
 Content;skill.ranger_beastmaster.0.name;Arrow;Flèche;
-Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Tire des flèches là où tu vises. La flèche marque la proie : ton ours la chasse et la frappe plus fort.;
+Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks one enemy for 5s: your bear and wolves hunt it and deal 50% more damage to it.;Tire des flèches là où tu vises. La flèche marque un ennemi pendant 5 s : ton ours et tes loups le chassent et lui infligent 50% de dégâts en plus.;
 Content;skill.ranger_beastmaster.1.name;Roar;Rugissement;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Tu siffles et ton ours provoque les ennemis proches pendant quelques secondes. Si tu n'as pas d'ours, le sifflement en appelle un.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Tu siffles et, pendant 4 s, les ennemis communs près de ton ours l'attaquent à ta place. Si tu n'as pas d'ours, le sifflement en appelle un.";
 Content;skill.ranger_beastmaster.2.name;Pack;Meute;
-Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;Un clone siffle et appelle une meute de loups qui se battent à tes côtés pendant quelques secondes.;
+Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;Un clone siffle et appelle 3 loups qui se battent à tes côtés pendant 10 s.;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Flèche écarlate;
-Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;Tire des flèches écarlates qui transpercent 2 ennemis. Le Saignement se cumule jusqu'à 5 fois.;
+Content;skill.ranger_crimson_arrow.0.desc;Shoots crimson arrows that pierce 2 enemies and make them bleed for 4s. Bleeding stacks up to 5 times.;Tire des flèches écarlates qui transpercent 2 ennemis et les font saigner pendant 4 s. Le Saignement se cumule jusqu'à 5 fois.;
 Content;skill.ranger_crimson_arrow.1.name;Bloodletting;Saignée;
-Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";Fait exploser d'un coup tous les saignements à l'écran. Chaque ennemi qui saigne lâche un orbe de sang qui te soigne.;
+Content;skill.ranger_crimson_arrow.1.desc;"Detonates every bleed on screen, dealing all the damage it had left at once. Each bleeding enemy drops a blood orb that flies to you and heals 1% of your max HP (up to 20 orbs).";Fait exploser tous les saignements à l'écran et inflige d'un coup tous les dégâts restants. Chaque ennemi qui saigne lâche un orbe de sang qui vole vers toi et te rend 1% de tes PV max (jusqu'à 20 orbes).;
 Content;skill.ranger_crimson_arrow.2.name;Knife Spin;Tourbillon de couteaux;
 Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direction. They make enemies bleed and stay on the ground hurting whoever steps on them.;"Tourne et lance des couteaux dans toutes les directions. Ils font saigner les ennemis et restent au sol, où ils blessent ceux qui marchent dessus.";
 Content;skill.rogue_bloodletter.0.name;Boomerang;Boomerang;
@@ -975,39 +975,39 @@ Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that c
 Content;skill.rogue_bloodletter.1.name;Roll;Roulade;
 Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Tu fais une roulade là où tu vises, en traversant les ennemis sans subir de dégâts. À l'arrivée, tu lances tes boomerangs.";
 Content;skill.rogue_bloodletter.2.name;Shurikens;Shurikens;
-Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Un clone lance une pluie de shurikens qui chassent les ennemis ; chacun en touche 3 et revient.";
+Content;skill.rogue_bloodletter.2.desc;"A clone throws 8 shurikens that hunt enemies; each one hits 3 different enemies and comes back.";"Un clone lance 8 shurikens qui chassent les ennemis ; chacun touche 3 ennemis différents et revient.";
 Content;skill.rogue_bombardier.0.name;Bombs;Bombes;
 Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";"Lance des bombes en éventail là où tu vises ; chacune explose en zone. Les cartes de projectile fonctionnent avec elles.";
 Content;skill.rogue_bombardier.1.name;Roll;Roulade;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Tu fais une roulade là où tu vises, en traversant les ennemis sans subir de dégâts. Tu lâches de petites bombes des deux côtés et une plus grosse à l'arrivée.";
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Bombe géante;
-Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";Lance une bombe géante là où tu vises. Elle explose dans une zone énorme et se divise en 6 bombes plus petites autour d'elle.;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";"Lance une bombe géante là où tu vises. Elle explose dans une zone énorme et se divise en 6 bombes plus petites autour d'elle, chacune avec 25% de ses dégâts.";
 Content;spec.cleric_benediction.name;Benediction;Bénédiction;
-Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Des orbes divins tournent autour de toi et chassent les ennemis, et ton Ulti dresse un Sanctuaire géant. Tu te soignes petit à petit.";
+Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";"Des orbes divins tournent autour de toi et chassent les ennemis, et ton Ulti dresse un Sanctuaire géant. Tu régénères aussi 1% de tes PV max par seconde.";
 Content;skill.cleric_benediction.0.name;Divine Orbs;Orbes divins;
 Content;skill.cleric_benediction.0.desc;"Orbs circle you and hurt the enemies they touch. When you attack, each orb chases an enemy and bounces to 2 more nearby (100% / 75% / 50% damage), then comes back.";"Les orbes tournent autour de toi et blessent les ennemis qu'ils touchent. Quand tu attaques, chaque orbe poursuit un ennemi, rebondit vers 2 autres proches (100% / 75% / 50% des dégâts), puis revient.";
 Content;skill.cleric_benediction.1.name;Prayer;Prière;
 Content;skill.cleric_benediction.1.desc;Prays and heals 10% of your max HP over 4 waves. Can be cast while walking.;Prie et te rend 10% de tes PV max en 4 vagues. Utilisable en marchant.;
 Content;skill.cleric_benediction.2.name;Sanctuary;Sanctuaire;
-Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;Un clone prie et dresse un Sanctuaire géant qui frappe tous les ennemis à l'écran et te soigne.;
+Content;skill.cleric_benediction.2.desc;A clone prays and raises a giant Sanctuary that hits every enemy on screen and heals 10% of your max HP.;Un clone prie et dresse un Sanctuaire géant qui frappe tous les ennemis à l'écran et te rend 10% de tes PV max.;
 Content;spec.cleric_penance.name;Penance;Pénitence;
 Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps between enemies and marks them. Your Prayer and your Ultimate make the marks explode.;Ton bâton lance un serpent de feu qui saute d'ennemi en ennemi et les marque. Ta Prière et ton Ulti font exploser les marques.;
 Content;skill.cleric_penance.0.name;Fire Whip;Fouet de feu;
-Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Un serpent de feu sort de ton bâton et fouette les ennemis l'un après l'autre, en brûlant et en marquant chacun d'eux. Le premier subit tous les dégâts, les autres la moitié.";
+Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Un serpent de feu sort de ton bâton et fouette jusqu'à 4 ennemis, les brûle pendant 3 s et leur laisse une marque qui reste jusqu'à ce qu'elle explose. Le premier subit tous les dégâts, les autres la moitié.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Prière du jugement;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Prie et fait exploser toutes les marques à l'écran : l'ennemi est paralysé et subit des dégâts pendant 1 s. Chaque explosion te soigne un peu.;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Prie et fait exploser toutes les marques à l'écran : l'ennemi est paralysé et subit des dégâts pendant 1 s. Chaque explosion te rend 0.5% de tes PV max (jusqu'à 10% par utilisation).;
 Content;skill.cleric_penance.2.name;Judgment;Jugement;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Un clone marque tous les ennemis à l'écran et fait exploser les marques : ils sont paralysés et subissent des dégâts sur la durée. Chaque explosion te soigne un peu.;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Un clone marque tous les ennemis à l'écran et fait exploser les marques : ils sont paralysés et subissent des dégâts pendant 4 s. Chaque explosion te rend 0.5% de tes PV max (jusqu'à 10% par utilisation).;
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Bénédiction des Badlands;
 Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
-+2 Orbs";"+50% de dégâts des orbes
++2 Orbs";"+50% de dégâts des orbes (en orbite et en attaque)
 -40% de cooldown de l'attaque
 +2 orbes";
 Content;card.badlands_cleric_benediction_shift.title;Badlands Devotion;Dévotion des Badlands;
 Content;card.badlands_cleric_benediction_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (heals sooner)";"-40% de cooldown de la Prière
-+30% de vitesse de la Prière";
++30% de vitesse de la Prière (soigne plus tôt)";
 Content;card.badlands_cleric_benediction_ultimate.title;Badlands Sanctuary;Sanctuaire des Badlands;
 Content;card.badlands_cleric_benediction_ultimate.desc;"+80% Sanctuary damage
 -40% Ultimate energy cost";"+80% de dégâts du Sanctuaire
@@ -1017,27 +1017,27 @@ Content;card.badlands_cleric_penance_primary.desc;"+50% Fire Snake damage
 -40% Fire Snake cooldown
 +2s Burn duration";"+50% de dégâts du serpent de feu
 -40% de cooldown du serpent de feu
-+2 s de durée du feu";
++2 s de durée de la brûlure";
 Content;card.badlands_cleric_penance_shift.title;Badlands Prayer;Prière des Badlands;
 Content;card.badlands_cleric_penance_shift.desc;"-40% Prayer cooldown
 +30% Prayer speed (marks explode sooner)";"-40% de cooldown de la Prière
-+30% de vitesse de la Prière";
++30% de vitesse de la Prière (les marques explosent plus tôt)";
 Content;card.badlands_cleric_penance_ultimate.title;Badlands Verdict;Verdict des Badlands;
 Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
-+30% Ultimate duration";"+50% de dégâts du Jugement
++30% Ultimate duration";"+50% de dégâts de l'Ulti
 -40% de coût en énergie de l'Ulti
-+30% de durée du Jugement";
++30% de durée de l'Ulti";
 Content;card.cleric_cooldown.title;Swift Faith;Foi vive;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;-{0} de cooldown de l'attaque;
 Content;card.cleric_fire_duration.title;Lasting Embers;Braises durables;
-Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} s de durée du feu;
+Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;+{0} s de durée de la brûlure;
 Content;card.cleric_prayer_area.title;Wide Orbit;Grande orbite;
 Content;card.cleric_prayer_area.desc;+{0} Orbit Size;+{0} de taille de l'orbite;
 Content;card.cleric_prayer_damage.title;Wrathful Prayer;Prière de colère;
 Content;card.cleric_prayer_damage.desc;+{0} Ultimate Damage;+{0} de dégâts de l'Ulti;
 Content;card.cleric_prayer_duration.title;Long Judgment;Long jugement;
-Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} de durée du Jugement;
+Content;card.cleric_prayer_duration.desc;+{0} Ultimate Duration (paralysis and damage);+{0} de durée de l'Ulti (paralysie et dégâts);
 Content;card.cleric_projectile_speed.title;Swift Light;Lumière vive;
 Content;card.cleric_projectile_speed.desc;+{0} Fire Snake / Orb Speed;+{0} de vitesse du serpent de feu / des orbes;
 Content;card.cleric_projectiles.title;Holy Volley;Salve sacrée;
@@ -1045,9 +1045,9 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;+{0} serpent de feu /
 Content;card.cleric_range.title;Far Sight;Vue perçante;
 Content;card.cleric_range.desc;+{0} Attack Range;+{0} de portée de l'attaque;
 Content;card.cleric_regen.title;Blessed Aura;Aura bénie;
-Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;Tu régénères {0} de tes PV max par seconde;
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;+{0} de tes PV max régénérés par seconde;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;Prière rapide;
-Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} de vitesse de la Prière;
+Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);+{0} de vitesse de la Prière (soigne plus tôt);
 Content;card.cleric_shift_cooldown.title;Devout;Dévot;
 Content;card.cleric_shift_cooldown.desc;-{0} Prayer Cooldown;-{0} de cooldown de la Prière;
 Content;card.cleric_ult_cost_benediction.title;Patient Prayer;Prière patiente;
@@ -1057,21 +1057,21 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;-{0} de coû
 Content;shop.perm_cleric_faith.title;Faith;Foi;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;+1 serpent de feu (Bénédiction : +1 orbe) par niveau (jusqu'à +5).;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;Égide divine;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;Le Coup de bouclier et ton Ulti donnent des charges de bouclier. Chaque charge ajoute 1/4 de tes PV actuels à une bulle qui absorbe les dégâts.;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;Le Coup de bouclier et ton Ulti donnent des charges de bouclier. Chacune ajoute 25% de tes PV actuels à une bulle qui absorbe les dégâts jusqu'à ce qu'elle éclate (limite : tes PV max).;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Lancer de marteau;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;Lance à courte distance un marteau qui explose à l'impact.;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Coup de bouclier;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Frappe tout autour de toi avec le bouclier : repousse et étourdit les ennemis, et lance aussi tes marteaux. Tu es immunisé contre les dégâts pendant le coup. Donne 1 charge de bouclier.";
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back, stuns them and throws the same hammers as your primary attack. Immune to damage during the bash. Gives 1 shield charge.";"Frappe tout autour de toi avec le bouclier : repousse les ennemis, les étourdit et lance les mêmes marteaux que ton attaque principale. Tu es immunisé contre les dégâts pendant le coup. Donne 1 charge de bouclier.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Épées tournoyantes;
-Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";Invoque des épées qui tournent autour de toi et frappent tous les ennemis qu'elles touchent. Donne 2 charges de bouclier.;
+Content;skill.paladin_divine_aegis.2.desc;"Summons 2 swords that orbit around you for 8s, hitting every enemy they touch. Gives 2 shield charges.";Invoque 2 épées qui tournent autour de toi pendant 8 s et frappent tous les ennemis qu'elles touchent. Donne 2 charges de bouclier.;
 Content;spec.paladin_judgment.name;Judgment;Jugement;
 Content;spec.paladin_judgment.desc;Your hammers knock enemies back and stun them. Your Survival skill throws a ricocheting shield and your Ultimate drops a hammer from the sky.;Tes marteaux repoussent et étourdissent les ennemis. Ta compétence de survie lance un bouclier qui ricoche et ton Ulti fait tomber un marteau du ciel.;
 Content;skill.paladin_judgment.0.name;Hammer Throw;Lancer de marteau;
-Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Lance un marteau qui explose à l'impact. Chaque coup repousse les ennemis et les étourdit un instant, jusqu'à 2 fois par ennemi.";
+Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact and knocks enemies back on every hit. It also stuns briefly, but only 2 times per enemy.";"Lance un marteau qui explose à l'impact et repousse les ennemis à chaque coup. Il les étourdit aussi un instant, mais seulement 2 fois par ennemi.";
 Content;skill.paladin_judgment.1.name;Avenger's Shield;Bouclier du vengeur;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";"Lance un bouclier à tête chercheuse qui ne rate jamais : il touche un ennemi, l'étourdit et ricoche vers le suivant, puis revient vers toi. Touche 3 ennemis.";
 Content;skill.paladin_judgment.2.name;Sky Hammer;Marteau céleste;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Un clone fait tomber un marteau géant du ciel là où tu vises. En auto, il tombe sur le boss ou sur la plus grosse horde. Il attire tous les ennemis à l'écran vers le centre, puis les écrase et les étourdit.";
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";"Un clone fait tomber un marteau géant du ciel là où tu vises (en auto, sur le boss ou la plus grosse horde). Il attire tous les ennemis communs à l'écran vers le centre, puis écrase et étourdit ceux qui sont dessous.";
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Marteau des Badlands;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1117,9 +1117,9 @@ Content;card.paladin_blade_duration.desc;+{0} Orbiting Blades Duration;+{0} de d
 Content;card.paladin_blade_speed.title;Whirling Steel;Tourbillon d'acier;
 Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;+{0} de vitesse des Épées tournoyantes;
 Content;card.paladin_blades.title;Blade Choir;Chœur d'épées;
-Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Double le nombre d'Épées tournoyantes;
+Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);Double le nombre d'Épées tournoyantes (2 > 4 > 8);
 Content;card.paladin_bubble_size.title;Greater Aegis;Grande égide;
-Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;+{0} de bouclier par charge;
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;Les charges de bouclier sont {0} plus puissantes;
 Content;card.paladin_cooldown.title;Quick Throw;Lancer rapide;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;-{0} de cooldown du marteau;
 Content;card.paladin_hammer_area.title;Heavy Impact;Impact lourd;
@@ -1137,13 +1137,13 @@ Content;card.paladin_ult_cost_judgment.desc;-{0} Ultimate Energy Cost;-{0} de co
 Content;shop.perm_paladin_hammers.title;Hammers;Marteaux;
 Content;shop.perm_paladin_hammers.desc;+1 Hammer per level (up to +5).;+1 marteau par niveau (jusqu'à +5).;
 Content;spec.gunslinger_deadeye.name;Deadeye;Tireur d'élite;
-Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;Tes balles transpercent les ennemis et font plus souvent des critiques.;
+Content;spec.gunslinger_deadeye.desc;Your bullets pierce through 3 enemies and have +10% crit chance.;Tes balles transpercent 3 ennemis et ont +10% de chances de critique.;
 Content;skill.gunslinger_deadeye.0.name;Piercing Shot;Tir perforant;
 Content;skill.gunslinger_deadeye.0.desc;Fires fast bullets that pierce through enemies.;Tire des balles rapides qui transpercent les ennemis.;
 Content;skill.gunslinger_deadeye.1.name;Charged Shot;Tir chargé;
 Content;skill.gunslinger_deadeye.1.desc;Adds one huge shot to the start of your next volley. It pierces everything in a line and knocks you back.;"Ta prochaine salve commence par un énorme tir en plus, qui transperce tout en ligne droite et te projette en arrière.";
 Content;skill.gunslinger_deadeye.2.name;Dead Eye;Œil mortel;
-Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";Tire des balles qui ne ratent jamais l'ennemi le plus proche. Chaque tir est un critique.;
+Content;skill.gunslinger_deadeye.2.desc;"Fires shots that never miss the nearest enemy. Every shot is a critical hit, even on bosses.";"Tire des balles qui ne ratent jamais l'ennemi le plus proche. Chaque tir est un critique, même sur les boss.";
 Content;spec.gunslinger_hellfire.name;Hellfire;Feu infernal;
 Content;spec.gunslinger_hellfire.desc;Shoot a fan of burning pellets at close range that sets the ground on fire.;Tire à bout portant une gerbe de plombs ardents qui met le feu au sol.;
 Content;skill.gunslinger_hellfire.0.name;Hellfire Spread;Gerbe infernale;
@@ -1185,7 +1185,7 @@ Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;+{0} de dé
 Content;card.gunslinger_cooldown.title;Quick Draw;Gâchette rapide;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;-{0} de cooldown de l'attaque principale;
 Content;card.gunslinger_patch_duration.title;Lingering Flames;Flammes persistantes;
-Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} s de durée de la zone de feu;
+Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);+{0} s de durée des zones de feu (toutes les compétences);
 Content;card.gunslinger_pierce.title;Armor Piercer;Perce-blindage;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;+{0} ennemi transpercé par balle;
 Content;card.gunslinger_primary_damage.title;Hollow Points;Balles à pointe creuse;
@@ -1195,7 +1195,7 @@ Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} b
 Content;card.gunslinger_range.title;Long Barrel;Canon long;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;+{0} de portée des balles;
 Content;card.gunslinger_recoil.title;Big Kick;Gros recul;
-Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} de recul de Survie;
+Content;card.gunslinger_recoil.desc;+{0} Survival Recoil Distance;+{0} de distance de recul de la Survie;
 Content;card.gunslinger_shift_cooldown.title;Fast Reload;Recharge rapide;
 Content;card.gunslinger_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown de Survie;
 Content;card.gunslinger_shift_damage.title;Scorching Blast;Décharge brûlante;
@@ -1209,25 +1209,25 @@ Content;card.gunslinger_ult_cost_hellfire.desc;-{0} Ultimate Energy Cost;-{0} de
 Content;card.gunslinger_ult_damage.title;Final Round;Dernière balle;
 Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;+{0} de dégâts de l'Ulti;
 Content;card.gunslinger_ult_shots.title;Bullet Storm;Pluie de balles;
-Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Plus de tirs pendant l'Ulti (5 > 8 > 12);
+Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);Ton Ulti tire plus de fois (5 > 8 > 12);
 Content;shop.perm_gunslinger_bullets.title;Bullets;Balles;
 Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";"+1 balle par niveau, jusqu'à +5 (Feu infernal : +1 gerbe).";
 Content;spec.assassin_executor.name;Executor;Bourreau;
-Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Tes lames transpercent les ennemis en ligne droite, chassent les plus blessés et exécutent les faibles.";
+Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and weak enemies are executed.";"Tes lames transpercent les ennemis en ligne droite, les lames supplémentaires chassent les plus blessés, et les ennemis affaiblis sont exécutés.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Estoc du bourreau;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Plante des lames en ligne droite à travers les ennemis. Les lames supplémentaires chassent les plus blessés. Les ennemis affaiblis sont exécutés. Un clone ninja attaque à ta place, puis reste 2 s pour attirer et frapper les ennemis proches.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Plante des lames en ligne droite et exécute les ennemis communs qui tombent sous 15% de PV. Les lames supplémentaires chassent les plus blessés pour la moitié des dégâts. Un clone ninja attaque pour toi, puis reste 2 s pour attirer et frapper les ennemis proches.";
 Content;skill.assassin_executor.1.name;Backstab;Coup dans le dos;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;"Te téléporte derrière l'ennemi que tu vises et le frappe. Si tu le tues, le cooldown est réinitialisé.";
 Content;skill.assassin_executor.2.name;Shadow Form;Forme d'ombre;
-Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";Tu deviens invisible et tu attaques sans cooldown. Tous les coups sont critiques. Les boss et les mini-boss te voient quand même.;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";"Tu deviens invisible et tu utilises l'attaque principale sans cooldown, avec les dégâts de ton Ulti. Tes lames font toujours un critique sur les ennemis communs et les exécutent sous 30% de PV. Les boss et les mini-boss te voient quand même.";
 Content;spec.assassin_shadow.name;Shadow;Ombre;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";"Tes lames laissent des ombres qui attirent la horde, et ta téléportation en laisse une qui explose.";
 Content;skill.assassin_shadow.0.name;Shadow Circle;Cercle d'ombres;
-Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";"Lance des lames autour de toi. Là où chacune s'arrête, une ombre attire la horde. Un clone ninja attaque à ta place, puis reste 2 s pour attirer et frapper les ennemis proches.";
+Content;skill.assassin_shadow.0.desc;"Throws blades around you. Where each one stops, a shadow lures the horde and then bursts. A ninja clone attacks in your place, then stays for 2s luring nearby enemies and striking them.";"Lance des lames autour de toi. Là où chacune s'arrête, une ombre attire la horde puis éclate. Un clone ninja attaque à ta place, puis reste 2 s pour attirer et frapper les ennemis proches.";
 Content;skill.assassin_shadow.1.name;Exploding Shadow;Ombre explosive;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;Te téléporte en laissant derrière toi une ombre qui explose.;
 Content;skill.assassin_shadow.2.name;Shadow Form;Forme d'ombre;
-Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";Tu deviens invisible et tu attaques sans cooldown. Tes ombres frappent les ennemis proches. Les boss et les mini-boss te voient quand même.;
+Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";"Tu deviens invisible et tu utilises l'attaque principale sans cooldown, avec les dégâts de ton Ulti. Tes ombres frappent les ennemis qui les touchent. Les boss et les mini-boss te voient quand même.";
 Content;card.assassin_backstab_damage.title;Twist the Knife;Remuer le couteau dans la plaie;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} de dégâts du Coup dans le dos;
 Content;card.assassin_blades.title;Extra Blade;Lame supplémentaire;
@@ -1239,7 +1239,7 @@ Content;card.assassin_crit.desc;+{0} Critical Chance;+{0} de chances de critique
 Content;card.assassin_elite_damage.title;Giant Slayer;Tueur de géants;
 Content;card.assassin_elite_damage.desc;+{0} damage to bosses and mini bosses;+{0} de dégâts aux boss et aux mini-boss;
 Content;card.assassin_execute_threshold.title;Mercy Kill;Coup de grâce;
-Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} au seuil de PV pour exécuter les monstres;
+Content;card.assassin_execute_threshold.desc;+{0} to the HP limit for executions (starts at 15%);+{0} au seuil de PV pour exécuter (15% au départ);
 Content;card.assassin_explosion_area.title;Wide Blast;Grande déflagration;
 Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;+{0} de zone de l'Ombre explosive;
 Content;card.assassin_explosion_damage.title;Volatile Shade;Ombre volatile;
@@ -1253,9 +1253,9 @@ Content;card.assassin_range.desc;+{0} Blade Range;+{0} de portée des lames;
 Content;card.assassin_shadow_count.title;Twin Shades;Ombres jumelles;
 Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} ombre par lame;
 Content;card.assassin_shadow_duration.title;Lingering Shade;Ombre persistante;
-Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} s de durée des ombres;
+Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} s de durée des ombres laissées par tes lames;
 Content;card.assassin_shadow_slow.title;Cold Shade;Ombre glaciale;
-Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;Les ombres gèlent un instant les monstres qui les touchent;
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;Les ombres laissées par tes lames gèlent pendant 0.5 s les ennemis qui les touchent;
 Content;card.assassin_shift_cooldown.title;Quick Step;Pas rapide;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} de cooldown de Survie;
 Content;card.assassin_teleport_range.title;Far Step;Pas lointain;
@@ -1289,7 +1289,7 @@ Content;card.badlands_assassin_shadow_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 When a blade's shadow fades, it strikes the nearest enemy";"+50% de dégâts de l'attaque principale
 -40% de cooldown de l'attaque principale
-Quand une ombre se dissipe, elle frappe le monstre le plus proche";
+Quand l'ombre d'une lame se dissipe, elle frappe l'ennemi le plus proche";
 Content;card.badlands_assassin_shadow_shift.title;Badlands Decoys;Leurres des Badlands;
 Content;card.badlands_assassin_shadow_shift.desc;"-40% Survival cooldown
 The teleport leaves 3 Exploding Shadows";"-40% de cooldown de Survie
@@ -1305,37 +1305,37 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Sacrifice;
 Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;Chaque tir te coûte du sang et fait saigner les ennemis. Draine tous les ennemis à l'écran pour te soigner : ceux qui saignent te rendent beaucoup plus de PV.;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Prix du sang;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;"Tire des traits de sang qui font saigner les ennemis. Chaque tir coûte un peu de tes PV, mais ne te fait jamais passer sous 10%.";
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;Tire des traits de sang qui font saigner les ennemis. Chaque attaque coûte 5% de tes PV max. Tu ne peux pas attaquer si cela te ferait passer sous 10%.;
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Drain de masse;
-Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";"Draine tous les ennemis à l'écran. Soigne un peu pour chacun, et beaucoup pour ceux qui saignent.";
+Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";"Blesse tous les ennemis à l'écran et draine leur sang. Soigne un peu pour chacun, et beaucoup pour ceux qui saignent.";
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Anneau de sang;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;Bondit et déclenche un anneau de sang qui grandit en 3 étapes. Chaque ennemi touché se met à saigner.;
 Content;spec.bloodmage_summoner.name;Summoner;Invocateur;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Tu commences avec un Élémentaire de sang. Drainer un ennemi en crée un autre, et ton Ulti en invoque tout un groupe.";
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;Tu commences avec un Élémentaire de sang. Drainer un ennemi et utiliser ton Ulti invoquent des Élémentaires de sang temporaires.;
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Trait de sang;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Tire des traits de sang en éventail.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Drain et invocation;
-Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";"Draine l'ennemi le plus proche, te soigne beaucoup et crée un Élémentaire de sang temporaire à sa place.";
+Content;skill.bloodmage_summoner.1.desc;"Damages and drains the nearest enemy, heals a lot and summons a temporary Blood Elemental next to it for 20s.";"Blesse et draine l'ennemi le plus proche, te soigne beaucoup et invoque à côté de lui un Élémentaire de sang temporaire pendant 20 s.";
 Content;skill.bloodmage_summoner.2.name;Blood Ring;Anneau de sang;
-Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";"Bondit et déclenche un anneau de sang qui grandit en 3 étapes, et invoque des Élémentaires de sang temporaires autour de toi.";
+Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons 5 temporary Blood Elementals around you for 10s.";"Bondit et déclenche un anneau de sang qui grandit en 3 étapes, et invoque 5 Élémentaires de sang temporaires autour de toi pendant 10 s.";
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Martyre des Badlands;
 Content;card.badlands_bloodmage_sacrifice_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 Attacks cost no HP while you are below 50%";"+50% de dégâts de l'attaque principale
 -40% de cooldown de l'attaque principale
-Les tirs ne coûtent pas de PV si tu es à moins de 50%";
+Les attaques ne coûtent pas de PV si tu es à moins de 50%";
 Content;card.badlands_bloodmage_sacrifice_shift.title;Badlands Hemorrhage;Hémorragie des Badlands;
 Content;card.badlands_bloodmage_sacrifice_shift.desc;"+50% Survival damage
 -40% Survival cooldown
 Draining a bleeding enemy makes up to 3 enemies near it bleed";"+50% de dégâts de Survie
 -40% de cooldown de Survie
-Drainer un ennemi qui saigne propage le saignement à ses voisins";
+Drainer un ennemi qui saigne fait saigner jusqu'à 3 ennemis autour de lui";
 Content;card.badlands_bloodmage_sacrifice_ultimate.title;Badlands Bloodbath;Bain de sang des Badlands;
 Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals 1% of your max HP for each enemy hit that was already bleeding";"+50% de dégâts de l'Ulti
 -40% de coût en énergie de l'Ulti
-L'anneau te soigne de 1% pour chaque ennemi touché qui saigne";
+L'anneau te rend 1% de tes PV max pour chaque ennemi touché qui saignait déjà";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Moisson des Badlands;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1353,7 +1353,7 @@ Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"+50% de dégâts de l'Ulti
 -40% de coût en énergie de l'Ulti
-Les Élémentaires temporaires explosent en sang quand ils disparaissent";
+Les Élémentaires temporaires explosent en disparaissant et infligent les dégâts d'une de leurs attaques";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;Plaies ouvertes;
 Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;+{0} de dégâts du Saignement;
 Content;card.bloodmage_bleed_duration.title;Slow Clotting;Coagulation lente;
@@ -1365,13 +1365,13 @@ Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;+{0} de dégâts d
 Content;card.bloodmage_drain_heal.title;Blood Feast;Banquet de sang;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;+{0} de soins de Survie en drainant des ennemis qui saignent;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Sang bon marché;
-Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;-{0} de coût en PV par tir;
+Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;-{0} de coût en PV par attaque;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Fureur élémentaire;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;+{0} de vitesse d'attaque de l'Élémentaire;
 Content;card.bloodmage_pet_cooldown.title;Elemental Haste;Hâte élémentaire;
-Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;-{0} de cooldown de l'attaque de l'Élémentaire;
+Content;card.bloodmage_pet_cooldown.desc;-{0} Wait Between Elemental Attacks;-{0} d'attente entre les attaques des Élémentaires;
 Content;card.bloodmage_pet_size.title;Greater Elemental;Grand élémentaire;
-Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;+{0} de taille de l'Élémentaire;
+Content;card.bloodmage_pet_size.desc;+{0} Elemental Size and Attack Area;+{0} de taille et de zone d'attaque des Élémentaires;
 Content;card.bloodmage_primary_damage.title;Thick Blood;Sang épais;
 Content;card.bloodmage_primary_damage.desc;+{0} Primary Damage;+{0} de dégâts de l'attaque principale;
 Content;card.bloodmage_projectiles.title;Blood Volley;Salve de sang;
@@ -1399,39 +1399,39 @@ Content;card.bloodmage_ult_damage.desc;+{0} Ultimate Damage;+{0} de dégâts de 
 Content;shop.perm_bloodmage_projectiles.title;Blood;Sang;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;Ton attaque tire 1 trait de sang de plus par niveau.;
 Content;card.bloodmage_ult_rings.title;More Spikes;Plus de pointes;
-Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";+{0} anneau de pointes;
+Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";"+{0} anneau de sang, sur un autre groupe d'ennemis";
 Content;card.barbarian_crack_slow.title;Heavy Crack;Fissure entravante;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;+{0} de ralentissement de la fissure;
 Content;card.barbarian_sharp_blades.title;Sharp Blades;Acier tranchant;
-Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} de dégâts des épées;
+Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;+{0} de dégâts des épées flottantes;
 Content;card.barbarian_stone_skin.title;Stone Skin;Peau de pierre;
-Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;-{0} de dégâts subis;
+Content;card.barbarian_stone_skin.desc;+{0} Damage Reduction;+{0} de réduction des dégâts;
 Content;card.ranger_bigger_pack.title;Bigger Pack;Plus grande meute;
 Content;card.ranger_bigger_pack.desc;+{0} Wolves;+{0} loups;
 Content;card.ranger_hemorrhage.title;Hemorrhage;Hémorragie;
 Content;card.ranger_hemorrhage.desc;+{0} Max Bleed Stacks;+{0} cumuls max de Saignement;
 Content;card.ranger_marked_prey.title;Marked Prey;Proie marquée;
-Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} de dégâts sur la proie marquée;
+Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{0} de dégâts de l'Ours et des loups sur la proie marquée;
 Content;card.ranger_primary_damage.title;Sharp Arrows;Flèches affûtées;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} de dégâts de l'attaque principale;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Saignée vorace;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} de soins par orbe;
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} des PV max rendus par orbe (1% au départ);
 Content;card.mage_bigger_flock.title;Bigger Flock;Plus grande nuée;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} phénix dans la nuée;
 Content;card.mage_living_embers.title;Living Embers;Braises vivantes;
-Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} braises max;
+Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);+{0} braises max (8 au départ);
 Content;card.mage_phoenix_nest.title;Phoenix Nest;Nid de phénix;
 Content;card.mage_phoenix_nest.desc;+{0} Phoenixes;+{0} phénix;
 Content;card.mage_primary_damage.title;Searing Flames;Flammes brûlantes;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;+{0} de dégâts de l'attaque principale;
 Content;card.mage_voracious_combustion.title;Voracious Combustion;Combustion vorace;
-Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} de dégâts de la Combustion;
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);+{0} de dégâts de la Combustion (150% au départ);
 Content;card.druid_feral_primary_damage.title;Sharp Claws;Griffes acérées;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;+{0} de dégâts des griffes;
 Content;card.druid_feral_thick_hide.title;Thick Hide;Cuir épais;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;+{0} de réduction des dégâts;
 Content;card.druid_forest_spores.title;Spores;Spores;
-Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} ennemis par champignon;
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);+{0} ennemi empoisonné par champignon (3 au départ);
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;Tranchant affûté;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;+{0} de dégâts du boomerang;
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;Plus de shurikens;
@@ -1439,17 +1439,17 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;+{0} shurikens;
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;Lame ricochet;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;+{0} ennemis par shuriken;
 Content;card.rogue_bomb_giant_shards.title;More Shards;Plus d'éclats;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} éclats de la bombe géante;
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} petites bombes issues de la bombe géante;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Traînée explosive;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} bombes de chaque côté de la roulade;
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} bombe de chaque côté de la roulade (3 au départ);
 Content;card.cleric_fire_jumps.title;Spreading Fire;Feu contagieux;
-Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} sauts du feu;
+Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);+{0} saut du serpent de feu (3 au départ);
 Content;card.cleric_mark_heal.title;Merciful Judgment;Jugement clément;
-Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} de soins max des marques qui explosent;
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);+{0} des PV max à la limite de soins des marques qui explosent (10% au départ);
 Content;card.cleric_orb_damage.title;Radiant Orbs;Orbes radieux;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;+{0} de dégâts de contact des orbes;
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;Sol béni;
-Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;+{0} de soins du Sanctuaire;
+Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;Le Sanctuaire rend +{0} de tes PV max;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;Impact élargi;
 Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;+{0} de taille du Marteau céleste;
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;Marteau plus lourd;
@@ -1457,9 +1457,9 @@ Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;+{0} de dég�
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;Bouclier ricochet;
 Content;card.paladin_avenger_ricochet.desc;+{0} Shield Ricochet;+{0} ricochet du bouclier;
 Content;card.barbarian_sword_ricochet.title;Ricochet Blade;Épée ricochet;
-Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);+{0} ricochet de l'épée;
+Content;card.barbarian_sword_ricochet.desc;+{0} Sword Ricochet (throw and Ultimate);+{0} ricochet de l'épée (lancer et Ulti);
 Content;card.any_pet_count.title;More Pets;Plus de familiers;
-Content;card.any_pet_count.desc;+{0} Pet;+{0} familier (jusqu'à 4);
+Content;card.any_pet_count.desc;+{0} Pet;+{0} familier;
 Content;card.badlands_barbarian_blades_primary.title;Badlands Throw;Lancer des Badlands;
 Content;card.badlands_barbarian_blades_primary.desc;"+50% Throw damage
 -40% Throw cooldown
@@ -1470,9 +1470,9 @@ Content;card.badlands_barbarian_blades_shift.title;Badlands Fury;Fureur des Badl
 Content;card.badlands_barbarian_blades_shift.desc;"+50% damage during Fury
 -40% Fury cooldown
 +30% Fury duration
-+1 Sword Ricochet";"+50% de dégâts de la Fureur
++1 Sword Ricochet";"+50% de dégâts pendant la Fureur
 -40% de cooldown de la Fureur
-+30% de vitesse et de durée de la Fureur
++30% de durée de la Fureur
 +1 ricochet de l'épée";
 Content;card.badlands_barbarian_blades_ultimate.title;Badlands Storm;Tempête des Badlands;
 Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
@@ -1485,12 +1485,12 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +2 épées de la tempête
 +1 ricochet de l'épée";
 Content;shop.perm_signature.title;Legendary Weapon;Arme légendaire;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;"Renforce l'arme de chaque héros, par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare : Épées éveillées +1 ricochet de l'épée, Séisme +5% de taille · Druide : Grâce sylvestre +1 liane, Fureur primitive +5% de taille de l'ours · Voleur : Artificier +1 bombe, Danselame +1 boomerang · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.";
-Content;card.badlands_ranger_pack.title;Badlands Pack;Badlands Pack;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;L'arme de chaque héros devient plus forte par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare +1 ennemi par épée (Séisme : +5% de taille) · Druide +1 liane (Fureur primitive : +5% de taille de l'ours) · Voleur +1 bombe (Danselame : +1 boomerang) · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.;
+Content;card.badlands_ranger_pack.title;Badlands Pack;Meute des Badlands;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
--40% Ultimate energy cost";"+3 Wolves
--40% Ultimate energy cost";
-Content;card.badlands_mage_flock.title;Badlands Flock;Badlands Flock;
+-40% Ultimate energy cost";"+3 loups
+-40% de coût en énergie de l'Ulti";
+Content;card.badlands_mage_flock.title;Badlands Flock;Nuée des Badlands;
 Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
--40% Ultimate energy cost";"+3 Flock Phoenixes
--40% Ultimate energy cost";
+-40% Ultimate energy cost";"+3 phénix dans la nuée
+-40% de coût en énergie de l'Ulti";

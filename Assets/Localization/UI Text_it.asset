@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742528294921
-    m_Localized: Menu
+    m_Localized: Pausa
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -595,7 +595,8 @@ MonoBehaviour:
   - m_Id: 35490044025016349
     m_Localized: 'Premi un pulsante del controller.
 
-      Esc per annullare.'
+      Esc sulla tastiera per
+      annullare.'
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016350
@@ -685,11 +686,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915760238592
-    m_Localized: Gelo
+    m_Localized: Nemici congelati
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598720
-    m_Localized: Purga
+    m_Localized: Orda spazzata via
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598721
@@ -705,7 +706,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598724
-    m_Localized: Furia
+    m_Localized: +50% danni
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598725
@@ -721,19 +722,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598728
-    m_Localized: Rimpicciolimento
+    m_Localized: Nemici minuscoli
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598729
-    m_Localized: Doppio boss
+    m_Localized: Due boss
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598730
-    m_Localized: Mostri rapidi
+    m_Localized: "Nemici pi\xF9 veloci"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598731
-    m_Localized: Giganti
+    m_Localized: Nemici giganti
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598732
@@ -741,11 +742,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598733
-    m_Localized: Ascensione
+    m_Localized: Nuovi miniboss
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598734
-    m_Localized: Rigenerazione
+    m_Localized: Nemici in rigenerazione
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598735
@@ -988,7 +989,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425734
-    m_Localized: Cure sprecate
+    m_Localized: Cure in eccesso
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425735
@@ -1112,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36753954124369920
-    m_Localized: Ha carryato la run
+    m_Localized: Ha carryato la run (danni)
     m_Metadata:
       m_Items: []
   - m_Id: 36753954153730048
@@ -1222,7 +1223,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449419
-    m_Localized: "A Dreadwood le cure sono dimezzate e i mostri sono pi\xF9 veloci."
+    m_Localized: "A Dreadwood le carte e la Carne curano la met\xE0 e i mostri sono
+      pi\xF9 veloci."
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449420
@@ -1230,7 +1232,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449421
-    m_Localized: Puoi disattivare un potenziamento al massimo senza perderlo.
+    m_Localized: Puoi disattivare e riattivare gratis un potenziamento del negozio
+      al massimo.
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449422
@@ -1303,7 +1306,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790022
-    m_Localized: Riduzione danni
+    m_Localized: Armatura
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790023
@@ -1311,7 +1314,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790024
-    m_Localized: "Velocit\xE0"
+    m_Localized: "Velocit\xE0 di movimento"
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790025
@@ -1355,7 +1358,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686466
-    m_Localized: Potenziamenti
+    m_Localized: Negozio
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686467
@@ -1395,7 +1398,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39741015320203265
     m_Localized: "Le tue stat nascoste: critico, armatura, velocit\xE0 e altro. Passa
-      il mouse sopra una stat per vedere quali carte danno quel bonus."
+      il mouse sopra una stat per vedere da dove arrivano i bonus."
     m_Metadata:
       m_Items: []
   - m_Id: 39741015320203266

@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742528294921
-    m_Localized: Menu
+    m_Localized: Pause
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -593,7 +593,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016349
-    m_Localized: "Appuie sur un bouton de la manette.\n\xC9chap pour annuler."
+    m_Localized: "Appuie sur un bouton de la manette.\n\xC9chap au clavier pour annuler."
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016350
@@ -685,11 +685,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915760238592
-    m_Localized: Gel
+    m_Localized: "Ennemis gel\xE9s"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598720
-    m_Localized: Purge
+    m_Localized: "Horde an\xE9antie"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598721
@@ -705,7 +705,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598724
-    m_Localized: Fureur
+    m_Localized: "+50% de d\xE9g\xE2ts"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598725
@@ -721,19 +721,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598728
-    m_Localized: "R\xE9tr\xE9cissement"
+    m_Localized: Ennemis minuscules
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598729
-    m_Localized: Double boss
+    m_Localized: Deux boss
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598730
-    m_Localized: Rapides
+    m_Localized: Ennemis plus rapides
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598731
-    m_Localized: "G\xE9ants"
+    m_Localized: "Ennemis g\xE9ants"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598732
@@ -741,11 +741,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598733
-    m_Localized: Ascension
+    m_Localized: Nouveaux mini-boss
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598734
-    m_Localized: "R\xE9g\xE9n\xE9ration"
+    m_Localized: "Ennemis qui r\xE9g\xE9n\xE8rent"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598735
@@ -989,7 +989,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425734
-    m_Localized: "Soins gaspill\xE9s"
+    m_Localized: Soins en trop
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425735
@@ -1113,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36753954124369920
-    m_Localized: A carry la run
+    m_Localized: "A carry la run (d\xE9g\xE2ts)"
     m_Metadata:
       m_Items: []
   - m_Id: 36753954153730048
@@ -1225,8 +1225,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449419
-    m_Localized: "\xC0 Dreadwood, les soins sont r\xE9duits de moiti\xE9 et les monstres
-      sont plus rapides."
+    m_Localized: "\xC0 Dreadwood, les cartes et la Viande soignent moiti\xE9 moins
+      et les monstres sont plus rapides."
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449420
@@ -1234,7 +1234,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449421
-    m_Localized: "Tu peux d\xE9sactiver une am\xE9lioration au max sans la perdre."
+    m_Localized: "Une am\xE9lioration de la boutique au max peut \xEAtre d\xE9sactiv\xE9e
+      et r\xE9activ\xE9e gratuitement."
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449422
@@ -1308,7 +1309,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790022
-    m_Localized: "R\xE9duction des d\xE9g\xE2ts"
+    m_Localized: Armure
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790023
@@ -1316,7 +1317,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790024
-    m_Localized: Vitesse
+    m_Localized: "Vitesse de d\xE9placement"
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790025
@@ -1360,7 +1361,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686466
-    m_Localized: "Am\xE9liorations"
+    m_Localized: Boutique
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686467
@@ -1400,7 +1401,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39741015320203265
     m_Localized: "Tes stats cach\xE9es\_: critique, armure, vitesse et plus. Passe
-      la souris dessus pour voir quelles cartes donnent ce bonus."
+      la souris dessus pour voir d'o\xF9 viennent les bonus."
     m_Metadata:
       m_Items: []
   - m_Id: 39741015320203266
