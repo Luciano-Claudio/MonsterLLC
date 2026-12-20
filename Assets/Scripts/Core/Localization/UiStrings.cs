@@ -237,6 +237,27 @@ public static class UiStrings
     public static readonly LocString TutorialGo = new("ui.tutorial.go", "Let's go!");
     public static readonly LocString TutorialSkip = new("ui.tutorial.skip", "Skip tutorial");
     public static readonly LocString TutorialToggle = new("ui.tutorial.toggle", "Tutorial");
+    // Botões da aba Controls (ControlRules.KeyLabel): Xbox / PlayStation.
+    public static readonly LocString KeyCross = new("ui.key.cross", "A / Cross");
+    public static readonly LocString KeyTriangle = new("ui.key.triangle", "Y / Triangle");
+    public static readonly LocString KeyCircle = new("ui.key.circle", "B / Circle");
+    public static readonly LocString KeySquare = new("ui.key.square", "X / Square");
+    public static readonly LocString KeyDpadUp = new("ui.key.dpad_up", "D-Pad Up");
+    public static readonly LocString KeyDpadDown = new("ui.key.dpad_down", "D-Pad Down");
+    public static readonly LocString KeyDpadLeft = new("ui.key.dpad_left", "D-Pad Left");
+    public static readonly LocString KeyDpadRight = new("ui.key.dpad_right", "D-Pad Right");
+    public static readonly LocString KeyLeftStick = new("ui.key.left_stick", "Left Stick");
+    public static readonly LocString KeyRightStick = new("ui.key.right_stick", "Right Stick");
+    public static readonly LocString KeyLeftClick = new("ui.key.left_click", "Left Click");
+    public static readonly LocString KeyRightClick = new("ui.key.right_click", "Right Click");
+    public static readonly LocString KeyMiddleClick = new("ui.key.middle_click", "Middle Click");
+    public static readonly LocString KeySpace = new("ui.key.space", "Space");
+    public static readonly LocString KeyLeftShift = new("ui.key.left_shift", "Left Shift");
+    public static readonly LocString KeyRightShift = new("ui.key.right_shift", "Right Shift");
+    public static readonly LocString KeyLeftCtrl = new("ui.key.left_ctrl", "Left Ctrl");
+    public static readonly LocString KeyRightCtrl = new("ui.key.right_ctrl", "Right Ctrl");
+    public static readonly LocString KeyLeftAlt = new("ui.key.left_alt", "Left Alt");
+    public static readonly LocString KeyRightAlt = new("ui.key.right_alt", "Right Alt");
     public static readonly LocString TutorMapHeartlands = new("ui.tutor.map_heartlands", "Let's see where that drunk wizard sent you... Heartlands. It's calm here, no dimensional shifts. Monsters are still aggressive, but this world is pretty easy. Enjoy it.");
     public static readonly LocString TutorMapBadlands = new("ui.tutor.map_badlands", "Let's see where that drunk wizard sent you... Badlands. I hate this filthy desert. Monsters here are much tougher, so take a MEGA card.");
     public static readonly LocString TutorMapDreadwood = new("ui.tutor.map_dreadwood", "Let's see where that drunk wizard sent you... Dreadwood. This place scares me. Watch out: monsters are faster and healing is weaker. Grab a Stat card to make it easier.");

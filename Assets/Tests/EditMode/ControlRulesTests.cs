@@ -26,12 +26,14 @@ public class ControlRulesTests
     }
 
     [Test]
-    public void Gamepad_labels_follow_the_table()
+    public void Key_labels_are_short_and_translatable()
     {
-        Assert.AreEqual("Bottom Action, Sony Cross, Xbox A, Nintendo B", ControlRules.GamepadLabel("<Gamepad>/buttonSouth"));
-        Assert.AreEqual("Start, Xbox Menu, Nintendo +", ControlRules.GamepadLabel("<Gamepad>/start"));
-        Assert.AreEqual("Left Stick", ControlRules.GamepadLabel("<Gamepad>/leftStick"));
-        Assert.IsNull(ControlRules.GamepadLabel("<Keyboard>/e"));
+        Assert.AreEqual("A / Cross", ControlRules.KeyLabel("<Gamepad>/buttonSouth"));
+        Assert.AreEqual("Menu / Options", ControlRules.KeyLabel("<Gamepad>/start"));
+        Assert.AreEqual("Left Click", ControlRules.KeyLabel("<Mouse>/leftButton"));
+        Assert.AreEqual("ui.key.cross", ControlRules.KeyLabel("<Gamepad>/buttonSouth", s => s.Key), "passa pelo tradutor");
+        Assert.IsNull(ControlRules.KeyLabel("<Keyboard>/e"));
+        Assert.IsNull(ControlRules.KeyLabel(null));
     }
 
     [Test]

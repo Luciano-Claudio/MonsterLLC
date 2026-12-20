@@ -70,12 +70,24 @@ public class ControlsSettingsUI : MonoBehaviour
     {
         Build();
         PlayerControlsFactory.Changed += OnBindingsChanged;
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+        RefreshWhenLocaleReady();
+    }
+
+    // O seletor de idioma fica nesta mesma janela: os nomes dos botões acompanham a troca.
+    private void HandleLocaleChanged(UnityEngine.Localization.Locale _) => RefreshWhenLocaleReady();
+
+    private void RefreshWhenLocaleReady()
+    {
         Refresh();
+        var init = UnityEngine.Localization.Settings.LocalizationSettings.InitializationOperation;
+        if (!init.IsDone) init.Completed += _ => { if (this != null && isActiveAndEnabled) Refresh(); };
     }
 
     private void OnDisable()
     {
         PlayerControlsFactory.Changed -= OnBindingsChanged;
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
         CancelCapture();
     }
 
@@ -123,8 +135,7 @@ public class ControlsSettingsUI : MonoBehaviour
         int i = action != null ? BindingIndex(action, row, group) : -1;
         if (i < 0) return "-";
         string path = action.bindings[i].effectivePath;
-        if (group == ControlRules.GamepadGroup) return ControlRules.GamepadLabel(path) ?? Readable(path);
-        return Readable(path);
+        return ControlRules.KeyLabel(path, Loc.Ui) ?? Readable(path);
     }
 
     private static string Readable(string path)
@@ -170,7 +181,7 @@ public class ControlsSettingsUI : MonoBehaviour
         pausedEventSystem = EventSystem.current;
         if (pausedEventSystem != null) pausedEventSystem.enabled = false;
 
-        string actionName = cell.row.row.Replace('_', ' ');
+        string actionName = Loc.Ui("settings.controls." + cell.row.row.ToLowerInvariant(), cell.row.row.Replace('_', ' '));
         bool keyboard = cell.group == ControlRules.KeyboardGroup;
         PopupController.Instance?.ShowModal(actionName.ToUpperInvariant(),
             Loc.Ui(keyboard ? UiStrings.ControlsPressKey : UiStrings.ControlsPressButton));

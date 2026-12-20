@@ -17,6 +17,21 @@ public class WorldCardHoverUI : MonoBehaviour, IPointerEnterHandler, ISelectHand
         this.table = table;
         this.panel = panel;
         this.portrait = portrait;
+        if (MapCatalog.IsRandom(worldKey)) LocalizeRandomLabel();
+    }
+
+    // O card Random foi duplicado do Heartlands na cena e o texto dele ficou com a chave de tradução de lá.
+    // Os outros mapas têm nome próprio, igual em todo idioma.
+    private void LocalizeRandomLabel()
+    {
+        var title = UiStrings.MapRandomTitle;
+        foreach (var label in transform.parent.GetComponentsInChildren<TMPro.TMP_Text>(true)) // irmão do botão
+        {
+            if (label.text.Trim() != title.English) continue;
+            label.text = title.English;
+            if (!label.TryGetComponent<LocalizedStaticText>(out var localized)) localized = label.gameObject.AddComponent<LocalizedStaticText>();
+            localized.Setup(title.Key, title.English);
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData) => Present();

@@ -52,34 +52,53 @@ public static class ControlRules
         return null;
     }
 
-    // Textos que o usuário escreveu na tabela pra cada botão do controle.
-    private static readonly Dictionary<string, string> GamepadLabels = new()
+    // Nome de cada botão na aba Controls, traduzido. Controle: curto, Xbox / PlayStation.
+    private static readonly Dictionary<string, LocString> Labels = new()
     {
-        { "buttonSouth", "Bottom Action, Sony Cross, Xbox A, Nintendo B" },
-        { "buttonNorth", "Top Action, Sony Triangle, Xbox Y, Nintendo X" },
-        { "buttonEast", "Right Action, Sony Circle, Xbox B, Nintendo A" },
-        { "buttonWest", "Left Action, Sony Square, Xbox X, Nintendo Y" },
-        { "start", "Start, Xbox Menu, Nintendo +" },
-        { "select", "Back, Sony Select, Xbox Back, Nintendo -" },
-        { "leftShoulder", "Left Shoulder, Sony L1, Xbox LB" },
-        { "rightShoulder", "Right Shoulder, Sony R1, Xbox RB" },
-        { "leftTrigger", "Left Trigger, Sony L2, Xbox LT" },
-        { "rightTrigger", "Right Trigger, Sony R2, Xbox RT" },
-        { "leftStickPress", "Left Stick Press, Sony L3, Xbox LS" },
-        { "rightStickPress", "Right Stick Press, Sony R3, Xbox RS" },
-        { "dpad/up", "D-Pad Up" },
-        { "dpad/down", "D-Pad Down" },
-        { "dpad/left", "D-Pad Left" },
-        { "dpad/right", "D-Pad Right" },
-        { "leftStick", "Left Stick" },
-        { "rightStick", "Right Stick" },
+        { "<Gamepad>/buttonSouth", UiStrings.KeyCross },
+        { "<Gamepad>/buttonNorth", UiStrings.KeyTriangle },
+        { "<Gamepad>/buttonEast", UiStrings.KeyCircle },
+        { "<Gamepad>/buttonWest", UiStrings.KeySquare },
+        { "<Gamepad>/dpad/up", UiStrings.KeyDpadUp },
+        { "<Gamepad>/dpad/down", UiStrings.KeyDpadDown },
+        { "<Gamepad>/dpad/left", UiStrings.KeyDpadLeft },
+        { "<Gamepad>/dpad/right", UiStrings.KeyDpadRight },
+        { "<Gamepad>/leftStick", UiStrings.KeyLeftStick },
+        { "<Gamepad>/rightStick", UiStrings.KeyRightStick },
+        { "<Mouse>/leftButton", UiStrings.KeyLeftClick },
+        { "<Mouse>/rightButton", UiStrings.KeyRightClick },
+        { "<Mouse>/middleButton", UiStrings.KeyMiddleClick },
+        { "<Keyboard>/space", UiStrings.KeySpace },
+        { "<Keyboard>/leftShift", UiStrings.KeyLeftShift },
+        { "<Keyboard>/rightShift", UiStrings.KeyRightShift },
+        { "<Keyboard>/leftCtrl", UiStrings.KeyLeftCtrl },
+        { "<Keyboard>/rightCtrl", UiStrings.KeyRightCtrl },
+        { "<Keyboard>/leftAlt", UiStrings.KeyLeftAlt },
+        { "<Keyboard>/rightAlt", UiStrings.KeyRightAlt },
     };
 
-    // "<Gamepad>/buttonSouth" -> texto da tabela; caminho que não é de controle -> null.
-    public static string GamepadLabel(string path)
+    // Siglas iguais em todos os idiomas.
+    private static readonly Dictionary<string, string> PlainLabels = new()
     {
-        if (string.IsNullOrEmpty(path) || !path.StartsWith("<Gamepad>/")) return null;
-        return GamepadLabels.TryGetValue(path.Substring("<Gamepad>/".Length), out var label) ? label : null;
+        { "<Gamepad>/start", "Menu / Options" },
+        { "<Gamepad>/select", "View / Share" },
+        { "<Gamepad>/leftShoulder", "LB / L1" },
+        { "<Gamepad>/rightShoulder", "RB / R1" },
+        { "<Gamepad>/leftTrigger", "LT / L2" },
+        { "<Gamepad>/rightTrigger", "RT / R2" },
+        { "<Gamepad>/leftStickPress", "LS / L3" },
+        { "<Gamepad>/rightStickPress", "RS / R3" },
+        { "<Mouse>/backButton", "Mouse 4" },
+        { "<Mouse>/forwardButton", "Mouse 5" },
+        { "<Keyboard>/escape", "Esc" },
+    };
+
+    // "<Gamepad>/buttonSouth" -> "A / Cruz"; tecla sem nome próprio aqui (letras, F1...) -> null.
+    public static string KeyLabel(string path, System.Func<LocString, string> tr = null)
+    {
+        if (string.IsNullOrEmpty(path)) return null;
+        if (Labels.TryGetValue(path, out var label)) return label.In(tr);
+        return PlainLabels.TryGetValue(path, out var plain) ? plain : null;
     }
 }
 

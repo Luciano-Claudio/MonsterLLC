@@ -25,6 +25,7 @@ public class LocalizedStaticText : MonoBehaviour
     {
         this.key = key;
         this.english = english;
+        if (Application.isPlaying && isActiveAndEnabled) ApplyWhenReady(); // posto pelo código com o jogo rodando
     }
 
     private void Awake() => text = GetComponent<TMP_Text>();
