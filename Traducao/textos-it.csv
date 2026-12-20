@@ -171,7 +171,7 @@ UI Text;resume.loot.col_subtotal;Subtotal;Subtotale;
 UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help you;Durante la run succedono eventi casuali. Alcuni ti aiutano;
 UI Text;ui.map.debuff_void_events;Others make the run harder;Altri rendono la run più difficile;
 UI Text;ui.void.freeze;Enemies Frozen;Nemici congelati;
-UI Text;ui.void.clear;Horde Vanished;Orda spazzata via;
+UI Text;ui.void.clear;Horde Vanished;Orda sparita;
 UI Text;ui.void.ultimate_charge;Ultimate Charged;Ulti carica;
 UI Text;ui.void.magnet;Magnet;Magnete;
 UI Text;ui.void.sky_chest;Sky Chest;Forziere dal cielo;
@@ -647,7 +647,7 @@ Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Ottien
 Content;shop.perm_luck.title;Luck;Fortuna;
 Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";"Per livello: +10% di probabilità che i boss lascino una scelta di carta extra (parte dal 10%), i dadi reroll cadono il 25% più spesso, +10% di probabilità di 1 forziere extra e +10% di probabilità di 1 mercante extra in ogni run.";
 Content;shop.perm_magnet.title;Magnet;Magnete;
-Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"XP, oro e altro loot volano verso di te dal 20% più lontano per livello (fino a +60%).";
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";"Il raggio di raccolta di XP, oro e altro loot aumenta del 20% per livello (fino a +60%).";
 Content;shop.perm_max_health.title;Max HP;HP max;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;Aumenta i tuoi HP max del 20% per livello (fino a +100%).;
 Content;shop.perm_move_speed.title;Move Speed;Velocità;
@@ -1311,7 +1311,7 @@ Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drai
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Anello di sangue;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;Salta e sprigiona un anello di sangue che cresce in 3 fasi. Ogni nemico colpito inizia a sanguinare.;
 Content;spec.bloodmage_summoner.name;Summoner;Evocatore;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;Inizi con un Elementale del sangue. Prosciugando un nemico e usando la tua Ulti evochi Elementali del sangue temporanei.;
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy or using your Ultimate summons temporary Blood Elementals.;"Inizi con un Elementale del sangue. Quando prosciughi un nemico o usi la tua Ulti, evochi Elementali del sangue temporanei.";
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Dardo di sangue;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Scaglia dardi di sangue a ventaglio.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Prosciuga ed evoca;

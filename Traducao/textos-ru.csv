@@ -1311,7 +1311,7 @@ Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drai
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Кольцо крови;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;"Подпрыгиваешь и выпускаешь кольцо крови, которое растёт в 3 этапа. У каждого задетого врага начинается кровотечение.";
 Content;spec.bloodmage_summoner.name;Summoner;Призыватель;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Ты начинаешь с кровавым элементалем. Поглощая жизнь врага и применяя ульту, ты призываешь временных кровавых элементалей.";
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy or using your Ultimate summons temporary Blood Elementals.;"Ты начинаешь с кровавым элементалем. Когда ты поглощаешь жизнь врага или применяешь ульту, появляются временные кровавые элементали.";
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Сгусток крови;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Стреляешь веером сгустков крови.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Поглощение и призыв;
@@ -1439,7 +1439,7 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;+{0} к числу �
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;Рикошетящее лезвие;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;+{0} к числу врагов на сюрикен;
 Content;card.rogue_bomb_giant_shards.title;More Shards;Больше осколков;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} к числу малых бомб из гигантской;
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;+{0} к числу малых бомб из гигантской бомбы;
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;Взрывной след;
 Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);+{0} к числу бомб с каждой стороны переката (изначально 3);
 Content;card.cleric_fire_jumps.title;Spreading Fire;Расползающийся огонь;
@@ -1490,7 +1490,7 @@ Content;card.badlands_ranger_pack.title;Badlands Pack;Стая Badlands;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
 -40% Ultimate energy cost";"+3 к числу волков
 -40% к затратам энергии ульты";
-Content;card.badlands_mage_flock.title;Badlands Flock;Фениксы Badlands;
+Content;card.badlands_mage_flock.title;Badlands Flock;Стая фениксов Badlands;
 Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
 -40% Ultimate energy cost";"+3 к числу фениксов в стае
 -40% к затратам энергии ульты";

@@ -959,7 +959,7 @@ Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanen
 Content;skill.mage_phoenix_pact.2.name;Flock;凤凰群;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身召来2只临时凤凰，它们登场时爆炸，并与你并肩作战10秒。;
 Content;skill.ranger_beastmaster.0.name;Arrow;箭矢;
-Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";朝瞄准方向射箭。箭每次只能标记一名敌人，持续5秒：你的熊和狼会追杀它，并对它多造成50%伤害。;
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";朝瞄准方向射箭。同一时间只能标记一名敌人，持续5秒：你的熊和狼会追杀它，并对它多造成50%伤害。;
 Content;skill.ranger_beastmaster.1.name;Roar;咆哮;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";吹口哨：4秒内，熊附近的普通敌人会转而攻击熊。如果没有熊，就召来一只。;
 Content;skill.ranger_beastmaster.2.name;Pack;兽群;
@@ -1311,7 +1311,7 @@ Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drai
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;血环;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;跃起后砸出血环，分3段扩大。被命中的敌人都会流血。;
 Content;spec.bloodmage_summoner.name;Summoner;召唤师;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;开局自带一只血元素。汲取敌人的生命和释放大招都会召唤临时血元素。;
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy or using your Ultimate summons temporary Blood Elementals.;开局自带一只血元素。汲取敌人的生命和释放大招都会召唤临时血元素。;
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;血箭;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;扇形发射血箭。;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;汲取与召唤;
@@ -1431,7 +1431,7 @@ Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;利爪伤害 +{0};
 Content;card.druid_feral_thick_hide.title;Thick Hide;厚皮;
 Content;card.druid_feral_thick_hide.desc;+{0} Damage Reduction;减伤 +{0};
 Content;card.druid_forest_spores.title;Spores;孢子;
-Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);每颗真菌使中毒的敌人 +{0}（初始3名）;
+Content;card.druid_forest_spores.desc;+{0} enemy poisoned per fungus (starts at 3);每颗真菌的中毒目标数 +{0}（初始3名）;
 Content;card.rogue_blade_primary_damage.title;Sharp Edge;锋利刀刃;
 Content;card.rogue_blade_primary_damage.desc;+{0} Boomerang Damage;回旋镖伤害 +{0};
 Content;card.rogue_blade_shuriken_count.title;More Shurikens;更多手里剑;
@@ -1445,7 +1445,7 @@ Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (star
 Content;card.cleric_fire_jumps.title;Spreading Fire;蔓延之火;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);火蛇跳跃次数 +{0}（初始3次）;
 Content;card.cleric_mark_heal.title;Merciful Judgment;慈悲审判;
-Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);引爆印记的治疗上限 +{0}生命上限（初始10%）;
+Content;card.cleric_mark_heal.desc;+{0} of max HP to the healing limit of exploding marks (starts at 10%);印记引爆的治疗上限提高生命上限的{0}（初始10%）;
 Content;card.cleric_orb_damage.title;Radiant Orbs;璀璨圣球;
 Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;圣球接触伤害 +{0};
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;祝福之地;

@@ -2836,10 +2836,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544322
-    m_Localized: "St\xF6\xDFt Klingen in gerader Linie und richtet normale Gegner
-      hin, die danach unter 15% HP sind. Zus\xE4tzliche Klingen jagen die am schwersten
-      Verwundeten f\xFCr halben Schaden. Ein Ninja-Klon greift f\xFCr dich an und
-      bleibt dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
+    m_Localized: "St\xF6\xDFt Klingen in gerader Linie durch Gegner und richtet normale
+      Gegner hin, die danach unter 15% HP sind. Zus\xE4tzliche Klingen jagen die
+      am schwersten Verwundeten f\xFCr halben Schaden. Ein Ninja-Klon greift f\xFCr
+      dich an und bleibt dann 2 s, um Gegner in der N\xE4he anzulocken und zu treffen."
     m_Metadata:
       m_Items: []
   - m_Id: 1909584271544323
@@ -3225,7 +3225,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719428
     m_Localized: "+50% Ulti-Schaden\n-40% Energiekosten der Ulti\nDer Ring heilt
-      1% deiner max. HP f\xFCr jeden getroffenen Gegner, der schon geblutet hat"
+      1% deiner max. HP f\xFCr jeden Gegner, der beim Treffer bereits blutet"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3500,7 +3500,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: +{0} der max. HP Heilung pro Kugel (startet bei 1%)
+    m_Localized: +{0} der max. HP an Heilung pro Blutkugel (startet bei 1%)
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736

@@ -171,7 +171,7 @@ UI Text;resume.loot.col_subtotal;Subtotal;Zwischensumme;
 UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help you;Während des Runs passieren zufällige Events. Manche helfen dir;
 UI Text;ui.map.debuff_void_events;Others make the run harder;Andere machen dir den Run schwerer;
 UI Text;ui.void.freeze;Enemies Frozen;Gegner eingefroren;
-UI Text;ui.void.clear;Horde Vanished;Horde ausgelöscht;
+UI Text;ui.void.clear;Horde Vanished;Horde verschwunden;
 UI Text;ui.void.ultimate_charge;Ultimate Charged;Ulti bereit;
 UI Text;ui.void.magnet;Magnet;Magnet;
 UI Text;ui.void.sky_chest;Sky Chest;Himmelstruhe;
@@ -1215,7 +1215,7 @@ Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfi
 Content;spec.assassin_executor.name;Executor;Henker;
 Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";"Deine Klingen durchbohren Gegner in gerader Linie, zusätzliche Klingen jagen die am schwersten Verwundeten, und normale Gegner mit wenig HP werden hingerichtet.";
 Content;skill.assassin_executor.0.name;Executioner's Thrust;Stoß des Henkers;
-Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Stößt Klingen in gerader Linie und richtet normale Gegner hin, die danach unter 15% HP sind. Zusätzliche Klingen jagen die am schwersten Verwundeten für halben Schaden. Ein Ninja-Klon greift für dich an und bleibt dann 2 s, um Gegner in der Nähe anzulocken und zu treffen.";
+Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line and executes common ones left below 15% HP. Extra blades hunt the most wounded for half damage. A ninja clone attacks for you, then stays 2s luring and striking nearby enemies.";"Stößt Klingen in gerader Linie durch Gegner und richtet normale Gegner hin, die danach unter 15% HP sind. Zusätzliche Klingen jagen die am schwersten Verwundeten für halben Schaden. Ein Ninja-Klon greift für dich an und bleibt dann 2 s, um Gegner in der Nähe anzulocken und zu treffen.";
 Content;skill.assassin_executor.1.name;Backstab;Meucheln;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;Teleportiert dich hinter den anvisierten Gegner und schlägt zu. Ein Kill setzt den Cooldown zurück.;
 Content;skill.assassin_executor.2.name;Shadow Form;Schattengestalt;
@@ -1311,7 +1311,7 @@ Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drai
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;Blutring;
 Content;skill.bloodmage_sacrifice.2.desc;Leaps and slams a ring of blood that grows in 3 stages. Every enemy hit starts bleeding.;"Springt hoch und entfesselt einen Blutring, der in 3 Stufen wächst. Jeder getroffene Gegner fängt an zu bluten.";
 Content;spec.bloodmage_summoner.name;Summoner;Beschwörer;
-Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy and using your Ultimate summon temporary Blood Elementals.;"Du startest mit einem Blutelementar. Wenn du einen Gegner aussaugst oder deine Ulti einsetzt, beschwörst du temporäre Blutelementare.";
+Content;spec.bloodmage_summoner.desc;Start with a Blood Elemental. Draining an enemy or using your Ultimate summons temporary Blood Elementals.;"Du startest mit einem Blutelementar. Wenn du einen Gegner aussaugst oder deine Ulti einsetzt, beschwörst du temporäre Blutelementare.";
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Blutgeschoss;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Feuert Blutgeschosse im Fächer.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Aussaugen und Beschwören;
@@ -1335,7 +1335,7 @@ Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals 1% of your max HP for each enemy hit that was already bleeding";"+50% Ulti-Schaden
 -40% Energiekosten der Ulti
-Der Ring heilt 1% deiner max. HP für jeden getroffenen Gegner, der schon geblutet hat";
+Der Ring heilt 1% deiner max. HP für jeden Gegner, der beim Treffer bereits blutet";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Badlands-Ernte;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1415,7 +1415,7 @@ Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;+{
 Content;card.ranger_primary_damage.title;Sharp Arrows;Scharfe Pfeile;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;+{0} Primärschaden;
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;Gieriger Aderlass;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} der max. HP Heilung pro Kugel (startet bei 1%);
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);+{0} der max. HP an Heilung pro Blutkugel (startet bei 1%);
 Content;card.mage_bigger_flock.title;Bigger Flock;Größerer Schwarm;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;+{0} Phönixe im Schwarm;
 Content;card.mage_living_embers.title;Living Embers;Lebendige Glut;
