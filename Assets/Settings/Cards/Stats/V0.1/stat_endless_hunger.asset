@@ -15,16 +15,18 @@ MonoBehaviour:
   id: stat_endless_hunger
   kind: 2
   title: Endless Hunger
-  description: 'Every 5 kills: +1% damage for the rest of the run (up to +100%)'
+  description: 'Every 5 kills this run: +1% damage (up to +100%)'
   icon: {fileID: -106672996, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 45
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
   heal: 0
   requiresCardId: 
   requiresCardLevel: 0

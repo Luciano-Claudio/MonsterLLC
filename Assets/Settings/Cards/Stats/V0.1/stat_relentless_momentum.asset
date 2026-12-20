@@ -16,13 +16,20 @@ MonoBehaviour:
   kind: 2
   title: Relentless Momentum
   description: After moving nonstop for 2s, your next primary attack deals +50% damage
-    with +30% area
+    with +30% area. To recharge it, stop and start moving again
   icon: {fileID: 510315226, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 49
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

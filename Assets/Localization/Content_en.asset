@@ -380,7 +380,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638852
     m_Localized: Killing an enemy while below 40% HP gives +25% damage and +25% movement
-      speed for 4s
+      speed for 4s (does not stack)
     m_Metadata:
       m_Items: []
   - m_Id: 946638853
@@ -397,8 +397,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638856
-    m_Localized: Each critical hit gives +2% damage and +2% movement speed for 4s.
-      Stacks up to 10 times
+    m_Localized: Each critical hit gives +2% damage and +2% movement speed, up to
+      10 stacks. They last 4s, and each new critical hit resets the timer
     m_Metadata:
       m_Items: []
   - m_Id: 950833152
@@ -441,7 +441,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: 'Every 5 kills: +1% damage for the rest of the run (up to +100%)'
+    m_Localized: 'Every 5 kills this run: +1% damage (up to +100%)'
     m_Metadata:
       m_Items: []
   - m_Id: 955027460
@@ -465,9 +465,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 959221761
-    m_Localized: 'Picking up loot gives +20% movement speed for 2s. Every 50 pickups,
-      a golden pulse marks up to 10 nearby enemies: marked enemies always drop a
-      gold coin'
+    m_Localized: 'Picking up XP or gold gives +20% movement speed for 2s. Every 50
+      pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always
+      drop a gold coin'
     m_Metadata:
       m_Items: []
   - m_Id: 959221762
@@ -492,8 +492,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416067
-    m_Localized: After moving nonstop for 1.5s, take 15% less damage while you keep
-      moving
+    m_Localized: 'After moving nonstop for 1.5s: +15% damage reduction while you
+      keep moving'
     m_Metadata:
       m_Items: []
   - m_Id: 963416068
@@ -511,7 +511,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: Each consecutive primary attack hit on the same enemy deals +5%
-      more damage to it (up to +50%). Switching targets resets it
+      more damage to it (up to +50%). Hitting another enemy resets it
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -519,8 +519,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: Each primary attack hit reduces your Survival cooldown by 0.25s
-      (up to 1.5s per second)
+    m_Localized: Each primary attack hit takes 0.25s off your Survival skill's remaining
+      cooldown (up to 1.5s per second)
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -529,7 +529,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610373
     m_Localized: After moving nonstop for 2s, your next primary attack deals +50%
-      damage with +30% area
+      damage with +30% area. To recharge it, stop and start moving again
     m_Metadata:
       m_Items: []
   - m_Id: 967610374
@@ -546,8 +546,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804673
-    m_Localized: 'Each time an enemy hits you: +3% damage reduction for 4s. Stacks
-      up to 5 times'
+    m_Localized: 'Each time an enemy hits you: +3% damage reduction, up to 5 stacks.
+      They last 4s, and each new hit resets the timer'
     m_Metadata:
       m_Items: []
   - m_Id: 971804674
@@ -564,7 +564,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804677
     m_Localized: Using your Survival skill gives 10% Ultimate energy and calls lightning
-      down on up to 8 nearby enemies (bosses first), briefly stunning them
+      down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns
+      for 0.3s
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -572,8 +573,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: Each boss or mini boss you kill gives +5% Ultimate energy gain (up
-      to +50%). Killing a boss instantly fills 25% of your Ultimate
+    m_Localized: Each boss or mini boss killed this run gives +5% Ultimate energy
+      gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -581,7 +582,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998977
-    m_Localized: 'Every 25 kills: +1% max HP and +1% size (up to +50%)'
+    m_Localized: 'Every 25 kills this run: +1% max HP and +1% size (up to +50%)'
     m_Metadata:
       m_Items: []
   - m_Id: 975998978
@@ -598,9 +599,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998981
-    m_Localized: Each boss or mini boss you kill gives +5% damage against bosses
-      (up to +100%). Every boss that appears is marked for 10s and takes +25% damage
-      from everything
+    m_Localized: Each boss or mini boss killed this run gives +5% damage against
+      bosses (up to +100%). Every boss that appears is marked for 10s and takes +25%
+      damage from everything
     m_Metadata:
       m_Items: []
   - m_Id: 975998982
@@ -1593,7 +1594,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697729
-    m_Localized: Every 5% max HP above your starting HP gives +1% damage (up to +100%)
+    m_Localized: Every 5% max HP above your hero's base HP gives +1% damage (up to
+      +100%)
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029376

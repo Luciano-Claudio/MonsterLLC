@@ -15,14 +15,21 @@ MonoBehaviour:
   id: stat_scars_of_battle
   kind: 2
   title: Scars of Battle
-  description: 'Each time an enemy hits you: +3% damage reduction for 4s. Stacks
-    up to 5 times'
+  description: 'Each time an enemy hits you: +3% damage reduction, up to 5 stacks.
+    They last 4s, and each new hit resets the timer'
   icon: {fileID: 2013886293, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 57
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 16
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

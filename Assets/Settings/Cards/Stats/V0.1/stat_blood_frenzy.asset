@@ -16,13 +16,20 @@ MonoBehaviour:
   kind: 2
   title: Blood Frenzy
   description: Killing an enemy while below 40% HP gives +25% damage and +25% movement
-    speed for 4s
+    speed for 4s (does not stack)
   icon: {fileID: 575837347, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 53
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

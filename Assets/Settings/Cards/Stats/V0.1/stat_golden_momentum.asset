@@ -15,15 +15,22 @@ MonoBehaviour:
   id: stat_golden_momentum
   kind: 2
   title: Golden Momentum
-  description: 'Picking up loot gives +20% movement speed for 2s. Every 50 pickups,
-    a golden pulse marks up to 10 nearby enemies: marked enemies always drop a gold
-    coin'
+  description: 'Picking up XP or gold gives +20% movement speed for 2s. Every 50
+    pickups, a golden pulse marks up to 10 nearby enemies: marked enemies always
+    drop a gold coin'
   icon: {fileID: -1582093495, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 46
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 0
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

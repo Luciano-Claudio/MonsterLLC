@@ -15,13 +15,20 @@ MonoBehaviour:
   id: stat_titans_tribute
   kind: 2
   title: Titan's Tribute
-  description: 'Every 25 kills: +1% max HP and +1% size (up to +50%)'
+  description: 'Every 25 kills this run: +1% max HP and +1% size (up to +50%)'
   icon: {fileID: -2113830599, guid: 01e96f344bca4894284602780e3a8cf8, type: 3}
   ability: 0
   stat: 43
   valuePerLevel: 1
   maxLevel: 1
+  offerWeight: 1
   baseValue: 0
   healthPerLevel: 0
   heroId: 
   requiredTags: 128
+  excludedTags: 0
+  heal: 0
+  requiresCardId: 
+  requiresCardLevel: 0
+  bonuses: []
+  exclusiveMap: 

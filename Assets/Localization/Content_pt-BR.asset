@@ -320,7 +320,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638852
     m_Localized: "Matar um inimigo enquanto voc\xEA est\xE1 com menos de 40% de HP
-      d\xE1 +25% de dano e +25% de velocidade de movimento por 4s"
+      d\xE1 +25% de dano e +25% de velocidade de movimento por 4s (n\xE3o acumula)"
     m_Metadata:
       m_Items: []
   - m_Id: 946638853
@@ -338,8 +338,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638856
-    m_Localized: "Cada cr\xEDtico d\xE1 +2% de dano e +2% de velocidade de movimento
-      por 4s. Acumula at\xE9 10 vezes"
+    m_Localized: "Cada cr\xEDtico d\xE1 +2% de dano e +2% de velocidade de movimento,
+      at\xE9 10 stacks. Eles duram 4s, e cada novo cr\xEDtico renova o tempo"
     m_Metadata:
       m_Items: []
   - m_Id: 950833152
@@ -382,7 +382,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 955027459
-    m_Localized: "A cada 5 abates: +1% de dano at\xE9 o fim da run (at\xE9 +100%)"
+    m_Localized: "A cada 5 abates nesta run: +1% de dano (at\xE9 +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 955027460
@@ -407,9 +407,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 959221761
-    m_Localized: "Pegar loot d\xE1 +20% de velocidade de movimento por 2s. A cada
-      50 itens pegos, um pulso dourado marca at\xE9 10 inimigos pr\xF3ximos, e os
-      marcados sempre dropam uma moeda de ouro"
+    m_Localized: "Pegar XP ou ouro d\xE1 +20% de velocidade de movimento por 2s.
+      A cada 50 coletas, um pulso dourado marca at\xE9 10 inimigos pr\xF3ximos, e
+      os marcados sempre dropam uma moeda de ouro"
     m_Metadata:
       m_Items: []
   - m_Id: 959221762
@@ -434,7 +434,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416067
-    m_Localized: "Depois de 1,5s andando sem parar, voc\xEA recebe 15% menos dano
+    m_Localized: "Depois de 1,5s andando sem parar: +15% de redu\xE7\xE3o de dano
       enquanto continuar andando"
     m_Metadata:
       m_Items: []
@@ -453,7 +453,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: "Cada acerto seguido do ataque prim\xE1rio no mesmo inimigo causa
-      +5% de dano nele (at\xE9 +50%). Trocar de alvo zera o b\xF4nus"
+      +5% de dano nele (at\xE9 +50%). Acertar outro inimigo zera o b\xF4nus"
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -461,8 +461,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Cada acerto do ataque prim\xE1rio reduz o cooldown da Sobreviv\xEAncia
-      em 0,25s (at\xE9 1,5s por segundo)"
+    m_Localized: "Cada acerto do ataque prim\xE1rio tira 0,25s do cooldown restante
+      da Sobreviv\xEAncia (at\xE9 1,5s por segundo)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -471,7 +471,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610373
     m_Localized: "Depois de 2s andando sem parar, seu pr\xF3ximo ataque prim\xE1rio
-      causa +50% de dano com +30% de \xE1rea"
+      causa +50% de dano com +30% de \xE1rea. Para recarregar, pare e volte a andar"
     m_Metadata:
       m_Items: []
   - m_Id: 967610374
@@ -488,8 +488,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804673
-    m_Localized: "Cada vez que um inimigo te acerta: +3% de redu\xE7\xE3o de dano
-      por 4s. Acumula at\xE9 5 vezes"
+    m_Localized: "Cada vez que um inimigo te acerta: +3% de redu\xE7\xE3o de dano,
+      at\xE9 5 stacks. Eles duram 4s, e cada novo golpe renova o tempo"
     m_Metadata:
       m_Items: []
   - m_Id: 971804674
@@ -506,8 +506,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804677
     m_Localized: "Usar a habilidade de Sobreviv\xEAncia d\xE1 10% de energia da Ultimate
-      e chama raios em at\xE9 8 inimigos pr\xF3ximos (bosses primeiro), que ficam
-      atordoados por um instante"
+      e chama raios em at\xE9 8 inimigos pr\xF3ximos (bosses primeiro). N\xE3o causam
+      dano, mas atordoam por 0,3s"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -515,8 +515,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 971804679
-    m_Localized: "Cada boss ou mini boss que voc\xEA mata d\xE1 +5% de ganho de energia
-      da Ultimate (at\xE9 +50%). Matar um boss enche 25% da Ultimate na hora"
+    m_Localized: "Cada boss ou mini boss morto nesta run d\xE1 +5% de ganho de energia
+      da Ultimate (at\xE9 +50%). Matar um boss tamb\xE9m d\xE1 25% de energia da
+      Ultimate na hora"
     m_Metadata:
       m_Items: []
   - m_Id: 975998976
@@ -524,8 +525,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998977
-    m_Localized: "A cada 25 abates: +1% de HP m\xE1ximo e +1% de tamanho (at\xE9
-      +50%)"
+    m_Localized: "A cada 25 abates nesta run: +1% de HP m\xE1ximo e +1% de tamanho
+      (at\xE9 +50%)"
     m_Metadata:
       m_Items: []
   - m_Id: 975998978
@@ -542,7 +543,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998981
-    m_Localized: "Cada boss ou mini boss que voc\xEA mata d\xE1 +5% de dano contra
+    m_Localized: "Cada boss ou mini boss morto nesta run d\xE1 +5% de dano contra
       bosses (at\xE9 +100%). Todo boss que aparece fica marcado por 10s e recebe
       +25% de dano de tudo"
     m_Metadata:
@@ -1118,8 +1119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176643
-    m_Localized: "+1 pet a cada 4 min, at\xE9 +4 pets. Come\xE7a j\xE1 com 1 pet
-      a mais"
+    m_Localized: "Ganhe 1 pet extra agora e mais 1 a cada 4 min (at\xE9 +4 pets)"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176644
@@ -1506,8 +1506,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1086496474697729
-    m_Localized: "Cada 5% de HP m\xE1ximo acima do HP inicial d\xE1 +1% de dano (at\xE9
-      +100%)"
+    m_Localized: "Cada 5% de HP m\xE1ximo acima do HP base do her\xF3i d\xE1 +1%
+      de dano (at\xE9 +100%)"
     m_Metadata:
       m_Items: []
   - m_Id: 1086496525029376
