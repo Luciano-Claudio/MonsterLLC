@@ -129,7 +129,7 @@ public class MapCatalogTests
         Assert.AreEqual(1, MapCatalog.BonusLines("Dreadwood").Count); Assert.AreEqual(2, MapCatalog.DebuffLines("Dreadwood").Count);
         Assert.AreEqual(0, MapCatalog.BonusLines("Heartlands").Count); Assert.AreEqual(0, MapCatalog.DebuffLines("Heartlands").Count);
         Assert.AreEqual(2, MapCatalog.DebuffLines("TheVoid").Count); // entrega 3: sempre noite + eventos
-        Assert.AreEqual("Plays a random map. Gold earned is +50%", MapCatalog.RandomText());
+        Assert.AreEqual("Plays a random map. You earn +50% gold", MapCatalog.RandomText());
     }
 
     [Test]

@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742528294921
-    m_Localized: Menu
+    m_Localized: Pause
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -599,7 +599,7 @@ MonoBehaviour:
   - m_Id: 35490044025016349
     m_Localized: 'Press a controller button.
 
-      Esc cancels.'
+      Esc on the keyboard cancels.'
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016350
@@ -647,7 +647,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35932915010146308
-    m_Localized: Plays a random map. Gold earned is {0}
+    m_Localized: Plays a random map. You earn {0} gold
     m_Metadata:
       m_Items: []
   - m_Id: 35932915010146309
@@ -688,11 +688,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915760238592
-    m_Localized: Freeze
+    m_Localized: Enemies Frozen
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598720
-    m_Localized: Purge
+    m_Localized: Horde Vanished
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598721
@@ -708,7 +708,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598724
-    m_Localized: Fury
+    m_Localized: +50% Damage
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598725
@@ -724,19 +724,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598728
-    m_Localized: Shrink
+    m_Localized: Tiny Enemies
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598729
-    m_Localized: Double Boss
+    m_Localized: Two Bosses
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598730
-    m_Localized: Swift
+    m_Localized: Faster Enemies
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598731
-    m_Localized: Giants
+    m_Localized: Giant Enemies
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598732
@@ -744,11 +744,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598733
-    m_Localized: Ascension
+    m_Localized: New Mini Bosses
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598734
-    m_Localized: Regeneration
+    m_Localized: Enemies Regenerating
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598735
@@ -989,7 +989,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425734
-    m_Localized: Wasted healing
+    m_Localized: Excess healing
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425735
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425737
-    m_Localized: Escaped death
+    m_Localized: Deaths avoided
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425738
@@ -1113,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36753954124369920
-    m_Localized: Carried the run
+    m_Localized: Carried the run (damage)
     m_Metadata:
       m_Items: []
   - m_Id: 36753954153730048
@@ -1224,7 +1224,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449419
-    m_Localized: In Dreadwood, healing is halved and monsters are faster.
+    m_Localized: In Dreadwood, cards and Meat heal half as much and monsters are
+      faster.
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449420
@@ -1232,7 +1233,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449421
-    m_Localized: A maxed upgrade can be turned off without losing it.
+    m_Localized: A maxed shop upgrade can be turned off and back on for free.
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449422
@@ -1304,7 +1305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790022
-    m_Localized: Damage reduction
+    m_Localized: Armor
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790023
@@ -1312,7 +1313,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790024
-    m_Localized: Speed
+    m_Localized: Move speed
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790025
@@ -1356,7 +1357,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686466
-    m_Localized: Upgrades
+    m_Localized: Shop
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686467
@@ -1395,7 +1396,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39741015320203265
     m_Localized: 'Your hidden stats: crit, armor, speed and more. Hover one to see
-      which cards give that bonus.'
+      where its bonuses come from.'
     m_Metadata:
       m_Items: []
   - m_Id: 39741015320203266

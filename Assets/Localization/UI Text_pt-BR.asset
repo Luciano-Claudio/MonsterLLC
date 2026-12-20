@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742524100612
-    m_Localized: "Zoom M\xE1ximo"
+    m_Localized: "Zoom Out M\xE1ximo"
     m_Metadata:
       m_Items: []
   - m_Id: 24559742524100613
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 24559742528294921
-    m_Localized: Menu
+    m_Localized: Pausar
     m_Metadata:
       m_Items: []
   - m_Id: 24559766708457472
@@ -591,7 +591,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016349
-    m_Localized: "Pressione um bot\xE3o do controle.\nEsc cancela."
+    m_Localized: "Pressione um bot\xE3o do controle.\nEsc no teclado cancela."
     m_Metadata:
       m_Items: []
   - m_Id: 35490044025016350
@@ -639,7 +639,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35932915010146308
-    m_Localized: "Joga um mapa sorteado. O ouro ganho \xE9 {0}"
+    m_Localized: "Joga um mapa sorteado. Voc\xEA ganha {0} de ouro"
     m_Metadata:
       m_Items: []
   - m_Id: 35932915010146309
@@ -680,11 +680,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915760238592
-    m_Localized: Congelar
+    m_Localized: Inimigos Congelados
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598720
-    m_Localized: Expurgo
+    m_Localized: A Horda Sumiu
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598721
@@ -700,7 +700,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598724
-    m_Localized: "F\xFAria"
+    m_Localized: +50% de Dano
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598725
@@ -716,19 +716,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598728
-    m_Localized: Encolher
+    m_Localized: Inimigos Encolhidos
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598729
-    m_Localized: Boss Duplo
+    m_Localized: Dois Bosses
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598730
-    m_Localized: Velozes
+    m_Localized: "Inimigos Mais R\xE1pidos"
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598731
-    m_Localized: Gigantes
+    m_Localized: Inimigos Gigantes
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598732
@@ -736,11 +736,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598733
-    m_Localized: "Ascens\xE3o"
+    m_Localized: Novos Mini Bosses
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598734
-    m_Localized: "Regenera\xE7\xE3o"
+    m_Localized: Inimigos Regenerando
     m_Metadata:
       m_Items: []
   - m_Id: 35972915789598735
@@ -983,7 +983,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425734
-    m_Localized: "Cura desperdi\xE7ada"
+    m_Localized: Cura excedente
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425735
@@ -995,7 +995,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425737
-    m_Localized: Escapou da morte
+    m_Localized: Mortes evitadas
     m_Metadata:
       m_Items: []
   - m_Id: 36751190820425738
@@ -1107,7 +1107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 36753954124369920
-    m_Localized: Carregou a run
+    m_Localized: Carregou a run (dano)
     m_Metadata:
       m_Items: []
   - m_Id: 36753954153730048
@@ -1219,7 +1219,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449419
-    m_Localized: "Em Dreadwood, a cura vale metade e os monstros s\xE3o mais r\xE1pidos."
+    m_Localized: "Em Dreadwood, cartas e Carne curam metade e os monstros s\xE3o
+      mais r\xE1pidos."
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449420
@@ -1227,8 +1228,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449421
-    m_Localized: "Um upgrade no m\xE1ximo pode ser desligado sem perder o que voc\xEA
-      gastou."
+    m_Localized: "Um upgrade da loja no n\xEDvel m\xE1ximo pode ser desligado e ligado
+      de novo sem custo."
     m_Metadata:
       m_Items: []
   - m_Id: 39702898370449422
@@ -1300,7 +1301,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790022
-    m_Localized: "Redu\xE7\xE3o de dano"
+    m_Localized: Armadura
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790023
@@ -1308,7 +1309,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790024
-    m_Localized: Velocidade
+    m_Localized: Vel. de movimento
     m_Metadata:
       m_Items: []
   - m_Id: 39715535816790025
@@ -1352,7 +1353,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686466
-    m_Localized: Upgrades
+    m_Localized: Loja
     m_Metadata:
       m_Items: []
   - m_Id: 39723496970686467
@@ -1392,7 +1393,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 39741015320203265
     m_Localized: "Seus valores escondidos: cr\xEDtico, armadura, velocidade e mais.
-      Passe o mouse num deles para ver quais cartas d\xE3o aquele b\xF4nus."
+      Passe o mouse num deles para ver de onde vem cada b\xF4nus."
     m_Metadata:
       m_Items: []
   - m_Id: 39741015320203266
