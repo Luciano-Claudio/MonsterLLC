@@ -443,7 +443,7 @@ public class Cleric : HeroController, ICloneHero
     {
         // Semana da build (2026-12-18, usuário): a Reza não trava mais o primário nem o andar — sem a animação de reza do
         // corpo; o efeito (marcas que explodem / ondas de cura do ClericShiftEffect) roda sozinho.
-        isUsingSecondaryAbility = false; // arma o cooldown no próximo Update() da base
+        EndInstantShift();
 
         // Julgamento: sem o efeito de cura da Reza — o Cleric reza e, no meio da reza, as marcas explodem.
         if (isPenance)

@@ -337,7 +337,7 @@ public class BloodMage : HeroController, ICloneHero
         extractHitFired = false;
         AnimationExtractBloodEvent();
         LightFlashPool.Flash(transform.position, SuckFlashColor, 2f, 0.6f, 0.3f);
-        isUsingSecondaryAbility = false; // arma a recarga no próximo Update() da base
+        EndInstantShift();
     }
     private static readonly Color SuckFlashColor = new(0.8f, 0.1f, 0.15f, 1f);
 

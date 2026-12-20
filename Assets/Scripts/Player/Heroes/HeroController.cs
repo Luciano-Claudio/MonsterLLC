@@ -1487,6 +1487,15 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         UseSecondaryAbility();
     }
 
+    // Shift instantâneo (Cleric, Blood Mage, Rugido do Ranger): começa e termina na mesma chamada, então o Update() nunca
+    // vê a transição ligado → desligado e a recarga não armava (bug real, 2026-12-19: o Auto Play refazia o Shift todo
+    // quadro). Arma aqui. Shift recusado (Sangria sem alvo) só zera a flag, sem gastar a recarga.
+    protected void EndInstantShift()
+    {
+        isUsingSecondaryAbility = false;
+        secondaryAbilityCooldown.Start();
+    }
+
     // Gunslinger (2026-12-19): o Shift vira o 1º tiro da próxima rajada — não corta a rajada em andamento.
     protected virtual bool ShiftCutsPrimary => true;
 

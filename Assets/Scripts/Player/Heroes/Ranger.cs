@@ -623,7 +623,7 @@ public class Ranger : HeroController, ICloneHero
     {
         Sfx.Play(SoundId.RangerSummon);
         StartRoar();
-        isUsingSecondaryAbility = false; // arma a recarga no próximo Update() da base
+        EndInstantShift();
     }
 
     private void EndWhistleShift()
