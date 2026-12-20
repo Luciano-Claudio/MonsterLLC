@@ -23,9 +23,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 904695808
-    m_Localized: "Cada 8 ticks de sangrado, quemadura o veneno, sumando a todos los
-      enemigos, el que recibe el 8.\xBA tick explota y hace {0} del da\xF1o de tu
-      ataque principal a su alrededor\n+{1} de vida m\xE1xima"
+    m_Localized: "Cada 8 ticks de sangrado, quemadura o veneno entre todos los enemigos,
+      el que recibe el 8.\xBA tick explota y hace {0} del da\xF1o de tu ataque principal
+      a su alrededor\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 904695809
@@ -920,8 +920,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548355
-    m_Localized: "Por nivel: +20% de monstruos, XP, oro, vida m\xE1xima y velocidad
-      de movimiento para ti. Los monstruos ganan +10% de vida, velocidad y da\xF1o."
+    m_Localized: "Por nivel: aparecen 20% m\xE1s monstruos y ganas 20% m\xE1s de
+      XP, oro, vida m\xE1xima y velocidad de movimiento. Los monstruos ganan +10%
+      de vida, velocidad y da\xF1o."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742656
@@ -1900,7 +1901,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093286
     m_Localized: Silbas y tu oso provoca a los enemigos cercanos durante unos segundos.
-      Si no tienes oso, llama a uno.
+      Si no tienes oso, el silbido llama a uno.
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287

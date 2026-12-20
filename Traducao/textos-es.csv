@@ -340,8 +340,8 @@ UI Text;ui.source.hero;Hero ability;Habilidad del héroe;
 UI Text;ui.source.active;{0} (active now);{0} (activo ahora);
 UI Text;ui.source.none;No bonus yet;Todavía sin bonus;
 UI Text;ui.source.shield;Absorbs damage before your HP;Absorbe el daño antes de que pierdas vida;
-UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"¡Tu héroe pelea solo! Con estos 3 cuadritos activas o desactivas el uso automático del Principal, la Supervivencia y la Ulti. Desactiva uno si prefieres usarlo tú.";
-UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;Estas son tus habilidades. La tecla de abajo sirve para usarlas manualmente. La Ulti se carga a medida que matas monstruos.;
+UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"¡Tu héroe pelea solo! Con estos 3 cuadritos activas o desactivas el uso automático del Principal, la Supervivencia y la Ulti. Desactiva uno si prefieres usar esa habilidad manualmente.";
+UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;Estas son tus habilidades. La tecla debajo de cada una sirve para usarla manualmente. La Ulti se carga a medida que matas monstruos.;
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";"Tus atributos ocultos: crítico, armadura, velocidad y más. Pasa el mouse por encima para ver qué cartas te dan ese bonus.";
 UI Text;ui.tutorial.step_build;Level up and pick a card. Your items and attributes show up here. You just move and survive!;Subes de nivel y eliges una carta. Tus objetos y atributos aparecen aquí. ¡Tú solo muévete y sobrevive!;
 UI Text;ui.tutorial.next;Next;Siguiente;
@@ -370,7 +370,7 @@ UI Text;ui.key.left_alt;Left Alt;Alt izquierdo;
 UI Text;ui.key.right_alt;Right Alt;Alt derecho;
 Content;card.item_affliction_heart.title;Affliction Heart;Corazón de la aflicción;
 Content;card.item_affliction_heart.desc;"Every 8 damage-over-time ticks (Bleed, Burn, Poison), counting all enemies together, the enemy hit by the 8th tick explodes and deals {0} of your primary attack damage around it
-+{1} max HP";"Cada 8 ticks de sangrado, quemadura o veneno, sumando a todos los enemigos, el que recibe el 8.º tick explota y hace {0} del daño de tu ataque principal a su alrededor
++{1} max HP";"Cada 8 ticks de sangrado, quemadura o veneno entre todos los enemigos, el que recibe el 8.º tick explota y hace {0} del daño de tu ataque principal a su alrededor
 +{1} de vida máxima";
 Content;card.item_ashen_hourglass.title;Ashen Hourglass;Reloj de cenizas;
 Content;card.item_ashen_hourglass.desc;"Your damage-over-time effects (Bleed, Burn, Poison) last {0} longer
@@ -637,7 +637,7 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;Cooldown;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Shift by 20% per level (up to 60%).;Reduce el cooldown del ataque principal y del Shift en 20% por nivel (hasta 60%).;
 Content;shop.perm_curse.title;Curse;Maldición;
-Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";"Por nivel: +20% de monstruos, XP, oro, vida máxima y velocidad de movimiento para ti. Los monstruos ganan +10% de vida, velocidad y daño.";
+Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";"Por nivel: aparecen 20% más monstruos y ganas 20% más de XP, oro, vida máxima y velocidad de movimiento. Los monstruos ganan +10% de vida, velocidad y daño.";
 Content;shop.perm_damage.title;Damage;Daño;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;Aumenta todo el daño que haces en 20% por nivel (hasta +100%).;
 Content;shop.perm_flame_area.title;Flame Area;Área de la llama;
@@ -963,7 +963,7 @@ Content;skill.mage_phoenix_pact.2.desc;A clone calls a flock of phoenixes that f
 Content;skill.ranger_beastmaster.0.name;Arrow;Flecha;
 Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it and hits it harder.;Dispara flechas hacia donde apuntas. La flecha marca a la presa: tu oso la caza y le pega más fuerte.;
 Content;skill.ranger_beastmaster.1.name;Roar;Rugido;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Silbas y tu oso provoca a los enemigos cercanos durante unos segundos. Si no tienes oso, llama a uno.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Silbas y tu oso provoca a los enemigos cercanos durante unos segundos. Si no tienes oso, el silbido llama a uno.";
 Content;skill.ranger_beastmaster.2.name;Pack;Manada;
 Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls a pack of wolves that fight by your side for a few seconds.;Un clon silba y llama a una manada de lobos que pelea a tu lado durante unos segundos.;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Flecha carmesí;
