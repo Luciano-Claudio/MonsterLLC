@@ -29,7 +29,7 @@ public static class PopupRichText
     {
         if (string.IsNullOrEmpty(text)) return text;
         foreach (var word in new[] { UiStrings.KeywordPassive.In(tr), UiStrings.KeywordUltimate.In(tr) })
-            text = Regex.Replace(text, Regex.Escape(word) + @"\s*:", m => $"<color={KeywordColor}><b>{m.Value}</b></color>");
+            text = Regex.Replace(text, Regex.Escape(word) + @"\s*[:：]", m => $"<color={KeywordColor}><b>{m.Value}</b></color>");
         return text;
     }
 

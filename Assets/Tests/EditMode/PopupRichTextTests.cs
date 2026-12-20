@@ -30,6 +30,8 @@ public class PopupRichTextTests
         StringAssert.StartsWith("<color=#6A3FA0><b>Passive:</b></color> hits hard.", s);
         StringAssert.Contains("<color=#6A3FA0><b>Ultimate:</b></color> boom.", s);
         StringAssert.StartsWith("<color=#6A3FA0><b>Passiva:</b></color> bate", PopupRichText.HighlightKeywords("Passiva: bate", Pt));
+        // O chinês usa dois-pontos largos.
+        StringAssert.StartsWith("<color=#6A3FA0><b>Passiva：</b></color>bate", PopupRichText.HighlightKeywords("Passiva：bate", Pt));
     }
 
     [Test]
