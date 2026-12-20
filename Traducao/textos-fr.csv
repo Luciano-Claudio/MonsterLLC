@@ -842,7 +842,7 @@ Content;card.barbarian_awakened_weapon.title;Awakened Weapon;Arme éveillée;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);+{0} Arme éveillée : une autre épée flotte à tes côtés et se bat toute seule (60% des dégâts);
 Content;card.item_lodestone.title;Lodestone;Pierre d'aimant;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
-+{1} max HP";"Tes projectiles et tes lianes attirent les ennemis proches comme un aimant (le rayon et la force augmentent à chaque niveau). Les boss et les mini-boss ne sont pas attirés
++{1} max HP";"Tes projectiles et tes lianes attirent vers eux les ennemis proches comme un aimant (le rayon et la force augmentent à chaque niveau). Les boss et les mini-boss ne sont pas attirés
 +{1} de PV max";
 Content;card.item_auto_ultimate.title;Auto Ultimate;Ulti automatique;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -949,7 +949,7 @@ Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on s
 Content;skill.mage_immolation.0.name;Flamethrower;Lance-flammes;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;Crache un cône de feu qui suit ta visée. Le feu brûle fort : les ennemis brûlent pendant 4 secondes.;
 Content;skill.mage_immolation.1.name;Combustion;Combustion;
-Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Te téléporte là où tu vises. À l'arrivée, chaque ennemi en feu autour de toi explose : sa brûlure s'arrête, il subit 150% des dégâts qu'il lui restait à prendre, et les ennemis proches qui ne brûlaient pas prennent feu pendant 4 s.";
+Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";"Te téléporte là où tu vises. À l'arrivée, chaque ennemi en feu autour de toi explose : sa brûlure s'arrête, il subit 150% des dégâts de brûlure restants, et les ennemis proches qui ne brûlaient pas prennent feu pendant 4 s.";
 Content;skill.mage_immolation.2.name;Fireball;Boule de feu;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;Lance une boule de feu qui explose à l'impact et laisse une traînée de feu qui brûle ceux qui marchent dessus.;
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;Lance-flammes;
@@ -961,7 +961,7 @@ Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that 
 Content;skill.ranger_beastmaster.0.name;Arrow;Flèche;
 Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";"Tire des flèches là où tu vises. Elles marquent un seul ennemi à la fois, pendant 5 s : ton ours et tes loups le chassent et lui infligent 50% de dégâts en plus.";
 Content;skill.ranger_beastmaster.1.name;Roar;Rugissement;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Tu siffles et, pendant 4 s, les ennemis communs près de ton ours l'attaquent à ta place. Si tu n'as pas d'ours, le sifflement en appelle un.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";"Tu siffles et, pendant 4 s, les ennemis communs près de ton ours l'attaquent plutôt que toi. Si tu n'as pas d'ours, le sifflement en appelle un.";
 Content;skill.ranger_beastmaster.2.name;Pack;Meute;
 Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls 3 wolves that fight by your side for 10s.;Un clone siffle et appelle 3 loups qui se battent à tes côtés pendant 10 s.;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Flèche écarlate;
@@ -1228,7 +1228,7 @@ Content;skill.assassin_shadow.1.name;Exploding Shadow;Ombre explosive;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;Te téléporte en laissant derrière toi une ombre qui explose.;
 Content;skill.assassin_shadow.2.name;Shadow Form;Forme d'ombre;
 Content;skill.assassin_shadow.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your shadows strike enemies that touch them. Bosses and mini bosses still see you.";"Tu deviens invisible et tu utilises l'attaque principale sans cooldown, avec les dégâts de ton Ulti. Tes ombres frappent les ennemis qui les touchent. Les boss et les mini-boss te voient quand même.";
-Content;card.assassin_backstab_damage.title;Twist the Knife;Remuer le couteau dans la plaie;
+Content;card.assassin_backstab_damage.title;Twist the Knife;Remuer le couteau;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} de dégâts du Coup dans le dos;
 Content;card.assassin_blades.title;Extra Blade;Lame supplémentaire;
 Content;card.assassin_blades.desc;+{0} Blade;+{0} lame;

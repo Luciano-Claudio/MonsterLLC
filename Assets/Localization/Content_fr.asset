@@ -1536,9 +1536,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: "Tes projectiles et tes lianes attirent les ennemis proches comme
-      un aimant (le rayon et la force augmentent \xE0 chaque niveau). Les boss et
-      les mini-boss ne sont pas attir\xE9s\n+{1} de PV max"
+    m_Localized: "Tes projectiles et tes lianes attirent vers eux les ennemis proches
+      comme un aimant (le rayon et la force augmentent \xE0 chaque niveau). Les boss
+      et les mini-boss ne sont pas attir\xE9s\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1893,8 +1893,8 @@ MonoBehaviour:
   - m_Id: 1221827287093274
     m_Localized: "Te t\xE9l\xE9porte l\xE0 o\xF9 tu vises. \xC0 l'arriv\xE9e, chaque
       ennemi en feu autour de toi explose\_: sa br\xFBlure s'arr\xEAte, il subit
-      150% des d\xE9g\xE2ts qu'il lui restait \xE0 prendre, et les ennemis proches
-      qui ne br\xFBlaient pas prennent feu pendant 4 s."
+      150% des d\xE9g\xE2ts de br\xFBlure restants, et les ennemis proches qui ne
+      br\xFBlaient pas prennent feu pendant 4 s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -1950,8 +1950,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093286
     m_Localized: "Tu siffles et, pendant 4 s, les ennemis communs pr\xE8s de ton
-      ours l'attaquent \xE0 ta place. Si tu n'as pas d'ours, le sifflement en appelle
-      un."
+      ours l'attaquent plut\xF4t que toi. Si tu n'as pas d'ours, le sifflement en
+      appelle un."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093287
@@ -2883,7 +2883,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054156328960
-    m_Localized: Remuer le couteau dans la plaie
+    m_Localized: Remuer le couteau
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689088

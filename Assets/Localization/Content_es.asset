@@ -457,7 +457,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 967610369
     m_Localized: "Cada golpe seguido del ataque principal al mismo enemigo le hace
-      +5% de da\xF1o (hasta +50%). Golpear a otro enemigo lo reinicia"
+      +5% de da\xF1o (hasta +50%). Golpear a otro enemigo reinicia el bonus"
     m_Metadata:
       m_Items: []
   - m_Id: 967610370
@@ -1086,9 +1086,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434437
-    m_Localized: "Dispara balas r\xE1pidas: un rifle que atraviesa (Ojo certero)
-      o un abanico de fuego de escopeta (Fuego infernal), y la Ulti desata una lluvia
-      de disparos."
+    m_Localized: "Dispara balas r\xE1pidas y perforantes con un rifle (Ojo certero)
+      o perdigones ardientes en abanico con una escopeta (Fuego infernal). La Ulti
+      desata una lluvia de disparos."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1503,9 +1503,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1131936586960896
-    m_Localized: "Tus proyectiles y enredaderas atraen a los enemigos cercanos como
-      un im\xE1n (el radio y la fuerza crecen con cada nivel). Los jefes y minijefes
-      no son atra\xEDdos\n+{1} de vida m\xE1xima"
+    m_Localized: "Tus proyectiles y enredaderas atraen hacia s\xED a los enemigos
+      cercanos como un im\xE1n (el radio y la fuerza crecen con cada nivel). Los
+      jefes y minijefes no son atra\xEDdos\n+{1} de vida m\xE1xima"
     m_Metadata:
       m_Items: []
   - m_Id: 1154225537847296
@@ -1856,9 +1856,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093274
     m_Localized: "Te teletransportas hacia donde apuntas. Al llegar, cada enemigo
-      quemado a tu alrededor explota: la quemadura termina, recibe 150% del da\xF1o
-      que le quedaba, y los enemigos cercanos que no ard\xEDan se prenden fuego por
-      4 s."
+      en llamas a tu alrededor explota: la quemadura termina, recibe 150% del da\xF1o
+      que a esta le quedaba por hacer, y los enemigos cercanos que no ard\xEDan se
+      prenden fuego por 4 s."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093275
@@ -3445,7 +3445,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2354984321323009
-    m_Localized: "+{0} de vida m\xE1xima curada por orbe (empieza en 1%)"
+    m_Localized: "Cada orbe cura +{0} de tu vida m\xE1xima (empieza en 1%)"
     m_Metadata:
       m_Items: []
   - m_Id: 2377420311924736
