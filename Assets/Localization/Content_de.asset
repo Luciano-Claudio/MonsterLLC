@@ -358,9 +358,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 946638854
-    m_Localized: "Verdoppelt die Reichweite deines XP-Magneten. Mit Magnetische Anziehung
-      auf Level 10 fliegt der gesamte Loot der Map (XP-Kristalle und Goldm\xFCnzen)
-      aus jeder Entfernung zu dir"
+    m_Localized: "Verdoppelt die Reichweite deines XP-Magneten. Sobald \u201EMagnetische
+      Anziehung\u201C Level 10 erreicht, fliegt der gesamte Loot der Map (XP-Kristalle
+      und Goldm\xFCnzen) aus jeder Entfernung zu dir"
     m_Metadata:
       m_Items: []
   - m_Id: 946638855
@@ -369,7 +369,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638856
     m_Localized: Jeder kritische Treffer gibt 4 s lang +2% Schaden und +2% Lauftempo.
-      Bis zu 10-mal stapelbar
+      Bis zu 10 Stacks
     m_Metadata:
       m_Items: []
   - m_Id: 950833152
@@ -454,8 +454,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416065
-    m_Localized: "Der H\xE4ndler taucht in diesem Run 1-mal \xF6fter auf, und dein
-      erster Reroll bei jedem H\xE4ndler ist gratis"
+    m_Localized: "Der H\xE4ndler taucht in diesem Run 1-mal zus\xE4tzlich auf, und
+      dein erster Reroll bei jedem H\xE4ndler ist gratis"
     m_Metadata:
       m_Items: []
   - m_Id: 963416066
@@ -518,7 +518,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804673
     m_Localized: 'Jedes Mal, wenn dich ein Gegner trifft: 4 s lang +3% Schadensreduktion.
-      Bis zu 5-mal stapelbar'
+      Bis zu 5 Stacks'
     m_Metadata:
       m_Items: []
   - m_Id: 971804674
@@ -535,7 +535,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 971804677
     m_Localized: "Shift gibt 10% Ulti-Energie und l\xE4sst Blitze auf bis zu 8 Gegner
-      in der N\xE4he einschlagen (Bosse zuerst), die sie kurz bet\xE4uben"
+      in der N\xE4he einschlagen (Bosse zuerst). Die Blitze bet\xE4uben sie kurz"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -588,8 +588,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 975998985
-    m_Localized: "Einen Boss zu t\xF6ten heilt 25% deiner max. HP und gibt dir 10
-      s lang einen Schild in H\xF6he von 15% deiner max. HP"
+    m_Localized: "Wenn du einen Boss t\xF6test, heilst du dich um 25% deiner max.
+      HP und erh\xE4ltst 10 s lang einen Schild in H\xF6he von 15% deiner max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 980193280
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 980193286
-    m_Localized: Zweiter Atem
+    m_Localized: Zweite Luft
     m_Metadata:
       m_Items: []
   - m_Id: 980193287
@@ -733,7 +733,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} Flammenzyklus. Level 10: endlos, solange du gedr\xFCckt h\xE4ltst"
+    m_Localized: "+{0} Flammenzyklus. Level 10: endlos, solange du die Taste gedr\xFCckt
+      h\xE4ltst"
     m_Metadata:
       m_Items: []
   - m_Id: 1001164800
@@ -869,7 +870,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245185
-    m_Localized: "Du wirfst dein Schwert auf die Gegner: Es verfehlt nie, prallt
+    m_Localized: "Du wirfst dein Schwert auf die Gegner: Es trifft immer, prallt
       zwischen ihnen hin und her und verschwindet nach dem letzten Treffer. Deine
       schwebenden Schwerter z\xE4hlen als Begleiter."
     m_Metadata:
@@ -889,9 +890,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1089245189
-    m_Localized: "Deine Flammen brennen stark. Der Teleport l\xE4sst alle Verbrennungen
-      um dich herum explodieren, und Gegner, die brennend sterben, hinterlassen Glut,
-      die um dich kreist."
+    m_Localized: "Deine Flammen verursachen starken Verbrennungsschaden. Der Teleport
+      l\xE4sst alle Verbrennungen um dich herum explodieren, und Gegner, die brennend
+      sterben, hinterlassen Glut, die um dich kreist."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439488
@@ -899,9 +900,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1093439489
-    m_Localized: "Deine Ph\xF6nixe machen den Gro\xDFteil deines Schadens. Der Teleport
-      l\xE4sst sie in Explosionen wiedergeboren werden, und deine Ulti ruft einen
-      ganzen Schwarm."
+    m_Localized: "Deine Ph\xF6nixe machen den Gro\xDFteil deines Schadens. Beim Teleport
+      werden sie mit einer Explosion wiedergeboren, und deine Ulti ruft einen ganzen
+      Schwarm."
     m_Metadata:
       m_Items: []
   - m_Id: 1093439490
@@ -1047,8 +1048,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325573
-    m_Localized: "Einmal pro Run belebt dich ein t\xF6dlicher Treffer mit 50% HP
-      wieder und du bist 2 s lang unverwundbar."
+    m_Localized: "Einmal pro Run wirst du bei einem t\xF6dlichen Treffer mit 50%
+      HP wiederbelebt und bist 2 s lang unverwundbar."
     m_Metadata:
       m_Items: []
   - m_Id: 1177325574
@@ -1091,8 +1092,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1244434434
     m_Localized: "Verschie\xDFt Blutgeschosse, saugt Gegner aus, um sich zu heilen,
-      und entfesselt einen wachsenden Ring aus Blut. Opferung zahlt mit dem eigenen
-      Leben, der Beschw\xF6rer befehligt Blutelementare."
+      und entfesselt einen wachsenden Ring aus Blut. Opferung kostet eigene HP, der
+      Beschw\xF6rer befehligt Blutelementare."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434435
@@ -1114,10 +1115,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
-    m_Localized: "Speit einen Feuerkegel, der dem Zielen folgt, und teleportiert
-      sich, um der Horde zu entkommen. Verbreitet Verbrennungen und l\xE4sst sie
-      explodieren, oder k\xE4mpft an der Seite von Ph\xF6nixen, die in Explosionen
-      wiedergeboren werden."
+    m_Localized: "Speit einen Feuerkegel in Zielrichtung und teleportiert sich, um
+      der Horde zu entkommen. Verbreitet Verbrennungen und l\xE4sst sie explodieren,
+      oder k\xE4mpft an der Seite von Ph\xF6nixen, die mit einer Explosion wiedergeboren
+      werden."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434439
@@ -1150,9 +1151,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420790707982336
-    m_Localized: "Die Treffer deines Begleiters verursachen 3 s lang seinen Schaden
-      \xFCber Zeit (Ph\xF6nix: Feuer; B\xE4r und Blutelementar: Blutung) in H\xF6he
-      von {0} des Trefferschadens pro Sekunde\n+{1} max. HP"
+    m_Localized: "Die Treffer deines Begleiters l\xF6sen 3 s lang Schaden \xFCber
+      Zeit aus (Ph\xF6nix: Feuer; B\xE4r und Blutelementar: Blutung): {0} des Trefferschadens
+      pro Sekunde\n+{1} max. HP"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1550,7 +1551,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1163853529124866
-    m_Localized: 'Ulti-Treffer zerspringen in 3 Splitter mit {0} des Schadens
+    m_Localized: 'Bei Ulti-Treffern entstehen 3 Splitter mit {0} des Schadens
 
       +{1}
       max. HP'
@@ -1619,7 +1620,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224199
-    m_Localized: Badlands-Purzelbaum
+    m_Localized: Badlands-Ausweichrolle
     m_Metadata:
       m_Items: []
   - m_Id: 1187222857224200
@@ -1805,8 +1806,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093258
-    m_Localized: "Springt hoch und schmettert auf den Boden. Dabei fliegen Klingen
-      in alle Richtungen, die Gegner zur\xFCcksto\xDFen."
+    m_Localized: "Springt hoch und kracht auf den Boden. Dabei fliegen Klingen in
+      alle Richtungen, die Gegner zur\xFCcksto\xDFen."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093259
@@ -1851,7 +1852,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093268
-    m_Localized: "Du verwandelst dich in eine Eule: 30% schneller, und du heilst
+    m_Localized: "Du verwandelst dich in eine Eule: Du bist 30% schneller und regenerierst
       im Flug 10% deiner max. HP. Deine Ranken greifen weiter an, und die Eule l\xE4sst
       Pilze fallen, die Gegner jagen und vergiften. Dr\xFCcke nochmal, um dich zur\xFCckzuverwandeln."
     m_Metadata:
@@ -1870,8 +1871,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093272
-    m_Localized: 'Speit einen Feuerkegel, der deinem Zielen folgt. Das Feuer brennt
-      stark: Gegner brennen 4 Sekunden lang.'
+    m_Localized: 'Speit einen Feuerkegel, der deiner Zielrichtung folgt. Die Flammen
+      verursachen starken Verbrennungsschaden: Gegner brennen 4 Sekunden lang.'
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093273
@@ -1897,7 +1898,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093278
-    m_Localized: "Speit einen Feuerkegel, der deinem Zielen folgt. Deine Ph\xF6nixe
+    m_Localized: "Speit einen Feuerkegel, der deiner Zielrichtung folgt. Deine Ph\xF6nixe
       machen den Gro\xDFteil deines Schadens."
     m_Metadata:
       m_Items: []
@@ -2344,9 +2345,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349772
-    m_Localized: "Wirft einen zielsuchenden Schild, der nie verfehlt: Er trifft einen
-      Gegner, bet\xE4ubt ihn, prallt zum n\xE4chsten ab und kehrt dann zu dir zur\xFCck.
-      Trifft 3 Gegner."
+    m_Localized: "Wirft einen zielsuchenden Schild, der sein Ziel nie verfehlt: Er
+      trifft einen Gegner, bet\xE4ubt ihn, prallt zum n\xE4chsten ab und kehrt dann
+      zu dir zur\xFCck. Trifft 3 Gegner."
     m_Metadata:
       m_Items: []
   - m_Id: 1584363119349773
@@ -2407,7 +2408,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875528
-    m_Localized: "-40% Cooldown von Schild des R\xE4chers\n+2 Abpraller des Schilds"
+    m_Localized: "-40% Cooldown von \u201ESchild des R\xE4chers\u201C\n+2 Abpraller
+      des Schilds"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875529
@@ -2432,7 +2434,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069827
-    m_Localized: "+{0} Knockback von Schildsto\xDF"
+    m_Localized: "+{0} Knockback des Schildsto\xDFes"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069828
@@ -2596,7 +2598,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919178
     m_Localized: "Feuert aus n\xE4chster N\xE4he einen F\xE4cher aus brennendem Schrot.
-      Wo er landet, f\xE4ngt der Boden Feuer."
+      Wo die Schrotkugeln landen, f\xE4ngt der Boden Feuer."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919179
@@ -2605,7 +2607,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1655412854919180
     m_Localized: "Deine n\xE4chste Salve beginnt mit einer zus\xE4tzlichen Ladung
-      brennendem Schrot, die dich zur\xFCckst\xF6\xDFt."
+      brennender Schrotkugeln, die dich zur\xFCckst\xF6\xDFt."
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919181
@@ -2613,7 +2615,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1655412854919182
-    m_Localized: "Dreht sich im Kreis und feuert brennende F\xE4cher in alle Richtungen."
+    m_Localized: "Dreht sich im Kreis und feuert brennenden Schrot f\xE4cherf\xF6rmig
+      in alle Richtungen."
     m_Metadata:
       m_Items: []
   - m_Id: 1658523493371904
@@ -2659,7 +2662,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897864
-    m_Localized: "-40% Shift-Cooldown\n+4 Schrotkugeln bei Explosiver R\xFCcksto\xDF"
+    m_Localized: "-40% Shift-Cooldown\n+4 Schrotkugeln beim Explosiven R\xFCcksto\xDF"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897865
@@ -2749,7 +2752,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897888
-    m_Localized: "+{0} Schaden von Explosiver R\xFCcksto\xDF"
+    m_Localized: "+{0} Schaden des Explosiven R\xFCcksto\xDFes"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897889
@@ -2757,7 +2760,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897890
-    m_Localized: "+{0} Schrotkugeln bei Explosiver R\xFCcksto\xDF"
+    m_Localized: "+{0} Schrotkugeln beim Explosiven R\xFCcksto\xDF"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897891
@@ -3120,12 +3123,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014915
-    m_Localized: Massenaussaugen
+    m_Localized: Blutsog
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014916
-    m_Localized: Saugt alle Gegner auf dem Bildschirm aus. Heilt dich pro Gegner
-      ein wenig und bei blutenden stark.
+    m_Localized: "Saugt alle Gegner auf dem Bildschirm aus. Du erh\xE4ltst etwas
+      Heilung pro Gegner und deutlich mehr von blutenden Gegnern."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014917
@@ -3178,7 +3181,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719424
     m_Localized: "+50% Prim\xE4rschaden\n-40% Prim\xE4r-Cooldown\nSch\xFCsse kosten
-      keine HP, solange du unter 50% bist"
+      keine HP, solange du unter 50% HP bist"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719425
@@ -3251,7 +3254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913734
-    m_Localized: Tiefes Aussaugen
+    m_Localized: Starker Blutsog
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913735
@@ -3539,7 +3542,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2457957839966208
-    m_Localized: Scharfe Kante
+    m_Localized: Scharfe Schneide
     m_Metadata:
       m_Items: []
   - m_Id: 2457957869326336
