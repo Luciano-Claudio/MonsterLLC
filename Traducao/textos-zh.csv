@@ -637,19 +637,19 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;冷却;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;每级使普攻和生存技能的冷却缩短20%（最高60%）。;
 Content;shop.perm_curse.title;Curse;诅咒;
-Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";每级：怪物数量、经验、金币、你的生命上限和移速 +20%。怪物的生命、速度和伤害 +10%。;
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";每级：怪物数量、经验、金币、你的生命上限和移速 +20%。怪物的生命、速度和伤害 +10%。;
 Content;shop.perm_damage.title;Damage;伤害;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;每级使你造成的所有伤害提高20%（最高 +100%）。;
 Content;shop.perm_flame_area.title;Flame Area;火焰范围;
-Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +30%).;每级使普攻火焰的范围增加10%（最高 +30%）。;
+Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;每级使普攻火焰的范围增加10%（最高 +30%）。;
 Content;shop.perm_greed.title;Greed;贪婪;
 Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;每级使获得的金币增加10%（最高 +50%）。;
 Content;shop.perm_growth.title;Growth;成长;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;每级使获得的经验增加5%（最高 +25%）。;
 Content;shop.perm_luck.title;Luck;幸运;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop a Stat Item (10% up to 50%), more Reroll Dice, and +10% chance of 1 extra chest and 1 extra merchant each run.";每级：Boss掉落属性道具的概率 +10%（从10%到50%），重掷骰子更多，每局额外出现1个宝箱和1个商人的概率 +10%。;
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";每级：Boss掉落属性道具的概率 +10%（从10%到50%），重掷骰子更多，每局额外出现1个宝箱和1个商人的概率 +10%。;
 Content;shop.perm_magnet.title;Magnet;磁铁;
-Content;shop.perm_magnet.desc;Increases the range you pull loot from by 20% per level (up to +60%).;每级使掉落物的吸取范围增加20%（最高 +60%）。;
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";每级使掉落物的吸取范围增加20%（最高 +60%）。;
 Content;shop.perm_max_health.title;Max HP;生命上限;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;每级使生命上限提高20%（最高 +100%）。;
 Content;shop.perm_move_speed.title;Move Speed;移速;
@@ -659,13 +659,13 @@ Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per lev
 Content;shop.perm_regeneration.title;Regeneration;再生;
 Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);每秒回复生命上限的0.5% / 0.8% / 1.2%（随等级提升）;
 Content;shop.perm_reroll.title;Reroll;重掷;
-Content;shop.perm_reroll.desc;Start each run with 1 more reroll per level (up to 6 rerolls).;每级使每局开始时的重掷次数 +1（最多6次）。;
+Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;每级使每局开始时的重掷次数 +1（最多6次）。;
 Content;shop.perm_revival.title;Revival;复活;
 Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back with 50% HP and 2s of invulnerability.";每局一次，受到致命一击时以50%生命复活，并获得2秒无敌。;
 Content;shop.perm_size.title;Barbarian Might;野蛮之力;
-Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +3). Earthquake: your hero grows 5% bigger per level (up to +15%), and so do the attacks that grow with the body.";觉醒之剑：每级使掷出的剑多命中1名敌人（最多 +3）。地震：每级使英雄体型增大5%（最高 +15%），随体型变化的攻击也会增大。;
+Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";觉醒之剑：每级使掷出的剑多命中1名敌人（最多 +3）。地震：每级使英雄体型增大5%（最高 +15%），随体型变化的攻击也会增大。;
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;大招充能;
-Content;shop.perm_ultimate_charge.desc;You gain 10% more Ultimate energy per level (up to +30%).;每级使获得的大招能量增加10%（最高 +30%）。;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;每级使获得的大招能量增加10%（最高 +30%）。;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;大招消耗;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;每级使大招所需能量减少5%（最高15%）。;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";从暗影中出击，使用会飞回的刀刃和短距离传送。大招：隐身，但Boss和小Boss仍能看到你。;
@@ -1487,4 +1487,4 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 风暴之剑 +2
 剑的弹射 +1";
 Content;shop.perm_signature.title;Legendary Weapon;传奇武器;
-Content;shop.perm_signature.desc;"Strengthens every hero's weapon, per level: Ranger +1 arrow · Mage +10% flame area · Barbarian: Awakened Blades +1 sword ricochet, Earthquake +5% size · Druid: Verdant Grace +1 vine, Primal Fury +5% bear size · Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 Hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.";强化每个英雄的武器，每级效果：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：觉醒之剑 剑的弹射 +1，地震 体型 +5% · 德鲁伊：翠绿恩泽 藤蔓 +1，原始狂怒 熊的体型 +5% · 盗贼：爆破手 炸弹 +1，刃舞者 回旋镖 +1 · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;强化每个英雄的武器，每级效果：游侠：箭矢 +1 · 法师：火焰范围 +10% · 野蛮人：觉醒之剑 剑的弹射 +1，地震 体型 +5% · 德鲁伊：翠绿恩泽 藤蔓 +1，原始狂怒 熊的体型 +5% · 盗贼：爆破手 炸弹 +1，刃舞者 回旋镖 +1 · 牧师：火蛇 +1（赐福：圣球 +1） · 圣骑士：战锤 +1 · 枪手：子弹 +1（地狱火：扇形弹幕数量 +1） · 刺客：刀刃 +1 · 血法师：血箭 +1。;

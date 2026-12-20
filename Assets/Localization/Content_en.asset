@@ -973,8 +973,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548355
-    m_Localized: 'Per level: +20% more monsters, XP, gold, max HP and movement speed
-      for you. Monsters get +10% HP, speed and damage.'
+    m_Localized: 'Per level: +20% monsters on the map, with +10% HP, speed and damage.
+      In return, you gain +20% XP, gold, max HP and movement speed.'
     m_Metadata:
       m_Items: []
   - m_Id: 1164742656
@@ -991,7 +991,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1164742659
     m_Localized: Increases the area of your primary attack flame by 10% per level
-      (up to +30%).
+      (up to +50%).
     m_Metadata:
       m_Items: []
   - m_Id: 1164742660
@@ -1015,9 +1015,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936963
-    m_Localized: 'Per level: +10% chance for bosses to drop a Stat Item (10% up to
-      50%), more Reroll Dice, and +10% chance of 1 extra chest and 1 extra merchant
-      each run.'
+    m_Localized: 'Per level: +10% chance for bosses to drop an extra card choice
+      (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra
+      chest and 1 extra merchant each run.'
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -1025,7 +1025,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936965
-    m_Localized: Increases the range you pull loot from by 20% per level (up to +60%).
+    m_Localized: XP, gold and other drops fly to you from 20% farther away per level
+      (up to +60%).
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
@@ -1065,7 +1066,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: Start each run with 1 more reroll per level (up to 6 rerolls).
+    m_Localized: Start each run with +1 card reroll per level (up to 6 in total).
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1083,7 +1084,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1177325575
     m_Localized: 'Awakened Blades: your thrown sword hits +1 enemy per level (up
-      to +3). Earthquake: your hero grows 5% bigger per level (up to +15%), and so
+      to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so
       do the attacks that grow with the body.'
     m_Metadata:
       m_Items: []
@@ -1092,7 +1093,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181519873
-    m_Localized: You gain 10% more Ultimate energy per level (up to +30%).
+    m_Localized: Kills give 10% more Ultimate energy per level (up to +30%).
     m_Metadata:
       m_Items: []
   - m_Id: 1181519874
@@ -3864,12 +3865,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4208662690959360
-    m_Localized: "Strengthens every hero's weapon, per level: Ranger +1 arrow \xB7
-      Mage +10% flame area \xB7 Barbarian: Awakened Blades +1 sword ricochet, Earthquake
-      +5% size \xB7 Druid: Verdant Grace +1 vine, Primal Fury +5% bear size \xB7
-      Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang \xB7 Cleric +1 Fire Snake
-      (Benediction: +1 Orb) \xB7 Paladin +1 Hammer \xB7 Gunslinger +1 bullet (Hellfire:
-      +1 fan) \xB7 Assassin +1 blade \xB7 Blood Mage +1 blood bolt."
+    m_Localized: "Every hero's weapon gets stronger per level: Ranger +1 arrow \xB7
+      Mage +10% flame area \xB7 Barbarian +1 enemy per sword (Earthquake: +5% size)
+      \xB7 Druid +1 vine (Primal Fury: +5% bear size) \xB7 Rogue +1 bomb (Blade Dancer:
+      +1 boomerang) \xB7 Cleric +1 Fire Snake (Benediction: +1 Orb) \xB7 Paladin
+      +1 hammer \xB7 Gunslinger +1 bullet (Hellfire: +1 fan) \xB7 Assassin +1 blade
+      \xB7 Blood Mage +1 blood bolt."
     m_Metadata:
       m_Items: []
   references:

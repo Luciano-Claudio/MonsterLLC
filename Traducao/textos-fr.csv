@@ -637,19 +637,19 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;Cooldown;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;Réduit le cooldown de l'attaque principale et de la Survie de 20% par niveau (jusqu'à 60%).;
 Content;shop.perm_curse.title;Curse;Malédiction;
-Content;shop.perm_curse.desc;"Per level: +20% more monsters, XP, gold, max HP and movement speed for you. Monsters get +10% HP, speed and damage.";"Par niveau : 20% de monstres en plus, et tu gagnes +20% d'XP, d'or, de PV max et de vitesse de déplacement. Les monstres gagnent +10% de PV, de vitesse et de dégâts.";
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";"Par niveau : 20% de monstres en plus, et tu gagnes +20% d'XP, d'or, de PV max et de vitesse de déplacement. Les monstres gagnent +10% de PV, de vitesse et de dégâts.";
 Content;shop.perm_damage.title;Damage;Dégâts;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;Augmente tous les dégâts que tu infliges de 20% par niveau (jusqu'à +100%).;
 Content;shop.perm_flame_area.title;Flame Area;Zone de la flamme;
-Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +30%).;Augmente la zone de la flamme de ton attaque principale de 10% par niveau (jusqu'à +30%).;
+Content;shop.perm_flame_area.desc;Increases the area of your primary attack flame by 10% per level (up to +50%).;Augmente la zone de la flamme de ton attaque principale de 10% par niveau (jusqu'à +30%).;
 Content;shop.perm_greed.title;Greed;Avidité;
 Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;Tu gagnes 10% d'or en plus par niveau (jusqu'à +50%).;
 Content;shop.perm_growth.title;Growth;Croissance;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;Tu gagnes 5% d'XP en plus par niveau (jusqu'à +25%).;
 Content;shop.perm_luck.title;Luck;Chance;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop a Stat Item (10% up to 50%), more Reroll Dice, and +10% chance of 1 extra chest and 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un Objet de stat (de 10% à 50%), plus de Dés de reroll, et +10% de chances d'avoir 1 coffre et 1 marchand en plus à chaque run.";
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, and +10% chance of 1 extra chest and 1 extra merchant each run.";"Par niveau : +10% de chances que les boss lâchent un Objet de stat (de 10% à 50%), plus de Dés de reroll, et +10% de chances d'avoir 1 coffre et 1 marchand en plus à chaque run.";
 Content;shop.perm_magnet.title;Magnet;Aimant;
-Content;shop.perm_magnet.desc;Increases the range you pull loot from by 20% per level (up to +60%).;Augmente la distance à laquelle tu attires le loot de 20% par niveau (jusqu'à +60%).;
+Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";Augmente la distance à laquelle tu attires le loot de 20% par niveau (jusqu'à +60%).;
 Content;shop.perm_max_health.title;Max HP;PV max;
 Content;shop.perm_max_health.desc;Increases your max HP by 20% per level (up to +100%).;Augmente tes PV max de 20% par niveau (jusqu'à +100%).;
 Content;shop.perm_move_speed.title;Move Speed;Vitesse;
@@ -659,13 +659,13 @@ Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per lev
 Content;shop.perm_regeneration.title;Regeneration;Régénération;
 Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);Tu régénères 0.5% / 0.8% / 1.2% de tes PV max par seconde (selon le niveau);
 Content;shop.perm_reroll.title;Reroll;Reroll;
-Content;shop.perm_reroll.desc;Start each run with 1 more reroll per level (up to 6 rerolls).;Tu commences chaque run avec 1 reroll de plus par niveau (jusqu'à 6).;
+Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;Tu commences chaque run avec 1 reroll de plus par niveau (jusqu'à 6).;
 Content;shop.perm_revival.title;Revival;Résurrection;
 Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back with 50% HP and 2s of invulnerability.";"Une fois par run, un coup mortel te ramène à la vie avec 50% de PV et 2 s d'invulnérabilité.";
 Content;shop.perm_size.title;Barbarian Might;Puissance barbare;
-Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +3). Earthquake: your hero grows 5% bigger per level (up to +15%), and so do the attacks that grow with the body.";"Épées éveillées : l'épée que tu lances touche +1 ennemi par niveau (jusqu'à +3). Séisme : ton héros grandit de 5% par niveau (jusqu'à +15%), et les attaques qui grandissent avec le corps aussi.";
+Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";"Épées éveillées : l'épée que tu lances touche +1 ennemi par niveau (jusqu'à +3). Séisme : ton héros grandit de 5% par niveau (jusqu'à +15%), et les attaques qui grandissent avec le corps aussi.";
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;Charge d'Ulti;
-Content;shop.perm_ultimate_charge.desc;You gain 10% more Ultimate energy per level (up to +30%).;Tu gagnes 10% d'énergie d'Ulti en plus par niveau (jusqu'à +30%).;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;Tu gagnes 10% d'énergie d'Ulti en plus par niveau (jusqu'à +30%).;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;Coût d'Ulti;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;Ton Ulti demande 5% d'énergie en moins par niveau (jusqu'à 15%).;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";"Frappe depuis l'ombre avec des lames qui reviennent et de courtes téléportations. Ulti : devient invisible, mais les boss et les mini-boss le voient quand même.";
@@ -1487,4 +1487,4 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 +2 épées de la tempête
 +1 ricochet de l'épée";
 Content;shop.perm_signature.title;Legendary Weapon;Arme légendaire;
-Content;shop.perm_signature.desc;"Strengthens every hero's weapon, per level: Ranger +1 arrow · Mage +10% flame area · Barbarian: Awakened Blades +1 sword ricochet, Earthquake +5% size · Druid: Verdant Grace +1 vine, Primal Fury +5% bear size · Rogue: Bombardier +1 bomb, Blade Dancer +1 boomerang · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 Hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.";"Renforce l'arme de chaque héros, par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare : Épées éveillées +1 ricochet de l'épée, Séisme +5% de taille · Druide : Grâce sylvestre +1 liane, Fureur primitive +5% de taille de l'ours · Voleur : Artificier +1 bombe, Danselame +1 boomerang · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.";
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;"Renforce l'arme de chaque héros, par niveau : Rôdeur +1 flèche · Mage +10% de zone de la flamme · Barbare : Épées éveillées +1 ricochet de l'épée, Séisme +5% de taille · Druide : Grâce sylvestre +1 liane, Fureur primitive +5% de taille de l'ours · Voleur : Artificier +1 bombe, Danselame +1 boomerang · Clerc +1 serpent de feu (Bénédiction : +1 orbe) · Paladin +1 marteau · Pistolero +1 balle (Feu infernal : +1 gerbe) · Assassin +1 lame · Mage de sang +1 trait de sang.";

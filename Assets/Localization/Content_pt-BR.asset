@@ -918,8 +918,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1160548355
-    m_Localized: "Por n\xEDvel: +20% de monstros, XP, ouro, HP m\xE1ximo e velocidade
-      de movimento para voc\xEA. Os monstros ganham +10% de HP, velocidade e dano."
+    m_Localized: "Por n\xEDvel: +20% de monstros no mapa, com +10% de HP, velocidade
+      e dano. Em troca, voc\xEA ganha +20% de XP, ouro, HP m\xE1ximo e velocidade
+      de movimento."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742656
@@ -937,7 +938,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1164742659
     m_Localized: "Aumenta a \xE1rea da chama do ataque prim\xE1rio em 10% por n\xEDvel
-      (at\xE9 +30%)."
+      (at\xE9 +50%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1164742660
@@ -961,9 +962,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936963
-    m_Localized: "Por n\xEDvel: +10% de chance de bosses droparem um Item de Atributo
-      (de 10% at\xE9 50%), mais Dados de Reroll e +10% de chance de ter 1 ba\xFA
-      e 1 mercador a mais em cada run."
+    m_Localized: "Por n\xEDvel: +10% de chance de bosses droparem uma escolha de
+      carta extra (come\xE7a em 10%), Dados de Reroll caem 25% mais e +10% de chance
+      de ter 1 ba\xFA e 1 mercador a mais em cada run."
     m_Metadata:
       m_Items: []
   - m_Id: 1168936964
@@ -971,8 +972,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1168936965
-    m_Localized: "Aumenta o alcance do \xEDm\xE3 de loot em 20% por n\xEDvel (at\xE9
-      +60%)."
+    m_Localized: "XP, ouro e outros drops voam at\xE9 voc\xEA de 20% mais longe por
+      n\xEDvel (at\xE9 +60%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1173131264
@@ -1014,7 +1015,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325571
-    m_Localized: "Comece cada run com 1 reroll a mais por n\xEDvel (at\xE9 6)."
+    m_Localized: "Comece cada run com +1 reroll de cartas por n\xEDvel (at\xE9 6
+      no total)."
     m_Metadata:
       m_Items: []
   - m_Id: 1177325572
@@ -1032,8 +1034,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1177325575
     m_Localized: "L\xE2minas Despertas: a espada arremessada acerta +1 inimigo por
-      n\xEDvel (at\xE9 +3). Terremoto: seu her\xF3i fica 5% maior por n\xEDvel (at\xE9
-      +15%), e os ataques que crescem junto com o corpo tamb\xE9m."
+      n\xEDvel (at\xE9 +5). Terremoto: seu her\xF3i fica 5% maior por n\xEDvel (at\xE9
+      +25%), e os ataques que crescem junto com o corpo tamb\xE9m."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519872
@@ -1041,7 +1043,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1181519873
-    m_Localized: "+10% de energia da Ultimate por n\xEDvel (at\xE9 +30%)."
+    m_Localized: "Abates d\xE3o 10% mais energia da Ultimate por n\xEDvel (at\xE9
+      +30%)."
     m_Metadata:
       m_Items: []
   - m_Id: 1181519874
@@ -3697,14 +3700,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4208662690959360
-    m_Localized: "Fortalece a arma de cada her\xF3i, por n\xEDvel: Arqueiro +1 flecha
-      \xB7 Mago +10% de \xE1rea da chama \xB7 B\xE1rbaro: L\xE2minas Despertas +1
-      ricochete da espada, Terremoto +5% de tamanho \xB7 Druida: Gra\xE7a Verdejante
-      +1 vinha, F\xFAria Primal +5% de tamanho do urso \xB7 Ladino: Bombardeiro +1
-      bomba, Dan\xE7arino de L\xE2minas +1 bumerangue \xB7 Cl\xE9rigo +1 Cobra de
-      Fogo (B\xEAn\xE7\xE3o: +1 Orbe) \xB7 Paladino +1 Martelo \xB7 Pistoleiro +1
-      bala (Fogo Infernal: +1 leque) \xB7 Assassino +1 l\xE2mina \xB7 Mago de Sangue
-      +1 proj\xE9til de sangue."
+    m_Localized: "A arma de cada her\xF3i fica mais forte por n\xEDvel: Arqueiro
+      +1 flecha \xB7 Mago +10% de \xE1rea da chama \xB7 B\xE1rbaro +1 inimigo por
+      espada (Terremoto: +5% de tamanho) \xB7 Druida +1 vinha (F\xFAria Primal: +5%
+      de tamanho do urso) \xB7 Ladino +1 bomba (Dan\xE7arino de L\xE2minas: +1 bumerangue)
+      \xB7 Cl\xE9rigo +1 Cobra de Fogo (B\xEAn\xE7\xE3o: +1 Orbe) \xB7 Paladino +1
+      martelo \xB7 Pistoleiro +1 bala (Fogo Infernal: +1 leque) \xB7 Assassino +1
+      l\xE2mina \xB7 Mago de Sangue +1 proj\xE9til de sangue."
     m_Metadata:
       m_Items: []
   references:
