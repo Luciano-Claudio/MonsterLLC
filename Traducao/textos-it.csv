@@ -629,7 +629,7 @@ Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates eve
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;Patto della Fenice;
 Content;spec.mage_phoenix_pact.desc;"Your phoenixes are your damage. Teleport makes them reborn in explosions, and your Ultimate calls a flock.";"Le tue fenici fanno la maggior parte dei danni. Con il Teletrasporto rinascono esplodendo, e la tua Ulti chiama uno stormo intero.";
 Content;spec.ranger_beastmaster.name;Beastmaster;Signore delle Bestie;
-Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"La tua freccia marchia la preda e il tuo orso le dà la caccia. Fischia per far sì che l'orso attiri su di sé i nemici, oppure chiama il branco.";
+Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";"La tua freccia marchia la preda e il tuo orso le dà la caccia. Fischia per far sì che l'orso attiri l'attenzione dei nemici, oppure chiama il branco.";
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;Freccia Cremisi;
 Content;spec.ranger_crimson_arrow.desc;Your arrows stack Bleeding. Shift detonates every bleed on screen and the blood heals you.;Le tue frecce accumulano Sanguinamento. Lo Shift fa esplodere tutti i sanguinamenti sullo schermo e il sangue ti cura.;
 Content;shop.perm_armor.title;Armor;Armatura;
@@ -963,7 +963,7 @@ Content;skill.mage_phoenix_pact.2.desc;A clone calls a flock of phoenixes that f
 Content;skill.ranger_beastmaster.0.name;Arrow;Freccia;
 Content;skill.ranger_beastmaster.0.desc;Shoots arrows toward your aim. The arrow marks the prey: your bear hunts it and hits it harder.;Scocca frecce nella direzione della mira. La freccia marchia la preda: il tuo orso le dà la caccia e la colpisce più forte.;
 Content;skill.ranger_beastmaster.1.name;Roar;Ruggito;
-Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Fischi e il tuo orso attira su di sé i nemici vicini per qualche secondo. Se non hai un orso, il fischio ne chiama uno.";
+Content;skill.ranger_beastmaster.1.desc;"Whistle: your bear taunts nearby enemies for a few seconds. With no bear, it calls one.";"Fischi e il tuo orso attira l'attenzione dei nemici vicini per qualche secondo. Se non hai un orso, il fischio ne chiama uno.";
 Content;skill.ranger_beastmaster.2.name;Pack;Branco;
 Content;skill.ranger_beastmaster.2.desc;A clone whistles and calls a pack of wolves that fight by your side for a few seconds.;Un clone fischia e chiama un branco di lupi che combattono al tuo fianco per qualche secondo.;
 Content;skill.ranger_crimson_arrow.0.name;Crimson Arrow;Freccia Cremisi;
@@ -1317,7 +1317,7 @@ Content;spec.bloodmage_summoner.desc;"Start with a Blood Elemental. Draining an 
 Content;skill.bloodmage_summoner.0.name;Blood Bolt;Dardo di sangue;
 Content;skill.bloodmage_summoner.0.desc;Fires blood bolts in a fan.;Scaglia dardi di sangue a ventaglio.;
 Content;skill.bloodmage_summoner.1.name;Drain and Summon;Prosciuga ed evoca;
-Content;skill.bloodmage_summoner.1.desc;"Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental where it stood.";"Prosciuga il nemico più vicino, ti cura molto e crea al suo posto un Elementale del sangue temporaneo.";
+Content;skill.bloodmage_summoner.1.desc;"Drains the nearest enemy, heals a lot and creates a temporary Blood Elemental where it stood.";"Prosciuga il nemico più vicino, ti cura molto e crea un Elementale del sangue temporaneo nel punto in cui si trovava il nemico.";
 Content;skill.bloodmage_summoner.2.name;Blood Ring;Anello di sangue;
 Content;skill.bloodmage_summoner.2.desc;"Leaps and slams a ring of blood that grows in 3 stages, and summons temporary Blood Elementals around you.";"Salta e sprigiona un anello di sangue che cresce in 3 fasi, ed evoca intorno a te Elementali del sangue temporanei.";
 Content;card.badlands_bloodmage_sacrifice_primary.title;Badlands Martyrdom;Martirio delle Badlands;
