@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Settings.LocalizationSettings
   m_StartupSelectors:
   - rid: 7383200954901594230
+  - rid: 7383201242826145931
   - rid: 7383200954901594231
   m_AvailableLocales:
     rid: 2385492339495796999
@@ -201,3 +202,6 @@ MonoBehaviour:
       data:
         m_LocaleId:
           m_Code: en
+    - rid: 7383201242826145931
+      type: {class: ComputerLocaleSelector, ns: , asm: Assembly-CSharp}
+      data: 
