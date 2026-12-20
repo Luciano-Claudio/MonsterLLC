@@ -183,7 +183,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 925667329
     m_Localized: "Quand un ennemi meurt avec un saignement, une br\xFBlure ou un
-      poison, {0} de chances de le transmettre \xE0 2 ennemis proches maximum\n+{1}
+      poison, {0} de chances de transmettre cet effet \xE0 2 ennemis proches maximum\n+{1}
       de PV max"
     m_Metadata:
       m_Items: []
@@ -255,8 +255,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 934055939
-    m_Localized: "Les coups de l'attaque principale infligent en plus {0} des PV
-      max de l'ennemi (id\xE9al contre les boss)\n+{1} de PV max"
+    m_Localized: "Les coups de l'attaque principale infligent des d\xE9g\xE2ts bonus
+      \xE9quivalents \xE0 {0} des PV max de l'ennemi (id\xE9al contre les boss)\n+{1}
+      de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 934055940
@@ -273,8 +274,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 938250241
     m_Localized: "Quand un ennemi te touche, tu projettes des \xE9pines en cercle
-      (4 au niveau 1, +2 par niveau), chacune inflige {0} de tes PV max\n+{1} de
-      PV max"
+      (4 au niveau 1, +2 par niveau), chacune inflige des d\xE9g\xE2ts \xE9quivalents
+      \xE0 {0} de tes PV max\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 938250242
@@ -1106,9 +1107,9 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1244434437
     m_Localized: "Passif\_: tous les monstres l\xE2chent deux fois plus de loot.
-      Tire des balles rapides\_: un fusil perforant (Tireur d'\xE9lite) ou une gerbe
-      de feu au fusil \xE0 pompe (Feu infernal), et l'Ulti d\xE9cha\xEEne une pluie
-      de tirs."
+      Tire des balles rapides et perforantes au fusil (Tireur d'\xE9lite) ou des
+      plombs ardents en \xE9ventail au fusil \xE0 pompe (Feu infernal). L'Ulti d\xE9cha\xEEne
+      une pluie de tirs."
     m_Metadata:
       m_Items: []
   - m_Id: 1244434438
@@ -1131,8 +1132,8 @@ MonoBehaviour:
   - m_Id: 1244434441
     m_Localized: "Passif\_: le Danselame gagne 4x plus d'\xE9nergie d'Ulti par ennemi
       tu\xE9. Se bat avec des boomerangs et des shurikens ou avec des bombes, et
-      fait des roulades qui l'immunisent aux d\xE9g\xE2ts et se terminent par une
-      attaque."
+      fait des roulades qui l'immunisent contre les d\xE9g\xE2ts et se terminent
+      par une attaque."
     m_Metadata:
       m_Items: []
   - m_Id: 345924411625472
@@ -1150,7 +1151,7 @@ MonoBehaviour:
   - m_Id: 420790707982336
     m_Localized: "Les coups de ton familier appliquent ses d\xE9g\xE2ts sur la dur\xE9e
       pendant 3 s (Ph\xE9nix\_: Feu\_; Ours et \xC9l\xE9mentaire de sang\_: Saignement),
-      \xE0 hauteur de {0} du coup par seconde\n+{1} de PV max"
+      \xE0 hauteur de {0} des d\xE9g\xE2ts du coup par seconde\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 420790712176640
@@ -1287,7 +1288,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 779827991580673
     m_Localized: "Tu es l'ours pendant toute la run\_: griffes lourdes, Rugissement
-      et un Coup de t\xEAte qui entra\xEEne les ennemis. Cartes de tank et de taille."
+      et un Coup de t\xEAte qui attire les ennemis vers toi. Cartes de tank et de
+      taille."
     m_Metadata:
       m_Items: []
   - m_Id: 781900439130112
@@ -1563,7 +1565,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1181420473847808
     m_Localized: Un boomerang qui revient et des shurikens qui chassent les ennemis.
-      Les cartes de projectile marchent sur les deux.
+      Les cartes de projectile fonctionnent avec les deux.
     m_Metadata:
       m_Items: []
   - m_Id: 1181420473847809
@@ -1828,8 +1830,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093264
-    m_Localized: "Charge l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts. \xC0
-      l'arriv\xE9e, il entra\xEEne les ennemis de loin \xE0 la ronde et les \xE9tourdit,
+    m_Localized: "Tu charges l\xE0 o\xF9 tu vises, immunis\xE9 contre les d\xE9g\xE2ts.
+      \xC0 l'arriv\xE9e, tu attires les ennemis de tr\xE8s loin et tu les \xE9tourdis,
       et le sol continue de trembler et de les blesser."
     m_Metadata:
       m_Items: []
@@ -1985,8 +1987,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093298
-    m_Localized: "Fait une roulade l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts
-      et \xE0 travers les ennemis. \xC0 l'arriv\xE9e, lance tes boomerangs."
+    m_Localized: "Tu fais une roulade l\xE0 o\xF9 tu vises, en traversant les ennemis
+      sans subir de d\xE9g\xE2ts. \xC0 l'arriv\xE9e, tu lances tes boomerangs."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093299
@@ -2004,7 +2006,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1221827287093302
     m_Localized: "Lance des bombes en \xE9ventail l\xE0 o\xF9 tu vises\_; chacune
-      explose en zone. Les cartes de projectile marchent dessus."
+      explose en zone. Les cartes de projectile fonctionnent avec elles."
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093303
@@ -2012,8 +2014,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1221827287093304
-    m_Localized: "Fait une roulade l\xE0 o\xF9 tu vises, immunis\xE9 aux d\xE9g\xE2ts
-      et \xE0 travers les ennemis, en l\xE2chant de petites bombes des deux c\xF4t\xE9s
+    m_Localized: "Tu fais une roulade l\xE0 o\xF9 tu vises, en traversant les ennemis
+      sans subir de d\xE9g\xE2ts. Tu l\xE2ches de petites bombes des deux c\xF4t\xE9s
       et une plus grosse \xE0 l'arriv\xE9e."
     m_Metadata:
       m_Items: []
@@ -2289,7 +2291,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1584363119349764
     m_Localized: "Frappe tout autour de toi avec le bouclier\_: repousse et \xE9tourdit
-      les ennemis, et lance aussi tes marteaux. Tu es immunis\xE9 aux d\xE9g\xE2ts
+      les ennemis, et lance aussi tes marteaux. Tu es immunis\xE9 contre les d\xE9g\xE2ts
       pendant le coup. Donne 1 charge de bouclier."
     m_Metadata:
       m_Items: []
@@ -2374,7 +2376,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1587059280875526
     m_Localized: "+50% de d\xE9g\xE2ts du marteau\n-40% de cooldown du marteau\n+50%
-      de recul du marteau"
+      de recul inflig\xE9 par le marteau"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059280875527
@@ -2410,7 +2412,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069827
-    m_Localized: +{0} de recul du Coup de bouclier
+    m_Localized: "+{0} de recul inflig\xE9 par le Coup de bouclier"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069828
@@ -2498,7 +2500,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069849
-    m_Localized: +{0} de recul du marteau
+    m_Localized: "+{0} de recul inflig\xE9 par le marteau"
     m_Metadata:
       m_Items: []
   - m_Id: 1587059285069850
@@ -2657,7 +2659,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897871
-    m_Localized: "D\xE9gaine rapide"
+    m_Localized: "G\xE2chette rapide"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897872
@@ -2681,7 +2683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897877
-    m_Localized: Pointes creuses
+    m_Localized: "Balles \xE0 pointe creuse"
     m_Metadata:
       m_Items: []
   - m_Id: 1658523547897878
@@ -2851,7 +2853,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054156328960
-    m_Localized: Remuer le couteau
+    m_Localized: Remuer le couteau dans la plaie
     m_Metadata:
       m_Items: []
   - m_Id: 1913054185689088
@@ -3079,7 +3081,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1996256095014912
     m_Localized: "Chaque tir te co\xFBte du sang et fait saigner les ennemis. Draine
-      tout l'\xE9cran pour te soigner, et bien plus s'ils saignent."
+      tous les ennemis \xE0 l'\xE9cran pour te soigner\_: ceux qui saignent te rendent
+      beaucoup plus de PV."
     m_Metadata:
       m_Items: []
   - m_Id: 1996256095014913
@@ -3169,7 +3172,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1999364191719428
     m_Localized: "+50% de d\xE9g\xE2ts de l'Ulti\n-40% de co\xFBt en \xE9nergie de
-      l'Ulti\nL'anneau te soigne de 1% pour chaque ennemi qui saigne qu'il touche"
+      l'Ulti\nL'anneau te soigne de 1% pour chaque ennemi touch\xE9 qui saigne"
     m_Metadata:
       m_Items: []
   - m_Id: 1999364191719429
@@ -3237,7 +3240,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913737
-    m_Localized: +{0} de soins du Shift sur les ennemis qui saignent
+    m_Localized: +{0} de soins du Shift en drainant des ennemis qui saignent
     m_Metadata:
       m_Items: []
   - m_Id: 1999364195913738
@@ -3385,7 +3388,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2042687761715200
-    m_Localized: Lourde fissure
+    m_Localized: Fissure entravante
     m_Metadata:
       m_Items: []
   - m_Id: 2042687795269632

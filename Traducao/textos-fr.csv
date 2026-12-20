@@ -157,7 +157,7 @@ UI Text;ui.summary.continue;Continue;Continuer;
 UI Text;txt.upgrades;UPGRADES;AMÉLIORATIONS;
 UI Text;ui.map.debuff_hp;Monsters and bosses have {0} HP;Les monstres et les boss ont {0} de PV;
 UI Text;ui.map.bonuses;Bonus:;Bonus :;
-UI Text;ui.map.bonus_mega_card;Start the run choosing 1 of 3 exclusive mega cards;Tu commences la run en choisissant 1 méga carte exclusive parmi 3;
+UI Text;ui.map.bonus_mega_card;Start the run choosing 1 of 3 exclusive mega cards;Tu commences la run en choisissant 1 carte MÉGA exclusive parmi 3;
 UI Text;ui.map.bonus_stat_card;Start the run choosing a stat card;Tu commences la run en choisissant une carte de Stat;
 UI Text;ui.map.random_title;Random;Aléatoire;
 UI Text;ui.map.random;Plays a random map. Gold earned is {0};Tu joues sur une map au hasard et tu gagnes {0} d'or;
@@ -172,7 +172,7 @@ UI Text;ui.map.bonus_void_events;Random events happen during the run. Some help 
 UI Text;ui.map.debuff_void_events;Others make the run harder;D'autres te compliquent la run;
 UI Text;ui.void.freeze;Freeze;Gel;
 UI Text;ui.void.clear;Purge;Purge;
-UI Text;ui.void.ultimate_charge;Ultimate Charged;Charge d'Ulti;
+UI Text;ui.void.ultimate_charge;Ultimate Charged;Ulti dispo;
 UI Text;ui.void.magnet;Magnet;Aimant;
 UI Text;ui.void.sky_chest;Sky Chest;Coffre céleste;
 UI Text;ui.void.fury;Fury;Fureur;
@@ -190,8 +190,8 @@ UI Text;ui.void.meteors;Meteor Shower;Pluie de météores;
 UI Text;ui.void.teleport;Teleport;Téléportation;
 UI Text;ui.void.roulette;Roulette;Roulette;
 UI Text;ui.void.roulette_card;Roulette: {0};Roulette : {0};
-UI Text;ui.tutor.intro;"These portal trips always make people queasy... You okay? Hi, I'm the Tutor. You can turn my tips off now, or put up with me explaining everything all run. Want the tips?";"Ces voyages par portail donnent toujours la nausée... Ça va ? Salut, moi c'est le Tuteur. Tu peux couper mes conseils maintenant, ou me supporter pendant que je t'explique tout pendant toute la run. Tu veux les conseils ?";
-UI Text;ui.tutor.map_heartlands;"Let's see where that drunk wizard sent you... Heartlands. It's calm here, no dimensional shifts. Monsters are still aggressive, but this world is pretty easy. Enjoy it.";"Voyons où ce mage ivre t'a envoyé... Heartlands. C'est calme ici, pas de faille dimensionnelle. Les monstres restent agressifs, mais ce monde est plutôt facile. Profites-en.";
+UI Text;ui.tutor.intro;"These portal trips always make people queasy... You okay? Hi, I'm the Tutor. You can turn my tips off now, or put up with me explaining everything all run. Want the tips?";"Ces voyages par portail donnent toujours la nausée... Ça va ? Salut, moi c'est le Tuteur. Tu peux couper mes conseils maintenant, ou me supporter toute la run pendant que je t'explique tout. Tu veux les conseils ?";
+UI Text;ui.tutor.map_heartlands;"Let's see where that drunk wizard sent you... Heartlands. It's calm here, no dimensional shifts. Monsters are still aggressive, but this world is pretty easy. Enjoy it.";"Voyons où ce mage ivre t'a envoyé... Heartlands. C'est calme ici, aucune distorsion dimensionnelle. Les monstres restent agressifs, mais ce monde est plutôt facile. Profites-en.";
 UI Text;ui.tutor.map_badlands;"Let's see where that drunk wizard sent you... Badlands. I hate this filthy desert. Monsters here are much tougher, so take a MEGA card.";"Voyons où ce mage ivre t'a envoyé... Badlands. Je déteste ce désert crasseux. Les monstres d'ici sont bien plus coriaces, alors prends une carte MÉGA.";
 UI Text;ui.tutor.map_dreadwood;Let's see where that drunk wizard sent you... Dreadwood. This place scares me. Watch out: monsters are faster and healing is weaker. Grab a Stat card to make it easier.;Voyons où ce mage ivre t'a envoyé... Dreadwood. Cet endroit me fout la trouille. Attention : les monstres sont plus rapides et les soins plus faibles. Prends une carte de Stat pour te faciliter la tâche.;
 UI Text;ui.tutor.map_ashlands;"Let's see where that drunk wizard sent you... Ashlands. Hot, hot, hot. I don't know how anyone stands this place. Cards fall from the sky here, try to grab them before the monsters do.";"Voyons où ce mage ivre t'a envoyé... Ashlands. Chaud, chaud, chaud. Je ne sais pas comment on peut supporter cet endroit. Ici, des cartes tombent du ciel : essaie de les attraper avant les monstres.";
@@ -295,15 +295,15 @@ UI Text;ui.loading.step_enter;Entering world;Entrée dans le monde;
 UI Text;ui.loading.random_map;Random map;Map aléatoire;
 UI Text;ui.tip.01;"Auto Play uses your attack, Shift and Ultimate for you. You only need to move.";"L'Auto Play utilise l'attaque, le Shift et l'Ulti à ta place. Tu n'as plus qu'à te déplacer.";
 UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;Chaque héros a 2 spécialisations : tu en choisis une au début de chaque run.;
-UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;L'or que tu ramasses reste à toi après la run. Dépense-le dans les Améliorations.;
-UI Text;ui.tip.04;Upgrades count for every hero.;Les Améliorations comptent pour tous les héros.;
+UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;"À la fin de la run, tu gardes l'or que tu as ramassé. Dépense-le dans les Améliorations.";
+UI Text;ui.tip.04;Upgrades count for every hero.;Les Améliorations s'appliquent à tous les héros.;
 UI Text;ui.tip.05;The Legendary Weapon strengthens each hero's weapon in a different way.;L'Arme légendaire renforce l'arme de chaque héros d'une façon différente.;
 UI Text;ui.tip.06;The Random map gives +50% gold.;La map Aléatoire donne +50% d'or.;
 UI Text;ui.tip.07;"In the Badlands, monsters and bosses have +50% HP.";"Dans les Badlands, les monstres et les boss ont +50% de PV.";
 UI Text;ui.tip.08;"In Dreadwood, healing is halved and monsters are faster.";"À Dreadwood, les soins sont réduits de moitié et les monstres sont plus rapides.";
 UI Text;ui.tip.09;In The Void it is always night.;"Dans The Void, il fait toujours nuit.";
 UI Text;ui.tip.10;A maxed upgrade can be turned off without losing it.;Tu peux désactiver une amélioration au max sans la perdre.;
-UI Text;ui.tip.11;Refunding your upgrades returns 100% of the gold.;"Si tu rembourses tes améliorations, tu récupères 100% de l'or.";
+UI Text;ui.tip.11;Refunding your upgrades returns 100% of the gold.;"Si tu te fais rembourser tes améliorations, tu récupères 100% de l'or.";
 UI Text;ui.tip.12;Every new level lets you choose a card.;"À chaque niveau gagné, tu choisis une carte.";
 UI Text;ui.tip.13;Reroll swaps the cards you are offered.;Le reroll change les cartes proposées.;
 UI Text;ui.tip.14;Pets hunt across the whole screen.;Les familiers chassent sur tout l'écran.;
@@ -339,7 +339,7 @@ UI Text;ui.source.world;World perks;Atouts du monde;
 UI Text;ui.source.hero;Hero ability;Capacité du héros;
 UI Text;ui.source.active;{0} (active now);{0} (actif);
 UI Text;ui.source.none;No bonus yet;Aucun bonus pour l'instant;
-UI Text;ui.source.shield;Absorbs damage before your HP;Absorbe les dégâts avant tes PV;
+UI Text;ui.source.shield;Absorbs damage before your HP;Absorbe les dégâts avant que tu perdes des PV;
 UI Text;ui.tutorial.step_auto;"Your hero fights automatically! These 3 boxes turn auto Primary, Survival and Ultimate on or off. Turn one off to use it yourself.";"Ton héros se bat tout seul ! Ces 3 cases activent ou désactivent l'utilisation auto de l'attaque Principale, de la Survie et de l'Ulti. Décoche-en une pour utiliser cette compétence toi-même.";
 UI Text;ui.tutorial.step_skills;These are your skills. The key under each one uses it by hand. The Ultimate charges as you kill monsters.;Voici tes compétences. La touche sous chacune sert à l'utiliser manuellement. L'Ulti se charge quand tu tues des monstres.;
 UI Text;ui.tutorial.step_chips;"Your hidden stats: crit, armor, speed and more. Hover one to see which cards give that bonus.";"Tes stats cachées : critique, armure, vitesse et plus. Passe la souris dessus pour voir quelles cartes donnent ce bonus.";
@@ -438,7 +438,7 @@ Content;card.item_menders_seal.desc;"+{0} healing and shields you receive
 +{1} de PV max";
 Content;card.item_plague_herald.title;Plague Herald;Héraut de la peste;
 Content;card.item_plague_herald.desc;"When an enemy dies with a damage-over-time effect (Bleed, Burn, Poison), {0} chance to spread it to up to 2 nearby enemies
-+{1} max HP";"Quand un ennemi meurt avec un saignement, une brûlure ou un poison, {0} de chances de le transmettre à 2 ennemis proches maximum
++{1} max HP";"Quand un ennemi meurt avec un saignement, une brûlure ou un poison, {0} de chances de transmettre cet effet à 2 ennemis proches maximum
 +{1} de PV max";
 Content;card.item_predators_eye.title;Predator's Eye;Œil du prédateur;
 Content;card.item_predators_eye.desc;"Your projectiles chase the nearest enemy (+1 search range per level). After a kill, they chase another one
@@ -470,7 +470,7 @@ Content;card.item_soul_furnace.desc;"Kills give {0} more Ultimate energy
 +{1} de PV max";
 Content;card.item_sovereigns_bane.title;Sovereign's Bane;Fléau du souverain;
 Content;card.item_sovereigns_bane.desc;"Primary attack hits deal bonus damage equal to {0} of the enemy's max HP (great against bosses)
-+{1} max HP";"Les coups de l'attaque principale infligent en plus {0} des PV max de l'ennemi (idéal contre les boss)
++{1} max HP";"Les coups de l'attaque principale infligent des dégâts bonus équivalents à {0} des PV max de l'ennemi (idéal contre les boss)
 +{1} de PV max";
 Content;card.item_stormstep_boots.title;Stormstep Boots;Bottes de tempête;
 Content;card.item_stormstep_boots.desc;"+{0} movement speed
@@ -478,7 +478,7 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 +{1} de PV max";
 Content;card.item_thornwake_armor.title;Thornwake Armor;Armure d'épines;
 Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing {0} of your max HP
-+{1} max HP";"Quand un ennemi te touche, tu projettes des épines en cercle (4 au niveau 1, +2 par niveau), chacune inflige {0} de tes PV max
++{1} max HP";"Quand un ennemi te touche, tu projettes des épines en cercle (4 au niveau 1, +2 par niveau), chacune inflige des dégâts équivalents à {0} de tes PV max
 +{1} de PV max";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;Calice de la source;
 Content;card.item_wellspring_chalice.desc;"Using Shift heals {0} of your max HP (once every 10s)
@@ -673,16 +673,16 @@ Content;hero.Barbarian.story;"Passive: the lower the HP, the more damage, up to 
 Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slams a growing ring of blood. Sacrifice pays with its own life; Summoner commands Blood Elementals.";"Tire des traits de sang, draine les ennemis pour se soigner et déclenche un anneau de sang qui grandit. Le Sacrifice paie de sa propre vie ; l'Invocateur commande des Élémentaires de sang.";
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";"Fouette les ennemis avec un serpent de feu qui les marque et fait exploser les marques, ou commande des orbes divins qui chassent la horde et dresse un Sanctuaire qui soigne.";
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";"Se bat avec des lianes empoisonnées et se change en Hibou qui soigne et lâche des champignons chasseurs, ou devient un ours qui écrase la horde.";
-Content;hero.Gunslinger.story;"Passive: all monsters drop double loot. Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";"Passif : tous les monstres lâchent deux fois plus de loot. Tire des balles rapides : un fusil perforant (Tireur d'élite) ou une gerbe de feu au fusil à pompe (Feu infernal), et l'Ulti déchaîne une pluie de tirs.";
+Content;hero.Gunslinger.story;"Passive: all monsters drop double loot. Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";Passif : tous les monstres lâchent deux fois plus de loot. Tire des balles rapides et perforantes au fusil (Tireur d'élite) ou des plombs ardents en éventail au fusil à pompe (Feu infernal). L'Ulti déchaîne une pluie de tirs.;
 Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";"Crache un cône de feu qui suit la visée et se téléporte pour échapper à la horde. Propage des brûlures et les fait exploser, ou se bat aux côtés de phénix qui renaissent dans une explosion.";
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";"Lance des marteaux explosifs. Se protège avec des charges de bouclier et des épées tournoyantes, ou lance un bouclier qui ricoche et fait tomber un marteau géant du ciel.";
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";"Chasse de loin à l'arc. Fait saigner les ennemis et fait exploser le sang, ou marque la proie pour un ours et une meute de loups.";
-Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per kill. Fights with boomerangs and shurikens or with bombs, and rolls immune to damage, attacking where the roll ends.";"Passif : le Danselame gagne 4x plus d'énergie d'Ulti par ennemi tué. Se bat avec des boomerangs et des shurikens ou avec des bombes, et fait des roulades qui l'immunisent aux dégâts et se terminent par une attaque.";
+Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per kill. Fights with boomerangs and shurikens or with bombs, and rolls immune to damage, attacking where the roll ends.";"Passif : le Danselame gagne 4x plus d'énergie d'Ulti par ennemi tué. Se bat avec des boomerangs et des shurikens ou avec des bombes, et fait des roulades qui l'immunisent contre les dégâts et se terminent par une attaque.";
 Content;card.barbarian_size.title;Giant's Build;Carrure de géant;
 Content;card.barbarian_size.desc;"+{0} Size (body, swing and Ground Crack)";"+{0} de taille (corps, frappe et fissure)";
 Content;card.item_searing_bite.title;Searing Bite;Morsure ardente;
 Content;card.item_searing_bite.desc;"Your pet's hits apply its damage over time for 3s (Phoenix: Fire; Bear and Blood Elemental: Bleeding), dealing {0} of the hit per second
-+{1} max HP";"Les coups de ton familier appliquent ses dégâts sur la durée pendant 3 s (Phénix : Feu ; Ours et Élémentaire de sang : Saignement), à hauteur de {0} du coup par seconde
++{1} max HP";"Les coups de ton familier appliquent ses dégâts sur la durée pendant 3 s (Phénix : Feu ; Ours et Élémentaire de sang : Saignement), à hauteur de {0} des dégâts du coup par seconde
 +{1} de PV max";
 Content;card.item_vital_bond.title;Vital Bond;Lien vital;
 Content;card.item_vital_bond.desc;"When your pets hit an enemy, regenerate {0} of your max HP per second for 3s
@@ -757,7 +757,7 @@ Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest en
 Content;spec.druid_verdant_grace.name;Verdant Grace;Grâce sylvestre;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";"Tu te bats sous forme humaine : lianes empoisonnées, Hibou qui lâche des champignons chasseurs et Feuilles empoisonnées. Cartes de poison et de soin.";
 Content;spec.druid_primal_fury.name;Primal Fury;Fureur primitive;
-Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: heavy claws, Roar and a Headbutt that drags enemies in. Tank and size cards.";"Tu es l'ours pendant toute la run : griffes lourdes, Rugissement et un Coup de tête qui entraîne les ennemis. Cartes de tank et de taille.";
+Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: heavy claws, Roar and a Headbutt that drags enemies in. Tank and size cards.";"Tu es l'ours pendant toute la run : griffes lourdes, Rugissement et un Coup de tête qui attire les ennemis vers toi. Cartes de tank et de taille.";
 Content;card.badlands_druid_forest_primary.title;Badlands Thorns;Épines des Badlands;
 Content;card.badlands_druid_forest_primary.desc;"+50% Vine damage
 -40% Vine cooldown
@@ -859,7 +859,7 @@ Content;card.item_ultimate_shatter.desc;"Ultimate hits burst into 3 shards with 
 +{1} max HP";"Les coups de l'Ulti libèrent 3 éclats avec {0} des dégâts
 +{1} de PV max";
 Content;spec.rogue_bloodletter.name;Blade Dancer;Danselame;
-Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;Un boomerang qui revient et des shurikens qui chassent les ennemis. Les cartes de projectile marchent sur les deux.;
+Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both.;Un boomerang qui revient et des shurikens qui chassent les ennemis. Les cartes de projectile fonctionnent avec les deux.;
 Content;spec.rogue_bombardier.name;Bombardier;Artificier;
 Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";"Tout explose : des bombes dans un éventail qui grandit, une bombe géante qui se fragmente et une roulade qui lâche des bombes.";
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Boomerang des Badlands;
@@ -941,7 +941,7 @@ Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front 
 Content;skill.druid_primal_fury.1.name;Roar;Rugissement;
 Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). For a few seconds you take less damage.";"Rugit, attire les ennemis proches vers toi et les étourdit, et te rend 3% de tes PV max par ennemi étourdi (jusqu'à 5). Pendant quelques secondes, tu subis moins de dégâts.";
 Content;skill.druid_primal_fury.2.name;Headbutt;Coup de tête;
-Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";"Charge là où tu vises, immunisé aux dégâts. À l'arrivée, il entraîne les ennemis de loin à la ronde et les étourdit, et le sol continue de trembler et de les blesser.";
+Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damage. Where you stop, it drags in enemies from far around and stuns them, and a quake stays on the ground, damaging them.";"Tu charges là où tu vises, immunisé contre les dégâts. À l'arrivée, tu attires les ennemis de très loin et tu les étourdis, et le sol continue de trembler et de les blesser.";
 Content;skill.druid_verdant_grace.0.name;Vines;Lianes;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, lightly hurting the enemies they touch and poisoning them hard.";"Des lianes jaillissent du sol autour de toi : elles blessent à peine les ennemis qu'elles touchent, mais leur infligent un poison puissant.";
 Content;skill.druid_verdant_grace.1.name;Owl;Hibou;
@@ -975,13 +975,13 @@ Content;skill.ranger_crimson_arrow.2.desc;Spins and throws knives in every direc
 Content;skill.rogue_bloodletter.0.name;Boomerang;Boomerang;
 Content;skill.rogue_bloodletter.0.desc;Throws a boomerang toward your aim that cuts enemies on the way out and on the way back.;Lance là où tu vises un boomerang qui coupe les ennemis à l'aller et au retour.;
 Content;skill.rogue_bloodletter.1.name;Roll;Roulade;
-Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Fait une roulade là où tu vises, immunisé aux dégâts et à travers les ennemis. À l'arrivée, lance tes boomerangs.";
+Content;skill.rogue_bloodletter.1.desc;"Rolls toward your aim, immune to damage and passing through enemies. Where you stop, throws your boomerangs.";"Tu fais une roulade là où tu vises, en traversant les ennemis sans subir de dégâts. À l'arrivée, tu lances tes boomerangs.";
 Content;skill.rogue_bloodletter.2.name;Shurikens;Shurikens;
 Content;skill.rogue_bloodletter.2.desc;"A clone throws a rain of shurikens that hunt enemies; each one hits 3 of them and comes back.";"Un clone lance une pluie de shurikens qui chassent les ennemis ; chacun en touche 3 et revient.";
 Content;skill.rogue_bombardier.0.name;Bombs;Bombes;
-Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";"Lance des bombes en éventail là où tu vises ; chacune explose en zone. Les cartes de projectile marchent dessus.";
+Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; each one explodes in an area. Projectile cards work on them.";"Lance des bombes en éventail là où tu vises ; chacune explose en zone. Les cartes de projectile fonctionnent avec elles.";
 Content;skill.rogue_bombardier.1.name;Roll;Roulade;
-Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Fait une roulade là où tu vises, immunisé aux dégâts et à travers les ennemis, en lâchant de petites bombes des deux côtés et une plus grosse à l'arrivée.";
+Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";"Tu fais une roulade là où tu vises, en traversant les ennemis sans subir de dégâts. Tu lâches de petites bombes des deux côtés et une plus grosse à l'arrivée.";
 Content;skill.rogue_bombardier.2.name;Giant Bomb;Bombe géante;
 Content;skill.rogue_bombardier.2.desc;Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it.;Lance une bombe géante là où tu vises. Elle explose dans une zone énorme et se divise en 6 bombes plus petites autour d'elle.;
 Content;spec.cleric_benediction.name;Benediction;Bénédiction;
@@ -1063,7 +1063,7 @@ Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;Lancer de marteau;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;Lance à courte distance un marteau qui explose à l'impact.;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;Coup de bouclier;
-Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";"Frappe tout autour de toi avec le bouclier : repousse et étourdit les ennemis, et lance aussi tes marteaux. Tu es immunisé aux dégâts pendant le coup. Donne 1 charge de bouclier.";
+Content;skill.paladin_divine_aegis.1.desc;"Bashes all around with the shield: pushes enemies back and stuns them, and also throws your hammers. Immune to damage during the bash. Gives 1 shield charge.";"Frappe tout autour de toi avec le bouclier : repousse et étourdit les ennemis, et lance aussi tes marteaux. Tu es immunisé contre les dégâts pendant le coup. Donne 1 charge de bouclier.";
 Content;skill.paladin_divine_aegis.2.name;Orbiting Blades;Épées tournoyantes;
 Content;skill.paladin_divine_aegis.2.desc;"Summons swords that orbit around you, hitting every enemy they touch. Gives 2 shield charges.";Invoque des épées qui tournent autour de toi et frappent tous les ennemis qu'elles touchent. Donne 2 charges de bouclier.;
 Content;spec.paladin_judgment.name;Judgment;Jugement;
@@ -1095,7 +1095,7 @@ Content;card.badlands_paladin_judgment_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
 +50% Hammer Throw knockback";"+50% de dégâts du marteau
 -40% de cooldown du marteau
-+50% de recul du marteau";
++50% de recul infligé par le marteau";
 Content;card.badlands_paladin_judgment_shift.title;Badlands Rebuke;Réprimande des Badlands;
 Content;card.badlands_paladin_judgment_shift.desc;"-40% Avenger's Shield cooldown
 +2 Shield Ricochets";"-40% de cooldown du Bouclier du vengeur
@@ -1109,7 +1109,7 @@ Content;card.badlands_paladin_judgment_ultimate.desc;"+50% Sky Hammer damage
 Content;card.paladin_bash_cooldown.title;Shield Drill;Maniement du bouclier;
 Content;card.paladin_bash_cooldown.desc;-{0} Shield Cooldown;-{0} de cooldown du bouclier;
 Content;card.paladin_bash_knockback.title;Heavy Shield;Bouclier lourd;
-Content;card.paladin_bash_knockback.desc;+{0} Shield Bash Knockback;+{0} de recul du Coup de bouclier;
+Content;card.paladin_bash_knockback.desc;+{0} Shield Bash Knockback;+{0} de recul infligé par le Coup de bouclier;
 Content;card.paladin_bash_stun.title;Ringing Blow;Coup assommant;
 Content;card.paladin_bash_stun.desc;+{0}s Shield Stun;+{0} s d'étourdissement du bouclier;
 Content;card.paladin_blade_damage.title;Sharpened Blades;Épées affûtées;
@@ -1131,7 +1131,7 @@ Content;card.paladin_hammer_speed.desc;+{0} Hammer Speed;+{0} de vitesse du mart
 Content;card.paladin_hammers.title;Hammer Storm;Pluie de marteaux;
 Content;card.paladin_hammers.desc;+{0} Hammer;+{0} marteau;
 Content;card.paladin_judgment_stun.title;Heavy Verdict;Verdict pesant;
-Content;card.paladin_judgment_stun.desc;+{0} Hammer Throw Knockback;+{0} de recul du marteau;
+Content;card.paladin_judgment_stun.desc;+{0} Hammer Throw Knockback;+{0} de recul infligé par le marteau;
 Content;card.paladin_ult_cost_aegis.title;Aegis Hymn;Hymne de l'égide;
 Content;card.paladin_ult_cost_aegis.desc;-{0} Ultimate Energy Cost;-{0} de coût en énergie de l'Ulti;
 Content;card.paladin_ult_cost_judgment.title;Verdict Hymn;Hymne du verdict;
@@ -1184,13 +1184,13 @@ Content;card.badlands_gunslinger_hellfire_ultimate.desc;"+50% Ultimate damage
 -40% de coût en énergie de l'Ulti";
 Content;card.gunslinger_charged_damage.title;Overcharge;Surcharge;
 Content;card.gunslinger_charged_damage.desc;+{0} Charged Shot Damage;+{0} de dégâts du Tir chargé;
-Content;card.gunslinger_cooldown.title;Quick Draw;Dégaine rapide;
+Content;card.gunslinger_cooldown.title;Quick Draw;Gâchette rapide;
 Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;-{0} de cooldown de l'attaque principale;
 Content;card.gunslinger_patch_duration.title;Lingering Flames;Flammes persistantes;
 Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration;+{0} s de durée de la zone de feu;
 Content;card.gunslinger_pierce.title;Armor Piercer;Perce-blindage;
 Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;+{0} ennemi transpercé par balle;
-Content;card.gunslinger_primary_damage.title;Hollow Points;Pointes creuses;
+Content;card.gunslinger_primary_damage.title;Hollow Points;Balles à pointe creuse;
 Content;card.gunslinger_primary_damage.desc;+{0} Primary Damage;+{0} de dégâts de l'attaque principale;
 Content;card.gunslinger_projectiles.title;Extra Barrel;Canon supplémentaire;
 Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);+{0} balle (Feu infernal : +{0} gerbe);
@@ -1230,7 +1230,7 @@ Content;skill.assassin_shadow.1.name;Exploding Shadow;Ombre explosive;
 Content;skill.assassin_shadow.1.desc;Teleports and leaves a shadow behind that explodes.;Te téléporte en laissant derrière toi une ombre qui explose.;
 Content;skill.assassin_shadow.2.name;Shadow Form;Forme d'ombre;
 Content;skill.assassin_shadow.2.desc;Turns invisible and attacks without cooldown. Your shadows strike nearby enemies. Bosses and mini bosses still see you.;Tu deviens invisible et tu attaques sans cooldown. Tes ombres frappent les ennemis proches. Les boss et les mini-boss te voient quand même.;
-Content;card.assassin_backstab_damage.title;Twist the Knife;Remuer le couteau;
+Content;card.assassin_backstab_damage.title;Twist the Knife;Remuer le couteau dans la plaie;
 Content;card.assassin_backstab_damage.desc;+{0} Backstab Damage;+{0} de dégâts du Coup dans le dos;
 Content;card.assassin_blades.title;Extra Blade;Lame supplémentaire;
 Content;card.assassin_blades.desc;+{0} Blade;+{0} lame;
@@ -1305,7 +1305,7 @@ Les ombres explosent à la fin de la Forme d'ombre";
 Content;shop.perm_assassin_blades.title;Blades;Lames;
 Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level.;Ton attaque lance 1 lame de plus par niveau.;
 Content;spec.bloodmage_sacrifice.name;Sacrifice;Sacrifice;
-Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;"Chaque tir te coûte du sang et fait saigner les ennemis. Draine tout l'écran pour te soigner, et bien plus s'ils saignent.";
+Content;spec.bloodmage_sacrifice.desc;Every shot costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;Chaque tir te coûte du sang et fait saigner les ennemis. Draine tous les ennemis à l'écran pour te soigner : ceux qui saignent te rendent beaucoup plus de PV.;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;Prix du sang;
 Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each shot costs a little of your HP — never below 10%.;"Tire des traits de sang qui font saigner les ennemis. Chaque tir coûte un peu de tes PV, mais ne te fait jamais passer sous 10%.";
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;Drain de masse;
@@ -1337,7 +1337,7 @@ Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals you 1% for each bleeding enemy it hits";"+50% de dégâts de l'Ulti
 -40% de coût en énergie de l'Ulti
-L'anneau te soigne de 1% pour chaque ennemi qui saigne qu'il touche";
+L'anneau te soigne de 1% pour chaque ennemi touché qui saigne";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Moisson des Badlands;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1365,7 +1365,7 @@ Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;-{0} de cooldown de l
 Content;card.bloodmage_drain_damage.title;Deep Drain;Drain profond;
 Content;card.bloodmage_drain_damage.desc;+{0} Shift Damage;+{0} de dégâts du Shift;
 Content;card.bloodmage_drain_heal.title;Blood Feast;Banquet de sang;
-Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;+{0} de soins du Shift sur les ennemis qui saignent;
+Content;card.bloodmage_drain_heal.desc;+{0} Shift healing from bleeding enemies;+{0} de soins du Shift en drainant des ennemis qui saignent;
 Content;card.bloodmage_health_cost.title;Cheap Blood;Sang bon marché;
 Content;card.bloodmage_health_cost.desc;-{0} HP cost per shot;-{0} de coût en PV par tir;
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;Fureur élémentaire;
@@ -1402,7 +1402,7 @@ Content;shop.perm_bloodmage_projectiles.title;Blood;Sang;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;Ton attaque tire 1 trait de sang de plus par niveau.;
 Content;card.bloodmage_ult_rings.title;More Spikes;Plus de pointes;
 Content;card.bloodmage_ult_rings.desc;+{0} Spike Ring;+{0} anneau de pointes;
-Content;card.barbarian_crack_slow.title;Heavy Crack;Lourde fissure;
+Content;card.barbarian_crack_slow.title;Heavy Crack;Fissure entravante;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;+{0} de ralentissement de la fissure;
 Content;card.barbarian_sharp_blades.title;Sharp Blades;Acier tranchant;
 Content;card.barbarian_sharp_blades.desc;+{0} Sword Damage;+{0} de dégâts des épées;
