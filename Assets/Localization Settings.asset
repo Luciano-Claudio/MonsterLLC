@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Localization Settings
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Settings.LocalizationSettings
   m_StartupSelectors:
-  - rid: 7383200954901594230
+  - rid: 7383201266877071567
   - rid: 7383201242826145931
   - rid: 7383200954901594231
   m_AvailableLocales:
@@ -193,10 +193,6 @@ MonoBehaviour:
         - default
         - d
         - 
-    - rid: 7383200954901594230
-      type: {class: PlayerPrefLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
-      data:
-        m_PlayerPreferenceKey: language_locale_code
     - rid: 7383200954901594231
       type: {class: SpecificLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data:
@@ -204,4 +200,7 @@ MonoBehaviour:
           m_Code: en
     - rid: 7383201242826145931
       type: {class: ComputerLocaleSelector, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 7383201266877071567
+      type: {class: ChosenLocaleSelector, ns: , asm: Assembly-CSharp}
       data: 

@@ -6,8 +6,8 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Pseudo;
 using UnityEngine.Localization.Settings;
 
-// 1ª vez que a pessoa abre: o jogo começa no idioma do computador (ou do navegador). Fica no Localization Settings
-// DEPOIS do PlayerPrefLocaleSelector (a escolha da pessoa sempre ganha) e ANTES do inglês fixo.
+// Enquanto a pessoa não escolhe um idioma: o jogo abre no idioma do computador (ou do navegador). Fica no Localization Settings
+// DEPOIS do ChosenLocaleSelector (a escolha da pessoa sempre ganha) e ANTES do inglês fixo.
 // Não é o SystemLocaleSelector do Unity porque ele não liga "pt" (o que o navegador informa) a "pt-BR".
 [Serializable]
 public class ComputerLocaleSelector : IStartupLocaleSelector

@@ -31,4 +31,18 @@ public class LocaleMatchTests
 
     [Test]
     public void ExactMatchWinsOverSameLanguage() => Assert.AreEqual("pt-PT", LocaleMatch.Pick("pt-PT", new[] { "pt-BR", "pt-PT" }));
+
+    // Só a escolha feita na lista de idiomas conta. O PlayerPrefLocaleSelector do Unity gravava também o idioma
+    // achado sozinho (o do PC ou o inglês), que depois passava por escolha da pessoa.
+    [Test]
+    public void StartupOrderIsChoiceThenComputerThenEnglish()
+    {
+        string asset = System.IO.File.ReadAllText("Assets/Localization Settings.asset");
+        StringAssert.DoesNotContain("class: PlayerPrefLocaleSelector", asset);
+        string list = System.Text.RegularExpressions.Regex.Match(asset, @"m_StartupSelectors:\s*((?:- rid: \d+\s*)+)").Groups[1].Value;
+        var order = new System.Collections.Generic.List<string>();
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(list, @"\d+"))
+            order.Add(System.Text.RegularExpressions.Regex.Match(asset, "- rid: " + m.Value + @"\s+type: \{class: (\w+)").Groups[1].Value);
+        CollectionAssert.AreEqual(new[] { "ChosenLocaleSelector", "ComputerLocaleSelector", "SpecificLocaleSelector" }, order);
+    }
 }

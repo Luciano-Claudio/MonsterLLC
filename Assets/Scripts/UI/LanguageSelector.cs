@@ -9,24 +9,12 @@ using UnityEngine.Localization.Settings;
 // GDD Seção 1 (Sistema de Tradução). Populado em runtime a partir das Locales cadastradas no
 // LocalizationSettings, não hardcoded, pra não precisar mexer aqui a cada idioma novo.
 // Tradução, Fase 0 (docs/superpowers/plans/2026-12-07-traducao.md):
-// - o idioma salvo é aplicado na INICIALIZAÇÃO pelo PlayerPrefLocaleSelector do Localization Settings (mesma
+// - o idioma salvo é aplicado na INICIALIZAÇÃO pelo ChosenLocaleSelector do Localization Settings (mesma
 //   chave daqui) — antes só valia quando o painel de Settings abria;
 // - o Pseudo-Locale (texto esticado/acentuado pra achar o que falta traduzir) não aparece na lista (2026-12-09).
 public class LanguageSelector : MonoBehaviour
 {
     public const string PlayerPrefsKey = "language_locale_code";
-
-    // Pacote alpha 0.2: no navegador o PlayerPrefs some com a build nova. Antes da 1ª cena, devolve pro
-    // PlayerPrefLocaleSelector do Localization o idioma guardado no localStorage.
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void RestoreLanguageFromBrowserStorage()
-    {
-        if (!KeyValueStore.UsesBrowserStorage) return;
-        string code = KeyValueStore.GetPrefString(PlayerPrefsKey, null);
-        if (string.IsNullOrEmpty(code) || !string.IsNullOrEmpty(PlayerPrefs.GetString(PlayerPrefsKey, ""))) return;
-        PlayerPrefs.SetString(PlayerPrefsKey, code);
-        PlayerPrefs.Save();
-    }
 
     private TMP_Dropdown dropdown;
     private readonly List<Locale> shown = new List<Locale>();
@@ -71,8 +59,7 @@ public class LanguageSelector : MonoBehaviour
         LocalizationSettings.SelectedLocale = locale;
         if (!(locale is PseudoLocale))
         {
-            PlayerPrefs.SetString(PlayerPrefsKey, locale.Identifier.Code); // lido pelo PlayerPrefLocaleSelector
-            KeyValueStore.SetPrefString(PlayerPrefsKey, locale.Identifier.Code); // navegador: sobrevive à build nova
+            KeyValueStore.SetPrefString(PlayerPrefsKey, locale.Identifier.Code); // lido pelo ChosenLocaleSelector
             KeyValueStore.SavePrefs();
         }
     }
