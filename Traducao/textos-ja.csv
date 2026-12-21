@@ -623,9 +623,9 @@ Content;spec.barbarian_bloodlust.desc;You throw your sword: it never misses and 
 Content;spec.barbarian_earthquake.name;Earthquake;アースクエイク;
 Content;spec.barbarian_earthquake.desc;"Your swing splits the ground, slowing enemies in the crack and stunning enemies hit. +30% damage reduction and +50% max HP.";斬撃が大地を割り、地割れの中の敵を遅くし、当たった敵をスタンさせる。被ダメージ軽減+30%、最大HP+50%。;
 Content;spec.mage_immolation.name;Immolation;業火;
-Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";炎が激しく燃える。テレポートすると周囲の燃焼をすべて起爆し、燃えたまま死んだ敵は残り火になる。残り火は5秒間あなたの周りを回り、ほかの敵に火をつける。;
+Content;spec.mage_immolation.desc;"Your flames burn hard. Teleport detonates every burn around you, and enemies that die burning leave embers that orbit you for 5s and set others on fire.";炎が激しく燃える。テレポートすると周囲の燃焼をすべて起爆する。燃焼中に倒れた敵は残り火を残し、残り火は5秒間あなたの周りを回って、ほかの敵に火をつける。;
 Content;spec.mage_phoenix_pact.name;Phoenix Pact;フェニックスの契約;
-Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. When you teleport, your phoenixes are reborn in explosions, and your Ultimate calls a flock.";最初から、あなたの250%のダメージを与えるフェニックスがついてくる。テレポートするとフェニックスが爆発とともに転生し、ウルトで群れを呼ぶ。;
+Content;spec.mage_phoenix_pact.desc;"You start with a phoenix that deals 250% of your damage. When you teleport, your phoenixes are reborn in explosions, and your Ultimate calls a flock.";あなたのダメージの250%を与えるフェニックスが、最初から1体ついてくる。テレポートするとフェニックスが爆発とともに転生し、ウルトで群れを呼ぶ。;
 Content;spec.ranger_beastmaster.name;Beastmaster;ビーストマスター;
 Content;spec.ranger_beastmaster.desc;"Your arrow marks the prey and your bear hunts it. Whistle to make the bear taunt, or call the pack.";矢で獲物に印をつけ、熊が狩る。口笛で敵を熊に引きつけたり、狼の群れを呼んだりできる。;
 Content;spec.ranger_crimson_arrow.name;Crimson Arrow;真紅の矢;
@@ -635,7 +635,7 @@ Content;shop.perm_armor.desc;Reduces the damage you take by 2% per level (up to 
 Content;shop.perm_cooldown.title;Cooldown;クールダウン;
 Content;shop.perm_cooldown.desc;Reduces the cooldown of your primary attack and Survival skill by 20% per level (up to 60%).;通常攻撃とサバイバルスキルのクールダウンをレベルごとに20%短縮（最大60%）。;
 Content;shop.perm_curse.title;Curse;呪い;
-Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";レベルごとにマップのモンスター+20%、そのHP、速度、ダメージ+10%。その代わり、経験値、ゴールド、最大HP、移動速度+20%。;
+Content;shop.perm_curse.desc;"Per level: +20% monsters on the map, with +10% HP, speed and damage. In return, you gain +20% XP, gold, max HP and movement speed.";レベルごとにマップ上のモンスター数+20%、モンスターのHP・速度・ダメージ+10%。その代わり、獲得経験値・獲得ゴールド・最大HP・移動速度+20%。;
 Content;shop.perm_damage.title;Damage;ダメージ;
 Content;shop.perm_damage.desc;Increases all damage you deal by 20% per level (up to +100%).;与えるすべてのダメージがレベルごとに20%上がる（最大+100%）。;
 Content;shop.perm_flame_area.title;Flame Area;炎の範囲;
@@ -645,7 +645,7 @@ Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;獲�
 Content;shop.perm_growth.title;Growth;成長;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;獲得経験値がレベルごとに5%増える（最大+25%）。;
 Content;shop.perm_luck.title;Luck;運;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";レベルごとに、ボスが追加のカード選択を落とす確率+10%（初期値10%）、リロールダイスのドロップ率が25%上昇、各ランで宝箱が1個増える確率+10%、商人が1人増える確率+10%。;
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";レベルごとに、ボス撃破でカードをもう1枚選べる確率+10%（初期値10%）、リロールダイスのドロップ率が25%上昇、各ランで宝箱が1個増える確率+10%、商人が1人増える確率+10%。;
 Content;shop.perm_magnet.title;Magnet;マグネット;
 Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";経験値、ゴールドなどのドロップを引き寄せる距離がレベルごとに20%伸びる（最大+60%）。;
 Content;shop.perm_max_health.title;Max HP;最大HP;
@@ -663,7 +663,7 @@ Content;shop.perm_revival.desc;"Once per run, a killing blow brings you back wit
 Content;shop.perm_size.title;Barbarian Might;バーバリアンの力;
 Content;shop.perm_size.desc;"Awakened Blades: your thrown sword hits +1 enemy per level (up to +5). Earthquake: your hero grows 5% bigger per level (up to +25%), and so do the attacks that grow with the body.";目覚めし剣：投げた剣が当たる敵がレベルごとに+1（最大+5）。アースクエイク：ヒーローがレベルごとに5%大きくなり（最大+25%）、体に合わせて大きくなる攻撃も強化。;
 Content;shop.perm_ultimate_charge.title;Ultimate Charge;ウルトのチャージ;
-Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;敵を倒した時のウルトのエネルギーがレベルごとに10%増える（最大+30%）。;
+Content;shop.perm_ultimate_charge.desc;Kills give 10% more Ultimate energy per level (up to +30%).;敵を倒して得るウルトのエネルギーがレベルごとに10%増える（最大+30%）。;
 Content;shop.perm_ultimate_cost.title;Ultimate Cost;ウルトのコスト;
 Content;shop.perm_ultimate_cost.desc;Your Ultimate needs 5% less energy per level (up to 15%).;ウルトに必要なエネルギーがレベルごとに5%減る（最大15%）。;
 Content;hero.Assassin.story;"Strikes from the shadows with returning blades and short teleports. Ultimate: turns invisible, but bosses and mini bosses still see through it.";戻ってくる刃と短いテレポートで影から襲う。ウルト：姿を消す。ただし、ボスと中ボスには見破られる。;
@@ -672,7 +672,7 @@ Content;hero.BloodMage.story;"Fires blood bolts, drains enemies to heal and slam
 Content;hero.Cleric.story;"Whips enemies with a fire snake that marks them and makes the marks explode, or commands divine orbs that hunt the horde and raises a Sanctuary that heals.";炎の蛇の鞭で敵に刻印をつけて爆発させるか、大群を狩る聖なるオーブを操り、傷を癒す聖域を呼び出す。;
 Content;hero.Druid.story;"Fights with poisonous vines and turns into an Owl that heals and drops hunting fungi, or becomes a bear that crushes the horde.";毒のツタで戦い、回復しながら敵を狩るキノコを落とすフクロウに変身するか、大群を踏みつぶす熊になる。;
 Content;hero.Gunslinger.story;"Fires fast bullets: a piercing rifle (Deadeye) or a burning shotgun fan (Hellfire), and the Ultimate unleashes a barrage of shots.";高速の弾を撃つ。敵を貫くライフル（デッドアイ）か、燃える散弾を扇状に放つショットガン（ヘルファイア）。ウルトは弾の雨を降らせる。;
-Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";狙った方向を追う円すい状の炎を吐き、テレポートで大群から逃げる。敵を燃やして起爆するか、爆発とともに転生するフェニックスと戦う。;
+Content;hero.Mage.story;"Breathes a cone of fire that follows the aim and teleports to escape the horde. Spreads burns and detonates them, or fights alongside phoenixes that are reborn in explosions.";狙った方向を追う円すい状の炎を吐き、テレポートで大群から逃げる。燃焼を敵に広げて起爆するか、爆発とともに転生するフェニックスと戦う。;
 Content;hero.Paladin.story;"Throws exploding hammers. Protects with shield charges and orbiting swords, or throws a ricocheting shield and drops a giant hammer from the sky.";爆発するハンマーを投げる。シールドチャージと旋回する剣で身を守るか、跳ね返る盾を投げ、空から巨大なハンマーを落とす。;
 Content;hero.Ranger.story;"Hunts from afar with a bow. Makes enemies bleed and detonates the blood, or marks the prey for a bear and a pack of wolves.";弓で遠くから狩る。敵を出血させてその血を起爆するか、獲物に印をつけて熊と狼の群れに狩らせる。;
 Content;hero.Rogue.story;"Passive: the Blade Dancer gains 4x Ultimate energy per kill. Fights with boomerangs and shurikens or with bombs, and rolls immune to damage, attacking where the roll ends.";パッシブ：ブレードダンサーは敵を倒した時のウルトのエネルギーが4倍。ブーメランと手裏剣、または爆弾で戦う。無敵のローリングで動き、止まった場所で攻撃する。;
@@ -755,7 +755,7 @@ Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest en
 Content;spec.druid_verdant_grace.name;Verdant Grace;緑の恵み;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";人の姿で戦う。毒のツタ、敵を狩るキノコを落とすフクロウ、毒の木の葉嵐。毒と回復のカード向き。;
 Content;spec.druid_primal_fury.name;Primal Fury;原初の激昂;
-Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: heavy claws, Roar and a Headbutt that drags enemies in. Tank and size cards.";ランの間ずっと熊の姿で戦う。重い爪、咆哮、敵を引き寄せる頭突き。タンクとサイズのカード向き。;
+Content;spec.druid_primal_fury.desc;"Become the bear for the whole run: heavy claws, Roar and a Headbutt that drags enemies in. Tank and size cards.";ランの間ずっと熊の姿で戦う。強力な爪、咆哮、敵を引き寄せる頭突き。耐久系とサイズ系のカードが効く。;
 Content;card.badlands_druid_forest_primary.title;Badlands Thorns;Badlandsの棘;
 Content;card.badlands_druid_forest_primary.desc;"+50% Vine damage
 -40% Vine cooldown
@@ -859,7 +859,7 @@ Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shard
 Content;spec.rogue_bloodletter.name;Blade Dancer;ブレードダンサー;
 Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;戻ってくるブーメランと、敵を狩る手裏剣。弾系カードはどちらにも効く。敵を倒した時のウルトのエネルギーが4倍。;
 Content;spec.rogue_bombardier.name;Bombardier;ボンバー;
-Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";何もかも爆発する。数が増えていく扇状の爆弾、砕け散る巨大爆弾、爆弾を落とすローリング。;
+Content;spec.rogue_bombardier.desc;"Everything explodes: bombs in a growing fan, a giant bomb that shatters and a roll that drops bombs.";何もかも爆発する。扇状に投げる爆弾は数が増え、巨大爆弾は砕け散る。ローリングでも爆弾を落とす。;
 Content;card.badlands_rogue_bloodletter_primary.title;Badlands Boomerang;Badlandsのブーメラン;
 Content;card.badlands_rogue_bloodletter_primary.desc;"+50% Boomerang damage
 -40% Boomerang cooldown
@@ -925,17 +925,17 @@ Content;shop.perm_rogue_explosives.desc;Bombardier: +1 bomb per level (up to +5)
 Content;skill.barbarian_bloodlust.0.name;Sword Throw;剣投げ;
 Content;skill.barbarian_bloodlust.0.desc;"Throws a spinning homing sword that deals 100% damage to 1 enemy. Each ricochet you gain hits one more enemy, also for 100%.";回転する追尾剣を投げ、敵1体に100%のダメージを与える。跳ね返る回数が増えるたび、当たる敵が1体増える（同じく100%）。;
 Content;skill.barbarian_bloodlust.1.name;Fury;激昂;
-Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";数秒間、ダメージが50%、移動速度が50%上がる。投げた剣は2倍の速さで飛び、浮遊剣の攻撃速度も50%上がり、投げた剣が当たった敵1体につき最大HPの3%を回復する（最大3体）。;
+Content;skill.barbarian_bloodlust.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, your thrown swords fly twice as fast, your floating swords attack 50% faster, and each sword you throw heals you for 3% of max HP per enemy hit (up to 3 enemies).";数秒間、ダメージが50%、移動速度が50%上がる。投げた剣は2倍の速さで飛び、浮遊剣の攻撃速度も50%上がる。投げた剣1本ごとに、当たった敵1体につき最大HPの3%を回復する（最大3体）。;
 Content;skill.barbarian_bloodlust.2.name;Sword Storm;剣の嵐;
 Content;skill.barbarian_bloodlust.2.desc;"Your clone throws a fan of homing swords, each ricocheting between 3 enemies, and your floating swords launch together and come back.";分身が追尾剣を扇状に投げ、それぞれが3体の敵の間を跳ね返る。浮遊剣も一緒に飛んでいき、戻ってくる。;
 Content;skill.barbarian_earthquake.0.name;Cracking Blow;大地割り;
 Content;skill.barbarian_earthquake.0.desc;"Swings the sword and splits the ground in front of you; enemies hit are stunned, and the crack slows and damages anyone standing on it.";剣を振って目の前の大地を割る。当たった敵はスタンし、地割れの上にいる敵は遅くなってダメージを受ける。;
 Content;skill.barbarian_earthquake.1.name;Fury;激昂;
-Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";数秒間、ダメージが50%、移動速度が50%上がり、斬撃が当たった敵1体につき最大HPの3%を回復する（最大3体）。;
+Content;skill.barbarian_earthquake.1.desc;"For a few seconds you deal 50% more damage, move 50% faster, and each sword swing heals 3% of your max HP per enemy hit (up to 3 enemies).";数秒間、ダメージが50%、移動速度が50%上がる。斬撃ごとに、当たった敵1体につき最大HPの3%を回復する（最大3体）。;
 Content;skill.barbarian_earthquake.2.name;Leap;跳躍;
 Content;skill.barbarian_earthquake.2.desc;"Leaps and slams the ground, throwing blades in every direction that knock enemies back.";跳び上がって地面を叩きつけ、敵を吹き飛ばす刃を全方向に放つ。;
 Content;skill.druid_primal_fury.0.name;Claws;爪;
-Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";熊の重い爪で目の前の敵を切り裂く。;
+Content;skill.druid_primal_fury.0.desc;"As a bear, slashes the enemies in front of you with heavy claws.";熊の強力な爪で目の前の敵を切り裂く。;
 Content;skill.druid_primal_fury.1.name;Roar;咆哮;
 Content;skill.druid_primal_fury.1.desc;"Roars, pulling nearby enemies close to you and stunning them, and heals 3% of your max HP for each enemy stunned (up to 5). You take 50% less damage for 5s.";咆哮で近くの敵を引き寄せてスタンさせ、スタンした敵1体につき最大HPの3%を回復する（最大5体）。5秒間、受けるダメージが50%減る。;
 Content;skill.druid_primal_fury.2.name;Headbutt;頭突き;
@@ -943,7 +943,7 @@ Content;skill.druid_primal_fury.2.desc;"Charges toward your aim, immune to damag
 Content;skill.druid_verdant_grace.0.name;Vines;ツタ;
 Content;skill.druid_verdant_grace.0.desc;"Vines burst from the ground around you, dealing light damage to the enemies they touch and applying a strong poison.";周囲の地面からツタが飛び出し、触れた敵に小さなダメージと強力な毒を与える。;
 Content;skill.druid_verdant_grace.1.name;Owl;フクロウ;
-Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";5秒間フクロウに変身する。速度が30%上がり、毎秒最大HPの2%を回復。ツタは攻撃を続け、フクロウは敵を狩って毒にするキノコを落とす。もう一度押すと早めに戻れる。;
+Content;skill.druid_verdant_grace.1.desc;"Turns into an owl for 5s: 30% faster and heals 2% of your max HP per second. Your vines keep attacking, and the owl drops fungi that hunt enemies and poison them. Press again to turn back early.";5秒間フクロウに変身する。移動速度が30%上がり、毎秒最大HPの2%を回復。ツタは攻撃を続け、フクロウは敵を狩って毒にするキノコを落とす。もう一度押すと早めに戻れる。;
 Content;skill.druid_verdant_grace.2.name;Leaves;木の葉嵐;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and applies a strong poison.;木の葉の嵐が画面内の敵を襲い、強力な毒を与える。;
 Content;skill.mage_immolation.0.name;Flamethrower;火炎放射;
@@ -955,11 +955,11 @@ Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact a
 Content;skill.mage_phoenix_pact.0.name;Flamethrower;火炎放射;
 Content;skill.mage_phoenix_pact.0.desc;"Breathes a cone of fire that follows your aim, dealing half damage. Cards that raise your Primary Damage also strengthen your phoenixes.";狙った方向を追う円すい状の炎を吐く。ダメージは半分。通常攻撃のダメージを上げるカードはフェニックスも強化する。;
 Content;skill.mage_phoenix_pact.1.name;Rebirth;転生;
-Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";狙った方向へテレポートする。永続フェニックスも一緒に消え、爆発とともにあなたの周りに転生する。;
+Content;skill.mage_phoenix_pact.1.desc;"Teleports toward your aim. Your permanent phoenixes vanish with you and are reborn around you, each one exploding.";狙った方向へテレポートする。永続フェニックスも一緒に消え、あなたの周りでそれぞれ爆発しながら転生する。;
 Content;skill.mage_phoenix_pact.2.name;Flock;フェニックスの群れ;
 Content;skill.mage_phoenix_pact.2.desc;A clone calls 2 temporary phoenixes that explode as they arrive and fight by your side for 10s.;分身が一時的なフェニックスを2体呼ぶ。現れると同時に爆発し、10秒間一緒に戦う。;
 Content;skill.ranger_beastmaster.0.name;Arrow;矢;
-Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";狙った方向へ矢を放つ。矢は敵1体だけに5秒間印をつけ、熊と狼がその敵を狩って50%多くダメージを与える。;
+Content;skill.ranger_beastmaster.0.desc;"Shoots arrows toward your aim. They mark one enemy at a time, for 5s: your bear and wolves hunt it and deal 50% more damage to it.";狙った方向へ矢を放ち、敵に5秒間印をつける（同時に1体まで）。熊と狼はその敵を狩り、50%多くダメージを与える。;
 Content;skill.ranger_beastmaster.1.name;Roar;咆哮;
 Content;skill.ranger_beastmaster.1.desc;"Whistle: for 4s, common enemies near your bear attack it instead of you. With no bear, it calls one.";口笛を吹くと、4秒間、熊の近くにいる通常の敵があなたではなく熊を攻撃する。熊がいなければ1体呼び出す。;
 Content;skill.ranger_beastmaster.2.name;Pack;狼の群れ;
@@ -981,7 +981,7 @@ Content;skill.rogue_bombardier.0.desc;"Throws bombs in a fan toward your aim; ea
 Content;skill.rogue_bombardier.1.name;Roll;ローリング;
 Content;skill.rogue_bombardier.1.desc;"Rolls toward your aim, immune to damage and passing through enemies, dropping small bombs on both sides and a bigger one where you stop.";狙った方向へ転がる。その間は無敵で、敵をすり抜ける。左右に小さい爆弾を落とし、止まった場所に大きめの爆弾を落とす。;
 Content;skill.rogue_bombardier.2.name;Giant Bomb;巨大爆弾;
-Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";狙った方向へ巨大爆弾を投げる。広い範囲で爆発し、周囲に小さい爆弾6個となって散らばる。それぞれ25%のダメージ。;
+Content;skill.rogue_bombardier.2.desc;"Throws a giant bomb toward your aim. It explodes in a huge area and shatters into 6 smaller bombs around it, each with 25% of its damage.";狙った方向へ巨大爆弾を投げる。広い範囲で爆発し、周囲に6個の小型爆弾が飛び散る。それぞれ巨大爆弾のダメージの25%を与える。;
 Content;spec.cleric_benediction.name;Benediction;祝福;
 Content;spec.cleric_benediction.desc;"Divine orbs circle you and hunt enemies, and your Ultimate raises a giant Sanctuary. You also regenerate 1% of your max HP per second.";聖なるオーブが周囲を回って敵を狩り、ウルトで巨大な聖域を呼び出す。さらに毎秒、最大HPの1%を回復する。;
 Content;skill.cleric_benediction.0.name;Divine Orbs;聖なるオーブ;
@@ -1057,7 +1057,7 @@ Content;card.cleric_ult_cost_penance.desc;-{0} Ultimate Energy Cost;ウルトの
 Content;shop.perm_cleric_faith.title;Faith;信仰;
 Content;shop.perm_cleric_faith.desc;+1 Fire Snake (Benediction: +1 Orb) per level (up to +5).;レベルごとに炎の蛇+1（祝福：オーブ+1、最大+5）。;
 Content;spec.paladin_divine_aegis.name;Divine Aegis;ディバインイージス;
-Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;シールドバッシュとウルトでシールドチャージを得る。チャージ1つにつき現在HPの25%がバリアに加わり、壊れるまでダメージを吸収する（上限：最大HP）。;
+Content;spec.paladin_divine_aegis.desc;Shield Bash and your Ultimate give shield charges. Each one adds 25% of your current HP to a bubble that absorbs damage until it breaks (limit: your max HP).;シールドバッシュとウルトでシールドチャージを得る。チャージ1つにつき、現在HPの25%分のバリアが加わる。バリアは壊れるまでダメージを吸収する（上限：最大HP）。;
 Content;skill.paladin_divine_aegis.0.name;Hammer Throw;ハンマー投擲;
 Content;skill.paladin_divine_aegis.0.desc;Throws a hammer a short distance that explodes on impact.;当たると爆発するハンマーを近くに投げる。;
 Content;skill.paladin_divine_aegis.1.name;Shield Bash;シールドバッシュ;
@@ -1071,7 +1071,7 @@ Content;skill.paladin_judgment.0.desc;"Throws a hammer that explodes on impact a
 Content;skill.paladin_judgment.1.name;Avenger's Shield;アベンジャーシールド;
 Content;skill.paladin_judgment.1.desc;"Throws a homing shield that never misses: it hits an enemy, stuns it and ricochets to the next one, then comes back to you. Hits 3 enemies.";必ず当たる追尾盾を投げる。敵に当たるとスタンさせ、次の敵へ跳ね返り、最後に手元へ戻る。3体の敵に当たる。;
 Content;skill.paladin_judgment.2.name;Sky Hammer;スカイハンマー;
-Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";分身が、狙った場所に空から巨大なハンマーを落とす（自動ならボスか一番大きい大群）。画面内の通常の敵をすべて中心に引き寄せ、下にいる敵を押しつぶしてスタンさせる。;
+Content;skill.paladin_judgment.2.desc;"A clone drops a giant hammer from the sky where you aim (on auto, on the boss or the biggest horde). It pulls every common enemy on screen to the center, then crushes and stuns whoever is under it.";分身が、狙った場所に空から巨大なハンマーを落とす（自動ならボスか、敵が最も密集する場所）。画面内の通常の敵をすべて中心に引き寄せ、下にいる敵を押しつぶしてスタンさせる。;
 Content;card.badlands_paladin_aegis_primary.title;Badlands Hammer;Badlandsのハンマー;
 Content;card.badlands_paladin_aegis_primary.desc;"+50% Hammer Throw damage
 -40% Hammer Throw cooldown
@@ -1191,7 +1191,7 @@ Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;弾が貫く�
 Content;card.gunslinger_primary_damage.title;Hollow Points;ホローポイント弾;
 Content;card.gunslinger_primary_damage.desc;+{0} Primary Damage;通常攻撃のダメージ +{0};
 Content;card.gunslinger_projectiles.title;Extra Barrel;追加銃身;
-Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);弾 +{0}（ヘルファイア：扇 +{0}）;
+Content;card.gunslinger_projectiles.desc;+{0} Bullet (Hellfire: +{0} fan);弾 +{0}（ヘルファイア：扇状射撃 +{0}）;
 Content;card.gunslinger_range.title;Long Barrel;ロングバレル;
 Content;card.gunslinger_range.desc;+{0} Bullet Range;弾の射程 +{0};
 Content;card.gunslinger_recoil.title;Big Kick;強烈な反動;
@@ -1211,7 +1211,7 @@ Content;card.gunslinger_ult_damage.desc;+{0} Ultimate Damage;ウルトのダメ�
 Content;card.gunslinger_ult_shots.title;Bullet Storm;弾丸の嵐;
 Content;card.gunslinger_ult_shots.desc;Your Ultimate fires more times (5 > 8 > 12);ウルトの発射回数が増える（5 > 8 > 12）;
 Content;shop.perm_gunslinger_bullets.title;Bullets;弾丸;
-Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";レベルごとに弾+1、最大+5（ヘルファイア：扇+1）。;
+Content;shop.perm_gunslinger_bullets.desc;"+1 Bullet per level, up to +5 (Hellfire: +1 fan).";レベルごとに弾+1、最大+5（ヘルファイア：扇状射撃+1）。;
 Content;spec.assassin_executor.name;Executor;処刑人;
 Content;spec.assassin_executor.desc;"Your blades thrust straight through enemies, extra blades hunt the most wounded, and common enemies with low HP are executed.";刃が敵を一直線に貫き、追加の刃は一番傷ついた敵を狩る。HPの低い通常の敵は処刑される。;
 Content;skill.assassin_executor.0.name;Executioner's Thrust;処刑の突き;
@@ -1219,7 +1219,7 @@ Content;skill.assassin_executor.0.desc;"Thrusts blades through enemies in a line
 Content;skill.assassin_executor.1.name;Backstab;バックスタブ;
 Content;skill.assassin_executor.1.desc;Teleports behind the enemy you aim at and strikes. A kill resets the cooldown.;狙った敵の背後にテレポートして斬る。倒すとクールダウンがリセットされる。;
 Content;skill.assassin_executor.2.name;Shadow Form;シャドウフォーム;
-Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";姿を消し、通常攻撃をクールダウンなし、ウルトのダメージで使う。刃は通常の敵に必ずクリティカルになり、HP30%未満なら処刑する。ボスと中ボスには見えている。;
+Content;skill.assassin_executor.2.desc;"Turns invisible and uses the primary attack without cooldown, with your Ultimate damage. Your blades always crit common enemies and execute them below 30% HP. Bosses and mini bosses still see you.";姿を消し、通常攻撃をクールダウンなし、ウルトのダメージで使う。刃の攻撃は通常の敵に必ずクリティカルになり、HP30%未満なら処刑する。ボスと中ボスには見えている。;
 Content;spec.assassin_shadow.name;Shadow;シャドウ;
 Content;spec.assassin_shadow.desc;"Your blades leave shadows that lure the horde, and your teleport leaves one that explodes.";刃が大群を引きつける影を残し、テレポートは爆発する影を残す。;
 Content;skill.assassin_shadow.0.name;Shadow Circle;影の円陣;
@@ -1305,7 +1305,7 @@ Content;shop.perm_assassin_blades.desc;Your attack throws 1 more blade per level
 Content;spec.bloodmage_sacrifice.name;Sacrifice;犠牲;
 Content;spec.bloodmage_sacrifice.desc;Every attack costs your own blood and leaves enemies bleeding. Drain the whole screen to heal — far more from the bleeding.;攻撃のたびに自分の血を払い、敵を出血させる。画面全体の敵から血を吸って回復し、出血中の敵からはずっと多く回復する。;
 Content;skill.bloodmage_sacrifice.0.name;Blood Price;血の代償;
-Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;敵を出血させるブラッドボルトを放つ。攻撃のたびに最大HPの5%を消費する。HPが10%を下回る場合は攻撃できない。;
+Content;skill.bloodmage_sacrifice.0.desc;Fires blood bolts that make enemies bleed. Each attack costs 5% of your max HP. You can't attack if it would leave you below 10%.;敵を出血させるブラッドボルトを放つ。攻撃のたびに最大HPの5%を消費する。攻撃後のHPが10%未満になる場合は攻撃できない。;
 Content;skill.bloodmage_sacrifice.1.name;Mass Drain;全体ドレイン;
 Content;skill.bloodmage_sacrifice.1.desc;"Damages every enemy on screen and drains their blood. Heals a little from each, and a lot from the bleeding ones.";画面内のすべての敵にダメージを与えて血を吸う。1体ごとに少し回復し、出血中の敵からは大きく回復する。;
 Content;skill.bloodmage_sacrifice.2.name;Blood Ring;血の輪;
@@ -1485,7 +1485,7 @@ Content;card.badlands_barbarian_blades_ultimate.desc;"+50% Ultimate damage
 嵐の剣 +2
 剣の跳ね返り +1";
 Content;shop.perm_signature.title;Legendary Weapon;伝説の武器;
-Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per thrown sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;どのヒーローの武器もレベルごとに強くなる：レンジャー 矢+1 · メイジ 炎の範囲+10% · バーバリアン 投げた剣が当たる敵+1（アースクエイク：サイズ+5%） · ドルイド ツタ+1（原初の激昂：熊のサイズ+5%） · ローグ 爆弾+1（ブレードダンサー：ブーメラン+1） · クレリック 炎の蛇+1（祝福：オーブ+1） · パラディン ハンマー+1 · ガンスリンガー 弾+1（ヘルファイア：扇+1） · アサシン 刃+1 · ブラッドメイジ ブラッドボルト+1。;
+Content;shop.perm_signature.desc;Every hero's weapon gets stronger per level: Ranger +1 arrow · Mage +10% flame area · Barbarian +1 enemy per thrown sword (Earthquake: +5% size) · Druid +1 vine (Primal Fury: +5% bear size) · Rogue +1 bomb (Blade Dancer: +1 boomerang) · Cleric +1 Fire Snake (Benediction: +1 Orb) · Paladin +1 hammer · Gunslinger +1 bullet (Hellfire: +1 fan) · Assassin +1 blade · Blood Mage +1 blood bolt.;どのヒーローの武器もレベルごとに強くなる：レンジャー 矢+1 · メイジ 炎の範囲+10% · バーバリアン 投げた剣が当たる敵+1（アースクエイク：サイズ+5%） · ドルイド ツタ+1（原初の激昂：熊のサイズ+5%） · ローグ 爆弾+1（ブレードダンサー：ブーメラン+1） · クレリック 炎の蛇+1（祝福：オーブ+1） · パラディン ハンマー+1 · ガンスリンガー 弾+1（ヘルファイア：扇状射撃+1） · アサシン 刃+1 · ブラッドメイジ ブラッドボルト+1。;
 Content;card.badlands_ranger_pack.title;Badlands Pack;Badlandsの狼の群れ;
 Content;card.badlands_ranger_pack.desc;"+3 Wolves
 -40% Ultimate energy cost";"狼 +3
