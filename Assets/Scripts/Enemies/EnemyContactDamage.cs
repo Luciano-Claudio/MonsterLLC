@@ -10,13 +10,14 @@ public class EnemyContactDamage : MonoBehaviour
     private AttackCooldown cooldown;
     private EnemyController owner;
 
+    // Divine God: sem contato enquanto some/reaparece. Desligar o círculo não basta — o corpo sólido também conta, pela
+    // área de receber golpe do herói (que é trigger).
+    public bool Suspended { get; set; }
+
     private void Awake() => owner = GetComponentInParent<EnemyController>();
 
-    private bool divine; // Divine God: contato mata em 1 golpe (balanceamento ×10, spec 7)
-
-    public void Initialize(float contactDamage, float cooldownDuration, bool divine = false)
+    public void Initialize(float contactDamage, float cooldownDuration)
     {
-        this.divine = divine;
         damage = contactDamage;
         cooldown = new AttackCooldown(cooldownDuration);
     }
@@ -35,7 +36,7 @@ public class EnemyContactDamage : MonoBehaviour
     // collider físico que só existe pra bloquear/empurrar.
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (cooldown == null) return;
+        if (cooldown == null || Suspended) return;
         if (!GameplayGate.IsActive) return;
         if (!other.CompareTag("Player")) return;
         // Morto (tocando a animação de morte) não ataca mais — nem por contato (bug real, 2026-11-27).
@@ -46,8 +47,7 @@ public class EnemyContactDamage : MonoBehaviour
         if (hero == null) return;
         using (StatSource.Push(owner != null ? owner.StatSourceId : null))
         {
-            if (divine) using (DivineStrike.Push()) hero.TakeDamage(damage);
-            else hero.TakeDamage(damage);
+            hero.TakeDamage(damage);
         }
     }
 }

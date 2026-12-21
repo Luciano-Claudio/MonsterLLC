@@ -151,7 +151,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 3.5
+  m_Radius: 3
 --- !u!114 &7094297543423189229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,4 +164,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe65438e2c3c49aaa4068ef0a828894b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivineRayStrike
+  AttackerSource: 
   hitbox: {fileID: -7820286801908950491}
+  glowFrames:
+  - {fileID: -2594137165773431716, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -345218289825481795, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -888004227327016079, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -1240844772586495029, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 4403935333496184216, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -3377778554698024768, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 6706218864635814509, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 7644030497732493948, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 7015422064341862498, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -7235243146589903758, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -5703080043607283428, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -7427167390212545400, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 2743190892889812675, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -6320168384182385318, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  areaSprite: {fileID: 21300000, guid: a1e4f6c8d2b5471a9c3e7f0158d2a6b4, type: 3}
+  groundSortingLayerId: 1507323589
+  warnSeconds: 0.8

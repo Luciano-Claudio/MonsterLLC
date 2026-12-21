@@ -415,8 +415,7 @@ public class Paladin : HeroController, ICloneHero
         // sozinho exceda a vida restante do shield não vaza pro Paladin (GDD: "o shield
         // absorve o hit inteiro que o estoura, e só então quebra"). Só o PRÓXIMO hit, já sem
         // shield, volta a afetar a vida real do Paladin.
-        // Balanceamento ×10 (spec 7): golpe do Divine God ignora o shield.
-        if (!DivineStrike.Active && shieldActive && shieldCurrentHealth > 0f)
+        if (shieldActive && shieldCurrentHealth > 0f)
         {
             shieldCurrentHealth -= amount;
             // Mesmo bloqueado, o jogador precisa ver que o hit aconteceu — só numa cor

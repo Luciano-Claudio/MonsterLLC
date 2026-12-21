@@ -159,7 +159,7 @@ public static class MonsterScalingApplier
             float oldHp = enemy.stats.maxHealth, oldDmg = enemy.stats.attackDamage;
             bool final = b.tier == 10;
             float newHp = Mathf.Max(1f, Mathf.Round(MonsterScaling.TargetBossHealth(b.tier, final, avgHp > 0 ? oldHp / avgHp : 1f)));
-            float newDmg = oldDmg <= 0f ? 0f : Mathf.Max(1f, Mathf.Round(MonsterScaling.TargetBossDamage(b.tier, avgDmg > 0 ? oldDmg / avgDmg : 1f)));
+            float newDmg = final ? MonsterScaling.FinalBossDamage : oldDmg <= 0f ? 0f : Mathf.Max(1f, Mathf.Round(MonsterScaling.TargetBossDamage(b.tier, avgDmg > 0 ? oldDmg / avgDmg : 1f)));
             newHp = Stable(oldHp, newHp); newDmg = Stable(oldDmg, newDmg);
             float dmgRatio = oldDmg > 0 ? newDmg / oldDmg : 1f, hpRatio = oldHp > 0 ? newHp / oldHp : 1f;
             report.Append($"T{b.tier} Boss     {b.prefab.name,-26} vida {oldHp:N0} → {newHp:N0} | dano {oldDmg:N0} → {newDmg:N0}\n");

@@ -40,6 +40,7 @@ public static class MonsterScaling
     // ~17 s no tier 9) — o 1º boss ficou ~7× mais fraco que antes. Divine God = ~20 tiros do Ranger no máximo (spec 7).
     private static readonly float[] BossHealthByTier = { 0, 390f, 1200f, 3800f, 19000f, 44000f, 95000f, 120000f, 180000f, 220000f, 220000f };
     public const float FinalBossHealth = 210000f;
+    public const float FinalBossDamage = 10000f; // 2026-12-21: no lugar da morte em 1 golpe
     public const float BossDamageFactor = 2f;
 
     public static float TargetBossHealth(int tier, bool finalBoss, float ratioToTierBossAverage)

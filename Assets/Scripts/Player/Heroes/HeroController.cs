@@ -1580,9 +1580,6 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         if (isDead) return;
         string attacker = StatSource.Current ?? StatSource.Other; // resumo da run: quem bateu (enemy:<prefab>)
         if (ResumeGrace.HeroImmune) return; // volta de pausa forçada (cartas/chefe): 2 s pra se situar — não conta no resumo
-        // Balanceamento ×10 (spec 7): golpe do Divine God mata na hora — antes de imunidade, piscada, redução,
-        // escudo, golpe único, Última Brasa e Ressurreição.
-        if (DivineStrike.Active) { DieFromDivineStrike(attacker); return; }
         if (IsDamageImmune) { RunStats.AddAvoided(DamageImmunitySource, amount); return; }
         if (CardRunState.EmberInvulnerableRemaining > 0f) // catálogo de cartas — Last Ember
         {
@@ -1721,21 +1718,9 @@ public abstract partial class HeroController : MonoBehaviour, IDamageable
         }
     }
 
-    // Balanceamento ×10 (spec 7 + 8): piscada após o golpe direto e morte pelo Divine God.
+    // Balanceamento ×10 (spec 7 + 8): piscada após o golpe direto.
     public float BlinkRemaining { get; private set; }
     private int blinkVolleyId;
-
-    private void DieFromDivineStrike(string attacker)
-    {
-        LastDamageTaken = stats.health;
-        RunStats.AddTaken(attacker, stats.health);
-        float lost = stats.health;
-        stats.health = 0f;
-        BlinkRemaining = 0f;
-        GameEvents.HealthChanged(stats.health, EffectiveMaxHealth);
-        GameEvents.DamageTaken(GetFloatingTextSpawnPosition(), lost, isPlayer: true, isDirectPlayerHit: true);
-        OnDeath();
-    }
 
     // Wrapper público só pro HeroProjectile (Cima #26 do Barbarian, "Renovação de Batalha") —
     // Heal() em si fica protected de propósito (só o próprio herói decide curar a si mesmo);

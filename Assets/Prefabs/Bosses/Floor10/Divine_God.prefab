@@ -1,73 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &-3254314378511352396
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5776809229745637705}
-  - component: {fileID: -3455495941654946823}
-  m_Layer: 9
-  m_Name: MeleeHitbox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5776809229745637705
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: -3254314378511352396}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: -259020774478662264}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &-3455495941654946823
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: -3254314378511352396}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 8
 --- !u!1 &4506327777738051532
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +208,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4592241201020271879}
-  - {fileID: 5776809229745637705}
   - {fileID: 3748632111548302054}
   - {fileID: 4642922486140080028}
   m_Father: {fileID: 0}
@@ -458,8 +389,8 @@ MonoBehaviour:
     maxHealth: 210000
     moveSpeed: 3
     observationRadius: 6
-    attackRadius: 8
-    attackDamage: 2400
+    attackRadius: 12
+    attackDamage: 10000
     attackAnimationCooldown: 2.5
     predictionSkill: 1
   energyReward: 20
@@ -552,12 +483,35 @@ MonoBehaviour:
   midRingUpdateInterval: 0.3
   combatNearRingRadius: 20
   floatingTextHeightAdjust: -0.5
-  meleeRange: 2
-  meleeHitbox: {fileID: -3455495941654946823}
+  meleeRange: 4.5
+  blastRadius: 5
   rayStrikePrefab: {fileID: -4642980681563077037, guid: 3f3f2dea22c84825aac31f6897ae21a3, type: 3}
   raysPerCast: 5
   rayScatterRadius: 2.5
+  centerRayScale: 1.8
+  guardianPrefab: {fileID: -100792713894276873, guid: 6fd81e4bbca44903b2e978026b348222, type: 3}
+  guardianDistance: 6
+  guardMaxSeconds: 45
+  glowFrames:
+  - {fileID: -2594137165773431716, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -345218289825481795, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -888004227327016079, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -1240844772586495029, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 4403935333496184216, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -3377778554698024768, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 6706218864635814509, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 7644030497732493948, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 7015422064341862498, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -7235243146589903758, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -5703080043607283428, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -7427167390212545400, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: 2743190892889812675, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  - {fileID: -6320168384182385318, guid: 6f80a6ab43dae8a44910caf4ad7c8079, type: 3}
+  areaSprite: {fileID: 21300000, guid: a1e4f6c8d2b5471a9c3e7f0158d2a6b4, type: 3}
+  groundSortingLayerId: 1507323589
   contactDamageCooldown: 1.5
+  bodyCollider: {fileID: 1434108908319470234}
+  shadow: {fileID: 8287383378520058353}
 --- !u!114 &6303290218606704057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,7 +559,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 6
+  m_Radius: 3
 --- !u!114 &-860258850299339565
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1187,12 +1187,16 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         // a 0x de velocidade e travaria parado pra sempre.
         if (animator != null && hasAttackSpeedParam) animator.SetFloat("AttackSpeedMultiplier", runAttackRate);
         AnimatorTrigger("AttackTrigger");
+        OnAttackStarted();
     }
+
+    protected virtual void OnAttackStarted() { }
+    protected virtual bool SpeedsUpAttackWhenHit => true; // false (Divine God): apanhar só pisca, não adianta o golpe
 
     // Chamado por um Animation Event no frame exato do clipe de ataque em que o golpe
     // conecta (ou o projétil nasce) de verdade — a animação é a fonte de verdade do
     // timing, não um timer.
-    public void AnimationHitEvent()
+    public virtual void AnimationHitEvent()
     {
         if (attackAnimState != AttackAnimState.Attacking) return; // proteção — evento chamado fora de hora não faz nada
         // A Attack state é uma Blend Tree 2D Freeform Directional — pra quase qualquer
@@ -1467,7 +1471,7 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
         if (attackAnimState == AttackAnimState.Attacking)
         {
             TriggerDamageFlash();
-            AccelerateAttack();
+            if (SpeedsUpAttackWhenHit) AccelerateAttack();
         }
         // DamageTrigger é uma transição Any State sem Exit Time (Base_Melee/Base_Ranged) —
         // refirar enquanto JÁ está no estado Damage reinicia o clipe do zero a cada hit, em
