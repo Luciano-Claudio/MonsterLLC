@@ -4,6 +4,13 @@
 // muda de idioma pra idioma).
 public static class UiStrings
 {
+    // Seletores da aba Tela (DisplaySettingsUI)
+    public static readonly LocString ScreenFullscreen = new("txt.fullscreen", "FULLSCREEN");
+    public static readonly LocString ScreenBorderless = new("txt.borderless", "BORDERLESS");
+    public static readonly LocString ScreenWindowed = new("txt.windowed", "WINDOWED");
+    public static readonly LocString OptionOff = new("txt.off", "OFF");
+    public static readonly LocString OptionOn = new("txt.on", "ON");
+    public static readonly LocString FpsUnlimited = new("txt.unlimited", "UNLIMITED");
     // Resumo final da run (feedback alpha 0.3)
     public static readonly LocString SummaryTabSummary = new("ui.summary.tab.summary", "Summary");
     public static readonly LocString SummaryTabDamage = new("ui.summary.tab.damage", "Damage");

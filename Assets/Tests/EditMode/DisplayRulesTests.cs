@@ -66,6 +66,23 @@ public class DisplayRulesTests
         Assert.AreEqual(60, DisplayRules.TargetFrameRate(99), "índice inválido = padrão");
     }
 
+    [Test]
+    public void Dropdown_options_are_translated_in_every_language()
+    {
+        var labels = new System.Collections.Generic.List<LocString>(DisplayRules.ScreenModeLabels);
+        labels.AddRange(DisplayRules.VSyncLabels);
+        labels.AddRange(DisplayRules.FpsLabels);
+        var files = System.IO.Directory.GetFiles("Traducao", "textos-*.csv");
+        Assert.AreEqual(9, files.Length);
+        foreach (var file in files)
+        {
+            string sheet = System.IO.File.ReadAllText(file);
+            foreach (var l in labels)
+                if (l.Key != null)
+                    StringAssert.IsMatch($"UI Text;{System.Text.RegularExpressions.Regex.Escape(l.Key)};{l.English};[^;\\s]", sheet, file);
+        }
+    }
+
     [Test] public void Value_label_has_two_decimals() => Assert.AreEqual("11.25", DisplayRules.Label(11.25f));
 
 }

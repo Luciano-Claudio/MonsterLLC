@@ -16,12 +16,15 @@ public static class DisplayRules
     public const float SaturationMin = 0f, SaturationMax = 2f;
 
     public static readonly int[] FpsOptions = { 30, 60, 120, 144, 240, -1 }; // -1 = ilimitado
-    public static readonly string[] FpsLabels = { "30", "60", "120", "144", "240", "UNLIMITED" };
+    public static readonly LocString[] FpsLabels =
+    {
+        new(null, "30"), new(null, "60"), new(null, "120"), new(null, "144"), new(null, "240"), UiStrings.FpsUnlimited, // sem chave = igual em todo idioma
+    };
     public const int FpsDefaultIndex = 1;
 
-    public static readonly string[] ScreenModeLabels = { "FULLSCREEN", "BORDERLESS", "WINDOWED" };
+    public static readonly LocString[] ScreenModeLabels = { UiStrings.ScreenFullscreen, UiStrings.ScreenBorderless, UiStrings.ScreenWindowed };
     public const int ScreenModeDefault = 0;
-    public static readonly string[] VSyncLabels = { "OFF", "ON" };
+    public static readonly LocString[] VSyncLabels = { UiStrings.OptionOff, UiStrings.OptionOn };
 
     // 2026-12-06 — Auto Play (feedback da alpha), em 3 toggles no painel de Skills (AutoPlayToggle):
     // AutoAttack (IA mira e solta o primário; desligado = mira no mouse), AutoUltimate e AutoShift.

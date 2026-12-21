@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 // 2026-12-04 — aba Display das configurações: Settings/Display/Viewport/Content/{Brightness, Contrast, Saturation,
@@ -39,7 +41,47 @@ public class DisplaySettingsUI : MonoBehaviour
         if (button != null) button.onClick.AddListener(() => { DisplaySettings.ResetDefaults(); Refresh(); });
     }
 
-    private void OnEnable() => Refresh();
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+        RefreshLabelsWhenLocaleReady();
+        Refresh();
+    }
+
+    private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+
+    // O seletor de idioma fica nesta mesma janela: as opções dos dropdowns acompanham a troca.
+    private void HandleLocaleChanged(Locale _) => RefreshLabelsWhenLocaleReady();
+
+    private void RefreshLabelsWhenLocaleReady()
+    {
+        RefreshLabels();
+        var init = LocalizationSettings.InitializationOperation;
+        if (!init.IsDone) init.Completed += _ => { if (this != null && isActiveAndEnabled) RefreshLabels(); };
+    }
+
+    private void RefreshLabels()
+    {
+        Translate(screenMode, DisplayRules.ScreenModeLabels);
+        Translate(vsync, DisplayRules.VSyncLabels);
+        Translate(fps, DisplayRules.FpsLabels);
+    }
+
+    private static void Translate(TMP_Dropdown d, LocString[] labels)
+    {
+        if (d == null) return;
+        for (int i = 0; i < labels.Length; i++) d.options[i].text = Loc.Ui(labels[i]);
+        d.RefreshShownValue();
+    }
+
+    // "PANTALLA COMPLETA" não cabe no tamanho da cena: encolhe só o que precisar.
+    private static void ShrinkToFit(TMP_Text t)
+    {
+        if (t == null || t.enableAutoSizing) return;
+        t.fontSizeMax = t.fontSize;
+        t.fontSizeMin = Mathf.Min(t.fontSizeMin, t.fontSize);
+        t.enableAutoSizing = true;
+    }
 
     private SliderRow Row(Transform content, string name, DisplayOption option, float min, float max)
     {
@@ -77,13 +119,15 @@ public class DisplaySettingsUI : MonoBehaviour
         return r;
     }
 
-    private TMP_Dropdown Dropdown(Transform content, string path, string[] labels, DisplayOption option)
+    private TMP_Dropdown Dropdown(Transform content, string path, LocString[] labels, DisplayOption option)
     {
         var t = content.Find(path);
         var d = t != null ? t.GetComponent<TMP_Dropdown>() : null;
         if (d == null) return null;
         d.ClearOptions();
-        d.AddOptions(new System.Collections.Generic.List<string>(labels));
+        d.AddOptions(new System.Collections.Generic.List<string>(System.Array.ConvertAll(labels, l => l.English)));
+        ShrinkToFit(d.captionText);
+        ShrinkToFit(d.itemText);
         d.onValueChanged.AddListener(i =>
         {
             if (refreshing) return;
