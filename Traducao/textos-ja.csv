@@ -402,7 +402,7 @@ Content;card.item_deadeye_lens.desc;"+{0} critical hit chance on all direct atta
 最大HP +{1}";
 Content;card.item_echo_fang.title;Echo Fang;こだまの牙;
 Content;card.item_echo_fang.desc;"Every 4th primary attack hit repeats {0} of its damage on the same enemy
-+{1} max HP";"通常攻撃が4回当たるたび、4回目のダメージの{0}を同じ敵にもう一度与える
++{1} max HP";"通常攻撃が4ヒットするたび、4ヒット目のダメージの{0}を同じ敵にもう一度与える
 最大HP +{1}";
 Content;card.item_everliving_heart.title;Everliving Heart;不滅の心臓;
 Content;card.item_everliving_heart.desc;"Regenerate {0} of your max HP per second
@@ -458,15 +458,15 @@ Content;card.item_reapers_feast.desc;"Killing an enemy: instantly heal {0} of yo
 最大HP +{1}";
 Content;card.item_shattered_fortune.title;Shattered Fortune;砕けた運命;
 Content;card.item_shattered_fortune.desc;"Critical hits have {0} chance to strike the enemy again for half the damage
-+{1} max HP";"クリティカルが{0}の確率で敵にもう一度当たり、半分のダメージを与える
++{1} max HP";"クリティカル時、{0}の確率で同じ敵にもう一度、半分のダメージを与える
 最大HP +{1}";
 Content;card.item_shattered_prism.title;Shattered Prism;砕けたプリズム;
 Content;card.item_shattered_prism.desc;"Projectile hits have {0} chance to split into 2 side shards, each with 40% of the damage
-+{1} max HP";"弾が当たると、{0}の確率で左右に2つの破片が飛び、それぞれ40%のダメージを与える
++{1} max HP";"弾が当たると、{0}の確率で左右に2つの破片が飛び、それぞれ元の弾の40%のダメージを与える
 最大HP +{1}";
 Content;card.item_soul_furnace.title;Soul Furnace;魂の炉;
 Content;card.item_soul_furnace.desc;"Kills give {0} more Ultimate energy
-+{1} max HP";"敵を倒した時のウルトのエネルギー +{0}
++{1} max HP";"敵を倒して得るウルトのエネルギー +{0}
 最大HP +{1}";
 Content;card.item_sovereigns_bane.title;Sovereign's Bane;君主殺し;
 Content;card.item_sovereigns_bane.desc;"Primary attack hits deal bonus damage equal to {0} of the enemy's max HP (great against bosses)
@@ -478,7 +478,7 @@ Content;card.item_stormstep_boots.desc;"+{0} movement speed
 最大HP +{1}";
 Content;card.item_thornwake_armor.title;Thornwake Armor;棘の鎧;
 Content;card.item_thornwake_armor.desc;"When an enemy hits you, shoot thorns in a circle (4 at level 1, +2 per level), each dealing damage equal to {0} of your max HP
-+{1} max HP";"敵の攻撃を受けると、棘を円状に飛ばす（レベル1で4本、レベルごとに+2本）。1本につき最大HPの{0}のダメージ
++{1} max HP";"敵の攻撃を受けると、棘を円状に飛ばす（レベル1で4本、レベルごとに+2本）。1本につき自分の最大HPの{0}のダメージ
 最大HP +{1}";
 Content;card.item_wellspring_chalice.title;Wellspring Chalice;泉の聖杯;
 Content;card.item_wellspring_chalice.desc;"Using your Survival skill heals {0} of your max HP (once every 10s)
@@ -493,7 +493,7 @@ Content;card.item_withering_eye.desc;"Direct attacks deal +{0} damage to enemies
 +{1} max HP";"継続ダメージ（出血、燃焼、毒）を受けている敵への直接攻撃のダメージ +{0}
 最大HP +{1}";
 Content;card.stat_adrenaline_rush.title;Adrenaline Rush;アドレナリンラッシュ;
-Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";攻撃を受けてHPが25%未満になると、衝撃波で近くの敵を押し返して1.5秒間スタンさせ、4秒間、移動速度+40%（クールダウン20秒）;
+Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";被弾後のHPが25%未満なら、衝撃波で近くの敵を押し返して1.5秒間スタンさせ、4秒間、移動速度+40%（クールダウン20秒）;
 Content;card.stat_affliction_harvest.title;Affliction Harvest;苦痛の収穫;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";継続ダメージ（出血、燃焼、毒）を20回与えるたび、ウルトのエネルギー+2%;
 Content;card.stat_blood_frenzy.title;Blood Frenzy;血の狂乱;
@@ -527,7 +527,7 @@ Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damag
 Content;card.stat_overkill.title;Overkill;オーバーキル;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";直接攻撃で敵を倒すと、余ったダメージの50%が一番近い敵に当たる;
 Content;card.stat_predators_focus.title;Predator's Focus;捕食者の集中;
-Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;同じ敵に通常攻撃を続けて当てるたび、その敵へのダメージ+5%（最大+50%）。別の敵に当てるとリセット;
+Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;同じ敵に通常攻撃を続けて当てるたび、その敵への通常攻撃のダメージ+5%（最大+50%）。別の敵に当てるとリセット;
 Content;card.stat_relentless_casting.title;Relentless Casting;絶え間ない詠唱;
 Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);通常攻撃が当たるたび、サバイバルスキルの残りクールダウンを0.25秒短縮（1秒につき最大1.5秒）;
 Content;card.stat_relentless_momentum.title;Relentless Momentum;止まらぬ勢い;
@@ -721,7 +721,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"炎のダメージ +50%
 炎のクールダウン -40%
 炎のサイズ +30%
-炎のサイクル +1（0.75秒）";
+炎を吐く時間 +0.75秒（1サイクル）";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Badlandsのテレポート;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"テレポートのクールダウン -40%
@@ -750,7 +750,7 @@ Content;card.badlands_ranger_ultimate.desc;"+50% Ultimate damage
 ナイフのサイズ +30%";
 Content;card.item_meteor_call.title;Meteor Call;メテオの呼び声;
 Content;card.item_meteor_call.desc;"Every 8s, {0} meteors fall on the nearest enemies, each dealing 100% of your primary attack damage and stunning for 1s
-+{1} max HP";"8秒ごとに、一番近い敵へ隕石を{0}個落とす。それぞれ通常攻撃の100%のダメージを与え、1秒間スタンさせる
++{1} max HP";"8秒ごとに、近い敵から順に隕石が{0}個落ちる。それぞれ通常攻撃の100%のダメージを与え、1秒間スタンさせる
 最大HP +{1}";
 Content;spec.druid_verdant_grace.name;Verdant Grace;緑の恵み;
 Content;spec.druid_verdant_grace.desc;"Fight in human form: poisonous vines, an Owl that drops hunting fungi and poisonous Leaves. Poison and healing cards.";人の姿で戦う。毒のツタ、敵を狩るキノコを落とすフクロウ、毒の木の葉嵐。毒と回復のカード向き。;
@@ -842,7 +842,7 @@ Content;card.barbarian_awakened_weapon.title;Awakened Weapon;目覚めし武器;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);目覚めし武器 +{0}：もう1本の剣がそばに浮かび、自動で戦う（ダメージ60%）;
 Content;card.item_lodestone.title;Lodestone;磁鉄;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
-+{1} max HP";"弾とツタが、磁石のように近くの敵をその方向へ引き寄せる（範囲と強さはレベルごとに上がる）。ボスと中ボスは引き寄せられない
++{1} max HP";"弾とツタが、近くの敵を磁石のように引き寄せる（範囲と強さはレベルごとに上がる）。ボスと中ボスは引き寄せられない
 最大HP +{1}";
 Content;card.item_auto_ultimate.title;Auto Ultimate;オートウルト;
 Content;card.item_auto_ultimate.desc;"Casts your Ultimate every {0}s without spending energy
@@ -854,7 +854,7 @@ Content;card.item_ultimate_fan.desc;"+{0} Ultimate projectile in a fan
 最大HP +{1}";
 Content;card.item_ultimate_shatter.title;Shattering Ultimate;砕け散るウルト;
 Content;card.item_ultimate_shatter.desc;"Ultimate projectiles burst into 3 shards on hit, each dealing {0} of the damage
-+{1} max HP";"ウルトの弾が当たると3つの破片に砕け、それぞれ{0}のダメージを与える
++{1} max HP";"ウルトの弾が当たると3つの破片に砕け、それぞれ元の弾の{0}のダメージを与える
 最大HP +{1}";
 Content;spec.rogue_bloodletter.name;Blade Dancer;ブレードダンサー;
 Content;spec.rogue_bloodletter.desc;A boomerang that comes back and shurikens that hunt enemies. Projectile cards work on both. You gain 4x Ultimate energy per kill.;戻ってくるブーメランと、敵を狩る手裏剣。弾系カードはどちらにも効く。敵を倒した時のウルトのエネルギーが4倍。;
@@ -1157,7 +1157,7 @@ Content;card.badlands_gunslinger_deadeye_primary.desc;"+50% Primary damage
 -40% Primary cooldown
 +1 enemy pierced per bullet";"通常攻撃のダメージ +50%
 通常攻撃のクールダウン -40%
-弾が貫く敵 +1";
+弾の貫通数 +1";
 Content;card.badlands_gunslinger_deadeye_shift.title;Badlands Charge;Badlandsのチャージ;
 Content;card.badlands_gunslinger_deadeye_shift.desc;"-40% Survival cooldown
 +50% Charged Shot damage";"サバイバルのクールダウン -40%
@@ -1187,7 +1187,7 @@ Content;card.gunslinger_cooldown.desc;-{0} Primary Cooldown;通常攻撃のク�
 Content;card.gunslinger_patch_duration.title;Lingering Flames;くすぶる炎;
 Content;card.gunslinger_patch_duration.desc;+{0}s Fire Patch Duration (all abilities);燃える地面の持続時間 +{0}秒（全スキル）;
 Content;card.gunslinger_pierce.title;Armor Piercer;徹甲弾;
-Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;弾が貫く敵 +{0};
+Content;card.gunslinger_pierce.desc;+{0} enemy pierced per bullet;弾の貫通数 +{0};
 Content;card.gunslinger_primary_damage.title;Hollow Points;ホローポイント弾;
 Content;card.gunslinger_primary_damage.desc;+{0} Primary Damage;通常攻撃のダメージ +{0};
 Content;card.gunslinger_projectiles.title;Extra Barrel;追加銃身;
@@ -1245,7 +1245,7 @@ Content;card.assassin_explosion_area.desc;+{0} Exploding Shadow Area;爆発す�
 Content;card.assassin_explosion_damage.title;Volatile Shade;不安定な影;
 Content;card.assassin_explosion_damage.desc;+{0} Exploding Shadow Damage;爆発する影のダメージ +{0};
 Content;card.assassin_pierce.title;Through and Through;串刺し;
-Content;card.assassin_pierce.desc;+{0} enemy pierced per thrust;突きが貫く敵 +{0};
+Content;card.assassin_pierce.desc;+{0} enemy pierced per thrust;突きの貫通数 +{0};
 Content;card.assassin_primary_damage.title;Sharpened Edge;研ぎ澄まされた刃;
 Content;card.assassin_primary_damage.desc;+{0} Primary Damage;通常攻撃のダメージ +{0};
 Content;card.assassin_range.title;Long Reach;長い刃;
@@ -1335,7 +1335,7 @@ Content;card.badlands_bloodmage_sacrifice_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 The ring heals 1% of your max HP for each enemy hit that was already bleeding";"ウルトのダメージ +50%
 ウルトの消費エネルギー -40%
-血の輪が出血中の敵に当たると、1体につき最大HPの1%を回復";
+血の輪がすでに出血中の敵に当たると、1体につき最大HPの1%を回復";
 Content;card.badlands_bloodmage_summoner_primary.title;Badlands Harvest;Badlandsの収穫;
 Content;card.badlands_bloodmage_summoner_primary.desc;"+50% Primary damage
 -40% Primary cooldown
@@ -1353,7 +1353,7 @@ Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"ウルトのダメージ +50%
 ウルトの消費エネルギー -40%
-一時的なエレメンタルが消える時に爆発し、攻撃1回分のダメージを与える";
+一時的なエレメンタルは消える時に爆発し、自身の攻撃1回分のダメージを与える";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;開いた傷口;
 Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;出血のダメージ +{0};
 Content;card.bloodmage_bleed_duration.title;Slow Clotting;遅い凝血;
@@ -1417,7 +1417,7 @@ Content;card.ranger_primary_damage.desc;+{0} Primary Damage;通常攻撃のダ�
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;貪欲な放血;
 Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);血の玉の回復量 +{0}（最大HP比、初期値1%）;
 Content;card.mage_bigger_flock.title;Bigger Flock;さらなる群れ;
-Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;群れのフェニックス +{0};
+Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;ウルトで呼ぶフェニックス +{0};
 Content;card.mage_living_embers.title;Living Embers;生きた残り火;
 Content;card.mage_living_embers.desc;+{0} Max Embers (starts at 8);残り火の最大数 +{0}（初期値8）;
 Content;card.mage_phoenix_nest.title;Phoenix Nest;フェニックスの巣;
@@ -1492,5 +1492,5 @@ Content;card.badlands_ranger_pack.desc;"+3 Wolves
 ウルトの消費エネルギー -40%";
 Content;card.badlands_mage_flock.title;Badlands Flock;Badlandsのフェニックスの群れ;
 Content;card.badlands_mage_flock.desc;"+3 Flock Phoenixes
--40% Ultimate energy cost";"群れのフェニックス +3
+-40% Ultimate energy cost";"ウルトで呼ぶフェニックス +3
 ウルトの消費エネルギー -40%";
