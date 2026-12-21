@@ -32,4 +32,16 @@ public class ChineseFontTests
         var missing = used.Distinct().Where(c => c >= '\u2E80' && c != '\uFEFF' && !inFont.Contains(c)).ToArray();
         Assert.IsEmpty(missing, "fora da fonte: " + new string(missing));
     }
+
+    // Mesma regra na Noto Sans KR (conserto: .superpowers/tools/l10n/ko-fonte.cs).
+    [TestCase("NotoSansKR-Medium SDF.asset")]
+    [TestCase("NotoSansKR-Bold SDF.asset")]
+    public void Font_has_every_character_of_the_korean_texts(string file)
+    {
+        string asset = File.ReadAllText("Assets/TextMesh Pro/Fonts/Fonts/NotoSansKR/" + file);
+        var inFont = new HashSet<int>(Regex.Matches(asset, @"m_Unicode: (\d+)").Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)));
+        string used = File.ReadAllText("Traducao/textos-ko.csv") + "한국어";
+        var missing = used.Distinct().Where(c => c >= '\u2E80' && c != '\uFEFF' && !inFont.Contains(c)).ToArray();
+        Assert.IsEmpty(missing, "fora da fonte: " + new string(missing));
+    }
 }
