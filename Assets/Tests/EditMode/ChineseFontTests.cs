@@ -20,4 +20,16 @@ public class ChineseFontTests
         var missing = used.Distinct().Where(c => c >= '\u2E80' && c != '\uFEFF' && !inFont.Contains(c)).ToArray();
         Assert.IsEmpty(missing, "fora da fonte: " + new string(missing));
     }
+
+    // Mesma regra na Noto Sans JP (conserto: .superpowers/tools/l10n/ja-fonte.cs).
+    [TestCase("NotoSansJP-Medium SDF.asset")]
+    [TestCase("NotoSansJP-Bold SDF.asset")]
+    public void Font_has_every_character_of_the_japanese_texts(string file)
+    {
+        string asset = File.ReadAllText("Assets/TextMesh Pro/Fonts/Fonts/NotoSansJP/" + file);
+        var inFont = new HashSet<int>(Regex.Matches(asset, @"m_Unicode: (\d+)").Cast<Match>().Select(m => int.Parse(m.Groups[1].Value)));
+        string used = File.ReadAllText("Traducao/textos-ja.csv") + "日本語";
+        var missing = used.Distinct().Where(c => c >= '\u2E80' && c != '\uFEFF' && !inFont.Contains(c)).ToArray();
+        Assert.IsEmpty(missing, "fora da fonte: " + new string(missing));
+    }
 }

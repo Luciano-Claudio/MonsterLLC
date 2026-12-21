@@ -26,6 +26,7 @@ public static class L10nSpreadsheet
         { "it", ("Traducao/textos-it.csv", "Italiano") },
         { "ru", ("Traducao/textos-ru.csv", "Russo") },
         { "zh-Hans", ("Traducao/textos-zh.csv", "Chinês") },
+        { "ja", ("Traducao/textos-ja.csv", "Japonês") },
     };
     private static readonly string[] Tables = { Loc.UiTable, Loc.ContentTable };
 
@@ -49,6 +50,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Exportar planilha (chinês)")]
     public static void ExportChineseMenu() => ExportAndReveal("zh-Hans");
+
+    [MenuItem("Tools/Localization/Exportar planilha (japonês)")]
+    public static void ExportJapaneseMenu() => ExportAndReveal("ja");
 
     private static void ExportAndReveal(string locale)
     {
@@ -76,6 +80,9 @@ public static class L10nSpreadsheet
 
     [MenuItem("Tools/Localization/Importar planilha (chinês)")]
     public static void ImportChineseMenu() => Debug.Log(Import("zh-Hans"));
+
+    [MenuItem("Tools/Localization/Importar planilha (japonês)")]
+    public static void ImportJapaneseMenu() => Debug.Log(Import("ja"));
 
     public static string Export(string locale = "pt-BR")
     {

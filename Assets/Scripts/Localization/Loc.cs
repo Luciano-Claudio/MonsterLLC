@@ -21,7 +21,7 @@ public static class Loc
             {
                 var t = LocalizationSettings.StringDatabase.GetTable(table);
                 var entry = t != null ? t.GetEntry(key) : null;
-                translated = entry != null ? entry.GetLocalizedString() : null;
+                translated = entry != null ? CjkLineBreak.Glue(entry.GetLocalizedString(), t.LocaleIdentifier.Code) : null;
             }
             catch (System.Exception) { translated = null; } // tabela que não existe ainda
         }
