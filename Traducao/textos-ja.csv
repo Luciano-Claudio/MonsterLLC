@@ -107,8 +107,8 @@ UI Text;txt.stats;STATS;ステータス;
 UI Text;txt.confirm_your_choice;Confirm your choice?;これでいい？;
 UI Text;txt.yes;Yes;はい;
 UI Text;txt.no;No;いいえ;
-UI Text;txt.choose_specialization;Choose Specialization;専門を選択;
-UI Text;txt.choose_one_specialization_to_begin;Choose one specialization to begin;専門を1つ選んで開始;
+UI Text;txt.choose_specialization;Choose Specialization;スタイルを選択;
+UI Text;txt.choose_one_specialization_to_begin;Choose one specialization to begin;スタイルを1つ選んで開始;
 UI Text;txt.game_over;"Game Over
 ";ゲームオーバー;
 UI Text;txt.survival_time;Survival Time:;生存時間：;
@@ -239,7 +239,7 @@ UI Text;ui.summary.crits;Critical hits;クリティカル回数;
 UI Text;ui.summary.damage_taken;Damage taken;受けたダメージ;
 UI Text;ui.summary.hits_taken;Hits taken;攻撃を受けた回数;
 UI Text;ui.summary.biggest_taken;Biggest hit taken;受けた最大ダメージ;
-UI Text;ui.summary.top_attacker;Hurt you the most;一番ダメージを受けた敵;
+UI Text;ui.summary.top_attacker;Hurt you the most;最もダメージを与えてきた敵;
 UI Text;ui.summary.avoided;Damage prevented;防いだダメージ;
 UI Text;ui.summary.healed;Total healed;総回復量;
 UI Text;ui.summary.wasted;Excess healing;あふれた回復量;
@@ -294,7 +294,7 @@ UI Text;ui.loading.step_world;Generating world;ワールドを生成中;
 UI Text;ui.loading.step_enter;Entering world;ワールドに入場中;
 UI Text;ui.loading.random_map;Random map;ランダムマップ;
 UI Text;ui.tip.01;"Auto Play uses your attack, Survival skill and Ultimate for you. You only need to move.";オートプレイは攻撃、サバイバルスキル、ウルトを自動で使ってくれます。あなたは移動するだけ。;
-UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;どのヒーローにも専門が2つあり、ラン開始時に1つを選びます。;
+UI Text;ui.tip.02;Each hero has 2 specializations: you pick one at the start of every run.;どのヒーローにも戦闘スタイルが2つあり、ラン開始時に1つを選びます。;
 UI Text;ui.tip.03;The gold you collect stays with you after the run. Spend it in Upgrades.;集めたゴールドはラン終了後も残ります。強化に使いましょう。;
 UI Text;ui.tip.04;Upgrades count for every hero.;強化はすべてのヒーローに適用されます。;
 UI Text;ui.tip.05;The Legendary Weapon strengthens each hero's weapon in a different way.;伝説の武器は、ヒーローごとに違う形で武器を強化します。;
@@ -334,7 +334,7 @@ UI Text;ui.stat.armor;Armor;アーマー;
 UI Text;ui.stat.shield;Shield;シールド;
 UI Text;ui.source.base;Base;基本;
 UI Text;ui.source.shop;Shop;ショップ;
-UI Text;ui.source.spec;Specialization;専門;
+UI Text;ui.source.spec;Specialization;スタイル;
 UI Text;ui.source.world;World perks;ワールドパーク;
 UI Text;ui.source.hero;Hero ability;ヒーローの能力;
 UI Text;ui.source.active;{0} (active now);{0}（発動中）;
@@ -587,7 +587,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;炎のサイズ +{0};
 Content;card.mage_primary_cooldown.title;Rekindle;再点火;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;炎のクールダウン -{0};
 Content;card.mage_primary_duration.title;Lasting Flames;尽きぬ炎;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;炎のサイクル +{0}（1サイクルは0.75秒）。レベル10：攻撃中は炎が途切れない;
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;炎を吐く時間 +{0}サイクル（1サイクルは0.75秒）。レベル10：攻撃中は炎が途切れない;
 Content;card.mage_shift_anim_speed.title;Swift Blink;素早いテレポート;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;テレポートの速度 +{0};
 Content;card.mage_shift_cooldown.title;Blink Mastery;テレポートの達人;
@@ -645,7 +645,7 @@ Content;shop.perm_greed.desc;You gain 10% more gold per level (up to +50%).;獲�
 Content;shop.perm_growth.title;Growth;成長;
 Content;shop.perm_growth.desc;You gain 5% more XP per level (up to +25%).;獲得経験値がレベルごとに5%増える（最大+25%）。;
 Content;shop.perm_luck.title;Luck;運;
-Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";レベルごとに、ボス撃破でカードをもう1枚選べる確率+10%（初期値10%）、リロールダイスのドロップ率が25%上昇、各ランで宝箱が1個増える確率+10%、商人が1人増える確率+10%。;
+Content;shop.perm_luck.desc;"Per level: +10% chance for bosses to drop an extra card choice (starts at 10%), Reroll Dice drop 25% more often, +10% chance of 1 extra chest and +10% chance of 1 extra merchant each run.";レベルごとに、ボスが追加のカードを落とす確率+10%（初期値10%）、リロールダイスのドロップ率が25%上昇、各ランで宝箱が1個増える確率+10%、商人が1人増える確率+10%。;
 Content;shop.perm_magnet.title;Magnet;マグネット;
 Content;shop.perm_magnet.desc;"XP, gold and other drops fly to you from 20% farther away per level (up to +60%).";経験値、ゴールドなどのドロップを引き寄せる距離がレベルごとに20%伸びる（最大+60%）。;
 Content;shop.perm_max_health.title;Max HP;最大HP;
@@ -815,7 +815,7 @@ Content;card.druid_feral_ultimate_anim_speed.desc;+{0} Headbutt Animation Speed;
 Content;card.druid_feral_ultimate_cooldown.title;Wild Patience;野生の忍耐;
 Content;card.druid_feral_ultimate_cooldown.desc;-{0} Headbutt Energy Cost;頭突きの消費エネルギー -{0};
 Content;card.druid_feral_size.title;Great Bear;大熊;
-Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws, Headbutt and Ground Crack)";熊のサイズ +{0}（体、爪、頭突き、地割れ）;
+Content;card.druid_feral_size.desc;"+{0} Bear Size (body, claws, Headbutt and Ground Crack)";熊のサイズ +{0}（体、爪、頭突きの攻撃範囲、地割れ）;
 Content;shop.perm_druid_nature.title;Wild Growth;野生の成長;
 Content;shop.perm_druid_nature.desc;Verdant Grace: +1 vine per level (up to +5). Primal Fury: +5% bear size per level (up to +25%).;緑の恵み：レベルごとにツタ+1（最大+5）。原初の激昂：レベルごとに熊のサイズ+5%（最大+25%）。;
 Content;card.druid_feral_ultimate_duration.title;Aftershock;余震;
@@ -840,7 +840,7 @@ Content;card.stat_brute_mass.title;Brute Mass;圧倒的な巨体;
 Content;card.stat_brute_mass.desc;Every 5% max HP above your hero's base HP gives +1% damage (up to +100%);最大HPがヒーローの基本HPを5%上回るごとに、ダメージ+1%（最大+100%）;
 Content;card.barbarian_awakened_weapon.title;Awakened Weapon;目覚めし武器;
 Content;card.barbarian_awakened_weapon.desc;+{0} Awakened Weapon: another sword floats beside you and fights on its own (60% damage);目覚めし武器 +{0}：もう1本の剣がそばに浮かび、自動で戦う（ダメージ60%）;
-Content;card.item_lodestone.title;Lodestone;磁鉄;
+Content;card.item_lodestone.title;Lodestone;天然磁石;
 Content;card.item_lodestone.desc;"Your projectiles and vines pull nearby enemies toward them like a magnet (radius and strength grow each level). Bosses and mini bosses are not pulled
 +{1} max HP";"弾とツタが、近くの敵を磁石のように引き寄せる（範囲と強さはレベルごとに上がる）。ボスと中ボスは引き寄せられない
 最大HP +{1}";
@@ -901,9 +901,9 @@ Content;card.rogue_bomb_cooldown.desc;-{0} Bomb Cooldown;爆弾のクールダ�
 Content;card.rogue_bomb_projectiles.title;Bomb Bag;爆弾袋;
 Content;card.rogue_bomb_projectiles.desc;+{0} Bomb;爆弾 +{0};
 Content;card.rogue_bomb_ult_anim_speed.title;Quick Throw;素早い投擲;
-Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;巨大爆弾を投げる速度 +{0};
+Content;card.rogue_bomb_ult_anim_speed.desc;+{0} Giant Bomb Throw Speed;巨大爆弾を投げる動作の速度 +{0};
 Content;card.rogue_bomb_ult_area.title;Big Boom;ビッグバン;
-Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);巨大爆弾の爆発サイズ +{0}（小さい爆弾も含む）;
+Content;card.rogue_bomb_ult_area.desc;+{0} Giant Bomb Explosion Size (smaller bombs too);巨大爆弾の爆発サイズ +{0}（小型爆弾も含む）;
 Content;card.rogue_bomb_ult_cooldown.title;Short Fuse;短い導火線;
 Content;card.rogue_bomb_ult_cooldown.desc;-{0} Ultimate Energy Cost;ウルトの消費エネルギー -{0};
 Content;card.rogue_pulse_area.title;Extra Boomerang;追加ブーメラン;
@@ -948,7 +948,7 @@ Content;skill.druid_verdant_grace.2.name;Leaves;木の葉嵐;
 Content;skill.druid_verdant_grace.2.desc;A storm of leaves hits the enemies on screen and applies a strong poison.;木の葉の嵐が画面内の敵を襲い、強力な毒を与える。;
 Content;skill.mage_immolation.0.name;Flamethrower;火炎放射;
 Content;skill.mage_immolation.0.desc;Breathes a cone of fire that follows your aim. The fire burns hard: enemies burn for 4 seconds.;狙った方向を追う円すい状の炎を吐く。炎は激しく、敵は4秒間燃焼する。;
-Content;skill.mage_immolation.1.name;Combustion;誘爆;
+Content;skill.mage_immolation.1.name;Combustion;起爆;
 Content;skill.mage_immolation.1.desc;"Teleports toward your aim. On arrival, every burning enemy around you explodes: its burn ends, it takes 150% of the burn damage that was left, and nearby enemies that weren't burning catch fire for 4s.";狙った方向へテレポートする。着いた先で周囲の燃焼中の敵がすべて爆発する。燃焼は終わり、残っていた燃焼ダメージの150%を受ける。近くにいる燃えていない敵には4秒間火がつく。;
 Content;skill.mage_immolation.2.name;Fireball;ファイアボール;
 Content;skill.mage_immolation.2.desc;Throws a fireball that explodes on impact and leaves a trail of fire that burns whoever walks over it.;当たると爆発するファイアボールを投げる。通った跡に、踏んだ敵を燃やす炎が残る。;
@@ -1028,7 +1028,7 @@ Content;card.badlands_cleric_penance_ultimate.desc;"+50% Ultimate damage
 +30% Ultimate duration";"ウルトのダメージ +50%
 ウルトの消費エネルギー -40%
 ウルトの持続時間 +30%";
-Content;card.cleric_cooldown.title;Swift Faith;素早い信仰;
+Content;card.cleric_cooldown.title;Swift Faith;聖なる早業;
 Content;card.cleric_cooldown.desc;-{0} Attack Cooldown;攻撃のクールダウン -{0};
 Content;card.cleric_fire_duration.title;Lasting Embers;消えない残り火;
 Content;card.cleric_fire_duration.desc;+{0}s Burn Duration;燃焼の持続時間 +{0}秒;
@@ -1045,7 +1045,7 @@ Content;card.cleric_projectiles.desc;+{0} Fire Snake / Orb;炎の蛇／オーブ
 Content;card.cleric_range.title;Far Sight;遠き眼差し;
 Content;card.cleric_range.desc;+{0} Attack Range;攻撃の射程 +{0};
 Content;card.cleric_regen.title;Blessed Aura;祝福のオーラ;
-Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;毎秒の回復量 +{0}（最大HP比）;
+Content;card.cleric_regen.desc;+{0} of your max HP regenerated per second;毎秒の自動回復量 +{0}（最大HP比）;
 Content;card.cleric_shift_anim_speed.title;Quick Prayer;早口の祈り;
 Content;card.cleric_shift_anim_speed.desc;+{0} Prayer Speed (heals sooner);祈りの速度 +{0}（早く回復する）;
 Content;card.cleric_shift_cooldown.title;Devout;敬虔;
@@ -1103,7 +1103,7 @@ Content;card.badlands_paladin_judgment_ultimate.desc;"+50% Sky Hammer damage
 -40% Ultimate energy cost
 +30% Sky Hammer size";"スカイハンマーのダメージ +50%
 ウルトの消費エネルギー -40%
-スカイハンマーのサイズ +30%";
+スカイハンマーの着弾範囲 +30%";
 Content;card.paladin_bash_cooldown.title;Shield Drill;盾の訓練;
 Content;card.paladin_bash_cooldown.desc;-{0} Shield Cooldown;盾のクールダウン -{0};
 Content;card.paladin_bash_knockback.title;Heavy Shield;重い盾;
@@ -1119,7 +1119,7 @@ Content;card.paladin_blade_speed.desc;+{0} Orbiting Blades Speed;旋回剣の速
 Content;card.paladin_blades.title;Blade Choir;剣の合唱;
 Content;card.paladin_blades.desc;Double the Orbiting Blades (2 > 4 > 8);旋回剣が2倍に増える（2 > 4 > 8）;
 Content;card.paladin_bubble_size.title;Greater Aegis;大いなるイージス;
-Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;シールドチャージの強さ +{0};
+Content;card.paladin_bubble_size.desc;Shield charges are {0} stronger;シールドチャージ1つのバリア量 +{0};
 Content;card.paladin_cooldown.title;Quick Throw;素早い投擲;
 Content;card.paladin_cooldown.desc;-{0} Hammer Throw Cooldown;ハンマー投擲のクールダウン -{0};
 Content;card.paladin_hammer_area.title;Heavy Impact;重い衝撃;
@@ -1348,7 +1348,7 @@ Content;card.badlands_bloodmage_summoner_shift.desc;"+50% Survival damage
 Your Survival skill summons 2 Elementals";"サバイバルのダメージ +50%
 サバイバルのクールダウン -40%
 サバイバルスキルでエレメンタルを2体召喚する";
-Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Badlandsの血の破裂;
+Content;card.badlands_bloodmage_summoner_ultimate.title;Badlands Blood Burst;Badlandsのブラッドバースト;
 Content;card.badlands_bloodmage_summoner_ultimate.desc;"+50% Ultimate damage
 -40% Ultimate energy cost
 Temporary Elementals explode when they fade, dealing the damage of one of their attacks";"ウルトのダメージ +50%
@@ -1356,7 +1356,7 @@ Temporary Elementals explode when they fade, dealing the damage of one of their 
 一時的なエレメンタルは消える時に爆発し、自身の攻撃1回分のダメージを与える";
 Content;card.bloodmage_bleed_damage.title;Open Wounds;開いた傷口;
 Content;card.bloodmage_bleed_damage.desc;+{0} Bleeding damage;出血のダメージ +{0};
-Content;card.bloodmage_bleed_duration.title;Slow Clotting;遅い凝血;
+Content;card.bloodmage_bleed_duration.title;Slow Clotting;長引く出血;
 Content;card.bloodmage_bleed_duration.desc;+{0}s Bleeding duration;出血の持続時間 +{0}秒;
 Content;card.bloodmage_cooldown.title;Quick Casting;高速詠唱;
 Content;card.bloodmage_cooldown.desc;-{0} Primary Cooldown;通常攻撃のクールダウン -{0};
@@ -1364,7 +1364,7 @@ Content;card.bloodmage_drain_damage.title;Deep Drain;深いドレイン;
 Content;card.bloodmage_drain_damage.desc;+{0} Survival Damage;サバイバルのダメージ +{0};
 Content;card.bloodmage_drain_heal.title;Blood Feast;血の宴;
 Content;card.bloodmage_drain_heal.desc;+{0} Survival healing from bleeding enemies;出血中の敵からのサバイバルの回復量 +{0};
-Content;card.bloodmage_health_cost.title;Cheap Blood;安い血;
+Content;card.bloodmage_health_cost.title;Cheap Blood;軽き代償;
 Content;card.bloodmage_health_cost.desc;-{0} HP cost per attack;攻撃のHP消費 -{0};
 Content;card.bloodmage_pet_attack_speed.title;Elemental Fury;エレメンタルの激昂;
 Content;card.bloodmage_pet_attack_speed.desc;+{0} Elemental Attack Speed;エレメンタルの攻撃速度 +{0};
@@ -1384,7 +1384,7 @@ Content;card.bloodmage_summon_count.title;Blood Horde;血の軍勢;
 Content;card.bloodmage_summon_count.desc;+{0} Elemental summoned by the Ultimate;ウルトで召喚するエレメンタル +{0};
 Content;card.bloodmage_summon_damage.title;Fierce Spawn;獰猛な眷属;
 Content;card.bloodmage_summon_damage.desc;+{0} temporary Elemental damage;一時的なエレメンタルのダメージ +{0};
-Content;card.bloodmage_summon_duration.title;Lasting Blood;長持ちする血;
+Content;card.bloodmage_summon_duration.title;Lasting Blood;消えぬ血;
 Content;card.bloodmage_summon_duration.desc;+{0}s temporary Elemental duration;一時的なエレメンタルの持続時間 +{0}秒;
 Content;card.bloodmage_summoner_heal.title;Lifeblood;命の血;
 Content;card.bloodmage_summoner_heal.desc;+{0} Survival healing;サバイバルの回復量 +{0};
@@ -1400,7 +1400,7 @@ Content;shop.perm_bloodmage_projectiles.title;Blood;血;
 Content;shop.perm_bloodmage_projectiles.desc;Your attack fires 1 more blood bolt per level.;攻撃で放つブラッドボルトがレベルごとに1発増える。;
 Content;card.bloodmage_ult_rings.title;More Spikes;増える棘;
 Content;card.bloodmage_ult_rings.desc;"+{0} Blood Ring, on another group of enemies";血の輪 +{0}（別の敵の集団に発動）;
-Content;card.barbarian_crack_slow.title;Heavy Crack;重い地割れ;
+Content;card.barbarian_crack_slow.title;Heavy Crack;重圧の地割れ;
 Content;card.barbarian_crack_slow.desc;+{0} Crack Slow;地割れのスロウ +{0};
 Content;card.barbarian_sharp_blades.title;Sharp Blades;鋭い剣;
 Content;card.barbarian_sharp_blades.desc;+{0} Floating Sword Damage;浮遊剣のダメージ +{0};
@@ -1415,7 +1415,7 @@ Content;card.ranger_marked_prey.desc;+{0} Bear and Wolf Damage on Marked Prey;�
 Content;card.ranger_primary_damage.title;Sharp Arrows;鋭い矢;
 Content;card.ranger_primary_damage.desc;+{0} Primary Damage;通常攻撃のダメージ +{0};
 Content;card.ranger_voracious_bloodletting.title;Voracious Bloodletting;貪欲な放血;
-Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);血の玉の回復量 +{0}（最大HP比、初期値1%）;
+Content;card.ranger_voracious_bloodletting.desc;+{0} of max HP healed per orb (starts at 1%);血の玉1個の回復量 +{0}（最大HP比、初期値1%）;
 Content;card.mage_bigger_flock.title;Bigger Flock;さらなる群れ;
 Content;card.mage_bigger_flock.desc;+{0} Flock Phoenixes;ウルトで呼ぶフェニックス +{0};
 Content;card.mage_living_embers.title;Living Embers;生きた残り火;
@@ -1424,8 +1424,8 @@ Content;card.mage_phoenix_nest.title;Phoenix Nest;フェニックスの巣;
 Content;card.mage_phoenix_nest.desc;+{0} permanent Phoenixes;永続フェニックス +{0};
 Content;card.mage_primary_damage.title;Searing Flames;灼熱の炎;
 Content;card.mage_primary_damage.desc;+{0} Primary Damage;通常攻撃のダメージ +{0};
-Content;card.mage_voracious_combustion.title;Voracious Combustion;貪欲な誘爆;
-Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);誘爆のダメージ +{0}（初期値150%）;
+Content;card.mage_voracious_combustion.title;Voracious Combustion;業火の起爆;
+Content;card.mage_voracious_combustion.desc;+{0} to Combustion damage (starts at 150%);起爆のダメージ +{0}（初期値150%）;
 Content;card.druid_feral_primary_damage.title;Sharp Claws;鋭い爪;
 Content;card.druid_feral_primary_damage.desc;+{0} Claw Damage;爪のダメージ +{0};
 Content;card.druid_feral_thick_hide.title;Thick Hide;分厚い毛皮;
@@ -1439,9 +1439,9 @@ Content;card.rogue_blade_shuriken_count.desc;+{0} Shurikens;手裏剣 +{0};
 Content;card.rogue_blade_shuriken_targets.title;Ricochet Blade;跳ね返る刃;
 Content;card.rogue_blade_shuriken_targets.desc;+{0} Enemies per Shuriken;手裏剣1枚が当たる敵 +{0};
 Content;card.rogue_bomb_giant_shards.title;More Shards;さらなる破片;
-Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;巨大爆弾から出る小さい爆弾 +{0};
+Content;card.rogue_bomb_giant_shards.desc;+{0} Smaller Bombs from the Giant Bomb;巨大爆弾から出る小型爆弾 +{0};
 Content;card.rogue_bomb_roll_pairs.title;Explosive Trail;爆発の軌跡;
-Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);ローリングの左右に落とす爆弾 +{0}（初期値3）;
+Content;card.rogue_bomb_roll_pairs.desc;+{0} Bomb on each side of the Roll (starts at 3);ローリングで左右それぞれに落とす爆弾 +{0}（初期値3）;
 Content;card.cleric_fire_jumps.title;Spreading Fire;燃え移る炎;
 Content;card.cleric_fire_jumps.desc;+{0} Fire Snake Jump (starts at 3);炎の蛇が飛び移る回数 +{0}（初期値3）;
 Content;card.cleric_mark_heal.title;Merciful Judgment;慈悲深き裁き;
@@ -1451,7 +1451,7 @@ Content;card.cleric_orb_damage.desc;+{0} Orb Contact Damage;オーブの接触�
 Content;card.cleric_sanctuary_heal.title;Blessed Ground;祝福された大地;
 Content;card.cleric_sanctuary_heal.desc;Sanctuary heals +{0} of your max HP;聖域の回復量 +{0}（最大HP比）;
 Content;card.paladin_sky_hammer_area.title;Wider Impact;さらに広い衝撃;
-Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;スカイハンマーのサイズ +{0};
+Content;card.paladin_sky_hammer_area.desc;+{0} Sky Hammer Size;スカイハンマーの着弾範囲 +{0};
 Content;card.paladin_sky_hammer_damage.title;Heavier Hammer;さらに重いハンマー;
 Content;card.paladin_sky_hammer_damage.desc;+{0} Sky Hammer Damage;スカイハンマーのダメージ +{0};
 Content;card.paladin_avenger_ricochet.title;Ricochet Shield;跳ね返る盾;
