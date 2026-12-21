@@ -45,7 +45,6 @@ public class DisplaySettingsUI : MonoBehaviour
     {
         LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
         RefreshLabelsWhenLocaleReady();
-        Refresh();
     }
 
     private void OnDisable() => LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
@@ -65,6 +64,7 @@ public class DisplaySettingsUI : MonoBehaviour
         Translate(screenMode, DisplayRules.ScreenModeLabels);
         Translate(vsync, DisplayRules.VSyncLabels);
         Translate(fps, DisplayRules.FpsLabels);
+        Refresh(); // valores dos sliders: ponto ou vírgula
     }
 
     private static void Translate(TMP_Dropdown d, LocString[] labels)

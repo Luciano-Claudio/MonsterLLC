@@ -137,7 +137,7 @@ public static class MapCatalog
     }
 
     private static string Pct(float fraction) =>
-        (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+        NumberText.Format(fraction * 100f, "0.#") + "%";
 
     // "The_Void_Card (1)" -> "TheVoid".
     public static string KeyFromCardName(string cardName)

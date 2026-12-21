@@ -32,7 +32,7 @@ public static class LargeNumberFormatter
     // Cura no texto flutuante: aceita meio ponto ("+0.5", "+2.5") — cura das cartas/Meat pela metade nos mapas
     // Dreadwood em diante (2026-12-05). Sem casa decimal quando é inteiro.
     public static string FormatHeal(double value) =>
-        value < 1000 ? value.ToString("0.#", CultureInfo.InvariantCulture) : Format(value);
+        value < 1000 ? NumberText.Format(value, "0.#") : Format(value);
 
     // Dano que o herói levou (feedback alpha 0.3): "-" na frente, pra não confundir com o dano que ele causa.
     public static string FormatHeroDamage(float amount) => "-" + Format(amount);
@@ -53,6 +53,6 @@ public static class LargeNumberFormatter
             suffixIndex++;
         }
 
-        return reduced.ToString("0.#", CultureInfo.InvariantCulture) + Suffixes[suffixIndex];
+        return NumberText.Format(reduced, "0.#") + Suffixes[suffixIndex];
     }
 }

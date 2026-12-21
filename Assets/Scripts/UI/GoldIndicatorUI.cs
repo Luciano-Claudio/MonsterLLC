@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class GoldIndicatorUI : MonoBehaviour
 {
@@ -14,9 +16,19 @@ public class GoldIndicatorUI : MonoBehaviour
     {
         // Gold permanente (2026-11-26) — o mesmo indicador no jogo e no menu.
         GameEvents.OnPermanentGoldChanged += UpdateLabel;
+        LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
         UpdateLabel(PermanentGold.Amount);
+        // Ao abrir o jogo o idioma ainda está carregando: refaz o "7.6k"/"7,6k" quando ele chega.
+        var init = LocalizationSettings.InitializationOperation;
+        if (!init.IsDone) init.Completed += _ => { if (this != null && isActiveAndEnabled) UpdateLabel(PermanentGold.Amount); };
     }
 
-    private void OnDisable() => GameEvents.OnPermanentGoldChanged -= UpdateLabel;
+    private void OnDisable()
+    {
+        GameEvents.OnPermanentGoldChanged -= UpdateLabel;
+        LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+    }
+
+    private void HandleLocaleChanged(Locale _) => UpdateLabel(PermanentGold.Amount);
     private void UpdateLabel(long gold) => label.text = LargeNumberFormatter.Format(gold);
 }

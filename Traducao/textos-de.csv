@@ -418,7 +418,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} max. HP";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Frostamulett;
 Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"Jeder Schaden, den du machst, friert den Gegner mit {0} Chance 1 s lang ein (Bosse: 0.5 s)
++{1} max HP";"Jeder Schaden, den du machst, friert den Gegner mit {0} Chance 1 s lang ein (Bosse: 0,5 s)
 +{1} max. HP";
 Content;card.item_gilded_hand.title;Gilded Hand;Goldene Hand;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -497,7 +497,7 @@ Content;card.item_withering_eye.desc;"Direct attacks deal +{0} damage to enemies
 +{1} max HP";"Direkte Angriffe machen +{0} Schaden an Gegnern mit Blutung, Verbrennung oder Gift
 +{1} max. HP";
 Content;card.stat_adrenaline_rush.title;Adrenaline Rush;Adrenalinschub;
-Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";"Wenn du nach einem Treffer unter 25% HP hast, löst du eine Schockwelle aus, die Gegner in der Nähe wegstößt und 1.5 s lang betäubt, und erhältst 4 s lang +40% Lauftempo (20 s Cooldown)";
+Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";"Wenn du nach einem Treffer unter 25% HP hast, löst du eine Schockwelle aus, die Gegner in der Nähe wegstößt und 1,5 s lang betäubt, und erhältst 4 s lang +40% Lauftempo (20 s Cooldown)";
 Content;card.stat_affliction_harvest.title;Affliction Harvest;Ernte des Leidens;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"Alle 20 Ticks von Blutung, Verbrennung oder Gift, die du verursachst, geben +2% Ulti-Energie";
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Blutrausch;
@@ -527,13 +527,13 @@ Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;Alle
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;Flüstern des Händlers;
 Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";"Der Händler taucht in diesem Run 1-mal zusätzlich auf, und dein erster Reroll bei jedem Händler ist gratis";
 Content;card.stat_moving_fortress.title;Moving Fortress;Wandelnde Festung;
-Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"Wenn du 1.5 s ohne Pause läufst: +15% Schadensreduktion, solange du weiterläufst";
+Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"Wenn du 1,5 s ohne Pause läufst: +15% Schadensreduktion, solange du weiterläufst";
 Content;card.stat_overkill.title;Overkill;Overkill;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";"Wenn ein direkter Treffer einen Gegner tötet, treffen 50% des überschüssigen Schadens den nächsten Gegner";
 Content;card.stat_predators_focus.title;Predator's Focus;Fokus des Jägers;
 Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;"Jeder weitere Treffer des Primärangriffs in Folge am selben Gegner macht +5% Schaden (bis zu +50%). Triffst du einen anderen Gegner, beginnt der Bonus von vorn";
 Content;card.stat_relentless_casting.title;Relentless Casting;Unermüdliches Zaubern;
-Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Jeder Treffer des Primärangriffs zieht 0.25 s vom restlichen Cooldown deines Überlebensskills ab (bis zu 1.5 s pro Sekunde);
+Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);"Jeder Treffer des Primärangriffs zieht 0,25 s vom restlichen Cooldown deines Überlebensskills ab (bis zu 1,5 s pro Sekunde)";
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Unaufhaltsamer Schwung;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";"Wenn du 2 s ohne Pause läufst, macht dein nächster Primärangriff +50% Schaden mit +30% Fläche. Zum Aufladen kurz stehen bleiben und wieder loslaufen";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Schicksal des Querschlägers;
@@ -543,7 +543,7 @@ Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage 
 Content;card.stat_shield_battery.title;Shield Battery;Schildbatterie;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Wenn deine Schildblase platzt, erhältst du 20% Ulti-Energie";
 Content;card.stat_spirit_link.title;Spirit Link;Seelenband;
-Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Dein Überlebensskill gibt 10% Ulti-Energie und lässt Blitze auf bis zu 8 Gegner in der Nähe einschlagen (Bosse zuerst). Sie machen keinen Schaden, betäuben aber 0.3 s lang";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Dein Überlebensskill gibt 10% Ulti-Energie und lässt Blitze auf bis zu 8 Gegner in der Nähe einschlagen (Bosse zuerst). Sie machen keinen Schaden, betäuben aber 0,3 s lang";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Vermächtnis des Überlebenden;
 Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;Jeder in diesem Run getötete Boss oder Miniboss gibt +5% Ulti-Energiegewinn (bis zu +50%). Ein getöteter Boss gibt außerdem sofort 25% Ulti-Energie;
 Content;card.stat_titans_tribute.title;Titan's Tribute;Tribut des Titanen;
@@ -591,7 +591,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} Flammengröße;
 Content;card.mage_primary_cooldown.title;Rekindle;Neu entfacht;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} Flammen-Cooldown;
 Content;card.mage_primary_duration.title;Lasting Flames;Anhaltende Flammen;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} Flammenzyklus (je 0.75 s Feuer). Level 10: endlos, solange du angreifst";
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} Flammenzyklus (je 0,75 s Feuer). Level 10: endlos, solange du angreifst";
 Content;card.mage_shift_anim_speed.title;Swift Blink;Schneller Teleport;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} Teleport-Tempo;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Meister des Teleports;
@@ -659,7 +659,7 @@ Content;shop.perm_move_speed.desc;Increases your movement speed by 5% per level 
 Content;shop.perm_multishot.title;Multishot;Mehrfachschuss;
 Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per level (up to +5).;Dein Primärangriff verschießt 1 Pfeil mehr pro Level (bis zu +5).;
 Content;shop.perm_regeneration.title;Regeneration;Regeneration;
-Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);Du regenerierst 0.5% / 0.8% / 1.2% deiner max. HP pro Sekunde (je nach Level);
+Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);"Du regenerierst 0,5% / 0,8% / 1,2% deiner max. HP pro Sekunde (je nach Level)";
 Content;shop.perm_reroll.title;Reroll;Reroll;
 Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;Du startest jeden Run mit +1 Karten-Reroll pro Level (bis zu 6 insgesamt).;
 Content;shop.perm_revival.title;Revival;Wiederbelebung;
@@ -725,7 +725,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"+50% Flammenschaden
 -40% Flammen-Cooldown
 +30% Flammengröße
-+1 Flammenzyklus (0.75 s Feuer)";
++1 Flammenzyklus (0,75 s Feuer)";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Badlands-Teleport;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"-40% Teleport-Cooldown
@@ -999,9 +999,9 @@ Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps betwee
 Content;skill.cleric_penance.0.name;Fire Whip;Feuerpeitsche;
 Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Eine Feuerschlange schießt aus deinem Stab und peitscht bis zu 4 Gegner. Sie brennen 3 s lang und tragen ein Mal, das bleibt, bis es explodiert. Der erste bekommt vollen Schaden, die anderen die Hälfte.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Gebet des Urteils;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Betet und lässt alle Male auf dem Bildschirm explodieren: Der Gegner ist gelähmt und erleidet 1 s lang Schaden. Jede Explosion heilt 0.5% deiner max. HP (bis zu 10% pro Einsatz).;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;"Betet und lässt alle Male auf dem Bildschirm explodieren: Der Gegner ist gelähmt und erleidet 1 s lang Schaden. Jede Explosion heilt 0,5% deiner max. HP (bis zu 10% pro Einsatz).";
 Content;skill.cleric_penance.2.name;Judgment;Urteil;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Ein Klon markiert alle Gegner auf dem Bildschirm und lässt die Male explodieren: Sie sind gelähmt und erleiden 4 s lang Schaden. Jede Explosion heilt 0.5% deiner max. HP (bis zu 10% pro Einsatz).;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;"Ein Klon markiert alle Gegner auf dem Bildschirm und lässt die Male explodieren: Sie sind gelähmt und erleiden 4 s lang Schaden. Jede Explosion heilt 0,5% deiner max. HP (bis zu 10% pro Einsatz).";
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Badlands-Segen;
 Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
@@ -1259,7 +1259,7 @@ Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} Schatten pro 
 Content;card.assassin_shadow_duration.title;Lingering Shade;Bleibender Schatten;
 Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;"+{0} s Dauer der Schatten, die deine Klingen hinterlassen";
 Content;card.assassin_shadow_slow.title;Cold Shade;Kalter Schatten;
-Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Die Schatten deiner Klingen frieren Gegner, die sie berühren, 0.5 s lang ein";
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Die Schatten deiner Klingen frieren Gegner, die sie berühren, 0,5 s lang ein";
 Content;card.assassin_shift_cooldown.title;Quick Step;Schneller Schritt;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} Überlebensskill-Cooldown;
 Content;card.assassin_teleport_range.title;Far Step;Weiter Schritt;

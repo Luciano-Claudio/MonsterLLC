@@ -143,7 +143,7 @@ public class ResumePainelUI : MonoBehaviour
         if (!survived) return;
 
         var bonusValueLabel = bonusRow.Find("Bonus_Value")?.GetComponent<TMP_Text>();
-        if (bonusValueLabel != null) bonusValueLabel.text = $"{DayResolver.SurvivalGoldBonusMultiplier:0.##}x";
+        if (bonusValueLabel != null) bonusValueLabel.text = NumberText.Format(DayResolver.SurvivalGoldBonusMultiplier, "0.##") + "x";
     }
 
     // Voltou a ser 1 TMP_Text único (Day_X) — texto inteiro "Day x - Survived/Died" e cor

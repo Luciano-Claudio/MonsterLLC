@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 
 // Cores dos popups de hover do Main_Menu (heróis e mapas), 2026-12-07 — pedido do usuário: "a cor única preta
@@ -22,7 +21,7 @@ public static class PopupRichText
 
     public static string HeroStats(int baseHp, float baseDamage, System.Func<LocString, string> tr = null) =>
         $"<color={HpColor}>{UiStrings.HeroBaseHp.In(tr)}</color> <b>{baseHp}</b>   <color={MutedColor}>|</color>   " +
-        $"<color={AttackColor}>{UiStrings.HeroBaseAttack.In(tr)}</color> <b>{baseDamage.ToString("0.##", CultureInfo.InvariantCulture)}</b>";
+        $"<color={AttackColor}>{UiStrings.HeroBaseAttack.In(tr)}</color> <b>{NumberText.Format(baseDamage, "0.##")}</b>";
 
     // "Passive:" e "Ultimate:" (já no idioma da história) em roxo e negrito.
     public static string HighlightKeywords(string text, System.Func<LocString, string> tr = null)

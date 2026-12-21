@@ -28,10 +28,14 @@ public static class Loc
         return LocText.OrFallback(translated, english);
     }
 
-    // Idioma atual usa vírgula decimal (pt-BR)? Tooltips das skills: "1,2 s" x "1.2 s".
+    // Idioma atual usa vírgula decimal? "1,2 s" x "1.2 s".
     public static bool UsesDecimalComma =>
         LocalizationSettings.HasSettings && LocalizationSettings.SelectedLocale != null
-        && LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("pt");
+        && NumberText.LocaleUsesComma(LocalizationSettings.SelectedLocale.Identifier.Code);
+
+    // Todo número montado no Core (dano, vida, ouro, cartas...) segue o idioma atual.
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void WireNumbers() => NumberText.UsesComma = () => UnityEngine.Application.isPlaying && UsesDecimalComma;
 
     public static string Ui(string key, string english) => Get(UiTable, key, english);
     public static string Ui(LocString s) => Get(UiTable, s.Key, s.English);

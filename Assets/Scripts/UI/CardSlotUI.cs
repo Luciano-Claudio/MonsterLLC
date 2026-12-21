@@ -45,7 +45,7 @@ public class CardSlotUI : MonoBehaviour
         if (icon != null) { icon.sprite = definition.icon; icon.enabled = definition.icon != null; }
         if (nameText != null) nameText.text = Loc.CardTitle(definition);
         // {0} = ganho do próximo nível; {1} = vida do item por nível (etapa 3).
-        if (description != null) description.text = string.Format(Loc.CardDescription(definition) ?? "", ValueText(definition, currentLevel), $"{definition.healthPerLevel * 100f:0.#}%");
+        if (description != null) description.text = string.Format(Loc.CardDescription(definition) ?? "", ValueText(definition, currentLevel), NumberText.Format(definition.healthPerLevel * 100f, "0.#") + "%");
         if (level != null)
         {
             level.text = BuildView.OfferLevelText(currentLevel, definition.maxLevel, Loc.Ui);

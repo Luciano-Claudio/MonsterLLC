@@ -128,7 +128,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 917278723
     m_Localized: "Tous les d\xE9g\xE2ts que tu infliges ont {0} de chances de geler
-      l'ennemi pendant 1 s (boss\_: 0.5 s)\n+{1} de PV max"
+      l'ennemi pendant 1 s (boss\_: 0,5 s)\n+{1} de PV max"
     m_Metadata:
       m_Items: []
   - m_Id: 917278724
@@ -313,7 +313,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 946638848
     m_Localized: "Quand un coup te laisse sous 25% de PV, tu lib\xE8res une onde
-      de choc qui repousse et \xE9tourdit les ennemis proches pendant 1.5 s, et tu
+      de choc qui repousse et \xE9tourdit les ennemis proches pendant 1,5 s, et tu
       gagnes +40% de vitesse de d\xE9placement pendant 4 s (20 s de cooldown)"
     m_Metadata:
       m_Items: []
@@ -451,7 +451,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 963416067
-    m_Localized: "Apr\xE8s 1.5 s de d\xE9placement sans t'arr\xEAter\_: +15% de r\xE9duction
+    m_Localized: "Apr\xE8s 1,5 s de d\xE9placement sans t'arr\xEAter\_: +15% de r\xE9duction
       des d\xE9g\xE2ts tant que tu continues \xE0 bouger"
     m_Metadata:
       m_Items: []
@@ -479,8 +479,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 967610371
-    m_Localized: "Chaque coup de l'attaque principale retire 0.25 s au cooldown restant
-      de ta comp\xE9tence de survie (jusqu'\xE0 1.5 s par seconde)"
+    m_Localized: "Chaque coup de l'attaque principale retire 0,25 s au cooldown restant
+      de ta comp\xE9tence de survie (jusqu'\xE0 1,5 s par seconde)"
     m_Metadata:
       m_Items: []
   - m_Id: 967610372
@@ -526,7 +526,7 @@ MonoBehaviour:
   - m_Id: 971804677
     m_Localized: "Utiliser la comp\xE9tence de survie donne 10% d'\xE9nergie d'Ulti
       et fait tomber la foudre sur 8 ennemis proches maximum (les boss d'abord).
-      Elle n'inflige pas de d\xE9g\xE2ts, mais \xE9tourdit pendant 0.3 s"
+      Elle n'inflige pas de d\xE9g\xE2ts, mais \xE9tourdit pendant 0,3 s"
     m_Metadata:
       m_Items: []
   - m_Id: 971804678
@@ -726,7 +726,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 996970505
-    m_Localized: "+{0} cycle de flamme (0.75 s de feu chacun). Niveau 10\_: sans
+    m_Localized: "+{0} cycle de flamme (0,75 s de feu chacun). Niveau 10\_: sans
       fin tant que tu attaques"
     m_Metadata:
       m_Items: []
@@ -1030,7 +1030,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1177325569
-    m_Localized: "Tu r\xE9g\xE9n\xE8res 0.5% / 0.8% / 1.2% de tes PV max par seconde
+    m_Localized: "Tu r\xE9g\xE9n\xE8res 0,5% / 0,8% / 1,2% de tes PV max par seconde
       (selon le niveau)"
     m_Metadata:
       m_Items: []
@@ -1220,7 +1220,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 445468604403718
     m_Localized: "+50% de d\xE9g\xE2ts de la flamme\n-40% de cooldown de la flamme\n+30%
-      de taille de la flamme\n+1 cycle de flamme (0.75 s de feu)"
+      de taille de la flamme\n+1 cycle de flamme (0,75 s de feu)"
     m_Metadata:
       m_Items: []
   - m_Id: 445468604403719
@@ -2111,7 +2111,7 @@ MonoBehaviour:
   - m_Id: 1528504355950604
     m_Localized: "Prie et fait exploser toutes les marques \xE0 l'\xE9cran\_: l'ennemi
       est paralys\xE9 et subit des d\xE9g\xE2ts pendant 1 s. Chaque explosion te
-      rend 0.5% de tes PV max (jusqu'\xE0 10% par utilisation)."
+      rend 0,5% de tes PV max (jusqu'\xE0 10% par utilisation)."
     m_Metadata:
       m_Items: []
   - m_Id: 1528504355950605
@@ -2121,7 +2121,7 @@ MonoBehaviour:
   - m_Id: 1528504355950606
     m_Localized: "Un clone marque tous les ennemis \xE0 l'\xE9cran et fait exploser
       les marques\_: ils sont paralys\xE9s et subissent des d\xE9g\xE2ts pendant
-      4 s. Chaque explosion te rend 0.5% de tes PV max (jusqu'\xE0 10% par utilisation)."
+      4 s. Chaque explosion te rend 0,5% de tes PV max (jusqu'\xE0 10% par utilisation)."
     m_Metadata:
       m_Items: []
   - m_Id: 1531164031225856
@@ -2992,7 +2992,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1913054189883393
-    m_Localized: "Les ombres laiss\xE9es par tes lames g\xE8lent pendant 0.5 s les
+    m_Localized: "Les ombres laiss\xE9es par tes lames g\xE8lent pendant 0,5 s les
       ennemis qui les touchent"
     m_Metadata:
       m_Items: []

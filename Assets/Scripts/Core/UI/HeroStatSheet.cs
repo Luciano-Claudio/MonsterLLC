@@ -45,7 +45,7 @@ public static class HeroStatSheet
     public static float RegenPercent(int shopLevel, int cardLevel, float mapHeal, float perkPercent, float heroRegen) =>
         HealRules.ShopRegenPercent(shopLevel) + HealRules.RegenPercent(cardLevel) * mapHeal + perkPercent / 100f + heroRegen;
 
-    public static string Number(float percent) => percent.ToString("0.#", CultureInfo.InvariantCulture);
+    public static string Number(float percent) => NumberText.Format(percent, "0.#");
     public static string Pct(float fraction) => Number(fraction * 100f) + "%";
     public static string PerSecond(float fraction) => fraction <= 0f ? "0%" : Pct(fraction) + "/s";
 

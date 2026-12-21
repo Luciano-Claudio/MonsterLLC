@@ -418,7 +418,7 @@ Content;card.item_executioners_mark.desc;"Direct attacks deal +{0} damage to ene
 +{1} к макс. HP";
 Content;card.item_frostbite_charm.title;Frostbite Charm;Амулет мороза;
 Content;card.item_frostbite_charm.desc;"Any damage you deal has {0} chance to freeze the enemy for 1s (bosses: 0.5s)
-+{1} max HP";"Любой твой урон с шансом {0} замораживает врага на 1 с (боссов на 0.5 с)
++{1} max HP";"Любой твой урон с шансом {0} замораживает врага на 1 с (боссов на 0,5 с)
 +{1} к макс. HP";
 Content;card.item_gilded_hand.title;Gilded Hand;Золотая рука;
 Content;card.item_gilded_hand.desc;"+{0} gold pickup range and gold gained
@@ -497,7 +497,7 @@ Content;card.item_withering_eye.desc;"Direct attacks deal +{0} damage to enemies
 +{1} max HP";"Прямые атаки наносят +{0} урона врагам с кровотечением, горением или ядом
 +{1} к макс. HP";
 Content;card.stat_adrenaline_rush.title;Adrenaline Rush;Прилив адреналина;
-Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";"Когда после удара у тебя остаётся меньше 25% HP, ударная волна отбрасывает и оглушает врагов рядом на 1.5 с, а ты получаешь +40% к скорости бега на 4 с (перезарядка 20 с)";
+Content;card.stat_adrenaline_rush.desc;"When a hit leaves you below 25% HP, release a shockwave that pushes and stuns nearby enemies for 1.5s, and gain +40% movement speed for 4s (20s cooldown)";"Когда после удара у тебя остаётся меньше 25% HP, ударная волна отбрасывает и оглушает врагов рядом на 1,5 с, а ты получаешь +40% к скорости бега на 4 с (перезарядка 20 с)";
 Content;card.stat_affliction_harvest.title;Affliction Harvest;Жатва скверны;
 Content;card.stat_affliction_harvest.desc;"Every 20 damage-over-time ticks (Bleed, Burn, Poison) you deal give +2% Ultimate energy";"За каждые 20 тиков кровотечения, горения или яда, которые ты наносишь врагам, получаешь +2% энергии ульты";
 Content;card.stat_blood_frenzy.title;Blood Frenzy;Кровавое безумие;
@@ -527,13 +527,13 @@ Content;card.stat_greedbound_soul.desc;Every 25 kills: bonus permanent gold;Ка
 Content;card.stat_merchants_whisper.title;Merchant's Whisper;Шёпот торговца;
 Content;card.stat_merchants_whisper.desc;"The merchant shows up 1 more time this run, and your first reroll at each merchant is free";+1 визит торговца в этом забеге. Первый реролл у каждого торговца бесплатный;
 Content;card.stat_moving_fortress.title;Moving Fortress;Ходячая крепость;
-Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"После 1.5 с бега без остановки: +15% к снижению урона, пока продолжаешь двигаться";
+Content;card.stat_moving_fortress.desc;After moving nonstop for 1.5s: +15% damage reduction while you keep moving;"После 1,5 с бега без остановки: +15% к снижению урона, пока продолжаешь двигаться";
 Content;card.stat_overkill.title;Overkill;Оверкилл;
 Content;card.stat_overkill.desc;"When a direct hit kills an enemy, 50% of the leftover damage hits the nearest enemy";"Когда прямое попадание убивает врага, 50% лишнего урона достаётся ближайшему врагу";
 Content;card.stat_predators_focus.title;Predator's Focus;Внимание хищника;
 Content;card.stat_predators_focus.desc;Each consecutive primary attack hit on the same enemy deals +5% more damage to it (up to +50%). Hitting another enemy resets it;Каждое следующее попадание основной атаки подряд по одному врагу наносит ему на 5% больше урона (до +50%). Попадание по другому врагу сбрасывает бонус;
 Content;card.stat_relentless_casting.title;Relentless Casting;Неутомимые чары;
-Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);Каждое попадание основной атаки убирает 0.25 с из оставшейся перезарядки навыка выживания (до 1.5 с в секунду);
+Content;card.stat_relentless_casting.desc;Each primary attack hit takes 0.25s off your Survival skill's remaining cooldown (up to 1.5s per second);"Каждое попадание основной атаки убирает 0,25 с из оставшейся перезарядки навыка выживания (до 1,5 с в секунду)";
 Content;card.stat_relentless_momentum.title;Relentless Momentum;Неудержимый разгон;
 Content;card.stat_relentless_momentum.desc;"After moving nonstop for 2s, your next primary attack deals +50% damage with +30% area. To recharge it, stop and start moving again";"После 2 с бега без остановки следующая основная атака получает +50% к урону и +30% к области. Чтобы зарядить снова, остановись и беги дальше";
 Content;card.stat_ricochet_fate.title;Ricochet Fate;Роковой рикошет;
@@ -543,7 +543,7 @@ Content;card.stat_scars_of_battle.desc;"Each time an enemy hits you: +3% damage 
 Content;card.stat_shield_battery.title;Shield Battery;Батарея щита;
 Content;card.stat_shield_battery.desc;"When your bubble breaks, gain 20% Ultimate energy";"Когда твой пузырь лопается, ты получаешь 20% энергии ульты";
 Content;card.stat_spirit_link.title;Spirit Link;Связь духов;
-Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Навык выживания даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов). Урона они не наносят, но оглушают на 0.3 с";
+Content;card.stat_spirit_link.desc;"Using your Survival skill gives 10% Ultimate energy and calls lightning down on up to 8 nearby enemies (bosses first). It deals no damage, but stuns for 0.3s";"Навык выживания даёт 10% энергии ульты и бьёт молниями до 8 врагов рядом (сначала боссов). Урона они не наносят, но оглушают на 0,3 с";
 Content;card.stat_survivors_legacy.title;Survivor's Legacy;Наследие выжившего;
 Content;card.stat_survivors_legacy.desc;Each boss or mini boss killed this run gives +5% Ultimate energy gain (up to +50%). Killing a boss also gives 25% Ultimate energy instantly;"Каждый босс или мини-босс, убитый за этот забег, даёт +5% к набору энергии ульты (до +50%). Убийство босса ещё и сразу даёт 25% энергии ульты";
 Content;card.stat_titans_tribute.title;Titan's Tribute;Дань титана;
@@ -591,7 +591,7 @@ Content;card.mage_primary_area.desc;+{0} Flame Size;+{0} к размеру пл�
 Content;card.mage_primary_cooldown.title;Rekindle;Новая искра;
 Content;card.mage_primary_cooldown.desc;-{0} Flame Cooldown;-{0} к перезарядке пламени;
 Content;card.mage_primary_duration.title;Lasting Flames;Негаснущее пламя;
-Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} к числу циклов пламени (по 0.75 с огня). Уровень 10: горит без конца, пока атакуешь";
+Content;card.mage_primary_duration.desc;+{0} flame cycle (0.75s of fire each). Level 10: endless while attacking;"+{0} к числу циклов пламени (по 0,75 с огня). Уровень 10: горит без конца, пока атакуешь";
 Content;card.mage_shift_anim_speed.title;Swift Blink;Быстрый телепорт;
 Content;card.mage_shift_anim_speed.desc;+{0} Teleport Speed;+{0} к скорости телепорта;
 Content;card.mage_shift_cooldown.title;Blink Mastery;Мастер телепорта;
@@ -659,7 +659,7 @@ Content;shop.perm_move_speed.desc;Increases your movement speed by 5% per level 
 Content;shop.perm_multishot.title;Multishot;Мультивыстрел;
 Content;shop.perm_multishot.desc;Your primary attack shoots 1 more arrow per level (up to +5).;Основная атака выпускает на 1 стрелу больше за уровень (до +5).;
 Content;shop.perm_regeneration.title;Regeneration;Регенерация;
-Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);Ты восстанавливаешь 0.5% / 0.8% / 1.2% макс. HP в секунду (по уровням);
+Content;shop.perm_regeneration.desc;Regenerate 0.5% / 0.8% / 1.2% of your max HP per second (by level);"Ты восстанавливаешь 0,5% / 0,8% / 1,2% макс. HP в секунду (по уровням)";
 Content;shop.perm_reroll.title;Reroll;Реролл;
 Content;shop.perm_reroll.desc;Start each run with +1 card reroll per level (up to 6 in total).;В начале каждого забега у тебя +1 реролл карт за уровень (всего до 6).;
 Content;shop.perm_revival.title;Revival;Воскрешение;
@@ -725,7 +725,7 @@ Content;card.badlands_mage_primary.desc;"+50% Flame damage
 +1 flame cycle (0.75s of fire)";"+50% к урону пламени
 -40% к перезарядке пламени
 +30% к размеру пламени
-+1 цикл пламени (0.75 с огня)";
++1 цикл пламени (0,75 с огня)";
 Content;card.badlands_mage_shift.title;Badlands Teleport;Телепорт Badlands;
 Content;card.badlands_mage_shift.desc;"-40% Teleport cooldown
 +30% Teleport speed";"-40% к перезарядке телепорта
@@ -999,9 +999,9 @@ Content;spec.cleric_penance.desc;Your staff whips a fire snake that jumps betwee
 Content;skill.cleric_penance.0.name;Fire Whip;Огненный хлыст;
 Content;skill.cleric_penance.0.desc;"A fire snake leaves your staff and whips up to 4 enemies, burning them for 3s and leaving a mark that stays until it explodes. The first takes full damage, the others half.";"Огненная змея вылетает из посоха и хлещет до 4 врагов, поджигает их на 3 с и оставляет метку, которая держится до взрыва. Первый получает полный урон, остальные половину.";
 Content;skill.cleric_penance.1.name;Judgment Prayer;Молитва правосудия;
-Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв восстанавливает 0.5% макс. HP (до 10% за применение).;
+Content;skill.cleric_penance.1.desc;Prays and makes every mark on screen explode: the enemy is paralyzed and takes damage for 1s. Each explosion heals 0.5% of your max HP (up to 10% per use).;"Молишься и взрываешь все метки на экране: враг парализован и 1 с получает урон. Каждый взрыв восстанавливает 0,5% макс. HP (до 10% за применение).";
 Content;skill.cleric_penance.2.name;Judgment;Правосудие;
-Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;Клон помечает всех врагов на экране и взрывает метки: враги парализованы и 4 с получают урон. Каждый взрыв восстанавливает 0.5% макс. HP (до 10% за применение).;
+Content;skill.cleric_penance.2.desc;A clone marks every enemy on screen and makes the marks explode: they are paralyzed and take damage for 4s. Each explosion heals 0.5% of your max HP (up to 10% per use).;"Клон помечает всех врагов на экране и взрывает метки: враги парализованы и 4 с получают урон. Каждый взрыв восстанавливает 0,5% макс. HP (до 10% за применение).";
 Content;card.badlands_cleric_benediction_primary.title;Badlands Blessing;Благодать Badlands;
 Content;card.badlands_cleric_benediction_primary.desc;"+50% Orb damage (circling and attacking)
 -40% Attack cooldown
@@ -1259,7 +1259,7 @@ Content;card.assassin_shadow_count.desc;+{0} Shadow per blade;+{0} к числу
 Content;card.assassin_shadow_duration.title;Lingering Shade;Стойкая тень;
 Content;card.assassin_shadow_duration.desc;+{0}s duration for the shadows left by your blades;+{0} с к длительности теней от твоих клинков;
 Content;card.assassin_shadow_slow.title;Cold Shade;Холодная тень;
-Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Тени от твоих клинков замораживают врагов, которые их касаются, на 0.5 с";
+Content;card.assassin_shadow_slow.desc;Shadows left by your blades freeze enemies that touch them for 0.5s;"Тени от твоих клинков замораживают врагов, которые их касаются, на 0,5 с";
 Content;card.assassin_shift_cooldown.title;Quick Step;Быстрый шаг;
 Content;card.assassin_shift_cooldown.desc;-{0} Survival Cooldown;-{0} к перезарядке навыка выживания;
 Content;card.assassin_teleport_range.title;Far Step;Дальний шаг;

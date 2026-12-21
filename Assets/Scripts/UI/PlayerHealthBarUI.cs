@@ -23,14 +23,27 @@ public class PlayerHealthBarUI : MonoBehaviour
     [SerializeField] private float debugOverrideHeadX;
 
     private CanvasGroup visibility;
+    private float shownCurrent, shownMax;
 
     private void Awake()
     {
         visibility = gameObject.AddComponent<CanvasGroup>();
     }
 
-    private void OnEnable() => GameEvents.OnHealthChanged += UpdateHealth;
-    private void OnDisable() => GameEvents.OnHealthChanged -= UpdateHealth;
+    private void OnEnable()
+    {
+        GameEvents.OnHealthChanged += UpdateHealth;
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnHealthChanged -= UpdateHealth;
+        UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
+    }
+
+    // Idioma trocado na pausa: "1.2k" vira "1,2k" sem esperar a vida mudar.
+    private void HandleLocaleChanged(UnityEngine.Localization.Locale _) { if (shownMax > 0f) UpdateHealth(shownCurrent, shownMax); }
 
     private void Start()
     {
@@ -45,6 +58,8 @@ public class PlayerHealthBarUI : MonoBehaviour
 
     private void UpdateHealth(float current, float max)
     {
+        shownCurrent = current;
+        shownMax = max;
         bool isDead = current <= 0f;
         visibility.alpha = isDead ? 0f : 1f;
         if (isDead) return;

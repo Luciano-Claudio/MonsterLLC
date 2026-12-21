@@ -95,8 +95,8 @@ public static class CardText
         s == CardStat.Regen || s == CardStat.Lifesteal || s == CardStat.VitalBond;
 
     private static string Plain(float value) =>
-        value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+        NumberText.Format(value, "0.#");
 
     private static string Percent(float fraction) =>
-        (fraction * 100f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+        NumberText.Format(fraction * 100f, "0.#") + "%";
 }

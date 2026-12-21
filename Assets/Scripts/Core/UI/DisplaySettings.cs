@@ -76,7 +76,7 @@ public static class DisplayRules
     public static bool IsColorNeutral(float brightness, float contrast, float saturation) =>
         Mathf.Approximately(brightness, ColorDefault) && Mathf.Approximately(contrast, ColorDefault) && Mathf.Approximately(saturation, ColorDefault);
 
-    public static string Label(float v) => v.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+    public static string Label(float v) => NumberText.Format(v, "0.00");
 }
 
 public enum DisplayOption { ScreenMode, VSync, FpsIndex, Zoom, Brightness, Contrast, Saturation, AutoAttack, AutoUltimate, AutoShift }

@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using UnityEngine;
 
 // Loja geral (2026-12-18): o painel da loja mostra o efeito em número, "agora → próximo" (regra 3 da reforma de UI:
@@ -24,5 +23,5 @@ public static class PermanentShopText
         return now + "   " + string.Format(loc(UiStrings.ShopNext), Effect(d, level + 1));
     }
 
-    private static string Number(float v) => (Mathf.Round(v * 10f) / 10f).ToString("0.#", CultureInfo.InvariantCulture);
+    private static string Number(float v) => NumberText.Format(Mathf.Round(v * 10f) / 10f, "0.#");
 }
