@@ -291,7 +291,15 @@ public class TutorialDirector : MonoBehaviour
         }
     }
 
-    private void Skip() => Close(resume: true);
+    // "Pular tutorial" (bug do usuário, 2026-12-22: noite/mercador/baú continuavam aparecendo): acaba o tutorial
+    // inteiro — nesta run e nas próximas (o toggle "Tutorial" da tela de mapas desliga; dá pra religar lá).
+    private void Skip()
+    {
+        run.Skip();
+        TutorialPrefs.Enabled = false;
+        overlay.HideToast();
+        Close(resume: true);
+    }
 
     private void Pause()
     {

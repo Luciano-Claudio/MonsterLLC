@@ -23,6 +23,22 @@ public class TutorialRunTests
         Assert.IsFalse(r.RequestToast(TutorialTip.Chest));
     }
 
+    // Bug do usuário (2026-12-22): "Skip tutorial" só fechava o cartão; noite, mercador e baú continuavam aparecendo.
+    [Test]
+    public void Skip_stops_every_tip_for_the_rest_of_the_run()
+    {
+        var r = Run();
+        r.RequestToast(TutorialTip.Chest); // já na fila
+        r.NightStarted();                  // noite esperando boss
+        r.Skip();
+        Assert.IsNull(r.NextToast());
+        Assert.IsFalse(r.RequestToast(TutorialTip.Merchant));
+        Assert.AreEqual(0, r.BossAppeared(false, true).Count);
+        r.Tick(TutorialRun.NightWaitSeconds + 1f);
+        Assert.IsNull(r.NextToast());
+        Assert.IsFalse(r.Enabled);
+    }
+
     [Test]
     public void Disabled_run_shows_nothing()
     {

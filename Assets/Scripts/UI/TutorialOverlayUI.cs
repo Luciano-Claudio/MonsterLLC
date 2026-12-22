@@ -112,6 +112,12 @@ public class TutorialOverlayUI : MonoBehaviour
         hasShownHole = false;
     }
 
+    public void HideToast()
+    {
+        if (toast != null) toast.gameObject.SetActive(false);
+        toastTime = -1f;
+    }
+
     public void ShowToast(string text)
     {
         if (toast == null) return;

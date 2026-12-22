@@ -30,6 +30,14 @@ public class TutorialRun
         nightWait = -1f;
     }
 
+    // "Pular tutorial": nada mais aparece nesta run — nem aviso na fila, nem noite esperando, nem cartão de boss.
+    public void Skip()
+    {
+        enabled = false;
+        toasts.Clear();
+        nightWait = -1f;
+    }
+
     // false se desligado ou se esse aviso já apareceu nesta run.
     public bool RequestToast(TutorialTip tip)
     {
