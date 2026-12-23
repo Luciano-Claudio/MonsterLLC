@@ -209,7 +209,7 @@ public static class UiStrings
     public static readonly LocString Tip04 = new("ui.tip.04", "Upgrades count for every hero.");
     public static readonly LocString Tip05 = new("ui.tip.05", "The Legendary Weapon strengthens each hero's weapon in a different way.");
     public static readonly LocString Tip06 = new("ui.tip.06", "The Random map gives +50% gold.");
-    public static readonly LocString Tip07 = new("ui.tip.07", "In the Badlands, monsters and bosses have +50% HP.");
+    public static readonly LocString Tip07 = new("ui.tip.07", "Heartlands is the easiest map. Each map after it gives monsters more HP, damage and speed.");
     public static readonly LocString Tip08 = new("ui.tip.08", "In Dreadwood, cards and Meat heal half as much and monsters are faster.");
     public static readonly LocString Tip09 = new("ui.tip.09", "In The Void it is always night.");
     public static readonly LocString Tip10 = new("ui.tip.10", "A maxed shop upgrade can be turned off and back on for free.");
