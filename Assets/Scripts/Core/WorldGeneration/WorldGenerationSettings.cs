@@ -39,8 +39,8 @@ public class WorldGenerationSettings : ScriptableObject
     // (= mapa, MapCatalog.TierGroupOf): folga entre props quando pelo menos um tem collider, e quantas células
     // um prop com collider mantém de terreno proibido (água). Array curto = minPropSpacing / 0.
     [Tooltip("Folga (células) entre props quando pelo menos um deles tem collider, por grupo de tier: Heartlands, Badlands, Dreadwood, Ashlands, The Void.")]
-    public float[] colliderPropGapByGroup = { 1.5f, 4f, 1.5f, 1.5f, 1.5f };
+    public float[] colliderPropGapByGroup = { 4f, 4f, 4f, 4f, 4f }; // 2026-12-23: todos com a folga do Badlands (herói grande passa)
 
     [Tooltip("Células livres entre um prop com collider e terreno proibido dele (água), por grupo de tier. 0 = só a própria célula (como antes).")]
-    public int[] colliderPropWaterClearanceByGroup = { 0, 3, 0, 0, 0 };
+    public int[] colliderPropWaterClearanceByGroup = { 3, 3, 3, 3, 3 };
 }

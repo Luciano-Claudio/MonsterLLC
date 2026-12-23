@@ -17,20 +17,28 @@ public static class MapCatalog
     }
 
     // Regras de cada mapa (2026-12-08, docs/superpowers/specs/2026-12-08-mapas-desafios-design.md): cada mapa tem a
-    // SUA regra, nada acumula. Heartlands = normal; Badlands = monstros e bosses +50% vida (e começa com 1 de 3 cartas
-    // mega); Dreadwood = cura pela metade e monstros e bosses +25% velocidade (e começa com 1 carta de atributo);
-    // Ashlands = regra própria na entrega 2; The Void = sempre noite (eventos na entrega 3).
+    // SUA regra, nada acumula. Heartlands = normal; Badlands = começa com 1 de 3 cartas mega; Dreadwood = cura pela
+    // metade (e começa com 1 carta de atributo); Ashlands = cartas do céu; The Void = sempre noite + eventos.
+    // Vida/dano/velocidade dos monstros: ver Harder.
     public static MapModifiers ModifiersOf(string map)
     {
         var m = MapModifiers.None;
         switch (Maps[TierGroupOf(map)])
         {
-            case "Badlands": m.monsterHealth = 1.5f; break;
-            case "Dreadwood": m.healMultiplier = 0.5f; m.monsterSpeed = 1.25f; break;
-            case "Ashlands": m.skyCards = true; break;
-            case "TheVoid": m.alwaysNight = true; m.randomEvents = true; break;
+            case "Badlands": Harder(ref m, 2f, 1.5f); break;
+            case "Dreadwood": Harder(ref m, 2.5f, 2f); m.healMultiplier = 0.5f; break;
+            case "Ashlands": Harder(ref m, 3f, 2.5f); m.skyCards = true; break;
+            case "TheVoid": Harder(ref m, 3.5f, 3f); m.alwaysNight = true; m.randomEvents = true; break;
         }
         return m;
+    }
+
+    // 2026-12-23 (feedback): dificuldade sobe mapa a mapa — Heartlands igual; depois +100/150/200/250% vida,
+    // +50/100/150/200% dano e sempre +25% velocidade. Cada mapa mantém a sua regra própria.
+    public const float HarderMapSpeed = 1.25f;
+    private static void Harder(ref MapModifiers m, float health, float damage)
+    {
+        m.monsterHealth = health; m.monsterDamage = damage; m.monsterSpeed = HarderMapSpeed;
     }
 
     // Escolha de carta que abre logo no começo da run (depois da especialização).

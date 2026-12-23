@@ -38,7 +38,7 @@ public class PopupRichTextTests
     public void Debuff_header_and_values_are_red()
     {
         var s = PopupRichText.MapDebuffs("Badlands");
-        StringAssert.Contains("<color=#B02A30><b>Debuffs:</b></color>\n- Monsters and bosses have <color=#B02A30><b>+50%</b></color> HP", s);
+        StringAssert.Contains("<color=#B02A30><b>Debuffs:</b></color>\n- Monsters have <color=#B02A30><b>+100%</b></color> HP and <color=#B02A30><b>+50%</b></color> damage", s);
         StringAssert.Contains("<color=#B02A30><b>25%</b></color> faster", PopupRichText.MapDebuffs("Dreadwood"));
     }
 

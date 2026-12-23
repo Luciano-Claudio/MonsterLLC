@@ -26,4 +26,17 @@ public class PropClearanceRulesTests
         Assert.IsTrue(PropClearanceRules.RingClear(0, 0, 0, (x, y) => x == 1 && y == 0));
         Assert.IsFalse(PropClearanceRules.RingClear(0, 0, 0, (x, y) => x == 0 && y == 0));
     }
+
+    // 2026-12-23 — feedback: Dreadwood (e às vezes outros mapas) com obstáculos colados um no outro e na água; herói
+    // grande não passava. Todo mapa usa a folga do Badlands: 4 células entre props com collider e 3 até a água.
+    [Test] public void TodoMapaDeixaPassagemEntreObstaculos()
+    {
+        var s = UnityEditor.AssetDatabase.LoadAssetAtPath<WorldGenerationSettings>("Assets/Settings/WorldGenerationSettings.asset");
+        Assert.IsNotNull(s);
+        for (int g = 0; g < MapCatalog.Maps.Length; g++)
+        {
+            Assert.GreaterOrEqual(PropClearanceRules.Gap(s.colliderPropGapByGroup, g, s.minPropSpacing), 4f, MapCatalog.Maps[g]);
+            Assert.GreaterOrEqual(PropClearanceRules.Ring(s.colliderPropWaterClearanceByGroup, g), 3, MapCatalog.Maps[g]);
+        }
+    }
 }

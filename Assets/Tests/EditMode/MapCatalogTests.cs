@@ -37,10 +37,10 @@ public class MapCatalogTests
     }
 
     [Test]
-    public void Badlands_only_adds_monster_health()
+    public void Badlands_doubles_health_and_adds_half_damage_and_speed()
     {
         var m = MapCatalog.ModifiersOf("Badlands");
-        Assert.AreEqual(1.5f, m.monsterHealth); Assert.AreEqual(1f, m.monsterDamage); Assert.AreEqual(1f, m.monsterSpeed);
+        Assert.AreEqual(2f, m.monsterHealth); Assert.AreEqual(1.5f, m.monsterDamage); Assert.AreEqual(1.25f, m.monsterSpeed);
         Assert.AreEqual(1f, m.healMultiplier); Assert.AreEqual(0f, m.lootLifetime); Assert.IsFalse(m.alwaysNight);
     }
 
@@ -48,16 +48,17 @@ public class MapCatalogTests
     public void Dreadwood_halves_healing_and_speeds_monsters()
     {
         var m = MapCatalog.ModifiersOf("Dreadwood");
-        Assert.AreEqual(0.5f, m.healMultiplier); Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(1f, m.monsterHealth);
-        Assert.AreEqual(1f, m.monsterDamage); Assert.IsFalse(m.alwaysNight);
+        Assert.AreEqual(0.5f, m.healMultiplier); Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(2.5f, m.monsterHealth);
+        Assert.AreEqual(2f, m.monsterDamage); Assert.IsFalse(m.alwaysNight);
     }
 
     [Test]
-    public void Ashlands_drops_sky_cards_and_nothing_else()
+    public void Ashlands_drops_sky_cards_and_is_harder()
     {
         var m = MapCatalog.ModifiersOf("Ashlands");
         Assert.IsTrue(m.skyCards);
-        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.AreEqual(3f, m.monsterHealth); Assert.AreEqual(2.5f, m.monsterDamage); Assert.AreEqual(1.25f, m.monsterSpeed);
+        Assert.AreEqual(1f, m.healMultiplier);
         Assert.IsFalse(m.alwaysNight);
         Assert.IsFalse(MapCatalog.ModifiersOf("Heartlands").skyCards);
         Assert.IsFalse(MapCatalog.ModifiersOf("TheVoid").skyCards);
@@ -68,8 +69,11 @@ public class MapCatalogTests
     {
         Assert.AreEqual(UiStrings.MapBonusSkyCards, MapCatalog.BonusLines("Ashlands")[0].text);
         Assert.AreEqual(1, MapCatalog.BonusLines("Ashlands").Count);
-        Assert.AreEqual(UiStrings.MapDebuffSkyCardMonster, MapCatalog.DebuffLines("Ashlands")[0].text);
-        Assert.AreEqual(1, MapCatalog.DebuffLines("Ashlands").Count);
+        var d = MapCatalog.DebuffLines("Ashlands");
+        Assert.AreEqual(3, d.Count);
+        Assert.AreEqual(UiStrings.MapDebuffHpDamage, d[0].text); CollectionAssert.AreEqual(new[] { "+200%", "+150%" }, d[0].values);
+        Assert.AreEqual(UiStrings.MapDebuffSpeed, d[1].text);
+        Assert.AreEqual(UiStrings.MapDebuffSkyCardMonster, d[2].text);
     }
 
     [Test]
@@ -77,8 +81,8 @@ public class MapCatalogTests
     {
         var m = MapCatalog.ModifiersOf("TheVoid");
         Assert.IsTrue(m.alwaysNight); Assert.IsTrue(m.randomEvents);
-        Assert.AreEqual(1f, m.monsterHealth); Assert.AreEqual(1f, m.healMultiplier);
-        Assert.AreEqual(1f, m.monsterSpeed); Assert.AreEqual(0f, m.lootLifetime); Assert.IsFalse(m.skyCards);
+        Assert.AreEqual(3.5f, m.monsterHealth); Assert.AreEqual(3f, m.monsterDamage); Assert.AreEqual(1f, m.healMultiplier);
+        Assert.AreEqual(1.25f, m.monsterSpeed); Assert.AreEqual(0f, m.lootLifetime); Assert.IsFalse(m.skyCards);
         Assert.IsFalse(MapCatalog.ModifiersOf("Ashlands").randomEvents);
         Assert.IsFalse(MapCatalog.ModifiersOf("Heartlands").randomEvents);
     }
@@ -89,9 +93,10 @@ public class MapCatalogTests
         var bonus = MapCatalog.BonusLines("TheVoid");
         Assert.AreEqual(1, bonus.Count); Assert.AreEqual(UiStrings.MapBonusVoidEvents, bonus[0].text);
         var debuffs = MapCatalog.DebuffLines("TheVoid");
-        Assert.AreEqual(2, debuffs.Count);
-        Assert.AreEqual(UiStrings.MapDebuffNight, debuffs[0].text);
-        Assert.AreEqual(UiStrings.MapDebuffVoidEvents, debuffs[1].text);
+        Assert.AreEqual(4, debuffs.Count);
+        CollectionAssert.AreEqual(new[] { "+250%", "+200%" }, debuffs[0].values);
+        Assert.AreEqual(UiStrings.MapDebuffNight, debuffs[2].text);
+        Assert.AreEqual(UiStrings.MapDebuffVoidEvents, debuffs[3].text);
     }
 
     [Test]
@@ -125,10 +130,10 @@ public class MapCatalogTests
     [Test]
     public void Popup_lists_bonus_and_price()
     {
-        Assert.AreEqual(1, MapCatalog.BonusLines("Badlands").Count); Assert.AreEqual(1, MapCatalog.DebuffLines("Badlands").Count);
-        Assert.AreEqual(1, MapCatalog.BonusLines("Dreadwood").Count); Assert.AreEqual(2, MapCatalog.DebuffLines("Dreadwood").Count);
+        Assert.AreEqual(1, MapCatalog.BonusLines("Badlands").Count); Assert.AreEqual(2, MapCatalog.DebuffLines("Badlands").Count);
+        Assert.AreEqual(1, MapCatalog.BonusLines("Dreadwood").Count); Assert.AreEqual(3, MapCatalog.DebuffLines("Dreadwood").Count);
         Assert.AreEqual(0, MapCatalog.BonusLines("Heartlands").Count); Assert.AreEqual(0, MapCatalog.DebuffLines("Heartlands").Count);
-        Assert.AreEqual(2, MapCatalog.DebuffLines("TheVoid").Count); // entrega 3: sempre noite + eventos
+        Assert.AreEqual(4, MapCatalog.DebuffLines("TheVoid").Count); // vida/dano + velocidade + sempre noite + eventos
         Assert.AreEqual("Plays a random map. You earn +50% gold", MapCatalog.RandomText());
     }
 
@@ -156,5 +161,17 @@ public class MapCatalogTests
         Assert.AreEqual(WeatherKind.Rain, MapCatalog.WeatherOf("Dreadwood"));
         Assert.AreEqual(WeatherKind.Volcanic, MapCatalog.WeatherOf("Ashlands"));
         Assert.AreEqual(WeatherKind.VoidFog, MapCatalog.WeatherOf("TheVoid"));
+    }
+
+    // 2026-12-23 — feedback: dificuldade sobe mapa a mapa (Heartlands fica igual).
+    [Test]
+    public void Maps_get_harder_in_order()
+    {
+        for (int i = 1; i < MapCatalog.Maps.Length; i++)
+        {
+            var a = MapCatalog.ModifiersOf(MapCatalog.Maps[i - 1]); var b = MapCatalog.ModifiersOf(MapCatalog.Maps[i]);
+            Assert.Greater(b.monsterHealth, a.monsterHealth, MapCatalog.Maps[i]);
+            Assert.Greater(b.monsterDamage, a.monsterDamage, MapCatalog.Maps[i]);
+        }
     }
 }
