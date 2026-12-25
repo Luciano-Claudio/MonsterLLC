@@ -36,14 +36,14 @@ Data: 2026-12-25. Pedido do usuário depois que um amigo não passou dos 14 minu
 | Herói — spec | Vida base | Vida com as cartas de projétil | Redução de dano | DPS 1 (base → projéteis) | DPS 20 (base → projéteis) |
 |---|---|---|---|---|---|
 | Barbarian — Earthquake | 900 | 1.149 | 30% | 43 → **46** | 428 → **440** |
-| Barbarian — Bloodlust | 600 | 766 | 0% | 49 → **125** | 628 → **1.497** |
+| Barbarian — Awakened Blades | 600 | 766 | 0% | 49 → **125** | 628 → **1.497** |
 | Ranger — Crimson Arrow | 300 | 383 | 0% | 153 → **61** | 972 → **698** |
 | Ranger — Beastmaster | 300 | 300 | 0% | 104 → **197** | 518 → **1.928** |
 | Mage — Immolation | 240 | 306 | 0% | 105 → **103** | 769 → **837** |
 | Mage — Phoenix Pact | 240 | 240 | 0% | 107 → **367** | 333 → **1.195** |
 | Druid — Verdant Grace | 360 | 360 | 0% | 72 → **77** | 3.244 → **3.847** |
 | Druid — Primal Fury | 720 | 720 | 0% | 35 → **40** | 356 → **370** |
-| Rogue — Bloodletter | 280 | 357 | 0% | 190 → **201** | 2.213 → **4.980** |
+| Rogue — Blade Dancer (bumerangue) | 280 | 357 | 0% | 190 → **201** | 2.213 → **4.980** |
 | Rogue — Bombardier | 280 | 280 | 0% | 146 → **409** | 3.752 → **9.251** |
 | Cleric — Penance | 320 | 320 | 0% | 43 → **42** | 416 → **847** |
 | Cleric — Benediction | 320 | 320 | 0% | 104 → **108** | 1.313 → **1.860** |
@@ -65,14 +65,14 @@ Vida do herói ÷ dano de um golpe comum (já com a redução de dano). **Negrit
 | Herói — spec | T1 (0:00–3:30) | T2 (3:00–6:00) | T3 (5:30–8:30) | T4 (8:00–11:30) | T5 (11:00–14:00) | T6 (13:30–16:30) | T7 (16:00–19:30) | T8 (19:00–22:00) | T9 (21:30–24:30) |
 |---|---|---|---|---|---|---|---|---|---|
 | Barbarian — Earthquake | 93,8 | 43,4 | 21,7 | 8,9 | 5,4 | 2,7 | 2,4 | 1,4 | 1,3 |
-| Barbarian — Bloodlust | 43,8 | 20,2 | 10,1 | 4,2 | 2,5 | 1,3 | 1,1 | **0,6** | **0,6** |
+| Barbarian — Awakened Blades | 43,8 | 20,2 | 10,1 | 4,2 | 2,5 | 1,3 | 1,1 | **0,6** | **0,6** |
 | Ranger — Crimson Arrow | 21,9 | 10,1 | 5,1 | 2,1 | 1,3 | **0,6** | **0,6** | **0,3** | **0,3** |
 | Ranger — Beastmaster | 17,1 | 7,9 | 4,0 | 1,6 | **1,0** | **0,5** | **0,4** | **0,3** | **0,2** |
 | Mage — Immolation | 17,5 | 8,1 | 4,0 | 1,7 | 1,0 | **0,5** | **0,4** | **0,3** | **0,2** |
 | Mage — Phoenix Pact | 13,7 | 6,3 | 3,2 | 1,3 | **0,8** | **0,4** | **0,3** | **0,2** | **0,2** |
 | Druid — Verdant Grace | 20,6 | 9,5 | 4,8 | 2,0 | 1,2 | **0,6** | **0,5** | **0,3** | **0,3** |
 | Druid — Primal Fury | 41,2 | 19,0 | 9,5 | 3,9 | 2,4 | 1,2 | 1,0 | **0,6** | **0,6** |
-| Rogue — Bloodletter | 20,4 | 9,4 | 4,7 | 1,9 | 1,2 | **0,6** | **0,5** | **0,3** | **0,3** |
+| Rogue — Blade Dancer (bumerangue) | 20,4 | 9,4 | 4,7 | 1,9 | 1,2 | **0,6** | **0,5** | **0,3** | **0,3** |
 | Rogue — Bombardier | 16,0 | 7,4 | 3,7 | 1,5 | **0,9** | **0,5** | **0,4** | **0,2** | **0,2** |
 | Cleric — Penance | 18,3 | 8,5 | 4,2 | 1,7 | 1,0 | **0,5** | **0,5** | **0,3** | **0,2** |
 | Cleric — Benediction | 18,3 | 8,5 | 4,2 | 1,7 | 1,0 | **0,5** | **0,5** | **0,3** | **0,2** |
@@ -92,14 +92,14 @@ Mesma conta com o dano do boss. **Negrito = morre em 1 golpe.**
 | Herói — spec | T1 (0:00–3:30) | T2 (3:00–6:00) | T3 (5:30–8:30) | T4 (8:00–11:30) | T5 (11:00–14:00) | T6 (13:30–16:30) | T7 (16:00–19:30) | T8 (19:00–22:00) | T9 (21:30–24:30) |
 |---|---|---|---|---|---|---|---|---|---|
 | Barbarian — Earthquake | 52,95 | 24,14 | 14,03 | 4,40 | 3,11 | 1,35 | 1,25 | **0,86** | **0,50** |
-| Barbarian — Bloodlust | 24,71 | 11,26 | 6,55 | 2,05 | 1,45 | **0,63** | **0,58** | **0,40** | **0,23** |
+| Barbarian — Awakened Blades | 24,71 | 11,26 | 6,55 | 2,05 | 1,45 | **0,63** | **0,58** | **0,40** | **0,23** |
 | Ranger — Crimson Arrow | 12,35 | 5,63 | 3,27 | 1,03 | **0,73** | **0,31** | **0,29** | **0,20** | **0,12** |
 | Ranger — Beastmaster | 9,68 | 4,41 | 2,56 | **0,80** | **0,57** | **0,25** | **0,23** | **0,16** | **0,09** |
 | Mage — Immolation | 9,87 | 4,50 | 2,62 | **0,82** | **0,58** | **0,25** | **0,23** | **0,16** | **0,09** |
 | Mage — Phoenix Pact | 7,74 | 3,53 | 2,05 | **0,64** | **0,45** | **0,20** | **0,18** | **0,13** | **0,07** |
 | Druid — Verdant Grace | 11,61 | 5,29 | 3,08 | **0,97** | **0,68** | **0,30** | **0,27** | **0,19** | **0,11** |
 | Druid — Primal Fury | 23,23 | 10,59 | 6,15 | 1,93 | 1,36 | **0,59** | **0,55** | **0,38** | **0,22** |
-| Rogue — Bloodletter | 11,52 | 5,25 | 3,05 | **0,96** | **0,68** | **0,29** | **0,27** | **0,19** | **0,11** |
+| Rogue — Blade Dancer (bumerangue) | 11,52 | 5,25 | 3,05 | **0,96** | **0,68** | **0,29** | **0,27** | **0,19** | **0,11** |
 | Rogue — Bombardier | 9,03 | 4,12 | 2,39 | **0,75** | **0,53** | **0,23** | **0,21** | **0,15** | **0,09** |
 | Cleric — Penance | 10,32 | 4,71 | 2,74 | **0,86** | **0,61** | **0,26** | **0,24** | **0,17** | **0,10** |
 | Cleric — Benediction | 10,32 | 4,71 | 2,74 | **0,86** | **0,61** | **0,26** | **0,24** | **0,17** | **0,10** |
@@ -119,14 +119,14 @@ Vida do comum ÷ DPS 1. **Negrito = mais de 30 s** (o comum bate 12 vezes nesse 
 | Herói — spec | T1 (0:00–3:30) | T2 (3:00–6:00) | T3 (5:30–8:30) | T4 (8:00–11:30) | T5 (11:00–14:00) | T6 (13:30–16:30) | T7 (16:00–19:30) | T8 (19:00–22:00) | T9 (21:30–24:30) |
 |---|---|---|---|---|---|---|---|---|---|
 | Barbarian — Earthquake | 0,8 | 2,5 | 7,3 | **33,1** | **74,7** | **139,6** | **177,4** | **228,8** | **361,2** |
-| Barbarian — Bloodlust | 0,3 | 0,9 | 2,7 | 12,2 | 27,5 | **51,4** | **65,3** | **84,2** | **132,9** |
+| Barbarian — Awakened Blades | 0,3 | 0,9 | 2,7 | 12,2 | 27,5 | **51,4** | **65,3** | **84,2** | **132,9** |
 | Ranger — Crimson Arrow | 0,6 | 1,8 | 5,5 | 25,0 | **56,4** | **105,3** | **133,8** | **172,5** | **272,3** |
 | Ranger — Beastmaster | 0,2 | 0,6 | 1,7 | 7,7 | 17,5 | **32,6** | **41,4** | **53,4** | **84,3** |
 | Mage — Immolation | 0,3 | 1,1 | 3,3 | 14,8 | **33,4** | **62,4** | **79,2** | **102,2** | **161,3** |
 | Mage — Phoenix Pact | 0,1 | 0,3 | 0,9 | 4,2 | 9,4 | 17,5 | 22,2 | 28,7 | **45,3** |
 | Druid — Verdant Grace | 0,5 | 1,5 | 4,4 | 19,8 | **44,6** | **83,4** | **106,0** | **136,7** | **215,8** |
 | Druid — Primal Fury | 0,9 | 2,8 | 8,4 | **38,1** | **85,9** | **160,6** | **204,0** | **263,1** | **415,3** |
-| Rogue — Bloodletter | 0,2 | 0,6 | 1,7 | 7,6 | 17,1 | **32,0** | **40,6** | **52,4** | **82,7** |
+| Rogue — Blade Dancer (bumerangue) | 0,2 | 0,6 | 1,7 | 7,6 | 17,1 | **32,0** | **40,6** | **52,4** | **82,7** |
 | Rogue — Bombardier | 0,1 | 0,3 | 0,8 | 3,7 | 8,4 | 15,7 | 20,0 | 25,7 | **40,6** |
 | Cleric — Penance | 0,8 | 2,7 | 8,0 | **36,3** | **81,9** | **152,9** | **194,3** | **250,6** | **395,5** |
 | Cleric — Benediction | 0,3 | 1,0 | 3,1 | 14,1 | **31,8** | **59,5** | **75,6** | **97,5** | **153,8** |
@@ -146,14 +146,14 @@ Vida do comum ÷ DPS 1. **Negrito = mais de 30 s** (o comum bate 12 vezes nesse 
 | Herói — spec | T1 (0:00–3:30) | T2 (3:00–6:00) | T3 (5:30–8:30) | T4 (8:00–11:30) | T5 (11:00–14:00) | T6 (13:30–16:30) | T7 (16:00–19:30) | T8 (19:00–22:00) | T9 (21:30–24:30) |
 |---|---|---|---|---|---|---|---|---|---|
 | Barbarian — Earthquake | 2 | 5 | 15 | **69** | **156** | **292** | **371** | **478** | **755** |
-| Barbarian — Bloodlust | 0 | 2 | 4 | 20 | 46 | **86** | **109** | **141** | **222** |
+| Barbarian — Awakened Blades | 0 | 2 | 4 | 20 | 46 | **86** | **109** | **141** | **222** |
 | Ranger — Crimson Arrow | 1 | 3 | 10 | 44 | **99** | **184** | **234** | **302** | **476** |
 | Ranger — Beastmaster | 0 | 1 | 3 | 16 | 36 | **67** | **85** | **109** | **172** |
 | Mage — Immolation | 1 | 3 | 8 | 36 | **82** | **153** | **195** | **251** | **397** |
 | Mage — Phoenix Pact | 1 | 2 | 6 | 26 | 58 | **107** | **137** | **176** | **278** |
 | Druid — Verdant Grace | 0 | 1 | 2 | 8 | 18 | 33 | 42 | 55 | **86** |
 | Druid — Primal Fury | 2 | 6 | 18 | **82** | **186** | **347** | **441** | **569** | **898** |
-| Rogue — Bloodletter | 0 | 0 | 1 | 6 | 14 | 26 | 33 | 42 | **67** |
+| Rogue — Blade Dancer (bumerangue) | 0 | 0 | 1 | 6 | 14 | 26 | 33 | 42 | **67** |
 | Rogue — Bombardier | 0 | 0 | 1 | 3 | 7 | 14 | 18 | 23 | 36 |
 | Cleric — Penance | 1 | 3 | 8 | 36 | **81** | **152** | **193** | **249** | **392** |
 | Cleric — Benediction | 0 | 1 | 4 | 16 | 37 | **69** | **88** | **113** | **179** |
@@ -173,14 +173,14 @@ Vida do boss ÷ DPS 1. **Negrito = mais de 3 minutos**, mais que o intervalo ent
 | Herói — spec | T1 (0:00–3:30) | T2 (3:00–6:00) | T3 (5:30–8:30) | T4 (8:00–11:30) | T5 (11:00–14:00) | T6 (13:30–16:30) | T7 (16:00–19:30) | T8 (19:00–22:00) | T9 (21:30–24:30) |
 |---|---|---|---|---|---|---|---|---|---|
 | Barbarian — Earthquake | 8 | 28 | 86 | **422** | **778** | **2.383** | **2.484** | **3.913** | **5.380** |
-| Barbarian — Bloodlust | 3 | 10 | 32 | 155 | **286** | **877** | **914** | **1.440** | **1.980** |
+| Barbarian — Awakened Blades | 3 | 10 | 32 | 155 | **286** | **877** | **914** | **1.440** | **1.980** |
 | Ranger — Crimson Arrow | 6 | 21 | 65 | **318** | **586** | **1.797** | **1.873** | **2.951** | **4.057** |
 | Ranger — Beastmaster | 2 | 6 | 20 | 99 | **182** | **556** | **580** | **914** | **1.256** |
 | Mage — Immolation | 3 | 12 | 38 | **189** | **347** | **1.064** | **1.109** | **1.748** | **2.403** |
 | Mage — Phoenix Pact | 1 | 3 | 11 | 53 | 97 | **299** | **311** | **490** | **674** |
 | Druid — Verdant Grace | 5 | 16 | 51 | **252** | **465** | **1.424** | **1.484** | **2.338** | **3.214** |
 | Druid — Primal Fury | 9 | 32 | 99 | **486** | **894** | **2.741** | **2.857** | **4.500** | **6.187** |
-| Rogue — Bloodletter | 2 | 6 | 20 | 97 | 178 | **545** | **569** | **896** | **1.231** |
+| Rogue — Blade Dancer (bumerangue) | 2 | 6 | 20 | 97 | 178 | **545** | **569** | **896** | **1.231** |
 | Rogue — Bombardier | 1 | 3 | 10 | 47 | 87 | **268** | **279** | **440** | **605** |
 | Cleric — Penance | 9 | 30 | 94 | **462** | **852** | **2.610** | **2.721** | **4.286** | **5.893** |
 | Cleric — Benediction | 3 | 12 | 37 | 180 | **331** | **1.015** | **1.058** | **1.667** | **2.292** |
@@ -197,12 +197,12 @@ Vida do boss ÷ DPS 1. **Negrito = mais de 3 minutos**, mais que o intervalo ent
 
 **O muro é o dano dos monstros, não a vida deles.**
 - No modo base, a partir do **T4 (8:00)** quase todo herói morre com 2 golpes de um comum.
-- A partir do **T6 (13:30)** quase todos morrem com 1 golpe de um comum. Só aguentam mais de um o Barbarian Earthquake (2,7 golpes), o Barbarian Bloodlust (1,3) e o Druid Primal Fury (1,2). Um herói de 240–360 de vida contra um golpe de 612 não tem o que fazer, mesmo com DPS sobrando.
-- O Rogue: 357 de vida contra 612 por golpe no T6 e 1.216 do boss do T6. É a morte do minuto 14.
+- A partir do **T6 (13:30)** quase todos morrem com 1 golpe de um comum. Só aguentam mais de um o Barbarian Earthquake (2,7 golpes), o Barbarian Awakened Blades (1,3) e o Druid Primal Fury (1,2). Um herói de 240–360 de vida contra um golpe de 612 não tem o que fazer, mesmo com DPS sobrando.
+- O Rogue Blade Dancer (bumerangue, a spec do seu amigo): 357 de vida contra 612 por golpe no T6 e 1.216 do boss do T6. É a morte do minuto 14.
 
 **Conta da loja nova** (Dano e Vida em 40% por nível, até +200%, decididos hoje): a vida vira 3×.
-- Rogue Bloodletter: 357 → ~1.070. Aguenta 1,7 golpes de um comum do T6 e 0,88 do boss. Ainda é muito pouco no T7–T9 (0,82 golpe de um comum do T9).
-- O dano 3× leva o comum do T6 de 32 s para ~11 s em alvo único (Rogue Bloodletter).
+- Rogue Blade Dancer: 357 → ~1.070. Aguenta 1,7 golpes de um comum do T6 e 0,88 do boss. Ainda é muito pouco no T7–T9 (0,82 golpe de um comum do T9).
+- O dano 3× leva o comum do T6 de 32 s para ~11 s em alvo único (Rogue Blade Dancer).
 - Ou seja, a loja cheia sozinha empurra a parede uns 2 tiers, do T6 para o T8. Do T8 em diante ainda depende das cartas de vida e dano da run.
 
 **Diferença entre heróis (DPS 1 com projéteis):**
