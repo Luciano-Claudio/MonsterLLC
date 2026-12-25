@@ -64,9 +64,25 @@ public abstract class EnemyController : MonoBehaviour, IDamageable
     {
         Tier = tier;
         IsMiniBoss = miniBoss;
+        ApplyTierDamageFactor(tier, miniBoss);
         if (miniBoss) MiniBossAppeared?.Invoke();
         RefreshOutline();
         RefreshAvoidanceZone();
+    }
+
+    // Rebalanceamento 2026-12-25: o prefab guarda o dano da tabela antiga; ao nascer com tier, o dano vira o da tabela
+    // atual (MonsterScaling.SpawnDamageFactor). Uma vez só por instância. Mini boss já sai da tabela
+    // (ApplyMiniBossStats) e o Divine God tem dano próprio (5 mil no prefab).
+    private bool tierDamageApplied;
+
+    private void ApplyTierDamageFactor(int tier, bool miniBoss)
+    {
+        if (tierDamageApplied || miniBoss || this is DivineGodController) return;
+        tierDamageApplied = true;
+        float f = MonsterScaling.SpawnDamageFactor(tier);
+        if (Mathf.Approximately(f, 1f)) return;
+        stats.attackDamage *= f;
+        if (runBaseAttackDamage >= 0f) runBaseAttackDamage *= f; // dia/noite já aplicados: corrige a base também
     }
 
     // Pacote alpha 0.2 (Task 4): boss/mini boss vivo abre uma área que os comuns contornam.

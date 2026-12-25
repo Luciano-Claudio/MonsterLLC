@@ -13,11 +13,32 @@ public static class MonsterScaling
     // Balanceamento ×10 (2026-12-10, docs/superpowers/specs/2026-12-10-balanceamento-x10-tabelas.md): tabelas do
     // BalanceModel arredondadas (o teste Tables_follow_the_balance_model confere a 10%). Já ×10.
     public static float[] TierHealth { get; private set; } = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
-    public static float[] TierDamage { get; private set; } = { 0, 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
+    // Rebalanceamento 2026-12-25 (usuário): dano mais baixo do T4 em diante — herói com 3 pips em cada upgrade aguenta ~8
+    // golpes de um comum no Heartlands. Era { 17, 34, 67, 170, 280, 560, 640, 950, 1200, 1200 } (BalanceModel).
+    public static float[] TierDamage { get; private set; } = { 0, 17f, 34f, 67f, 140f, 190f, 250f, 300f, 360f, 420f, 450f };
     public static int[] TierXp { get; private set; } = { 0, 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
     private static readonly float[] DefaultHealth = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
-    private static readonly float[] DefaultDamage = { 0, 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
+    private static readonly float[] DefaultDamage = { 0, 17f, 34f, 67f, 140f, 190f, 250f, 300f, 360f, 420f, 450f };
+
+    // Dano que os PREFABS guardam (tabela da última vez que o MonsterScalingApplier rodou = appliedTierDamage do asset).
+    // Quem nasce com tier é corrigido por TierDamage ÷ isto (SpawnDamageFactor), sem reescrever os prefabs.
+    private static readonly float[] DefaultBakedDamage = { 0, 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
+    public static float[] BakedTierDamage { get; private set; } = (float[])DefaultBakedDamage.Clone();
+
+    public static void SetBakedDamage(float[] baked)
+    {
+        if (baked != null && baked.Length == 11) BakedTierDamage = baked;
+        else if (baked != null) Debug.LogWarning($"[MonsterScaling] tabela de dano gravada com {baked.Length - 1} tiers (esperado 10) — ignorada");
+    }
+
+    // Fator do dano de quem nasce no tier: tabela atual ÷ tabela gravada nos prefabs. Tier desconhecido = 1.
+    public static float SpawnDamageFactor(int tier)
+    {
+        if (tier < 1 || tier >= TierDamage.Length || tier >= BakedTierDamage.Length) return 1f;
+        float baked = BakedTierDamage[tier];
+        return baked > 0f ? TierDamage[tier] / baked : 1f;
+    }
     private static readonly int[] DefaultXp = { 0, 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
     // Só aceita tabelas com exatamente os 10 tiers (+ índice 0); fora disso avisa e mantém a atual.
@@ -34,13 +55,14 @@ public static class MonsterScaling
         TierHealth = (float[])DefaultHealth.Clone();
         TierDamage = (float[])DefaultDamage.Clone();
         TierXp = (int[])DefaultXp.Clone();
+        BakedTierDamage = (float[])DefaultBakedDamage.Clone();
     }
 
     // Balanceamento ×10 (spec 6.3): vida do boss = DPS esperado × tempo alvo pra matar (5 s no 1º boss, subindo até
     // ~17 s no tier 9) — o 1º boss ficou ~7× mais fraco que antes. Divine God = ~20 tiros do Ranger no máximo (spec 7).
     private static readonly float[] BossHealthByTier = { 0, 390f, 1200f, 3800f, 19000f, 44000f, 95000f, 120000f, 180000f, 220000f, 220000f };
     public const float FinalBossHealth = 210000f;
-    public const float FinalBossDamage = 10000f; // 2026-12-21: no lugar da morte em 1 golpe
+    public const float FinalBossDamage = 5000f; // 2026-12-21: no lugar da morte em 1 golpe; 2026-12-25 (usuário): 10 mil → 5 mil no Heartlands (o The Void multiplica)
     public const float BossDamageFactor = 2f;
 
     public static float TargetBossHealth(int tier, bool finalBoss, float ratioToTierBossAverage)

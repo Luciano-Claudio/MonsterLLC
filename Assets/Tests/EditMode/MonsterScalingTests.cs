@@ -23,7 +23,39 @@ public class MonsterScalingTests
 
     [Test]
     public void TargetDamage_T9Ranged() =>
-        Assert.AreEqual(1200f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-2f);
+        Assert.AreEqual(420f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-2f);
+
+    // Rebalanceamento 2026-12-25 (decisão do usuário): dano dos monstros mais baixo do T4 em diante, para o herói com
+    // 3 pips em cada upgrade aguentar ~8 golpes de um comum no Heartlands. Substitui o dano do BalanceModel.
+    [Test]
+    public void Damage_table_2026_12_25()
+    {
+        float[] expected = { 0, 17, 34, 67, 140, 190, 250, 300, 360, 420, 450 };
+        for (int t = 1; t <= 10; t++) Assert.AreEqual(expected[t], MonsterScaling.TierDamage[t], 1e-3f, "dano T" + t);
+    }
+
+    // Os prefabs guardam o dano da tabela antiga (última aplicação do MonsterScalingApplier); o monstro que nasce é
+    // corrigido por (tabela atual ÷ tabela gravada) do tier dele.
+    [Test]
+    public void Spawn_damage_factor_is_current_over_baked()
+    {
+        Assert.AreEqual(250f / 560f, MonsterScaling.SpawnDamageFactor(6), 1e-4f);
+        Assert.AreEqual(1f, MonsterScaling.SpawnDamageFactor(1), 1e-4f);
+        Assert.AreEqual(450f / 1200f, MonsterScaling.SpawnDamageFactor(10), 1e-4f);
+    }
+
+    [Test]
+    public void Spawn_damage_factor_unknown_tier_is_one() => Assert.AreEqual(1f, MonsterScaling.SpawnDamageFactor(0), 1e-4f);
+
+    [Test]
+    public void Spawn_damage_factor_is_one_after_prefabs_are_rebaked()
+    {
+        MonsterScaling.SetBakedDamage(new float[] { 0, 17, 34, 67, 140, 190, 250, 300, 360, 420, 450 });
+        for (int t = 1; t <= 10; t++) Assert.AreEqual(1f, MonsterScaling.SpawnDamageFactor(t), 1e-4f);
+    }
+
+    [Test]
+    public void Final_boss_hits_for_5000() => Assert.AreEqual(5000f, MonsterScaling.FinalBossDamage, 1e-3f);
 
     [Test]
     public void XpForKill()
@@ -48,12 +80,12 @@ public class MonsterScalingTests
     [Test]
     public void Tables_follow_the_balance_model()
     {
-        var (hp, dmg) = BalanceModel.DeriveTierTables();
+        var (hp, _) = BalanceModel.DeriveTierTables();
         var boss = BalanceModel.DeriveBossHealth();
         for (int t = 1; t <= 10; t++)
         {
             Assert.AreEqual(hp[t], MonsterScaling.TierHealth[t], hp[t] * 0.1f, "vida T" + t);
-            Assert.AreEqual(dmg[t], MonsterScaling.TierDamage[t], dmg[t] * 0.1f, "dano T" + t);
+            // dano: ver Damage_table_2026_12_25 (o BalanceModel não manda mais no dano)
             if (t < 10) Assert.AreEqual(boss[t], MonsterScaling.TargetBossHealth(t, false, 1f), boss[t] * 0.1f, "boss T" + t);
         }
         Assert.AreEqual(BalanceModel.DivineGodHealth(), MonsterScaling.TargetBossHealth(10, true, 1f), BalanceModel.DivineGodHealth() * 0.1f);

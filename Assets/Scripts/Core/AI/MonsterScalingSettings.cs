@@ -10,7 +10,7 @@ public class MonsterScalingSettings : ScriptableObject
     [Tooltip("Vida do melee típico por tier (índice 0 = T1).")]
     public float[] tierHealth = { 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
     [Tooltip("Dano do melee típico por tier (índice 0 = T1).")]
-    public float[] tierDamage = { 17f, 34f, 67f, 170f, 280f, 560f, 640f, 950f, 1200f, 1200f };
+    public float[] tierDamage = { 17f, 34f, 67f, 140f, 190f, 250f, 300f, 360f, 420f, 450f };
     [Tooltip("XP por kill de um monstro comum, por tier (índice 0 = T1).")]
     public int[] tierXp = { 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
@@ -23,6 +23,8 @@ public class MonsterScalingSettings : ScriptableObject
     public void ApplyToRuntime()
     {
         MonsterScaling.SetTables(Prepend(tierHealth), Prepend(tierDamage), PrependInt(tierXp));
+        // 2026-12-25: o que os prefabs guardam; o dano de quem nasce é corrigido pela diferença (SpawnDamageFactor).
+        if (appliedTierDamage != null && appliedTierDamage.Length == 10) MonsterScaling.SetBakedDamage(Prepend(appliedTierDamage));
     }
 
     private static float[] Prepend(float[] src)
