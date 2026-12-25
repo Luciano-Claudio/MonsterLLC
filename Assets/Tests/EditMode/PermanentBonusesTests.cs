@@ -38,10 +38,11 @@ public class PermanentBonusesTests
     }
 
     [Test]
-    public void Damage_5_is_plus_50_percent()
+    // Buff 2026-12-25: dano e vida valem o DOBRO do valor do asset (loja mostra 20%/nível, efeito real 40%/nível).
+    public void Damage_5_is_double_the_asset_value()
     {
         Build((PermanentStat.Damage, 5));
-        Assert.AreEqual(1.5f, PermanentBonuses.DamageFactor, 1e-5f);
+        Assert.AreEqual(1f + 0.5f * 2f, PermanentBonuses.DamageFactor, 1e-5f);
     }
 
     [Test]
@@ -49,7 +50,7 @@ public class PermanentBonusesTests
     public void Curse_adds_to_hero_health_speed_xp_and_gold()
     {
         Build((PermanentStat.MaxHealth, 3), (PermanentStat.MoveSpeed, 3), (PermanentStat.Xp, 5), (PermanentStat.Gold, 5), (PermanentStat.Curse, 5));
-        Assert.AreEqual(1f + 0.30f + 1f, PermanentBonuses.MaxHealthFactor, 1e-4f);
+        Assert.AreEqual(1f + 0.30f * 2f + 1f, PermanentBonuses.MaxHealthFactor, 1e-4f); // vida: dobro do asset (buff 2026-12-25)
         Assert.AreEqual(1f + 0.15f + 1f, PermanentBonuses.MoveSpeedFactor, 1e-4f);
         Assert.AreEqual(1f + 0.25f + 1f, PermanentBonuses.XpFactor, 1e-4f);
         Assert.AreEqual(1f + 0.50f + 1f, PermanentBonuses.GoldFactor, 1e-4f);

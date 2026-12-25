@@ -88,9 +88,9 @@ public class PermanentShopTests
     {
         PermanentGold.GetOrAddLevel("perm_damage").level = 1;
         PermanentBonuses.Build("Mage");
-        Assert.AreEqual(1.2f, PermanentBonuses.DamageFactor, 0.0001f);
+        Assert.AreEqual(1.4f, PermanentBonuses.DamageFactor, 0.0001f);
         PermanentBonuses.Build("Ranger");
-        Assert.AreEqual(1.2f, PermanentBonuses.DamageFactor, 0.0001f);
+        Assert.AreEqual(1.4f, PermanentBonuses.DamageFactor, 0.0001f);
         PermanentBonuses.Reset();
     }
 

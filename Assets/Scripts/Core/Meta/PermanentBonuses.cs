@@ -46,6 +46,10 @@ public static class PermanentBonuses
 
     private static float goldFraction;
 
+    // Buff 2026-12-25 (decisão do usuário): Dano e Vida da loja valem o DOBRO do asset — efeito real 40%/nível
+    // (até +200%), mas a descrição e o "agora → próximo" da loja continuam mostrando 20%/nível (até +100%) de propósito.
+    public const float HiddenDamageHealthBoost = 2f;
+
     public static void Reset() => BuildFrom(null, null);
 
     // Monta com os níveis ativos da conta (catálogo + profile.json). A Arma Lendária vira o stat de arma do herói.
@@ -84,8 +88,8 @@ public static class PermanentBonuses
         float curseAdd = V(PermanentStat.Curse) * CurseLevel;
         float curse = 1f + curseAdd;
 
-        DamageFactor = Up(PermanentStat.Damage);
-        MaxHealthFactor = Up(PermanentStat.MaxHealth) + curseAdd;
+        DamageFactor = 1f + V(PermanentStat.Damage) * L(PermanentStat.Damage) * HiddenDamageHealthBoost;
+        MaxHealthFactor = 1f + V(PermanentStat.MaxHealth) * L(PermanentStat.MaxHealth) * HiddenDamageHealthBoost + curseAdd;
         ArmorAdd = V(PermanentStat.Armor) * L(PermanentStat.Armor);
         RegenLevel = L(PermanentStat.Regen);
         MoveSpeedFactor = Up(PermanentStat.MoveSpeed) + curseAdd;
