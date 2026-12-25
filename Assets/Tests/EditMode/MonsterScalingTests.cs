@@ -23,14 +23,14 @@ public class MonsterScalingTests
 
     [Test]
     public void TargetDamage_T9Ranged() =>
-        Assert.AreEqual(420f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-2f);
+        Assert.AreEqual(620f * 1.4f, MonsterScaling.TargetDamage(9, MonsterKind.Ranged, 1f), 1e-2f);
 
     // Rebalanceamento 2026-12-25 (decisão do usuário): dano dos monstros mais baixo do T4 em diante, para o herói com
     // 3 pips em cada upgrade aguentar ~8 golpes de um comum no Heartlands. Substitui o dano do BalanceModel.
     [Test]
     public void Damage_table_2026_12_25()
     {
-        float[] expected = { 0, 17, 34, 67, 140, 190, 250, 300, 360, 420, 450 };
+        float[] expected = { 0, 17, 34, 67, 140, 190, 350, 420, 520, 620, 680 };
         for (int t = 1; t <= 10; t++) Assert.AreEqual(expected[t], MonsterScaling.TierDamage[t], 1e-3f, "dano T" + t);
     }
 
@@ -39,9 +39,9 @@ public class MonsterScalingTests
     [Test]
     public void Spawn_damage_factor_is_current_over_baked()
     {
-        Assert.AreEqual(250f / 560f, MonsterScaling.SpawnDamageFactor(6), 1e-4f);
+        Assert.AreEqual(350f / 560f, MonsterScaling.SpawnDamageFactor(6), 1e-4f);
         Assert.AreEqual(1f, MonsterScaling.SpawnDamageFactor(1), 1e-4f);
-        Assert.AreEqual(450f / 1200f, MonsterScaling.SpawnDamageFactor(10), 1e-4f);
+        Assert.AreEqual(680f / 1200f, MonsterScaling.SpawnDamageFactor(10), 1e-4f);
     }
 
     [Test]
@@ -50,7 +50,7 @@ public class MonsterScalingTests
     [Test]
     public void Spawn_damage_factor_is_one_after_prefabs_are_rebaked()
     {
-        MonsterScaling.SetBakedDamage(new float[] { 0, 17, 34, 67, 140, 190, 250, 300, 360, 420, 450 });
+        MonsterScaling.SetBakedDamage(new float[] { 0, 17, 34, 67, 140, 190, 350, 420, 520, 620, 680 });
         for (int t = 1; t <= 10; t++) Assert.AreEqual(1f, MonsterScaling.SpawnDamageFactor(t), 1e-4f);
     }
 

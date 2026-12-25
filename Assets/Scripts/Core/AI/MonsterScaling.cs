@@ -15,11 +15,11 @@ public static class MonsterScaling
     public static float[] TierHealth { get; private set; } = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
     // Rebalanceamento 2026-12-25 (usuário): dano mais baixo do T4 em diante — herói com 3 pips em cada upgrade aguenta ~8
     // golpes de um comum no Heartlands. Era { 17, 34, 67, 170, 280, 560, 640, 950, 1200, 1200 } (BalanceModel).
-    public static float[] TierDamage { get; private set; } = { 0, 17f, 34f, 67f, 140f, 190f, 250f, 300f, 360f, 420f, 450f };
+    public static float[] TierDamage { get; private set; } = { 0, 17f, 34f, 67f, 140f, 190f, 350f, 420f, 520f, 620f, 680f };
     public static int[] TierXp { get; private set; } = { 0, 1, 4, 15, 50, 160, 500, 1500, 4500, 13000, 38000 };
 
     private static readonly float[] DefaultHealth = { 0, 39f, 120f, 380f, 1600f, 3800f, 6900f, 8700f, 13000f, 19000f, 26000f };
-    private static readonly float[] DefaultDamage = { 0, 17f, 34f, 67f, 140f, 190f, 250f, 300f, 360f, 420f, 450f };
+    private static readonly float[] DefaultDamage = { 0, 17f, 34f, 67f, 140f, 190f, 350f, 420f, 520f, 620f, 680f };
 
     // Dano que os PREFABS guardam (tabela da última vez que o MonsterScalingApplier rodou = appliedTierDamage do asset).
     // Quem nasce com tier é corrigido por TierDamage ÷ isto (SpawnDamageFactor), sem reescrever os prefabs.
